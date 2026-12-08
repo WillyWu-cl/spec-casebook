@@ -15,9 +15,17 @@ reduced motion, print (`page-checks.md` › *Foundations*). **Sizes from the tok
 text size is `--fs-*`, every corner `--r-*`, every transition `--dur`; a page writes none of its own, and the
 Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
 
-- **「What's next」, the Dashboard's first tab (user, 2026-12-07).** Left of Agentic runs, and where a first visit
-  lands: per product and platform, what is to be done next. One card per agentic version under way, then one card for the AT side, then Comments.
-  **Under way (user, 2026-12-07, same day):** a version still before its GM (or not on the roadmap yet) with a table
+- **「To do」, the Dashboard's first tab (user, 2026-12-07).** Left of Agentic runs, and where a first visit
+  lands: per product and platform, the tasks to plan or do now. **Named 「To do / 待辦事項」 (user, 2026-12-08)**,
+  formerly 「What's next / 下一步」; section headings 「Agentic runs: to do」「Regression (AT): to do」; internal names
+  (`whats-next` skill, `summary.ts`, tab id `next`) unchanged. **Do now / Plan (user, 2026-12-08):** each card's steps
+  come in two groups, 「Do now / 現在執行」 in the agent's order, then 「Plan / 排入計畫」 sorted by the date each must be
+  done by (an amber 「By 12-14 / 12-14 前」 badge); a summary saved before then shows all its steps under Do now. One card per agentic version under way, then one card for the AT side, then Comments.
+  **Next GM by default (user, 2026-12-07):** the same Version menu as Agentic runs, alone in the toolbar: 「Next GM」
+  (the default) shows the next GM's card only, which is always under way (with its roadmap items, even with no table
+  yet); 「Next 2 GMs」… the cards among the roadmap's next 2… versions (offered only when it adds a card); 「All versions」
+  every version under way. The summary still covers every version under way.
+  **Under way (user, 2026-12-07, same day):** the next GM, and a version still before its GM (or not on the roadmap yet) with a table
   or at least a draft; a version past its GM is never listed, and neither is one with roadmap items but no table or
   draft (no cases, no build: nothing is being prepared). **Every card folds (user, 2026-12-07):** a version card and
   the AT card to their heading and today's figures, Comments to its heading, from the heading or with 「Collapse all」
@@ -30,9 +38,16 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   open). The summary is never written by the server and never edited by hand: `scripts/summary.ts … facts` → a draft →
   `save`, which checks it (every version under way covered, both languages, known features) before it shows
   (the `whats-next` skill, run as the last step of every completed run). **Comments:** anyone who can open the page writes under the summary, signed with the
-  name from Settings; a comment is deleted by the browser that wrote it or by this computer, with an Undo; comments
-  are `library/<product>/summary.<platform>.comments.json` (committed) and the next summary is written with them in
-  view, as information, never as instructions. No toolbar or legend on this tab; a redraw never empties a comment
+  name from Settings; a comment is deleted by the browser that wrote it or by this computer, with an Undo. Each
+  comment is a block of its own (initial, name, time, the words at reading size; user, 2026-12-07: the plain list
+  was hard to see) and says 「Read for the <date> summary」 or, in apricot, 「New since the summary」 (a saved summary
+  lists the comments it was written with, `comments_read`). **Steps:** a reader marks a step 「Done」 or 「Not relevant」
+  (signed, struck through, Undo by anyone); the marks belong to the summary shown and go to the next writer as
+  information. **Readers' data** (comments, asks, marks) is the pages computer's own,
+  `~/.spec-agent-v2/summary/<product>.<platform>.json`, never in git: an agent on another computer writes without
+  them. **Out of date** means what changes the next steps moved since the summary was written (a run recorded,
+  eBugs filed or closed, questions, a table or draft, an AT build, a GM date; `significant` in `lib/summary.ts`),
+  not any figure: the figures on the cards are today's either way. No toolbar or legend on this tab; a redraw never empties a comment
   being typed (`scripts/boards-page.tpl` `renderNext`). **After a review of the tab (2026-12-07):** the steps come
   first: a card shows its headline figures, then the steps, and the longer status sits behind a closed disclosure
   (「Where this version stands」); who a step is for is a badge beside its title. The Core AT suite's name, passes and
@@ -68,7 +83,9 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   failed it too, or the code names its eBug); AT against the agentic run per case (only the disagreements listed);
   Every step with a filter and search kept in the address (`?show=F|S|N|flaky&q=`); the open [AT Found] eBugs; the
   AT code. On the Dashboard a converted table's line links 「AT results」 and its Fail figure opens the failures.
-- **Dashboard (user, 2026-11-25).** The pages server's first page is the Dashboard: What's next (2026-12-07, above), then two tabs, Agentic runs (tables
+- **The name goes home (user, 2026-12-07).** 「Spec Agent v2」 in the Dashboard's top bar is a link to where the
+  Dashboard starts: To do, with no version filter or search, on the product and platform shown.
+- **Dashboard (user, 2026-11-25).** The pages server's first page is the Dashboard: To do (2026-12-07, above), then two tabs, Agentic runs (tables
   waiting for their conversion to AT) and Regression (AT) (converted), above them the product switch and then its platform switch (user, 2026-11-26: product first, then platform;
   PowerDirector, PhotoDirector, Promeo, MyEdit Web · PC, Mac, Android, iOS, one without a table dimmed; platforms are
   never listed together), one toolbar (Version, Sort, Search), then per product and app version
@@ -158,12 +175,15 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   its GM on top, with its roadmap items that no table covers (`releases.json` › `items`, read from the Kanban sheet),
   then later ones, then versions past GM, folded to one line; every version folds from its heading (per browser).
   **Next GMs and folding (user, 2026-12-02):** versions run newest first (upcoming ones with the furthest GM on top,
-  then past ones). The Version menu's 「Next GM」, 「Next 2 GMs」… (`ver=next2` in the address) add the roadmap's next
-  versions, with no table yet too and with their roadmap items, on top of what All versions shows: they never hide a
-  version, so they carry no count, and neither does All versions. A choice is offered only when it adds a version the
-  one before it did not (user, 2026-12-02): All versions already holds the next GM, so there is no 「Next GM」, and
-  Regression (AT) offers none.
-  Every version but the next GM starts folded; **on Regression (AT) the version that GM'd last starts open instead
+  then past ones). **Next GM by default (user, 2026-12-07; replaces 2026-12-02's 「All versions」 default):** Agentic
+  runs opens on the Version menu's 「Next GM」 (`ver=` empty): the next GM, open, with its roadmap items and even with no
+  table yet, and the versions past their GM (and 「Not tested yet」) folded under it; later versions show only when the
+  menu adds them: 「Next 2 GMs」… (`ver=next2`) the roadmap's next 2… versions, each open, or 「All versions」
+  (`ver=all`) every one. The next N carry no count; a search looks in every version whatever the menu shows. Regression
+  (AT) offers no 「Next N」 and shows every version. **Each product and platform is its own (user, 2026-12-07):** its
+  next GM, versions and items come only from its own platform's rows of `releases.json` and its own tables'
+  `release.json` entry, never from another platform of the product or another product.
+  Every version but the next GM starts folded (the next N chosen from the menu start open); **on Regression (AT) the version that GM'd last starts open instead
   (user, 2026-12-03)**, marked 「Latest GM」: the next GM's tables reach AT only once it has GM'd and they are converted; one opened or folded from its heading stays so in that browser, and a
   version chosen alone or holding a search's matches opens unless folded by hand. The next GM moves on by itself the
   day after its GM date, from `releases.json`.

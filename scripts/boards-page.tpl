@@ -30,8 +30,9 @@
             is folded to one line (its total) until opened from its heading, and what is opened or folded is remembered
             per browser (user, 2026-12-02); a version chosen alone, or a search's matches, open unless folded by hand.
             Versions run newest first: upcoming ones (later GMs above the next), then past ones, 「Not tested yet」 last.
-            The Version menu's 「Next 2 GMs」… (ver=next2 in the address) adds the next 2… roadmap versions, with
-            their items and with no table yet too, on top of what All versions shows; it never hides a version.
+            The Version menu (user, 2026-12-07) opens on 「Next GM」: the next GM with the past versions folded under
+            it; 「Next 2 GMs」… (ver=next2) the next 2… roadmap versions, 「All versions」 (ver=all) every one. Each
+            product and platform is its own: only its own roadmap rows and release.json entries count.
    Results  Pass, Fail and Blocked count each case at its newest result from any run (Results › Latest results).
    Empty    a figure that never had a value is 「–」, one that had a value and is now none is 0 (no run yet –, no failure
             in a run 0; no eBug ever filed –, all closed 0 / N; no question ever asked –, all settled 0).
@@ -62,7 +63,7 @@
             the browser also remembers it for the next visit without one.
    Quiet    the AT menu (Waiting · Mark as AT · Not AT-capable) is borderless until the pointer or focus is on its line.
    Default  a visit without a view in its address opens PowerDirector · Android (user, 2026-11-27); a link's view wins.
-   Next tab 「What's next」, the first tab (user, 2026-12-07): an agent's summary of what is to be done next for the
+   Next tab 「To do」, the first tab (user, 2026-12-07): an agent's summary of what is to be done next for the
             agentic versions under way and for the AT side, with today's figures on each card, a mark when the figures
             moved on since it was written, 「Ask for an update」 and the readers' comments (lib/summary.ts,
             scripts/summary.ts). Every card folds to its heading and figures, one by one or all at once. No toolbar or legend there: it is read, not searched.
@@ -89,6 +90,9 @@ a, button, select, input, label { touch-action: manipulation }
    no table cannot be chosen), then this computer's note, Settings and the language */
 .cb-tabs { gap: 4px 8px; padding-block: 12px 4px; background: var(--panel); color: var(--ink); font: 500 var(--fs-md)/1.4 var(--body); border-bottom: 0 }
 .cb-tabs b { color: var(--ink); font-weight: 600; letter-spacing: -0.02em }
+/* the name is the way back to where the Dashboard starts, To do (user, 2026-12-07) */
+.cb-tabs a.cb-brand { display: inline-flex; align-items: center; min-height: 32px; padding: 0 8px; margin-left: -8px; border-radius: var(--r-lg) } .cb-tabs a.cb-brand:hover { background: var(--hover) }
+@media (pointer: coarse) { .cb-tabs a.cb-brand { min-height: 44px } }
 .cb-tabs .crumb { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; max-width: 100% } /* a slash stays with the menu after it */
 .cb-tabs .sl { color: var(--slash); font-size: var(--fs-lg); line-height: 1; font-weight: 400 }
 .cb-tabs select { appearance: none; -webkit-appearance: none; field-sizing: content; height: 32px; padding: 0 28px 0 8px; border: 0; border-radius: var(--r-lg); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6 8 2.5 11.5 6M4.5 10 8 13.5 11.5 10'/%3E%3C/svg%3E") no-repeat right 8px center; font-weight: 500; cursor: pointer; max-width: 100% }
@@ -204,7 +208,7 @@ h2 .fold:hover, h3 .fold:hover { background: var(--hover) }
 /* 「Moved to … · Undo」 after the AT state of a table changes */
 #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; max-width: calc(100% - 32px); padding: 8px 8px 8px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); color: var(--ink); font-size: var(--fs-sm); z-index: 5 }
 #toast[hidden] { display: none }
-/* 「What's next」 (user, 2026-12-07): the first tab. Per product and platform, what an agent wrote is to be done next
+/* 「To do」 (user, 2026-12-07): the first tab. Per product and platform, what an agent wrote is to be done next
    (lib/summary.ts): one card per version under way, one for the AT side, then the readers' comments. The figures on
    each card are today's, read by the server; the sentences are the agent's, dated, and marked when the figures have
    moved on since. Steps are a numbered list: what to do (600), why (muted), who it waits on, and the page to open. */
@@ -221,7 +225,9 @@ h3 { margin: 0; font-size: var(--fs-lg); font-weight: 700; letter-spacing: -0.03
 .vhd .right { margin-left: auto; display: inline-flex; align-items: center; gap: 8px }
 .fx { margin-top: 8px; color: var(--muted); font-size: var(--fs-sm) } .fx b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums } .fx b.x { color: var(--fail) } .fx b.am { color: var(--amber) }
 .vcard .st { margin: 12px 0 0; max-width: 76ch } .vcard .st summary { width: fit-content; min-height: 24px; cursor: pointer; color: var(--muted); font-size: var(--fs-sm); font-weight: 500 } .vcard .st summary:hover { color: var(--ink) }
-.vcard .st p { margin: 8px 0 0; text-wrap: pretty } .vcard .st + .steps { margin-top: 12px }
+.vcard .st p { margin: 8px 0 0; text-wrap: pretty }
+/* 「Do now」 and 「Plan」 (2026-12-08): a small heading over each group of steps */
+.sg { margin-top: 16px } .vcard .st + .sg { margin-top: 12px } .sg h4 { margin: 0 0 8px; font-size: var(--fs-sm); font-weight: 600; color: var(--ink) } .sg h4 .meta { margin-left: 4px; color: var(--muted); font-weight: 500 } .sg .steps { margin-top: 0 }
 @media (pointer: coarse) { .vcard .st summary { min-height: 44px; display: flex; align-items: center } }
 .vcard .none { margin: 16px 0 0; color: var(--muted) }
 .steps { list-style: none; margin: 16px 0 0; padding: 0; counter-reset: step; border-top: 1px solid var(--line) }
@@ -229,20 +235,30 @@ h3 { margin: 0; font-size: var(--fs-lg); font-weight: 700; letter-spacing: -0.03
 .steps li:last-child { border-bottom: 0; padding-bottom: 0 }
 .steps li::before { content: counter(step); display: inline-flex; justify-content: center; align-items: center; width: 24px; height: 24px; border-radius: var(--r-pill); background: var(--sel); color: var(--ink); font-size: var(--fs-xs); font-weight: 600; font-variant-numeric: tabular-nums }
 .steps p { margin: 0; max-width: 76ch; text-wrap: pretty } .steps .do { font-weight: 600 } .steps .why { color: var(--muted) } .steps .go { font-size: var(--fs-sm); color: var(--muted) }
-.steps .tx { display: grid; gap: 4px } .steps .do .badge { margin-left: 4px; vertical-align: 1px; font-weight: 500 }
-.cms { list-style: none; margin: 0; padding: 0 }
-.cms li { padding: 12px 0; border-bottom: 1px solid var(--line) } .cms li:first-child { padding-top: 0 }
-.cms .who { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--muted); font-size: var(--fs-sm) } .cms .who b { color: var(--ink); font-weight: 600; font-size: var(--fs-md) }
-.cms .who .ghost { margin-left: auto; height: 24px; padding: 0 8px }
-.cms p { margin: 4px 0 0; max-width: 76ch; white-space: pre-wrap; overflow-wrap: anywhere }
-.cform { display: grid; gap: 8px; margin-top: 16px } .cms:empty + .cform { margin-top: 0 }
-.cform label { font-size: var(--fs-sm); font-weight: 500 } .cform .hint { color: var(--muted); font-size: var(--fs-sm) }
-.cform input, .cform textarea { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); padding: 8px 12px } .cform input { height: 40px; width: min(320px, 100%) }
-.cform textarea { min-height: 88px; width: 100%; max-width: 76ch; resize: vertical; line-height: 1.5 }
+.steps .tx { display: grid; gap: 4px }
+.steps .acts { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 12px } .steps .lk { border: 0; padding: 0; background: none; color: var(--muted); font: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; cursor: pointer; min-height: 24px } .steps .lk:hover { color: var(--ink); text-decoration-color: currentColor }
+.steps .marked .do .t { text-decoration: line-through; color: var(--muted); font-weight: 500 } .steps .marked .why { display: none } .steps .marked::before { background: var(--track); color: var(--muted) }
+.steps .mk { font-weight: 600 } .steps .mk.done { color: var(--accent-ink) } .steps .mk.na { color: var(--ink) }
+@media (pointer: coarse) { .steps .lk { min-height: 44px } } .steps .do .badge { margin-left: 4px; vertical-align: 1px; font-weight: 500 }
+.cms { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px }
+.cm { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start }
+.cm .av { display: inline-flex; justify-content: center; align-items: center; width: 32px; height: 32px; border-radius: var(--r-pill); background: var(--sel); color: var(--ink); font-weight: 600 }
+.cm .bd { padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg) } .cm.new .bd { border-color: var(--amber); background: var(--amber-bg) } .cm.new .av { background: var(--amber-bg); color: var(--amber) }
+.cm .who { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--muted); font-size: var(--fs-sm) } .cm .who b { color: var(--ink); font-weight: 600; font-size: var(--fs-md) }
+.cm .who .ghost { margin-left: auto; height: 24px; padding: 0 8px }
+.cm p { margin: 8px 0 0; max-width: 76ch; color: var(--ink); font-size: var(--fs-md); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere }
+.cnone { margin: 0; color: var(--muted); max-width: 76ch }
+.sec .meta b.am { color: var(--amber); font-weight: 600 }
+.cform { display: grid; gap: 8px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line) } .cform h3 { margin: 0 0 4px; font-size: var(--fs-md); font-weight: 600 }
+.cform label { font-size: var(--fs-sm); font-weight: 600 } .cform .hint { color: var(--muted); font-size: var(--fs-sm) }
+.cform input, .cform textarea { border: 1px solid var(--slash); border-radius: var(--r-lg); background: var(--panel); color: var(--ink); padding: 8px 12px } .cform input { height: 40px; width: min(320px, 100%) }
+.cform textarea { min-height: 104px; width: 100%; max-width: 76ch; resize: vertical; line-height: 1.5 } .cform textarea::placeholder { color: var(--muted) }
 .cform input:hover, .cform textarea:hover { border-color: var(--muted) }
+.solid { height: 40px; padding: 0 16px; border: 1px solid var(--ink); border-radius: var(--r-lg); background: var(--ink); color: var(--panel); font: 600 var(--fs-sm)/1 var(--body); white-space: nowrap; cursor: pointer } .solid:hover { opacity: .88 } .solid:disabled { opacity: .5; cursor: default }
 .cform .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px }
 @media (max-width: 600px) { .sumtop .ghost { margin-left: 0 } .vhd .right { margin-left: 0; flex: 1 1 100% } .vcard { padding: 16px } }
-@media (pointer: coarse) { .cform input, .cms .who .ghost { min-height: 44px } }
+@media (pointer: coarse) { .cform input, .cm .who .ghost, .solid { min-height: 44px } }
+@media (max-width: 600px) { .cm { grid-template-columns: minmax(0, 1fr) } .cm .av { display: none } }
 /* narrow: a card per table, each figure with its column's name in front */
 @media (max-width: 1060px) {
   .feat { grid-template-columns: minmax(0, 1fr); gap: 8px }
@@ -264,7 +280,7 @@ footer { color: var(--muted); font-size: var(--fs-sm); margin-top: 24px }
 </style>
 </head>
 <body>
-<nav class="cb-tabs" aria-label="Spec Agent v2"><b>Spec Agent v2</b><span class="crumb"><span class="sl" aria-hidden="true">/</span><select id="prods"></select></span><span class="crumb"><span class="sl" aria-hidden="true">/</span><select id="plats"></select></span><span class="cb-note">__NOTE__</span><a class="cb-set" href="/settings/" data-en="Settings" data-zh="設定">Settings</a><span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
+<nav class="cb-tabs" aria-label="Spec Agent v2"><a class="cb-brand" id="brand" href="/?tab=next"><b>Spec Agent v2</b></a><span class="crumb"><span class="sl" aria-hidden="true">/</span><select id="prods"></select></span><span class="crumb"><span class="sl" aria-hidden="true">/</span><select id="plats"></select></span><span class="cb-note">__NOTE__</span><a class="cb-set" href="/settings/" data-en="Settings" data-zh="設定">Settings</a><span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
 <div class="nav2"><div class="tabs" id="tabs" role="tablist"></div></div>
 <h1 id="t"></h1>
 <div class="bar"><input id="q" type="search" autocomplete="off"><select id="fver"></select><select id="sort"></select></div>
@@ -507,7 +523,7 @@ function tableRoles(root) {
       for (const c of r.querySelectorAll('.line:not(.band) > .c')) { c.setAttribute('role', hd ? 'columnheader' : 'cell'); if (hd) c.setAttribute('aria-label', c.dataset.l); } } } }
 // which versions are folded, per browser (product/platform/version → true or false); unset, a past version is folded
 let FOLD = {}; try { FOLD = JSON.parse(localStorage.getItem('spec-agent-v2-fold') || '{}'); } catch (e) {}
-// The view (user, 2026-11-25/26): the product, its platform (never two listed together), the tab (What's next, the
+// The view (user, 2026-11-25/26): the product, its platform (never two listed together), the tab (To do, the
 // first one and where a first visit lands, user 2026-12-07 · agentic runs · Regression (AT)) and one version or all ('none' = not tested yet). A visit without a view in its address lands on
 // PowerDirector · Android (user, 2026-11-27); the tab and version are remembered per browser.
 let VIEW = { tab: 'next', ver: '' }; try { const { tab, ver } = JSON.parse(localStorage.getItem('spec-agent-v2-dash') || '{}'); VIEW = { ...VIEW, ...(tab ? { tab } : {}), ...(ver ? { ver } : {}) }; } catch (e) {}
@@ -534,7 +550,7 @@ const attention = f => f.platforms.reduce((n, p) => n + (p.waiting?.questions ??
 const fails = f => f.platforms.reduce((n, p) => n + (p.latest?.fail ?? 0), 0);
 const byName = (a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' });
 const order = (a, b) => SORT === 'name' ? byName(a, b) : SORT === 'attention' ? attention(b) - attention(a) || fails(b) - fails(a) || byName(a, b) : activity(b).localeCompare(activity(a)) || byName(a, b);
-// ---- 「What's next」 (user, 2026-12-07): the agent's summary for this product and platform (D.summaries, lib/summary.ts)
+// ---- 「To do」 (user, 2026-12-07): the agent's summary for this product and platform (D.summaries, lib/summary.ts)
 const WHO = () => ({ QA: tx('For QA', 'QA 處理'), Agent: tx('For the agent', 'Agent 處理'), PM: tx('For PM', 'PM 處理'), RD: tx('For RD', 'RD 處理'), Design: tx('For Design', '設計處理') });
 const LINK_NAMES = () => ({ cases: tx('Cases', '案例'), progress: tx('Progress', '進度'), results: tx('Results', '結果'), coverage: tx('Coverage', '覆蓋率'), design: tx('Design', '設計比對'), at: tx('AT checklist', 'AT 清單'), 'at-results': tx('AT results', 'AT 結果') });
 const tt = t => cbEsc(t?.[L] || t?.en || '');
@@ -543,11 +559,22 @@ const tt = t => cbEsc(t?.[L] || t?.en || '');
 const cid = () => { try { let t = localStorage.getItem('spec-agent-v2-cid'); if (!t) { t = [...crypto.getRandomValues(new Uint8Array(18))].map(b => b.toString(16).padStart(2, '0')).join(''); localStorage.setItem('spec-agent-v2-cid', t); } return t; } catch (e) { return ''; } };
 const myComments = () => { try { return JSON.parse(localStorage.getItem('spec-agent-v2-my-comments') || '[]'); } catch (e) { return []; } };
 const signedAs = () => { try { return localStorage.getItem('spec-agent-v2-q-by') || ''; } catch (e) { return ''; } };
+// a card's steps in two groups (user, 2026-12-08: the tab tells a reader the tasks to plan or do now): 「Do now」, in
+// the agent's order, then 「Plan」, by the date each must be done by; a summary saved before then has no `when`: now
 function stepsHtml(list) {
+  const now = list.filter(s => s.when !== 'plan'), plan = list.filter(s => s.when === 'plan').sort((a, b) => a.by.localeCompare(b.by));
+  const group = (cls, label, l) => l.length ? `<div class="sg ${cls}"><h4>${label} <span class="meta">${l.length}</span></h4>${stepList(l)}</div>` : '';
+  return group('now', tx('Do now', '現在執行'), now) + group('plan', tx('Plan', '排入計畫'), plan);
+}
+function stepList(list) {
   const feats = new Map(D.products.flatMap(p => p.features.map(f => [f.id, f.title])));
   return `<ol class="steps">${list.map(s => { const title = feats.get(s.feature), page = s.link ?? 'results';
     const href = s.feature && title ? `/${s.feature}/${VIEW.plat}/${page === 'at' ? 'at/' : page === 'at-results' ? 'at/results/' : `${page}/${page === 'results' ? '?run=latest&res=all' : ''}`}` : '';
-    return `<li><div class="tx"><p class="do">${tt(s.do)} <span class="badge">${WHO()[s.who] ?? cbEsc(s.who)}</span></p>${s.why ? `<p class="why">${tt(s.why)}</p>` : ''}${href ? `<p class="go"><a class="cb-link" href="${href}">${cbEsc(title)} · ${LINK_NAMES()[page]}</a></p>` : ''}</div></li>`; }).join('')}</ol>`;
+    // a reader's word on the step (user, 2026-12-07): done or not relevant, signed, shown struck through until the next
+    // summary; anyone can take it back
+    const m = s.mark, said = m ? `<span class="mk ${m.mark}">${m.mark === 'done' ? tx('Done', '已完成') : tx('Not relevant', '不適用')}</span><span>${cbEsc(m.by || tx('Someone', '匿名'))} · ${cbWhen(m.at)}</span><button type="button" class="lk" data-mark="" data-key="${s.key}">${tx('Undo', '復原')}</button>`
+      : s.key ? `<button type="button" class="lk" data-mark="done" data-key="${s.key}">${tx('Mark done', '標為已完成')}</button><button type="button" class="lk" data-mark="na" data-key="${s.key}">${tx('Not relevant', '不適用')}</button>` : '';
+    return `<li${m ? ' class="marked"' : ''}><div class="tx"><p class="do"><span class="t">${tt(s.do)}</span> <span class="badge">${WHO()[s.who] ?? cbEsc(s.who)}</span>${s.when === 'plan' && s.by ? ` <span class="badge amber">${tx(`By ${cbEsc(s.by.slice(5))}`, `${cbEsc(s.by.slice(5))} 前`)}</span>` : ''}</p>${s.why ? `<p class="why">${tt(s.why)}</p>` : ''}<p class="go cb-meta">${href ? `<span><a class="cb-link" href="${href}">${cbEsc(title)} · ${LINK_NAMES()[page]}</a></span>` : ''}${said ? `<span class="acts${href ? '' : ' cb-nodot'}">${said}</span>` : ''}</p></div></li>`; }).join('')}</ol>`;
 }
 // the longer status sits behind a disclosure so the first step is near the top (2026-12-07); one opened stays open
 // across redraws in this visit
@@ -560,13 +587,31 @@ const C_DRAFT = {};   // comment drafts, per product/platform
 $('list').addEventListener('input', e => { if (e.target.id === 'ctext') C_DRAFT[e.target.dataset.view] = e.target.value; });
 $('list').addEventListener('toggle', e => { const k = e.target.dataset?.st; if (k) ST_OPEN[e.target.open ? 'add' : 'delete'](k); }, true);
 function renderNext(prodName, nTables) {
-  document.querySelector('.bar').hidden = true; $('none').hidden = true;
+  $('none').hidden = true;
   const S = D.summaries?.[VIEW.prod]?.[VIEW.plat], where = `${prodName} ${platName(VIEW.plat)}`;
+  // the versions shown (user, 2026-12-07), as on Agentic runs: by default the next GM's card only; 「Next 2 GMs」… the
+  // cards of the next 2… roadmap versions (a version with no table and no draft has no card); 「All versions」 every
+  // version under way. Only this product's and platform's own roadmap counts. The toolbar holds the Version menu alone.
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date());
+  const upcoming = (D.products.find(p => p.id === VIEW.prod)?.releases ?? []).filter(r => r.platform === VIEW.plat && r.gm >= today)
+    .sort((a, b) => a.gm.localeCompare(b.gm) || verKey(a.version).localeCompare(verKey(b.version))).map(r => r.version);
+  const allVers = (S?.facts.versions ?? []).filter(v => v.ongoing), hasCard = new Set(allVers.map(v => v.version));
+  const cardsIn = n => upcoming.slice(0, n).filter(v => hasCard.has(v)).length;
+  const offered = upcoming.length && hasCard.has(upcoming[0]) ? upcoming.map((_, i) => i + 1).filter(n => n === 1 || cardsIn(n) > cardsIn(n - 1)) : [];
+  if (VIEW.ver === 'next1' || (VIEW.ver !== 'all' && !/^next\d+$/.test(VIEW.ver))) VIEW.ver = '';
+  if (/^next\d+$/.test(VIEW.ver)) { const n = offered.filter(k => k <= +VIEW.ver.slice(4)).at(-1) ?? 1; VIEW.ver = n > 1 ? `next${n}` : ''; }
+  const nShow = offered.length ? (VIEW.ver === 'all' ? 0 : VIEW.ver ? +VIEW.ver.slice(4) : 1) : 0;
+  const shownVers = nShow ? new Set(upcoming.slice(0, nShow)) : null;
+  const vopt = (v, label) => `<option value="${v}"${VIEW.ver === v ? ' selected' : ''}>${cbEsc(label)}</option>`;
+  document.querySelector('.bar').hidden = !S || !allVers.length; $('q').hidden = true; $('sort').hidden = true;
+  $('fver').setAttribute('aria-label', tx('Versions shown', '顯示的版本'));
+  $('fver').innerHTML = (offered.length ? `<optgroup label="${cbEsc(tx('Upcoming GMs', '即將到來的 GM'))}">${offered.map(n => n === 1 ? vopt('', tx('Next GM', '下一個 GM')) : vopt(`next${n}`, tx(`Next ${n} GMs`, `接下來 ${n} 個 GM`))).join('')}</optgroup>` : '')
+    + vopt(offered.length ? 'all' : '', tx('All versions', '全部版本'));
   $('f').textContent = tx('The sentences are written by an agent (Claude or Codex) from the figures of the day it names; the figures on each card are today\'s. All times Taipei.', '文字由 Agent（Claude 或 Codex）依其註明日期的數字撰寫；每張卡片上的數字為今日數字。時間皆為台北時間。');
   toUrl();
   if (!S) { NEXT_KEY = ''; $('list').innerHTML = ''; $('none').hidden = false; $('none').textContent = nTables ? tx(`No ${where} table yet.`, `${where} 還沒有表格。`) : tx(`No table for ${prodName} yet.`, `${prodName} 還沒有表格。`); return; }
   // drawn again only when what it shows changed: a redraw would empty a comment being typed
-  const key = JSON.stringify([L, VIEW.prod, VIEW.plat, D.local, S, myComments(), FOLD]);
+  const key = JSON.stringify([L, VIEW.prod, VIEW.plat, VIEW.ver, D.local, S, myComments(), FOLD]);
   if (key === NEXT_KEY && $('list').firstChild) return;
   NEXT_KEY = key;
   const sum = S.summary, F = S.facts;
@@ -579,7 +624,7 @@ function renderNext(prodName, nTables) {
   // one card per version under way (today's facts), with what the agent wrote for it
   const stageTag = v => v.stage === 'next' ? `<span class="badge go">${tx('Next GM', '下一個 GM')}</span>` : v.stage === 'past' ? `<span class="badge">${tx('GM passed', '已過 GM')}</span>` : '';
   const written = new Map((sum?.agentic.versions ?? []).map(v => [v.version, v]));
-  const vers = F.versions.filter(v => v.ongoing);
+  const vers = allVers.filter(v => !shownVers || shownVers.has(v.version));
   // every card folds to its heading and figures (user, 2026-12-07), remembered per browser like the versions elsewhere
   const CHEV = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>';
   const fkey = id => `next/${VIEW.prod}/${VIEW.plat}/${id}`, shut = id => !!FOLD[fkey(id)];
@@ -598,10 +643,10 @@ function renderNext(prodName, nTables) {
       t.length ? fact(tx('Open eBugs', '未結 eBug'), num(open), 'x') : '', t.length ? fact(tx('PM questions', 'PM 待答問題'), num(sumOf('questions_open'))) : '',
       t.some(x => x.running) ? `<span class="cb-nodot"><span class="badge blue">${tx('Running', '執行中')}</span></span>` : '',
       v.uncovered_items.length ? `<span title="${cbEsc(v.uncovered_items.join('\n'))}">${tx('Roadmap items without a table', '尚無表格的路線圖項目')} <b class="am">${v.uncovered_items.length}</b></span>` : ''].filter(Boolean).join('');
-    const body = w ? `${statusHtml(v.version, tx('Where this version stands', '此版本目前狀況'), tt(w.status))}${w.next.length ? stepsHtml(w.next) : `<p class="none">${tx('Nothing to do next for this version.', '此版本目前沒有待辦事項。')}</p>`}`
+    const body = w ? `${statusHtml(v.version, tx('Where this version stands', '此版本目前狀況'), tt(w.status))}${w.next.length ? stepsHtml(w.next) : `<p class="none">${tx('Nothing to do for this version now.', '此版本目前沒有待辦事項。')}</p>`}`
       : `<p class="none">${sum ? tx('Not in the summary yet: this version came under way after it was written.', '尚未列入摘要：此版本在摘要撰寫後才開始進行。') : tx('The summary is not written yet; the figures above are today\'s.', '摘要尚未撰寫；以上為今日數字。')}</p>`;
     return `<article class="card vcard${shut(v.version) ? ' shut' : ''}" id="c-${cbEsc(v.version)}" aria-label="${cbEsc(`${prodName} ${name}`)}"><div class="vhd"><h3>${foldBtn(v.version, cbEsc(`${prodName} ${name}`))}</h3><span class="meta cb-meta"><span class="cb-nodot">${stageTag(v)}</span>${gm}</span>${gauge}</div><div class="fx cb-meta">${facts}</div>${body}</article>`; };
-  const agentic = `<section><div class="sec"><h2>${tx('Agentic runs: what\'s next', 'Agent 執行：下一步')}</h2><span class="meta">${tx(`${vers.length} ${vers.length === 1 ? 'version' : 'versions'} under way`, `${vers.length} 個版本進行中`)}</span></div>${sum ? `<p class="lede">${tt(sum.agentic.headline)}</p>` : ''}${vers.map(vCard).join('') || `<div class="card vcard"><p class="none" style="margin:0">${tx('No version is under way: no table or draft belongs to a version still before its GM.', '沒有進行中的版本：尚未 GM 的版本都還沒有表格或草稿。')}</p></div>`}</section>`;
+  const agentic = `<section><div class="sec"><h2>${tx('Agentic runs: to do', 'Agent 執行：待辦')}</h2><span class="meta">${vers.length < allVers.length ? tx(`${vers.length} of ${allVers.length} versions under way shown`, `顯示 ${allVers.length} 個進行中版本中的 ${vers.length} 個`) : tx(`${allVers.length} ${allVers.length === 1 ? 'version' : 'versions'} under way`, `${allVers.length} 個版本進行中`)}</span></div>${sum ? `<p class="lede">${tt(sum.agentic.headline)}</p>` : ''}${vers.map(vCard).join('') || `<div class="card vcard"><p class="none" style="margin:0">${tx('No version is under way: no table or draft belongs to a version still before its GM.', '沒有進行中的版本：尚未 GM 的版本都還沒有表格或草稿。')}</p></div>`}</section>`;
   // the AT side: today's figures of the converted tables and the product's suite, then the agent's steps
   const A = F.at, inAt = A.tables.filter(x => x.state === 'in-at'), toConfirm = A.tables.length - inAt.length, sumA = k => A.tables.reduce((n, x) => n + x[k], 0);
   const resFacts = (r, tests) => [fact(tx('Tests', '測試'), num(tests)), fact(tx('Pass', '通過'), num(r.pass), 'ok'), fact(tx('Fail', '失敗'), num(r.fail), 'x'), r.blocked ? fact(tx('Blocked', '受阻'), num(r.blocked), 'am') : '', fact(tx('Skipped', '略過'), num(r.skip), 'sk')].join('');
@@ -614,18 +659,24 @@ function renderNext(prodName, nTables) {
   const LA = A.suite?.launch;
   const launchFacts = LA ? `<div class="fx cb-meta" style="margin-top:0"><span>${cbEsc(A.suite.name)} #${A.suite.build}${LA.name ? ` · ${cbEsc(LA.name)}` : ''}</span>${resFacts(LA, LA.tests)}</div>` : '';
   const atGaugeN = LA?.tests ? stackGauge({ total: LA.tests, ...LA }) : '';
-  const atBody = sum ? `${statusHtml('at', tx('Where AT stands', 'AT 目前狀況'), tt(sum.at.headline))}${sum.at.next.length ? stepsHtml(sum.at.next) : `<p class="none">${tx('Nothing to do next for AT.', 'AT 目前沒有待辦事項。')}</p>`}` : `<p class="none">${tx('The summary is not written yet; the figures above are today\'s.', '摘要尚未撰寫；以上為今日數字。')}</p>`;
-  const at = `<section><div class="sec"><h2>${foldBtn('at', tx('Regression (AT): what\'s next', '回歸測試（AT）：下一步'))}</h2>${atGaugeN}</div><article class="card vcard${shut('at') ? ' shut' : ''}" id="c-at" aria-label="${cbEsc(tx('Regression (AT)', '回歸測試（AT）'))}">${launchFacts}<div class="fx cb-meta"${launchFacts ? '' : ' style="margin-top:0"'}>${atFacts}</div>${atBody}</article></section>`;
+  const atBody = sum ? `${statusHtml('at', tx('Where AT stands', 'AT 目前狀況'), tt(sum.at.headline))}${sum.at.next.length ? stepsHtml(sum.at.next) : `<p class="none">${tx('Nothing to do for AT now.', 'AT 目前沒有待辦事項。')}</p>`}` : `<p class="none">${tx('The summary is not written yet; the figures above are today\'s.', '摘要尚未撰寫；以上為今日數字。')}</p>`;
+  const at = `<section><div class="sec"><h2>${foldBtn('at', tx('Regression (AT): to do', '回歸測試（AT）：待辦'))}</h2>${atGaugeN}</div><article class="card vcard${shut('at') ? ' shut' : ''}" id="c-at" aria-label="${cbEsc(tx('Regression (AT)', '回歸測試（AT）'))}">${launchFacts}<div class="fx cb-meta"${launchFacts ? '' : ' style="margin-top:0"'}>${atFacts}</div>${atBody}</article></section>`;
   // comments: anyone who can open the page; a draft being typed survives a redraw
   // (a draft belongs to the product and platform it was typed under: switching views never carries it along)
   const vk = `${VIEW.prod}/${VIEW.plat}`, was = $('ctext'), same = was?.dataset.view === vk;
   const draft = { text: C_DRAFT[vk] ?? '', by: $('cby')?.value ?? signedAs(), focus: same ? document.activeElement?.id : '', sel: was ? [was.selectionStart, was.selectionEnd] : [0, 0] };
   const mineIds = new Set(myComments());
-  const cms = S.comments.map(c => `<li><div class="who"><b>${cbEsc(c.by || tx('Someone', '匿名'))}</b><span>${cbWhen(c.at)}</span>${sum && c.at < sum.written_at ? `<span class="badge" title="${cbEsc(tx('Written before the summary now shown, which was written with it in view', '寫於目前摘要之前；目前摘要撰寫時已參考此留言'))}">${tx('Before this summary', '早於此摘要')}</span>` : ''}${D.local || mineIds.has(c.id) ? `<button type="button" class="ghost" data-del="${cbEsc(c.id)}">${tx('Delete', '刪除')}</button>` : ''}</div><p>${cbEsc(c.text)}</p></li>`).join('');
-  const comments = `<section><div class="sec"><h2>${foldBtn('comments', tx('Comments', '留言'))}</h2><span class="meta">${S.comments.length ? tx(`${S.comments.length} on ${where}`, `${where}：${S.comments.length} 則`) : tx(`None on ${where} yet`, `${where} 尚無留言`)}</span></div><div class="card vcard" id="c-comments"${shut('comments') ? ' hidden' : ''}><ul class="cms">${cms}</ul>
-    <form class="cform" id="cform"><div class="row"><label for="cby">${tx('Your name', '你的名字')}</label><input id="cby" type="text" maxlength="60" autocomplete="name" value="${cbEsc(draft.by)}"></div>
-    <label for="ctext">${tx('Comment on this summary', '對此摘要留言')}</label><textarea id="ctext" maxlength="2000" required data-view="${cbEsc(vk)}">${cbEsc(draft.text)}</textarea>
-    <div class="row"><button type="submit" class="ghost">${tx('Post comment', '送出留言')}</button><span class="hint">${tx('Everyone who can open this page sees it, and the next summary is written with it in view.', '所有能開啟此頁的人都看得到；下一版摘要撰寫時會參考。')}</span></div></form></div></section>`;
+  // each comment is a block of its own (user, 2026-12-07: 「hard to see」): the writer's initial, name and time on one
+  // line, the words at reading size, and whether the summary shown was written with it in view
+  const nNew = S.comments.filter(c => !c.read).length, sumDay = sum ? cbWhen(sum.written_at).slice(0, 5) : '';
+  const cms = S.comments.map(c => { const name = c.by || tx('Someone', '匿名');
+    const state = !sum ? '' : c.read ? `<span class="badge" title="${cbEsc(tx('The summary now shown was written with this comment in view', '目前的摘要撰寫時已參考此留言'))}">${tx(`Read for the ${sumDay} summary`, `${sumDay} 摘要已參考`)}</span>` : `<span class="badge amber" title="${cbEsc(tx('Written after the summary now shown: the next one is written with it in view', '寫於目前摘要之後：下一版摘要撰寫時會參考'))}">${tx('New since the summary', '摘要後新增')}</span>`;
+    return `<li class="cm${c.read ? '' : ' new'}"><span class="av" aria-hidden="true">${cbEsc([...name.trim()][0]?.toUpperCase() ?? '?')}</span><div class="bd"><div class="who"><b>${cbEsc(name)}</b><time datetime="${cbEsc(c.at)}">${cbWhen(c.at)}</time>${state}${D.local || mineIds.has(c.id) ? `<button type="button" class="ghost" data-del="${cbEsc(c.id)}">${tx('Delete', '刪除')}</button>` : ''}</div><p>${cbEsc(c.text)}</p></div></li>`; }).join('');
+  const count = `<span>${S.comments.length ? tx(`${S.comments.length} on ${where}`, `${where}：${S.comments.length} 則`) : tx(`None on ${where} yet`, `${where} 尚無留言`)}</span>${nNew && sum ? `<span><b class="am">${tx(`${nNew} new since the summary`, `${nNew} 則為摘要後新增`)}</b></span>` : ''}`;
+  const comments = `<section><div class="sec"><h2>${foldBtn('comments', tx('Comments', '留言'))}</h2><span class="meta cb-meta">${count}</span></div><div class="card vcard" id="c-comments"${shut('comments') ? ' hidden' : ''}>${cms ? `<ul class="cms">${cms}</ul>` : `<p class="cnone">${tx('No comment yet. Say what is wrong, missing or already done: the next summary is written with it in view.', '尚無留言。寫下哪裡不對、缺了什麼或已完成的事：下一版摘要撰寫時會參考。')}</p>`}
+    <form class="cform" id="cform"><h3>${tx('Add a comment', '新增留言')}</h3><div class="row"><label for="cby">${tx('Your name', '你的名字')}</label><input id="cby" type="text" maxlength="60" autocomplete="name" value="${cbEsc(draft.by)}"></div>
+    <label for="ctext">${tx('Comment', '留言')}</label><textarea id="ctext" maxlength="2000" required data-view="${cbEsc(vk)}" placeholder="${cbEsc(tx('What is wrong, missing or already done?', '哪裡不對、缺了什麼，或哪些已完成？'))}">${cbEsc(draft.text)}</textarea>
+    <div class="row"><button type="submit" class="solid">${tx('Post comment', '送出留言')}</button><span class="hint">${tx('Everyone who can open this page sees it. Comments are kept on the computer that serves these pages.', '所有能開啟此頁的人都看得到。留言保存在提供此頁面的電腦上。')}</span></div></form></div></section>`;
   $('list').innerHTML = top() + agentic + at + comments;
   if (draft.focus === 'ctext' || draft.focus === 'cby') { const el = $(draft.focus); el.focus(); if (draft.focus === 'ctext') el.setSelectionRange(...draft.sel); }
 }
@@ -653,6 +704,10 @@ $('list').addEventListener('click', async e => {
   if (ask) { ask.disabled = true;
     try { await sumPost('/summary/ask', { by: $('cby')?.value.trim() || signedAs() }); render(); toast(cbEsc(tx('Update asked: the next Claude or Codex session in this repo writes it.', '已要求更新：此專案的下一個 Claude 或 Codex 工作階段會撰寫。'))); }
     catch (err) { ask.disabled = false; alert(tx(`Not asked: ${err.message}`, `未送出：${err.message}`)); } return; }
+  const mk = e.target.closest('[data-mark]');
+  if (mk) { mk.disabled = true; const key = mk.dataset.key;
+    try { await sumPost('/summary/step', { key, mark: mk.dataset.mark, by: $('cby')?.value.trim() || signedAs() }); render(); document.querySelector(`[data-key="${key}"]`)?.focus(); }
+    catch (err) { mk.disabled = false; alert(tx(`Not saved: ${err.message}`, `未儲存：${err.message}`)); } return; }
   const del = e.target.closest('[data-del]');
   if (del) { del.disabled = true;
     try { const j = await sumPost('/summary/comment', { delete: del.dataset.del, token: cid() }), c = j.deleted; render();
@@ -683,7 +738,7 @@ function render() {
   if (!nPlat(VIEW.plat)) VIEW.plat = mine.length ? [...PLATS].sort((a, b) => nPlat(b) - nPlat(a))[0] : '';
   $('plats').innerHTML = (VIEW.plat ? '' : `<option value="" selected disabled hidden>${tx('No platform yet', '尚無平台')}</option>`) + PLATS.map(pl => `<option value="${pl}"${VIEW.plat === pl ? ' selected' : ''}${nPlat(pl) ? '' : ' disabled'}>${platName(pl)}</option>`).join('');
   const platted = mine.filter(x => x.p.platform === VIEW.plat), nAt = platted.filter(isAt).length;
-  $('tabs').innerHTML = [['next', tx('What\'s next', '下一步'), 0, tx('What is to be done next for the versions under way and for AT, summarised by an agent', '進行中版本與 AT 接下來要做的事，由 Agent 摘要')], ['runs', tx('Agentic runs', 'Agent 執行'), platted.length - nAt, tx('Tables tested by the agent, waiting for their conversion to AT', '由 Agent 測試、待轉成 AT 的表格')], ['at', tx('Regression (AT)', '回歸測試（AT）'), nAt, tx('Tables converted to automated tests', '已轉成自動化測試的表格')]]
+  $('tabs').innerHTML = [['next', tx('To do', '待辦事項'), 0, tx('Tasks to plan or do now for the versions under way and for AT, summarised by an agent', '進行中版本與 AT 現在該規劃或執行的工作，由 Agent 摘要')], ['runs', tx('Agentic runs', 'Agent 執行'), platted.length - nAt, tx('Tables tested by the agent, waiting for their conversion to AT', '由 Agent 測試、待轉成 AT 的表格')], ['at', tx('Regression (AT)', '回歸測試（AT）'), nAt, tx('Tables converted to automated tests', '已轉成自動化測試的表格')]]
     .map(([id, label, n, tip]) => `<button type="button" role="tab" id="tab-${id}" data-tab="${id}" aria-controls="list" aria-selected="${VIEW.tab === id}" tabindex="${VIEW.tab === id ? 0 : -1}" title="${cbEsc(tip)}">${label}</button>`).join('');
   $('list').setAttribute('aria-labelledby', `tab-${VIEW.tab}`);
   document.querySelector('.legend').hidden = VIEW.tab === 'next';
@@ -708,33 +763,37 @@ function render() {
   // GM, by date, then any later version with a table that the roadmap does not date
   const upcoming = [...new Set([...rels.filter(r => r.platform === VIEW.plat && r.gm >= today).sort((a, b) => a.gm.localeCompare(b.gm) || verKey(a.version).localeCompare(verKey(b.version))).map(r => r.version),
     ...vers.filter(v => stageOf(v) === 'later')])];
-  const nextN = v => +((v || '').match(/^next(\d+)$/)?.[1] ?? 0);
-  // a 「Next N GMs」 is offered only when it shows more than the one before it (user, 2026-12-02): All versions already
-  // holds the next GM and every version with a table, so 「Next GM」 never shows and a next version that already has a
-  // table adds nothing; Regression (AT) lists only converted tables, so it offers none. An old or linked choice that
-  // is no longer offered falls back to the largest one below it, else All versions.
-  const adds = n => VIEW.tab === 'runs' ? upcoming.slice(0, n).filter(v => !vers.includes(v)).length : 0;
-  const offered = upcoming.map((_, i) => i + 1).filter(n => adds(n) > adds(n - 1));
-  if (nextN(VIEW.ver)) VIEW.ver = (n => n ? `next${n}` : '')(offered.filter(n => n <= nextN(VIEW.ver)).at(-1));
-  else if (VIEW.ver && !vers.includes(VIEW.ver)) VIEW.ver = '';
-  const pick = nextN(VIEW.ver) ? upcoming.slice(0, nextN(VIEW.ver)) : null;
+  // The view on Agentic runs (user, 2026-12-07): by default the next GM, open, with the versions past their GM folded
+  // under it (and 「Not tested yet」); later versions only from the Version menu: 「Next 2 GMs」… add the next 2… roadmap
+  // versions (with their items, with no table yet too), 「All versions」 shows every one. ver='' is that default,
+  // 'nextN' the next N, 'all' every version. Regression (AT) lists only converted tables: it offers no 「Next N」 and
+  // its default is every version. Each product and platform is its own: only this platform's roadmap counts. An old or
+  // linked choice no longer offered falls back to the largest one below it, else the default.
+  const nextN = v => v === '' ? 1 : +((v || '').match(/^next(\d+)$/)?.[1] ?? 0);
+  const runs = VIEW.tab === 'runs' && upcoming.length > 0;
+  const offered = runs ? upcoming.map((_, i) => i + 1) : [];
+  if (VIEW.ver === 'next1' || (VIEW.ver === 'all' && !runs)) VIEW.ver = '';
+  if (/^next\d+$/.test(VIEW.ver)) VIEW.ver = (n => n > 1 ? `next${n}` : '')(offered.filter(n => n <= nextN(VIEW.ver)).at(-1) ?? 1);
+  else if (VIEW.ver && VIEW.ver !== 'all' && !vers.includes(VIEW.ver)) VIEW.ver = '';
+  const pick = runs && nextN(VIEW.ver) ? upcoming.slice(0, nextN(VIEW.ver)) : null;
   const vName = v => v === 'none' ? tx('Not tested yet', '尚未測試') : v;
   const opt = (v, label, n) => `<option value="${cbEsc(v)}"${VIEW.ver === v ? ' selected' : ''}>${cbEsc(label)}${n == null ? '' : ` (${n})`}</option>`, nVer = v => tabbed.filter(x => vOf(x) === v).length;
   $('fver').setAttribute('aria-label', tx('Versions shown', '顯示的版本'));
-  // (the next N add versions to the list rather than filter it, so they carry no count)
-  const nextOpts = offered.map(n => opt(`next${n}`, tx(`Next ${n} GMs`, `接下來 ${n} 個 GM`))).join('');
-  $('fver').innerHTML = opt('', tx('All versions', '全部版本'))
-    + (nextOpts ? `<optgroup label="${cbEsc(tx('Upcoming GMs', '即將到來的 GM'))}">${nextOpts}</optgroup>` : '')
+  // (the next N choose roadmap versions, some with no table yet, so they carry no count)
+  const nextOpts = offered.map(n => n === 1 ? opt('', tx('Next GM', '下一個 GM')) : opt(`next${n}`, tx(`Next ${n} GMs`, `接下來 ${n} 個 GM`))).join('');
+  $('fver').innerHTML = (nextOpts ? `<optgroup label="${cbEsc(tx('Upcoming GMs', '即將到來的 GM'))}">${nextOpts}</optgroup>` : '')
+    + opt(runs ? 'all' : '', tx('All versions', '全部版本'))
     + `<optgroup label="${cbEsc(tx('One version', '單一版本'))}">${vers.map(v => opt(v, vName(v), nVer(v))).join('')}</optgroup>`;
   $('q').placeholder = tx('Search features…', '搜尋功能…'); $('q').setAttribute('aria-label', tx('Search features', '搜尋功能'));
   const lgi = (c, en, zh) => `<span><i class="${c}" aria-hidden="true"></i>${tx(en, zh)}</span>`;
   $('lg').innerHTML = `<span>${tx('Bar under each feature:', '功能下方長條：')}</span>${lgi('p', 'Pass', '通過')}${lgi('f', 'Fail', '失敗')}${lgi('b', 'Blocked', '受阻')}${VIEW.tab === 'at' ? lgi('s', 'Skipped', '略過') : lgi('n', 'Not run', '尚未執行')}`;
   $('sort').setAttribute('aria-label', tx('Sort features', '功能排序'));
   $('sort').innerHTML = SORTS.map(([id, en, zh]) => `<option value="${id}"${id === SORT ? ' selected' : ''}>${tx(`Sort: ${en}`, `排序：${zh}`)}</option>`).join('');
-  document.querySelector('.bar').hidden = !platted.length;
+  document.querySelector('.bar').hidden = !platted.length; $('q').hidden = false; $('sort').hidden = false;
   const s = seen();
   const q = $('q').value.trim().toLowerCase();
-  const shown = tabbed.filter(x => (!VIEW.ver || pick || vOf(x) === VIEW.ver) && (!q || `${x.f.title} ${x.f.id}`.toLowerCase().includes(q))).sort((a, b) => order(a.f, b.f));
+  const one = VIEW.ver && VIEW.ver !== 'all' && !pick ? VIEW.ver : '';
+  const shown = tabbed.filter(x => (!one || vOf(x) === one) && (!q || `${x.f.title} ${x.f.id}`.toLowerCase().includes(q))).sort((a, b) => order(a.f, b.f));
   // per version: how many of its cases have been run on a device, of the cases created (user, 2026-11-26): the approved
   // tables' rows without MUI, and those of them with a Pass, Fail or Blocked result from any run (lib/boards.ts ranCases). Every table of the version counts, whatever the tab or the search shows.
   NEWEST = platted.map(x => x.p.ran).filter(Boolean).sort((a, b) => verKey(a).localeCompare(verKey(b))).at(-1) ?? '';
@@ -753,16 +812,16 @@ function render() {
   // the next version's roadmap items that no table's release.json covers (a search matches their titles too)
   const covered = new Set(platted.flatMap(x => x.p.items ?? []).map(t => t.trim().toLowerCase()));
   const itemsOf = v => (v === next || pick?.includes(v)) && VIEW.tab === 'runs' ? (relOf(v)?.items ?? []).filter(it => !covered.has(it.title.trim().toLowerCase()) && (!q || it.title.toLowerCase().includes(q))) : [];
-  // shown: every version, the one chosen, or every version plus the next N GMs on top (user, 2026-12-02: added to the
-  // view, never replacing it; on Agentic runs also those with no table yet)
-  const showVers = pick ? [...new Set([...vers, ...(VIEW.tab === 'runs' ? pick : [])])].sort(byVer) : vers.filter(v => !VIEW.ver || v === VIEW.ver);
+  // shown: the next N GMs (the default: the next one) with the versions past their GM and 「Not tested yet」 under
+  // them, every version, or the one chosen; a search looks in every version, whatever the menu shows
+  const showVers = pick ? [...new Set([...pick, ...vers.filter(v => q || stageOf(v) === 'past' || v === 'none')])].sort(byVer) : vers.filter(v => !one || v === one);
   // folded unless it is the next GM (user, 2026-12-02), the one version chosen, or holds a search's matches; a version
   // opened or folded from its heading stays so in this browser; with no dated next GM the first version is open
   // On Regression (AT) the version that GM'd last opens instead (user, 2026-12-03): the next GM's tables reach AT only
   // once it has GM'd and they are converted; with no version past its GM, the first one
   const gmOf = v => relOf(v)?.gm ?? '', justGm = vers.filter(v => stageOf(v) === 'past').sort((a, b) => gmOf(b).localeCompare(gmOf(a)) || verKey(b).localeCompare(verKey(a)))[0] ?? '';
-  const isOpenStage = v => VIEW.tab === 'at' ? v === justGm : stageOf(v) === 'next';
-  const openByDefault = (v, i) => isOpenStage(v) || (!!VIEW.ver && !pick) || !!q || (VIEW.tab === 'at' ? !justGm && i === 0 : !next && i === 0);
+  const isOpenStage = v => VIEW.tab === 'at' ? v === justGm : stageOf(v) === 'next' || !!pick?.includes(v);
+  const openByDefault = (v, i) => isOpenStage(v) || !!one || !!q || (VIEW.tab === 'at' ? !justGm && i === 0 : !next && i === 0);
   const groups = showVers.map((v, i) => { const key = `${VIEW.prod}/${VIEW.plat}/${v}`, list = shown.filter(x => vOf(x) === v), items = itemsOf(v);
     return { key, title: `${prodName} ${vName(v)}`, list, items, gm: gmHtml(v), gauge: casesHtml(v), stage: VIEW.tab === 'at' && v === justGm ? 'just' : stageOf(v), folded: FOLD[key] ?? !openByDefault(v, i) }; })
     .filter(g => g.list.length || g.items.length || ((g.stage === 'next' || pick) && !q));
@@ -808,6 +867,11 @@ function autoAt(groups) {
 $('list').addEventListener('click', e => { const b = e.target.closest('[data-fold]'); if (!b) return;
   FOLD[b.dataset.fold] = b.getAttribute('aria-expanded') === 'true'; try { localStorage.setItem('spec-agent-v2-fold', JSON.stringify(FOLD)); } catch (x) {}
   render(); document.querySelector(`[data-fold="${CSS.escape(b.dataset.fold)}"]`)?.focus(); });
+// the name in the top bar: back to where the Dashboard starts (To do, no version filter or search), keeping the
+// product and platform; its own history entry, so Back returns to the tab left
+$('brand').onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault();
+  if (VIEW.tab !== 'next') history.pushState(null, '', location.href);
+  VIEW.tab = 'next'; VIEW.ver = ''; $('q').value = ''; keep(); render(); scrollTo(0, 0); $('tab-next')?.focus(); };
 $('tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) { VIEW.tab = b.dataset.tab; keep(); render(); } };
 // the tabs move with the arrow keys, Home and End (the tab pattern): the new tab is chosen and keeps the focus
 $('tabs').onkeydown = e => {

@@ -6,6 +6,8 @@ from the skill, this file wins. The section names say which reference each part 
 
 ## Analysis (`analysis.md`, `analysis-variants.md`, `analysis-controls.md`)
 
+- **Jira projects by platform (user, 2026-12-08).** `PDRIOS-…` tickets are iOS and change only the iOS table;
+  `PDRA-…` tickets are Android and change only the Android table (`reading-the-spec.md` › *Jira ticket as the spec*).
 - **Tier and quota setup (verdict rule 5).** Switch the app tier through Launcher › Pink › ☰ › [0] IAP › Status
   (Follow account / Free / Pro / Pro+), verify it in Mine, and restore the previous value after the tier group; no
   purchase or extra account is needed. Daily chat limits are server-configured (the spec agent v1's MX source gives
@@ -105,6 +107,12 @@ The spec agent v1's cases as an input (REQ-008, REQ-011) and the one Design sour
   region): never tap the consume or purchase rows. Fault rows stay Blocked `--as observability` until fault switches
   ship (planned for a later build, user 2026-10-28; recheck each new build and update this paragraph); failure cases
   otherwise need real failures (network loss). The tier comes from the signed-in account.
+- **Android tier (user, 2026-12-08).** At each segment start read the tier in Mine. When the table's rows run on Pro
+  and Mine shows Free (the test subscription lapsed), buy the Pro test subscription from the app's own subscription
+  page before the next Pro row (never the Launcher's 「QA: purchase SKU test」 row), only on a Google Play sheet showing a
+  test purchase (`preferences.md` › *Test purchases in the app*); then check Mine shows Pro, screenshot it and record
+  the tier in the checkpoint. A sheet with a real payment method, or a password prompt, stops for the user. Free rows
+  that need the Free tier are run before the purchase or on another account named in the table's `fixtures.md`.
 - **Builds.** From the TR's OneDrive folder (`CL_Deluxe.<build>_<SR>_R9.zip`, APK + `Cyberlink.MD5`), installed
   with `adb install -r`.
 - **Server: Stage vs Production (user, 2026-10-28).** An empty `testserver.config` in `/sdcard/cyberlink/PDR/` means

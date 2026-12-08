@@ -108,7 +108,7 @@ flowchart LR
 | Term | Meaning |
 | --- | --- |
 | **Feature ID** | `<product>/<feature>`, both kebab-case (`pdr/ai-mini-drama` = PowerDirector's AI Mini Drama). Every script takes the full ID. |
-| **Platform** | `ios`, `android`, `pc` or `mac`. Each feature × platform has its own table, reviewed separately. iOS + Android (and PC + Mac) are made as a pair by default and read the same spec state. |
+| **Platform** | `ios`, `android`, `pc` or `mac`. Each feature × platform has its own table, reviewed separately, and is its own feature (2026-12-08): a spec, Jira ticket, comment, ruling or answer for one platform changes only that platform's table. A new feature with no platform named gets both tables of its pair (iOS + Android, or PC + Mac); the second may start from the first's rows, and after that they go their own ways. |
 | **Spec set** | The files received together, kept in `specs/<date>/` with names, sizes and SHA-256 in `spec-set.json`. |
 | **Board** | One titled frame group in the spec (Main flow, Error Handling, a dated update board), listed in `boards.json`. |
 | **Requirement** | One testable statement from the spec, `R-001`, with its source tag (`[PM:<board>]`, `[DS:<board>]`, `[MX:<board>]`, an arrow, a ledger entry, a build note). |
@@ -444,7 +444,7 @@ of the repo.
 | --- | --- |
 | See what the repo can do | `/capabilities` |
 | Make a new table | "Make the test cases for AI Mini Drama from these spec files" (attach files, a Figma link or a Jira ticket link) |
-| Make a table from a Jira ticket | "Run spec agent v2 on <ticket link>" (the ticket's PM and Design links, text and attachments are the spec) |
+| Make a table from a Jira ticket | "Run spec agent v2 on <ticket link>" (the ticket's PM and Design links, text, attachments and comments are the spec, for its project's platform only) |
 | Read a Kanban ticket | "Look at PDRA-700" or paste its link (summary, scope, status, Figma links; read-only) |
 | Update for a new spec | "Here's the newest PM spec" (attach it) |
 | Reuse an approved table | Give the same spec files; the agent names the approved version and asks |
@@ -452,6 +452,7 @@ of the repo.
 | Answer open questions | "Q-12: use the newer one" (answers become ledger entries and row changes) |
 | Run a table | "Run the AI Mini Drama Android table on the phone, phase by phase" |
 | Continue a run | "Continue the run" (resumes from the last checkpoint) |
+| Recheck the open questions | "Do a run to check the open questions for …" (only the rows of the questions a run left not reached) |
 | Draft and file eBugs | "Draft the eBugs for P23", then sign off on the review page and "file them" |
 | Verify bugs and write a QR | `/qa-report <TR>` |
 | Convert a table to AT | "Convert Video Enhance Android to AT, P1" |
@@ -469,7 +470,9 @@ Before any work on a feature, the agent reads its product's profile (`node scrip
 2. **Read the spec.**
    - **Jira ticket** (a ticket link is enough): read on the `atlassian` server; `jira-ticket.ts` takes the PM and
      Design links from its fields (「Figma PM Spec」, 「Figma Design Final」) or its `SPEC:` / `Guideline:` lines, and its
-     text and attachments become spec files beside the Figma reads.
+     text, attachments and comments become spec files beside the Figma reads. Comments hold PM and RD rulings and are
+     read again on every update (2026-12-07). A ticket is for its project's platform (the product's profile maps each
+     key, e.g. `PDRIOS-…` = iOS) and changes only that table (2026-12-08).
    - **Figma** (a link is the spec; no PDF export needed): the Design file's screens, dialogs, controls and arrows are
      read one board group per call (`scripts/figma/inventory.js` → `inventory.ts`), cut into review sheets
      (`inventory-sheets.ts`), and fixed in `inventory-overrides.json`. `figma-check.ts` finds changed boards by
@@ -502,6 +505,10 @@ Before any work on a feature, the agent reads its product's profile (`node scrip
   design captures.
 - Everything stays in the run's folder: `results.csv`, `run-state.md`, `observations.md`, `report.md`, screenshots,
   logs and ledger reads. Only the newest run keeps its media on disk; older runs' media goes to the Trash.
+- **Rechecking open questions.** A question a run left *not reached* (`question-status.json`) can be rechecked on
+  its own: a small run folder with only the rows that observe it, the blocking step tried first (its gate), then each
+  question marked determined, to be filed or still not reached with what was narrowed. A question about a Figma page
+  that was never read is settled by reading that page, not on the phone.
 
 ### Filing eBugs
 
@@ -578,8 +585,10 @@ second start just prints the running server's address.
 **The Dashboard** (the first page):
 
 - Choose the **product**, then the **platform** (PC, Mac, Android, iOS; one with no table yet is dimmed).
-- Two tabs: **Agentic runs** (tested by the agent, waiting for AT conversion) and **Regression (AT)** (converted, with
-  their Jenkins results).
+- Three tabs: **To do** (an agent's summary, per product and platform, of the tasks to plan or do now for
+  the versions under way and for AT, with readers' comments; it opens on the next GM), **Agentic runs** (tested by the
+  agent, waiting for AT conversion) and **Regression (AT)** (converted, with their Jenkins results). Each product and
+  platform is its own: no versions, results or answers are taken from another platform.
 - Features are grouped by the **app version** the Kanban roadmap puts them in, newest first, then 「Not tested yet」.
   Only the next GM is open; the Version menu adds the next GMs. The roadmap is re-read every few hours, or now with
   `node scripts/roadmap.ts all fetch` (`--dry-run` to preview).
@@ -708,28 +717,32 @@ Using `library/pdr/ai-mini-drama/` (`<p>` is a platform folder: `ios/`, `android
 
 ## Features in this repository
 
-As of 2026-12-03 (case counts of the approved tables). `node scripts/status.ts` and the Dashboard always show the
+As of 2026-12-07 (case counts of the approved tables). `node scripts/status.ts` and the Dashboard always show the
 current list.
 
 **PowerDirector (`pdr`)**
 
 | Feature | iOS | Android |
 | --- | --- | --- |
-| `ai-mini-drama` | v19 · 462 | v14 · 532 |
-| `aigc-watermark` | v8 · 331 | v9 · 360 |
-| `christmas-new-year-sale` | | v3 · 203 |
-| `cinematic-reel-recommendation` | v4 · 68 | v5 · 99 |
-| `recent-task-model-info` | v6 · 151 | v6 · 155 |
-| `video-enhance` | v12 · 259 | v16 · 273 |
+| `ai-mini-drama` | v20 · 462 | v15 · 532 |
+| `aigc-watermark` | v8 · 331 | v10 · 360 |
+| `christmas-new-year-sale` | v1 · 211 | v3 · 203 |
+| `cinematic-reel-recommendation` | v4 · 68 | v6 · 99 |
+| `recent-task-model-info` | v6 · 151 | v7 · 155 |
+| `reel-creator-ai-transition` | v1 · 120 | v1 · 135 |
+| `reel-creator-opus` | v1 · 124 | v1 · 139 |
+| `video-enhance` | v13 · 259 | v17 · 273 |
 
 **PhotoDirector (`phd`)**
 
 | Feature | iOS | Android |
 | --- | --- | --- |
 | `ai-background` | v5 · 49 | v5 · 59 |
+| `ai-creative-studio-inspiration` | | v1 · 26 |
 | `ai-hair-color-custom` | | v5 · 87 |
-| `ai-replace-ref-image-ux` | | v1 · 10 |
-| `batch-editing` | v3 · 125 | v10 · 177 |
+| `ai-replace-ref-image-ux` | | v2 · 10 |
+| `batch-editing` | v3 · 125 | v15 · 176 |
+| `batch-editing-phase2` | | v2 · 100 |
 | `creative-reel` | | v4 · 150 |
 | `cutout` | | v2 · 51 |
 | `feature-room-no-title` | | v1 · 11 |
@@ -738,7 +751,8 @@ current list.
 | `i2v-reuse` | v2 · 47 | v3 · 50 |
 | `my-ai-artwork-category-list` | | v4 · 32 |
 | `scrollable-collage` | v3 · 151 | v3 · 164 |
-| `swipe-collage` | | v5 · 187 |
+| `swipe-collage` | | v6 · 194 |
+| `swipe-collage-custom` | | v3 · 79 |
 | `xmas-ny-sale` | | v1 · 61 |
 
 ## Skills
@@ -752,7 +766,7 @@ current list.
 | `figma` | Full Design Figma data (source) and the design check against the app (conformance) |
 | `at-conversion` | A finished Android table → AT checklist in the team's sheet format and pytest code |
 | `domain-knowledge` | Facts no spec states, filed at CyberLink, product or feature scope |
-| `whats-next` | Refreshes the Dashboard's 「What's next」 summary after every completed run, Save, filing or AT conversion |
+| `whats-next` | Refreshes the Dashboard's 「To do」 summary after every completed run, Save, filing or AT conversion |
 | `capabilities` | `/capabilities`: what the repo can do, what each capability needs, and whether this computer is ready |
 
 Each skill's `SKILL.md` holds its workflow; details sit in `references/` and are read only when a task needs them,
@@ -799,7 +813,7 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | `inventory.ts`, `inventory-sheets.ts`, `inventory-overrides.ts` | Merge the inventory, cut review sheets, merge review fixes |
 | `controls.ts <feature> <platform>` | `control-trace.json`: every control group and the rows that press it |
 | `figma-check.ts <feature>` | Which boards changed since the last read (one small call per file) |
-| `jira-ticket.ts <KEY>[,<KEY>…] [--out <dir>]` | A Jira ticket's spec links by role (PM, Design, MX), its text as a spec file and its attachments, copied from the `getJiraIssue` reply |
+| `jira-ticket.ts <KEY>[,<KEY>…] [--out <dir>]` | A Jira ticket's spec links by role (PM, Design, MX), its text and every comment (oldest first) as a spec file, and its attachments, copied from the `getJiraIssue` reply |
 | `figma-text.ts <feature>` | A changed board's words against the spec notes |
 | `figma-cut.ts` | Cuts a board out of larger Figma screenshots |
 | `board-lint.ts <feature>` | Coverage-page marks checked against each board's screenshot |
@@ -840,7 +854,7 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | `pages.ts [--lan] [--passcode <code>] [--idle <min>]` | The Dashboard and every table's tabs on one address |
 | `plan-page.ts`, `results-page.ts`, `coverage-page.ts`, `design-page.ts` | Single pages, built or served alone |
 | `roadmap.ts <product\|all> fetch \| show` | Reads the Kanban roadmap into `releases.json` and each `release.json` |
-| `summary.ts due \| <product> <platform> facts \| save <draft.json> --by <agent> \| show` | The Dashboard's 「What's next」 summaries: which need writing, today's facts for the agent, and saving its draft |
+| `summary.ts due \| <product> <platform> facts \| save <draft.json> --by <agent> \| show` | The Dashboard's 「To do」 summaries: which need writing, today's facts for the agent, and saving its draft |
 | `knowledge.ts <feature> …` | Merged domain knowledge, validation, inbox |
 | `page-lint.ts` | Holds pages to the shared components and HTML rules |
 | `skill-lint.ts`, `sync-skills.ts` | Keep skills product-neutral; copy them to `.codex/skills/` |

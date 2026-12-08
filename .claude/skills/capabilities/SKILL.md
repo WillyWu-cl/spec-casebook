@@ -37,6 +37,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 | Tables and analysis | Compare the spec agent v2 with another tool's cases (on request only) | `spec-agent-v2` | `table` |
 | Runs on a phone | Run a table on an Android phone, phase by phase, with logs, credits and screenshots per case | `spec-agent-v2` (run) | `run-android` |
 | Runs on a phone | Run a table on the QA iPhone | `spec-agent-v2` (run) | `run-ios` |
+| Runs on a phone | Recheck the open questions a run left not reached (only their rows; a Figma reading question is read in Figma) | `spec-agent-v2` (run) | `run-android` / `run-ios` |
 | Runs on a phone | MUI phase: translations and truncation per language | `spec-agent-v2` (MUI) | `mui` |
 | Bugs, verifies and reports | Draft eBugs from a run's failures and show them on a review page | `ebug-draft-generator` | `ebugs` |
 | Bugs, verifies and reports | Dedupe, format-check and file the reviewed eBugs on a TR | `ebug-tr-filer` | `ebugs` |
@@ -44,7 +45,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 | Design, Figma, AT and pages | Design check: does the app match the Design, screen by screen | `figma` (conformance) | `design` |
 | Design, Figma, AT and pages | Full Design Figma data (geometry, styling, text, variables, arrows) | `figma` (source) | `figma-data` |
 | Design, Figma, AT and pages | Convert a finished table to an AT checklist (team sheet format) and pytest code | `at-conversion` | `at` |
-| Design, Figma, AT and pages | Refresh the Dashboard's 「What's next」 summary (done by itself after every completed run) | `whats-next` | `whats-next` |
+| Design, Figma, AT and pages | Refresh the Dashboard's 「To do」 summary (done by itself after every completed run) | `whats-next` | `whats-next` |
 | Design, Figma, AT and pages | Dashboard and pages: Cases, Progress, Results, Coverage, Design, AT, Settings | `node scripts/pages.ts` | `dashboard` |
 
 ## What each one needs
@@ -52,14 +53,16 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 **Spec → table** (`spec-agent-v2`)
 - Bring: the spec files (PM, Design, MX PDFs), the Figma links (a Kanban item: `SPEC:` is PM, `Guideline:` Design) or
   the Jira ticket link; the product and feature name; the platforms if not both (iOS + Android, or PC + Mac for
-  desktop specs); for an MUI section, the implemented languages and the translation sheet.
+  desktop specs); for an MUI section, the implemented languages and the translation sheet. Each platform is its own
+  feature: an update, ticket or ruling given for one platform changes only that platform's table.
 - Access: Figma sign-ins on the two Figma MCP servers (Design account and PM account, the agent walks you through them
   once); without them the analysis runs PDF-only and catches up later. A Jira ticket link is read on the `atlassian`
   server (your own sign-in, README › Setup 5b), else paste its text. Reading a new PDF set needs a Mac.
 - Stays yours: reviewing the draft on the Cases page and pressing Save; answers to open questions.
 - Makes: `library/<product>/<feature>/<platform>/cases.csv` (the approved table) and its Chinese reading copy.
 - Say: "Make the Android and iOS test cases for <feature> from these spec files." or "Run spec agent v2 on
-  <Jira ticket link>" (the ticket's PM and Design links are used).
+  <Jira ticket link>" (the ticket's PM and Design links, text, attachments and comments are used, for the platform
+  of the ticket's project).
 
 **Run on a phone** (`spec-agent-v2`, run)
 - Bring: which table and platform; the build under test or its TR (the build is downloaded from the TR's folder
@@ -71,7 +74,9 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
   seat size (Settings page) is asked once for usage estimates.
 - Stays yours: sign-ins that need a password, anything the run marks BLOCKER.
 - Makes: a run folder with `results.csv`, screenshots, logs and a report; the Progress and Results pages.
-- Say: "Run the <feature> Android table on the phone."
+- Say: "Run the <feature> Android table on the phone." To recheck only what a run left open: "Do a run to check the
+  open questions for <feature>." (the rows of the not-reached questions; the step that blocked them is tried first,
+  and a question still blocked stays not reached with what was narrowed).
 
 **MUI phase** (`spec-agent-v2`, MUI)
 - Bring: the languages implemented and the translation sheet (else the run lists doubtful translations for you).
@@ -115,14 +120,14 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 - Stays yours: confirming the checklist (Confirm AT) and any export into the AT repo.
 - Say: "Convert the <feature> Android table to AT, P1."
 
-**What's next** (`whats-next`)
+**To do** (`whats-next`)
 - Bring: nothing. Access: none. It runs by itself at the end of every completed run and after a Save, a filing or an
   AT conversion; the page's 「Ask for an update」 leaves a request the next session picks up.
 - Say: "Refresh the dashboard summary."
 
 **Pages** (`node scripts/pages.ts`)
-- The Dashboard opens on 「What's next」: per product and platform, an agent's summary of what is to be done next for
-  the versions under way and for AT, with comments from any reader.
+- The Dashboard opens on 「To do」: per product and platform, an agent's summary of the tasks to plan or do now
+  for the versions under way and for AT, with comments from any reader.
 - The Dashboard lists every product, platform and table; each table has Cases, Progress, Results, Coverage and Design
   tabs, and its AT pages once converted. Refreshing eBug or AT figures needs the eCL token or AT credentials.
 - Say: "Open the dashboard."
