@@ -1,0 +1,210 @@
+2026-12-07T08:36:38.074Z restart 42201JEKB02229
+2026-12-07T08:36:47.131Z logcat start
+2026-12-07T08:36:47.514Z build 
+2026-12-07T08:36:56.506Z case TC-003
+2026-12-07T08:36:56.675Z lbl Mine
+2026-12-07T08:36:57.475Z tapif Later
+2026-12-07T08:36:58.521Z texts TC-003-mine-before
+2026-12-07T08:37:04.392Z lbl Home
+2026-12-07T08:37:05.083Z lbl AI Enhance
+2026-12-07T08:37:06.009Z wait 2
+2026-12-07T08:37:08.243Z tapif Allow all
+2026-12-07T08:37:08.953Z id btnCollapse
+2026-12-07T08:37:10.616Z wait 1
+2026-12-07T08:37:11.908Z els 
+2026-12-07T08:37:16.065Z lbl 00AIEnhance_RC
+2026-12-07T08:37:16.877Z wait 1
+2026-12-07T08:37:18.141Z els photoItem
+2026-12-07T08:37:18.629Z shot album-rc
+2026-12-07T08:37:24.387Z tap 150 650
+2026-12-07T08:37:24.945Z wait 2
+2026-12-07T08:37:27.206Z tapif Got it
+2026-12-07T08:37:27.653Z lbl Advanced
+2026-12-07T08:37:28.578Z wait 1
+2026-12-07T08:37:29.852Z lbl Anime
+2026-12-07T08:37:31.285Z wait 1
+2026-12-07T08:37:32.536Z texts TC-003-A-before
+2026-12-07T08:37:37.747Z lbl Enhance
+2026-12-07T08:37:39.163Z wait 3
+2026-12-07T08:37:42.430Z shot TC-003-A-waiting
+2026-12-07T08:37:43.602Z waitfor Enhanced|failed|Failed|error|Error|Try again|Retry --timeout 180
+2026-12-07T08:38:14.858Z texts TC-003-A-result
+2026-12-07T08:38:26.283Z id closeBtn
+2026-12-07T08:38:27.050Z wait 1
+2026-12-07T08:38:28.346Z texts 
+2026-12-07T08:38:32.064Z back 
+2026-12-07T08:38:32.981Z wait 1
+2026-12-07T08:38:34.214Z tapif Leave
+2026-12-07T08:38:34.634Z tapif Discard
+2026-12-07T08:38:35.078Z tapif Yes
+2026-12-07T08:38:35.534Z back 
+2026-12-07T08:38:36.461Z wait 1
+2026-12-07T08:38:37.713Z texts 
+2026-12-07T08:38:42.178Z lbl AI Enhance
+2026-12-07T08:38:42.811Z wait 2
+2026-12-07T08:38:45.077Z els textTitle\|photoItem
+2026-12-07T08:38:45.505Z texts 
+2026-12-07T08:38:49.764Z els photoItem
+2026-12-07T08:38:50.268Z tap 540 650
+2026-12-07T08:38:50.809Z wait 2
+2026-12-07T08:38:53.072Z tapif Got it
+2026-12-07T08:38:53.541Z lbl Advanced
+2026-12-07T08:38:54.474Z wait 1
+2026-12-07T08:38:55.722Z lbl Anime
+2026-12-07T08:38:56.487Z wait 1
+2026-12-07T08:38:57.737Z texts TC-003-B-before
+2026-12-07T08:39:05.547Z lbl Enhance
+2026-12-07T08:39:06.888Z wait 3
+2026-12-07T08:39:10.152Z shot TC-003-B-waiting
+2026-12-07T08:39:11.616Z waitfor Enhanced|failed|Failed|error|Error|Try again|Retry --timeout 180
+2026-12-07T08:39:42.563Z texts TC-003-B-result
+2026-12-07T08:39:44.401Z wait 8
+2026-12-07T08:39:52.659Z texts 
+2026-12-07T08:40:02.202Z id closeBtn
+2026-12-07T08:40:02.886Z wait 1
+2026-12-07T08:40:04.138Z back 
+2026-12-07T08:40:05.090Z wait 1
+2026-12-07T08:40:06.360Z back 
+2026-12-07T08:40:07.222Z wait 1
+2026-12-07T08:40:08.464Z lbl AI Enhance
+2026-12-07T08:40:09.028Z wait 2
+2026-12-07T08:40:11.308Z texts 
+2026-12-07T08:40:11.738Z tap 886 650
+2026-12-07T08:40:12.301Z wait 2
+2026-12-07T08:40:14.569Z tapif Got it
+2026-12-07T08:40:15.012Z lbl Advanced
+2026-12-07T08:40:15.946Z wait 1
+2026-12-07T08:40:17.202Z lbl Anime
+2026-12-07T08:40:17.939Z wait 1
+2026-12-07T08:40:19.182Z texts TC-003-C-before
+2026-12-07T08:40:28.886Z lbl Enhance
+2026-12-07T08:40:30.175Z wait 3
+2026-12-07T08:40:33.407Z shot TC-003-C-waiting
+2026-12-07T08:40:34.674Z waitfor Enhanced|failed|Failed|error|Error|Try again|Retry --timeout 180
+2026-12-07T08:41:09.674Z texts TC-003-C-result
+2026-12-07T08:41:11.426Z wait 8
+2026-12-07T08:41:19.696Z texts 
+2026-12-07T08:41:26.955Z id closeBtn
+2026-12-07T08:41:27.583Z wait 1
+2026-12-07T08:41:28.835Z back 
+2026-12-07T08:41:29.786Z wait 1
+2026-12-07T08:41:31.041Z back 
+2026-12-07T08:41:31.914Z wait 1
+2026-12-07T08:41:33.172Z lbl AI Enhance
+2026-12-07T08:41:33.786Z wait 2
+2026-12-07T08:41:36.065Z els photoItem
+2026-12-07T08:41:36.546Z shot album-rc-2
+2026-12-07T08:41:44.591Z tap 194 684
+2026-12-07T08:41:45.185Z wait 2
+2026-12-07T08:41:47.445Z tapif Got it
+2026-12-07T08:41:47.882Z lbl Advanced
+2026-12-07T08:41:48.870Z wait 1
+2026-12-07T08:41:50.113Z lbl Anime
+2026-12-07T08:41:51.406Z wait 1
+2026-12-07T08:41:52.628Z texts TC-003-D-before
+2026-12-07T08:41:54.346Z lbl Enhance
+2026-12-07T08:41:55.651Z wait 3
+2026-12-07T08:41:58.894Z shot TC-003-D-waiting
+2026-12-07T08:42:00.001Z waitfor Enhanced|failed|Failed|error|Error|Try again|Retry --timeout 180
+2026-12-07T08:42:32.754Z texts TC-003-D-result
+2026-12-07T08:42:34.835Z wait 10
+2026-12-07T08:42:45.092Z texts 
+2026-12-07T08:42:53.374Z id closeBtn
+2026-12-07T08:42:54.061Z wait 1
+2026-12-07T08:42:55.309Z back 
+2026-12-07T08:42:56.242Z wait 1
+2026-12-07T08:42:57.499Z back 
+2026-12-07T08:42:58.404Z wait 1
+2026-12-07T08:42:59.641Z lbl Mine
+2026-12-07T08:43:00.371Z wait 2
+2026-12-07T08:43:02.635Z texts TC-003-mine-after
+2026-12-07T08:43:04.487Z id paid_user_buy_credit_btn
+2026-12-07T08:43:05.089Z wait 3
+2026-12-07T08:43:08.329Z lbl Detail
+2026-12-07T08:43:10.287Z wait 3
+2026-12-07T08:43:13.512Z texts TC-003-ledger
+2026-12-07T08:43:24.505Z back 
+2026-12-07T08:43:24.803Z wait 1
+2026-12-07T08:43:26.036Z back 
+2026-12-07T08:43:26.626Z wait 1
+2026-12-07T08:43:27.872Z lbl Home
+2026-12-07T08:43:28.605Z lbl AI Enhance
+2026-12-07T08:43:29.520Z wait 2
+2026-12-07T08:43:31.780Z texts 
+2026-12-07T08:43:32.234Z tap 194 684
+2026-12-07T08:43:32.799Z wait 2
+2026-12-07T08:43:35.043Z tapif Got it
+2026-12-07T08:43:35.502Z lbl Advanced
+2026-12-07T08:43:36.444Z wait 1
+2026-12-07T08:43:37.683Z lbl General
+2026-12-07T08:43:38.350Z wait 1
+2026-12-07T08:43:39.603Z texts TC-003-E-before
+2026-12-07T08:43:41.155Z lbl Enhance
+2026-12-07T08:43:42.405Z wait 3
+2026-12-07T08:43:45.665Z waitfor Enhanced|failed|Failed|error|Error|Try again|Retry --timeout 180
+2026-12-07T08:44:20.646Z texts TC-003-E-result
+2026-12-07T08:44:22.212Z wait 10
+2026-12-07T08:44:32.451Z texts 
+2026-12-07T08:44:39.140Z shot TC-003-E-result-shown
+2026-12-07T08:44:40.594Z id closeBtn
+2026-12-07T08:44:41.199Z wait 1
+2026-12-07T08:44:42.453Z back 
+2026-12-07T08:44:43.371Z wait 1
+2026-12-07T08:44:44.632Z back 
+2026-12-07T08:44:45.510Z wait 1
+2026-12-07T08:44:46.769Z lbl Mine
+2026-12-07T08:44:47.456Z wait 2
+2026-12-07T08:44:49.690Z texts TC-003-mine-final
+2026-12-07T08:44:51.415Z id paid_user_buy_credit_btn
+2026-12-07T08:44:52.001Z wait 3
+2026-12-07T08:44:55.272Z texts 
+2026-12-07T08:44:56.114Z lbl Detail
+2026-12-07T08:44:58.185Z wait 3
+2026-12-07T08:45:01.433Z texts TC-003-ledger-final
+2026-12-07T08:45:07.429Z back 
+2026-12-07T08:45:07.731Z back 
+2026-12-07T08:45:08.680Z lbl Home
+2026-12-07T08:45:09.446Z case -
+2026-12-07T08:45:12.845Z pull-logs RC-a
+2026-12-07T08:45:33.356Z run-log set TC-003 Fail
+2026-12-07T08:45:43.717Z logcat stop
+2026-12-07T08:45:43.879Z stop 
+2026-12-07T08:36:59.096Z file screenshots\TC-003-mine-before.txt
+2026-12-07T08:37:00.247Z file screenshots\TC-003-mine-before.png
+2026-12-07T08:37:19.491Z file screenshots\album-rc.png
+2026-12-07T08:37:32.977Z file screenshots\TC-003-A-before.txt
+2026-12-07T08:37:33.934Z file screenshots\TC-003-A-before.png
+2026-12-07T08:37:43.415Z file screenshots\TC-003-A-waiting.png
+2026-12-07T08:38:15.261Z file screenshots\TC-003-A-result.txt
+2026-12-07T08:38:16.434Z file screenshots\TC-003-A-result.png
+2026-12-07T08:38:58.119Z file screenshots\TC-003-B-before.txt
+2026-12-07T08:38:59.553Z file screenshots\TC-003-B-before.png
+2026-12-07T08:39:11.406Z file screenshots\TC-003-B-waiting.png
+2026-12-07T08:39:42.899Z file screenshots\TC-003-B-result.txt
+2026-12-07T08:39:44.207Z file screenshots\TC-003-B-result.png
+2026-12-07T08:40:19.777Z file screenshots\TC-003-C-before.txt
+2026-12-07T08:40:20.886Z file screenshots\TC-003-C-before.png
+2026-12-07T08:40:34.495Z file screenshots\TC-003-C-waiting.png
+2026-12-07T08:41:10.013Z file screenshots\TC-003-C-result.txt
+2026-12-07T08:41:11.204Z file screenshots\TC-003-C-result.png
+2026-12-07T08:41:37.432Z file screenshots\album-rc-2.png
+2026-12-07T08:41:52.973Z file screenshots\TC-003-D-before.txt
+2026-12-07T08:41:54.125Z file screenshots\TC-003-D-before.png
+2026-12-07T08:41:59.800Z file screenshots\TC-003-D-waiting.png
+2026-12-07T08:42:33.105Z file screenshots\TC-003-D-result.txt
+2026-12-07T08:42:34.646Z file screenshots\TC-003-D-result.png
+2026-12-07T08:43:03.057Z file screenshots\TC-003-mine-after.txt
+2026-12-07T08:43:04.164Z file screenshots\TC-003-mine-after.png
+2026-12-07T08:43:14.547Z file screenshots\TC-003-ledger.txt
+2026-12-07T08:43:15.091Z file screenshots\TC-003-ledger.png
+2026-12-07T08:43:39.835Z file screenshots\TC-003-E-before.txt
+2026-12-07T08:43:40.921Z file screenshots\TC-003-E-before.png
+2026-12-07T08:44:20.990Z file screenshots\TC-003-E-result.txt
+2026-12-07T08:44:21.987Z file screenshots\TC-003-E-result.png
+2026-12-07T08:44:40.354Z file screenshots\TC-003-E-result-shown.png
+2026-12-07T08:44:50.100Z file screenshots\TC-003-mine-final.txt
+2026-12-07T08:44:51.210Z file screenshots\TC-003-mine-final.png
+2026-12-07T08:45:02.506Z file screenshots\TC-003-ledger-final.txt
+2026-12-07T08:45:03.082Z file screenshots\TC-003-ledger-final.png
+2026-12-07T08:45:20.835Z file logs\RC-a-20261207-164512
+2026-12-07T08:45:43.717Z file logs\.live

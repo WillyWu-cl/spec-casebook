@@ -1,0 +1,9 @@
+# Observations — AI Enhance (Android) R1, 2026-12-07
+
+- O-1 (setup, before TC-001): right after the 100-credit test pack was bought on the Buy Credit page, the page still showed 「My Credits 0」; Mine showed 100 after leaving it. Evidence: screenshots/setup-credits-after-purchase.png. Not raised.
+- O-2 (TC-004): Advanced › Product on a PNG with a see-through background (00PHDa_Testing_Material/8.png, RGBA) returns the background solid black. Evidence: screenshots/TC-004-before.png, TC-004-result.png. The spec says nothing about transparency; not raised.
+- O-3 (TC-001 … TC-008): GenAI_Feature_Generate logs 「"from":"EditRoom"」 for every Advanced enhance although AI Enhance was opened from the Launcher's AI Enhance button (AIEnhancePanel logs mFromLauncherAIEnhanceButton = true; [setCurFrom] from = EditRoom). Tracking is not in this table; not raised.
+- O-4 (TC-010, TC-011): Standard General / Portrait finish in about 2.5–5 s under 「Creating Your AI Image」 with 「Waiting time: about 1 minute」 (13–18 s on 2026-12-01), no server request logged. Evidence: recordings/TC-010-standard.mp4, TC-011-standard.mp4. Not raised.
+- O-5 (TC-003): after the GPT Image 2.5 NSFW_ERROR the app runs the older CyberLink Advanced engine (AIEnhanceFallback; ledger actionId genimage_1_img_cyberlink_advanced, featureId PhotoEnhance) and charges it 6 after returning the GPT charge. Raised as ISS-AE-01; fallback path known from PHA262026P0173.
+- O-6 (tooling): an Advanced Anime GPT request for a harmless cartoon came back NSFW (2/2). Only one image was tried; other illustrations were not.
+- O-7 (tooling): album positions in the picker are not in the page source; photos for this run were copied into a temporary album DCIM/00AIEnhance_R1 (deleted and unindexed at the segment end, MediaStore shows none). One stray entry opened 00PHDa_Testing_Material/5.jpg in AI Enhance by a blind tap during TC-004 setup; closed with ✕, nothing generated.

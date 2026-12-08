@@ -1,0 +1,5 @@
+{
+  "Q-1": "Kanban 項目寫「all scenarios」都改用 GPT Image 2.5 sunburst，但 2026-12-01 實測時 Standard 分頁（General、Portrait）產生結果沒有發出 GPT 請求，也沒有扣點。Standard 是要維持非 GAI 引擎（路線圖 20.19.0），還是也要改用 GPT？假設：Standard 維持非 GAI 而且免費，只有 Advanced 改用 GPT。R-010；TC-010、TC-011。",
+  "Q-2": "規格沒有寫 GPT Image 2.5 的 Advanced 增強要扣幾點。假設：付費使用者每次扣 6 點，和 2026-12-01 實際扣的一樣。R-004；TC-001 至 TC-007、TC-009。",
+  "Q-3": "做完一次 Advanced 增強後，每個情境按鈕都停在「Enhanced」（不能按），要重新開啟 AI Enhance 才能對同一張照片換情境。這是預期行為嗎？假設：是預期行為，案例記錄實際狀態，由 PM 確認。R-020；TC-012、TC-013。"
+}

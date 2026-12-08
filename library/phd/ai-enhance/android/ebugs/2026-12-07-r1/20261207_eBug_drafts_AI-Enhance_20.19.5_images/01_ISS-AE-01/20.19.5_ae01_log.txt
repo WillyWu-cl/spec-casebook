@@ -1,0 +1,21 @@
+PhotoDirector Android 20.19.5 (90201950), Pixel 8a / Android 16, Test Server, Premium. AI Enhance, Advanced, Anime, cartoon illustration (repro 2026-12-07 16:23).
+2026-12-07 16:23:35.795 25700 26814 D a       : getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=46)
+2026-12-07 16:23:44.319 25700 25700 D AIEnhanceViewModel: [advancedActionId] scenario: ANIME, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst
+2026-12-07 16:23:46.538 25700 26014 D AIEnhanceViewModel: [advancedActionId] scenario: ANIME, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst
+2026-12-07 16:23:46.801 25700 26014 D a       : getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=46)
+2026-12-07 16:23:47.402 25700 26014 D AIEnhanceAdvancedActionUseCase: [applyEffect] payload: {"effect":"ImageToImageProcess","style_id":"Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst","batch_size":1,"params":{"mode":"anime","source_images":["<s3>"]}}
+2026-12-07 16:23:48.125 25700 26014 D a       : getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=40)
+2026-12-07 16:24:12.157 25700 25700 E AIEnhanceViewModel: [AdvancedEnhance] onError, error=NSFW_ERROR
+2026-12-07 16:24:12.160 25700 25700 I [PHD-A][Mixpanel]: AIEnhanceAdvanced_Generate_Status:{"subscription_plan":"paid","generate_status":"nsfw_failed"}
+2026-12-07 16:24:12.368 25700 26014 D AIEnhanceFallback: [applyFaceSmoothEffect] no face detected, skip.
+2026-12-07 16:24:15.534 25700 26014 D AIEnhanceViewModel: [applyAIRelightEffect] applyBackgroundRemoval done.
+2026-12-07 16:24:18.116 25700 26014 D AIEnhanceViewModel: [applyAIRelightEffect] applyAILighting done.
+2026-12-07 16:24:18.135 25700 26014 D AIEnhanceViewModel: [applyAIRelightEffect] relight params set.
+2026-12-07 16:24:18.189 25700 26014 D AIEnhanceViewModel: [applyAIRelightEffect] export done.
+2026-12-07 16:24:22.044 25700 26323 D a       : getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=40)
+2026-12-07 16:24:54.950 25700 26628 D a       : getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=40)
+
+Credit history (getCreditHistory, newest first, UTC):
+RecordItem(creditUsage=-6, featureId=PhotoEnhance, unit=1, actionId=genimage_1_img_cyberlink_advanced, category=consume, categoryWording=Consume, createTime=2026-12-07T08:24:18+00:00
+RecordItem(creditUsage=6, featureId=null, unit=null, actionId=null, category=returned, categoryWording=Returned, createTime=2026-12-07T08:24:10+00:00
+RecordItem(creditUsage=-6, featureId=PhotoEnhanceV2, unit=1, actionId=genimage_1_img_openai_gptimage2.5sunburst, category=consume, categoryWording=Consume, createTime=2026-12-07T08:23:46+00:00

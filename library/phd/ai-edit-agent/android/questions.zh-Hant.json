@@ -1,0 +1,5 @@
+{
+  "Q-1": "「Suggest me what to edit」（只回文字建議、沒有產圖）會扣點嗎？KP-150 寫的是產圖請求扣 6 點。假設：建議不扣點，只有真的產出圖片才扣。R-012；TC-002、TC-012、TC-013。",
+  "Q-2": "Kanban 項目把 image-to-image 改成「GPT Image 2.5 sunburst medium」，但目前還沒看過 Edit Agent 請求裡的模型 ID（2026-12-07 卡在 403）。logcat 應該顯示哪個 ID？假設：請求會帶 gpt-image-2.5-sunburst；執行時記下實際看到的 ID。R-009；TC-003、TC-005、TC-007、TC-012。",
+  "Q-3": "Free 使用者用 3 次免費對話之一產出的圖片會扣點嗎？假設：不扣點，只用掉一次免費對話。R-017；TC-018。"
+}

@@ -1,0 +1,127 @@
+﻿﻿編號,區塊,前置條件,操作步驟,預期結果,優先度,規格對應,備註,變更,變更原因
+TC-001,GPT Image 2.5 的 Advanced 情境,"1. PhotoDirector Android（受測版本）連 Test Server，「Set to subscriber」已開啟
+2. Mine 顯示「Hello VIP」
+3. 至少有 6 點，點之前先在 Mine 記下目前點數
+4. 整段測試都開著 logcat 記錄
+5. 從 Launcher 開啟 AI Enhance，放入一張一般生活照（有人物和背景）","1. 點「Advanced」分頁
+2. 點「General」
+3. 點增強按鈕","產生期間顯示等待畫面，完成後在 AI Enhance 裡開啟增強結果
+logcat：請求的 actionId 是「genimage_1_img_openai_gptimage2.5sunburst」
+logcat：payload 的 style_id 是「Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst」，mode 是「general」
+點數少 6 點，只扣一次
+結果保留主體（臉、頭髮、衣服、細節）而且更清晰，呈現 General 的風格",P1,"R-001, R-002, R-004, R-005, R-006",REQ-003（Q-2：6 點）。2026-12-01 在 Pixel 8a（20.19.5）實測：General 通過，38 秒；那次每個情境都用同一張人像，沒有用對應主體的照片判斷效果,新增,
+TC-002,GPT Image 2.5 的 Advanced 情境,"1. PhotoDirector Android（受測版本）連 Test Server，「Set to subscriber」已開啟
+2. Mine 顯示「Hello VIP」
+3. 至少有 6 點，點之前先在 Mine 記下目前點數
+4. 整段測試都開著 logcat 記錄
+5. 從 Launcher 開啟 AI Enhance，放入一張臉部特寫人像照（看得到臉、頭髮、飾品）","1. 點「Advanced」分頁
+2. 點「Portrait」
+3. 點增強按鈕","產生期間顯示等待畫面，完成後在 AI Enhance 裡開啟增強結果
+logcat：請求的 actionId 是「genimage_1_img_openai_gptimage2.5sunburst」
+logcat：payload 的 style_id 是「Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst」，mode 是「portrait」
+點數少 6 點，只扣一次
+結果保留主體（臉、頭髮、衣服、細節）而且更清晰，呈現 Portrait 的風格",P1,"R-001, R-002, R-004, R-005, R-006",REQ-003（Q-2：6 點）。2026-12-01 在 Pixel 8a（20.19.5）實測：Portrait 通過；那次每個情境都用同一張人像，沒有用對應主體的照片判斷效果,新增,
+TC-003,GPT Image 2.5 的 Advanced 情境,"1. PhotoDirector Android（受測版本）連 Test Server，「Set to subscriber」已開啟
+2. Mine 顯示「Hello VIP」
+3. 至少有 6 點，點之前先在 Mine 記下目前點數
+4. 整段測試都開著 logcat 記錄
+5. 從 Launcher 開啟 AI Enhance，放入一張動漫或插畫圖","1. 點「Advanced」分頁
+2. 點「Anime」
+3. 點增強按鈕","產生期間顯示等待畫面，完成後在 AI Enhance 裡開啟增強結果
+logcat：請求的 actionId 是「genimage_1_img_openai_gptimage2.5sunburst」
+logcat：payload 的 style_id 是「Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst」，mode 是「anime」
+點數少 6 點，只扣一次
+結果保留主體（臉、頭髮、衣服、細節）而且更清晰，呈現 Anime 的風格",P1,"R-001, R-002, R-004, R-005, R-006",REQ-003（Q-2：6 點）。2026-12-01 在 Pixel 8a（20.19.5）實測：Anime 通過；那次每個情境都用同一張人像，沒有用對應主體的照片判斷效果,新增,
+TC-004,GPT Image 2.5 的 Advanced 情境,"1. PhotoDirector Android（受測版本）連 Test Server，「Set to subscriber」已開啟
+2. Mine 顯示「Hello VIP」
+3. 至少有 6 點，點之前先在 Mine 記下目前點數
+4. 整段測試都開著 logcat 記錄
+5. 從 Launcher 開啟 AI Enhance，放入一張商品照（素色背景上一件物品）","1. 點「Advanced」分頁
+2. 點「Product」
+3. 點增強按鈕","產生期間顯示等待畫面，完成後在 AI Enhance 裡開啟增強結果
+logcat：請求的 actionId 是「genimage_1_img_openai_gptimage2.5sunburst」
+logcat：payload 的 style_id 是「Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst」，mode 是「product」
+點數少 6 點，只扣一次
+結果保留主體（臉、頭髮、衣服、細節）而且更清晰，呈現 Product 的風格",P1,"R-001, R-002, R-004, R-005, R-006",REQ-003（Q-2：6 點）。2026-12-01 在 Pixel 8a（20.19.5）實測：Product 通過；那次每個情境都用同一張人像，沒有用對應主體的照片判斷效果,新增,
+TC-005,GPT Image 2.5 的 Advanced 情境,"1. PhotoDirector Android（受測版本）連 Test Server，「Set to subscriber」已開啟
+2. Mine 顯示「Hello VIP」
+3. 至少有 6 點，點之前先在 Mine 記下目前點數
+4. 整段測試都開著 logcat 記錄
+5. 從 Launcher 開啟 AI Enhance，放入一張沒有人物的風景照","1. 點「Advanced」分頁
+2. 點「Scenery」
+3. 點增強按鈕","產生期間顯示等待畫面，完成後在 AI Enhance 裡開啟增強結果
+logcat：請求的 actionId 是「genimage_1_img_openai_gptimage2.5sunburst」
+logcat：payload 的 style_id 是「Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst」，mode 是「scene」
+點數少 6 點，只扣一次
+結果保留主體（臉、頭髮、衣服、細節）而且更清晰，呈現 Scenery 的風格",P1,"R-001, R-002, R-004, R-005, R-006",REQ-003（Q-2：6 點）。2026-12-01 在 Pixel 8a（20.19.5）實測：Scenery 通過；那次每個情境都用同一張人像，沒有用對應主體的照片判斷效果,新增,
+TC-006,GPT Image 2.5 的 Advanced 情境,"1. PhotoDirector Android（受測版本）連 Test Server，「Set to subscriber」已開啟
+2. Mine 顯示「Hello VIP」
+3. 至少有 6 點，點之前先在 Mine 記下目前點數
+4. 整段測試都開著 logcat 記錄
+5. 從 Launcher 開啟 AI Enhance，放入一張貓或狗的照片","1. 點「Advanced」分頁
+2. 點「Pets」
+3. 點增強按鈕","產生期間顯示等待畫面，完成後在 AI Enhance 裡開啟增強結果
+logcat：請求的 actionId 是「genimage_1_img_openai_gptimage2.5sunburst」
+logcat：payload 的 style_id 是「Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst」，mode 是「pets」
+點數少 6 點，只扣一次
+結果保留主體（臉、頭髮、衣服、細節）而且更清晰，呈現 Pets 的風格",P1,"R-001, R-002, R-004, R-005, R-006",REQ-003（Q-2：6 點）。2026-12-01 在 Pixel 8a（20.19.5）實測：Pets 通過；那次每個情境都用同一張人像，沒有用對應主體的照片判斷效果,新增,
+TC-007,GPT Image 2.5 的 Advanced 情境,"1. PhotoDirector Android（受測版本）連 Test Server，「Set to subscriber」已開啟
+2. Mine 顯示「Hello VIP」
+3. 至少有 6 點，點之前先在 Mine 記下目前點數
+4. 整段測試都開著 logcat 記錄
+5. 從 Launcher 開啟 AI Enhance，放入一張光線昏暗的演唱會或舞台照","1. 點「Advanced」分頁
+2. 點「Concert」
+3. 點增強按鈕","產生期間顯示等待畫面，完成後在 AI Enhance 裡開啟增強結果
+logcat：請求的 actionId 是「genimage_1_img_openai_gptimage2.5sunburst」
+logcat：payload 的 style_id 是「Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst」，mode 是「concerts」
+點數少 6 點，只扣一次
+結果保留主體（臉、頭髮、衣服、細節）而且更清晰，呈現 Concert 的風格",P1,"R-001, R-002, R-004, R-005, R-006",REQ-003（Q-2：6 點）。2026-12-01 在 Pixel 8a（20.19.5）實測：Concert 通過；那次每個情境都用同一張人像，沒有用對應主體的照片判斷效果,新增,
+TC-008,GPT Image 2.5 的 Advanced 情境,"1. PhotoDirector Android（受測版本）連 Test Server，「Set to subscriber」已開啟
+2. Mine 顯示「Hello VIP」
+3. 至少有 6 點，點之前先在 Mine 記下目前點數
+4. 整段測試都開著 logcat 記錄
+5. AI Enhance 已放入一張人像，選好「Advanced」›「General」",1. 快速連點增強按鈕三次,"只開始一次產生
+點數只扣一次 6 點
+logcat 只有一筆 actionId 為「genimage_1_img_openai_gptimage2.5sunburst」的請求",P2,R-007,KP-019,新增,
+TC-009,GPT Image 2.5 的 Advanced 情境,1. 這個帳號已做完 TC-001 到 TC-007,"1. 開啟 Mine
+2. 開啟點數餘額
+3. 開啟點數明細","TC-001 到 TC-007 的每次 Advanced 增強都列為 AI Enhance，各 6 點
+餘額等於 TC-001 前記下的點數，減去每次 Advanced 增強的 6 點",P2,"R-004, R-008",KP-017。2026-12-01 實測：7 次增強從 1545 點變 1503 點,新增,
+TC-014,GPT Image 2.5 的 Advanced 情境,"1. PhotoDirector Android（受測版本）連 Test Server，「Set to subscriber」已關閉
+2. Mine 顯示「Upgrade to Premium!」
+3. 先在 Mine 記下目前點數
+4. 整段測試都開著 logcat 記錄
+5. 從 Launcher 開啟 AI Enhance，放入一張人像","1. 點「Advanced」分頁
+2. 點「General」
+3. 點增強按鈕","不會執行 Advanced 增強
+改為引導升級 Premium（訂閱頁或提示）
+logcat：沒有 actionId 為「genimage_1_img_openai_gptimage2.5sunburst」的請求
+點數不變",P1,R-009,REQ-003（Q-1：Advanced 只限訂閱者）。這條做完要把「Set to subscriber」開回來,新增,
+TC-010,Standard 分頁,"1. PhotoDirector Android（受測版本）連 Test Server，「Set to subscriber」已開啟
+2. Mine 顯示「Hello VIP」
+3. 至少有 6 點，點之前先在 Mine 記下目前點數
+4. 整段測試都開著 logcat 記錄
+5. AI Enhance 已放入一張人像","1. 點「Standard」分頁
+2. 點「General」
+3. 點增強按鈕","先顯示「Creating Your AI Image」，然後開啟增強結果
+logcat：沒有 actionId 為「genimage_1_img_openai_gptimage2.5sunburst」的請求，也沒有 applyEffect
+點數不變",P2,R-010,REQ-003（Q-1：只有 Advanced 走 GPT）。2026-12-01 實測：Standard General 花 18 秒，0 點，沒有走 GPT,新增,
+TC-011,Standard 分頁,"1. PhotoDirector Android（受測版本）連 Test Server，「Set to subscriber」已開啟
+2. Mine 顯示「Hello VIP」
+3. 至少有 6 點，點之前先在 Mine 記下目前點數
+4. 整段測試都開著 logcat 記錄
+5. AI Enhance 已放入一張人像","1. 點「Standard」分頁
+2. 點「Portrait」
+3. 點增強按鈕","先顯示「Creating Your AI Image」，然後開啟增強結果
+logcat：沒有 actionId 為「genimage_1_img_openai_gptimage2.5sunburst」的請求，也沒有 applyEffect
+點數不變",P2,R-010,REQ-003（Q-1：只有 Advanced 走 GPT）。2026-12-01 實測：Standard Portrait 花 13 秒，0 點，沒有走 GPT,新增,
+TC-012,增強完成之後,1. 剛做完 TC-002：AI Enhance 裡開著 Advanced「Portrait」的結果,"1. 在「Advanced」分頁點「General」
+2. 點「Anime」
+3. 點「Standard」分頁","每個情境按鈕都顯示「Enhanced」，點了沒有反應
+沒有扣點",P2,R-020,REQ-003（Q-3：預期行為）,新增,
+TC-013,增強完成之後,1. 剛做完 TC-012,"1. 關閉 AI Enhance
+2. 用同一張照片再開啟 AI Enhance
+3. 點「Advanced」›「General」
+4. 點增強按鈕","情境按鈕又可以按了
+General 增強走 GPT Image 2.5（actionId「genimage_1_img_openai_gptimage2.5sunburst」，mode「general」）
+點數少 6 點",P2,"R-001, R-020",REQ-003（Q-3：預期行為）,新增,

@@ -1,0 +1,457 @@
+2026-12-07T08:03:01.988Z restart 42201JEKB02229
+2026-12-07T08:03:11.710Z logcat start
+2026-12-07T08:03:12.038Z build 
+2026-12-07T08:03:12.353Z texts 
+2026-12-07T08:03:15.834Z lbl Mine
+2026-12-07T08:03:18.465Z els 
+2026-12-07T08:03:21.478Z id bottom_button
+2026-12-07T08:03:23.789Z els 
+2026-12-07T08:03:34.374Z shot setup-mine-free-0credits.png
+2026-12-07T08:03:35.492Z lbl Home
+2026-12-07T08:03:37.438Z els 
+2026-12-07T08:03:40.807Z els 
+2026-12-07T08:03:47.020Z els 
+2026-12-07T08:03:50.774Z id btnSetting
+2026-12-07T08:03:53.568Z lbl About
+2026-12-07T08:03:55.427Z els 
+2026-12-07T08:04:01.613Z els 
+2026-12-07T08:04:08.656Z els 
+2026-12-07T08:04:09.118Z shot setup-debug-dialog.png
+2026-12-07T08:04:16.317Z els 
+2026-12-07T08:04:16.844Z shot setup-subscriber-on
+2026-12-07T08:04:21.178Z id confirmButton
+2026-12-07T08:04:23.111Z launch 
+2026-12-07T08:04:24.497Z waitfor AI Enhance|Mine|Later --timeout 40
+2026-12-07T08:04:27.990Z texts 
+2026-12-07T08:04:31.581Z lbl Mine
+2026-12-07T08:04:34.432Z tapif Later
+2026-12-07T08:04:36.018Z els 
+2026-12-07T08:04:36.700Z shot setup-mine-vip
+2026-12-07T08:04:44.947Z id paid_user_buy_credit_btn
+2026-12-07T08:04:48.691Z els 
+2026-12-07T08:04:53.167Z tap 540 1200
+2026-12-07T08:04:54.917Z els 
+2026-12-07T08:04:55.725Z els 
+2026-12-07T08:04:59.150Z id purchase_btn
+2026-12-07T08:05:05.639Z texts 
+2026-12-07T08:05:06.082Z shot setup-play-sheet
+2026-12-07T08:05:10.409Z lbl 1-tap buy
+2026-12-07T08:05:11.561Z waitfor Payment successful|successful|Not now|No thanks|remain_credit --timeout 40
+2026-12-07T08:05:56.161Z texts 
+2026-12-07T08:06:09.657Z texts 
+2026-12-07T08:06:12.930Z lbl Not now
+2026-12-07T08:06:16.589Z texts 
+2026-12-07T08:06:17.711Z shot setup-credits-after-purchase
+2026-12-07T08:06:26.877Z els 
+2026-12-07T08:06:27.514Z back 
+2026-12-07T08:06:29.904Z els 
+2026-12-07T08:06:35.090Z shot TC-001-mine-before-100
+2026-12-07T08:06:36.472Z case TC-001
+2026-12-07T08:06:36.648Z lbl Home
+2026-12-07T08:06:38.651Z lbl AI Enhance
+2026-12-07T08:06:42.301Z els 
+2026-12-07T08:06:45.233Z id permission_allow_all_button
+2026-12-07T08:06:47.837Z lbl Allow all
+2026-12-07T08:06:51.472Z els 
+2026-12-07T08:06:55.276Z shot gallery-1
+2026-12-07T08:07:50.386Z id btnCollapse
+2026-12-07T08:07:54.096Z texts 
+2026-12-07T08:07:57.821Z lbl 00PHDa_Testing_Material
+2026-12-07T08:08:00.896Z shot TC-001-picker
+2026-12-07T08:08:06.475Z tap 150 650
+2026-12-07T08:08:11.144Z els 
+2026-12-07T08:08:14.678Z id top_button
+2026-12-07T08:08:18.902Z els 
+2026-12-07T08:08:19.457Z shot TC-001-enhance-open
+2026-12-07T08:08:23.593Z lbl Advanced
+2026-12-07T08:08:25.298Z els 
+2026-12-07T08:08:30.641Z lbl General
+2026-12-07T08:08:31.870Z lbl Enhance
+2026-12-07T08:08:35.256Z shot TC-001-waiting
+2026-12-07T08:08:36.494Z texts 
+2026-12-07T08:08:36.971Z waitfor Enhanced|failed|Failed|error|Error|Try again|Retry --timeout 150
+2026-12-07T08:09:12.531Z shot TC-001-result
+2026-12-07T08:09:14.142Z els 
+2026-12-07T08:09:29.789Z run-log set TC-001 Pass
+2026-12-07T08:09:33.636Z case TC-002
+2026-12-07T08:09:33.815Z id closeBtn
+2026-12-07T08:09:36.619Z texts 
+2026-12-07T08:09:40.808Z back 
+2026-12-07T08:09:43.792Z texts 
+2026-12-07T08:09:48.717Z back 
+2026-12-07T08:09:51.647Z lbl AI Enhance
+2026-12-07T08:09:55.239Z texts 
+2026-12-07T08:09:55.733Z tap 194 1030
+2026-12-07T08:10:00.393Z tapif Got it
+2026-12-07T08:10:00.880Z lbl Advanced
+2026-12-07T08:10:01.800Z els 
+2026-12-07T08:10:02.697Z shot TC-002-before
+2026-12-07T08:10:10.493Z lbl Portrait
+2026-12-07T08:10:11.830Z els 
+2026-12-07T08:10:12.375Z lbl Enhance
+2026-12-07T08:10:15.788Z shot TC-002-waiting
+2026-12-07T08:10:16.782Z waitfor Enhanced|failed|Failed|error|Error|Try again|Retry --timeout 150
+2026-12-07T08:10:42.664Z shot TC-002-result
+2026-12-07T08:10:44.094Z els 
+2026-12-07T08:10:55.306Z run-log set TC-002 Pass
+2026-12-07T08:10:59.577Z case TC-012
+2026-12-07T08:10:59.743Z lbl General
+2026-12-07T08:11:01.448Z els 
+2026-12-07T08:11:01.992Z shot TC-012-general
+2026-12-07T08:11:03.262Z lbl Anime
+2026-12-07T08:11:04.976Z els 
+2026-12-07T08:11:05.547Z shot TC-012-anime
+2026-12-07T08:11:12.005Z tap 420 2028
+2026-12-07T08:11:15.696Z texts 
+2026-12-07T08:11:16.252Z lbl Standard
+2026-12-07T08:11:17.942Z els 
+2026-12-07T08:11:18.473Z shot TC-012-standard
+2026-12-07T08:11:28.193Z run-log set TC-012 Pass
+2026-12-07T08:11:32.448Z case TC-013
+2026-12-07T08:11:32.614Z id closeBtn
+2026-12-07T08:11:35.304Z shot TC-013-closed
+2026-12-07T08:11:36.534Z els 
+2026-12-07T08:11:41.223Z lbl AI Enhance
+2026-12-07T08:11:45.927Z tapif Got it
+2026-12-07T08:11:46.416Z lbl Advanced
+2026-12-07T08:11:48.348Z els 
+2026-12-07T08:11:48.892Z els 
+2026-12-07T08:11:49.476Z shot TC-013-reopened
+2026-12-07T08:11:55.845Z lbl General
+2026-12-07T08:11:56.997Z lbl Enhance
+2026-12-07T08:12:00.286Z shot TC-013-waiting
+2026-12-07T08:12:01.447Z waitfor Enhanced|failed|Failed|error|Error|Try again|Retry --timeout 150
+2026-12-07T08:12:27.710Z shot TC-013-result
+2026-12-07T08:12:28.985Z els 
+2026-12-07T08:12:36.834Z run-log set TC-013 Pass
+2026-12-07T08:12:45.177Z case TC-003
+2026-12-07T08:12:45.375Z do library/phd/ai-enhance/android/recipes/relaunch-from-launcher.steps
+2026-12-07T08:12:45.377Z id closeBtn
+2026-12-07T08:12:45.882Z back 
+2026-12-07T08:12:46.565Z back 
+2026-12-07T08:12:47.762Z lbl AI Enhance
+2026-12-07T08:12:50.760Z els 
+2026-12-07T08:12:54.390Z id btnCollapse
+2026-12-07T08:12:57.036Z scrollto Download
+2026-12-07T08:13:01.481Z texts 
+2026-12-07T08:13:04.877Z id btnCollapse
+2026-12-07T08:13:08.548Z els 
+2026-12-07T08:13:12.073Z id btnCollapse
+2026-12-07T08:13:15.771Z els 
+2026-12-07T08:13:19.844Z shot picker-albums
+2026-12-07T08:13:41.713Z back 
+2026-12-07T08:13:43.706Z texts 
+2026-12-07T08:13:44.268Z back 
+2026-12-07T08:13:45.602Z lbl AI Enhance
+2026-12-07T08:13:48.213Z id btnCollapse
+2026-12-07T08:13:51.899Z shot picker-albums2
+2026-12-07T08:14:00.508Z shot picker-r1
+2026-12-07T08:14:07.911Z els 
+2026-12-07T08:14:08.451Z do library/phd/ai-enhance/android/recipes/advanced-enhance.steps 150 650 Anime TC-0
+2026-12-07T08:14:08.453Z tap 150 650
+2026-12-07T08:14:08.838Z tapif Got it
+2026-12-07T08:14:10.238Z lbl Advanced
+2026-12-07T08:14:11.235Z lbl Anime
+2026-12-07T08:14:12.880Z shot TC-003-before
+2026-12-07T08:14:13.949Z lbl Enhance
+2026-12-07T08:14:14.998Z shot TC-003-waiting
+2026-12-07T08:14:15.816Z waitfor Enhanced|failed|Failed|error|Error|Try again|Retry --timeout 150
+2026-12-07T08:14:48.118Z shot TC-003-result
+2026-12-07T08:14:49.387Z els 
+2026-12-07T08:15:00.964Z run-log set TC-003 Pass
+2026-12-07T08:15:05.393Z case TC-004
+2026-12-07T08:15:05.558Z do library/phd/ai-enhance/android/recipes/relaunch-from-launcher.steps
+2026-12-07T08:15:05.560Z id closeBtn
+2026-12-07T08:15:06.053Z back 
+2026-12-07T08:15:06.743Z back 
+2026-12-07T08:15:07.951Z lbl AI Enhance
+2026-12-07T08:15:10.873Z id btnCollapse
+2026-12-07T08:15:14.549Z shot TC-004-albums
+2026-12-07T08:15:25.151Z back 
+2026-12-07T08:15:26.803Z lbl AI Enhance
+2026-12-07T08:15:29.501Z shot TC-004-picker
+2026-12-07T08:15:37.995Z do library/phd/ai-enhance/android/recipes/relaunch-from-launcher.steps
+2026-12-07T08:15:37.998Z id closeBtn
+2026-12-07T08:15:38.420Z back 
+2026-12-07T08:15:39.120Z back 
+2026-12-07T08:15:40.334Z lbl AI Enhance
+2026-12-07T08:15:43.263Z els 
+2026-12-07T08:15:48.252Z do library/phd/ai-enhance/android/recipes/advanced-enhance.steps 500 1376 Product T
+2026-12-07T08:15:48.254Z tap 500 1376
+2026-12-07T08:15:48.630Z tapif Got it
+2026-12-07T08:15:50.079Z lbl Advanced
+2026-12-07T08:15:50.968Z lbl Product
+2026-12-07T08:15:51.863Z shot TC-004-before
+2026-12-07T08:15:52.650Z lbl Enhance
+2026-12-07T08:15:53.665Z shot TC-004-waiting
+2026-12-07T08:15:54.318Z waitfor Enhanced|failed|Failed|error|Error|Try again|Retry --timeout 150
+2026-12-07T08:16:27.292Z shot TC-004-result
+2026-12-07T08:16:28.246Z els 
+2026-12-07T08:16:41.025Z run-log set TC-004 Pass
+2026-12-07T08:16:46.122Z case TC-005
+2026-12-07T08:16:46.306Z do library/phd/ai-enhance/android/recipes/relaunch-from-launcher.steps
+2026-12-07T08:16:46.308Z id closeBtn
+2026-12-07T08:16:46.816Z back 
+2026-12-07T08:16:47.554Z back 
+2026-12-07T08:16:48.746Z lbl AI Enhance
+2026-12-07T08:16:51.722Z id btnCollapse
+2026-12-07T08:16:55.370Z shot TC-005-albums
+2026-12-07T08:17:02.551Z shot TC-005-picker
+2026-12-07T08:17:08.948Z do library/phd/ai-enhance/android/recipes/advanced-enhance.steps 850 650 Scenery TC
+2026-12-07T08:17:08.952Z tap 850 650
+2026-12-07T08:17:09.261Z tapif Got it
+2026-12-07T08:17:10.753Z lbl Advanced
+2026-12-07T08:17:11.667Z lbl Scenery
+2026-12-07T08:17:12.591Z shot TC-005-before
+2026-12-07T08:17:13.708Z lbl Enhance
+2026-12-07T08:17:14.745Z shot TC-005-waiting
+2026-12-07T08:17:15.857Z waitfor Enhanced|failed|Failed|error|Error|Try again|Retry --timeout 150
+2026-12-07T08:18:11.838Z shot TC-005-result
+2026-12-07T08:18:13.028Z els 
+2026-12-07T08:18:19.888Z run-log set TC-005 Pass
+2026-12-07T08:18:24.890Z case TC-006
+2026-12-07T08:18:25.056Z do library/phd/ai-enhance/android/recipes/relaunch-from-launcher.steps
+2026-12-07T08:18:25.058Z id closeBtn
+2026-12-07T08:18:25.578Z back 
+2026-12-07T08:18:26.266Z back 
+2026-12-07T08:18:27.438Z lbl AI Enhance
+2026-12-07T08:18:30.416Z els 
+2026-12-07T08:18:30.888Z do library/phd/ai-enhance/android/recipes/advanced-enhance.steps 150 1000 Pets TC-0
+2026-12-07T08:18:30.891Z tap 150 1000
+2026-12-07T08:18:31.260Z tapif Got it
+2026-12-07T08:18:32.602Z lbl Advanced
+2026-12-07T08:18:33.584Z lbl Pets
+2026-12-07T08:18:35.161Z shot TC-006-before
+2026-12-07T08:18:36.323Z lbl Enhance
+2026-12-07T08:18:37.398Z shot TC-006-waiting
+2026-12-07T08:18:38.477Z waitfor Enhanced|failed|Failed|error|Error|Try again|Retry --timeout 150
+2026-12-07T08:19:15.557Z shot TC-006-result
+2026-12-07T08:19:17.282Z els 
+2026-12-07T08:19:26.852Z run-log set TC-006 Pass
+2026-12-07T08:19:27.010Z case TC-007
+2026-12-07T08:19:27.165Z do library/phd/ai-enhance/android/recipes/relaunch-from-launcher.steps
+2026-12-07T08:19:27.166Z id closeBtn
+2026-12-07T08:19:27.644Z back 
+2026-12-07T08:19:28.365Z back 
+2026-12-07T08:19:29.541Z lbl AI Enhance
+2026-12-07T08:19:32.465Z els 
+2026-12-07T08:19:32.917Z tap 500 1000
+2026-12-07T08:19:36.498Z tapif Got it
+2026-12-07T08:19:36.958Z lbl Advanced
+2026-12-07T08:19:37.830Z els 
+2026-12-07T08:19:43.800Z els 
+2026-12-07T08:19:49.109Z do lbl Concert ;; shot TC-007-before ;; lbl Enhance ;; shot TC-007-waiting ;; waitf
+2026-12-07T08:19:49.111Z lbl Concert
+2026-12-07T08:19:50.229Z shot TC-007-before
+2026-12-07T08:19:51.258Z lbl Enhance
+2026-12-07T08:19:51.718Z shot TC-007-waiting
+2026-12-07T08:19:52.567Z waitfor Enhanced|failed|Failed|error|Error|Try again|Retry --timeout 150
+2026-12-07T08:20:25.184Z shot TC-007-result
+2026-12-07T08:20:26.463Z els 
+2026-12-07T08:20:33.498Z run-log set TC-007 Pass
+2026-12-07T08:20:39.192Z case TC-008
+2026-12-07T08:20:39.354Z do library/phd/ai-enhance/android/recipes/relaunch-from-launcher.steps
+2026-12-07T08:20:39.356Z id closeBtn
+2026-12-07T08:20:39.714Z back 
+2026-12-07T08:20:40.488Z back 
+2026-12-07T08:20:41.668Z lbl AI Enhance
+2026-12-07T08:20:44.537Z shot TC-008-picker
+2026-12-07T08:20:50.781Z do tap 150 650 ;; ?tapif Got it ;; lbl Advanced ;; lbl General ;; shot TC-008-befor
+2026-12-07T08:20:50.783Z tap 150 650
+2026-12-07T08:20:51.111Z tapif Got it
+2026-12-07T08:20:52.529Z lbl Advanced
+2026-12-07T08:20:53.506Z lbl General
+2026-12-07T08:20:54.419Z shot TC-008-before
+2026-12-07T08:20:55.347Z burst 420 2028 3
+2026-12-07T08:20:55.855Z shot TC-008-waiting
+2026-12-07T08:20:56.740Z waitfor Enhanced|failed|Failed|error|Error|Try again|Retry --timeout 150
+2026-12-07T08:21:27.199Z shot TC-008-result
+2026-12-07T08:21:28.443Z els 
+2026-12-07T08:21:40.151Z run-log set TC-008 Pass
+2026-12-07T08:22:08.013Z case TC-009
+2026-12-07T08:22:08.185Z do id closeBtn ;; back ;; back ;; lbl Mine
+2026-12-07T08:22:08.187Z id closeBtn
+2026-12-07T08:22:08.673Z back 
+2026-12-07T08:22:09.414Z back 
+2026-12-07T08:22:10.589Z lbl Mine
+2026-12-07T08:22:13.582Z els 
+2026-12-07T08:22:14.162Z shot TC-009-mine
+2026-12-07T08:22:18.823Z id paid_user_credit_point_text
+2026-12-07T08:22:22.434Z els 
+2026-12-07T08:22:23.019Z shot TC-009-balance
+2026-12-07T08:22:24.318Z id go_detail_btn
+2026-12-07T08:22:24.792Z shot TC-009-detail
+2026-12-07T08:22:29.621Z id paid_user_credit_info_area
+2026-12-07T08:22:33.130Z els 
+2026-12-07T08:22:37.230Z id paid_user_buy_credit_btn
+2026-12-07T08:22:40.843Z els 
+2026-12-07T08:22:41.664Z shot TC-009-credit-page
+2026-12-07T08:22:42.569Z id go_detail_btn
+2026-12-07T08:22:46.277Z texts 
+2026-12-07T08:22:47.823Z shot TC-009-detail
+2026-12-07T08:22:58.979Z shot TC-009-detail-2
+2026-12-07T08:23:28.596Z ledger TC-009
+2026-12-07T08:23:28.750Z run-log set TC-009 Pass
+2026-12-07T08:23:34.669Z case TC-003
+2026-12-07T08:23:34.830Z do back ;; back ;; lbl Home ;; lbl AI Enhance
+2026-12-07T08:23:34.832Z back 
+2026-12-07T08:23:34.980Z back 
+2026-12-07T08:23:35.895Z lbl Home
+2026-12-07T08:23:36.635Z lbl AI Enhance
+2026-12-07T08:23:39.740Z els 
+2026-12-07T08:23:40.201Z do library/phd/ai-enhance/android/recipes/advanced-enhance.steps 850 650 Anime TC-0
+2026-12-07T08:23:40.203Z tap 850 650
+2026-12-07T08:23:40.550Z tapif Got it
+2026-12-07T08:23:41.960Z lbl Advanced
+2026-12-07T08:23:42.808Z lbl Anime
+2026-12-07T08:23:44.388Z shot TC-003-repro-before
+2026-12-07T08:23:45.527Z lbl Enhance
+2026-12-07T08:23:46.571Z shot TC-003-repro-waiting
+2026-12-07T08:23:47.471Z waitfor Enhanced|failed|Failed|error|Error|Try again|Retry --timeout 150
+2026-12-07T08:24:22.027Z shot TC-003-repro-result
+2026-12-07T08:24:23.337Z els 
+2026-12-07T08:24:49.071Z do id closeBtn ;; back ;; back ;; lbl Mine ;; id paid_user_buy_credit_btn ;; id go_
+2026-12-07T08:24:49.072Z id closeBtn
+2026-12-07T08:24:49.494Z back 
+2026-12-07T08:24:50.200Z back 
+2026-12-07T08:24:51.394Z lbl Mine
+2026-12-07T08:24:52.146Z id paid_user_buy_credit_btn
+2026-12-07T08:24:53.030Z id go_detail_btn
+2026-12-07T08:24:57.765Z id go_detail_btn
+2026-12-07T08:25:02.838Z shot TC-003-repro-ledger
+2026-12-07T08:25:19.101Z run-log set TC-003 Fail
+2026-12-07T08:25:25.441Z case TC-010
+2026-12-07T08:25:25.621Z do back ;; back ;; lbl Home ;; lbl AI Enhance
+2026-12-07T08:25:25.623Z back 
+2026-12-07T08:25:25.773Z back 
+2026-12-07T08:25:26.706Z lbl Home
+2026-12-07T08:25:27.435Z lbl AI Enhance
+2026-12-07T08:25:30.519Z do tap 150 650 ;; ?tapif Got it ;; lbl Standard ;; lbl General ;; shot TC-010-befor
+2026-12-07T08:25:30.521Z tap 150 650
+2026-12-07T08:25:30.843Z tapif Got it
+2026-12-07T08:25:32.213Z lbl Standard
+2026-12-07T08:25:33.656Z lbl General
+2026-12-07T08:25:33.924Z shot TC-010-before
+2026-12-07T08:25:34.987Z els 
+2026-12-07T08:25:35.488Z lbl Enhance
+2026-12-07T08:25:38.736Z shot TC-010-waiting
+2026-12-07T08:25:39.845Z texts 
+2026-12-07T08:25:40.270Z waitfor Enhanced|failed|Failed|error|Error|Try again|Retry --timeout 120
+2026-12-07T08:25:40.749Z shot TC-010-result
+2026-12-07T08:25:41.944Z els 
+2026-12-07T08:26:29.155Z case TC-011
+2026-12-07T08:26:29.314Z do library/phd/ai-enhance/android/recipes/relaunch-from-launcher.steps
+2026-12-07T08:26:29.315Z id closeBtn
+2026-12-07T08:26:29.735Z back 
+2026-12-07T08:26:30.408Z back 
+2026-12-07T08:26:31.583Z lbl AI Enhance
+2026-12-07T08:26:34.506Z do tap 150 650 ;; ?tapif Got it ;; lbl Standard ;; lbl Portrait ;; shot TC-011-befo
+2026-12-07T08:26:34.508Z tap 150 650
+2026-12-07T08:26:34.762Z tapif Got it
+2026-12-07T08:26:36.124Z lbl Standard
+2026-12-07T08:26:37.105Z lbl Portrait
+2026-12-07T08:26:37.876Z shot TC-011-before
+2026-12-07T08:26:39.061Z els 
+2026-12-07T08:26:39.515Z record start
+2026-12-07T08:26:40.500Z lbl Enhance
+2026-12-07T08:26:41.051Z waitfor Creating Your AI Image|Enhanced --timeout 60
+2026-12-07T08:26:41.835Z waitfor Enhanced --timeout 120
+2026-12-07T08:26:48.642Z record stop TC-011-standard
+2026-12-07T08:26:50.656Z shot TC-011-result
+2026-12-07T08:26:51.869Z els 
+2026-12-07T08:27:13.638Z run-log set TC-003 Fail
+2026-12-07T08:27:20.745Z case TC-010
+2026-12-07T08:27:20.905Z do library/phd/ai-enhance/android/recipes/relaunch-from-launcher.steps
+2026-12-07T08:27:20.906Z id closeBtn
+2026-12-07T08:27:21.354Z back 
+2026-12-07T08:27:22.040Z back 
+2026-12-07T08:27:23.215Z lbl AI Enhance
+2026-12-07T08:27:26.095Z do tap 150 650 ;; ?tapif Got it ;; lbl Standard ;; lbl General ;; shot TC-010-befor
+2026-12-07T08:27:26.097Z tap 150 650
+2026-12-07T08:27:26.470Z tapif Got it
+2026-12-07T08:27:27.853Z lbl Standard
+2026-12-07T08:27:29.265Z lbl General
+2026-12-07T08:27:30.187Z shot TC-010-before-2
+2026-12-07T08:27:31.261Z record start
+2026-12-07T08:27:32.171Z lbl Enhance
+2026-12-07T08:27:33.339Z waitfor Creating Your AI Image|Enhanced --timeout 60
+2026-12-07T08:27:33.701Z waitfor Enhanced --timeout 120
+2026-12-07T08:27:38.323Z record stop TC-010-standard
+2026-12-07T08:27:40.124Z shot TC-010-result-2
+2026-12-07T08:27:41.257Z els 
+2026-12-07T08:28:01.967Z run-log set TC-010 Pass
+2026-12-07T08:28:02.101Z run-log set TC-011 Pass
+2026-12-07T08:28:09.089Z do id closeBtn ;; back ;; back
+2026-12-07T08:28:09.091Z id closeBtn
+2026-12-07T08:28:09.449Z back 
+2026-12-07T08:28:10.137Z back 
+2026-12-07T08:28:11.467Z pull-logs R1-a
+2026-12-07T08:03:35.291Z file screenshots\setup-mine-free-0credits.png.png
+2026-12-07T08:04:09.776Z file screenshots\setup-debug-dialog.png.png
+2026-12-07T08:04:17.517Z file screenshots\setup-subscriber-on.png
+2026-12-07T08:04:37.957Z file screenshots\setup-mine-vip.png
+2026-12-07T08:05:06.896Z file screenshots\setup-play-sheet.png
+2026-12-07T08:05:52.941Z file screenshots\waitfor-timeout-20261207-160552.png
+2026-12-07T08:06:18.395Z file screenshots\setup-credits-after-purchase.png
+2026-12-07T08:06:36.268Z file screenshots\TC-001-mine-before-100.png
+2026-12-07T08:06:56.039Z file screenshots\gallery-1.png
+2026-12-07T08:08:01.938Z file screenshots\TC-001-picker.png
+2026-12-07T08:08:20.630Z file screenshots\TC-001-enhance-open.png
+2026-12-07T08:08:36.270Z file screenshots\TC-001-waiting.png
+2026-12-07T08:09:13.919Z file screenshots\TC-001-result.png
+2026-12-07T08:10:03.679Z file screenshots\TC-002-before.png
+2026-12-07T08:10:16.615Z file screenshots\TC-002-waiting.png
+2026-12-07T08:10:43.854Z file screenshots\TC-002-result.png
+2026-12-07T08:11:03.062Z file screenshots\TC-012-general.png
+2026-12-07T08:11:06.682Z file screenshots\TC-012-anime.png
+2026-12-07T08:11:19.428Z file screenshots\TC-012-standard.png
+2026-12-07T08:11:36.299Z file screenshots\TC-013-closed.png
+2026-12-07T08:11:50.494Z file screenshots\TC-013-reopened.png
+2026-12-07T08:12:01.221Z file screenshots\TC-013-waiting.png
+2026-12-07T08:12:28.787Z file screenshots\TC-013-result.png
+2026-12-07T08:13:20.711Z file screenshots\picker-albums.png
+2026-12-07T08:13:52.780Z file screenshots\picker-albums2.png
+2026-12-07T08:14:01.346Z file screenshots\picker-r1.png
+2026-12-07T08:14:13.951Z file screenshots\TC-003-before.png
+2026-12-07T08:14:15.808Z file screenshots\TC-003-waiting.png
+2026-12-07T08:14:49.213Z file screenshots\TC-003-result.png
+2026-12-07T08:15:15.322Z file screenshots\TC-004-albums.png
+2026-12-07T08:15:30.802Z file screenshots\TC-004-picker.png
+2026-12-07T08:15:52.642Z file screenshots\TC-004-before.png
+2026-12-07T08:15:54.318Z file screenshots\TC-004-waiting.png
+2026-12-07T08:16:28.069Z file screenshots\TC-004-result.png
+2026-12-07T08:16:56.195Z file screenshots\TC-005-albums.png
+2026-12-07T08:17:03.485Z file screenshots\TC-005-picker.png
+2026-12-07T08:17:13.706Z file screenshots\TC-005-before.png
+2026-12-07T08:17:15.855Z file screenshots\TC-005-waiting.png
+2026-12-07T08:18:12.851Z file screenshots\TC-005-result.png
+2026-12-07T08:18:36.321Z file screenshots\TC-006-before.png
+2026-12-07T08:18:38.472Z file screenshots\TC-006-waiting.png
+2026-12-07T08:19:17.110Z file screenshots\TC-006-result.png
+2026-12-07T08:19:51.263Z file screenshots\TC-007-before.png
+2026-12-07T08:19:52.570Z file screenshots\TC-007-waiting.png
+2026-12-07T08:20:26.298Z file screenshots\TC-007-result.png
+2026-12-07T08:20:45.441Z file screenshots\TC-008-picker.png
+2026-12-07T08:20:55.342Z file screenshots\TC-008-before.png
+2026-12-07T08:20:56.741Z file screenshots\TC-008-waiting.png
+2026-12-07T08:21:28.276Z file screenshots\TC-008-result.png
+2026-12-07T08:22:15.304Z file screenshots\TC-009-mine.png
+2026-12-07T08:22:24.121Z file screenshots\TC-009-balance.png
+2026-12-07T08:22:42.395Z file screenshots\TC-009-credit-page.png
+2026-12-07T08:22:48.519Z file screenshots\TC-009-detail.png
+2026-12-07T08:22:59.548Z file screenshots\TC-009-detail-2.png
+2026-12-07T08:23:45.526Z file screenshots\TC-003-repro-before.png
+2026-12-07T08:23:47.471Z file screenshots\TC-003-repro-waiting.png
+2026-12-07T08:24:23.141Z file screenshots\TC-003-repro-result.png
+2026-12-07T08:24:54.240Z file screenshots\do-fail-20261207-162453.png
+2026-12-07T08:25:03.352Z file screenshots\TC-003-repro-ledger.png
+2026-12-07T08:25:34.837Z file screenshots\TC-010-before.png
+2026-12-07T08:25:39.635Z file screenshots\TC-010-waiting.png
+2026-12-07T08:25:41.748Z file screenshots\TC-010-result.png
+2026-12-07T08:26:38.902Z file screenshots\TC-011-before.png
+2026-12-07T08:26:51.686Z file screenshots\TC-011-result.png
+2026-12-07T08:27:31.098Z file screenshots\TC-010-before-2.png
+2026-12-07T08:27:41.061Z file screenshots\TC-010-result-2.png
+2026-12-07T08:28:12.387Z file logs\.live
+2026-12-07T08:28:16.452Z file logs\R1-a-20261207-162811
+2026-12-07T08:32:04.652Z logcat stop

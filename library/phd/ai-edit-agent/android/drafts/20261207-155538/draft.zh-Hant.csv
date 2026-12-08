@@ -1,0 +1,99 @@
+﻿﻿編號,區塊,前置條件,操作步驟,預期結果,優先度,規格對應,備註,變更,變更原因
+TC-001,有照片的 Inspiration,"1. 在 Test Server 上使用受測版 PhotoDirector Android，「Set to subscriber」為開啟
+2. Mine 顯示「Hello VIP!」和點數餘額（不是「--」）
+3. 至少有 6 點，點之前先記下餘額
+4. 整個測試過程都開著 logcat
+5. 在 Edit room 開啟一張人像照","1. 點「Edit」分頁
+2. 點「AI Edit Agent」","AI Edit Agent 開啟，輸入框裡有這張照片
+第一個 chip 是「Need inspiration? I've got you!」
+後面接著三個 inspiration chip（內容會變，例如「Remove unwanted objects」、「Overjoyed Pet」）
+chip 下方出現「View all inspirations ›」
+所有 chip 和卡片都沒有「Most used」標籤",P1,"R-001, R-002, R-003, R-005",Board frame 2-2。2026-12-03 實測看到（S23，20.19.5）,新增,
+TC-002,有照片的 Inspiration,1. 緊接在 TC-001 之後,1. 點「Need inspiration? I've got you!」,"請求立刻送出：聊天室顯示照片為「Image 1」，以及訊息「Suggest me what to edit」
+AI Edit Agent 針對這張照片回覆編輯建議
+這次請求會用掉一次對話次數，但取得建議不會扣點數",P1,"R-005, R-012",REQ-003（Q-1：扣對話次數，不扣點）。2026-12-03 實測：立刻送出，接著顯示「Thinking...」,新增,
+TC-003,有照片的 Inspiration,1. 緊接在 TC-002 之後，建議已顯示,1. 點其中一個建議的編輯（或依回覆的要求送出）,"圖片產生期間，聊天室顯示「Thinking...」，輸入框顯示「Task in progress...」
+AI Edit Agent 回覆一張編輯後的圖片，效果符合 prompt 的要求
+點數餘額馬上減少 6，而且不會跳出扣點確認視窗（Q-4）
+logcat：這一輪以 outputs 結束（不是「final_state: block」），且圖片請求使用 GPT Image 2.5 sunburst（記下 id：Q-2）",P1,"R-006, R-007, R-008, R-009",Q-2、Q-4、KP-150。2026-12-07 實測：建議按鈕只會把文字填進輸入框，不會自己送出,新增,
+TC-004,有照片的 Inspiration,"1. 在 Test Server 上使用受測版 PhotoDirector Android，「Set to subscriber」為開啟
+2. Mine 顯示「Hello VIP!」和點數餘額（不是「--」）
+3. 至少有 6 點，點之前先記下餘額
+4. 整個測試過程都開著 logcat
+5. AI Edit Agent 已開啟，輸入框裡有一張人像照（同 TC-001）",1. 點第二個 chip（一個 inspiration，例如「Remove unwanted objects」）,"該 inspiration 的 prompt 填入輸入框，但還不會送出
+照片仍留在輸入框裡",P1,R-004,2026-12-07 實測看到：點 inspiration 會把它的 prompt 填入輸入框,新增,
+TC-005,有照片的 Inspiration,1. 緊接在 TC-004 之後,1. 點送出箭頭,"圖片產生期間，聊天室顯示「Thinking...」，輸入框顯示「Task in progress...」
+AI Edit Agent 回覆一張編輯後的圖片，效果符合 prompt 的要求
+點數餘額馬上減少 6，而且不會跳出扣點確認視窗（Q-4）
+logcat：這一輪以 outputs 結束（不是「final_state: block」），且圖片請求使用 GPT Image 2.5 sunburst（記下 id：Q-2）",P1,"R-006, R-007, R-008, R-009",Q-2、Q-4、KP-150。2026-12-07 在 S23（20.19.5）用「Try a rich jewel-tone look」實測：約 55 秒產出「Result 1」，但扣了 7 點，logcat 記到的模型是 nano-banana-2,新增,
+TC-006,有照片的 Inspiration,"1. 在 Test Server 上使用受測版 PhotoDirector Android，「Set to subscriber」為開啟
+2. Mine 顯示「Hello VIP!」和點數餘額（不是「--」）
+3. 至少有 6 點，點之前先記下餘額
+4. 整個測試過程都開著 logcat
+5. AI Edit Agent 已開啟，輸入框裡有一張人像照（同 TC-001）",1. 點「View all inspirations ›」,"「Inspirations」面板開啟，停在「Photo」分頁
+每張卡片都顯示前後對照圖和名稱（例如「Enhance the photo」、「Change to vintage film tone」、「Blur the background」）
+「Photo」旁邊有「Video」分頁
+所有卡片都沒有「Most used」標籤",P1,"R-003, R-010",2026-12-07 實測看到（S23，20.19.5）,新增,
+TC-007,有照片的 Inspiration,1. 緊接在 TC-006 之後,"1. 點「Change to vintage film tone」
+2. 點送出箭頭","步驟 1：面板關閉，輸入框裡有「Change the photo tones to a soft, moody film look. Give it a vintage and nostalgic vibe.」和照片
+步驟 2：圖片產生期間，聊天室顯示「Thinking...」，輸入框顯示「Task in progress...」
+步驟 2：AI Edit Agent 回覆一張編輯後的圖片，效果符合 prompt 的要求
+步驟 2：點數餘額馬上減少 6，而且不會跳出扣點確認視窗（Q-4）
+步驟 2：logcat：這一輪以 outputs 結束（不是「final_state: block」），且圖片請求使用 GPT Image 2.5 sunburst（記下 id：Q-2）",P1,"R-004, R-006, R-007, R-008, R-009, R-010",Q-2。2026-12-07 實測：步驟 1 符合預期；步驟 2 以「An Error Has Occurred」結束（403「Fail to verify uuid」：手機上的點數顯示為「--」），所以沒有判斷圖片。帳號修好後再測：圖片有產出，扣 7 點（1993 → 1986），logcat 記到的模型是 nano-banana-2,新增,
+TC-008,有照片的 Inspiration,"1. 在 Test Server 上使用受測版 PhotoDirector Android，「Set to subscriber」為開啟
+2. Mine 顯示「Hello VIP!」和點數餘額（不是「--」）
+3. 至少有 6 點，點之前先記下餘額
+4. 整個測試過程都開著 logcat
+5. AI Edit Agent 已開啟，輸入框裡有一張人像照（同 TC-001）",1. 點輸入框裡的燈泡按鈕,開啟的「Inspirations」面板，和從「View all inspirations ›」開啟的相同,P2,R-010,,新增,
+TC-009,從 Launcher 進入的 Inspiration（沒有照片）,"1. 在 Test Server 上使用受測版 PhotoDirector Android，「Set to subscriber」為開啟
+2. Mine 顯示「Hello VIP!」和點數餘額（不是「--」）
+3. 至少有 6 點，點之前先記下餘額
+4. 整個測試過程都開著 logcat
+5. PhotoDirector 停在 Launcher",1. 在 Launcher 點「AI Edit Agent」,"AI Edit Agent 開啟，輸入框是空的，顯示「Tell AI Edit Agent your requirements」
+第一個 chip 是「Import a photo. I'll suggest edits!」
+後面接著三個 inspiration chip 和「View all inspirations ›」",P1,"R-001, R-002",Board frame 2-1。2026-12-03 和 2026-12-07 實測看到,新增,
+TC-010,從 Launcher 進入的 Inspiration（沒有照片）,1. 緊接在 TC-009 之後,"1. 點「Import a photo. I'll suggest edits!」
+2. 在照片選取畫面點一張人像照
+3. 點「Next」","步驟 1：開啟照片選取畫面
+步驟 3：回到 AI Edit Agent，照片在輸入框裡
+步驟 3：輸入框裡已經有「Suggest me what to edit」，點送出箭頭之前不會送出任何東西",P1,R-002,PHA26V202P0008（prompt 沒有預先填入）：2026-12-07 仍是這樣（S23，20.19.5）。按「Next」後可能會跳出第一次才有的「Now Supports Prompt-Tagged Images!」提示：點 ✕ 關閉,新增,
+TC-011,從 Launcher 進入的 Inspiration（沒有照片）,1. 緊接在 TC-010 之後,1. 看輸入框上方的 chip,第一個 chip 現在顯示「Need inspiration? I've got you!」，和已匯入照片時一樣,P2,"R-001, R-002",PHA26V202P0009（chip 仍是「Import a photo…」）：2026-12-07 仍是這樣,新增,
+TC-012,從 Launcher 進入的 Inspiration（沒有照片）,1. 緊接在 TC-011 之後,"1. 點送出箭頭
+2. 點其中一個建議的編輯（或依回覆的要求送出）","步驟 1：聊天室顯示照片和「Suggest me what to edit」，AI Edit Agent 回覆編輯建議
+步驟 1：這次請求會用掉一次對話次數，但取得建議不會扣點數
+步驟 2：圖片產生期間，聊天室顯示「Thinking...」，輸入框顯示「Task in progress...」
+步驟 2：AI Edit Agent 回覆一張編輯後的圖片，效果符合 prompt 的要求
+步驟 2：點數餘額馬上減少 6，而且不會跳出扣點確認視窗（Q-4）
+步驟 2：logcat：這一輪以 outputs 結束（不是「final_state: block」），且圖片請求使用 GPT Image 2.5 sunburst（記下 id：Q-2）",P1,"R-002, R-006, R-007, R-008, R-009, R-012",REQ-003（Q-1）、Q-2、Q-4。2026-12-07 實測：「Suggest me what to edit」沒有扣點；回覆裡的建議按鈕只會把文字填進輸入框,新增,
+TC-013,結果與點數,1. 同一個帳號已做完 TC-003、TC-005、TC-007 和 TC-012,"1. 點上方的點數餘額
+2. 開啟點數明細","這些列產生的每張圖片都列在 AI Edit Agent 底下，各為 6 點（Q-4）
+建議請求（TC-002、TC-012 步驟 1）不會列出",P2,"R-008, R-011, R-012",KP-017、REQ-003（Q-1：只有產出圖片和影片才扣點）。2026-12-07 實測：明細列為「AI Edit Agent -7」,新增,
+TC-014,結果與點數,"1. 在 Test Server 上使用受測版 PhotoDirector Android，「Set to subscriber」為開啟
+2. Mine 顯示「Hello VIP!」和點數餘額（不是「--」）
+3. 至少有 6 點，點之前先記下餘額
+4. 整個測試過程都開著 logcat
+5. 輸入框裡有某個 inspiration 的 prompt 和一張照片（同 TC-004）",1. 快速連點送出箭頭三下,"只送出一次請求（聊天室只有一則訊息）
+點數餘額只減少一次 6",P2,R-013,KP-019,新增,
+TC-015,結果與點數,"1. 在 Test Server 上使用受測版 PhotoDirector Android，「Set to subscriber」為開啟
+2. Mine 顯示「Hello VIP!」和點數餘額（不是「--」）
+3. 至少有 6 點，點之前先記下餘額
+4. 整個測試過程都開著 logcat
+5. 輸入框裡有某個 inspiration 的 prompt 和一張照片（同 TC-004）","1. 點送出箭頭
+2. 畫面顯示「Thinking...」時，按 Home 鍵
+3. 等 1 分鐘
+4. 重新開啟 PhotoDirector","AI Edit Agent 在聊天室顯示完成的圖片（或是仍在處理，之後再顯示）
+沒有網路錯誤，也沒有被重複扣點",P2,R-014,KP-039、KP-118,新增,
+TC-016,結果與點數,1. 緊接在 TC-005 之後（聊天室已產生一張圖片）,1. 點上方的 History 按鈕,"My AI Artwork 開啟，停在 AI Edit Agent 分頁
+TC-005 產生的圖片在裡面",P2,R-015,KP-026、KP-024,新增,
+TC-017,免費使用者,"1. 在 Test Server 上使用受測版 PhotoDirector Android，「Set to subscriber」為關閉
+2. Mine 顯示「Upgrade to Premium!」
+3. 這次安裝後還沒開過 AI Edit Agent","1. 在 Launcher 點「AI Edit Agent」
+2. 點「Try now」","步驟 1：開啟「Your Free Trial is Ready!」，內容為「Explore the AI Edit Agent with 3 free chats. For detailed credit rules, tap the info icon ⓘ in the top right corner.」，並有「Try now」
+步驟 2：對話框關閉，回到 AI Edit Agent，第一個 chip 是「Import a photo. I'll suggest edits!」",P2,R-016,KP-150。2026-12-07 實測看到（S23，20.19.5）,新增,
+TC-018,免費使用者,"1. 緊接在 TC-017 之後，還剩免費對話次數
+2. 至少有 6 點，並先記下目前點數","1. 用「Import a photo. I'll suggest edits!」匯入一張人像照
+2. 點「View all inspirations ›」
+3. 點「Change to vintage film tone」
+4. 點送出箭頭","步驟 4：聊天室出現編輯後的圖片
+步驟 4：3 次免費對話用掉 1 次
+步驟 4：點數減少 6",P2,"R-016, R-017",REQ-003（Q-3：Free 使用者產圖也會扣點）、KP-150。這列做完後把「Set to subscriber」改回開啟,新增,

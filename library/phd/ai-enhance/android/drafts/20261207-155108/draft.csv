@@ -1,0 +1,127 @@
+﻿ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Advanced scenarios on GPT Image 2.5,"1. PhotoDirector Android (build under test) on the Test Server with 「Set to subscriber」 ON
+2. Mine shows 「Hello VIP」
+3. At least 6 credits, with the balance noted from Mine before the tap
+4. logcat running for the run
+5. AI Enhance opened from the Launcher with an everyday photo with a person and background","1. Tap the 「Advanced」 tab
+2. Tap 「General」
+3. Tap the enhance button","A waiting screen shows while the image is made, and the enhanced result opens in AI Enhance
+logcat: the request's actionId is 「genimage_1_img_openai_gptimage2.5sunburst」
+logcat: the payload's style_id is 「Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst」 with mode 「general」
+The credit balance drops by 6, charged once
+The result keeps the subject (faces, hair, clothes, details) and looks sharper, in the General style",P1,"R-001, R-002, R-004, R-005, R-006","REQ-003 (Q-2: 6 credits). Seen on 2026-12-01 (Pixel 8a, 20.19.5): General passed, 38 s; that run used one portrait for every scenario, so the subject matching this scenario was not judged",new,
+TC-002,Advanced scenarios on GPT Image 2.5,"1. PhotoDirector Android (build under test) on the Test Server with 「Set to subscriber」 ON
+2. Mine shows 「Hello VIP」
+3. At least 6 credits, with the balance noted from Mine before the tap
+4. logcat running for the run
+5. AI Enhance opened from the Launcher with a close-up portrait (face, hair, jewellery visible)","1. Tap the 「Advanced」 tab
+2. Tap 「Portrait」
+3. Tap the enhance button","A waiting screen shows while the image is made, and the enhanced result opens in AI Enhance
+logcat: the request's actionId is 「genimage_1_img_openai_gptimage2.5sunburst」
+logcat: the payload's style_id is 「Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst」 with mode 「portrait」
+The credit balance drops by 6, charged once
+The result keeps the subject (faces, hair, clothes, details) and looks sharper, in the Portrait style",P1,"R-001, R-002, R-004, R-005, R-006","REQ-003 (Q-2: 6 credits). Seen on 2026-12-01 (Pixel 8a, 20.19.5): Portrait passed; that run used one portrait for every scenario, so the subject matching this scenario was not judged",new,
+TC-003,Advanced scenarios on GPT Image 2.5,"1. PhotoDirector Android (build under test) on the Test Server with 「Set to subscriber」 ON
+2. Mine shows 「Hello VIP」
+3. At least 6 credits, with the balance noted from Mine before the tap
+4. logcat running for the run
+5. AI Enhance opened from the Launcher with an anime or illustration image","1. Tap the 「Advanced」 tab
+2. Tap 「Anime」
+3. Tap the enhance button","A waiting screen shows while the image is made, and the enhanced result opens in AI Enhance
+logcat: the request's actionId is 「genimage_1_img_openai_gptimage2.5sunburst」
+logcat: the payload's style_id is 「Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst」 with mode 「anime」
+The credit balance drops by 6, charged once
+The result keeps the subject (faces, hair, clothes, details) and looks sharper, in the Anime style",P1,"R-001, R-002, R-004, R-005, R-006","REQ-003 (Q-2: 6 credits). Seen on 2026-12-01 (Pixel 8a, 20.19.5): Anime passed; that run used one portrait for every scenario, so the subject matching this scenario was not judged",new,
+TC-004,Advanced scenarios on GPT Image 2.5,"1. PhotoDirector Android (build under test) on the Test Server with 「Set to subscriber」 ON
+2. Mine shows 「Hello VIP」
+3. At least 6 credits, with the balance noted from Mine before the tap
+4. logcat running for the run
+5. AI Enhance opened from the Launcher with a product photo (one object on a plain background)","1. Tap the 「Advanced」 tab
+2. Tap 「Product」
+3. Tap the enhance button","A waiting screen shows while the image is made, and the enhanced result opens in AI Enhance
+logcat: the request's actionId is 「genimage_1_img_openai_gptimage2.5sunburst」
+logcat: the payload's style_id is 「Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst」 with mode 「product」
+The credit balance drops by 6, charged once
+The result keeps the subject (faces, hair, clothes, details) and looks sharper, in the Product style",P1,"R-001, R-002, R-004, R-005, R-006","REQ-003 (Q-2: 6 credits). Seen on 2026-12-01 (Pixel 8a, 20.19.5): Product passed; that run used one portrait for every scenario, so the subject matching this scenario was not judged",new,
+TC-005,Advanced scenarios on GPT Image 2.5,"1. PhotoDirector Android (build under test) on the Test Server with 「Set to subscriber」 ON
+2. Mine shows 「Hello VIP」
+3. At least 6 credits, with the balance noted from Mine before the tap
+4. logcat running for the run
+5. AI Enhance opened from the Launcher with a landscape photo with no people","1. Tap the 「Advanced」 tab
+2. Tap 「Scenery」
+3. Tap the enhance button","A waiting screen shows while the image is made, and the enhanced result opens in AI Enhance
+logcat: the request's actionId is 「genimage_1_img_openai_gptimage2.5sunburst」
+logcat: the payload's style_id is 「Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst」 with mode 「scene」
+The credit balance drops by 6, charged once
+The result keeps the subject (faces, hair, clothes, details) and looks sharper, in the Scenery style",P1,"R-001, R-002, R-004, R-005, R-006","REQ-003 (Q-2: 6 credits). Seen on 2026-12-01 (Pixel 8a, 20.19.5): Scenery passed; that run used one portrait for every scenario, so the subject matching this scenario was not judged",new,
+TC-006,Advanced scenarios on GPT Image 2.5,"1. PhotoDirector Android (build under test) on the Test Server with 「Set to subscriber」 ON
+2. Mine shows 「Hello VIP」
+3. At least 6 credits, with the balance noted from Mine before the tap
+4. logcat running for the run
+5. AI Enhance opened from the Launcher with a photo of a cat or dog","1. Tap the 「Advanced」 tab
+2. Tap 「Pets」
+3. Tap the enhance button","A waiting screen shows while the image is made, and the enhanced result opens in AI Enhance
+logcat: the request's actionId is 「genimage_1_img_openai_gptimage2.5sunburst」
+logcat: the payload's style_id is 「Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst」 with mode 「pets」
+The credit balance drops by 6, charged once
+The result keeps the subject (faces, hair, clothes, details) and looks sharper, in the Pets style",P1,"R-001, R-002, R-004, R-005, R-006","REQ-003 (Q-2: 6 credits). Seen on 2026-12-01 (Pixel 8a, 20.19.5): Pets passed; that run used one portrait for every scenario, so the subject matching this scenario was not judged",new,
+TC-007,Advanced scenarios on GPT Image 2.5,"1. PhotoDirector Android (build under test) on the Test Server with 「Set to subscriber」 ON
+2. Mine shows 「Hello VIP」
+3. At least 6 credits, with the balance noted from Mine before the tap
+4. logcat running for the run
+5. AI Enhance opened from the Launcher with a low-light concert or stage photo","1. Tap the 「Advanced」 tab
+2. Tap 「Concert」
+3. Tap the enhance button","A waiting screen shows while the image is made, and the enhanced result opens in AI Enhance
+logcat: the request's actionId is 「genimage_1_img_openai_gptimage2.5sunburst」
+logcat: the payload's style_id is 「Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst」 with mode 「concerts」
+The credit balance drops by 6, charged once
+The result keeps the subject (faces, hair, clothes, details) and looks sharper, in the Concert style",P1,"R-001, R-002, R-004, R-005, R-006","REQ-003 (Q-2: 6 credits). Seen on 2026-12-01 (Pixel 8a, 20.19.5): Concert passed; that run used one portrait for every scenario, so the subject matching this scenario was not judged",new,
+TC-008,Advanced scenarios on GPT Image 2.5,"1. PhotoDirector Android (build under test) on the Test Server with 「Set to subscriber」 ON
+2. Mine shows 「Hello VIP」
+3. At least 6 credits, with the balance noted from Mine before the tap
+4. logcat running for the run
+5. AI Enhance opened with a portrait, 「Advanced」 › 「General」 selected",1. Tap the enhance button three times quickly,"One generation starts
+The credit balance drops by 6 only once
+logcat shows one request with actionId 「genimage_1_img_openai_gptimage2.5sunburst」",P2,R-007,KP-019,new,
+TC-009,Advanced scenarios on GPT Image 2.5,1. TC-001 to TC-007 done on this account,"1. Open Mine
+2. Open the credit balance
+3. Open the credit detail","Each Advanced enhance from TC-001 to TC-007 is listed as AI Enhance with 6 credits
+The balance equals the one noted before TC-001 minus 6 for each Advanced enhance",P2,"R-004, R-008",KP-017. Seen on 2026-12-01: 1545 → 1503 over 7 enhances,new,
+TC-014,Advanced scenarios on GPT Image 2.5,"1. PhotoDirector Android (build under test) on the Test Server with 「Set to subscriber」 OFF
+2. Mine shows 「Upgrade to Premium!」
+3. The credit balance noted from Mine
+4. logcat running for the run
+5. AI Enhance opened from the Launcher with a portrait","1. Tap the 「Advanced」 tab
+2. Tap 「General」
+3. Tap the enhance button","No Advanced enhance runs
+The app offers Premium (subscription page or prompt)
+logcat: no request with actionId 「genimage_1_img_openai_gptimage2.5sunburst」
+The credit balance does not change",P1,R-009,REQ-003 (Q-1: Advanced is for subscribers only). Turn 「Set to subscriber」 back ON after the row,new,
+TC-010,Standard tab,"1. PhotoDirector Android (build under test) on the Test Server with 「Set to subscriber」 ON
+2. Mine shows 「Hello VIP」
+3. At least 6 credits, with the balance noted from Mine before the tap
+4. logcat running for the run
+5. AI Enhance opened with a portrait","1. Tap the 「Standard」 tab
+2. Tap 「General」
+3. Tap the enhance button","「Creating Your AI Image」 shows, then the enhanced result opens
+logcat: no request with actionId 「genimage_1_img_openai_gptimage2.5sunburst」 and no applyEffect
+The credit balance does not change",P2,R-010,"REQ-003 (Q-1: only Advanced uses GPT). Seen on 2026-12-01: Standard General took 18 s, 0 credits, not GPT",new,
+TC-011,Standard tab,"1. PhotoDirector Android (build under test) on the Test Server with 「Set to subscriber」 ON
+2. Mine shows 「Hello VIP」
+3. At least 6 credits, with the balance noted from Mine before the tap
+4. logcat running for the run
+5. AI Enhance opened with a portrait","1. Tap the 「Standard」 tab
+2. Tap 「Portrait」
+3. Tap the enhance button","「Creating Your AI Image」 shows, then the enhanced result opens
+logcat: no request with actionId 「genimage_1_img_openai_gptimage2.5sunburst」 and no applyEffect
+The credit balance does not change",P2,R-010,"REQ-003 (Q-1: only Advanced uses GPT). Seen on 2026-12-01: Standard Portrait took 13 s, 0 credits, not GPT",new,
+TC-012,After an enhance,1. Right after TC-002: the Advanced 「Portrait」 result open in AI Enhance,"1. Tap 「General」 in the 「Advanced」 tab
+2. Tap 「Anime」
+3. Tap the 「Standard」 tab","Every scenario button shows 「Enhanced」 and nothing happens when it is tapped
+No credits are charged",P2,R-020,REQ-003 (Q-3: intended),new,
+TC-013,After an enhance,1. Right after TC-012,"1. Close AI Enhance
+2. Open AI Enhance again on the same photo
+3. Tap 「Advanced」 › 「General」
+4. Tap the enhance button","The scenario buttons can be tapped again
+The General enhance runs on GPT Image 2.5 (actionId 「genimage_1_img_openai_gptimage2.5sunburst」, mode 「general」)
+The credit balance drops by 6",P2,"R-001, R-020",REQ-003 (Q-3: intended),new,

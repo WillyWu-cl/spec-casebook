@@ -1,0 +1,20 @@
+{
+  "Q-1": {
+    "question": "Does 「Suggest me what to edit」 (text suggestions, no image) take credits? KP-150 says an image request takes 6. Assumption: suggestions are free; only a made image is charged. R-012; TC-002, TC-012, TC-013.",
+    "answer": "不扣點 只扣次數 只有真正產圖跟影片才會扣點",
+    "by": "",
+    "at": "2026-12-07T08:08:36.858Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-003: R-012 ruled (a suggestion uses one chat, no credits); TC-002, TC-012 expect the chat used and no credits; TC-013 notes"
+  },
+  "Q-3": {
+    "question": "Does an image made in one of a Free user's 3 free chats take credits? Assumption: no, it uses a free chat only. R-017; TC-018.",
+    "answer": "會",
+    "by": "",
+    "at": "2026-12-07T08:08:36.858Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-003: R-017 ruled (a Free user's image is charged 6 credits); TC-018 needs 6 credits and expects the drop"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "Q-1": {
+    "question": "The Kanban item says 「all scenarios」 move to GPT Image 2.5 sunburst, but on 2026-12-01 the Standard tab (General, Portrait) made its result with no GPT request and no credits. Is Standard meant to stay on the non-GAI engine (roadmap 20.19.0), or should it move too? Assumption: Standard stays non-GAI and free; only Advanced moves. R-010; TC-010, TC-011.",
+    "answer": "使用GPT Image 2.5 sunburst的只有Advance, 並且advance限定訂閱者用戶, 每一張圖都要扣credit",
+    "by": "",
+    "at": "2026-12-07T07:58:42.949Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-003: R-010 ruled (only Advanced uses GPT Image 2.5), R-009 added (Advanced for subscribers only), TC-014 added (Free user on Advanced), TC-010/TC-011 notes"
+  },
+  "Q-2": {
+    "question": "No spec states what an Advanced enhance costs on GPT Image 2.5. Assumption: 6 credits for a paid user, as charged on 2026-12-01. R-004; TC-001, TC-002, TC-003, TC-004, TC-005, TC-006, TC-007, TC-009.",
+    "answer": "6",
+    "by": "",
+    "at": "2026-12-07T07:58:42.949Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-003: R-004 ruled 6 credits per Advanced enhance; TC-001 to TC-007 notes"
+  },
+  "Q-3": {
+    "question": "After one Advanced enhance every scenario button stays 「Enhanced」 (disabled) until AI Enhance is reopened, so a second scenario on the same photo needs a re-entry. Is that intended? Assumption: intended; the rows record it and PM confirms. R-020; TC-012, TC-013.",
+    "answer": "預期",
+    "by": "",
+    "at": "2026-12-07T07:58:42.949Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-003: R-020 ruled intended; TC-012 expects 「Enhanced」 with no reaction, TC-013 notes"
+  }
+}

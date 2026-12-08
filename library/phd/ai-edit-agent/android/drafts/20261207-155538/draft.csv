@@ -1,0 +1,99 @@
+﻿ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Inspiration with a photo,"1. PhotoDirector Android (build under test) on the Test Server with 「Set to subscriber」 ON
+2. Mine shows 「Hello VIP!」 and a credit balance (not 「--」)
+3. At least 6 credits, with the balance noted before the tap
+4. logcat running for the run
+5. A portrait opened in the Edit room","1. Tap the 「Edit」 tab
+2. Tap 「AI Edit Agent」","The AI Edit Agent opens with the photo in the composer
+The first chip is 「Need inspiration? I've got you!」
+Three inspiration chips follow it (they vary, e.g. 「Remove unwanted objects」, 「Overjoyed Pet」)
+「View all inspirations ›」 shows under the chips
+No chip or card shows a 「Most used」 tag",P1,"R-001, R-002, R-003, R-005","Board frame 2-2. Seen on 2026-12-03 (S23, 20.19.5)",new,
+TC-002,Inspiration with a photo,1. Right after TC-001,1. Tap 「Need inspiration? I've got you!」,"The request is sent at once: the chat shows the photo as 「Image 1」 and the message 「Suggest me what to edit」
+The AI Edit Agent replies with edit suggestions for this photo
+The request uses one chat, but no credits are taken for the suggestions",P1,"R-005, R-012","REQ-003 (Q-1: a chat, no credits). Seen on 2026-12-03: sent at once, then 「Thinking...」",new,
+TC-003,Inspiration with a photo,"1. Right after TC-002, the suggestions shown",1. Tap one of the suggested edits (or send it as the reply asks),"The chat shows 「Thinking...」 and the composer 「Task in progress...」 while the image is made
+An edited image appears in the chat as the AI Edit Agent's reply, with the change the prompt asked for
+The credit balance drops by 6 at once, with no cost dialog (Q-4)
+logcat: the turn ends with outputs (not 「final_state: block」) and the image request names GPT Image 2.5 sunburst (record the id: Q-2)",P1,"R-006, R-007, R-008, R-009","Q-2, Q-4, KP-150. Seen on 2026-12-07: the suggestion buttons fill the composer and are not sent by themselves",new,
+TC-004,Inspiration with a photo,"1. PhotoDirector Android (build under test) on the Test Server with 「Set to subscriber」 ON
+2. Mine shows 「Hello VIP!」 and a credit balance (not 「--」)
+3. At least 6 credits, with the balance noted before the tap
+4. logcat running for the run
+5. AI Edit Agent open with a portrait in the composer (as TC-001)","1. Tap the second chip (an inspiration, e.g. 「Remove unwanted objects」)","The inspiration's prompt fills the composer and is not sent yet
+The photo stays in the composer",P1,R-004,Seen on 2026-12-07: an inspiration fills the composer with its prompt,new,
+TC-005,Inspiration with a photo,1. Right after TC-004,1. Tap the send arrow,"The chat shows 「Thinking...」 and the composer 「Task in progress...」 while the image is made
+An edited image appears in the chat as the AI Edit Agent's reply, with the change the prompt asked for
+The credit balance drops by 6 at once, with no cost dialog (Q-4)
+logcat: the turn ends with outputs (not 「final_state: block」) and the image request names GPT Image 2.5 sunburst (record the id: Q-2)",P1,"R-006, R-007, R-008, R-009","Q-2, Q-4, KP-150. Seen on 2026-12-07 (S23, 20.19.5, 「Try a rich jewel-tone look」): the image was made in about 55 s as 「Result 1」, but 7 credits were taken and logcat named nano-banana-2",new,
+TC-006,Inspiration with a photo,"1. PhotoDirector Android (build under test) on the Test Server with 「Set to subscriber」 ON
+2. Mine shows 「Hello VIP!」 and a credit balance (not 「--」)
+3. At least 6 credits, with the balance noted before the tap
+4. logcat running for the run
+5. AI Edit Agent open with a portrait in the composer (as TC-001)",1. Tap 「View all inspirations ›」,"The 「Inspirations」 sheet opens on the 「Photo」 tab
+Each card shows a before/after picture and its name (e.g. 「Enhance the photo」, 「Change to vintage film tone」, 「Blur the background」)
+A 「Video」 tab sits beside 「Photo」
+No card shows a 「Most used」 tag",P1,"R-003, R-010","Seen on 2026-12-07 (S23, 20.19.5)",new,
+TC-007,Inspiration with a photo,1. Right after TC-006,"1. Tap 「Change to vintage film tone」
+2. Tap the send arrow","Step 1: the sheet closes and the composer holds 「Change the photo tones to a soft, moody film look. Give it a vintage and nostalgic vibe.」 with the photo
+Step 2: The chat shows 「Thinking...」 and the composer 「Task in progress...」 while the image is made
+Step 2: An edited image appears in the chat as the AI Edit Agent's reply, with the change the prompt asked for
+Step 2: The credit balance drops by 6 at once, with no cost dialog (Q-4)
+Step 2: logcat: the turn ends with outputs (not 「final_state: block」) and the image request names GPT Image 2.5 sunburst (record the id: Q-2)",P1,"R-004, R-006, R-007, R-008, R-009, R-010","Q-2. Seen on 2026-12-07: step 1 as expected; step 2 ended in 「An Error Has Occurred」 (403 「Fail to verify uuid」: the phone's credits read 「--」), so the image was not judged. Again after the account fix: the image was made, 7 credits (1993 → 1986), logcat named nano-banana-2",new,
+TC-008,Inspiration with a photo,"1. PhotoDirector Android (build under test) on the Test Server with 「Set to subscriber」 ON
+2. Mine shows 「Hello VIP!」 and a credit balance (not 「--」)
+3. At least 6 credits, with the balance noted before the tap
+4. logcat running for the run
+5. AI Edit Agent open with a portrait in the composer (as TC-001)",1. Tap the light-bulb button in the composer,The same 「Inspirations」 sheet opens as from 「View all inspirations ›」,P2,R-010,,new,
+TC-009,Inspiration from the Launcher (no photo),"1. PhotoDirector Android (build under test) on the Test Server with 「Set to subscriber」 ON
+2. Mine shows 「Hello VIP!」 and a credit balance (not 「--」)
+3. At least 6 credits, with the balance noted before the tap
+4. logcat running for the run
+5. PhotoDirector on the Launcher",1. Tap 「AI Edit Agent」 on the Launcher,"The AI Edit Agent opens with an empty composer 「Tell AI Edit Agent your requirements」
+The first chip is 「Import a photo. I'll suggest edits!」
+Three inspiration chips and 「View all inspirations ›」 follow it",P1,"R-001, R-002",Board frame 2-1. Seen on 2026-12-03 and 2026-12-07,new,
+TC-010,Inspiration from the Launcher (no photo),1. Right after TC-009,"1. Tap 「Import a photo. I'll suggest edits!」
+2. Tap a portrait in the photo picker
+3. Tap 「Next」","Step 1: the photo picker opens
+Step 3: back in the AI Edit Agent, the photo sits in the composer
+Step 3: the composer already holds 「Suggest me what to edit」 and nothing is sent until the send arrow is tapped",P1,R-002,"PHA26V202P0008 (prompt not prefilled): still so on 2026-12-07 (S23, 20.19.5). A first-time 「Now Supports Prompt-Tagged Images!」 tip may open after Next: close it with ✕",new,
+TC-011,Inspiration from the Launcher (no photo),1. Right after TC-010,1. Read the chips above the composer,"The first chip now reads 「Need inspiration? I've got you!」, as with an imported photo",P2,"R-001, R-002",PHA26V202P0009 (chip stays 「Import a photo…」): still so on 2026-12-07,new,
+TC-012,Inspiration from the Launcher (no photo),1. Right after TC-011,"1. Tap the send arrow
+2. Tap one of the suggested edits (or send it as the reply asks)","Step 1: the chat shows the photo and 「Suggest me what to edit」, and the AI Edit Agent replies with edit suggestions
+Step 1: the request uses one chat, but no credits are taken for the suggestions
+Step 2: The chat shows 「Thinking...」 and the composer 「Task in progress...」 while the image is made
+Step 2: An edited image appears in the chat as the AI Edit Agent's reply, with the change the prompt asked for
+Step 2: The credit balance drops by 6 at once, with no cost dialog (Q-4)
+Step 2: logcat: the turn ends with outputs (not 「final_state: block」) and the image request names GPT Image 2.5 sunburst (record the id: Q-2)",P1,"R-002, R-006, R-007, R-008, R-009, R-012","REQ-003 (Q-1), Q-2, Q-4. Seen on 2026-12-07: 「Suggest me what to edit」 took no credits; its suggestion buttons fill the composer",new,
+TC-013,Result and credits,"1. TC-003, TC-005, TC-007 and TC-012 done on this account","1. Tap the credit balance at the top
+2. Open the credit detail","Each image from those rows is listed under AI Edit Agent with 6 credits (Q-4)
+The suggestion requests (TC-002, TC-012 step 1) are not listed",P2,"R-008, R-011, R-012","KP-017, REQ-003 (Q-1: only images and videos are charged). Seen on 2026-12-07: listed as 「AI Edit Agent -7」",new,
+TC-014,Result and credits,"1. PhotoDirector Android (build under test) on the Test Server with 「Set to subscriber」 ON
+2. Mine shows 「Hello VIP!」 and a credit balance (not 「--」)
+3. At least 6 credits, with the balance noted before the tap
+4. logcat running for the run
+5. An inspiration's prompt and a photo in the composer (as TC-004)",1. Tap the send arrow three times quickly,"One request is sent (one message in the chat)
+The credit balance drops by 6 only once",P2,R-013,KP-019,new,
+TC-015,Result and credits,"1. PhotoDirector Android (build under test) on the Test Server with 「Set to subscriber」 ON
+2. Mine shows 「Hello VIP!」 and a credit balance (not 「--」)
+3. At least 6 credits, with the balance noted before the tap
+4. logcat running for the run
+5. An inspiration's prompt and a photo in the composer (as TC-004)","1. Tap the send arrow
+2. While 「Thinking...」 shows, press Home
+3. Wait 1 minute
+4. Open PhotoDirector again","The AI Edit Agent shows the finished image in the chat (or keeps working and then shows it)
+No network error and no second charge",P2,R-014,"KP-039, KP-118",new,
+TC-016,Result and credits,1. Right after TC-005 (an image made in the chat),1. Tap the History button at the top,"My AI Artwork opens on its AI Edit Agent tab
+The image made in TC-005 is in it",P2,R-015,"KP-026, KP-024",new,
+TC-017,Free user,"1. PhotoDirector Android (build under test) on the Test Server with 「Set to subscriber」 OFF
+2. Mine shows 「Upgrade to Premium!」
+3. AI Edit Agent not opened yet on this install","1. Tap 「AI Edit Agent」 on the Launcher
+2. Tap 「Try now」","Step 1: 「Your Free Trial is Ready!」 opens with 「Explore the AI Edit Agent with 3 free chats. For detailed credit rules, tap the info icon ⓘ in the top right corner.」 and 「Try now」
+Step 2: the dialog closes on the AI Edit Agent with 「Import a photo. I'll suggest edits!」 first",P2,R-016,"KP-150. Seen on 2026-12-07 (S23, 20.19.5)",new,
+TC-018,Free user,"1. Right after TC-017, a free chat left
+2. At least 6 credits, with the balance noted","1. Import a portrait with 「Import a photo. I'll suggest edits!」
+2. Tap 「View all inspirations ›」
+3. Tap 「Change to vintage film tone」
+4. Tap the send arrow","Step 4: the edited image appears in the chat
+Step 4: one of the 3 free chats is used
+Step 4: the credit balance drops by 6",P2,"R-016, R-017","REQ-003 (Q-3: a Free user's image is charged), KP-150. Turn 「Set to subscriber」 back ON after the row",new,

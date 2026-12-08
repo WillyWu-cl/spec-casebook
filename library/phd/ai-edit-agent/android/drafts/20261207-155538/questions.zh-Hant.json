@@ -1,0 +1,4 @@
+{
+ "Q-2": "Kanban 項目把 image-to-image 改成「GPT Image 2.5 sunburst medium」，但 2026-12-07 在 S23（20.19.5）做的兩張圖（「Try a rich jewel-tone look」和「Change to vintage film tone」）logcat 記到的工具都是 `nano-banana-2`（skill edit-image），不是 GPT Image 2.5。是 Test Server 還沒切換，還是 Edit Agent 會自己選模型？假設：這版應該送 GPT Image 2.5 sunburst，列照這個預期，看到 nano-banana-2 就當失敗報給 RD。R-009；TC-003、TC-005、TC-007、TC-012。",
+ "Q-4": "KP-150 說 Edit Agent 一張圖扣 6 點，但 2026-12-07 兩張圖各扣了 7 點（2000 → 1993 → 1986；點數明細「AI Edit Agent -7」）。換模型後價格改了嗎？假設：照 KP-150 是 6 點；7 點和 Q-2 一起請 PM 確認。R-008；TC-003、TC-005、TC-007、TC-012、TC-013、TC-014、TC-018。"
+}

@@ -1,0 +1,11 @@
+# On the photo picker (album 00AIEnhance_R1 or 00PHDa_Testing_Material open): pick the tile at $1 $2, pass the intro,
+# Advanced › scenario $3, Enhance, wait for the result. Ends on the result with the button 「Enhanced」. $4 = case id for shots.
+tap $1 $2
+?tapif Got it
+lbl Advanced
+lbl $3
+shot $4-before
+lbl Enhance
+shot $4-waiting
+waitfor Enhanced|failed|Failed|error|Error|Try again|Retry --timeout 150
+shot $4-result

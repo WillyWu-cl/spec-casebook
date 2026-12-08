@@ -1,0 +1,20 @@
+{
+  "Q-1": {
+    "state": "determined",
+    "by": "R1 (2026-12-07-r1, 20.19.5)",
+    "at": "2026-12-07",
+    "note": "Standard stays on the non-GAI engine and is free: Standard General (TC-010) and Portrait (TC-011) showed 「Creating Your AI Image」, made the result in 2.5–5 s with no applyEffect and no GPT request, balance 40 → 40. Only Advanced moved to GPT Image 2.5 (TC-001 … TC-008). The assumption holds; no row changes. Matches the team answer REQ-003 (only Advanced uses GPT Image 2.5)."
+  },
+  "Q-2": {
+    "state": "determined",
+    "by": "R1 (2026-12-07-r1, 20.19.5)",
+    "at": "2026-12-07",
+    "note": "An Advanced enhance costs 6 credits for a paid user: the button shows 「Enhance | 6」 and each enhance charged 6 once (ledger PhotoEnhanceV2 genimage_1_img_openai_gptimage2.5sunburst −6; 100 → 46 over 9 enhances, TC-009). A failed GPT request is returned (+6) but the fallback is charged 6 again (TC-003, ISS-AE-01). No row changes. Matches the team answer REQ-003 (6)."
+  },
+  "Q-3": {
+    "state": "determined",
+    "by": "R1 (2026-12-07-r1, 20.19.5)",
+    "at": "2026-12-07",
+    "note": "Same as 2026-12-01: after one Advanced enhance every Advanced scenario shows 「Enhanced」 and cannot be tapped (TC-012: General, Anime; a tap starts nothing); the Standard tab keeps 「Enhance」 enabled. Closing and reopening AI Enhance on the same photo makes the scenarios tappable again and the next enhance runs on GPT Image 2.5 (TC-013). Intended per the team answer REQ-003 (「預期」); TC-012 / TC-013 stand."
+  }
+}
