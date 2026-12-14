@@ -294,6 +294,9 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
 - **QR account line (2026-11-05, REQ-100).** Details name the phone's signed-in account as the app's menu shows it,
   with its tier (`Account: … (Premium)`); not signed in is `Not signed in (Free)`, with no sign-in just for the QR
   (`qa-report/SKILL.md` › *Wording*).
+- **Final Report (user, 2026-11-26 / 12-14).** Every 「發 Final Report」 follows `qa-report/references/final-report.md`
+  with no review page: TR Short Description + ` - Final Report`, BFT (+ Bug Verification when verified) unless the
+  user names a scope, QA Lead Note `Failed with new issue` / `known issue` with only the non-zero S1–S4 counts.
 
 ### Pages
 

@@ -12,6 +12,7 @@ export type PlatformSettings = {
   short_prefix?: string;      // eBug Short Description prefix, e.g. PDR-A
   qr_prefix?: string;         // QA Report Test Result prefix (defaults to short_prefix)
   qr_template_id?: number;    // the Standard Report template on this product's TRs
+  final_template_id?: number; // the Final Report (By lead) template (qa-report references/final-report.md)
   qr_style?: string;          // a team QR template the qa-report script knows (e.g. phd-a)
   [k: string]: unknown;
 };
