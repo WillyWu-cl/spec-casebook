@@ -2,9 +2,9 @@
 
 The round's closing report on a TR: one per TR, no bug rows, three filled fields. It is a different QR template from
 the Standard Report (bug verification) and needs no verify run, draft or review page: the user asking for it is the
-go-ahead, and each one is read back after Create (user, 2026-11-26/27, QR261126-0069 … 0078).
+go-ahead, and each one is read back after Create (user, 2026-11-26).
 
-Team template: **QR261030-0025**. A product's own template id and any difference from this page are in its profile
+The team's template QR, a product's own template id and any difference from this page are in its profile
 (`node scripts/profile.ts <product> qa-report` › *Final Report*).
 
 ## What goes in it
@@ -40,7 +40,7 @@ list first: a TR that already has a Final Report is skipped and named to the use
    `https://ecl.cyberlink.com/IF3/qr/BPM/Start/Request/NewCreated?QRTemplateID=<id>&TRCode=<TR>`, `<id>` from
    `product.json` › `<platform>.final_template_id` (else read it from the TR page: pick 「Final Report (By lead)」 under
    Create QA Report and press Create with `window.open` stubbed, then save it there). TesterName is
-   prefilled with the signed-in account; it must be the user's (e.g. WILLY_WU).
+   prefilled with the signed-in account; it must be the user's.
 3. Fill with the native value setter plus `input` / `change` / `blur` (Vue form):
    - `#QR_Edit_ShortDescription`, `#QALeadNote` (textarea);
    - Test Scope checkboxes under `[data-if3-path="FormData.TestScope"]`, by value: 1 BVT, 2 Basic Functional Test,

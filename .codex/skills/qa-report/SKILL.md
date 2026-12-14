@@ -5,6 +5,11 @@ description: Write and file the QA Report (QR) for a CyberLink Testing Request a
 
 # QA Report for a Testing Request
 
+**Before starting (2026-12-08).** Team preferences: `preferences/qa-reports.md`, and `preferences/runs.md` when
+bugs are verified on a phone (repo root; read first). Knowledge: read
+`node scripts/knowledge.ts <product>/<feature> <platform> --for verify` once before the verify journey (how-tos,
+debug switches, quirks and decisions; `<product>` alone when the TR spans features); park any fact the work shows that no spec states (how the app behaves, a debug switch, a quirk, an element id, a ruling) the same turn with `node scripts/knowledge.ts <product>/<feature> inbox add "<text>" --from "<who, where>"`; never process it mid-task (the `domain-knowledge` skill does, at the wrap-up or when asked).
+
 A QR is the tester's answer on a TR: one Standard Report per tester per round, one State (OK / Fail) and Reason per
 eBug, plus a free-text summary. Saving it changes the TR's verify list (Pass / Fail / Not yet verified) and can move
 each eBug's workflow, so it is filed only after the tester approves the exact text.
@@ -17,6 +22,11 @@ correction is a new request.
 **Final Report (By lead)** is the other QR this skill files: the round's closing report, with no bug rows. When the
 user asks for a Final Report, follow `references/final-report.md` alone (no verify run, draft or review page); the
 rest of this page is the Standard Report.
+
+**After a verification on a device (2026-12-10).** Once the TR's bugs were verified on a phone (and again once the
+QA Report is filed), the last step is the `whats-next` refresh of that product and platform's 「To do」 summary (one
+fresh subagent briefed "Refresh the To do summary of <product> <platform> per the whats-next skill"), as after every
+test on a device.
 
 ## Read first
 
@@ -49,7 +59,7 @@ Standard Report template (`qr_template_id`) and a team template style the script
 
 Never file NotVerified on a QR. Before calling something unreachable, try every way into it (the way RD's notes name, other entry
 points, real input by hand, other tiers); "the automation can't do it" is not unreachable. A row is never held to save
-in-app credits: check every path the bug names (AGENTS.md › *Credits*).
+in-app credits: check every path the bug names (`preferences/runs.md` › *Credits*).
 
 A new problem seen while verifying never fails the original bug; it goes under *Other observations* (and is filed
 through `ebug-tr-filer` only if the user asks).

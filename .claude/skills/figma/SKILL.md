@@ -5,6 +5,9 @@ description: Figma work for a product feature, on its own or beside spec-agent-v
 
 # Figma
 
+**Before starting (2026-12-08).** Team preferences: `preferences/figma.md` (repo root; read it first).
+Knowledge is read before a design check and new facts are parked (*Domain knowledge*, below).
+
 Two branches over one read of the Design file. Read the reference the task needs.
 
 | Branch | Read | For | Main command |
@@ -61,8 +64,24 @@ Commit what each step writes (the tables above and in each reference say what).
   a design pass walks them. A first run needs the product's app ids (`library/<product>/product.json`, README ›
   Adding a product) and the phone setup in the README.
 - **When both exist**, a Design screen only the Design's arrows reach is a **gap** in the spec agent v2 table, fixed by the
-  analysis (AGENTS.md *What the repo is for*); the design check never writes rows. Never edit `cases.csv`,
+  analysis (`preferences/analysis.md` *What the repo is for*); the design check never writes rows. Never edit `cases.csv`,
   `requirements.md` or the inventory from here.
+
+## One Design file, several features
+
+Two features can be drawn in one Design Figma (a shared shell, each feature's own screens). The check is matched to
+its features, never put in a folder no table reaches (user, 2026-12-08; `scripts/lib/design-home.ts`):
+
+- **Before a check on its own**, `figma-source.ts … init` looks for features whose spec sets already name the Design
+  file (`figma-frames.json` › `files.design.fileKey`). One feature → run the check on that feature. Several → the check
+  runs once in a **design home**: a feature folder with no table whose `feature.json` › `design_for` maps each served
+  feature to a regex on the screen names only it has (`init … --home` writes the map with empty patterns). A screen
+  no pattern matches is shared by all. Set the patterns from the features' own rows (which kinds of screens each
+  table tests), show the user the split, and only then review the plan's scope.
+- **Each feature sees its part.** The Dashboard's Design column and Design bugs, and each feature's Design tab, read
+  the home kept to the feature's screens and the shared ones; a decision saved on either tab goes to the home, so a
+  shared screen is decided once. `design.ts` on a served feature stops and names the home: every design command runs
+  on the home. A feature with its own `<platform>/design/plan.json` keeps its own check.
 
 ## Domain knowledge
 
@@ -73,12 +92,16 @@ currency the PM accepted) keeps that item off the eBug list; a quirk explains a 
 someone gives during a design check goes to the domain-knowledge skill afterwards; during a spec agent v2 run it is parked
 in the inbox (spec-agent-v2 `run.md`, *Knowledge during a run*).
 
+**After a design check on a device (2026-12-10).** Its last step, once its result is on the Design tab, is the
+`whats-next` refresh of that product and platform's 「To do」 summary (one fresh subagent briefed "Refresh the To do
+summary of <product> <platform> per the whats-next skill"), as after every test on a device.
+
 ## Before any Figma call
 
 1. **Design Figma links only** (user, 2026-10-30). The file is `files.design` (`fileKey`, `page`) in the spec set's
    `extracted/figma-frames.json`, read through `figma-design`; `figma-source.ts` refuses any other role. PM and MX
    Figma files keep spec-agent-v2's inventory reads.
-2. Follow AGENTS.md › *Figma access*: `whoami` on `figma-design` first, never switch accounts by hand, never use a
+2. Follow `preferences/figma.md` › *Figma access*: `whoami` on `figma-design` first, never switch accounts by hand, never use a
    claude.ai Figma connector. Without the sign-in, say so and stop the source branch; conformance still runs on the
    committed read.
 3. Quota is small. The default route (REST + one `use_figma` call) costs 2–3 REST calls and 1 MCP call per read; on

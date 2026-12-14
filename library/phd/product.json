@@ -1,7 +1,81 @@
 {
   "name": "PhotoDirector",
   "ios": {
-    "ecl_product": "PhotoDirector Mobile for iOS"
+    "bundle_id": "com.cyberlink.photodirector",
+    "testflight_name": "PhotoDirector: AI Photo Editor",
+    "ecl_product": "PhotoDirector Mobile for iOS",
+    "ecl_report": {
+      "start_s1_s2": 30,
+      "final_s1_s2": 30,
+      "weeks": 19,
+      "start_day": "2026-11-30"
+    },
+    "ecl_projects": {
+      "22556": {
+        "name": "20.4.0",
+        "start": "2025-07-02"
+      },
+      "22714": {
+        "name": "20.5.0",
+        "start": "2025-08-11"
+      },
+      "22776": {
+        "name": "20.6.0",
+        "start": "2025-08-30"
+      },
+      "22778": {
+        "name": "20.7.0",
+        "start": "2025-09-25"
+      },
+      "22780": {
+        "name": "20.8.0",
+        "start": "2025-10-30"
+      },
+      "22782": {
+        "name": "20.9.0",
+        "start": "2025-11-27"
+      },
+      "22954": {
+        "name": "20.10.0",
+        "start": "2025-12-29"
+      },
+      "22956": {
+        "name": "20.11.0",
+        "start": "2026-01-30"
+      },
+      "22958": {
+        "name": "20.12.0",
+        "start": "2026-03-04"
+      },
+      "23099": {
+        "name": "20.13.0",
+        "start": "2026-03-25"
+      },
+      "23101": {
+        "name": "20.14.0",
+        "start": "2026-06-04"
+      },
+      "23103": {
+        "name": "20.15.0",
+        "start": "2026-06-25"
+      },
+      "23287": {
+        "name": "20.16.0",
+        "start": "2026-07-30"
+      },
+      "23289": {
+        "name": "20.17.0",
+        "start": "2026-12-18"
+      },
+      "23291": {
+        "name": "20.18.0",
+        "start": "2027-01-28"
+      },
+      "23293": {
+        "name": "20.19.0",
+        "start": "2027-03-18"
+      }
+    }
   },
   "android": {
     "package": "com.cyberlink.photodirector",
@@ -9,7 +83,130 @@
     "short_prefix": "PHD-A",
     "qr_template_id": 14830,
     "final_template_id": 1655,
-    "qr_style": "phd-a"
+    "qr_style": "phd-a",
+    "ecl_report": {
+      "start_s1_s2": 30,
+      "final_s1_s2": 30,
+      "weeks": 19,
+      "start_day": "2026-11-30"
+    },
+    "ecl_projects": {
+      "22552": {
+        "name": "20.4.0",
+        "start": "2025-07-03"
+      },
+      "22676": {
+        "name": "20.5.0",
+        "start": "2025-08-12"
+      },
+      "22758": {
+        "name": "20.6.0",
+        "start": "2025-09-04"
+      },
+      "22770": {
+        "name": "20.7.0",
+        "start": "2025-10-02"
+      },
+      "22772": {
+        "name": "20.8.0",
+        "start": "2025-11-06"
+      },
+      "22774": {
+        "name": "20.9.0",
+        "start": "2025-12-03"
+      },
+      "22948": {
+        "name": "20.10.0",
+        "start": "2026-01-07"
+      },
+      "22950": {
+        "name": "20.11.0",
+        "start": "2026-02-04"
+      },
+      "22952": {
+        "name": "20.12.0",
+        "start": "2026-03-10"
+      },
+      "23093": {
+        "name": "20.13.0",
+        "start": "2026-04-01"
+      },
+      "23095": {
+        "name": "20.14.0",
+        "start": "2026-06-04"
+      },
+      "23097": {
+        "name": "20.15.0",
+        "start": "2026-07-02"
+      },
+      "23223": {
+        "name": "20.16.0",
+        "start": "2026-08-06"
+      },
+      "23286": {
+        "name": "20.17.0",
+        "start": "2026-08-27"
+      },
+      "23296": {
+        "name": "20.18.0",
+        "start": "2026-10-08"
+      },
+      "23298": {
+        "name": "20.19.0",
+        "start": "2026-11-05"
+      },
+      "23458": {
+        "name": "20.20.0",
+        "start": "2026-12-10"
+      },
+      "23468": {
+        "name": "20.21.0",
+        "start": "2027-01-14"
+      },
+      "23470": {
+        "name": "20.22.0",
+        "start": "2027-03-04"
+      },
+      "23472": {
+        "name": "20.23.0",
+        "start": "2027-04-08"
+      }
+    }
+  },
+  "at": {
+    "_note": "The product's AT suites, per platform (user, 2026-12-08). iOS: the recorder suite, read from the repo the user passed on (DebbyChen-cl/iosRecorder_v2 at d63f1e8, cloned 2026-12-08): pytest + Appium XCUITest tests recorded on a live iPhone and exported one flat test function per file; the at-conversion skill writes PhotoDirector iOS tests in that shape (references/code-ios.md, library/phd/profile/at-conversion.ios.md). The digest of its tests and locators is library/phd/profile/at/ios/ (scripts/at-reference.ts). Android: no AT structure given yet.",
+    "ios": [
+      {
+        "id": "recorder",
+        "name": "iOS Recorder suite",
+        "framework": "recorder",
+        "repo": "https://github.com/DebbyChen-cl/iosRecorder_v2",
+        "tests": "pytest/tests",
+        "sequence": {
+          "digits": 5,
+          "last": 228,
+          "_note": "File names are test_<5-digit sequence>_<case name>[_<YYYYMMDD_HHMMSS>][_<Need… reason>].py; 00228 was the last one at d63f1e8. at.ts export numbers new files from the checkout it is given, not from this figure."
+        },
+        "phone": {
+          "model": "iPhone 15 Pro Max",
+          "points": "430x932",
+          "_note": "The suite's capabilities name one phone (pytest/config.py); container_w / container_h in its tests are this phone's points."
+        },
+        "results": {
+          "_note": "The suite reports to ReportPortal (pytest-reportportal; server, project and launch in the repo's pytest/pytest.ini, launch 「iOS Recorder Tests」). Not read by the Dashboard: no job, project or token was given for it (ask the suite's owner before linking results)."
+        },
+        "material": {
+          "album": "_AT",
+          "samples": [
+            "Sample Photos › PhDM_example_1 … PhDM_example_10"
+          ],
+          "note": "Photos are picked in the app's picker by accessibility id, not by file name: open the album list with btnAlbum, pick the album inside albumCollectionView, then the photo inside photoCollectionView. The in-app 「Sample Photos」 album (PhDM_example_<N>) is on every phone; the phone album 「_AT」 (164 of the suite's tests use it, by position: photoCell-<N>) holds the team's own photos, and its contents were not given (ask the suite's owner before a test depends on a particular photo there)."
+        },
+        "build": {
+          "_note": "The suite installs the build under test from TestFlight (pytest/installbuild.py: version and build number from the Jenkins build string, app 「PhotoDirector: AI Photo Editor」)."
+        }
+      }
+    ]
   },
   "roadmap": {
     "_note": "The Kanban roadmap tab this product's releases and items are read from (user, 2026-12-02): scripts/roadmap.ts and the pages server read its CSV export (no sign-in). stop = labels that end the last release's items.",

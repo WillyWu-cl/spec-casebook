@@ -5,6 +5,12 @@ description: Turn a CyberLink product feature spec (PowerDirector, PhotoDirector
 
 # Spec agent v2
 
+**Before starting (2026-12-08).** Team preferences, at the repo root, read the one(s) for the work at hand first:
+`preferences/analysis.md` (specs, tables, drafts, MUI), `preferences/runs.md` (any run on a phone),
+`preferences/ebugs.md` (eBug steps), `preferences/figma.md` (Figma reads), `preferences/pages.md` (any page).
+Knowledge: every analysis and every run segment reads its brief and parks what it learns (*Domain knowledge*
+below, `references/analysis.md` › Standing inputs 6, `references/run.md` › *Knowledge during a run*).
+
 Produces one reviewed test-case table per **feature × platform** (`ios`, `android`, `pc`, `mac`) from the feature's spec files.
 Everything for a feature lives in `library/<product>/<feature>/`; `library/<product>/product.json` holds the
 product's app ids and eBug product names:
@@ -232,6 +238,10 @@ and the pass / fail / block reason, and Save works only on this computer:
 - **Save as approved table** writes `cases.csv`, archives the previous version to `history/v<N>.csv`
   (+ its requirements), updates `manifest.json`, and regenerates `cases.xlsx` / `cases.html`. Saving again from
   the same draft overwrites that same version.
+  **Roadmap link (user, 2026-12-09).** The first Save of a platform's table writes that platform's entry in the
+  feature's `release.json` (the version and the item titles as that platform's roadmap gives them, never the other
+  platform's), and every Save, and every run on a TR for a new version, ends with `node scripts/roadmap.ts <product>
+  links` showing no ERROR for it, so the Dashboard lists the table under the version its build is for.
 
 After the user says they saved, read `manifest.json` and `cases.csv` to confirm the version and case count, and
 report them. If the user pastes copied decisions instead of saving, apply them to the draft's rows, write the
@@ -292,12 +302,14 @@ CSV rather than asking the user to open the page. Never edit an approved `cases.
 | `references/ebugs.md` | Turning run failures into eBug drafts, the review page and filing |
 | `references/mui.md` | The MUI test: languages, translation sheet and tags, MUI rows, running them, MUI eBug tags |
 | `references/page-checks.md` | The formatting check every HTML page or artifact gets before hand-over |
-| the `whats-next` skill | Refreshing the Dashboard's 「To do」 summary: at the end of every completed run, and after a Save, filed eBugs, a QR or an AT conversion |
+| the `whats-next` skill | Refreshing the Dashboard's 「To do」 summary: at the end of every test on a device (a run, a recheck, an MUI run, a design check, a verification), and after a Save, filed eBugs, a QR or an AT conversion |
+| the `crash-rate` skill | The Dashboard's 「Crashes & known bugs」 tab: crash rates read from iDelphiva and saved, the product's open eBugs read from eCL |
 | `references/zh-copy.md` | The Traditional Chinese reading copy of a table and its Open questions |
 | `HISTORY.md` | Why a rule exists: the run, ticket or request that showed it. Not needed to do the work |
 
 Paths are relative to this skill's folder (`.claude/skills/spec-agent-v2/`, Codex: `.codex/skills/spec-agent-v2/`).
-A segment subagent reads this file and `run.md` (plus `run-android.md` on Android) and the product profile, not
+A segment subagent reads this file, `run.md` and its platform's file (`run-ios.md` or `run-android.md`, never both)
+and the product profile, not
 the analysis references. An analysis reads `reading-the-spec.md`, `figma-inventory.md`, `analysis.md` and its two
 pass files in that order; each opens with a contents list.
 

@@ -1,9 +1,11 @@
 ---
 name: whats-next
-description: Refresh the Dashboard's 「To do / 待辦事項」 tab (formerly 「What's next」) - the summary, per product and platform, of the tasks to plan or do now for every agentic version under way and for the AT side, written by the agent from the library's current facts and saved for the pages server to show. Run it every time an agentic run completes (the last step of a phase wrap-up), after a table is saved, eBugs are filed, a QA Report is filed, a table is converted to AT or a new AT build is read, when a reader pressed 「Ask for an update」 or commented under a summary, and when the user asks to refresh, update or rewrite the dashboard summary or the next steps. Not for changing a table, a run or an eBug, and not for the Dashboard's layout.
+description: Refresh the Dashboard's 「To do / 待辦事項」 tab (formerly 「What's next」) - the summary, per product and platform, of the tasks to plan or do now for every agentic version under way and for the AT side, written by the agent from the library's current facts and saved for the pages server to show. Run it every time a test on a device completes (the last step of an agentic run's phase wrap-up, and of a recheck, an MUI run, a design check and a TR's bug verification), after a table is saved, eBugs are filed, a QA Report is filed, a table is converted to AT or a new AT build is read, when a reader pressed 「Ask for an update」 or commented under a summary, and when the user asks to refresh, update or rewrite the dashboard summary or the next steps. Not for changing a table, a run or an eBug, and not for the Dashboard's layout.
 ---
 
 # To do: the Dashboard's summary
+
+**Before starting (2026-12-08).** Team preferences: `preferences/pages.md` (repo root; read it first).
 
 The Dashboard's first tab tells a reader, per product and platform, the tasks to plan or do now: for every agentic
 version under way, and for the AT side. The sentences are written by an agent (Claude or Codex) and saved in the
@@ -12,7 +14,9 @@ the tab stays current: it runs at the end of the work that changes the figures.
 
 ## When
 
-- **Every time an agentic run completes**: the last step of a phase wrap-up (`spec-agent-v2/references/run.md`), in a
+- **Every time a test on a device completes** (user, 2026-12-10: the To do is updated each time a new on-device test
+  has run): the last step of an agentic run's phase wrap-up (`spec-agent-v2/references/run.md`), and equally of a
+  recheck, an MUI run, a design check's capture run (`figma`) and a TR's bug verification (`qa-report`), in a
   fresh subagent briefed "Refresh the To do summary of <product> <platform> per the whats-next skill", which
   replies with the save line. A stopped or failed segment is no reason to skip it: the summary says where the run
   stands.
@@ -36,6 +40,9 @@ alone, so it needs an entry even with no table (what is due before its GM, its r
 ask). Two kinds are left out, by the facts themselves:
 
 - a version past its GM: it is done as far as this tab goes, whatever its tables still hold;
+- a roadmap item marked skipped (`skipped_items` of a version; `scripts/skip.ts`, or 「Skip」 on Agentic runs): the
+  team gives it no table and no cases, and tests it and files its bugs by hand. It is not in the items no table
+  covers. Never write a step for it, count it, or name it in a status;
 - a later version with roadmap items but no table and no draft: nothing is being prepared for it yet (no cases,
   usually no build). A feature being prepared has at least a draft.
 
@@ -53,7 +60,7 @@ whatever version they belong to.
 1. `node scripts/summary.ts <product> <platform> facts` prints a `fingerprint` of today's facts (copy it into the
    draft as `"written_from"`) and three things:
    - `facts`: today's state. `versions`, only those under way (each with `stage`: `next` = the next GM, `later`, or
-     `none` = not on the roadmap; the days to its GM; roadmap items no table covers; and its tables not yet converted to AT, each with cases, results,
+     `none` = not on the roadmap; the days to its GM; roadmap items no table covers (`uncovered_items`; those marked skipped are apart in `skipped_items` and are nobody's step); and its tables not yet converted to AT, each with cases, results,
      open eBugs, open PM questions, drafts, answers to apply, whether MUI or the design check is due, its AT state and
      why its cases are blocked) and `at` (converted tables with their latest build and failed tests, the product's
      own suite, and `candidates`: tables fully run and ready for their conversion).

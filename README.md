@@ -124,7 +124,9 @@ flowchart LR
 
 ## Rules every table and run follows
 
-The full list is in [`AGENTS.md`](AGENTS.md) › Team preferences and in the skills. The ones you meet most often:
+The full list is in [`AGENTS.md`](AGENTS.md) › Team preferences (the rules for every session) and in
+[`preferences/`](preferences/) (one file per kind of work, read when that work starts); the pages server shows them
+all, with the domain knowledge, under Settings › Rules and knowledge. The ones you meet most often:
 
 **Tables**
 
@@ -442,7 +444,7 @@ of the repo.
 
 | You want to… | Say something like… |
 | --- | --- |
-| See what the repo can do | `/capabilities` |
+| See what the repo can do, where things are kept, how to start the pages | `/capabilities` (covers every part of the repo) |
 | Make a new table | "Make the test cases for AI Mini Drama from these spec files" (attach files, a Figma link or a Jira ticket link) |
 | Make a table from a Jira ticket | "Run spec agent v2 on <ticket link>" (the ticket's PM and Design links, text, attachments and comments are the spec, for its project's platform only) |
 | Read a Kanban ticket | "Look at PDRA-700" or paste its link (summary, scope, status, Figma links; read-only) |
@@ -459,6 +461,9 @@ of the repo.
 | Run the MUI test | "Run the MUI phase for …" (only on request, never part of a full run) |
 | Check the app against the Design | "Does the app match the Design for …?" |
 | Teach it a fact | "Remember that …" or hand over notes (domain knowledge) |
+| See what it knows and is told | "Show me the knowledge page" (Settings › Rules and knowledge), or "What do you know about … on PowerDirector?" |
+| Add a standing rule | "From now on …" (every product) or "For PhotoDirector only …" (its profile) |
+| Start or share the pages | "Open the Dashboard", "Start the pages so my colleague can open them" |
 | See tables and results | "Open the Dashboard" |
 | Compare with the spec agent v1 | "Compare the spec agent v2 with the spec agent v1" (report only, adds no rows) |
 
@@ -527,10 +532,14 @@ before the IF3 form is filled and saved once.
 
 ### Converting a table to AT
 
-The `at-conversion` skill (`scripts/at.ts`) turns a finished **Android** table into automated tests. You pick P1, P2,
-P3 or a mix; failed cases are always included. The output is a checklist in the team's sheet format (one sheet per
-feature, Step / Expected Result / Note) wired along the last run's segments, and pytest code in the AT repo's shape
-whose locators come from what the run recorded. Files go in `at/android/<feature>/` at the repo root; nothing is
+The `at-conversion` skill (`scripts/at.ts`, `--platform android|ios`) turns a finished table into automated tests in
+the shape of that product's AT repo on that platform: Android (Page Object + chained test classes) and iOS (the
+recorder suite: one flat test per checklist section) each have their own references, and each feature is written
+against its own slice of the product's AT reference (`scripts/at-reference.ts`, read from the team's AT repo into
+`library/<product>/profile/at/<platform>/`). You pick P1, P2, P3 or a mix; failed cases are always included. The
+output is a checklist in the team's sheet format (one sheet per feature, Step / Expected Result / Note) wired along
+the last run's segments, and pytest code in the AT repo's shape whose locators come from what the run recorded and
+from the existing AT tests of the feature. Files go in `at/<platform>/<feature>/` at the repo root; nothing is
 copied into the AT repo until you say so. 「Mark as AT」 on the Dashboard (or `regression.ts`) then moves the table
 into the Regression (AT) list.
 
@@ -585,9 +594,12 @@ second start just prints the running server's address.
 **The Dashboard** (the first page):
 
 - Choose the **product**, then the **platform** (PC, Mac, Android, iOS; one with no table yet is dimmed).
-- Three tabs: **To do** (an agent's summary, per product and platform, of the tasks to plan or do now for
+- Five tabs: **To do** (an agent's summary, per product and platform, of the tasks to plan or do now for
   the versions under way and for AT, with readers' comments; it opens on the next GM), **Agentic runs** (tested by the
-  agent, waiting for AT conversion) and **Regression (AT)** (converted, with their Jenkins results). Each product and
+  agent, waiting for AT conversion), **Regression (AT)** (converted, with their Jenkins results), **Crashes &
+  known bugs** (crash rates an agent read from iDelphiva, and the eBug report as the team's weekly report counts it,
+  snapshotted every Monday at 08:00) and **Released versions** (per version: escaped bugs, customer tickets,
+  hotfixes, DRE, crashes after launch and KPI lights). Each product and
   platform is its own: no versions, results or answers are taken from another platform.
 - Features are grouped by the **app version** the Kanban roadmap puts them in, newest first, then 「Not tested yet」.
   Only the next GM is open; the Version menu adds the next GMs. The roadmap is re-read every few hours, or now with
@@ -615,6 +627,13 @@ dropdown opens on hover.
 **Sharing on the network.** With `--lan`, other computers enter a passcode once (printed at start, or set it with
 `--passcode <code>` to keep people signed in across restarts). It keeps the network out, but pages aren't encrypted.
 
+**Settings and 「Rules and knowledge」.** `/settings/` holds this browser's appearance, language and name (usage is always shown as a
+share of a 6.25× Team seat; the seat is fixed). `/settings/rules/` (linked from Settings) shows what the agent is told and what it
+knows, read from the repo and never changed there: **Rules** (the rules for every session, the team preferences by
+kind of work, each product's own rules, and which files each skill reads on every platform or on one) and
+**Knowledge** (every domain-knowledge entry by product, then area or feature, with its status and what is parked in
+the inbox). Filter by product, platform and kind, or search.
+
 **Single-page servers.** Each page can also run alone, without a passcode (anyone on the network with the address can
 read it), so share through `pages.ts` instead. They take the next free port when busy; stop one with Ctrl+C. Don't
 leave a review server running for a draft already saved: saving again overwrites that version.
@@ -634,7 +653,9 @@ has no Figma screenshot from its spec PDF; `--runs <folders>` limits the page to
 
 ```text
 .
-├── AGENTS.md                 # Rules for agents, incl. the team preferences (read first)
+├── AGENTS.md                 # Rules for every agent session, and the index of the team preferences (read first)
+├── preferences/              # The team preferences by kind of work (ebugs, analysis, figma, runs, qa-reports,
+│                             #   pages, at): read when that work starts, not by every session
 ├── AGENTS-HISTORY.md         # Full wording and history of the team preferences (read on need)
 ├── CLAUDE.md                 # Points Claude Code at AGENTS.md
 ├── INVESTIGATE.md            # Ideas to investigate, not implemented
@@ -651,8 +672,10 @@ has no Figma screenshot from its spec PDF; `--runs <folders>` limits the page to
     ├── knowledge/            # Facts true of every CyberLink product (KC-…)
     └── <product>/            # pdr = PowerDirector, phd = PhotoDirector
         ├── product.json      # App ids per platform, ECL names, ticket prefixes, QR template, languages, roadmap sheet
-        ├── profile/          # The product's own rules (preferences.md, <skill>.md)
+        ├── profile/          # The product's own rules (preferences.md, <skill>.md, <skill>.<platform>.md;
+        │                     #   at/<platform>/ = its AT reference, scripts/at-reference.ts)
         ├── releases.json     # GM dates and roadmap items (from Kanban, never hand-edited)
+        ├── skipped.json      # Roadmap items skipped per platform: no table, tested and filed by hand (skip.ts)
         ├── knowledge/        # Facts true of every feature of the product (KP-…)
         └── <feature>/        # One folder per feature (below)
 ```
@@ -674,14 +697,17 @@ has no Figma screenshot from its spec PDF; `--runs <folders>` limits the page to
 Facts no spec states (terms, product-wide rules, debug menus, server and tier switches, log lines, quirks) are short
 Markdown entries at three scopes: `library/knowledge/` (`KC-…`), `library/<product>/knowledge/` (`KP-…`) and
 `library/<product>/<feature>/knowledge/` (`KF-…`). Hand the agent a note or a document and the `domain-knowledge`
-skill files each fact at the right scope. Drafts and run segments read them merged:
+skill files each fact at the right scope. Every skill reads them merged before its work (an analysis, a run segment,
+an eBug draft, a bug verify, an AT conversion) and parks what it learns:
 
 ```bash
 node scripts/knowledge.ts pdr/ai-mini-drama ios --for run
 ```
 
-`--ids` lists them one per line, `--grep <word>` finds one, `--check` validates. Something you say during a run is
-parked in the inbox and filed after the phase. Originals stay on your computer; only entries and extracted text are
+`--for` takes `analysis`, `run`, `ebug`, `verify` or `at`; `--ids` lists them one per line, `--grep <word>` finds
+one, `--check` validates, `inbox` shows what is parked. Something you say or the agent learns during any work is
+parked in the inbox and filed at the wrap-up. The pages server shows every entry under Settings › Rules and
+knowledge. Originals stay on your computer; only entries and extracted text are
 committed.
 
 ### Inside a feature folder
@@ -764,13 +790,18 @@ current list.
 | `ebug-tr-filer` | Dedupe, format check, review page, filing through the IF3 API, read-back (needs `~/.ecl_token`) |
 | `qa-report` | Verify a TR's bugs on its build and file the QA Report (needs `~/.ecl_token`) |
 | `figma` | Full Design Figma data (source) and the design check against the app (conformance) |
-| `at-conversion` | A finished Android table → AT checklist in the team's sheet format and pytest code |
+| `at-conversion` | A finished table (Android, or iOS where the product has an iOS AT repo) → AT checklist in the team's sheet format and pytest code in that repo's shape |
 | `domain-knowledge` | Facts no spec states, filed at CyberLink, product or feature scope |
-| `whats-next` | Refreshes the Dashboard's 「To do」 summary after every completed run, Save, filing or AT conversion |
-| `capabilities` | `/capabilities`: what the repo can do, what each capability needs, and whether this computer is ready |
+| `whats-next` | Refreshes the Dashboard's 「To do」 summary after every test on a device (run, recheck, MUI, design check, verification), Save, filing or AT conversion |
+| `crash-rate` | The Dashboard's 「Crashes & known bugs」 tab: crash rates per version read from iDelphiva (the connector must be connected in the session) and saved; the product's open eBugs read from eCL |
+| `capabilities` | `/capabilities`: everything the repo can do (the workflows, and also knowledge, rules, page servers, settings, roadmap, upkeep, where things are), what each needs, and whether this computer is ready |
 
 Each skill's `SKILL.md` holds its workflow; details sit in `references/` and are read only when a task needs them,
-so a run segment doesn't load the analysis rules. A skill's `HISTORY.md` records why its rules exist. The eBug skills
+so a run segment doesn't load the analysis rules. **Products and platforms are kept apart the same way:** a skill
+names no product (its rules are in `library/<product>/profile/`), and one platform's device detail is in that
+platform's file (`run-ios.md` / `run-android.md`, `code-ios.md` / `code-android.md`), so a run reads only its own.
+`node scripts/skill-lint.ts` holds both. Each `SKILL.md` opens with the team preferences file for its work
+(`preferences/<topic>.md`) and its knowledge step. A skill's `HISTORY.md` records why its rules exist. The eBug skills
 share their spec agent v2 rules in `ebug-tr-filer/references/spec-agent-v2-overlay.md`.
 
 **Edit skills under `.claude/skills/` only**, then copy them to `.codex/skills/`:
@@ -790,7 +821,7 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | --- | --- |
 | `status.ts` | Every approved table and open draft |
 | `capabilities.ts [<id>] [--json]` | What this computer is ready for, and how to fix what is missing |
-| `profile.ts <product> [<skill>] \| --list` | A product's own rules |
+| `profile.ts <product> [<skill>] [--platform p] \| --list` | A product's own rules (with `--platform`, only that platform's file) |
 | `fingerprint.ts <feature> <platform> <files…>` | Spec files vs the approved table: NEW, SAME or CHANGED |
 | `add-spec.ts <feature> <files…>` | Copies a spec set into `specs/<date>/` |
 | `new-draft.ts <feature> <platform> --title "<Name>" <files…>` | Starts a draft and records its spec set |
@@ -835,7 +866,7 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | `log-slice.ts <run dir> <pull dir>` | Cuts a log pull into per-case excerpts |
 | `mui-strings.ts <feature> --apk <file>` | A feature's strings in every language, from the Android APK |
 | `runs-storage.ts` | Measures run folders; clears restorable copies only with `--apply` |
-| `token-usage.ts`, `usage-log.ts`, `settings.ts` | Token and plan usage for run reports; this computer's seat size |
+| `token-usage.ts`, `usage-log.ts`, `settings.ts` | Token and plan usage for run reports (always a 6.25× Team seat); this computer's settings |
 
 **eBugs, QA Reports and AT**
 
@@ -844,20 +875,25 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | `ebug-defaults.ts <feature> <platform>` | Filing defaults from the newest filed batch |
 | `ebug-review.ts <batch dir>` | Builds a batch's eBug review page |
 | `qa-report.ts check \| text \| upload …` | A QR's text, review page and per-bug evidence upload |
-| `at.ts` | AT conversion: selection, checklist, pytest code |
+| `at.ts` | AT conversion: selection, checklist, pytest code (`--platform android\|ios`) |
+| `at-reference.ts` | A product's AT reference on a platform: reads the team's AT repo into a digest of steps and locators, and prints a feature's slice |
 | `regression.ts [<feature> <platform\|both>]` | Marks a table as AT (Regression) and links its Jenkins job |
 
 **Pages and repo upkeep**
 
 | Script | What it does |
 | --- | --- |
-| `pages.ts [--lan] [--passcode <code>] [--idle <min>]` | The Dashboard and every table's tabs on one address |
+| `pages.ts [--lan] [--passcode <code>] [--port <n>] [--idle <min>]` | The Dashboard, every table's tabs, Settings and Rules and knowledge on one address |
 | `plan-page.ts`, `results-page.ts`, `coverage-page.ts`, `design-page.ts` | Single pages, built or served alone |
 | `roadmap.ts <product\|all> fetch \| show` | Reads the Kanban roadmap into `releases.json` and each `release.json` |
+| `skip.ts [<product> <platform> "<item title>" [--note "<why>"] [--off]]` | Marks a roadmap item as skipped (no table, tested and filed by hand): listed apart on the Dashboard, left out of To do |
+| `crash.ts [due] \| <product> <platform> show \| template \| save <draft.json> --by <who>` | Crash rates for the Dashboard's last tab: which readings are missing or over a week old, the draft's shape, and saving what an agent read from iDelphiva (this computer only) |
+| `known-bugs.ts <product> <platform> [--cached] [--json] \| import <weekly.json>` | The product's eBug report, counted as the team's weekly eBug report is (Current, Others and each one's postponed; bugs new in the current version apart): writes this week's point and its list snapshot, prints the figures; `import <weekly.json>` takes in the team's weekly history (reading only) |
+| `quality.ts <product> <platform> [--cached] [--json] \| escapes [<version>] \| tag <BugCode> <case\|agent\|scope\|clear> …` | Quality after release per version of the roadmap (found before GM, escaped, [CS], hotfixes, DRE, shares, crash-free D+7 / D+30, KPI light), the escaped bugs, and why each was missed (kept in `library/<product>/escapes.<platform>.json`) |
 | `summary.ts due \| <product> <platform> facts \| save <draft.json> --by <agent> \| show` | The Dashboard's 「To do」 summaries: which need writing, today's facts for the agent, and saving its draft |
-| `knowledge.ts <feature> …` | Merged domain knowledge, validation, inbox |
+| `knowledge.ts <feature> [<platform>] [--for analysis\|run\|ebug\|verify\|at] …` | Merged domain knowledge, validation, inbox |
 | `page-lint.ts` | Holds pages to the shared components and HTML rules |
-| `skill-lint.ts`, `sync-skills.ts` | Keep skills product-neutral; copy them to `.codex/skills/` |
+| `skill-lint.ts`, `sync-skills.ts` | Keep skills product-neutral and one platform's detail in that platform's file; copy them to `.codex/skills/` |
 | `pr-check.ts` | Checks a branch before a push or PR |
 
 `npm run <name>` shortcuts exist for the common ones (`status`, `check`, `review`, `export`, `fingerprint`,
@@ -882,7 +918,7 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 
 - Write scripts in TypeScript; after changing one, run `npm run typecheck`, and `npm test` for shared or figma code.
 - Change skills under `.claude/skills/` only, then `node scripts/sync-skills.ts`.
-- Add standing preferences to [`AGENTS.md`](AGENTS.md) › Team preferences (dated; one product only → its profile),
+- Add standing preferences to [`AGENTS.md`](AGENTS.md) › *Every session* or the topic's file in `preferences/` (dated; one product only → its profile),
   and feature requests to the feature's `requests.md`, never to a personal agent memory.
 - Before changing a page, read [`scripts/PAGES.md`](scripts/PAGES.md).
 - Never edit an approved `cases.csv` by hand; go through a draft and the review page.

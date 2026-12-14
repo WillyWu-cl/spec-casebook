@@ -1,12 +1,13 @@
 # On-device run (Android)
 
-Part of the spec-agent-v2 skill. Android runs follow every rule of `run.md`; only the device commands change. The
+Part of the spec-agent-v2 skill. Android runs follow every rule of `run.md`; this file is the Android side of it
+(an Android run does not read `run-ios.md`). The
 client is `node scripts/device-android.ts <run dir> <command>` (Appium + UiAutomator2 on the QA Sony Xperia 10 III,
 adb serial HQ61563393, Android 12, 1080 × 2520; setup in README › Android phone setup).
 
 What one product's Android build has (its debug controls, tier switch, server switch, accessibility-id style, a
 feature's debug export) is in the product profile, printed by `node scripts/profile.ts <product>/<feature>
-spec-agent-v2`; read it at the segment start, with `run.md`. The bullets marked *product profile* below keep only
+spec-agent-v2 --platform android`; read it at the segment start, with `run.md`. The bullets marked *product profile* below keep only
 the rule that holds for every product. Why a rule exists is in `../HISTORY.md`.
 
 Bullets, in order: Same commands, same files · Every action is recorded · *Drags taken as taps* · *Judging a drag* ·
@@ -81,6 +82,10 @@ settings, app language, Back / Home) · Logs · *Debug controls* and build downl
   files are not readable over adb and the phone keeps only ~1 MB of logcat, so `logcat start` at every segment start
   (background capture of the app's uid into `<run dir>/logs/.live/`) and `pull-logs <segment>` at the segment end,
   before a reinstall and before a hand-off (into `logs/<segment>-<time>/logcat-live.txt` plus a ring-buffer dump).
+  `pull-logs` restarts the capture, so **the run's last pull is `pull-logs <segment> --end`** (a phase's last segment,
+  an MUI or recheck run's end, a stop or blocker that ends the run), which stops it; then `logcat status` must say
+  `not running` with no other capture of the phone (`logcat stop --all` stops leftovers; `logcat start` also does).
+  2026-12-11: every earlier run had left its capture writing, eight on two phones for up to 6 days.
   Logs hold server keys: they stay in the git-ignored `logs/`, eBugs cite excerpts only.
 - **Debug controls (product profile).** Which debug controls an Android build has (debug overlay, fault switches,
   tier switch, log and server switches, QA menu rows that must never be tapped) is in the product profile, with the
