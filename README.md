@@ -459,6 +459,7 @@ of the repo.
 | Verify bugs and write a QR | `/qa-report <TR>` |
 | Convert a table to AT | "Convert Video Enhance Android to AT, P1" |
 | Run the MUI test | "Run the MUI phase for …" (only on request, never part of a full run) |
+| Test event tracking (Mixpanel, UMA) | "Test the Mixpanel / UMA events in <sheet link>" (`qa_log_check`: the sheet becomes expectations, the app's log is scored against them) |
 | Check the app against the Design | "Does the app match the Design for …?" |
 | Teach it a fact | "Remember that …" or hand over notes (domain knowledge) |
 | See what it knows and is told | "Show me the knowledge page" (Settings › Rules and knowledge), or "What do you know about … on PowerDirector?" |
@@ -794,6 +795,7 @@ current list.
 | `domain-knowledge` | Facts no spec states, filed at CyberLink, product or feature scope |
 | `whats-next` | Refreshes the Dashboard's 「To do」 summary after every test on a device (run, recheck, MUI, design check, verification), Save, filing or AT conversion |
 | `crash-rate` | The Dashboard's 「Crashes & known bugs」 tab: crash rates per version read from iDelphiva (the connector must be connected in the session) and saved; the product's open eBugs read from eCL |
+| `qa_log_check` | Event tracking (Mixpanel, UMA…) against the product's tracking sheet: parse every tab, list what each platform has to verify, journeys and account states, log capture, and the log scored event by event (wrong values, missing params, events missing from one sink) |
 | `capabilities` | `/capabilities`: everything the repo can do (the workflows, and also knowledge, rules, page servers, settings, roadmap, upkeep, where things are), what each needs, and whether this computer is ready |
 
 Each skill's `SKILL.md` holds its workflow; details sit in `references/` and are read only when a task needs them,
@@ -887,6 +889,7 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | `plan-page.ts`, `results-page.ts`, `coverage-page.ts`, `design-page.ts` | Single pages, built or served alone |
 | `roadmap.ts <product\|all> fetch \| show` | Reads the Kanban roadmap into `releases.json` and each `release.json` |
 | `skip.ts [<product> <platform> "<item title>" [--note "<why>"] [--off]]` | Marks a roadmap item as skipped (no table, tested and filed by hand): listed apart on the Dashboard, left out of To do |
+| `log-check.ts parse <sheet.xlsx> --out <events.json> \| plan <events.json> --platform p \| check <events.json> <logs…> --platform p --product <product>` | Event tracking (`qa_log_check`): a tracking sheet → expectations and the sheet's own issues; what a platform has to verify; captured logs scored against the sheet, sink against sink, with coverage |
 | `crash.ts [due] \| <product> <platform> show \| template \| save <draft.json> --by <who>` | Crash rates for the Dashboard's last tab: which readings are missing or over a week old, the draft's shape, and saving what an agent read from iDelphiva (this computer only) |
 | `known-bugs.ts <product> <platform> [--cached] [--json] \| import <weekly.json>` | The product's eBug report, counted as the team's weekly eBug report is (Current, Others and each one's postponed; bugs new in the current version apart): writes this week's point and its list snapshot, prints the figures; `import <weekly.json>` takes in the team's weekly history (reading only) |
 | `quality.ts <product> <platform> [--cached] [--json] \| escapes [<version>] \| tag <BugCode> <case\|agent\|scope\|clear> …` | Quality after release per version of the roadmap (found before GM, escaped, [CS], hotfixes, DRE, shares, crash-free D+7 / D+30, KPI light), the escaped bugs, and why each was missed (kept in `library/<product>/escapes.<platform>.json`) |

@@ -56,6 +56,7 @@ const CAPS: { id: string; name: string; need: string[]; optional?: string[] }[] 
   { id: 'design', name: 'Design check: app against the Design Figma (figma, conformance)', need: ['node', 'python', 'figmaMcp', 'adb', 'appium'], optional: ['figmaToken'] },
   { id: 'figma-data', name: 'Full Design Figma data (figma, source)', need: ['node', 'figmaMcp'], optional: ['figmaToken'] },
   { id: 'mui', name: 'MUI (translation and truncation) phase', need: ['node', 'deps', 'adb', 'appium'], optional: ['ecl'] },
+  { id: 'tracking', name: 'Event tracking (Mixpanel, UMA) against the tracking sheet (qa_log_check, log-check.ts)', need: ['node', 'deps'], optional: ['adb'] },
   { id: 'knowledge', name: 'Domain knowledge: add to it, read a brief, check it (domain-knowledge, knowledge.ts)', need: ['node'] },
   { id: 'at', name: 'Convert a table to AT checklist and code; read an AT repo into the AT reference (at-conversion)', need: ['node', 'deps', 'python'], optional: ['atCreds'] },
   { id: 'whats-next', name: 'Refresh the Dashboard\'s To do summary (whats-next)', need: ['node'] },

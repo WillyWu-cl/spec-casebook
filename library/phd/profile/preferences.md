@@ -16,3 +16,10 @@ this file.
 - **PHD Premium by the backdoor (user, 2026-11-12).** A PhotoDirector Android run never waits for a Premium sign-in:
   the agent turns 「Set to subscriber」 on (Premium) or off (Free) in Settings › About's debug dialog itself
   (`run-android.md`, KP-131).
+- **Real subscriptions on Android only (user, 2026-12-14).** When a PhotoDirector test needs a real subscription
+  (e.g. `Monetize_Subscription_Pay` / `Monetize_Trial_Pay` events), subscribe only on Android, with the Google Play
+  test account, and confirm the SKU and price shown before the final tap; on iOS never complete a subscription: stop at
+  the App Store sheet and cancel (premium states come from the debug subscription switch). The rule covers
+  subscriptions only: credit purchases (`Monetize_Credit_*`) and one-time IAP packs (`Monetize_IAP_*`, user
+  2026-12-14) may be bought on both platforms, the item and price
+  confirmed before the final tap.

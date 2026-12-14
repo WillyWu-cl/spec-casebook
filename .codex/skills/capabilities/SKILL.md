@@ -43,6 +43,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 | Runs on a phone | Run a table on the QA iPhone | `spec-agent-v2` (run) | `run-ios` |
 | Runs on a phone | Recheck the open questions a run left not reached (only their rows; a Figma reading question is read in Figma) | `spec-agent-v2` (run) | `run-android` / `run-ios` |
 | Runs on a phone | MUI phase: translations and truncation per language | `spec-agent-v2` (MUI) | `mui` |
+| Runs on a phone | Event tracking (Mixpanel, UMA…): check the events the app sends against the product's tracking sheet | `qa_log_check` | `tracking` |
 | Bugs, verifies and reports | Draft eBugs from a run's failures and show them on a review page | `ebug-draft-generator` | `ebugs` |
 | Bugs, verifies and reports | Dedupe, format-check and file the reviewed eBugs on a TR | `ebug-tr-filer` | `ebugs` |
 | Bugs, verifies and reports | Verify a TR's bugs on its build and file the QA Report | `qa-report` | `qr` |
@@ -107,6 +108,16 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 - Bring: the languages implemented and the translation sheet (else the run lists doubtful translations for you).
 - Access: as a run; Android translations are read from the build's APK first.
 - Say: "Run the MUI phase for <feature> on Android."
+
+**Event tracking** (`qa_log_check`)
+- Bring: the tracking sheet (a Google Sheet link, or the Excel file) and the platform; the build under test.
+- Access: the Google Drive connector to export the sheet (else send the .xlsx); the phone on USB for the log capture
+  (Android today; on iOS the way to read the events is found the first time and kept in the product's profile).
+- Stays yours: the sheet's QA ticks, answers to the sheet's own issues, and every purchase the product's rules allow
+  (item and price told to you first).
+- Makes: `library/<product>/<feature>/specs/<date>/extracted/events.json`, the platform's plan and journey table,
+  and per run `log-check/summary.md` and `coverage.csv`.
+- Say: "Test the Mixpanel / UMA events in <sheet link> on Android."
 
 **eBug drafts and filing** (`ebug-draft-generator`, then `ebug-tr-filer`)
 - Bring: the run (or findings) to draft from; the TR to file on and its build.
