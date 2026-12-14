@@ -1,0 +1,64 @@
+Saved file: 2026-12-08-14-45-21-249.jpg
+
+clc2pa-cli 1.0.1127 verify --summary:
+{"validation_state":"Valid","manifest_count":1,"title":"2026-12-08-14-45-21-249.jpg","issuer":"CyberLink","sign_time":"","source_type":"compositeWithTrainedAlgorithmicMedia","source_type_known":true,"generative_ai_declared_here":true,"generative_ai":true,"ai":true,"actions":["c2pa.created"]}
+exit=0
+
+c2patool 0.26.68:
+{
+  "active_manifest": "urn:c2pa:eab4bc83-0cd2-4cbc-ae8d-88db860aed35",
+  "manifests": {
+    "urn:c2pa:eab4bc83-0cd2-4cbc-ae8d-88db860aed35": {
+      "claim_generator_info": [
+        {
+          "name": "PhotoDirector",
+          "version": "20.19.5",
+          "com.cyberlink.clc2pa": "1.0",
+          "org.contentauth.c2pa_rs": "0.90.20"
+        }
+      ],
+      "title": "2026-12-08-14-45-21-249.jpg",
+      "instance_id": "xmp:iid:f0131656-9e85-4c21-bbbe-ab3e8906bf15",
+      "assertions": [
+        {
+          "label": "c2pa.actions.v2",
+          "data": {
+            "actions": [
+              {
+                "action": "c2pa.created",
+                "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia"
+              }
+            ]
+          },
+          "created": true
+        }
+      ],
+      "signature_info": {
+        "alg": "Es256",
+        "issuer": "CyberLink",
+        "common_name": "CyberLink",
+        "cert_serial_number": "140686878470023430194644352802509814899"
+      },
+      "label": "urn:c2pa:eab4bc83-0cd2-4cbc-ae8d-88db860aed35",
+      "claim_version": 2
+    }
+  },
+  "validation_status": [
+    {
+      "code": "signingCredential.untrusted",
+      "url": "self#jumbf=/c2pa/urn:c2pa:eab4bc83-0cd2-4cbc-ae8d-88db860aed35/c2pa.signature",
+      "explanation": "signing certificate untrusted"
+    }
+  ],
+  "validation_results": {
+    "activeManifest": {
+      "success": [
+        {
+          "code": "claimSignat
+
+logcat at save:
+2026-12-08 14:45:21.242  2099  2099 I [PHD-A][Analytics]: Photo_Result_Save:{used_features=ai_people_bg}
+2026-12-08 14:45:21.242  2099  2099 I [PHD-A][Analytics]: Photo_Result_Save:{used_people_bg=Style_7034_Sunset-Beach_PeopleBackground}
+2026-12-08 14:45:21.250  2099  2174 D masteraccess.Exporter: Save type:image/jpeg
+2026-12-08 14:45:21.335  2099  2174 D x02     : Sign content://media/external/images/media/1000011829: usedGenerativeAi=true, sources=[PhDM_example_08.jpg=NO_MANIFEST]
+2026-12-08 14:45:21.345  2099  2174 D x02     : Signed content://media/external/images/media/1000011829: usedGenerativeAi=true, sources=[PhDM_example_08.jpg=NO_MANIFEST]

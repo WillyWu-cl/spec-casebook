@@ -1,0 +1,26 @@
+{
+  "qr": "QR261208-0034",
+  "url": "https://ecl.cyberlink.com/IF3/qr/BPM/FormView/QR261208-0034",
+  "tr": "TR261208-0011",
+  "template": "Standard Report (QRTemplateID 14830)",
+  "created": "2026-12-08 16:05",
+  "tester": "WILLY_WU",
+  "counts": {"OK": 5, "Fail": 3, "Hold": 0},
+  "rows": {
+    "PHA262026P0185": "Fail -> status Fail",
+    "PHA262026P0186": "OK -> status Close",
+    "PHA26V202P0001": "OK -> status Close",
+    "PHA26V202P0002": "Fail -> status Fail",
+    "PHA26V202P0003": "OK -> status Close",
+    "PHA26V202P0004": "OK -> status Close",
+    "PHA26V202P0005": "Fail -> status Fail",
+    "PHA26V202P0006": "OK -> status Close"
+  },
+  "files_on_each_bug": "3 per bug (24), names match each Reason; read back with ecl_if3.py files",
+  "readback": "every field, State and Reason on the saved QR matches qr-text.txt",
+  "notes": [
+    "Operation System left unchecked: the template offers Android 11-15 only; Details line a names Android 16.",
+    "qa-report.ts check fails only on env.account (phone not signed in); uploads ran ecl_if3.py upload per bug directly.",
+    "P0001 and P0005 showed TRCreated for about a minute after Create, then Close / Fail."
+  ]
+}

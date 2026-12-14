@@ -1,0 +1,64 @@
+Saved file: 2026-12-08-14-52-24-402.jpg
+
+clc2pa-cli 1.0.1127 verify --summary:
+{"validation_state":"Valid","manifest_count":1,"title":"2026-12-08-14-52-24-402.jpg","issuer":"CyberLink","sign_time":"","source_type":"compositeWithTrainedAlgorithmicMedia","source_type_known":true,"generative_ai_declared_here":true,"generative_ai":true,"ai":true,"actions":["c2pa.created"]}
+exit=0
+
+c2patool 0.26.68:
+{
+  "active_manifest": "urn:c2pa:6d52ad49-ed3a-498b-a4a8-3090e3a3882e",
+  "manifests": {
+    "urn:c2pa:6d52ad49-ed3a-498b-a4a8-3090e3a3882e": {
+      "claim_generator_info": [
+        {
+          "name": "PhotoDirector",
+          "version": "20.19.5",
+          "org.contentauth.c2pa_rs": "0.90.20",
+          "com.cyberlink.clc2pa": "1.0"
+        }
+      ],
+      "title": "2026-12-08-14-52-24-402.jpg",
+      "instance_id": "xmp:iid:3d1e2a75-b536-456c-8eb2-1c06c5bbb4e1",
+      "assertions": [
+        {
+          "label": "c2pa.actions.v2",
+          "data": {
+            "actions": [
+              {
+                "action": "c2pa.created",
+                "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia"
+              }
+            ]
+          },
+          "created": true
+        }
+      ],
+      "signature_info": {
+        "alg": "Es256",
+        "issuer": "CyberLink",
+        "common_name": "CyberLink",
+        "cert_serial_number": "128391834857677544350240554796774723864"
+      },
+      "label": "urn:c2pa:6d52ad49-ed3a-498b-a4a8-3090e3a3882e",
+      "claim_version": 2
+    }
+  },
+  "validation_status": [
+    {
+      "code": "signingCredential.untrusted",
+      "url": "self#jumbf=/c2pa/urn:c2pa:6d52ad49-ed3a-498b-a4a8-3090e3a3882e/c2pa.signature",
+      "explanation": "signing certificate untrusted"
+    }
+  ],
+  "validation_results": {
+    "activeManifest": {
+      "success": [
+        {
+          "code": "claimSignat
+
+logcat at save:
+2026-12-08 14:52:24.397  2099  2099 I [PHD-A][Analytics]: Photo_Result_Save:{used_features=adjustment}
+2026-12-08 14:52:24.397  2099  2099 I [PHD-A][Analytics]: Photo_Result_Save:{used_features=ai_exposure}
+2026-12-08 14:52:24.403  2099  2174 D masteraccess.Exporter: Save type:image/jpeg
+2026-12-08 14:52:24.474  2099  2174 D x02     : Sign content://media/external/images/media/1000011832: usedGenerativeAi=true, sources=[PhDM_example_02.jpg=NO_MANIFEST]
+2026-12-08 14:52:24.485  2099  2174 D x02     : Signed content://media/external/images/media/1000011832: usedGenerativeAi=true, sources=[PhDM_example_02.jpg=NO_MANIFEST]

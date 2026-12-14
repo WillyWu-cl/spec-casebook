@@ -63,3 +63,11 @@ Filed with `qa-report/references/final-report.md` as written (team template QR26
 - Template `QRTemplateID=1655` on the PHD-A TRs (`product.json` › `android.final_template_id`).
 - Filed by WILLY_WU: QR261126-0069 … 0078 (20.18.1 R10, 20.19.0 R1–R9). Known Bugs on the 20.19 TRs read 48
   (S2:13, S3:33, S4:2) on 2026-11-26.
+- Filed by WILLY_WU 2026-12-14: R11–R17 (QR261214-0004 … 0009, 0011). Scope per the user: R11–R14 Fully Test,
+  R15+ Basic Functional Test, R17 also Localization Test; Bug Verification added where the verify list was done
+  (R11, R12, R17). Known Bugs read 67 (S2:21, S3:44, S4:2) on R12/R16 and 64 (S2:19, S3:43, S4:2) on R17.
+- **Closing a TR after its Final Report (user, 2026-12-14).** TR page › Done › Result **Fail**, fail reasons ticked:
+  「S1/S2 bug found」 when the TR's QA Generated Bugs include S1 or S2; 「Bug verify fail」 when its verify list has a
+  Fail row; neither → 「Failed by known serious bug(s)」. Checkbox values `S1S2BugFound`, `BugVerifyFail`,
+  `FailedByKnownSeriousBugS`; read back, then Save once. R11–R17 closed this way 2026-12-14 (R11/R13/R14/R15 S1/S2,
+  R17 Bug verify fail, R12/R16 known serious).

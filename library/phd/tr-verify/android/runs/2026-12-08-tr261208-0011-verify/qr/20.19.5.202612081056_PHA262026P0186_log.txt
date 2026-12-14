@@ -1,0 +1,19 @@
+dumpsys meminfo Native Heap PSS (KB), one process: Edit Room, Deblur x20, Filter x20, leave Edit Room, trim
+13:20:35	pid=15524	p4-launcher	NativePSS_KB=154299	TotalPSS_KB=447140
+13:20:44	pid=15524	p4-editroom-baseline	NativePSS_KB=172479	TotalPSS_KB=459423
+13:20:53	pid=15524	p4-editroom-baseline-enhance-tab	NativePSS_KB=172123	TotalPSS_KB=447515
+13:21:15	pid=15524	p4-deblur-run1-afterX	NativePSS_KB=248283	TotalPSS_KB=529632
+13:22:06	pid=15524	p4-deblur-run5-afterX	NativePSS_KB=367063	TotalPSS_KB=622915
+13:23:10	pid=15524	p4-deblur-run10-afterX	NativePSS_KB=356399	TotalPSS_KB=614121
+13:24:13	pid=15524	p4-deblur-run15-afterX	NativePSS_KB=356419	TotalPSS_KB=614856
+13:25:17	pid=15524	p4-deblur-run20-afterX	NativePSS_KB=366635	TotalPSS_KB=625126
+13:25:27	pid=15524	p4-before-filter	NativePSS_KB=223287	TotalPSS_KB=476946
+13:25:52	pid=15524	p4-filter-use1-afterX	NativePSS_KB=252875	TotalPSS_KB=526211
+13:27:02	pid=15524	p4-filter-use10-afterX	NativePSS_KB=283151	TotalPSS_KB=647822
+13:28:20	pid=15524	p4-filter-use20-afterX	NativePSS_KB=322639	TotalPSS_KB=681841
+13:28:33	pid=15524	p4-launcher-after-leave	NativePSS_KB=223675	TotalPSS_KB=623151
+13:28:54	pid=15524	p4-launcher-after-leave+20s	NativePSS_KB=209239	TotalPSS_KB=542681
+13:29:00	pid=15524	p4-after-trim-RUNNING_CRITICAL	NativePSS_KB=208251	TotalPSS_KB=521590
+
+CImageBuffer Memory Leak Detected lines from 13:20:35 to 13:29:00 (this Deblur and Filter process):
+0

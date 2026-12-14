@@ -1,0 +1,16 @@
+Saved file: 2026-12-08-14-43-23-900.jpg
+
+clc2pa-cli 1.0.1127 verify --summary:
+clc2pa: sdk: no JUMBF data found
+exit=3
+
+c2patool 0.26.68:
+Error: No claim found
+c2patool exit=1
+
+
+logcat at save:
+2026-12-08 14:43:23.895  2099  2099 I [PHD-A][Analytics]: Photo_Result_Save:{used_features=ai_glow_up}
+2026-12-08 14:43:23.900  2099  2174 D masteraccess.Exporter: Save type:image/jpeg
+2026-12-08 14:43:23.952  2099  2174 D x02     : Sign content://media/external/images/media/1000011828: usedGenerativeAi=false, sources=[PhDM_example_03.jpg=NO_MANIFEST]
+2026-12-08 14:43:23.954  2099  2174 D x02     : Not signed by policy: content://media/external/images/media/1000011828, usedGenerativeAi=false, sources=[PhDM_example_03.jpg=NO_MANIFEST]

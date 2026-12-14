@@ -1,0 +1,25 @@
+Denoise on one 1600x1600 portrait, one app process (Set to subscriber ON), getImageDenoiseBuffer:
+2026-12-08 13:12:50.480 12811 13325 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 7470 ms, w = 1600, h = 1600
+2026-12-08 13:13:26.797 12811 13325 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 8774 ms, w = 1600, h = 1600
+2026-12-08 13:13:54.029 12811 13325 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 14488 ms, w = 1600, h = 1600
+2026-12-08 13:14:22.021 12811 13325 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 14472 ms, w = 1600, h = 1600
+2026-12-08 13:14:50.095 12811 13325 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 14424 ms, w = 1600, h = 1600
+2026-12-08 13:15:18.062 12811 13325 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 14592 ms, w = 1600, h = 1600
+2026-12-08 13:15:45.661 12811 13325 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 14465 ms, w = 1600, h = 1600
+2026-12-08 13:18:26.778 12811 13325 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 14389 ms, w = 1600, h = 1600
+2026-12-08 13:19:15.436 14603 15082 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 7769 ms, w = 1600, h = 1600
+2026-12-08 13:19:38.322 14603 15082 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 10337 ms, w = 1600, h = 1600
+2026-12-08 13:20:01.798 14603 15082 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 10270 ms, w = 1600, h = 1600
+
+Native heap after each run (KB):
+13:13:13	pid=12811	denoise-run1-afterX	NativePSS_KB=234027	TotalPSS_KB=498223
+13:13:34	pid=12811	denoise-run2-afterX	NativePSS_KB=294063	TotalPSS_KB=559927
+13:14:02	pid=12811	denoise-run3-afterX	NativePSS_KB=324535	TotalPSS_KB=592456
+13:14:30	pid=12811	denoise-run4-afterX	NativePSS_KB=281459	TotalPSS_KB=539232
+13:14:58	pid=12811	denoise-run5-afterX	NativePSS_KB=293459	TotalPSS_KB=552313
+13:15:26	pid=12811	denoise-run6-afterX	NativePSS_KB=323771	TotalPSS_KB=584459
+13:15:55	pid=12811	denoise-run7-afterX	NativePSS_KB=323831	TotalPSS_KB=585419
+13:18:33	pid=12811	denoise-run8-after120s-idle-afterX	NativePSS_KB=280779	TotalPSS_KB=529764
+13:19:22	pid=14603	p3-denoise-run1-afterX	NativePSS_KB=259083	TotalPSS_KB=538991
+13:19:46	pid=14603	p3-denoise-run2-afterX	NativePSS_KB=299167	TotalPSS_KB=543185
+13:20:09	pid=14603	p3-denoise-run3-afterX	NativePSS_KB=316579	TotalPSS_KB=555314
