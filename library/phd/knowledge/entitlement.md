@@ -32,3 +32,14 @@ After buying Premium, Mine's entitlement styling updates when the user returns t
 
 After the free use, returning shows the paid Generate, never 「1 Free Trial」 again; on entry the CTA never flashes
 the paid price before showing Free Trial. Seen on AI Hairstyle, AI Expand (Android) and iOS Creative Studio.
+
+## KP-160 Where a Free user meets the Premium page on Android 20.19.5
+- kind: fact · platform: android · use: analysis, run · tags: entitlement, paywall, premium, free, iap
+- source: event-tracking run 2026-12-14-r1 R1-b, R1-c, R1-d, R1-f O-9, O-22 (S23, Test server; inbox I-022, I-028, I-030, I-035) · verified: 20.19.5 (2026-12-15)
+
+Paywalls open on the action, not on save. VIP-locked for Free (Premium page or 「UNLOCK TO VIP」): AI Removal's ✓
+(Remove itself runs), AI Enhance apply, AI Enhance Advanced (an 「Unlock Pro Premium」 dialog, no generation, no
+charge), AI Exposure (an 「Unlock AI Features」 dialog; KP-014 names it 「Upgrade to VIP」), Quick Actions (Auto),
+AI Glow Up, premium filters / stickers on ✓, premium AI Hair Color colours and Reel Creator on Generate, Swipe
+Collage premium background / sticker / frame on the tap and a premium template on ✓, AI Background crown styles
+(「Sunset Beach」) on Generate. Closing a Premium page never showed the 「Wait, don't leave」 dialog for this user.

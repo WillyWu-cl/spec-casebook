@@ -53,3 +53,17 @@ The saved file matches the preview the user last saw (e.g. Collage pinch-zoom).
 
 Save & Share › 「Next Edit」 reopens the photo picker for a new edit, not continuing the current one. Expectation
 unconfirmed.
+
+## KP-168 AI Replace results go straight to My AI Artwork
+- kind: fact · platform: android · use: analysis, run · tags: ai-replace, artwork, result
+- source: event-tracking run 2026-12-14-r1 R1-f O-20 (S23; inbox I-037) · verified: 20.19.5 (2026-12-15)
+
+An AI Replace generation shows no result page: it lands in My AI Artwork as 「Processing…」, so anything on a result
+page (Generate More) is unreachable; Replace More is reached from the item in My AI Artwork.
+
+## KP-169 In the My AI Artwork viewer 「Create More」 sits under the delete button
+- kind: quirk · platform: android · use: run, ebug · tags: artwork, viewer, delete
+- source: event-tracking run 2026-12-14-r1 R1-f O-20 (S23) · verified: 20.19.5 (2026-12-15)
+
+A tap meant for the grid's 「Create More」 hit the viewer's delete button and opened 「Delete this photo permanently?」:
+cancel it, and check which control is on top before tapping there.

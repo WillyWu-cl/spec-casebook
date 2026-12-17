@@ -29,7 +29,7 @@ iPhone it replaces reinstalling.
 
 ## KP-131 Switching Free / Premium on Android with 「Set to subscriber」
 - kind: howto · platform: android · use: run · tags: setup, debug, tier, subscription
-- source: user 2026-11-09 (chat; inbox I-002); batch-editing run 2026-11-13-r3 R3-a, R3-g (S23); creative-reel run 2026-11-17-r1 O-1, O-3, O-13 (Pixel 8a, S23); i2v-reuse run 2026-11-19-r1 R1-setup (Pixel 8a); ai-hair-color-custom run 2026-11-20-r3 R3-e, R3-f (Pixel 8a, on and off); xmas-ny-sale run 2026-11-20-r1 R1-c (SM-A5560: gear id corrected); swipe-collage run 2026-12-02-r2-pixel8a R2-a, R2-g (Pixel 8a, on and off) · verified: 20.19.5 (90201950) (2026-12-02)
+- source: user 2026-11-09 (chat; inbox I-002); batch-editing run 2026-11-13-r3 R3-a, R3-g (S23); creative-reel run 2026-11-17-r1 O-1, O-3, O-13 (Pixel 8a, S23); i2v-reuse run 2026-11-19-r1 R1-setup (Pixel 8a); ai-hair-color-custom run 2026-11-20-r3 R3-e, R3-f (Pixel 8a, on and off); xmas-ny-sale run 2026-11-20-r1 R1-c (SM-A5560: gear id corrected); swipe-collage run 2026-12-02-r2-pixel8a R2-a, R2-g (Pixel 8a, on and off); event-tracking run 2026-12-14-r1 R1-a – R1-g (S23, off and on) · verified: 20.19.5 (2026-12-15)
 
 No sign-in needed. Launcher gear (top right; id `btnSetting` on the SM-A5560, earlier notes said `topToolBarSettingBtn`) › About: tap repeatedly just below the ‹ button
 until the debug dialog opens; turn 「Set to subscriber」 on (Premium) or off (Free), tap OK, then relaunch the app.
@@ -66,7 +66,7 @@ stays one unexplained occurrence (different signing key or server, not known).
 
 ## KP-137 After `pm clear`, turn 「Test server」 on again
 - kind: howto · platform: android · use: run, ebug · tags: setup, server, pm-clear
-- source: user, swipe-collage eBug review R1 2026-11-12 (F-46; inbox I-005, was swipe-collage KF-002); creative-reel run 2026-11-17-r1 O-3, O-13; tr-verify run 2026-11-25-tr261124-0075-verify segment E (S23; inbox I-012); swipe-collage run 2026-12-02-r2-pixel8a R2-g (Pixel 8a, two clears) · verified: 20.19.5 (90201950) (2026-12-02)
+- source: user, swipe-collage eBug review R1 2026-11-12 (F-46; inbox I-005, was swipe-collage KF-002); creative-reel run 2026-11-17-r1 O-3, O-13; tr-verify run 2026-11-25-tr261124-0075-verify segment E (S23; inbox I-012); swipe-collage run 2026-12-02-r2-pixel8a R2-g (Pixel 8a, two clears); event-tracking qa_log_check run 2026-12-14-s23-r0 (S23; inbox I-016) · verified: 20.19.5 (2026-12-14)
 
 `pm clear` puts the app back on Production with the debug switches reset. Before going on, open the debug dialog
 (KP-131), turn 「Test server」 on (and 「Set to subscriber」 as the plan needs), OK, relaunch; the Launcher then shows
@@ -74,8 +74,7 @@ stays one unexplained occurrence (different signing key or server, not known).
 shows consent 「Get Started」, notifications, three What's-new pages, a Premium page (×), on a Free relaunch often an
 interstitial ad (its Skip / Install opens Google Play: close it) and a 「New Content」 popup; photo access and feature
 intros are asked again. The clear also turns off 「Support ScreenShot for free user」 (without it a Free user's Edit
-Room screenshots are black) and the fake credit UUID (KP-148): turn the screenshot switch on again with Test server.
-
+Room screenshots are black) and the fake credit UUID (KP-148): turn the screenshot switch on again with Test server. The [PHD-A] event lines are off until then too (KP-155).
 ## KP-148 Each server keeps its own credit UUID; `pm clear` keeps a device UUID but drops a fake one
 - kind: quirk · platform: android · use: run · tags: setup, credits, install, uuid, server, pm-clear
 - source: KP-136's sources (creative-reel 2026-11-17-r1 O-1, O-3, O-13; ai-hair-color-custom 2026-11-20-r3 R3-a); tr-verify run 2026-11-25-tr261124-0075-verify segment E (S23; inbox I-011); swipe-collage run 2026-12-02-r2-pixel8a O-22 and its R2-g logs (Pixel 8a, two clears); supersedes KP-136 · verified: 20.19.5 (90201950) (2026-12-02)
@@ -135,7 +134,7 @@ rows Blocked as observability, never as a defect, unless it is seen at the real 
 
 ## KP-145 Purchases on a Play license-tester account cost nothing
 - kind: fact · platform: android · use: run · tags: iap, purchase, subscription, license-tester, credits
-- source: xmas-ny-sale run 2026-11-20-r1 O-2, O-4 (SM-A5560's Google account) · verified: 20.19.0 (90201901) (2026-11-20)
+- source: xmas-ny-sale run 2026-11-20-r1 O-2, O-4 (SM-A5560's Google account); event-tracking run 2026-12-14-r1 R1-f O-17 – O-19 (S23's Google account: test subscription and a 10-credit pack) · verified: 20.19.5 (2026-12-15)
 
 On a license-tester Google account the Play checkout sheet shows 「Test card, always approves」 and 「This is a test
 subscription … You will not be charged.」 Credit packs and subscriptions really complete (credits are added) without
@@ -158,7 +157,7 @@ When Appium's UnicodeIME is not installed on the phone, typing through Appium fa
 
 ## KP-151 The Premium IAP page's carousel hangs UiAutomator
 - kind: quirk · platform: android · use: run · tags: iap, appium, uiautomator, tools
-- source: swipe-collage run 2026-12-02-r2-pixel8a O-21 (Pixel 8a; TC-149, TC-152, TC-168) · verified: 20.19.5 (90201950) (2026-12-02)
+- source: swipe-collage run 2026-12-02-r2-pixel8a O-21 (Pixel 8a; TC-149, TC-152, TC-168); event-tracking run 2026-12-14-r1 R1-d, R1-f O-18 (S23) · verified: 20.19.5 (2026-12-15)
 
 On the IAP page 「PhotoDirector Premium」 the auto-scrolling feature carousel keeps UiAutomator from going idle: an
 `id btn_close` press hung past 120 s and a page-source read took ~18 s. Press its ✕ with `adb shell input tap 57 173`
@@ -188,3 +187,27 @@ slipped through, delete the file and its MediaStore row.
 On PhotoDirector `activate` sends the launcher intent, which clears the task to the Launcher: an open Swipe Collage
 canvas is dropped with no Discard dialog and no restore. When a page must survive Home, return with the app switcher
 (`run-android.md` still says `activate` returns the app without restarting it).
+
+## KP-157 Google Play's purchase sheet ignores UiAutomator2 clicks
+- kind: quirk · platform: android · use: run · tags: iap, purchase, billing, appium, uiautomator, tools
+- source: event-tracking run 2026-12-14-r1 R1-f O-18 (S23, 2026-12-15; inbox I-036) · verified: 20.19.5 (2026-12-15)
+
+A UiAutomator2 element click on the Play sheet's buy / subscribe button (「1-tap buy」) reports success and changes
+nothing; one `adb shell input tap` on the button buys. Play's follow-up offers after a purchase (「50 Credits (50%
+off)」…) are declined with 「Not now」. Check the item and price on the sheet before that tap.
+
+## KP-158 The UGC preview page's playing video hangs UiAutomator
+- kind: quirk · platform: android · use: run · tags: ugc, discover, appium, uiautomator, tools
+- source: event-tracking run 2026-12-14-r1 R1-a (S23; inbox I-019) · verified: 20.19.5 (2026-12-14)
+
+On a Discover (UGC) item's preview page the looping video keeps UiAutomator from going idle: page dumps (`lbl`,
+`texts`) time out. Press its buttons by `adb shell input tap` (S23: 「Use This Template」 about 540,2098; the
+creator link is the icon right of the blue check) and read the screen by `exec-out screencap`.
+
+## KP-159 「Force show UGC tab」 adds the Discover tab
+- kind: howto · platform: android · use: run · tags: setup, debug, ugc, discover
+- source: event-tracking run 2026-12-14-r1 R1-a (S23; inbox I-020) · verified: 20.19.5 (2026-12-14)
+
+The debug dialog's switch 「Force show UGC tab」 (KP-131) adds the Discover tab, with tabs All, GPT Trends, Animate,
+Pets, Photo Ideas, Avatars, Dress Up; its items open AI Creative Studio, AI Try-On, Character Motion Swap or Image to
+Video. Turn it off again after the rows that need it.

@@ -24,3 +24,11 @@ dialog (KP-131) lists a 「Test server」 switch.
 On the first Swipe Collage entry after `launch --lang <code>` the activity is re-created while 「askResumeDraft」 shows
 the restore dialog, so the dialog vanishes (log 「WindowLeaked」) and the Template Page shows; the draft survives and is
 offered at the next entry. Run restore rows outside language launches, or enter twice before judging.
+
+## KF-007 A template slot's + sits under its frame sticker
+- kind: quirk · platform: android · use: run · tags: template, slot, frame, picker, toolbar
+- source: event-tracking run 2026-12-14-r1 R1-c, R1-e (S23; inbox I-028, I-033) · verified: 20.19.5 (2026-12-14)
+
+In a template (Year-end Recap, 3 photos) the first tap on a slot's + selects the frame sticker on top of it; a second
+tap opens 「Select 1 to 3 photos」. A template slot's photo has Removal and AI Enhance (Premium) in its tool bar; an
+Add Layer or Free photo layer showed no AI Enhance (Replace, Flip, Adjustments, Filter, Removal only).
