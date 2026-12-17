@@ -351,10 +351,16 @@ function uid() { const m = /(?:userId|appId)=(\d+)/.exec(sh(`dumpsys package ${P
 const logcatRunning = () => { if (!existsSync(LOGCAT_PID)) return 0; const pid = +readFileSync(LOGCAT_PID, 'utf8'); return phoneCaptures().some(c => c.pid === pid) ? pid : 0; };
 // Every capture startLogcat spawned for this phone, whichever run folder it writes to: the adb command line is ours
 // alone (`-T 1 --uid=`), so a match is a capture this script started. Its file is read from lsof when it can be.
+// Windows has no `ps -axo` (Git Bash's ps rejects it, PowerShell has none): list adb.exe command lines with CIM instead.
+// lsof is missing there too, so a capture's file stays unknown and only its pid file is cleaned up (2026-12-14).
+function processLines(): string[] {
+  if (process.platform !== 'win32') return execFileSync('ps', ['-axo', 'pid=,command='], { encoding: 'utf8' }).split('\n');
+  const q = "Get-CimInstance Win32_Process -Filter \"Name='adb.exe'\" | ForEach-Object { \"$($_.ProcessId) $($_.CommandLine)\" }";
+  try { return execFileSync('powershell.exe', ['-NoProfile', '-Command', q], { encoding: 'utf8', windowsHide: true }).split(/\r?\n/); } catch { return []; }
+}
 function phoneCaptures(): { pid: number; file: string }[] {
-  const ps = execFileSync('ps', ['-axo', 'pid=,command='], { encoding: 'utf8' });
   const sn = serial(); const out: { pid: number; file: string }[] = [];
-  for (const l of ps.split('\n')) {
+  for (const l of processLines()) {
     const m = /^\s*(\d+)\s+(.*)$/.exec(l);
     if (!m || !/\badb\b/.test(m[2]) || !m[2].includes(`-s ${sn} logcat -b main,system,crash -v threadtime,year -T 1 --uid=`)) continue;
     let file = '';

@@ -12,6 +12,7 @@ export type Answer = { question: string; answer: string; by: string; at: string;
 
 // "## Open questions" up to the next "## " heading; each "- Q-n …" bullet (with any indented lines under it) is one question
 export function parseQuestions(md: string): Question[] {
+  md = md.replace(/\r\n?/g, '\n'); // requirements.md files saved with CRLF
   const start = md.search(/^## Open questions\b.*$/m);
   if (start < 0) return [];
   const rest = md.slice(start).split('\n').slice(1), end = rest.findIndex(l => /^## /.test(l));

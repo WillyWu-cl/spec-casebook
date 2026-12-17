@@ -58,6 +58,7 @@ if (!args.includes('--no-check') && pv) {
   // MUI entries (user, 2026-11-24): the feature's mui.json holds the language tags they may carry
   const mui = join(ROOT, 'library', product, feature, 'mui.json');
   const ck = py(join(SKILLS, 'ebug-tr-filer/scripts/check_ebug_format.py'), ['--product', pv[1], '--version', pv[2], '--upload-dir', 'upload',
+    '--product-dir', join(ROOT, 'library', product),   // product.json › ebug: per-product tag rules (2026-12-17)
     ...(existsSync(mui) ? ['--mui', mui] : []), 'upload/bodies.json']);
   const tail = (ck.stdout + ck.stderr).trim().split('\n').slice(-3).join('\n');
   writeFileSync(join(DIR, 'check.txt'), tail + '\n');
@@ -181,7 +182,7 @@ const fill: Record<string, string> = {
 };
 let html = readFileSync(join(ROOT, 'scripts/ebug-review-page.tpl'), 'utf8').replace(/^<!--[^\n]*-->\n/, '');
 for (const [k, v] of Object.entries(fill)) html = html.split(`{{${k}}}`).join(v);
-html = html.replace('/*DATA*/', JSON.stringify(data).replace(/</g, '\\u003c'));
+html = html.replace('/*DATA*/', () => JSON.stringify(data).replace(/</g, '\\u003c'));
 // the shared foundations and components, as on the spec agent v2 pages (user, 2026-12-03; page-checks.md › Foundations)
 html = html.replace('/*__SHARED_CSS__*/', () => sharedCss());
 // every dropdown opens on hover, as on the spec agent v2 pages (user, 2026-12-02)

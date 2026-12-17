@@ -67,7 +67,7 @@ const pause = (sec: number) => execFileSync('sleep', [String(sec)]);
 // The phone is there and authorized, or exit 75.
 {
   let line = '';
-  try { line = execFileSync(ADB, ['devices'], { encoding: 'utf8' }).split('\n').find(l => l.startsWith(`${serial}\t`)) ?? ''; } catch {}
+  try { line = execFileSync(ADB, ['devices'], { encoding: 'utf8' }).split(/\r?\n/).find(l => l.startsWith(`${serial}\t`)) ?? ''; } catch {}
   if (!/\tdevice$/.test(line.trim() ? line : '')) {
     console.error(`BLOCKER (device): adb does not see ${serial} as an authorized device (${line.trim() || 'absent'}). Plug it in by USB, unlock it and allow USB debugging.`);
     process.exit(BLOCKER);

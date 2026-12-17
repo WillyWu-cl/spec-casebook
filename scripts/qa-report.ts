@@ -282,7 +282,7 @@ function render(d: Draft, draftPath: string) {
   if (missing.length) console.error(`✗ images not found (shown as broken on the page): ${missing.join(', ')}`);
   const json = JSON.stringify(data).replace(/</g, '\\u003c');
   const html = readFileSync(join(import.meta.dirname, 'qa-report-page.tpl'), 'utf8')
-    .replace('/*__DATA__*/null', json).replaceAll('__TITLE__', esc(`${d.tr} QA Report`));
+    .replace('/*__DATA__*/null', () => json).replaceAll('__TITLE__', esc(`${d.tr} QA Report`));
   const out = join(base, 'qr-review.html');
   writeFileSync(out, html);
   console.log(out);
