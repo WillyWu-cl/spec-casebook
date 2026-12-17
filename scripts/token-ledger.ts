@@ -8,7 +8,7 @@
 // ledgers they build (syncTokens `prune`); this covers the runs no page builds any more and a page server still
 // running older code. Lines from another computer, or from a session whose main transcript is gone, are kept.
 import { readdirSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { ROOT } from './lib/library.ts';
 import { localKnown, localRunMessages, syncTokens } from './lib/run-ledger.ts';
 import { projectTranscripts, type Msg } from './token-usage.ts';
@@ -25,10 +25,10 @@ const files = projectTranscripts(ROOT), known = localKnown(files);
 let n = 0, bad = 0, total = 0, extra = 0;
 for (const [feature, runDirs] of byFeature) {
   if (only && feature !== only) continue;
-  const names = new Set(runDirs.map(d => d.split('/').at(-1)!)), local = localRunMessages(files, names, feature);
+  const names = new Set(runDirs.map(d => basename(d))), local = localRunMessages(files, names, feature);
   for (const d of runDirs) {
     n++;
-    const file = join(d, 'tokens.jsonl'), mine = local.get(d.split('/').at(-1)!) ?? [], ids = new Set(mine.map(m => m.id));
+    const file = join(d, 'tokens.jsonl'), mine = local.get(basename(d)) ?? [], ids = new Set(mine.map(m => m.id));
     const before = syncTokens(file, []), wrong = before.filter(m => known.has(m.id) && !ids.has(m.id));
     const all = before.reduce((s, m) => s + W(m), 0), w = wrong.reduce((s, m) => s + W(m), 0);
     total += all;
