@@ -1,23 +1,23 @@
 {
   "product": "phd",
   "platform": "android",
-  "written_at": "2026-12-10T01:06:26.334Z",
+  "written_at": "2026-12-17T06:37:29.222Z",
   "by": "Claude",
-  "fingerprint": "d98d8b749a7bc1f1",
+  "fingerprint": "edda62a8e12c9193",
   "facts": {
     "product": "phd",
     "product_name": "PhotoDirector",
     "platform": "android",
-    "today": "2026-12-10",
+    "today": "2026-12-17",
     "versions": [
       {
         "version": "20.19.7",
         "gm": "2026-12-23",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 13,
+        "days_to_gm": 6,
         "uncovered_items": [
-          "Log events: sunset Mixpanel and move data to Uma"
+          "Log events: Uma setting adjustment for Mixpanel sunset project"
         ],
         "tables": []
       },
@@ -26,7 +26,7 @@
         "gm": "2027-01-13",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 34,
+        "days_to_gm": 27,
         "uncovered_items": [
           "AI Edit Agent (Edit by Chat) Phase 3: guide users to native feature room",
           "Foldable Phone Support: Phase 1 (Google Play Requirement)",
@@ -35,7 +35,8 @@
           "Swipe Collage: support animated thumbnails",
           "Image to Video: sample photo support localization",
           "AI Agent: I2V dialog refinement for video duration",
-          "Filter: UI/UX optimzation"
+          "Filter: UI/UX optimzation",
+          "Content dialog sunset"
         ],
         "tables": [
           {
@@ -108,17 +109,18 @@
       },
       {
         "version": "20.21.0",
-        "gm": "2027-03-03",
+        "gm": "2027-03-17",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 83,
+        "days_to_gm": 90,
         "uncovered_items": [
           "Makeup: Engine upgrade & content refinement",
           "AI Removal: Add Passerby segmentation",
-          "AI Creative Studio: support inspiration",
           "Foldable Phone Support: Phase 2 (Google Play Requirement)",
+          "Image to video: new CMS type for template (action ID remote config)",
           "Settings: add option for users to clear download contents",
-          "Artwork: Video result auto save"
+          "Artwork: Video result auto save",
+          "AI Removal: Add retry flow"
         ],
         "tables": [
           {
@@ -162,6 +164,14 @@
       "suite": null,
       "candidates": [
         {
+          "feature": "phd/ai-enhance",
+          "title": "AI Enhance",
+          "version": "20.19.5",
+          "cases": 13,
+          "fail": 1,
+          "blocked": 0
+        },
+        {
           "feature": "phd/ai-hair-color-custom",
           "title": "AI Hair Color Custom",
           "version": "20.19.0",
@@ -202,6 +212,14 @@
           "blocked": 0
         },
         {
+          "feature": "phd/event-tracking",
+          "title": "Event tracking (Mixpanel / UMA)",
+          "version": "20.19.0",
+          "cases": 96,
+          "fail": 45,
+          "blocked": 31
+        },
+        {
           "feature": "phd/genai-autosave-dialog",
           "title": "Gen AI auto-save dialog",
           "version": "20.19.0",
@@ -239,68 +257,96 @@
   "comments_read": [],
   "agentic": {
     "headline": {
-      "en": "20.19.7 goes GM on 12-23 with one roadmap item and no table: the move of log events from Mixpanel to UMA, which needs PM's list of events and a check on the 20.19.7 build. 20.20.0 (GM on 01-13) has Batch Editing Phase 2 and Swipe Collage Custom written and not run; AI Creative Studio Inspiration has moved to 20.21.0 (GM on 03-03).",
-      "zh": "20.19.7 於 12-23 GM，只有一個路線圖項目且沒有表：把 log event 從 Mixpanel 移到 UMA，需要 PM 提供事件清單，並在 20.19.7 的 build 上檢查。20.20.0（01-13 GM）的 Batch Editing Phase 2 與 Swipe Collage Custom 已寫好、尚未執行；AI Creative Studio Inspiration 已改排到 20.21.0（03-03 GM）。"
+      "en": "20.19.7 goes GM on 12-23 and has no table: the roadmap now places Event tracking (Mixpanel / UMA) under 20.19.0, so its one item, the UMA setting adjustment for the Mixpanel sunset, needs a spec and a table now, and Event tracking's 29 eBug drafts and 7 proposed table changes still wait for review before anything is filed. On 12-17 two CMS content TRs were verified and their QA Reports filed with no eBugs: the new I2V AI models on the S23, and the 14 new AI Creative Studio styles on the Pixel 8a. The three My AI Artwork select-mode eBugs filed on 12-15 still wait on RD.",
+      "zh": "20.19.7 於 12-23 GM，目前沒有任何表：路線圖已把 Event tracking (Mixpanel / UMA) 改列在 20.19.0，因此它唯一的項目「Mixpanel 停用專案的 UMA 設定調整」需要現在拿到 spec 並建表；Event tracking 的 29 份 eBug 草稿與 7 項表格修改提案也仍在等審查，尚未開單。12-17 驗證了兩張 CMS 內容 TR，QA Report 都已送出、沒有 eBug：S23 上的 I2V 新 AI 模型，以及 Pixel 8a 上 AI Creative Studio 的 14 個新風格。12-15 開的三張 My AI Artwork 選取模式 eBug 仍在等 RD 處理。"
     },
     "versions": [
       {
         "version": "20.19.7",
         "status": {
-          "en": "GM is on 12-23 and no table covers this version. Its only roadmap item is sunsetting Mixpanel and moving the log events to UMA. There is no spec in the repo saying which events move, whether their names or parameters change, or whether Mixpanel stops logging altogether. The app already writes both kinds of event to logcat (tags 「[PHD-A][Mixpanel]」 and 「[PHD-A][UMA]」), so a log capture on the build can show the result without a dashboard.",
-          "zh": "GM 在 12-23，這個版本沒有任何表。唯一的路線圖項目是停用 Mixpanel、把 log event 移到 UMA。repo 裡沒有 spec 說明哪些事件要搬、名稱或參數會不會改、Mixpanel 是否完全停止記錄。App 已把這兩種事件都寫進 logcat（標籤「[PHD-A][Mixpanel]」與「[PHD-A][UMA]」），所以在 build 上抓 log 就能看出結果，不需要後台。"
+          "en": "The roadmap moved Event tracking (Mixpanel / UMA) to 20.19.0, so 20.19.7 has no table left; its one roadmap item, Uma setting adjustment for the Mixpanel sunset project, has no spec or table yet. The Event tracking (Mixpanel / UMA) run of 12-14 and 12-15 still has 29 eBug drafts for TR261208-0038 and 7 proposed table changes waiting for the user; nothing is filed. On 12-17 the S23 verified the I2V 3rd-party AI model CMS content (HappyWan, HappyWan Prime, Kling 4.5, all 28 languages OK), and the Pixel 8a verified the AI Creative Studio new-style CMS content (TR261216-0041): all 14 new styles (11 Portrait, 3 Creative) generated correctly, the Creative display order was right on the recheck, and the New Year Frame fill-in template worked; both QA Reports were filed all OK with no eBugs. The three My AI Artwork select-mode eBugs from 12-15 (the selection is lost or changed after going back f",
+          "zh": "路線圖把 Event tracking (Mixpanel / UMA) 移到 20.19.0，所以 20.19.7 已沒有任何表；它唯一的路線圖項目「Mixpanel 停用專案的 UMA 設定調整」還沒有 spec，也還沒有表。Event tracking (Mixpanel / UMA) 在 12-14 至 12-15 的執行仍有 TR261208-0038 的 29 份 eBug 草稿與 7 項表格修改提案等使用者審查，目前一張都還沒開。12-17 在 S23 上驗證了 I2V 第三方 AI 模型的 CMS 內容（HappyWan、HappyWan Prime、Kling 4.5，28 種語言都正常），也在 Pixel 8a 上驗證了 AI Creative Studio 新風格的 CMS 內容（TR261216-0041）：14 個新風格（Portrait 11 個、Creative 3 個）都能正確產生，Creative 的排列順序在複驗時已正確，New Year Frame 填空模板也正常；兩份 QA Report 都已送出、全部 OK、沒有 eBug。12-15 開的三張 My AI Artwork 選取模式 eBug（從 Edit 或 Collage 返回後選取被清掉或被改掉、Select All 一直維持勾選）仍是新單，正等 RD 處理。"
         },
         "next": [
           {
             "do": {
-              "en": "Ask PM for the list of events that move from Mixpanel to UMA in 20.19.7, with their names and parameters, and whether Mixpanel must stop logging entirely.",
-              "zh": "向 PM 取得 20.19.7 從 Mixpanel 移到 UMA 的事件清單（含名稱與參數），並確認 Mixpanel 是否要完全停止記錄。"
+              "en": "Review the 29 eBug drafts of Event tracking (Mixpanel / UMA) on their review page, confirm the build matches TR261208-0038 (20.19.5.v202612081552), and say which to file.",
+              "zh": "在審查頁檢視 Event tracking (Mixpanel / UMA) 的 29 份 eBug 草稿，確認 build 與 TR261208-0038（20.19.5.v202612081552）相符，並決定要開哪些單。"
             },
             "why": {
-              "en": "Without the list there is nothing to compare the log against, and a missing event only shows up in the data after release.",
-              "zh": "沒有清單就無從比對 log；漏掉的事件要到上架後才會在數據裡發現。"
+              "en": "They passed the format check and nothing is filed yet. The roadmap lists Event tracking under 20.19.0, but RD needs the tickets now to fix the events in a build before the 20.19.7 GM on 12-23; three are S2 (paywalls send no sku or iap_layout, no CreditCenter events, VIP Benefit events missing).",
+              "zh": "草稿已通過格式檢查，目前一張都還沒開。路線圖雖把 Event tracking 列在 20.19.0，但 RD 需要現在拿到單，才能在 20.19.7 於 12-23 GM 前的 build 修正事件；其中三張是 S2（付費牆沒送 sku 與 iap_layout、沒有 CreditCenter 事件、缺 VIP Benefit 事件）。"
             },
-            "who": "PM",
+            "who": "QA",
+            "when": "now",
+            "feature": "phd/event-tracking",
+            "link": "results"
+          },
+          {
+            "do": {
+              "en": "Hand the agent the spec for the UMA setting adjustment of the Mixpanel sunset project so its table can be written and run before the GM.",
+              "zh": "把 Mixpanel 停用專案「UMA 設定調整」的 spec 交給 agent，讓它在 GM 前建表並執行。"
+            },
+            "why": {
+              "en": "It is the only 20.19.7 item and has no table with the GM on 12-23; the Event tracking (Mixpanel / UMA) table can be its starting point.",
+              "zh": "這是 20.19.7 唯一的項目，12-23 就要 GM 卻還沒有表；可以從 Event tracking (Mixpanel / UMA) 的表開始改寫。"
+            },
+            "who": "QA",
             "when": "now"
           },
           {
             "do": {
-              "en": "Hand the agent that list as a spec, for a short check list of the event move.",
-              "zh": "把這份清單當成 spec 交給 agent，整理成事件搬移的簡短檢查清單。"
+              "en": "Approve or reject the 7 proposed changes to the Event tracking (Mixpanel / UMA) table from its 12-14 run, such as Premium for the AI and AI Edit Agent steps and the corrected rating-dialog and Pay failed expectations.",
+              "zh": "核准或退回 Event tracking (Mixpanel / UMA) 表在 12-14 執行後提出的 7 項修改，例如 AI 與 AI Edit Agent 步驟改用 Premium、修正評分對話框與 Pay failed 的預期結果。"
             },
             "why": {
-              "en": "With GM on 12-23 a short check list fits better than a full table.",
-              "zh": "GM 在 12-23，簡短的檢查清單比完整的表更合適。"
+              "en": "A re-run should use the corrected rows, or the same cases fail again on the table wording; the corrected table is also the starting point for the UMA setting adjustment table.",
+              "zh": "重跑要用修正後的列，否則同一批 case 會因表的寫法再次失敗；修正後的表也是「UMA 設定調整」新表的起點。"
             },
             "who": "QA",
-            "when": "plan",
-            "by": "2026-12-16"
+            "when": "now",
+            "feature": "phd/event-tracking",
+            "link": "cases"
           },
           {
             "do": {
-              "en": "On the 20.19.7 build, capture the log while using the main features and check each listed event arrives under UMA with its parameters, and none is still sent to Mixpanel.",
-              "zh": "在 20.19.7 的 build 上操作主要功能並抓 log，確認清單上的每個事件都以正確參數送到 UMA，且不再送到 Mixpanel。"
+              "en": "Fix the three My AI Artwork select-mode eBugs filed on 12-15: keep the selection as it was when going back from Edit or Collage, and uncheck Select All as soon as an artwork is unselected.",
+              "zh": "修正 12-15 開的三張 My AI Artwork 選取模式 eBug：從 Edit 或 Collage 返回時保持原本的選取，並在取消任何一張作品時立刻取消 Select All 的勾選。"
             },
             "why": {
-              "en": "It waits on the 20.19.7 build and PM's list, and must be done before the GM on 12-23.",
-              "zh": "要等 20.19.7 的 build 與 PM 的清單，且必須在 12-23 GM 前完成。"
+              "en": "All three reproduce every time; a fix in a build before the GM on 12-23 lets QA verify it on that build.",
+              "zh": "三張都能穩定重現；在 12-23 GM 前的 build 修好，QA 才能在該 build 上驗證。"
             },
-            "who": "Agent",
+            "who": "RD",
             "when": "plan",
             "by": "2026-12-22"
+          },
+          {
+            "do": {
+              "en": "Verify the three My AI Artwork select-mode eBugs on the first build that marks them fixed.",
+              "zh": "在第一個標示已修正的 build 上驗證這三張 My AI Artwork 選取模式 eBug。"
+            },
+            "why": {
+              "en": "It waits on RD's fix; the same two artworks in the AI Art tab and the Edit and Collage routes reproduce all three.",
+              "zh": "要等 RD 修好；用 AI Art 分頁的同兩張作品，走 Edit 與 Collage 路徑即可重現三張。"
+            },
+            "who": "QA",
+            "when": "plan",
+            "by": "2026-12-23"
           }
         ]
       },
       {
         "version": "20.20.0",
         "status": {
-          "en": "GM is on 01-13. Two tables are written and none has been run: Batch Editing Phase 2 (100 cases, 6 open PM questions) and Swipe Collage Custom (79 cases, 12). The roadmap again lists Batch Editing Phase 2 under 20.20.0 and links Swipe Collage Custom to its item, so both questions from the last summary are settled. Eight roadmap items have no table, among them the new AI-Generated Content Labels and Foldable Phone Support Phase 1.",
-          "zh": "GM 在 01-13。兩張表已寫好但都還沒執行：Batch Editing Phase 2（100 個 case，6 個問題待 PM 回覆）與 Swipe Collage Custom（79 個 case，12 個）。Roadmap 已重新把 Batch Editing Phase 2 排回 20.20.0，Swipe Collage Custom 也已對應到它的項目，上一次摘要的兩個疑問都已解決。有八個路線圖項目沒有表，包括新加入的 AI-Generated Content Labels 與 Foldable Phone Support Phase 1。"
+          "en": "GM is on 01-13. Two tables are written and none has been run: Batch Editing Phase 2 (100 cases, 6 open PM questions) and Swipe Collage Custom (79 cases, 12 open). Nine roadmap items have no table, among them AI-Generated Content Labels, Foldable Phone Support Phase 1 and Content dialog sunset.",
+          "zh": "GM 在 01-13。兩張表已寫好但都還沒執行：Batch Editing Phase 2（100 個 case，6 個問題待 PM 回覆）與 Swipe Collage Custom（79 個 case，12 個）。有九個路線圖項目沒有表，包括 AI-Generated Content Labels、Foldable Phone Support Phase 1 與 Content dialog sunset。"
         },
         "next": [
           {
             "do": {
-              "en": "Hand the agent the specs for the eight items with no table: AI Edit Agent (Edit by Chat) Phase 3, Foldable Phone Support Phase 1, AI-Generated Content Labels, Artwork processing tasks in the Recent category, Swipe Collage animated thumbnails, Image to Video sample photo localization, AI Agent I2V dialog refinement for video duration, and Filter UI/UX optimization.",
-              "zh": "把八個沒有表的項目 spec 交給 agent 建表：AI Edit Agent (Edit by Chat) Phase 3、Foldable Phone Support Phase 1、AI-Generated Content Labels、Artwork 處理中的任務顯示在 Recent 分類、Swipe Collage 動態縮圖、Image to Video 範例照片在地化、AI Agent I2V 對話框的影片長度調整、Filter UI/UX 優化。"
+              "en": "Hand the agent the specs for the nine items with no table: AI Edit Agent (Edit by Chat) Phase 3, Foldable Phone Support Phase 1, AI-Generated Content Labels, Artwork processing tasks in the Recent category, Swipe Collage animated thumbnails, Image to Video sample photo localization, AI Agent I2V dialog refinement for video duration, Filter UI/UX optimization, and Content dialog sunset.",
+              "zh": "把九個沒有表的項目 spec 交給 agent 建表：AI Edit Agent (Edit by Chat) Phase 3、Foldable Phone Support Phase 1、AI-Generated Content Labels、Artwork 處理中的任務顯示在 Recent 分類、Swipe Collage 動態縮圖、Image to Video 範例照片在地化、AI Agent I2V 對話框的影片長度調整、Filter UI/UX 優化、Content dialog sunset。"
             },
             "why": {
               "en": "Foldable Phone Support is a Google Play requirement and needs a foldable phone, so it is the one to start earliest.",
@@ -328,8 +374,8 @@
               "zh": "拿到第一個包含 Batch Editing Phase 2 與 Swipe Collage Custom 的 20.20.0 build 後交給 agent，開始這 179 個 case 的第一次執行。"
             },
             "why": {
-              "en": "Both tables are approved and wait only for a build that contains them; the run and RD's fixes need time before the GM on 01-13.",
-              "zh": "兩張表都已核准，只差包含它們的 build；執行與 RD 修正都需要時間，必須在 01-13 GM 前完成。"
+              "en": "Both tables wait only for a build that contains them; the run and RD's fixes need time before the GM on 01-13.",
+              "zh": "兩張表只差包含它們的 build；執行與 RD 修正都需要時間，必須在 01-13 GM 前完成。"
             },
             "who": "QA",
             "when": "plan",
@@ -340,8 +386,8 @@
       {
         "version": "20.21.0",
         "status": {
-          "en": "GM is on 03-03. AI Creative Studio Inspiration (26 cases, 5 open PM questions) moved here from 20.20.0 on the roadmap and has not been run. The other five roadmap items, among them Foldable Phone Support Phase 2 and the Makeup engine upgrade, have no table.",
-          "zh": "GM 在 03-03。AI Creative Studio Inspiration（26 個 case，5 個問題待 PM 回覆）在 roadmap 上從 20.20.0 移到這個版本，還沒執行過。其餘五個路線圖項目（包括 Foldable Phone Support Phase 2 與 Makeup 引擎升級）都還沒有表。"
+          "en": "GM is on 03-17. AI Creative Studio Inspiration (26 cases, 5 open PM questions) has not been run. The other seven roadmap items, among them Foldable Phone Support Phase 2, the Makeup engine upgrade and two AI Removal changes, have no table.",
+          "zh": "GM 在 03-17。AI Creative Studio Inspiration（26 個 case，5 個問題待 PM 回覆）還沒執行過。其餘七個路線圖項目（包括 Foldable Phone Support Phase 2、Makeup 引擎升級與兩項 AI Removal 變更）都還沒有表。"
         },
         "next": [
           {
@@ -355,14 +401,14 @@
             },
             "who": "PM",
             "when": "plan",
-            "by": "2027-02-03",
+            "by": "2027-02-17",
             "feature": "phd/ai-creative-studio-inspiration",
             "link": "cases"
           },
           {
             "do": {
-              "en": "Hand the agent the specs of the five 20.21.0 items with no table, starting with Foldable Phone Support Phase 2 and the Makeup engine upgrade.",
-              "zh": "把 20.21.0 五個沒有表的項目 spec 交給 agent，先從 Foldable Phone Support Phase 2 與 Makeup 引擎升級開始。"
+              "en": "Hand the agent the specs of the seven 20.21.0 items with no table, starting with Foldable Phone Support Phase 2, the Makeup engine upgrade and the AI Removal passerby and retry changes.",
+              "zh": "把 20.21.0 七個沒有表的項目 spec 交給 agent，先從 Foldable Phone Support Phase 2、Makeup 引擎升級，以及 AI Removal 的路人分割與重試流程開始。"
             },
             "why": {
               "en": "Tables need time to be written and reviewed before the first 20.21.0 build arrives.",
@@ -370,7 +416,7 @@
             },
             "who": "QA",
             "when": "plan",
-            "by": "2027-01-27"
+            "by": "2027-02-10"
           },
           {
             "do": {
@@ -378,12 +424,12 @@
               "zh": "在 20.21.0 的 build 上第一次執行 AI Creative Studio Inspiration。"
             },
             "why": {
-              "en": "It waits for a 20.21.0 build that contains the feature; the run and fixes must fit before the GM on 03-03.",
-              "zh": "要等包含這個功能的 20.21.0 build；執行與修正都要在 03-03 GM 前完成。"
+              "en": "It waits for a 20.21.0 build that contains the feature; the run and fixes must fit before the GM on 03-17.",
+              "zh": "要等包含這個功能的 20.21.0 build；執行與修正都要在 03-17 GM 前完成。"
             },
             "who": "Agent",
             "when": "plan",
-            "by": "2027-02-17",
+            "by": "2027-03-03",
             "feature": "phd/ai-creative-studio-inspiration",
             "link": "progress"
           }
@@ -393,8 +439,8 @@
   },
   "at": {
     "headline": {
-      "en": "PhotoDirector Android has nothing on the AT side yet: no table has been converted and no AT suite result has been read. Nine tables are fully run and can be converted; the ones with the fewest failed and blocked cases make the most stable first conversions.",
-      "zh": "PhotoDirector Android 的 AT 目前是空的：沒有任何表轉成 AT，也還沒讀過任何 AT suite 的結果。已有九張表完整執行過、可以開始轉換；失敗與被擋住的 case 越少的表，越適合當第一批轉換。"
+      "en": "PhotoDirector Android has nothing on the AT side yet: no table has been converted and no AT suite result has been read. Eleven tables are fully run and can be converted; the ones with the fewest failed and blocked cases make the most stable first conversions.",
+      "zh": "PhotoDirector Android 的 AT 目前是空的：沒有任何表轉成 AT，也還沒讀過任何 AT suite 的結果。已有十一張表完整執行過、可以開始轉換；失敗與被擋住的 case 越少的表，越適合當第一批轉換。"
     },
     "next": [
       {
@@ -413,22 +459,20 @@
       },
       {
         "do": {
-          "en": "Convert My AI Artwork: All categories next.",
-          "zh": "接著轉換 My AI Artwork: All categories。"
+          "en": "Convert My AI Artwork: All categories and AI Enhance next.",
+          "zh": "接著轉換 My AI Artwork: All categories 與 AI Enhance。"
         },
         "why": {
-          "en": "No case failed; the 4 blocked ones are analytics checks the phone cannot observe, which an automated test could not check either.",
-          "zh": "沒有失敗的 case；被擋住的 4 個是手機上觀察不到的 analytics 檢查，自動化測試同樣驗不到。"
+          "en": "My AI Artwork has no failed case and its 4 blocked ones are analytics checks the phone cannot observe; AI Enhance is small, with 1 failed case of 13 and none blocked.",
+          "zh": "My AI Artwork 沒有失敗的 case，被擋住的 4 個是手機上觀察不到的 analytics 檢查；AI Enhance 規模小，13 個 case 只有 1 個失敗、沒有被擋住的。"
         },
         "who": "QA",
-        "when": "now",
-        "feature": "phd/my-ai-artwork-category-list",
-        "link": "results"
+        "when": "now"
       },
       {
         "do": {
-          "en": "Convert Cutout Reset / Undo / Redo, Gen AI auto-save dialog and Batch Editing after those two.",
-          "zh": "在這兩張之後，轉換 Cutout Reset / Undo / Redo、Gen AI auto-save dialog 與 Batch Editing。"
+          "en": "Convert Cutout Reset / Undo / Redo, Gen AI auto-save dialog and Batch Editing after those.",
+          "zh": "在這幾張之後，轉換 Cutout Reset / Undo / Redo、Gen AI auto-save dialog 與 Batch Editing。"
         },
         "why": {
           "en": "Cutout has 9 failed cases and none blocked out of 51; Gen AI auto-save dialog is small (13 cases, 2 failed, 3 blocked); Batch Editing is the largest stable table, with 154 of 176 cases passing. Failed cases are always included in a conversion, so they will show as failing until RD's fixes land.",
@@ -439,12 +483,12 @@
       },
       {
         "do": {
-          "en": "Convert Creative Reel, Xmas & NY Sale, AI Hair Color Custom and Image to Video Reuse once their blocked cases can run.",
-          "zh": "等 Creative Reel、Xmas & NY Sale、AI Hair Color Custom、Image to Video Reuse 被擋住的 case 可以執行後，再轉換這四張表。"
+          "en": "Convert Creative Reel, Xmas & NY Sale, AI Hair Color Custom, Image to Video Reuse and Event tracking (Mixpanel / UMA) once their blocked cases can run.",
+          "zh": "等 Creative Reel、Xmas & NY Sale、AI Hair Color Custom、Image to Video Reuse 與 Event tracking (Mixpanel / UMA) 被擋住的 case 可以執行後，再轉換這五張表。"
         },
         "why": {
-          "en": "Each has many failed or blocked cases (Creative Reel 42 failed, Xmas & NY Sale 30 blocked), and AT locators come only from what a run recorded, so cases that never got through would have no code. A rerun on a later build has to show them running first.",
-          "zh": "這幾張表失敗或被擋住的 case 都很多（Creative Reel 42 個失敗、Xmas & NY Sale 30 個被擋住），而 AT 的 locator 只能取自執行時的紀錄，沒走完的 case 就寫不出程式；要先在之後的 build 上重跑，確認它們能執行。"
+          "en": "Each has many failed or blocked cases (Creative Reel 42 failed, Event tracking 45 failed and 31 blocked), and AT locators come only from what a run recorded, so cases that never got through would have no code. A rerun on a later build has to show them running first.",
+          "zh": "這幾張表失敗或被擋住的 case 都很多（Creative Reel 42 個失敗、Event tracking 45 個失敗與 31 個被擋住），而 AT 的 locator 只能取自執行時的紀錄，沒走完的 case 就寫不出程式；要先在之後的 build 上重跑，確認它們能執行。"
         },
         "who": "QA",
         "when": "plan",

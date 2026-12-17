@@ -1,21 +1,21 @@
 {
   "product": "pdr",
   "platform": "android",
-  "written_at": "2026-12-11T07:27:01.242Z",
+  "written_at": "2026-12-15T02:58:06.305Z",
   "by": "Claude",
-  "fingerprint": "c1ccfa1a2db9b2fd",
+  "fingerprint": "e89f2eda2b86bb12",
   "facts": {
     "product": "pdr",
     "product_name": "PowerDirector",
     "platform": "android",
-    "today": "2026-12-11",
+    "today": "2026-12-15",
     "versions": [
       {
         "version": "17.0.0",
         "gm": "2026-12-16",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 5,
+        "days_to_gm": 1,
         "uncovered_items": [
           "Add Report AI Issue in generation result page (All GenAI, 列出所有需要加的GenAI result page)"
         ],
@@ -83,12 +83,12 @@
             "tested_on": "17.0.0",
             "running": false,
             "drafts": 0,
-            "questions_open": 1,
+            "questions_open": 0,
             "answers_to_apply": 0,
             "notes_open": 0,
             "bugs": {
               "filed": 7,
-              "open": 4
+              "open": 7
             },
             "design_bugs": {
               "filed": 28,
@@ -132,12 +132,12 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 803,
-          "build_on": "2026-12-10",
-          "tests": 725,
-          "pass": 2,
-          "fail": 8,
-          "skip": 715,
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
+          "fail": 0,
+          "skip": 0,
           "bugs_open": 0,
           "checklist": {
             "steps": 725,
@@ -147,56 +147,7 @@
             "not_ready": 4
           },
           "agentic_fail": 50,
-          "failures": [
-            {
-              "test": "Test_aigc_watermark_switch_as_a_free_user_from_launcher::test_001",
-              "step": "Launch AP → Enter launcher",
-              "msg": "AssertionError: Not on home page after launch",
-              "bugs": []
-            },
-            {
-              "test": "Test_aigc_watermark_on_my_artwork_results_from_launcher_ai_magic::test_001",
-              "step": "Launch AP → Enter launcher",
-              "msg": "AssertionError: Not on home page after launch",
-              "bugs": []
-            },
-            {
-              "test": "Test_aigc_watermark_on_ai_music_from_launcher::test_001",
-              "step": "Launch AP → Enter launcher",
-              "msg": "AssertionError: Not on home page after launch",
-              "bugs": []
-            },
-            {
-              "test": "Test_aigc_watermark_on_export_of_saved_ai_projects_from_launcher::test_001",
-              "step": "Launch AP → Enter launcher",
-              "msg": "AssertionError: Not on home page after launch",
-              "bugs": []
-            },
-            {
-              "test": "Test_aigc_watermark_entries_from_launcher::test_001",
-              "step": "Launch AP → Enter launcher",
-              "msg": "AssertionError: Not on home page after launch",
-              "bugs": []
-            },
-            {
-              "test": "Test_aigc_watermark_entries_from_timeline::test_001",
-              "step": "Launch AP → Enter launcher",
-              "msg": "AssertionError: Not on home page after launch",
-              "bugs": []
-            },
-            {
-              "test": "Test_aigc_watermark_music_entries_from_timeline::test_001",
-              "step": "Launch AP → Enter launcher",
-              "msg": "AssertionError: Not on home page after launch",
-              "bugs": []
-            },
-            {
-              "test": "Test_aigc_watermark_default_after_clearing_app_data::test_003",
-              "step": "Tap 'Sign in to CyberLink' → Show the sign-in choices",
-              "msg": "AssertionError: 'Sign in to CyberLink' not found",
-              "bugs": []
-            }
-          ]
+          "failures": []
         },
         {
           "feature": "pdr/cinematic-reel-recommendation",
@@ -205,12 +156,12 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 803,
-          "build_on": "2026-12-10",
-          "tests": 222,
-          "pass": 13,
-          "fail": 3,
-          "skip": 206,
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
+          "fail": 0,
+          "skip": 0,
           "bugs_open": 0,
           "checklist": {
             "steps": 222,
@@ -220,26 +171,7 @@
             "not_ready": 1
           },
           "agentic_fail": 19,
-          "failures": [
-            {
-              "test": "Test_cinematic_reel_creator_from_launcher::test_004",
-              "step": "Tap 'Cinematic Reel Creator' → Enter template page",
-              "msg": "AssertionError: Template page not opened",
-              "bugs": []
-            },
-            {
-              "test": "Test_cinematic_reel_creator_from_launcher_ai_magic::test_004",
-              "step": "Tap 'Cinematic Reel Creator' → Enter template page with no tutorial",
-              "msg": "AssertionError: Template page not opened from the AI Magic tab",
-              "bugs": []
-            },
-            {
-              "test": "Test_cinematic_reel_creator_from_editor::test_008",
-              "step": "Select a photo → Overlay photo is added",
-              "msg": "AssertionError: Timeline not shown",
-              "bugs": []
-            }
-          ]
+          "failures": []
         },
         {
           "feature": "pdr/recent-task-model-info",
@@ -248,12 +180,12 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 803,
-          "build_on": "2026-12-10",
-          "tests": 340,
-          "pass": 26,
-          "fail": 6,
-          "skip": 308,
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
+          "fail": 0,
+          "skip": 0,
           "bugs_open": 0,
           "checklist": {
             "steps": 340,
@@ -263,44 +195,7 @@
             "not_ready": 3
           },
           "agentic_fail": 30,
-          "failures": [
-            {
-              "test": "Test_recent_task_model_info_from_ai_magic::test_008",
-              "step": "Tap home button → Back to launcher",
-              "msg": "AssertionError: No home button",
-              "bugs": []
-            },
-            {
-              "test": "Test_recent_task_model_info_from_mine::test_005",
-              "step": "Check the 'Text to Video' row → Show 'Text to Video'",
-              "msg": "AssertionError: No 'Text to Video' row on My Artwork",
-              "bugs": []
-            },
-            {
-              "test": "Test_recent_task_model_info_from_home_menu::test_006",
-              "step": "Check the 'Text to Video' row → Show 'Text to Video'",
-              "msg": "AssertionError: No 'Text to Video' row on My Artwork",
-              "bugs": []
-            },
-            {
-              "test": "Test_recent_task_model_info_from_editor::test_007",
-              "step": "Tap the photo box → Enter photo picker",
-              "msg": "AssertionError: Photo picker not opened",
-              "bugs": []
-            },
-            {
-              "test": "Test_recent_task_model_info_from_home_shortcut::test_003",
-              "step": "Tap the photo box → Enter photo picker",
-              "msg": "AssertionError: Photo picker not opened",
-              "bugs": []
-            },
-            {
-              "test": "Test_recent_task_model_info_from_ai_powered_creation::test_003",
-              "step": "Tap 'Animate your image' → Enter 'Image to Video' page",
-              "msg": "AssertionError: No 'Animate your image' card",
-              "bugs": []
-            }
-          ]
+          "failures": []
         },
         {
           "feature": "pdr/video-enhance",
@@ -309,12 +204,12 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 803,
-          "build_on": "2026-12-10",
-          "tests": 657,
-          "pass": 9,
-          "fail": 7,
-          "skip": 641,
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
+          "fail": 0,
+          "skip": 0,
           "bugs_open": 0,
           "checklist": {
             "steps": 657,
@@ -324,97 +219,10 @@
             "not_ready": 1
           },
           "agentic_fail": 93,
-          "failures": [
-            {
-              "test": "Test_ai_video_enhance_from_shortcut::test_002",
-              "step": "Tap shortcut 'Video Enhance' → Enter Demo page",
-              "msg": "AssertionError: Shortcut 'Video Enhance' not found on the launcher",
-              "bugs": []
-            },
-            {
-              "test": "Test_ai_video_enhance_generate_and_result_from_shortcut::test_002",
-              "step": "Tap shortcut 'Video Enhance' → Enter Demo page",
-              "msg": "AssertionError: Shortcut 'Video Enhance' not found on the launcher",
-              "bugs": []
-            },
-            {
-              "test": "Test_ai_video_enhance_setting_combinations_from_shortcut::test_002",
-              "step": "Tap shortcut 'Video Enhance' → Enter Demo page",
-              "msg": "AssertionError: Shortcut 'Video Enhance' not found on the launcher",
-              "bugs": []
-            },
-            {
-              "test": "Test_ai_video_enhance_as_a_free_user_from_shortcut::test_002",
-              "step": "Tap shortcut 'Video Enhance' → Enter Demo page",
-              "msg": "AssertionError: Shortcut 'Video Enhance' not found on the launcher",
-              "bugs": []
-            },
-            {
-              "test": "Test_ai_video_enhance_from_launcher_ai_magic::test_002",
-              "step": "Switch to AI Magic → There is an entry for AI Video Enhance",
-              "msg": "AssertionError: 'AI Video Enhance' card not found under 'AI Enhance'",
-              "bugs": []
-            },
-            {
-              "test": "Test_ai_video_enhance_from_timeline::test_003",
-              "step": "Select the five test videos → Videos are selected",
-              "msg": "AssertionError: ve-fps24-1080p.mp4 not found in the album",
-              "bugs": []
-            },
-            {
-              "test": "Test_ai_video_enhance_from_timeline_pip_video::test_003",
-              "step": "Select the 00:30 1080p 30fps video → Video is selected",
-              "msg": "AssertionError: ve-0030-1080p30.mp4 not found in the album",
-              "bugs": []
-            }
-          ]
+          "failures": []
         }
       ],
-      "suite": {
-        "name": "Core AT suite",
-        "build": 803,
-        "build_on": "2026-12-10",
-        "version": "17.0.0",
-        "tests": 5666,
-        "pass": 2593,
-        "fail": 569,
-        "skip": 2504,
-        "launch": {
-          "name": "SFT #339",
-          "tests": 7610,
-          "pass": 2643,
-          "fail": 593,
-          "blocked": 0,
-          "skip": 4374
-        },
-        "worst": [
-          {
-            "folder": "bft",
-            "fail": 301,
-            "tests": 1745
-          },
-          {
-            "folder": "2_timeline_editing",
-            "fail": 195,
-            "tests": 237
-          },
-          {
-            "folder": "text_to_image",
-            "fail": 35,
-            "tests": 777
-          },
-          {
-            "folder": "1_import",
-            "fail": 9,
-            "tests": 113
-          },
-          {
-            "folder": "ai_anime_video",
-            "fail": 4,
-            "tests": 465
-          }
-        ]
-      },
+      "suite": null,
       "candidates": [
         {
           "feature": "pdr/reel-creator-ai-transition",
@@ -435,23 +243,34 @@
       ]
     }
   },
-  "comments_read": [
-    "e53f7394ff4f",
-    "1d51b2442ea1"
-  ],
+  "comments_read": [],
   "agentic": {
     "headline": {
-      "en": "17.0.0 goes GM on 2026-12-16. Reel Creator AI Transition's second full run on build 17.0.0.2612101 finished on 12-11 (78 pass, 24 fail, 6 blocked), and its four new eBugs were filed on that build's TR the same day; seven of its first run's eBugs are fixed. Its 28 eBugs filed on 12-11 (the MUI batch and the four new ones) still need their OS Language set on the web form. The Photos & Videos templates were back on Stage on 12-11, so Opus5.5's 45 blocked cases can run on the new build now, and the Report AI Issue roadmap item has no table.",
-      "zh": "17.0.0 將於 2026-12-16 GM。Reel Creator AI Transition 已於 12-11 在 build 17.0.0.2612101 完成第二次完整執行（78 通過、24 失敗、6 受阻），四張新 eBug 也在同一天開立在該 build 的 TR 上；第一次執行的 eBug 有七張已修正。12-11 開立的 28 張 eBug（MUI 那批加上這四張新的）仍需在網頁表單補填 OS Language。12-11 時 Stage 已重新提供 Photos & Videos 範本，Opus5.5 受阻的 45 個案例現在就能在新 build 上執行；路線圖上的 Report AI Issue 項目則還沒有表格。"
+      "en": "17.0.0 goes GM on 12-16, and nothing has run on Android since 12-11. Reel Creator AI Transition's second full run on build 17.0.0.2612101 left 24 failures and 6 blocked cases, its four new eBugs are filed, and its 28 eBugs of 12-11 still need their OS Language. Reel Creator Opus5.5 last ran on 12-10 on the older build, with 45 cases blocked by the missing Photos & Videos templates: re-run it on the new build first, and the Report AI Issue roadmap item still has no table.",
+      "zh": "17.0.0 將於 12-16 GM，Android 自 12-11 之後沒有再執行任何測試。Reel Creator AI Transition 在 build 17.0.0.2612101 的第二次完整執行留下 24 個失敗與 6 個受阻，四張新 eBug 已開立，12-11 開立的 28 張 eBug 仍需補填 OS Language。Reel Creator Opus5.5 上次是 12-10 在舊 build 上執行，有 45 個案例因 Stage 缺少 Photos & Videos 範本而受阻，應優先在新 build 重跑；路線圖上的 Report AI Issue 項目仍沒有表格。"
     },
     "versions": [
       {
         "version": "17.0.0",
         "status": {
-          "en": "AI Transition ran every row but MUI again on 12-11 on build 17.0.0.2612101: 78 pass (69 in the first run). Seven first-run eBugs no longer reproduce; the one about no panel or Next at zero picks is marked fixed but still reproduces. Of the 24 failures, 16 are product defects, most with open eBugs; the four new ones (preview sound after a swipe, no time left on a Photos & Videos task card, Photos & Videos reels taking about 13 minutes against the 5-minute limit, the editor clock past the project end) were filed on 12-11 on the TR of 12-10. The other 8 are rows the answered PM questions contradict, so the table needs updating; 5 cases stay blocked because no Stage template offers Aspect Ratio. Opus5.5's last run (12-10, older build) left 12 failures and 45 blocked cases, mostly for lack of Photos & Videos templates on Stage then; two of its eBug drafts and the ◆70 charge question still wai",
-          "zh": "AI Transition 已於 12-11 在 build 17.0.0.2612101 再次執行 MUI 以外的所有案例：78 通過（第一次為 69）。第一次執行的 eBug 有七張已不再重現；「選 0 個時沒有面板與 Next」那張標示已修正，但仍會重現。24 個失敗中有 16 個是產品缺陷，多數已有未結 eBug；四個新問題（滑動後預覽聲音、Photos & Videos 任務卡沒有剩餘時間、Photos & Videos Reel 約需 13 分鐘，超過 5 分鐘上限、編輯器時間超過專案結尾）已於 12-11 開立在 12-10 的 TR 上。另外 8 個是與 PM 已回覆問題相牴觸的案例，表格需要更新；5 個案例因 Stage 沒有可選長寬比的範本而受阻。Opus5.5 上次執行（12-10，舊 build）留下 12 個失敗與 45 個受阻，多半因當時 Stage 缺少 Photos & Videos 範本；它的兩張 eBug 草稿與 ◆70 扣點問題仍在等待。"
+          "en": "AI Transition ran every row but MUI on 12-11 on build 17.0.0.2612101: 78 pass, 24 fail, 6 blocked. Of the failures, 16 are product defects, most with open eBugs (the four new ones filed on 12-11 on that build's TR), and 8 are rows the answered PM questions contradict, so the table needs updating; the blocked cases need a Stage template that offers Aspect Ratio, which none does. Opus5.5's last run (12-10, build 17.0.0.2612041) left 12 failures and 45 blocked cases, almost all because Stage then listed no Photos & Videos template; its two eBug drafts from that run are still not filed, and the ◆70 charge of a Photos & Videos reel is still unchecked. Both tables had their MUI walks and design check, with every finding filed.",
+          "zh": "AI Transition 已於 12-11 在 build 17.0.0.2612101 執行 MUI 以外的所有案例：78 通過、24 失敗、6 受阻。失敗中有 16 個是產品缺陷，多數已有未結 eBug（四張新單已於 12-11 開立在該 build 的 TR 上）；另外 8 個是與 PM 已回覆問題相牴觸的案例，表格需要更新。受阻案例需要 Stage 上有可選長寬比的範本，目前一個都沒有。Opus5.5 上次執行（12-10，build 17.0.0.2612041）留下 12 個失敗與 45 個受阻，幾乎都因為當時 Stage 沒有 Photos & Videos 範本；那次的兩張 eBug 草稿仍未開立，Photos & Videos Reel 的 ◆70 扣點也還沒確認。兩個表格都已做完 MUI 測試與設計比對，結果也都已開單。"
         },
         "next": [
+          {
+            "do": {
+              "en": "Run Reel Creator Opus5.5 again on build 17.0.0.2612101: its 45 blocked cases and its 12 failed ones",
+              "zh": "在 build 17.0.0.2612101 上再次執行 Reel Creator Opus5.5：45 個受阻案例與 12 個失敗案例"
+            },
+            "why": {
+              "en": "The Photos & Videos templates were back on Stage on 12-11 (Stage can change its rows between launches), and the new build carries RD's fixes. The run checks the ◆70 charge of a Photos & Videos reel, rechecks the first run's Generate failure and shows which failures are fixed; it buys the credits it needs on the test sheet. With GM on 12-16, it is the most urgent step.",
+              "zh": "12-11 時 Stage 已重新提供 Photos & Videos 範本（Stage 每次啟動列出的列可能不同），新 build 也帶有 RD 的修正。這次執行會確認 Photos & Videos Reel 的 ◆70 扣點、複測第一次執行的 Generate 失敗，並看出哪些失敗已修正；所需點數會在測試付款頁購買。12-16 就要 GM，這是最急的一步。"
+            },
+            "who": "Agent",
+            "when": "now",
+            "feature": "pdr/reel-creator-opus",
+            "link": "progress"
+          },
           {
             "do": {
               "en": "Set the OS Language on the 28 Reel Creator AI Transition eBugs filed on 12-11: the MUI batch and the four from the second full run",
@@ -468,34 +287,6 @@
           },
           {
             "do": {
-              "en": "Decide the 9 translation doubts left on the MUI review page of Reel Creator AI Transition",
-              "zh": "決定 Reel Creator AI Transition MUI 審閱頁上剩下的 9 個翻譯疑點"
-            },
-            "why": {
-              "en": "They were not filed with the 24 eBugs; each one judged wrong becomes another eBug, and translations need time before the 12-16 GM.",
-              "zh": "它們沒有隨那 24 張 eBug 開立；判定有錯的就要再開一張，而翻譯修正需要時間，必須趕在 12-16 GM 前。"
-            },
-            "who": "QA",
-            "when": "now",
-            "feature": "pdr/reel-creator-ai-transition",
-            "link": "results"
-          },
-          {
-            "do": {
-              "en": "Run Reel Creator Opus5.5 again on build 17.0.0.2612101: its 45 blocked cases and its 12 failed ones",
-              "zh": "在 build 17.0.0.2612101 上再次執行 Reel Creator Opus5.5：45 個受阻案例與 12 個失敗案例"
-            },
-            "why": {
-              "en": "The Photos & Videos templates were back on Stage on 12-11 (after a relaunch; Stage changes its rows between launches), and the new build carries RD fixes. The run settles the ◆70 charge question, rechecks its first run's Generate failure, and shows which failures are fixed; it buys the credits it needs on the test sheet.",
-              "zh": "12-11 時 Stage 已重新提供 Photos & Videos 範本（重新啟動 app 後出現；Stage 每次啟動列出的列可能不同），新 build 也帶有 RD 的修正。這次執行能確定 ◆70 扣點問題、複測第一次執行的 Generate 失敗，並確認哪些失敗已修正；所需點數會在測試付款頁購買。"
-            },
-            "who": "Agent",
-            "when": "now",
-            "feature": "pdr/reel-creator-opus",
-            "link": "progress"
-          },
-          {
-            "do": {
               "en": "Review and file the two eBug drafts of Reel Creator Opus5.5 that wait since its second full run",
               "zh": "審閱並開立 Reel Creator Opus5.5 自第二次完整執行起就在等待的兩張 eBug 草稿"
             },
@@ -506,6 +297,20 @@
             "who": "QA",
             "when": "now",
             "feature": "pdr/reel-creator-opus",
+            "link": "results"
+          },
+          {
+            "do": {
+              "en": "Decide the 9 translation doubts left on the MUI review page of Reel Creator AI Transition",
+              "zh": "決定 Reel Creator AI Transition MUI 審閱頁上剩下的 9 個翻譯疑點"
+            },
+            "why": {
+              "en": "They were not filed with the 24 eBugs; each one judged wrong becomes another eBug, and translations need time before the 12-16 GM.",
+              "zh": "它們沒有隨那 24 張 eBug 開立；判定有錯的就要再開一張，而翻譯修正需要時間，必須趕在 12-16 GM 前。"
+            },
+            "who": "QA",
+            "when": "now",
+            "feature": "pdr/reel-creator-ai-transition",
             "link": "results"
           },
           {
@@ -528,11 +333,25 @@
               "zh": "提供「Add Report AI Issue in generation result page」的 spec，以便建立表格"
             },
             "why": {
-              "en": "It is on the 17.0.0 roadmap and no table covers it. It touches every GenAI result page, so its analysis has to start now to leave time for a run before the 12-16 GM.",
-              "zh": "它列在 17.0.0 路線圖上，但沒有任何表格涵蓋。此項目影響所有 GenAI 結果頁，必須現在開始分析，才來得及在 12-16 GM 前執行。"
+              "en": "It is on the 17.0.0 roadmap and no table covers it. It touches every GenAI result page; with GM on 12-16 there is little time left, so decide today whether it gets a table or is marked skipped and tested by hand.",
+              "zh": "它列在 17.0.0 路線圖上，但沒有任何表格涵蓋，而且影響所有 GenAI 結果頁。12-16 就要 GM，時間所剩無幾，請今天決定要建立表格，還是標為略過、改由人工測試。"
             },
             "who": "QA",
             "when": "now"
+          },
+          {
+            "do": {
+              "en": "Add a template with an Aspect Ratio choice to the Stage server for Reel Creator AI Transition",
+              "zh": "在 Stage 伺服器為 Reel Creator AI Transition 加入一個可選長寬比的範本"
+            },
+            "why": {
+              "en": "No template on Stage shows an Aspect Ratio row, even with the full Home back, so 5 AI Transition cases stay blocked and neither the design check nor the MUI walks could capture that menu.",
+              "zh": "即使首頁已完整恢復，Stage 上仍沒有任何範本顯示長寬比選項，AI Transition 有 5 個案例因此一直受阻，設計比對與 MUI 測試也擷取不到該選單。"
+            },
+            "who": "PM",
+            "when": "now",
+            "feature": "pdr/reel-creator-ai-transition",
+            "link": "results"
           },
           {
             "do": {
@@ -554,27 +373,13 @@
               "zh": "依各次執行得到的結論與答案，起草 Reel Creator Opus5.5 表格的更新"
             },
             "why": {
-              "en": "Three eBugs were closed as Not a Bug (no Recents or My Cloud source on Android, the stock tabs, the 10-file minimum), so the Add Media rows that check them must change; the runs also settled where the home icon leads after Generate, and the three Design Guideline pages add look rules no case checks yet.",
-              "zh": "有三張 eBug 以 Not a Bug 結案（Android 沒有 Recents 與 My Cloud 來源、圖庫分頁、至少 10 個檔案的限制），檢查這些地方的 Add Media 案例必須修改；各次執行也確定了 Generate 後首頁圖示會回到哪裡，三個 Design Guideline 頁面還多了目前沒有案例檢查的外觀規則。"
+              "en": "Three eBugs were ruled Not a Bug (no Recents or My Cloud source on Android, the stock tabs, the 10-file minimum), so the Add Media rows that check them must change; the runs also settled where the home icon leads after Generate, and the three Design Guideline pages add look rules no case checks yet.",
+              "zh": "有三張 eBug 被判定為 Not a Bug（Android 沒有 Recents 與 My Cloud 來源、圖庫分頁、至少 10 個檔案的限制），檢查這些地方的 Add Media 案例必須修改；各次執行也確定了 Generate 後首頁圖示會回到哪裡，三個 Design Guideline 頁面還多了目前沒有案例檢查的外觀規則。"
             },
             "who": "Agent",
             "when": "now",
             "feature": "pdr/reel-creator-opus",
             "link": "cases"
-          },
-          {
-            "do": {
-              "en": "Add a template with an Aspect Ratio choice to the Stage server for Reel Creator AI Transition",
-              "zh": "在 Stage 伺服器為 Reel Creator AI Transition 加入一個可選長寬比的範本"
-            },
-            "why": {
-              "en": "No template on Stage shows an Aspect Ratio row, even with the full Home back, so 5 AI Transition cases stay blocked and neither the design check nor the MUI walks could capture that menu.",
-              "zh": "即使首頁已完整恢復，Stage 上仍沒有任何範本顯示長寬比選項，AI Transition 有 5 個案例因此一直受阻，設計比對與 MUI 測試也擷取不到該選單。"
-            },
-            "who": "PM",
-            "when": "now",
-            "feature": "pdr/reel-creator-ai-transition",
-            "link": "results"
           },
           {
             "do": {
@@ -612,65 +417,21 @@
   },
   "at": {
     "headline": {
-      "en": "SFT build #803 (launch SFT #339, 12-10) ran 7,610 tests: 2,643 passed, 593 failed and 4,374 were skipped. The four converted tables passed only 50 of their 1,944 tests: 24 failed and 1,870 were skipped behind a failed first step, caused by entries the 17.0.0 build moved or setup on the AT phone, not product bugs. Reel Creator AI Transition is fully run on the new build and can be converted now; Opus5.5 once its blocked cases have run.",
-      "zh": "12-10 的 SFT build #803（launch SFT #339）共執行 7,610 個測試：2,643 個通過、593 個失敗、4,374 個略過。四個已轉成 AT 的表格 1,944 個測試只通過 50 個：24 個失敗，1,870 個因起始步驟失敗而被略過，原因是 17.0.0 build 移動了入口或 AT 手機的環境，不是產品 bug。Reel Creator AI Transition 已在新 build 跑完所有案例，現在就能轉換；Opus5.5 則待受阻案例跑過後再轉。"
+      "en": "Four tables are converted to AT (AIGC Watermark, Cinematic Reel Creator Photo Tips, Recent Task Model Info, Video Enhance), but this computer holds no reading of their latest AT build, so their results and the Core suite's are not shown here. Their checklists still have 17 steps with no code. Reel Creator AI Transition can be converted now; Opus5.5 after its blocked cases have run on the new build.",
+      "zh": "已有四個表格轉成 AT（AIGC Watermark、Cinematic Reel Creator Photo Tips、Recent Task Model Info、Video Enhance），但這台電腦沒有讀到它們最新的 AT build，所以這裡看不到它們與 Core suite 的結果。它們的清單仍有 17 個步驟沒有程式碼。Reel Creator AI Transition 現在就能轉換；Opus5.5 則待受阻案例在新 build 跑過後再轉。"
     },
     "next": [
       {
         "do": {
-          "en": "Find out why AIGC Watermark's AT flows are not on the home page after launch",
-          "zh": "查明 AIGC Watermark 的 AT 流程為何啟動後不在首頁"
+          "en": "Read the latest AT build of the four converted tables and of the Core suite on the computer that serves the pages",
+          "zh": "在提供頁面的電腦上讀取四個已轉換表格與 Core suite 的最新 AT build"
         },
         "why": {
-          "en": "Seven of its eight failures stop at that first step on build #803 (passes fell from 67 to 2), so 715 of 725 tests are skipped; the eighth cannot find 「Sign in to CyberLink」 after clearing app data. Something new at launch on 17.0.0 (a dialog or a paywall) is the likely cause.",
-          "zh": "build #803 上八個失敗中有七個停在這第一步（通過數從 67 掉到 2），725 個測試中有 715 個被略過；第八個是清除 app 資料後找不到「Sign in to CyberLink」。可能是 17.0.0 啟動時多了新畫面（對話框或付費頁）。"
+          "en": "Without it the failures of the 17.0.0 build cannot be grouped by cause here. The last reading, on build #803, showed most flows stopping at their first step because entries moved on 17.0.0 (Video Enhance's shortcut, the renamed Reel Creator entry) or the AT phone lacked setup, not because of product bugs.",
+          "zh": "沒有讀取就無法在這裡依原因歸納 17.0.0 build 的失敗。上次讀到的 build #803 顯示，多數流程停在第一步，原因是 17.0.0 移動了入口（Video Enhance 捷徑、改名後的 Reel Creator 入口）或 AT 手機環境不足，而不是產品 bug。"
         },
         "who": "QA",
-        "when": "now",
-        "feature": "pdr/aigc-watermark",
-        "link": "at-results"
-      },
-      {
-        "do": {
-          "en": "Find out why Video Enhance's AT flows cannot find their entry on the launcher and AI Magic",
-          "zh": "查明 Video Enhance 的 AT 流程為何在 Launcher 與 AI Magic 找不到入口"
-        },
-        "why": {
-          "en": "Four flows fail on 「Shortcut 'Video Enhance' not found」 and one on the missing AI Magic card; two more lack their test videos in the album. 641 of 657 tests are skipped. Check whether the entry moved on 17.0.0 and the checklist needs updating, and add the two videos from the product's AT material album.",
-          "zh": "四個流程因「找不到 Video Enhance 捷徑」失敗，一個找不到 AI Magic 卡片，另有兩個是相簿缺測試影片；657 個測試中有 641 個被略過。請確認 17.0.0 的入口是否移動、清單是否要更新，並從產品的 AT 素材相簿補上那兩支影片。"
-        },
-        "who": "QA",
-        "when": "now",
-        "feature": "pdr/video-enhance",
-        "link": "at-results"
-      },
-      {
-        "do": {
-          "en": "Update the Cinematic Reel Creator AT flows for the renamed 「Reel Creator」 entry",
-          "zh": "依改名後的「Reel Creator」入口更新 Cinematic Reel Creator 的 AT 流程"
-        },
-        "why": {
-          "en": "Both launcher flows fail at 「Template page not opened」 and the editor flow at 「Timeline not shown」; 206 of 222 tests are skipped. On 17.0.0 the entry opens the new Reel Creator Home, so the checklist needs the new path rather than the phone fixing.",
-          "zh": "兩個 Launcher 流程都停在「Template page not opened」，編輯器流程停在「Timeline not shown」；222 個測試中有 206 個被略過。17.0.0 的入口會開啟新的 Reel Creator 首頁，所以要更新清單的路徑，而不是修手機。"
-        },
-        "who": "QA",
-        "when": "now",
-        "feature": "pdr/cinematic-reel-recommendation",
-        "link": "at-results"
-      },
-      {
-        "do": {
-          "en": "Prepare the AT account for Recent Task Model Info: it needs a 「Text to Video」 task in My Artwork",
-          "zh": "為 Recent Task Model Info 準備 AT 帳號：My Artwork 需要有一筆「Text to Video」任務"
-        },
-        "why": {
-          "en": "Two flows fail on 「No 'Text to Video' row」 and four on a screen that did not open (the home button, the photo picker twice, the 「Animate your image」 card); 308 of 340 tests are skipped.",
-          "zh": "兩個流程因「沒有 Text to Video 列」失敗，另外四個是畫面沒開啟（首頁按鈕、兩次相片選擇器、「Animate your image」卡片）；340 個測試中有 308 個被略過。"
-        },
-        "who": "QA",
-        "when": "now",
-        "feature": "pdr/recent-task-model-info",
-        "link": "at-results"
+        "when": "now"
       },
       {
         "do": {
@@ -678,25 +439,13 @@
           "zh": "補上清單中仍沒有程式碼的 17 個步驟"
         },
         "why": {
-          "en": "AIGC Watermark has 8, Cinematic Reel 7, and Recent Task Model Info and Video Enhance one each.",
-          "zh": "AIGC Watermark 8 個、Cinematic Reel 7 個，Recent Task Model Info 與 Video Enhance 各 1 個。"
+          "en": "AIGC Watermark has 8, Cinematic Reel Creator Photo Tips 7, and Recent Task Model Info and Video Enhance one each.",
+          "zh": "AIGC Watermark 8 個、Cinematic Reel Creator Photo Tips 7 個，Recent Task Model Info 與 Video Enhance 各 1 個。"
         },
         "who": "Agent",
         "when": "now",
         "feature": "pdr/aigc-watermark",
         "link": "at"
-      },
-      {
-        "do": {
-          "en": "Look into the Core AT suite's timeline editing folder: 195 of its 237 tests failed",
-          "zh": "檢查 Core AT suite 的 timeline editing 資料夾：237 個測試中有 195 個失敗"
-        },
-        "why": {
-          "en": "A rate that high usually means one broken first step rather than 195 bugs. The bft folder also has 301 failures of its 1,745 tests (569 failures in the tests no table was converted into).",
-          "zh": "失敗率這麼高，通常代表某個起始步驟壞了，而不是有 195 個 bug。bft 資料夾的 1,745 個測試也有 301 個失敗（未由表格轉換的測試共 569 個失敗）。"
-        },
-        "who": "QA",
-        "when": "now"
       },
       {
         "do": {
@@ -718,8 +467,8 @@
           "zh": "Reel Creator Opus5.5 的受阻案例在新 build 跑過後，將它轉成 AT"
         },
         "why": {
-          "en": "Every case has a result and the photo-template flow is recorded through Generate, Recent Task and the result page; the 41 cases that need a Photos & Videos template have no recorded steps yet. Say which priorities to convert.",
-          "zh": "所有案例都有結果，照片範本從 Generate、Recent Task 到結果頁的流程都已錄下；需要 Photos & Videos 範本的 41 個案例還沒有錄下的步驟。請指定要轉換哪些優先度。"
+          "en": "Every case has a result, but the cases that need a Photos & Videos template have no recorded steps yet. Say which priorities to convert.",
+          "zh": "所有案例都有結果，但需要 Photos & Videos 範本的案例還沒有錄下的步驟。請指定要轉換哪些優先度。"
         },
         "who": "QA",
         "when": "plan",
