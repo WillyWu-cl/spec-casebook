@@ -1,0 +1,86 @@
+{
+  "Q-1": {
+    "state": "to-file",
+    "by": "R1 (2026-12-14-r1, 20.19.5)",
+    "at": "2026-12-15",
+    "note": "The app sends OpenIntro_UpgradeVideo_Appear (seen in R0, 2026-12-14 11:00, before the clear); the sheet spells OpenIntro_upgradevideo_*, which breaks the naming rule. Its row TC-005 stayed Blocked (no previous-release APK), so the upgrade intro was not walked in R1. PM to confirm the app's spelling and fix the sheet. Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
+  },
+  "Q-2": {
+    "state": "to-file",
+    "by": "R1 (2026-12-14-r1, 20.19.5)",
+    "at": "2026-12-15",
+    "note": "The app sent feature=updateintro_new_user (R0, before the clear); the sheet lists update_intro_new_user. TC-004 is Blocked (observability): after pm clear nothing is logged until Test server is on (Q-11), so R1 could not read the new-user intro paywall. Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
+  },
+  "Q-3": {
+    "state": "to-file",
+    "by": "R1 (2026-12-14-r1, 20.19.5)",
+    "at": "2026-12-15",
+    "note": "TC-162 (Fail question): the app sends Account_Signin_Success {from:\"setting\"} to UMA and Mixpanel; the sheet's Account_SignIn_success breaks the naming rule. The app's name follows the rule; PM to rename the sheet row. Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
+  },
+  "Q-4": {
+    "state": "not-reached",
+    "by": "R1 (2026-12-14-r1, 20.19.5)",
+    "at": "2026-12-15",
+    "note": "TC-094 step 3: no PowerDirector promotion on the Save & Share page in R1 (an AdMob ad held the slot), so SavePage_Xpromo_Tap could not be sent. SavePage_Xpromo_Appear was seen once (R1-b, pdrm_install \"TRUE\")."
+  },
+  "Q-5": {
+    "state": "not-reached",
+    "by": "R1 (2026-12-14-r1, 20.19.5)",
+    "at": "2026-12-15",
+    "note": "TC-022 Blocked (test-data): no Launcher floating button on the Test server (campaign dated 2026 9/E)."
+  },
+  "Q-6": {
+    "state": "determined",
+    "by": "R1 (2026-12-14-r1, 20.19.5)",
+    "at": "2026-12-15",
+    "note": "The app sends the param as from: SwipeCollage_Room_Appear {from:\"Launcher_TopBanner\" | \"Launcher_Shortcut\" | \"collage_room\"} (TC-100, TC-133), as the assumption says. log-check lists these as 「param not in the sheet」 only because the sheet row has no ParamName (TC-001's residual, not raised)."
+  },
+  "Q-7": {
+    "state": "to-file",
+    "by": "R1 (2026-12-14-r1, 20.19.5)",
+    "at": "2026-12-15",
+    "note": "TC-011 (Fail question): Launcher_Shortcut_Tap sends shortcut=\"object_removal\", not the PHDM_Launcher_Shortcut_AI_Removal id its _Appear sends. Launcher_Content_Tap not reached (TC-017 Blocked). PM / RD to say which id form _Tap carries. Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
+  },
+  "Q-8": {
+    "state": "to-file",
+    "by": "R1 (2026-12-14-r1, 20.19.5)",
+    "at": "2026-12-15",
+    "note": "Partly determined: Photo_User_Import carries the Photo_Result_Save params (the merge assumption holds; log-check does not merge them, TC-001 residual) and sends user_photo_portrait where the sheet says user_photo_potrait (TC-090). Still open: Custom style ids differ from the sheet (TC-041: Style_005_Custom_ChatGPT, Style_002_Custom_Gemini) and Photo_Tab_Appear / _Click send tab \"Quick Action\", not in the sheet (TC-090). Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
+  },
+  "Q-9": {
+    "state": "to-file",
+    "by": "R1 (2026-12-14-r1, 20.19.5)",
+    "at": "2026-12-15",
+    "note": "TC-121 Pass under the assumption: Artwork_Result_Save tab is the display name (「AI Creative Studio」, 「AI Try-On」, 「AI Group Shot」, 「Image to Video」), not $feature_name. PM to say which form is wanted. Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
+  },
+  "Q-10": {
+    "state": "not-reached",
+    "by": "R1 (2026-12-14-r1, 20.19.5)",
+    "at": "2026-12-15",
+    "note": "TC-136 bought the Annual test subscription with no free trial (trial false); no Monetize_Trial_Pay can fire in a run. The user cancelled the test subscription 2026-12-15."
+  },
+  "Q-11": {
+    "state": "to-file",
+    "by": "R1 (2026-12-14-r1, 20.19.5)",
+    "at": "2026-12-15",
+    "note": "TC-004 Blocked (observability), confirmed: after pm clear the app runs on Production and logs no [PHD-A] line until 「Test server」 is turned on in the About debug dialog; no switch can be set before the first launch. RD to provide a way (log on Production, or a preset). Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
+  },
+  "Q-12": {
+    "state": "to-file",
+    "by": "R1 (2026-12-14-r1, 20.19.5)",
+    "at": "2026-12-15",
+    "note": "TC-160 (Fail question): the rating dialog appears after an Edit Room save (2nd save of a session; also after exports in R1-b / R1-e) as 「Rate Us」 with 「Not Now」 / 「Totally!」 only, no stars and no feedback box: RatingDialog_Tap star \"0\" / \"5\", no RatingDialog_ResponseFeedback. Promote_App_* not found (TC-027 Blocked). Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
+  },
+  "Q-13": {
+    "state": "determined",
+    "by": "R1 (2026-12-14-r1, 20.19.5)",
+    "at": "2026-12-15",
+    "note": "TC-163 Pass: the app sends Firebase_RemoteConfig_Fetch {force:\"false\"} at each launch (36 lines in R1, UMA and Mixpanel). Information only; adding it to the sheet is PM's choice."
+  },
+  "Q-14": {
+    "state": "to-file",
+    "by": "R1 (2026-12-14-r1, 20.19.5)",
+    "at": "2026-12-15",
+    "note": "TC-003 (Fail question): user properties (appearance_mode, push_authorized …) are set only on Mixpanel (setUserProperties at launch), never under [PHD-A][UMA], and subscription_paid_plan is never set. With Mixpanel ending 2026-12-31 they would be lost: PM / RD to say how UMA receives them. Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
+  }
+}

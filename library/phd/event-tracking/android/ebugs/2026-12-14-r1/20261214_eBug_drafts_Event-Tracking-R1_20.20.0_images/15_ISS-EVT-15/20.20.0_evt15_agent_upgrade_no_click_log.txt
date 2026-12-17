@@ -1,0 +1,9 @@
+PhotoDirector 20.20.0.v202612161943 (90202000), Google Pixel 8a / Android 16, recheck 2026-12-17 (runs/2026-12-17-recheck-20.20.0), TC-078, ISS-EVT-15
+ISS-EVT-15 recheck on 20.20.0.v202612161943 (90202000), Pixel 8a, Free (Edit Agent 3 free chats used up). [PHD-A][UMA] lines, AI Edit Agent shortcut > 3rd chat > Send again > Upgrade to Premium > x > Send again > dialog x
+2026-12-17 16:22:23.979 13063 13063 I [PHD-A][UMA]: AIEditAgent_Entry_Appear:{"subscription_plan":"free","from":"Launcher_Shortcut"}
+2026-12-17 16:22:38.595 13063 13063 I [PHD-A][UMA]: AIEditAgent_Request_Sent:{"subscription_plan":"free","request_text":"Brighten the photo","input_image_count":"0","is_first_chat":"true","trigger_source":"user_input","image_tag_used":"false"}
+2026-12-17 16:22:43.695 13063 13096 I [PHD-A][UMA]: AIEditAgent_Response_Received:{"subscription_plan":"free","trigger_source_details":"Brighten the photo","result_image_count":"0","response_status":"succeed","trigger_source":"user_input","response_type":"text","response_details":"Please upload the photo you’d like me to brighten."}
+2026-12-17 16:22:58.520 13063 13063 I [PHD-A][UMA]: AIEditAgent_Dialog_Appear:{"subscription_plan":"free","trigger_source":"free_user_free_chats_exhausted"}
+2026-12-17 16:23:20.008 13063 13063 I [PHD-A][UMA]: Monetize_Subscription_Appear:{"subscription_plan":"free","feature":"ai_edit_agent","is_no_credit":false,"iap_trigger_by":"Paid style applied","room":"launcher","from":"Launcher_Shortcut"}
+2026-12-17 16:26:17.489 13063 13063 I [PHD-A][UMA]: AIEditAgent_Dialog_Appear:{"subscription_plan":"free","trigger_source":"free_user_free_chats_exhausted"}
+2026-12-17 16:26:21.105 13063 13063 I [PHD-A][UMA]: AIEditAgent_Dialog_Click:{"subscription_plan":"free","cta_type":"close","trigger_source":"free_user_free_chats_exhausted"}

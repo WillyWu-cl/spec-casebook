@@ -1,0 +1,8 @@
+PhotoDirector 20.20.0.v202612161943 (90202000), Google Pixel 8a / Android 16, recheck 2026-12-17 (runs/2026-12-17-recheck-20.20.0), TC-130, ISS-EVT-23
+ISS-EVT-23 recheck on 20.20.0.v202612161943, Pixel 8a, Free. Every Monetize_Subscription_Appear in this half's capture (sale promo popup, Edit Agent Upgrade, Launcher crown x2, Mine Upgrade Now, Settings Ultra HD): none carries iap_layout; only the sale_promo_popup line carries sku
+2026-12-17 16:22:10.843 13063 13063 I [PHD-A][UMA]: Monetize_Subscription_Appear:{"subscription_plan":"free","feature":"sale_promo_popup","sku":"annual_subscription_20261106_100credits","room":"launcher"}
+2026-12-17 16:23:20.008 13063 13063 I [PHD-A][UMA]: Monetize_Subscription_Appear:{"subscription_plan":"free","feature":"ai_edit_agent","is_no_credit":false,"iap_trigger_by":"Paid style applied","room":"launcher","from":"Launcher_Shortcut"}
+2026-12-17 16:34:03.857 16695 16695 I [PHD-A][UMA]: Monetize_Subscription_Appear:{"subscription_plan":"free","feature":"launcher","room":"launcher","from":"Launcher_IAPicon"}
+2026-12-17 16:36:43.263 16695 16695 I [PHD-A][UMA]: Monetize_Subscription_Appear:{"subscription_plan":"free","feature":"mine_tab","room":"mine_credit","from":"mine_tab"}
+2026-12-17 16:39:08.502 16695 16695 I [PHD-A][UMA]: Monetize_Subscription_Appear:{"subscription_plan":"free","feature":"launcher","room":"launcher","from":"Launcher_IAPicon"}
+2026-12-17 16:40:07.573 16695 16695 I [PHD-A][UMA]: Monetize_Subscription_Appear:{"subscription_plan":"free","feature":"hight_quality","room":"launcher","from":"Launcher_IAPicon"}

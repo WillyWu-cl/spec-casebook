@@ -1,0 +1,11 @@
+{
+  "logs": {
+    "files": "(logcat)[^\\/]*\\.txt$",
+    "failure": "FATAL|Exception|failed|failure",
+    "toast": "Toast|toast",
+    "credit": "CreditSystemManager|credit",
+    "timing": null,
+    "events": "\\[PHD-A\\]\\[(UMA|Mixpanel)\\]|setCurFrom"
+  },
+  "pink": null
+}

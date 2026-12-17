@@ -1,0 +1,16 @@
+{
+  "Q-1": "試算表把升級介紹的 event 寫成 OpenIntro_upgradevideo_Appear / _Click（不符合命名規則），但 20.19.5 送出的是 OpenIntro_UpgradeVideo_Appear。哪一種拼法才對？假設：app 的 OpenIntro_UpgradeVideo_* 是正確的，試算表要更新；PM 回覆前先當成名稱問題回報。",
+  "Q-2": "新用戶介紹頁跳出的 Monetize_Subscription_Appear 帶 feature=updateintro_new_user，試算表寫的是 update_intro_new_user。哪個才對？假設：以試算表為準，app 的值當成數值問題回報。",
+  "Q-3": "Account_SignIn_success 不符合命名規則（success 是小寫）。要改名嗎？假設：RD 照試算表的拼法實作，就用它來比對。",
+  "Q-4": "SavePage_Xpromo_Tap 有一個值「false」但沒有 ParamName。是哪個參數？假設：跟 SavePage_Xpromo_Appear 一樣是 pdrm_install。",
+  "Q-5": "Launcher_FloatingButton_Drag 的 ParamName 欄位寫的是說明，沒有參數。假設：這個 event 不帶參數，每拖一次送一次。",
+  "Q-6": "SwipeCollage_Room_Appear 列了入口值（collage_room、Launcher_ContentDialog…）卻沒有 ParamName。假設：參數名稱是 from。",
+  "Q-7": "Launcher_Content_Tap 和 Launcher_Shortcut_Tap 都寫「same as」自己。假設：各自帶對應 _Appear event 的參數（content、shortcut）。",
+  "Q-8": "GenAI_Feature_Generate 的 style、GenAI_Result_Save 的 model、Monetize_Subscription_Appear 的 is_no_credit 都列了兩次，Photo_User_Import 也定義了兩次。假設：合併成一份清單，不丟掉任何值。",
+  "Q-9": "試算表寫 Artwork_Result_Save 的 tab 是「$feature_name」，但 20.19.5 送的是分頁的顯示名稱（「AI Creative Studio」）。要哪一種格式？假設：PM 回覆前兩種都接受，回報時寫出實際的顯示名稱。",
+  "Q-10": "Monetize_Trial_Pay 算的是 7 天試用後仍付費的用戶，測試期間不會觸發。這是 app 第 8 天送出，還是由 server 送？假設：這張表的測試不會看到它，回報為未觸及。",
+  "Q-11": "pm clear 之後 app 回到 Production，log 完全沒有 [PHD-A] 的紀錄，所以第一次啟動的 event（Launcher_Opening_End、新用戶介紹的付費頁）在第一次啟動時讀不到。有沒有辦法在第一次啟動前就打開測試伺服器或 log？假設：再清一次資料並先打開 debug log 時觀察，做不到就回報未觸及。",
+  "Q-12": "Promote_App_Appear / _Tap（VividAI、VividCut、Promeo）和評分視窗會出現在哪裡、什麼情況下觸發？假設：測試列在 Launcher 和存檔後去找，沒出現就回報未觸及。",
+  "Q-13": "app 也會送 Firebase_RemoteConfig_Fetch（force = false），試算表裡沒有。要加進試算表嗎？假設：只當資訊回報。",
+  "Q-14": "subscription_plan 以外的用戶屬性（appearance_mode、push_authorized…）在 20.19.5 的 event 裡都沒看到。Android 上它們是怎麼記錄的？假設：它們是用戶屬性，在 log 有出現的地方讀；一直沒出現就回報未觸及。"
+}

@@ -1,0 +1,284 @@
+{
+ "draft": "20261214-133334",
+ "current": [
+  "R1"
+ ],
+ "needs": {
+  "TC-005": [
+   "previous-apk"
+  ],
+  "TC-026": [
+   "server-push"
+  ],
+  "TC-136": [
+   "purchase"
+  ],
+  "TC-140": [
+   "purchase"
+  ],
+  "TC-141": [
+   "purchase"
+  ],
+  "TC-079": [
+   "low-balance"
+  ],
+  "TC-004": [
+   "new-account"
+  ]
+ },
+ "unavailable": {
+  "previous-apk": "test-data: no APK of the previous release on this computer (TC-005 updates from it in place)",
+  "server-push": "test-data: no server (MSR) push can be sent to the phone from here"
+ },
+ "notes": {
+  "purchase": "REQ-003: Android may really subscribe (Google Play test account), credits and IAP packs may be bought; every final tap waits for the user to approve the item and price in chat. Only in R1-f.",
+  "credits": "Spend what a row needs (team rule); read the balance before and after each generation.",
+  "logs": "Every segment: device-android.ts logcat start at the start, pull-logs at the end; the verdict is the log scored by log-check.ts (qa_log_check skill)."
+ },
+ "phases": [
+  {
+   "id": "R1",
+   "name": "Round 1: first run of v1 on the S23",
+   "round": true,
+   "note": "Free rows first, Premium by the debug switch, purchases last (one-way), pm clear at the very end.",
+   "origin": {
+    "TC-002": "R1",
+    "TC-003": "R1",
+    "TC-010": "R1",
+    "TC-011": "R1",
+    "TC-012": "R1",
+    "TC-013": "R1",
+    "TC-014": "R1",
+    "TC-015": "R1",
+    "TC-016": "R1",
+    "TC-017": "R1",
+    "TC-018": "R1",
+    "TC-019": "R1",
+    "TC-020": "R1",
+    "TC-021": "R1",
+    "TC-022": "R1",
+    "TC-023": "R1",
+    "TC-024": "R1",
+    "TC-025": "R1",
+    "TC-026": "R1",
+    "TC-027": "R1",
+    "TC-030": "R1",
+    "TC-031": "R1",
+    "TC-032": "R1",
+    "TC-035": "R1",
+    "TC-036": "R1",
+    "TC-037": "R1",
+    "TC-040": "R1",
+    "TC-041": "R1",
+    "TC-042": "R1",
+    "TC-043": "R1",
+    "TC-044": "R1",
+    "TC-045": "R1",
+    "TC-046": "R1",
+    "TC-047": "R1",
+    "TC-048": "R1",
+    "TC-049": "R1",
+    "TC-050": "R1",
+    "TC-051": "R1",
+    "TC-052": "R1",
+    "TC-053": "R1",
+    "TC-054": "R1",
+    "TC-055": "R1",
+    "TC-060": "R1",
+    "TC-061": "R1",
+    "TC-062": "R1",
+    "TC-063": "R1",
+    "TC-070": "R1",
+    "TC-071": "R1",
+    "TC-072": "R1",
+    "TC-073": "R1",
+    "TC-074": "R1",
+    "TC-075": "R1",
+    "TC-076": "R1",
+    "TC-077": "R1",
+    "TC-081": "R1",
+    "TC-078": "R1",
+    "TC-090": "R1",
+    "TC-091": "R1",
+    "TC-092": "R1",
+    "TC-093": "R1",
+    "TC-094": "R1",
+    "TC-095": "R1",
+    "TC-096": "R1",
+    "TC-100": "R1",
+    "TC-101": "R1",
+    "TC-102": "R1",
+    "TC-103": "R1",
+    "TC-110": "R1",
+    "TC-111": "R1",
+    "TC-112": "R1",
+    "TC-120": "R1",
+    "TC-121": "R1",
+    "TC-130": "R1",
+    "TC-131": "R1",
+    "TC-132": "R1",
+    "TC-133": "R1",
+    "TC-134": "R1",
+    "TC-135": "R1",
+    "TC-137": "R1",
+    "TC-138": "R1",
+    "TC-142": "R1",
+    "TC-143": "R1",
+    "TC-080": "R1",
+    "TC-150": "R1",
+    "TC-151": "R1",
+    "TC-140": "R1",
+    "TC-141": "R1",
+    "TC-136": "R1",
+    "TC-160": "R1",
+    "TC-161": "R1",
+    "TC-162": "R1",
+    "TC-163": "R1",
+    "TC-079": "R1",
+    "TC-004": "R1",
+    "TC-005": "R1",
+    "TC-001": "R1"
+   },
+   "segments": [
+    {
+     "id": "R1-a",
+     "name": "Free: capture check, Launcher, AI Videos / AI Photos tabs, UGC",
+     "cases": [
+      "TC-002",
+      "TC-003",
+      "TC-010",
+      "TC-011",
+      "TC-012",
+      "TC-013",
+      "TC-014",
+      "TC-015",
+      "TC-016",
+      "TC-017",
+      "TC-018",
+      "TC-019",
+      "TC-020",
+      "TC-021",
+      "TC-022",
+      "TC-023",
+      "TC-024",
+      "TC-025",
+      "TC-026",
+      "TC-027",
+      "TC-030",
+      "TC-031",
+      "TC-032",
+      "TC-035",
+      "TC-036",
+      "TC-037"
+     ]
+    },
+    {
+     "id": "R1-b",
+     "name": "Free with credits: GenAI features, Image to Video, video packs",
+     "cases": [
+      "TC-040",
+      "TC-041",
+      "TC-042",
+      "TC-043",
+      "TC-044",
+      "TC-045",
+      "TC-046",
+      "TC-047",
+      "TC-048",
+      "TC-049",
+      "TC-050",
+      "TC-051",
+      "TC-052",
+      "TC-053",
+      "TC-054",
+      "TC-055",
+      "TC-060",
+      "TC-061",
+      "TC-062",
+      "TC-063"
+     ]
+    },
+    {
+     "id": "R1-c",
+     "name": "Free: AI Edit Agent (free chats used up last), edit room, Swipe Collage, Collage, Batch Edit, Camera, Video, ID Photo, My Artwork",
+     "cases": [
+      "TC-070",
+      "TC-071",
+      "TC-072",
+      "TC-073",
+      "TC-074",
+      "TC-075",
+      "TC-076",
+      "TC-077",
+      "TC-081",
+      "TC-078",
+      "TC-090",
+      "TC-091",
+      "TC-092",
+      "TC-093",
+      "TC-094",
+      "TC-095",
+      "TC-096",
+      "TC-100",
+      "TC-101",
+      "TC-102",
+      "TC-103",
+      "TC-110",
+      "TC-111",
+      "TC-112",
+      "TC-120",
+      "TC-121"
+     ]
+    },
+    {
+     "id": "R1-d",
+     "name": "Free: paywalls and credit pages, no purchase",
+     "cases": [
+      "TC-130",
+      "TC-131",
+      "TC-132",
+      "TC-133",
+      "TC-134",
+      "TC-135",
+      "TC-137",
+      "TC-138",
+      "TC-142",
+      "TC-143"
+     ]
+    },
+    {
+     "id": "R1-e",
+     "name": "Premium (Set to subscriber ON): Pro quota, VIP Benefit",
+     "cases": [
+      "TC-080",
+      "TC-150",
+      "TC-151"
+     ]
+    },
+    {
+     "id": "R1-f",
+     "name": "Purchases on the Google Play test account (user yes before each final tap): IAP pack, credits, then the real subscription",
+     "cases": [
+      "TC-140",
+      "TC-141",
+      "TC-136"
+     ]
+    },
+    {
+     "id": "R1-g",
+     "name": "Other prompts, credits spent down, then pm clear for the first launch; scoring",
+     "cases": [
+      "TC-160",
+      "TC-161",
+      "TC-162",
+      "TC-163",
+      "TC-079",
+      "TC-004",
+      "TC-005",
+      "TC-001"
+     ]
+    }
+   ]
+  }
+ ]
+}

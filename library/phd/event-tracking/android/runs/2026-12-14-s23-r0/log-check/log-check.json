@@ -1,0 +1,43 @@
+{
+  "platform": "android",
+  "sheet": "【2026 NEW】PHDM Event (https://docs.google.com/spreadsheets/d/1TPeEqa-hh0j2VKUukcVUcm72M08xOdZwJ7m5QZnXh1w)",
+  "logs": [
+    "library\\phd\\event-tracking\\android\\runs\\2026-12-14-s23-r0\\logs\\seg1-20261214-1155\\logcat-live.txt"
+  ],
+  "since": "2026-12-14 11:46:00",
+  "sinks": [
+    {
+      "name": "uma",
+      "tag": "[PHD-A][UMA]"
+    },
+    {
+      "name": "mixpanel",
+      "tag": "[PHD-A][Mixpanel]"
+    }
+  ],
+  "primary": "uma",
+  "fired": 68,
+  "findings": [
+    {
+      "kind": "not-in-sheet",
+      "event": "Firebase_RemoteConfig_Fetch",
+      "sink": "uma",
+      "where": "seg1-20261214-1155/logcat-live.txt:9891 2026-12-14 11:51:36.100",
+      "detail": "Event is not in the sheet"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "seg1-20261214-1155/logcat-live.txt:14789 2026-12-14 11:54:07.268",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "seg1-20261214-1155/logcat-live.txt:14789 2026-12-14 11:54:07.268",
+      "detail": "from: 「」 is not in the sheet's list (Launcher_Shortcut, Launcher_Trendy, Launcher_SmartAITool, Launcher_AIMagic, AIVideo, AIPhoto, EditRoom, Artwork, …)"
+    }
+  ]
+}

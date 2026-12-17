@@ -1,0 +1,8 @@
+PhotoDirector 20.19.5 (90201950), Samsung Galaxy S23 / Android 16, run 2026-12-14-r1, TC-042
+# 2026-12-14 15:02:05 → 2026-12-14 15:04:30  filter: GenAI_Feature_Generate|AITryOn_Generate_Status  (6 UMA / setCurFrom line(s); Mixpanel copies identical, omitted)
+2026-12-14 15:02:12.814  9875 11813 I [PHD-A][UMA]: GenAI_Feature_Generate:{"subscription_plan":"free","feature":"ai_try_on","is_customize":"FALSE","from":"AIPhoto","style":"Style_20603_Female-Studded-Onyx_OutfitGemini","category":"female","free_quantity":"false"}
+2026-12-14 15:02:35.107  9875 11813 I [PHD-A][UMA]: AITryOn_Generate_Status:{"subscription_plan":"free","generate_status":"succeed","style":"Style_20603_Female-Studded-Onyx_OutfitGemini","category":"female"}
+2026-12-14 15:03:05.226  9875 12290 I [PHD-A][UMA]: GenAI_Feature_Generate:{"subscription_plan":"free","feature":"ai_try_on","is_customize":"FALSE","from":"AIPhoto","style":"Style_3191_Male-Urban-Black_OutfitGemini","category":"male","free_quantity":"false"}
+2026-12-14 15:03:35.782  9875 11813 I [PHD-A][UMA]: AITryOn_Generate_Status:{"subscription_plan":"free","generate_status":"succeed","style":"Style_3191_Male-Urban-Black_OutfitGemini","category":"male"}
+2026-12-14 15:04:03.023  9875 12290 I [PHD-A][UMA]: GenAI_Feature_Generate:{"subscription_plan":"free","feature":"ai_try_on","is_customize":"FALSE","from":"AIPhoto","style":"Style_3238_Pet-Red-Cap_OutfitGemini","category":"pet","free_quantity":"false"}
+2026-12-14 15:04:25.337  9875 12290 I [PHD-A][UMA]: AITryOn_Generate_Status:{"subscription_plan":"free","generate_status":"succeed","style":"Style_3238_Pet-Red-Cap_OutfitGemini","category":"pet & doll"}

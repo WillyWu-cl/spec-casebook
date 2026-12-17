@@ -1,0 +1,14 @@
+ISS-EVT-25 recheck on 20.20.0.v202612161943, Pixel 8a, Free. Edit > portrait > Enhance tab > AI Enhance > Got it > Standard > Enhance > apply (check) > paywall
+2026-12-17 16:41:36.082 18005 18005 D [PHD-A][Analytics]: [setCurFrom] from = EditRoom
+2026-12-17 16:41:36.087 18005 18005 I [PHD-A][UMA]: Launcher_Shortcut_Tap:{"subscription_plan":"free","shortcut":"edit_tile"}
+2026-12-17 16:41:39.844 18005 18005 D UMAAgentHelper: [UMA] resetTrackingGettyImagesID, count = 0
+2026-12-17 16:41:40.119 18005 18005 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"free","tab":"Quick Action"}
+2026-12-17 16:41:40.119 18005 18005 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"free","tab":"Edit"}
+2026-12-17 16:41:40.120 18005 18005 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"free","tab":"Enhance"}
+2026-12-17 16:41:40.120 18005 18005 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"free","tab":"Portrait"}
+2026-12-17 16:41:40.120 18005 18005 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"free","tab":"Effect"}
+2026-12-17 16:41:45.711 18005 18005 I [PHD-A][UMA]: Photo_Tab_Click:{"subscription_plan":"free","tab":"Enhance"}
+2026-12-17 16:41:52.733 18005 18005 I [PHD-A][UMA]: Photo_Feature_Appear:{"subscription_plan":"free","feature":"ai_enhance"}
+2026-12-17 16:42:38.868 18005 18005 I [PHD-A][UMA]: Monetize_Subscription_Appear:{"subscription_plan":"free","feature":"ai_enhance_editing_room","iap_trigger_by":"PaidStyleApplied","room":"photo","from":"EditRoom"}
+For comparison, the other edit-room-style paywall in this capture (Edit Agent Upgrade 16:23:20):
+2026-12-17 16:23:20.008 13063 13063 I [PHD-A][UMA]: Monetize_Subscription_Appear:{"subscription_plan":"free","feature":"ai_edit_agent","is_no_credit":false,"iap_trigger_by":"Paid style applied","room":"launcher","from":"Launcher_Shortcut"}

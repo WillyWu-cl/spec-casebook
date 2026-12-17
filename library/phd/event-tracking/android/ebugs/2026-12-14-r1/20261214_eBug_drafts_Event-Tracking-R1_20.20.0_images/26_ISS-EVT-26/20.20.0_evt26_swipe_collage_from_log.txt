@@ -1,0 +1,6 @@
+PhotoDirector 20.20.0.v202612161943 (90202000), Google Pixel 8a / Android 16, recheck 2026-12-17 (runs/2026-12-17-recheck-20.20.0), TC-133, ISS-EVT-26
+ISS-EVT-26 recheck on 20.20.0.v202612161943, Pixel 8a, Free. Launcher top banner Swipe Collages > Year-end Recap > premium 10-photo template > Use Template > Background > Texture > crown texture
+2026-12-17 16:48:53.941 22112 22112 D [PHD-A][Analytics]: [setCurFrom] from = Launcher_TopBanner
+2026-12-17 16:48:53.943 22112 22112 I [PHD-A][UMA]: Launcher_TopBanner_Tap:{"subscription_plan":"free","banner":"PHDM_Launcher_Swipe_Collages"}
+2026-12-17 16:48:53.977 22112 22112 I [PHD-A][UMA]: SwipeCollage_Room_Appear:{"subscription_plan":"free","from":"Launcher_TopBanner"}
+2026-12-17 16:49:48.817 22112 22112 I [PHD-A][UMA]: Monetize_Subscription_Appear:{"subscription_plan":"free","feature":"swipe_collage","from":"collage","is_no_credit":false,"used_swipe_collage":"background","iap_trigger_by":"Paid style applied","room":"collage"}

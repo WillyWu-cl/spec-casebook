@@ -1,0 +1,462 @@
+﻿ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes
+TC-001,Capture and sinks,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Run every journey of this table
+2. Score the logs with `log-check.ts check`","Every event in the UMA log is in the Mixpanel log with the same params, and the other way round (no 「sink-missing」 / 「sink-extra」)
+Every event name follows ^(_?[A-Z][a-zA-Z0-9]+){3}$
+Every param line is readable JSON with only the params the sheet lists for that event",P1,"R-001, R-002, R-003, R-007, R-008",Scoring row: its verdict comes from log-check/summary.md of the whole run. Mixpanel is compared until 2026-12-31 (REQ-004).
+TC-002,Capture and sinks,"1. 「Test server」 ON, log capture running","1. With 「Set to subscriber」 OFF, open the Launcher
+2. Turn 「Set to subscriber」 ON, relaunch and open the Launcher","Step 1: every event carries subscription_plan=""free""
+Step 2: every event carries subscription_plan=""paid""",P1,"R-004, R-006",
+TC-003,Capture and sinks,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Set Settings › Appearance to 「Light」
+2. Set it to 「Dark」
+3. Turn notifications off for the app in Android settings
+4. Reopen the app","appearance_mode = light / dark and push_authorized = false appear where the log shows user properties
+subscription_paid_plan = free",P3,R-005,Q-14
+TC-004,Capture and sinks,"1. App data cleared (`pm clear`)
+2. Log capture running","1. Launch the app
+2. Go through the consent and notification steps
+3. Watch the new-user intro and its Premium page","「Launcher_Opening_End」 content = $content_id or IAP
+「Monetize_Subscription_Appear」 from = open_intro_new, feature = update_intro_new_user",P2,"R-101, R-155","Q-2, Q-11: on 20.19.5 nothing is logged on the first launch after a clear (Production)."
+TC-005,Capture and sinks,"1. A previous release installed and used
+2. Log capture running","1. Update to the build under test
+2. Launch the app
+3. Tap the upgrade intro video's CTA","「OpenIntro_upgradevideo_Appear」 feature = $feature_name
+「OpenIntro_upgradevideo_Click」 feature = $feature_name
+The feature opened next carries from = opening_intro_upgrade_user",P2,"R-116, R-117","Q-1. Needs the previous release's APK (update in place, no uninstall)."
+TC-010,Launcher,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Relaunch the app
+2. Close any dialog
+3. Scroll the Launcher to the bottom","「Launcher_Wall_Appear」 once
+「Launcher_TopBanner_Appear」 banner = [$banner_id]
+「Launcher_Shortcut_Appear」 shortcut = each shortcut shown
+「Launcher_SeasonalBanner_Appear」 style = each card shown
+「Launcher_Content_Appear」, 「Launcher_Trendy_Appear」, 「Launcher_AITool_Appear」 and 「Launcher_Banner_Appear」 for the blocks shown",P1,"R-138, R-158, R-141, R-147, R-139, R-143, R-153, R-156",R0 (2026-12-14): each Launcher_Shortcut_Appear fired twice per show; report the count.
+TC-011,Launcher,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running",Tap the 「AI Removal」 shortcut,"「Launcher_Shortcut_Tap」 shortcut = PHDM_Launcher_Shortcut_AI_Removal
+The room's next event with a from param has from = Launcher_Shortcut",P1,R-142,Q-7
+TC-012,Launcher,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running",Tap the top banner,"「Launcher_TopBanner_Tap」 banner = [$banner_id] of the banner shown
+The page it opens reports from = Launcher_TopBanner",P2,R-159,
+TC-013,Launcher,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running",Tap a seasonal banner card,"「Launcher_SeasonalBanner_Tap」 style = the card's $style_id
+The feature opened reports from = Launcher_SeasonalBanner",P2,R-148,
+TC-014,Launcher,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Tap 「View all」 on the seasonal section
+2. Tap a template on that page","Step 1: 「Launcher_SeasonalBanner_Appear」 category_view_all = $category_id
+Step 1: 「Launcher_TrendingContentPage_Appear」 style = $style_id
+Step 2: 「Launcher_TrendingContentPage_Tap」 style = the template's $style_id
+Step 2: the feature opened reports from = seasonal_banner_view_all",P2,"R-145, R-146",
+TC-015,Launcher,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running",Tap a Trendy item,"「Launcher_Trendy_Tap」 style = $style_id
+The feature opened reports from = Launcher_Trendy",P2,R-144,
+TC-016,Launcher,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running",Tap an AI tool item,"「Launcher_AITool_Tap」 style = $style_id
+The feature opened reports from = Launcher_SmartAITool",P2,R-154,
+TC-017,Launcher,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running",Tap a Launcher content item (feature tryout / AI magic card),「Launcher_Content_Tap」 content = the item's $feature_name or $content_id,P2,R-140,Q-7
+TC-018,Launcher,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running",Tap a Launcher banner,「Launcher_Banner_Tap」 banner = [$banner_id],P2,R-157,
+TC-019,Launcher,"1. Free user
+2. 「Test server」 ON, log capture running
+3. A 「New Content」 dialog is due on launch","1. Relaunch the app
+2. Tap 「Try」 on one item
+3. Relaunch until the dialog shows again
+4. Tap the main CTA","Step 1: 「Launcher_ContentDialog_Appear」 style = $style_id
+Step 2: 「Launcher_ContentDialog_Try」 style = the item's $style_id
+Step 4: 「Launcher_ContentDialog_CTAtap」 style = $style_id
+Step 4: 「Launcher_EventPage_Appear」 from = Launcher_ContentDialog when an event page opens
+The feature opened reports from = Launcher_ContentDialog",P1,"R-149, R-150, R-151, R-152","R0: GenAI_Feature_Generate after the CTA had from="""" (finding)."
+TC-020,Launcher,"1. Free user
+2. A sale promo popup is live",Tap the sale promo popup's CTA,「Launcher_EventPage_Appear」 from = sale_promo_popup,P3,R-152,Not reached when no promo is live.
+TC-021,Launcher,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Tap the Launcher floating button
+2. Tap a feature on the collection page","Step 1: 「Launcher_FloatingButton_Tap」 once
+Step 1: 「Launcher_CollectionPage_Appear」 from = Launcher_FloatingButton
+Step 2: 「Launcher_CollectionPage_Tap」 feature = $feature_name
+Step 2: the feature opened reports from = Launcher_CollectionPage",P1,"R-160, R-162, R-163",
+TC-022,Launcher,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running",Drag the floating button to another place,"「Launcher_FloatingButton_Drag」 once per drag, no params",P1,R-161,Q-5
+TC-023,Launcher,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Open the bingo page from the collection page
+2. Complete one line
+3. Complete a move that finishes two lines at once","Step 1: 「Launcher_BingoPage_Appear」 from = Launcher_CollectionPage
+Step 2: 「Launcher_BingoPage_Bingo」 once
+Step 3: 「Launcher_BingoPage_Bingo」 twice",P1,"R-164, R-165",Lines are completed by generating with the bingo features; credits are spent.
+TC-024,Launcher,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Open My AI Artwork
+2. Open the bingo page from there",「Launcher_BingoPage_Appear」 from = Artwork,P2,R-164,
+TC-025,Launcher,"1. Free user
+2. Notifications allowed
+3. A local notification posted by the app",Tap the notification,"「Push_View_Click」 push_type = local_notificaiton, push_source = app_local
+「Launcher_CollectionPage_Appear」 from = PushNotification when it opens the collection page",P2,"R-122, R-162",R0: Push_View_Click was sent on a plain launch with no params (subscription_plan only).
+TC-026,Launcher,"1. Free user
+2. A server (MSR) push received",Tap the push,"「Push_View_Click」 push_type = remote_notification, push_source = msr, push_id = [$push_id], deeplink = [$deeplink]",P2,R-122,Needs a push sent to the phone by the team; not reached otherwise.
+TC-027,Launcher,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running",Find and tap the promotion of another CyberLink app,"「Promote_App_Appear」 app = VividAI / VividCut / Promeo
+「Promote_App_Tap」 app = the same app",P3,"R-123, R-124",Q-12
+TC-030,AI Videos and AI Photos tabs,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running",Open the 「AI Videos」 tab,"「AIVideos_Wall_Appear」 once
+「AIVideos_Content_Appear」 feature = image_to_video / ai_anime_video / my_artwork, style = $style_id
+「AIVideo_Feature_Appear」 feature = $feature_name / my_artwork",P2,"R-166, R-167, R-171",
+TC-031,AI Videos and AI Photos tabs,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Tap a content item on 「AI Videos」
+2. Go back
+3. Tap a feature on 「AI Videos」","Step 1: 「AIVideos_Content_Tap」 feature = the item's feature
+Step 3: 「AIVideo_Feature_Tap」 feature = the feature tapped
+The feature opened reports from = AIVideo",P2,"R-168, R-172",
+TC-032,AI Videos and AI Photos tabs,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Open the 「AI Photos」 tab
+2. Tap a feature
+3. Go back and tap 「My Artwork」","Step 1: 「AIMagicStudio_Feature_Appear」 feature = each feature shown
+Step 2: 「AIMagicStudio_Feature_Tap」 feature = the feature tapped, then from = AIPhoto in the feature
+Step 3: 「AIMagicStudio_Feature_Tap」 feature = my_artwork",P2,"R-169, R-170",
+TC-035,UGC,"1. Free user
+2. 「Force show UGC tab」 ON
+3. 「Test server」 ON, log capture running","1. Open the UGC (Discover) tab
+2. Tap a content item
+3. Tap 「Use」 on its preview","Step 1: 「UGC_Content_Appear」 feature, style = each item shown
+Step 2: 「UGC_Content_Tap」 feature, style of the item
+Step 3: 「UGC_Content_Use」 feature, style of the item",P2,"R-218, R-219, R-220","Repeat for ai_creative_studio, ai_try_on, character_motion_swap and image_to_video items."
+TC-036,UGC,"1. Free user
+2. 「Force show UGC tab」 ON
+3. 「Test server」 ON, log capture running","1. Use a UGC style and generate without changing the prompt
+2. Use another and generate after editing the prompt","Step 1: 「UGC_Content_Generate」 feature, style, prompt = <empty string>
+Step 2: 「UGC_Content_Generate」 prompt = the edited text
+mode / upload_apparel_photo_quantity / video_length as the feature uses them",P2,R-221,"One generate per feature: ai_creative_studio, ai_try_on, character_motion_swap, image_to_video."
+TC-037,UGC,"1. Free user
+2. 「Force show UGC tab」 ON
+3. 「Test server」 ON, log capture running",Tap the creator link (blue check) on a UGC preview,"「UGC_Hyperlink_Tap」 feature, style, user = $user_id",P3,R-222,
+TC-040,GenAI features,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Open AI Creative Studio from its Launcher shortcut
+2. Pick a template and upload one photo
+3. Tap 「Generate」
+4. Save the result","Step 3: 「GenAI_Feature_Generate」 feature = ai_creative_studio, style = the template's $style_id, is_customize = false, from = Launcher_Shortcut, free_quantity = true / false
+Step 3: 「AICreativeStudio_Generate_Status」 generate_status = succeed, style
+Step 4: 「GenAI_Result_Save」 feature = ai_creative_studio, style",P1,"R-173, R-212, R-174","R0: is_customize was ""FALSE"" (upper case), finding. Q-8"
+TC-041,GenAI features,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Open AI Creative Studio 「Custom」
+2. Generate with GPT Image 2 and a typed prompt
+3. Generate with Nano Banana and a typed prompt","Step 2: style = Style_002_Custom_ChatGPT, prompt = the text typed
+Step 3: style = Style_001_Custom_Gemini, prompt = the text typed
+is_customize = true and customize_config = $json_string when the custom options are changed",P1,"R-173, R-212",
+TC-042,GenAI features,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Generate AI Try-On with a Female style
+2. Generate with a Male style
+3. Generate with a Pet & Doll style
+4. Generate with Custom and 2 uploaded apparel photos
+5. Save one result","「GenAI_Feature_Generate」 feature = ai_try_on, category = female / male / pet&doll
+「AITryOn_Generate_Status」 category, style, generate_status = succeed
+Step 4: upload_apparel_photo_quantity = 2
+Step 5: 「GenAI_Result_Save」 feature = ai_try_on, model",P1,R-213,
+TC-043,GenAI features,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Generate AI Hairstyle with a Female style
+2. Generate with a Male style
+3. Generate Hair Volume","feature = ai_hairstyle, then hair_volume
+「AIHairStyle_Generate_Status」 category = female / male, style, generate_status = succeed",P2,R-214,
+TC-044,GenAI features,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Open AI Hair Color
+2. Generate one colour
+3. Save the result","「GenAI_Feature_Generate」 feature = ai_hair_color, style = intense_cool / intense_warm / natural_cool / natural_warm
+「GenAI_Result_Save」 feature = ai_hair_color",P1,"R-173, R-174",
+TC-045,GenAI features,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Generate Character Motion Swap with a sample video
+2. Generate AI Video Try-On keeping the video background
+3. Save both results","feature = character_motion_swap with sample_video, video_length
+feature = ai_video_try_on with mode = keep_the_video_background
+「GenAI_Result_Save」 feature, style, model for each",P2,"R-173, R-174",
+TC-046,GenAI features,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Generate AI Glow Up
+2. Generate AI Face Swap (GenAI)
+3. Generate AI Group Shot and save it","「GenAI_Feature_Generate」 feature = ai_glow_up, ai_face_swap, ai_group_shot, each with style
+「GenAI_Result_Save」 feature = ai_group_shot",P2,R-173,
+TC-047,GenAI features,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Generate AI Background
+2. Generate AI Expand
+3. Generate Image Fusion
+4. Generate AI Replace with a prompt
+5. Generate AI Replace with a reference image","feature = ai_background, ai_expand (expand_ratio), image_fusion (custom_add_image), ai_replace
+Step 4: replace_mode = prompt
+Step 5: replace_mode = ref_image",P2,R-173,
+TC-048,GenAI features,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Generate AI Sketch (Realistic and Artistic)
+2. Generate AI Cartoon
+3. Generate AI Scene
+4. Generate AI Anime","feature = ai_sketch (style = [$ai_sketch_realistic_id]), ai_cartoon, ai_scene, ai_anime, each with style and from",P2,R-173,
+TC-049,GenAI features,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Run AI Enhance Advanced on a photo
+2. Save the result","「GenAI_Feature_Generate」 feature = ai_enhance_advanced
+「AIEnhanceAdvanced_Generate_Status」 generate_status = succeed
+「GenAI_Result_Save」 feature = ai_enhance_advanced",P2,R-216,
+TC-050,GenAI features,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Open Cinematic Reel Creator from Swipe Collage
+2. Generate with the previous images applied
+3. Generate again without them
+4. Save the reel","「GenAI_Feature_Generate」 feature = cinematic_reel_creator, from = swipe_collage
+Step 2: is_previous_images_applied = true
+Step 3: is_previous_images_applied = false
+Step 4: 「GenAI_Result_Save」 feature = cinematic_reel_creator",P1,"R-173, R-174",
+TC-051,GenAI features,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Open AI Replace from the Launcher shortcut and go back
+2. Open it again from the 「AI Photos」 tab
+3. Generate",「GenAI_Feature_Generate」 from = AIPhoto (the last entry wins),P2,R-173,
+TC-052,GenAI features,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Start an AI Creative Studio generation
+2. Turn on airplane mode before the result arrives","「AICreativeStudio_Generate_Status」 generate_status = general_failed
+The credit is refunded as the app shows",P2,R-212,nsfw_failed is not forced: reported when the server returns it.
+TC-053,GenAI features,"1. Free user with credits
+2. An AI Replace result made with a prompt","1. Tap 「Replace More」 on the result page and generate
+2. Tap 「Generate More」 on the result page
+3. Tap 「Replace More」 on the result in My Artwork and generate
+4. Do step 3 on a result made with a reference image","Step 1: 「Replace_More_Generate」 replace_mode = prompt_resultpage
+Step 2: 「Replace_GenerateMore_Generate」 replace_mode = prompt
+Step 3: 「Replace_More_Generate」 replace_mode = prompt_artwork
+Step 4: 「Replace_More_Generate」 replace_mode = ref_image_artwork",P2,"R-206, R-207",
+TC-054,GenAI features,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Generate AI Art with the one-time free try
+2. Generate again with credits
+3. Save a result","「ArtisticAvatar_Result_Generate」 used_styles, category, from
+Step 1: free_quantity = true
+Step 2: free_quantity = false
+「ArtisticAvatar_Generate_Status」 category, style, generate_status = succeed
+Step 3: 「ArtisticAvatar_Result_Save」 used_styles, category",P2,"R-208, R-215, R-209",
+TC-055,GenAI features,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Generate Face Swap with 1 face
+2. Generate Face Swap with 2 faces
+3. Save a result
+4. Tap the button to Image to Video on the result page","「FaceSwap_Result_Generate」 used_styles, face = 1 / 2, free_quantity, from
+「FaceSwap_Result_Save」 used_styles, face
+Step 4: 「Photo_Feature_Click」 feature = face_swap_2video",P2,"R-210, R-211",
+TC-060,Image to Video and video packs,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Open Image to Video from its Launcher shortcut
+2. Generate one solo photo, standard quality, with a style
+3. Save the video","「ImageToVideo_Result_Generate」 duration, quality = standard, used_styles = [$style_id], mode = 1_solo_photo, from = Launcher_Shortcut
+「ImageToVideo_Result_Save」 the same values plus model = [model guid], bgm = on / off, input_mode = single",P1,"R-195, R-196",
+TC-061,Image to Video and video packs,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Generate with start and end photos, pro quality, a custom prompt
+2. Generate with one duo photo and BGM off
+3. Save each","Step 1: input_mode = start_end, quality = pro, used_styles = custom, prompt = the text, mode = 2_solo_photos
+Step 2: mode = 1_duo_photo, bgm = off
+duration is one of 4 / 5 / 6 / 8 / 10 / 12 / 15",P2,"R-195, R-196",
+TC-062,Image to Video and video packs,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Generate a Headshot pack
+2. Save a headshot","「Headshot_Pack_Generate」 plan = $number_of_images, used_styles
+「Headshot_Result_Save」 used_styles",P3,"R-230, R-231",
+TC-063,Image to Video and video packs,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Generate an AI Anime Video pack
+2. Save the video","「AnimeVideo_Pack_Generate」 plan = $number_of_sec, used_styles, from
+「AnimeVideo_Result_Save」 used_styles",P3,"R-232, R-233",
+TC-070,AI Edit Agent,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Open AI Edit Agent from the Launcher shortcut
+2. From the top banner
+3. From the 「AI Photos」 tab
+4. From the edit room
+5. From My Artwork","「AIEditAgent_Entry_Appear」 from = Launcher_Shortcut, Launcher_TopBanner, AIPhoto, EditRoom, Artwork, one per entry",P1,R-184,
+TC-071,AI Edit Agent,"1. Free user with free chats left
+2. 「Test server」 ON, log capture running","1. Add one photo with a tag
+2. Type a request and tap 「Send」
+3. Wait for an image reply","「AIEditAgent_Request_Sent」 trigger_source = user_input, request_text = the text, is_first_chat = true, input_image_count = 1, image_tag_used = true
+「AIEditAgent_Response_Received」 trigger_source = user_input, response_type = text / image, response_status = succeed
+「AIEditAgent_Generate_Status」 generate_status = succeed, tool_type, prompt",P1,"R-185, R-186, R-217",
+TC-072,AI Edit Agent,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Tap a welcome suggestion and send it
+2. Tap another, edit its text and send","Step 1: trigger_source = welcome_suggestion_pool, request_text = the suggestion title
+Step 2: trigger_source = user_input",P2,"R-185, R-186",
+TC-073,AI Edit Agent,"1. Free user with credits
+2. 「Test server」 ON, log capture running",Send a suggestion offered after the photo analysis,trigger_source = analysis_suggestion_pool on 「AIEditAgent_Request_Sent」 and 「AIEditAgent_Response_Received」,P2,R-185,
+TC-074,AI Edit Agent,"1. Free user with credits
+2. 「Test server」 ON, log capture running",Pick a style in the inspiration library and send it,"「AIEditAgent_Request_Sent」 trigger_source = inspiration_library, inspiration_style = $style_id, inspiration_category = $category_id",P1,R-185,
+TC-075,AI Edit Agent,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Ask the agent for a video
+2. Like the video reply
+3. Save the video","「AIEditAgent_Response_Received」 response_type = video
+「AIEditAgent_ResponseFeedback_Click」 response_type = video
+「AIEditAgent_Result_Save」 result_type = video",P1,"R-186, R-190, R-187",
+TC-076,AI Edit Agent,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Tap 👍 on a text reply
+2. Tap 👎 on an image reply","「AIEditAgent_ResponseFeedback_Click」 feedback_type = like, then dislike, each with the reply's trigger_source, trigger_source_details, response_type, response_details",P2,R-190,
+TC-077,AI Edit Agent,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Save an image result in the agent room
+2. Save an agent result in My Artwork","「AIEditAgent_Result_Save」 from = agent_feature_room, then artwork, result_type = image",P1,R-187,
+TC-078,AI Edit Agent,"1. Free user who has used 3 free chats
+2. 「Test server」 ON, log capture running","1. Send a 4th request
+2. Tap the dialog's upgrade CTA, go back
+3. Send again and tap close","「AIEditAgent_Dialog_Appear」 trigger_source = free_user_free_chats_exhausted
+Step 2: 「AIEditAgent_Dialog_Click」 cta_type = upgrade_premium
+Step 3: 「AIEditAgent_Dialog_Click」 cta_type = close",P1,"R-188, R-189",One-way state: run after every row needing free chats (TC-071–TC-077).
+TC-079,AI Edit Agent,"1. Free user with free chats used and fewer credits than a request costs
+2. 「Test server」 ON, log capture running",Send a request,"「AIEditAgent_Dialog_Appear」 trigger_source = credits_insufficient
+「AIEditAgent_Dialog_Click」 on the CTA tapped",P2,"R-188, R-189",Needs the Test-server credits spent down; run last.
+TC-080,AI Edit Agent,"1. Premium user who has used the Pro free chats
+2. 「Test server」 ON, log capture running",Send another request,"「AIEditAgent_Dialog_Appear」 trigger_source = pro_user_free_chats_exhausted
+No pro_plus value is sent",P2,"R-006, R-188",
+TC-081,AI Edit Agent,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. With PowerDirector not installed, reach the agent's PowerDirector promotion and tap it
+2. Install PowerDirector and repeat","「AIEditAgent_Xpromote_Appear」 and 「AIEditAgent_Xpromote_Tap」 pdrm_install = false, then true",P2,"R-192, R-191",Installing PowerDirector from Google Play is free; ask before installing.
+TC-090,Edit room,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Import a photo with a face and sky into the edit room
+2. Tap each tab: Edit, Enhance, Portrait, Effect","「Photo_User_Import」 user_photo_background, user_photo_potrait and the sky / face values
+「Photo_Tab_Appear」 tab = Edit / Enhance / Portrait / Effect
+「Photo_Tab_Click」 tab = each tab tapped",P2,"R-204, R-205, R-200, R-201","R0 (12-10): Photo_Tab_Appear tab = ""Quick Action"", not in the sheet. Q-8"
+TC-091,Edit room,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Open and apply Cutout (Cut)
+2. AI Enhance (standard and advanced modes)
+3. AI Exposure
+4. AI Removal (GenAI)
+5. A custom filter
+6. Subject detection in Adjustment","「Photo_Feature_Appear」 feature = cutout_cut, ai_enhance, ai_exposure, ai_removal_gai
+「Photo_Feature_Apply」 feature = each applied, with std_general / std_portrait / advanced_* for the enhance mode, custom_filter, subject_detection",P2,"R-197, R-198",
+TC-092,Edit room,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Tap 「Remove」 in AI Removal
+2. Tap an uploaded custom filter
+3. Tap Image to Video 「View all」
+4. Tap subject detection in Adjustment","「Photo_Feature_Click」 feature = ai_removal, custom_filter, i2v_view_all, adjustment_subject_detection",P2,R-202,
+TC-093,Edit room,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Apply quick actions (Auto, Subject, Retouch, Sky, Background, Presets, Wire) and AI Exposure
+2. Save the photo","「Photo_Result_Save」 used_features = [the features used] incl. quick_action_* and ai_exposure, with used_quick_action_* ids",P2,R-199,
+TC-094,Edit room,"1. Free user, PowerDirector installed
+2. 「Test server」 ON, log capture running","1. Save a photo and stay on the save page
+2. Tap a social media icon
+3. Tap the PowerDirector promotion
+4. Tap 「to video」 on the save page","Step 1: 「SavePage_Media_Appear」 social_media = instagram / facebook / X / line / snapchat / tiktok / threads / pinterest / more
+Step 1: 「SavePage_Xpromo_Appear」 pdrm_install = true
+Step 2: 「SavePage_Media_Tap」
+Step 3: 「SavePage_Xpromo_Tap」
+Step 4: 「Photo_Feature_Click」 feature = save_page_2video",P1,"R-125, R-126, R-127, R-128",Q-4
+TC-095,Edit room,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running",Tap 「Reuse」 on a result in My Artwork,「Artwork_Reuse_Click」 once,P3,R-203,
+TC-096,Edit room,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Cut out a subject and save it as a sticker
+2. Animate a photo and save it","「Cutout_Result_Save」 used_features and the used_* ids
+「Animate_Result_Save」 used_features and the used_* ids",P3,"R-224, R-223",
+TC-100,"Swipe Collage, Collage and Batch Edit","1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Open Swipe Collage from its Launcher shortcut
+2. From the top banner
+3. From a seasonal banner card and from 「View all」
+4. From the content dialog
+5. From the collage room","「SwipeCollage_Room_Appear」 from = Launcher_Shortcut, Launcher_TopBanner, Launcher_SeasonalBanner, seasonal_banner_view_all, Launcher_ContentDialog, collage_room",P1,R-175,Q-6
+TC-101,"Swipe Collage, Collage and Batch Edit","1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. In Swipe Collage use stickers, frame, text, filter, a background, AI Enhance, AI Removal and add an image
+2. Save","「SwipeCollage_Result_Save」 used_feature = each used, used_background = texture_background / solid_background, used_filter = [$filter_id], used_fonts, used_text_backgrounds",P1,R-176,
+TC-102,"Swipe Collage, Collage and Batch Edit","1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. In Collage open and apply replace, flip horizontal, flip vertical, adjust and filter
+2. Save with a stock photo","「Collage_Feature_Appear」 and 「Collage_Feature_Apply」 feature = each
+「Collage_Result_Save」 used_collage, used_filters, used_stocks = [getty] / [unsplash]",P3,"R-225, R-226, R-227",
+TC-103,"Swipe Collage, Collage and Batch Edit","1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Open Batch Editing from its shortcut with 3 photos
+2. Open AI Enhance, Crop & Rotate and Adjustment
+3. Tap 「Apply to all」 in one, not in another
+4. Save","「BatchEdit_Room_Appear」 from = Launcher_Shortcut, photo_count = 3
+「BatchEdit_Feature_Appear」 feature = ai_enhance / crop_rotate / adjustment
+「BatchEdit_Feature_Apply」 apply_to_all = true with apply_to_all_count, and false
+「BatchEdit_Result_Save」 used_features, used_adjustment, photo_count = 3",P1,"R-180, R-181, R-182, R-183",
+TC-110,"Camera, Video and ID Photo","1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Open Camera, apply a filter and a makeup look
+2. Take a photo and save it","「Camera_Shutter_Tap」 once
+「Camera_Result_Save」 used_features, used_filters, used_makeup_* ids
+「Photo_Result_Save」 is also sent (Android sends both)",P3,"R-228, R-229",
+TC-111,"Camera, Video and ID Photo","1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Open video editing from a feature
+2. Add a sticker, text and music
+3. Save a 5-second video","「Video_Room_Appear」 from = the feature
+「Video_Result_Save」 used_features, used_stickers, used_fonts, used_music, video_duration = 5 (integer)",P2,"R-193, R-194",
+TC-112,"Camera, Video and ID Photo","1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. In ID Photo open and apply size and colour
+2. Save","「IDPhoto_Feature_Appear」 / 「IDPhoto_Feature_Apply」 feature = size, color
+「IDPhoto_Result_Save」 used_color, used_size = <width>x<height>",P3,"R-234, R-235, R-236",
+TC-120,My Artwork,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Open My AI Artwork on the 「Recent」 tab
+2. Open the category list (☰)
+3. Pick 「AI Try-On」","Step 2: 「Artwork_FeatureList_Open」 tab = the tab open
+Step 3: 「Artwork_FeatureList_Select」 selected_feature = the feature picked, tab = the tab open when tapped",P1,"R-177, R-178",
+TC-121,My Artwork,"1. Free user with results in two features
+2. 「Test server」 ON, log capture running","1. Save a result on the 「AI Creative Studio」 tab
+2. Save a result on another tab",「Artwork_Result_Save」 tab = the tab open at the save,P1,R-179,"Q-9. R0: tab = ""AI Creative Studio""."
+TC-130,Subscription (Free user),"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Open the Premium page from the Launcher crown
+2. From Settings
+3. From Mine › credits
+4. From the credit shop
+5. From the media picker banner","「Monetize_Subscription_Appear」 room = launcher, settings, mine_credit, creditshop, media_picker, with from, feature, sku, iap_layout as the sheet lists
+No pro_plus layout or value (Android Pro only)",P1,"R-006, R-101",
+TC-131,Subscription (Free user),"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. In the edit room apply a premium feature (AI Removal, AI Enhance, AI Exposure) and tap save
+2. Apply a premium sticker and filter and tap save","「Monetize_Subscription_Appear」 room = photo, feature = the feature, iap_trigger_by = Premium tag / Paid style applied / Try before buy dialog
+feature = ai_exposure for AI Exposure
+used_stickers / used_filters = the ids used",P1,R-101,
+TC-132,Subscription (Free user),"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running",Apply a premium hair colour and tap save,"「Monetize_Subscription_Appear」 feature = ai_hair_color, used_hair_color = $guid",P1,R-101,
+TC-133,Subscription (Free user),"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. In Swipe Collage use a premium sticker, filter, frame, background, text, template, AI Enhance and AI Removal
+2. Tap save",「Monetize_Subscription_Appear」 used_swipe_collage = each premium item used,P1,R-101,
+TC-134,Subscription (Free user),"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. In Cinematic Reel Creator use AI Transition, AI Cinematic Shorts and Creative Reel
+2. Tap save",「Monetize_Subscription_Appear」 used_reel_creator = AITransition / AICinematicShorts / CreativeReel,P1,R-101,
+TC-135,Subscription (Free user),"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. On the Premium page tap the yearly plan
+2. Cancel the Google Play sheet","「Monetize_Subscription_Buy」 with the page's room, from, feature, sku and trial eligibility
+No 「Monetize_Subscription_Pay」 after the cancel",P1,R-102,
+TC-136,Subscription (Free user),"1. Free user signed in to the Google Play test account
+2. 「Test server」 ON, log capture running","1. Open the Premium page from AI Hair Color
+2. Tap a plan
+3. Complete the purchase on the Google Play sheet","「Monetize_Subscription_Pay」 with room, from, feature = ai_hair_color, sku
+「Monetize_Trial_Pay」 is not sent during the run",P1,"R-103, R-104",REQ-003: real subscription on Android only; tell the user the SKU and price and wait for their yes before the final tap. One-way state: run after every Free row. Q-10
+TC-137,Subscription (Free user),"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Open the Premium page
+2. Close it without buying","「Monetize_DontLeave_Appear」 sku = $sku_id
+「Monetize_IAPDialog_Appear」 dialog_layout = wait_dont_leave_202605 (or another layout the sheet lists)",P1,"R-110, R-108",
+TC-138,Subscription (Free user),"1. Free user
+2. The 「Wait, don't leave」 dialog is open","1. Tap 「Subscribe」
+2. Cancel the Google Play sheet
+3. Reopen the dialog and tap each other button (AI Removal, Image to Video, Continue, Claim)","「Monetize_DontLeave_Click」 sku, click = [subscribe]
+「Monetize_IAPDialog_Click」 dialog_layout, button = ai_removal / image_to_video / continue / claim",P2,"R-111, R-109",
+TC-140,IAP packs and credits,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. Open a one-time pack page (e.g. Image to Video pack)
+2. Tap buy
+3. Cancel the Google Play sheet
+4. Buy it","Step 1: 「Monetize_IAP_Appear」 from = $feature_name / image_to_video
+Step 2: 「Monetize_IAP_Buy」 from
+Step 3: 「Monetize_IAP_Pay」 status = failed
+Step 4: 「Monetize_IAP_Pay」 status = succeed",P1,"R-105, R-106, R-107",REQ-003: IAP packs may be bought; tell the user the item and price before the final tap.
+TC-141,IAP packs and credits,"1. Free user with credits
+2. 「Test server」 ON, log capture running","1. From a GenAI feature, open the credit purchase page
+2. Tap a credit pack
+3. Buy it","「Monetize_Credit_Appear」 from = $feature_name, sku = $sku_id
+「Monetize_Credit_Buy」 from, sku
+「Monetize_Credit_Pay」 from, sku, status = succeed",P1,"R-112, R-113, R-114",REQ-003: credits may be bought; tell the user the pack and price before the final tap.
+TC-142,IAP packs and credits,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Tap the credit balance on Mine
+2. Claim the free credits there
+3. Claim them in the credit shop and the credit center","「Credit_View_Appear」 from = tabBar_mine_credit
+「Credit_Free_Claim」 from = mine_credit / credit_shop / credit_center",P2,"R-134, R-135",
+TC-143,IAP packs and credits,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Open the credit center
+2. Claim each task you can finish (share an artwork, follow on IG, follow on YT, invite a friend)","「CreditCenter_View_Appear」 once per visit
+「CreditCenter_Task_Claim」 task_type = share_artwork / follow_ig / follow_yt / invite_friend",P2,"R-136, R-137",
+TC-150,Premium user,"1. Premium user (「Set to subscriber」 ON)
+2. 「Test server」 ON, log capture running","1. Open the VIP Benefit page from the footer
+2. Scroll to the bottom
+3. Tap a feature's media
+4. Tap 「View more」 under it","「VIPBenefit_View」 once
+「VIPBenefit_Item_Appear」 feature = each item shown
+Step 2: 「VIPBenefit_Scroll」 once
+Step 3: 「VIPBenefit_Item_Tap」 click = the feature
+Step 4: 「VIPBenefit_Item_Tap」 click = view_more",P2,"R-118, R-119, R-120, R-121",
+TC-151,Premium user,"1. Premium user (「Set to subscriber」 ON)
+2. 「Test server」 ON, log capture running","1. Open the credit purchase page from the VIP Benefit page
+2. Open AI Edit Agent from the VIP Benefit page","「Monetize_Credit_Appear」 from = vip_benefit_page, never mine_tab
+「AIEditAgent_Entry_Appear」 from = vip_benefit_page",P2,"R-112, R-184",
+TC-160,Other prompts and dialogs,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Reach the rating dialog
+2. Pick 4 stars and send
+3. Answer the follow-up with a typed text","「RatingDialog_Appear」 once
+「RatingDialog_Tap」 star = 4
+「RatingDialog_ResponseFeedback」 response_details = the text sent",P1,"R-131, R-132, R-133",Q-12
+TC-161,Other prompts and dialogs,"1. Free user
+2. The Trick or Treat event is live","1. Trigger the game from a feature
+2. Tap each button (skip, close, collect the spooks, see collection, don't show again today)","「TrickOrTreat_Result」 feature, result = trick / treat, trick_style, bonus_pack
+「TrickOrTreat_Tap」 button = each tapped",P1,"R-129, R-130",A Halloween event: not reached when it is not live; ask RD for a switch.
+TC-162,Other prompts and dialogs,"1. Free user, signed out
+2. 「Test server」 ON, log capture running",Sign in from Settings › 「User Sign in」,「Account_SignIn_success」 from = setting,P2,R-115,Q-3. The user signs in (never the agent). from = launcher_reinstall needs a reinstall while signed in: not reached.
+TC-163,Other prompts and dialogs,"1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running",Relaunch the app,Events the app sends that the sheet lacks are listed for PM (e.g. 「Firebase_RemoteConfig_Fetch」 force = false),P3,R-003,"Q-13. Information, not a failure."

@@ -1,0 +1,8 @@
+PhotoDirector 20.20.0.v202612161943 (90202000), Google Pixel 8a / Android 16, recheck 2026-12-17 (runs/2026-12-17-recheck-20.20.0), TC-103, ISS-EVT-20
+ISS-EVT-20 recheck on 20.20.0.v202612161943, Pixel 8a, Free. Batch Editing shortcut > 3 photos > Next > Crop & Rotate > Rotate > All > check
+2026-12-17 16:44:17.735 18855 18855 I [PHD-A][UMA]: BatchEdit_Room_Appear:{"subscription_plan":"free","from":"Launcher_Shortcut","photo_count":"3"}
+2026-12-17 16:44:27.083 18855 18855 I [PHD-A][UMA]: BatchEdit_Feature_Appear:{"subscription_plan":"free","feature":"crop_rotate"}
+2026-12-17 16:44:40.207 18855 18855 I [PHD-A][UMA]: BatchEdit_Feature_Apply:{"subscription_plan":"free","feature":"crop_rotate","apply_to_all":"TRUE","apply_to_all_count":"1"}
+is_customize on GenAI_Feature_Generate in RC-a (same build, 16:00-16:18):
+2026-12-17 15:59:20.519  7935  7980 I [PHD-A][UMA]: GenAI_Feature_Generate:{"subscription_plan":"free","feature":"ai_creative_studio","is_customize":"FALSE","from":"seasonal_banner_view_more","style":"Style_40286_Dyn-Portrait-Cozy-Holiday-Snap_Gemini","free_quantity":"false"}
+2026-12-17 16:02:34.191  7935  7982 I [PHD-A][UMA]: GenAI_Feature_Generate:{"subscription_plan":"free","feature":"ai_try_on","is_customize":"FALSE","from":"AIPhoto","style":"Style_3238_Pet-Red-Cap_OutfitGemini","category":"pet","free_quantity":"false"}

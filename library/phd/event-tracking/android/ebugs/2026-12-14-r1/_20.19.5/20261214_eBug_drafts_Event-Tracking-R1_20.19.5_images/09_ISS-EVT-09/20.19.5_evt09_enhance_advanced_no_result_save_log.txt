@@ -1,0 +1,7 @@
+PhotoDirector 20.19.5 (90201950), Samsung Galaxy S23 / Android 16, run 2026-12-14-r1, TC-049
+# 2026-12-14 17:34:55 → 2026-12-14 17:37:40  filter: GenAI_Feature_Generate|AIEnhanceAdvanced|Photo_Feature_Apply|Photo_Result_Save|GenAI_Result_Save  (5 UMA / setCurFrom line(s); Mixpanel copies identical, omitted)
+2026-12-14 17:35:02.727 10841 10841 I [PHD-A][UMA]: GenAI_Feature_Generate:{"subscription_plan":"paid","feature":"ai_enhance_advanced","is_customize":"FALSE","from":"EditRoom"}
+2026-12-14 17:35:02.727 10841 10841 I [PHD-A][UMA]: AIEnhanceAdvanced_Generate_Status:{"subscription_plan":"paid","generate_status":"succeed"}
+2026-12-14 17:37:22.744 10841 10841 I [PHD-A][UMA]: Photo_Feature_Apply:{"subscription_plan":"paid","feature":"ai_enhance"}
+2026-12-14 17:37:22.745 10841 10841 I [PHD-A][UMA]: Photo_Feature_Apply:{"subscription_plan":"paid","feature":"advanced_general"}
+2026-12-14 17:37:31.257 10841 10841 I [PHD-A][UMA]: Photo_Result_Save:{"subscription_plan":"paid","used_features":["ai_enhance"],"used_enhance":["advanced_general"]}

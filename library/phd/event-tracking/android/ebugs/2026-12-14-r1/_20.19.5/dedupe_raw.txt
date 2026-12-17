@@ -1,0 +1,160 @@
+
+11 of 29 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+1 candidate(s) were declined (NAB / Won't Fix / Not Reproducible). Resolve each before filing.
+
+[Event-Tracking-R1-01] PHD-A 20.19.5 - [AIAgent] Launcher: Tracking: Launcher_Shortcut_Appear on launch lists hidden shortcuts, misses Batch_Editing
+      feature='Launcher'  terms=['Launcher']  searched 120 candidate(s)
+    ! 27%  closed    PHA242024-0736  PHD-A 19.3.0 - Makeup: The [Undo/Redo/Compare] buttons in Edit Room appear in Makeup aft
+              shares phrase "launcher shortcut"
+              why Close: old ASP ticket, no comment API — `bug PHA242024-0736 --log`
+    ! 18%  OPEN      PHA262026P0131  PHD-A 20.19.0 - [AIAgent][UI] Reel_Creator: Launcher shortcut and AI Videos card still r
+              shares phrase "launcher shortcut"
+
+[Event-Tracking-R1-02] PHD-A 20.19.5 - [AIAgent] Launcher: Tracking: Seasonal banner View all sends from seasonal_banner_view_more, not seasonal_banner_view_all
+      feature='Launcher'  terms=['Launcher']  searched 120 candidate(s)
+      no likely duplicate
+
+[Event-Tracking-R1-03] PHD-A 20.19.5 - [AIAgent] Launcher: Tracking: tapping a Trendy item sends no Launcher_Trendy_Tap
+      feature='Launcher'  terms=['Launcher']  searched 120 candidate(s)
+    ! 14%  closed    PHA252025-0714  PHD-A 20.7.0 - [VVIP]Launcher: The text "Trendy" should change to "Trending"
+              shares label "trendy"
+              why Close: old ASP ticket, no comment API — `bug PHA252025-0714 --log`
+
+[Event-Tracking-R1-04] PHD-A 20.19.5 - [AIAgent] Launcher: Tracking: New Content dialog 「Try Now」 leads to GenAI_Feature_Generate with empty from
+      feature='Launcher'  terms=['Launcher']  searched 120 candidate(s)
+    !  9%  closed    PHA252025-0526  PHD-A 20.4.0 - [VVIP][UX]Launcher: "New" icon is not obvious
+              shares label "new"
+              why Close: old ASP ticket, no comment API — `bug PHA252025-0526 --log`
+
+[Event-Tracking-R1-05] PHD-A 20.19.5 - [AIAgent] AI Photos: Tracking: AIMagicStudio_Feature_Appear never sent for AI Group Shot, AI Try-On, AI Hair Color tiles
+      feature='AI Photos'  terms=['AI Photos', 'Photos']  searched 67 candidate(s)
+      no likely duplicate
+
+[Event-Tracking-R1-06] PHD-A 20.19.5 - [AIAgent] AI Try-On: Tracking: Pet & Doll style sends GenAI_Feature_Generate category "pet", not "pet&doll"
+      feature='AI Try-On'  labels=['pet', 'pet doll']  terms=['AI Try-On', 'Try-On']  searched 15 candidate(s)
+      no likely duplicate
+
+[Event-Tracking-R1-07] PHD-A 20.19.5 - [AIAgent] AI Group Shot: Tracking: GenAI_Feature_Generate is sent without style
+      feature='AI Group Shot'  terms=['AI Group Shot', 'Group Shot']  searched 1 candidate(s)
+      no likely duplicate
+
+[Event-Tracking-R1-08] PHD-A 20.19.5 - [AIAgent] AI Expand: Tracking: GenAI_Feature_Generate expand_ratio is the array string ["1_1"], not 1_1
+      feature='AI Expand'  terms=['AI Expand', 'Expand']  searched 27 candidate(s)
+    ! 25%  closed    PHA252025-0272  PHD-A 20.1.0 - [PM]AIExpand: Limits expand ratio to 4x
+              shares phrase "expand ratio"
+              why Close: old ASP ticket, no comment API — `bug PHA252025-0272 --log`
+
+[Event-Tracking-R1-09] PHD-A 20.19.5 - [AIAgent] AI Enhance: Tracking: saving an Advanced result sends no GenAI_Result_Save ai_enhance_advanced
+      feature='AI Enhance'  terms=['AI Enhance', 'Enhance']  searched 29 candidate(s)
+    ! 25%  closed    PHA262026-0317  PHD-A 20.14.0 - Mixpanel-AI_Enhance: The "feature" in "Monetize_Subscription_Appear" lin
+              shares label "ai enhance advanced"
+              why Close: old ASP ticket, no comment API — `bug PHA262026-0317 --log`
+
+[Event-Tracking-R1-10] PHD-A 20.19.5 - [AIAgent] AI Art: Tracking: ArtisticAvatar_Result_Generate has no free_quantity (sent on Generate_Status instead)
+      feature='AI Art'  terms=['AI Art']  searched 28 candidate(s)
+      no likely duplicate
+
+[Event-Tracking-R1-11] PHD-A 20.19.5 - [AIAgent] Image to Video: Tracking: duration "5s", quality "std", used_style instead of used_styles, no model or bgm
+      feature='Image to Video'  labels=['std']  terms=['Image to Video']  searched 31 candidate(s)
+      no likely duplicate
+
+[Event-Tracking-R1-12] PHD-A 20.19.5 - [AIAgent] AI Edit Agent: Tracking: edit room entry reports from AIPhoto, not EditRoom, after My AI Artwork › Edit
+      feature='AI Edit Agent'  terms=['AI Edit Agent', 'Edit Agent']  searched 6 candidate(s)
+      no likely duplicate
+
+[Event-Tracking-R1-13] PHD-A 20.19.5 - [AIAgent] AI Edit Agent: Tracking: AIEditAgent_Request_Sent image_tag_used "false" for a message with @image1
+      feature='AI Edit Agent'  labels=['false']  terms=['AI Edit Agent', 'Edit Agent']  searched 8 candidate(s)
+    ! 20%  OPEN      PHA262026P0043  PHD-A 20.18.0 - AI_edit_agent: AI edit agent still ask use to use which one imported ima
+              shares phrase "image tag"
+    ! 10%  OPEN      PHA262026P0022  PHD-A 20.18.0 - [AIFound] AI_Removal: False Network Error and credits lost after backgro
+              shares label "false"
+    ! 10%  closed    PHA262026P0017  PHD-A 20.18.0 - [AIFound] AI_Background: False no-connection error and lost result after
+              shares label "false"
+              why Close: no reason recognised  (1 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-10-29 WILLY_WU: Verified OK with 202610282019 build. No false no-connection error; a dialog points to the saved result in My Artwork. Risk test: n/a
+
+[Event-Tracking-R1-14] PHD-A 20.19.5 - [AIAgent] AI Edit Agent: Tracking: welcome suggestion sends its hidden prompt as request_text, not its title
+      feature='AI Edit Agent'  terms=['AI Edit Agent', 'Edit Agent']  searched 6 candidate(s)
+      no likely duplicate
+
+[Event-Tracking-R1-15] PHD-A 20.19.5 - [AIAgent] AI Edit Agent: Tracking: 「Upgrade to Premium」 on Free Chat Limit dialog sends no AIEditAgent_Dialog_Click
+      feature='AI Edit Agent'  terms=['AI Edit Agent', 'Edit Agent']  searched 6 candidate(s)
+      no likely duplicate
+
+[Event-Tracking-R1-16] PHD-A 20.19.5 - [AIAgent] AI Removal: Tracking: 「Remove」 sends no Photo_Feature_Click feature ai_removal
+      feature='AI Removal'  terms=['AI Removal', 'Removal']  searched 67 candidate(s)
+      no likely duplicate
+
+[Event-Tracking-R1-17] PHD-A 20.19.5 - [AIAgent] Quick Actions: Tracking: Photo_Result_Save lacks used_quick_action_presets after a Presets apply
+      feature='Quick Actions'  terms=['Quick Actions']  searched 13 candidate(s)
+      no likely duplicate
+
+[Event-Tracking-R1-18] PHD-A 20.19.5 - [AIAgent] Save & Share: Tracking: 「Turn Into Video」 sends no Photo_Feature_Click save_page_2video
+      feature='Save & Share'  terms=['Save & Share']  searched 10 candidate(s)
+    ! 27%  closed    PHA252025-0298  PHD-A 20.2.0 - Save & Share: The [Turn into Video] button appears on the Save page even 
+              shares phrase "save page"
+              why Close: old ASP ticket, no comment API — `bug PHA252025-0298 --log`
+
+[Event-Tracking-R1-19] PHD-A 20.19.5 - [AIAgent] Collage: Tracking: Flip Horizontally / Flip Vertically send no Collage_Feature_Appear or Apply
+      feature='Collage'  terms=['Collage']  searched 89 candidate(s)
+    ! 22%  OPEN      PHA160602-0011  _CS[Suggestion]: Add more transverse templates in collage feature (CS001621107)
+              shares phrase "collage feature"
+
+[Event-Tracking-R1-20] PHD-A 20.19.5 - [AIAgent] Batch Editing: Tracking: apply_to_all sent as "TRUE" / "FALSE", sheet lists true / false
+      feature='Batch Editing'  labels=['false', 'true']  terms=['Batch Editing']  searched 3 candidate(s)
+    ! 12%  OPEN      PHA262026P0022  PHD-A 20.18.0 - [AIFound] AI_Removal: False Network Error and credits lost after backgro
+              shares label "false"
+    ! 12%  closed    PHA262026P0017  PHD-A 20.18.0 - [AIFound] AI_Background: False no-connection error and lost result after
+              shares label "false"
+              why Close: no reason recognised  (1 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-10-29 WILLY_WU: Verified OK with 202610282019 build. No false no-connection error; a dialog points to the saved result in My Artwork. Risk test: n/a
+
+[Event-Tracking-R1-21] PHD-A 20.19.5 - [AIAgent] Camera: Tracking: one shot sends Photo_Result_Save twice, each used_features a single string
+      feature='Camera'  terms=['Camera']  searched 61 candidate(s)
+      no likely duplicate
+
+[Event-Tracking-R1-22] PHD-A 20.19.5 - [AIAgent] Video Editing: Tracking: Video_Result_Save video_duration is milliseconds ("4767"), not seconds
+      feature='Video Editing'  labels=['4767']  terms=['Video Editing']  searched 0 candidate(s)
+      no likely duplicate
+
+[Event-Tracking-R1-23] PHD-A 20.19.5 - [AIAgent] Premium page: Tracking: Monetize_Subscription_Appear has no iap_layout and no sku from any entry
+      feature='Premium page'  terms=['Premium page']  searched 2 candidate(s)
+      no likely duplicate
+
+[Event-Tracking-R1-24] PHD-A 20.19.5 - [AIAgent] Settings: Tracking: Ultra HD paywall logs room "launcher", feature "hight_quality", stale from Launcher_IAPicon
+      feature='Settings'  labels=['hight quality', 'launcher']  terms=['Settings']  searched 140 candidate(s)
+    !  9%  REJECTED  PHA262026-0223  PHD-A 20.13.0 - [ARA]Image_Quality_Settings: The "HD" and "Ultra HD" options are not tra
+              shares label "ultra hd"
+              ⚠ QA Propose Wont Fix — RD/PM already declined this. Filing again re-raises that decision: read its status log, and only refile with new grounds (e.g. a newer spec) cited against PHA262026-0223.
+
+[Event-Tracking-R1-25] PHD-A 20.19.5 - [AIAgent] AI Enhance: Tracking: paywall sends iap_trigger_by "PaidStyleApplied", not "Paid style applied"
+      feature='AI Enhance'  labels=['paid style applied', 'paidstyleapplied']  terms=['AI Enhance', 'Enhance']  searched 29 candidate(s)
+      no likely duplicate
+
+[Event-Tracking-R1-26] PHD-A 20.19.5 - [AIAgent] Swipe Collage: Tracking: every paywall sends from "collage", not the room's entry (Launcher_TopBanner)
+      feature='Swipe Collage'  labels=['collage']  terms=['Swipe Collage']  searched 89 candidate(s)
+      no likely duplicate
+
+[Event-Tracking-R1-27] PHD-A 20.19.5 - [AIAgent] Credit Center: Tracking: no CreditCenter_View_Appear on open and no CreditCenter_Task_Claim for credited tasks
+      feature='Credit Center'  terms=['Credit Center']  searched 0 candidate(s)
+      no likely duplicate
+
+[Event-Tracking-R1-28] PHD-A 20.19.5 - [AIAgent] Mine: Tracking: VIP Benefit page sends no VIPBenefit_Item_Appear, VIPBenefit_Scroll or VIPBenefit_Item_Tap
+      feature='Mine'  terms=['Mine']  searched 37 candidate(s)
+      no likely duplicate
+
+[Event-Tracking-R1-29] PHD-A 20.19.5 - [AIAgent] Credit page: Tracking: Monetize_Credit_Appear has no sku (Buy and Pay carry it)
+      feature='Credit page'  terms=['Credit page']  searched 12 candidate(s)
+    ! 50%  closed    PHA242024-0757  PHD-A 19.3.0 - Mixpanel: There is no field "from" in the log of Monetize_Credit_Appear a
+              shares phrase "credit appear", phrase "monetize credit"
+              why Close: old ASP ticket, no comment API — `bug PHA242024-0757 --log`
+
+== Open in the pool on 20.19.5: 6 ticket(s) of 582 searched. Judge every entry against each one; the ranking above misses rewordings.
+      PHA262026P0184  RDResolved   RD   202611301952  PHD-A 20.19.5 - [AIAgent] Camera: Live makeup shown in the preview is missing from the saved photo
+      PHA262026P0187  Assigned     RD   202612022136  PHD-A 20.19.5 - [AIAgent][UI] Swipe_Collage: Template Preview of a PRO template shows no 「PRO」 icon
+      PHA262026P0188  RDResolved   RD   202612040909  PHD-A 20.19.5 - Launcher: The color of the crown icon of IAP does not sync to spec
+      PHA26V202P0005  Assigned     RD   v202612022136  PHD-A 20.19.5 - [AIAgent] AI Enhance: Saved AI result has no C2PA Content Credentials (no manifest)
+      PHA26V202P0007  NewCreated   PM   v202612022136  PHD-A 20.19.5 - [AIAgent][UX] GenAI_AutoSave_Dialog: AI Headshot and AI Try-On never show the dialog, no Home on result
+      PHA26V202P0009  NewCreated   RD   v202612022136  PHD-A 20.19.5 - [AIAgent] AI_Edit_Agent: Chip stays Import a photo after a photo is imported from the Launcher entry

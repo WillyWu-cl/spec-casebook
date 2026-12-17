@@ -1,0 +1,10 @@
+ISS-EVT-16 recheck on 20.20.0.v202612161943, Pixel 8a, Free. [PHD-A] lines from Edit tile to 20 s after Remove (tapped 16:28:00-16:28:02; nothing logged after Photo_Feature_Appear ai_removal)
+2026-12-17 16:27:07.774 13063 13063 D [PHD-A][Analytics]: [setCurFrom] from = EditRoom
+2026-12-17 16:27:07.776 13063 13063 I [PHD-A][UMA]: Launcher_Shortcut_Tap:{"subscription_plan":"free","shortcut":"edit_tile"}
+2026-12-17 16:27:17.201 13063 13063 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"free","tab":"Quick Action"}
+2026-12-17 16:27:17.202 13063 13063 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"free","tab":"Edit"}
+2026-12-17 16:27:17.202 13063 13063 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"free","tab":"Enhance"}
+2026-12-17 16:27:17.202 13063 13063 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"free","tab":"Portrait"}
+2026-12-17 16:27:17.202 13063 13063 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"free","tab":"Effect"}
+2026-12-17 16:27:26.737 13063 13063 I [PHD-A][UMA]: Photo_Feature_Appear:{"subscription_plan":"free","feature":"ai_removal"}
+(no further [PHD-A] line until 16:28:25)

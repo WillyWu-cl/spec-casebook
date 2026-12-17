@@ -1,0 +1,12 @@
+# Dedupe of the event-tracking R1 batch (2026-12-15), ecl_query.py dedupe upload/bodies.json --product "PhotoDirector Mobile for Android" (dedupe_raw.txt), plus text searches UMA / Mixpanel / tracking / event names / sku / VIPBenefit / CreditCenter on the Android pool.
+# No same-OS duplicate: every entry stays a card. Candidates judged not duplicates:
+# PHA242024-0736, PHA262026P0131 (entry 1): Makeup buttons / Reel Creator shortcut name, not tracking.
+# PHA252025-0714 (3), PHA252025-0526 (4), PHA252025-0272 (8), PHA252025-0298 (18), PHA160602-0011 (19): UI / feature tickets, no event.
+# PHA262026-0317 (9): closed 20.14 Mixpanel feature value on Monetize_Subscription_Appear for AI Enhance; entry 9 is a missing GenAI_Result_Save.
+# PHA262026P0043, PHA262026P0022, PHA262026P0017 (13, 20): agent image choice / false network error, not tracking.
+# PHA262026-0223 (24, Rejected): Arabic translation of the Ultra HD options; entry 24 is the paywall's event params.
+# PHA242024-0757 (29): closed 19.3.0, Monetize_Credit_Appear had no from; entry 29 is its sku on 20.19.5 (from is now sent).
+# PHA242024-0158 (19/TC-102, open 18.10.5): no used_stocks on Photo_Result_Save; the Pexels-as-unsplash part of TC-102 is not drafted (Not raised).
+# PHA262026-0383, PHA262026P0070, PHA262026P0144 (closed): Group Shot save log, Recent save log, I2V Reuse event; none matches an entry.
+# Open on 20.19.5 (6 tickets: P0184, P0187, P0188, V202P0005, V202P0007, V202P0009): none is about tracking.
+# TR261208-0038's own eBugs (PHA262026P0250 Social_Sign_In send-email page, PHA262026P0251 Text font names) match no entry.

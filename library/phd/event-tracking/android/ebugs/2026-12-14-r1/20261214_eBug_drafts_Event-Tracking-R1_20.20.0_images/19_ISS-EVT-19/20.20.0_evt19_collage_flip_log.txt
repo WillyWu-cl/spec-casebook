@@ -1,0 +1,12 @@
+PhotoDirector 20.20.0.v202612161943 (90202000), Google Pixel 8a / Android 16, recheck 2026-12-17 (runs/2026-12-17-recheck-20.20.0), TC-102, ISS-EVT-19
+ISS-EVT-19 recheck on 20.20.0.v202612161943, Pixel 8a, Free. Launcher shortcut page 2 > Collage > Christmas happy holidays > 2 photos > Next > tap top photo cell > Flip Horizontally, Flip Vertically (16:48:06-16:48:15) > Adjustments (16:48:26, control). Every [PHD-A][UMA] line from the Collage tap to Adjustments:
+2026-12-17 16:47:18.186 21138 21138 D [PHD-A][Analytics]: [setCurFrom] from = Launcher_Shortcut
+2026-12-17 16:47:18.192 21138 21138 I [PHD-A][UMA]: Launcher_Shortcut_Tap:{"subscription_plan":"free","shortcut":"collage_tile"}
+2026-12-17 16:47:18.200 21138 21138 I [PHD-A][UMA]: Launcher_Shortcut_Tap:{"subscription_plan":"free","shortcut":"collage_tile"}
+2026-12-17 16:47:18.263 21138 21138 I [PHD-A][UMA]: Photo_Feature_Appear:{"subscription_plan":"free","feature":"collage"}
+2026-12-17 16:48:26.908 21138 21138 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"free","tab":"Quick Action"}
+2026-12-17 16:48:26.909 21138 21138 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"free","tab":"Edit"}
+2026-12-17 16:48:26.909 21138 21138 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"free","tab":"Enhance"}
+2026-12-17 16:48:26.909 21138 21138 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"free","tab":"Portrait"}
+2026-12-17 16:48:26.909 21138 21138 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"free","tab":"Effect"}
+2026-12-17 16:48:27.425 21138 21138 I [PHD-A][UMA]: Collage_Feature_Appear:{"subscription_plan":"free","feature":"adjust"}

@@ -1,0 +1,12 @@
+ISS-EVT-18 recheck on 20.20.0.v202612161943, Pixel 8a, Premium (Set to subscriber). Save & Share page after the TC-093 save; scroll down; Turn Into Video tapped 16:31:26 (opens the Image To Video intro)
+2026-12-17 16:31:04.803 15136 15136 I [PHD-A][UMA]: Photo_Result_Save:{"subscription_plan":"paid","used_features":["quick_action_presets"],"used_quick_action_image_detection":["QuickActionPresetEffectClip"]}
+2026-12-17 16:31:04.804 15136 15136 I [PHD-A][UMA]: SavePage_Media_Appear:{"subscription_plan":"paid","social_media":"instagram"}
+2026-12-17 16:31:04.804 15136 15136 I [PHD-A][UMA]: SavePage_Media_Appear:{"subscription_plan":"paid","social_media":"snapchat"}
+2026-12-17 16:31:04.805 15136 15136 I [PHD-A][UMA]: SavePage_Media_Appear:{"subscription_plan":"paid","social_media":"tiktok"}
+2026-12-17 16:31:04.805 15136 15136 I [PHD-A][UMA]: SavePage_Media_Appear:{"subscription_plan":"paid","social_media":"pinterest"}
+2026-12-17 16:31:04.805 15136 15136 I [PHD-A][UMA]: SavePage_Media_Appear:{"subscription_plan":"paid","social_media":"facebook"}
+2026-12-17 16:31:04.805 15136 15136 I [PHD-A][UMA]: SavePage_Media_Appear:{"subscription_plan":"paid","social_media":"more"}
+2026-12-17 16:31:04.995 15136 15136 I [PHD-A][UMA]: RatingDialog_Appear:{"subscription_plan":"paid"}
+2026-12-17 16:31:05.365 15136 15136 I [PHD-A][UMA]: Photo_User_Import:{"subscription_plan":"paid","used_features":["quick_action_presets"],"used_quick_action_image_detection":["QuickActionPresetEffectClip"],"user_photo_background":["indoor"],"user_photo_portrait":["single"]}
+2026-12-17 16:31:22.148 15136 15136 I [PHD-A][UMA]: RatingDialog_Tap:{"subscription_plan":"paid","star":"0"}
+(no Photo_Feature_Click save_page_2video; no [PHD-A] line after the tap through 16:31:40)

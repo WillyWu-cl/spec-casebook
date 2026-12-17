@@ -1,0 +1,16 @@
+PhotoDirector 20.20.0.v202612161943 (90202000), Google Pixel 8a / Android 16, recheck 2026-12-17 (runs/2026-12-17-recheck-20.20.0), TC-093, ISS-EVT-17
+ISS-EVT-17 recheck on 20.20.0.v202612161943, Pixel 8a, Premium via Set to subscriber. Edit > photo > Quick Actions > Presets > Outdoor > Outdoor 02 > check > Save
+2026-12-17 16:30:02.489 15136 15136 I [PHD-A][UMA]: Launcher_Shortcut_Tap:{"subscription_plan":"paid","shortcut":"edit_tile"}
+2026-12-17 16:30:06.250 15136 15136 D UMAAgentHelper: [UMA] resetTrackingGettyImagesID, count = 0
+2026-12-17 16:30:12.122 15136 15136 I [PHD-A][UMA]: Photo_Tab_Click:{"subscription_plan":"paid","tab":"Quick Action"}
+2026-12-17 16:30:34.482 15136 15136 I [PHD-A][UMA]: Photo_Feature_Appear:{"subscription_plan":"paid","feature":"quick_action_presets"}
+2026-12-17 16:30:56.686 15136 15136 I [PHD-A][UMA]: Photo_Feature_Apply:{"subscription_plan":"paid","feature":"quick_action_presets"}
+2026-12-17 16:31:04.803 15136 15136 I [PHD-A][UMA]: Photo_Result_Save:{"subscription_plan":"paid","used_features":["quick_action_presets"],"used_quick_action_image_detection":["QuickActionPresetEffectClip"]}
+2026-12-17 16:31:04.804 15136 15136 I [PHD-A][UMA]: SavePage_Media_Appear:{"subscription_plan":"paid","social_media":"instagram"}
+2026-12-17 16:31:04.804 15136 15136 I [PHD-A][UMA]: SavePage_Media_Appear:{"subscription_plan":"paid","social_media":"snapchat"}
+2026-12-17 16:31:04.805 15136 15136 I [PHD-A][UMA]: SavePage_Media_Appear:{"subscription_plan":"paid","social_media":"tiktok"}
+2026-12-17 16:31:04.805 15136 15136 I [PHD-A][UMA]: SavePage_Media_Appear:{"subscription_plan":"paid","social_media":"pinterest"}
+2026-12-17 16:31:04.805 15136 15136 I [PHD-A][UMA]: SavePage_Media_Appear:{"subscription_plan":"paid","social_media":"facebook"}
+2026-12-17 16:31:04.805 15136 15136 I [PHD-A][UMA]: SavePage_Media_Appear:{"subscription_plan":"paid","social_media":"more"}
+2026-12-17 16:31:04.995 15136 15136 I [PHD-A][UMA]: RatingDialog_Appear:{"subscription_plan":"paid"}
+2026-12-17 16:31:05.365 15136 15136 I [PHD-A][UMA]: Photo_User_Import:{"subscription_plan":"paid","used_features":["quick_action_presets"],"used_quick_action_image_detection":["QuickActionPresetEffectClip"],"user_photo_background":["indoor"],"user_photo_portrait":["single"]}

@@ -1,0 +1,5 @@
+PhotoDirector 20.19.5 (90201950), Samsung Galaxy S23 / Android 16, run 2026-12-14-r1, TC-093
+# 2026-12-14 17:40:50 → 2026-12-14 17:41:00  filter: Photo_Feature_Apply  (1 UMA / setCurFrom line(s); Mixpanel copies identical, omitted)
+2026-12-14 17:40:54.413 10841 10841 I [PHD-A][UMA]: Photo_Feature_Apply:{"subscription_plan":"paid","feature":"quick_action_presets"}
+# 2026-12-14 17:44:30 → 2026-12-14 17:44:40  filter: Photo_Result_Save  (1 UMA / setCurFrom line(s); Mixpanel copies identical, omitted)
+2026-12-14 17:44:34.607 10841 10841 I [PHD-A][UMA]: Photo_Result_Save:{"subscription_plan":"paid","used_quick_action_auto":["basic"],"used_features":["quick_action_auto","quick_action_subject","quick_action_retouch","quick_action_background","quick_action_presets","adjustment","ai_exposure"],"used_quick_action_image_detection":["QuickActionPresetEffectClip"],"used_quick_action_background":["blur"],"used_quick_action_subject":["pop"],"used_quick_action_retouch":["smooth","conceal","eyebags","teeth whiten"]}

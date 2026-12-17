@@ -1,0 +1,462 @@
+﻿﻿編號,區塊,前置條件,操作步驟,預期結果,優先度,規格對應,備註,變更,變更原因
+TC-001,Log 擷取與目的地,"1. 免費用戶（「Set to subscriber」 OFF）
+2. 「Test server」 ON，已開始擷取 log","1. 跑完本表的所有流程
+2. 用 `log-check.ts check` 為 log 評分","UMA log 裡的每個事件，Mixpanel log 裡都有且參數相同，反過來也一樣（不會出現「sink-missing」 / 「sink-extra」）
+每個事件名稱都符合 ^(_?[A-Z][a-zA-Z0-9]+){3}$
+每一行參數都是可讀取的 JSON，且只含表格中該事件列出的參數",P1,"R-001, R-002, R-003, R-007, R-008",計分列：判定結果取自整個流程的 log-check/summary.md。Mixpanel 比對到 2026-12-31 為止（REQ-004）。,新增,新建表格
+TC-002,Log 擷取與目的地,1. 「Test server」 ON，已開始擷取 log,"1. 在「Set to subscriber」 OFF 的狀態下，開啟 Launcher
+2. 把「Set to subscriber」開成 ON，重新啟動後再開啟 Launcher","步驟 1：每個事件都帶有 subscription_plan=""free""
+步驟 2：每個事件都帶有 subscription_plan=""paid""",P1,"R-004, R-006",,新增,新建表格
+TC-003,Log 擷取與目的地,"1. 免費用戶（「Set to subscriber」 OFF）
+2. 「Test server」 ON，已開始擷取 log","1. 把設定 › 外觀設為「Light」
+2. 再改設為「Dark」
+3. 到 Android 設定中關閉此 App 的通知
+4. 重新開啟 App","log 中顯示 user property 的地方會出現 appearance_mode = light / dark 以及 push_authorized = false
+subscription_paid_plan = free",P3,R-005,Q-14,新增,新建表格
+TC-004,Log 擷取與目的地,"1. 已清除 App 資料（`pm clear`）
+2. 已開始擷取 log","1. 啟動 App
+2. 走完同意條款與通知的步驟
+3. 看完新用戶介紹與其中的 Premium 頁面","「Launcher_Opening_End」 content = $content_id 或 IAP
+「Monetize_Subscription_Appear」 from = open_intro_new，feature = update_intro_new_user",P2,"R-101, R-155","Q-2, Q-11：在 20.19.5 上，清除資料後第一次啟動不會記錄任何 log（Production）。",新增,新建表格
+TC-005,Log 擷取與目的地,"1. 已安裝並使用過前一個版本
+2. 已開始擷取 log","1. 更新到待測版本
+2. 啟動 App
+3. 點升級介紹影片的 CTA","「OpenIntro_upgradevideo_Appear」 feature = $feature_name
+「OpenIntro_upgradevideo_Click」 feature = $feature_name
+接著開啟的功能會帶 from = opening_intro_upgrade_user",P2,"R-116, R-117",Q-1。需要前一個版本的 APK（直接覆蓋更新，不要解除安裝）。,新增,新建表格
+TC-010,Launcher,"1. 免費用戶（「Set to subscriber」 OFF）
+2. 「Test server」 ON，已開始擷取 log","1. 重新啟動 App
+2. 關閉所有彈出視窗
+3. 把 Launcher 捲到最底","「Launcher_Wall_Appear」一次
+「Launcher_TopBanner_Appear」 banner = [$banner_id]
+「Launcher_Shortcut_Appear」 shortcut = 畫面上顯示的每個捷徑
+「Launcher_SeasonalBanner_Appear」 style = 畫面上顯示的每張卡片
+畫面上有顯示的區塊，各送出對應的「Launcher_Content_Appear」、「Launcher_Trendy_Appear」、「Launcher_AITool_Appear」與「Launcher_Banner_Appear」",P1,"R-138, R-158, R-141, R-147, R-139, R-143, R-153, R-156",R0 (2026-12-14)：每次顯示時，每個 Launcher_Shortcut_Appear 都送了兩次，請回報次數。,新增,新建表格
+TC-011,Launcher,"1. 免費用戶（「Set to subscriber」 OFF）
+2. 「Test server」 ON，已開始擷取 log",點「AI Removal」捷徑,"「Launcher_Shortcut_Tap」 shortcut = PHDM_Launcher_Shortcut_AI_Removal
+該功能頁接下來第一個帶 from 參數的事件，其 from = Launcher_Shortcut",P1,R-142,Q-7,新增,新建表格
+TC-012,Launcher,"1. 免費用戶（「Set to subscriber」 OFF）
+2. 「Test server」 ON，已開始擷取 log",點最上方的 banner,"「Launcher_TopBanner_Tap」 banner = 所點 banner 的 [$banner_id]
+開啟的頁面回報 from = Launcher_TopBanner",P2,R-159,,新增,新建表格
+TC-013,Launcher,"1. 免費用戶（「Set to subscriber」 OFF）
+2. 「Test server」 ON，已開始擷取 log",點一張季節活動 banner 卡片,"「Launcher_SeasonalBanner_Tap」 style = 該卡片的 $style_id
+開啟的功能回報 from = Launcher_SeasonalBanner",P2,R-148,,新增,新建表格
+TC-014,Launcher,"1. 免費用戶（「Set to subscriber」 OFF）
+2. 「Test server」 ON，已開始擷取 log","1. 在季節活動區塊點「View all」
+2. 在該頁點一個範本","步驟 1：「Launcher_SeasonalBanner_Appear」 category_view_all = $category_id
+步驟 1：「Launcher_TrendingContentPage_Appear」 style = $style_id
+步驟 2：「Launcher_TrendingContentPage_Tap」 style = 該範本的 $style_id
+步驟 2：開啟的功能回報 from = seasonal_banner_view_all",P2,"R-145, R-146",,新增,新建表格
+TC-015,Launcher,"1. 免費用戶（「Set to subscriber」 OFF）
+2. 「Test server」 ON，已開始擷取 log",點一個 Trendy 項目,"「Launcher_Trendy_Tap」 style = $style_id
+開啟的功能回報 from = Launcher_Trendy",P2,R-144,,新增,新建表格
+TC-016,Launcher,"1. 免費用戶（「Set to subscriber」 OFF）
+2. 「Test server」 ON，已開始擷取 log",點一個 AI 工具項目,"「Launcher_AITool_Tap」 style = $style_id
+開啟的功能回報 from = Launcher_SmartAITool",P2,R-154,,新增,新建表格
+TC-017,Launcher,"1. 免費用戶（「Set to subscriber」 OFF）
+2. 「Test server」 ON，已開始擷取 log",點一個 Launcher 內容項目（功能試用 / AI magic 卡片）,「Launcher_Content_Tap」 content = 該項目的 $feature_name 或 $content_id,P2,R-140,Q-7,新增,新建表格
+TC-018,Launcher,"1. 免費用戶（「Set to subscriber」 OFF）
+2. 「Test server」 ON，已開始擷取 log",點一個 Launcher banner,「Launcher_Banner_Tap」 banner = [$banner_id],P2,R-157,,新增,新建表格
+TC-019,Launcher,"1. 免費用戶
+2. 「Test server」 ON，已開始擷取 log
+3. 啟動時會跳出「New Content」對話框","1. 重新啟動 App
+2. 在其中一個項目點「Try」
+3. 重複重新啟動，直到對話框再次出現
+4. 點主要的 CTA","步驟 1：「Launcher_ContentDialog_Appear」 style = $style_id
+步驟 2：「Launcher_ContentDialog_Try」 style = 該項目的 $style_id
+步驟 4：「Launcher_ContentDialog_CTAtap」 style = $style_id
+步驟 4：若開啟活動頁，「Launcher_EventPage_Appear」 from = Launcher_ContentDialog
+開啟的功能回報 from = Launcher_ContentDialog",P1,"R-149, R-150, R-151, R-152","R0：點 CTA 之後的 GenAI_Feature_Generate 帶的是 from=""""（問題項目）。",新增,新建表格
+TC-020,Launcher,"1. 免費用戶
+2. 目前有促銷活動彈出視窗",點促銷活動彈出視窗的 CTA,「Launcher_EventPage_Appear」 from = sale_promo_popup,P3,R-152,目前沒有促銷活動時無法測到。,新增,新建表格
+TC-021,Launcher,"1. 免費用戶（「Set to subscriber」 OFF）
+2. 「Test server」 ON，已開始擷取 log","1. 點 Launcher 的浮動按鈕
+2. 在合集頁點一個功能","步驟 1：「Launcher_FloatingButton_Tap」一次
+步驟 1：「Launcher_CollectionPage_Appear」 from = Launcher_FloatingButton
+步驟 2：「Launcher_CollectionPage_Tap」 feature = $feature_name
+步驟 2：開啟的功能回報 from = Launcher_CollectionPage",P1,"R-160, R-162, R-163",,新增,新建表格
+TC-022,Launcher,"1. 免費用戶（「Set to subscriber」 OFF）
+2. 「Test server」 ON，已開始擷取 log",把浮動按鈕拖到別的位置,「Launcher_FloatingButton_Drag」每拖一次送一次，不帶任何參數,P1,R-161,Q-5,新增,新建表格
+TC-023,Launcher,"1. 免費用戶（「Set to subscriber」 OFF）
+2. 「Test server」 ON，已開始擷取 log","1. 從合集頁開啟賓果頁
+2. 完成一條線
+3. 一步同時完成兩條線","步驟 1：「Launcher_BingoPage_Appear」 from = Launcher_CollectionPage
+步驟 2：「Launcher_BingoPage_Bingo」一次
+步驟 3：「Launcher_BingoPage_Bingo」兩次",P1,"R-164, R-165",要用賓果裡的功能產生內容才能完成連線，會消耗點數。,新增,新建表格
+TC-024,Launcher,"1. 免費用戶（「Set to subscriber」 OFF）
+2. 「Test server」 ON，已開始擷取 log","1. 開啟 My AI Artwork
+2. 從那裡開啟賓果頁",「Launcher_BingoPage_Appear」 from = Artwork,P2,R-164,,新增,新建表格
+TC-025,Launcher,"1. 免費用戶
+2. 已允許通知
+3. App 發出了一則本機通知",點該則通知,"「Push_View_Click」 push_type = local_notificaiton，push_source = app_local
+若開啟的是合集頁，「Launcher_CollectionPage_Appear」 from = PushNotification",P2,"R-122, R-162",R0：一般啟動時就送出了 Push_View_Click，而且不帶參數（只有 subscription_plan）。,新增,新建表格
+TC-026,Launcher,"1. 免費用戶
+2. 已收到伺服器（MSR）推播",點該則推播,「Push_View_Click」 push_type = remote_notification，push_source = msr，push_id = [$push_id]，deeplink = [$deeplink],P2,R-122,需要團隊對手機發送推播，否則無法測到。,新增,新建表格
+TC-027,Launcher,"1. 免費用戶（「Set to subscriber」 OFF）
+2. 「Test server」 ON，已開始擷取 log",找到並點選另一個 CyberLink App 的推廣內容,"「Promote_App_Appear」 app = VividAI / VividCut / Promeo
+「Promote_App_Tap」 app = 同一個 app",P3,"R-123, R-124",Q-12,新增,新建表格
+TC-030,AI Videos 與 AI Photos 分頁,"1. 免費用戶（「Set to subscriber」 OFF）
+2. 「Test server」 ON，已開始擷取 log",開啟「AI Videos」分頁,"「AIVideos_Wall_Appear」一次
+「AIVideos_Content_Appear」 feature = image_to_video / ai_anime_video / my_artwork，style = $style_id
+「AIVideo_Feature_Appear」 feature = $feature_name / my_artwork",P2,"R-166, R-167, R-171",,新增,新建表格
+TC-031,AI Videos 與 AI Photos 分頁,"1. 免費用戶（「Set to subscriber」 OFF）
+2. 「Test server」 ON，已開始擷取 log","1. 在「AI Videos」點一個內容項目
+2. 返回
+3. 在「AI Videos」點一個功能","步驟 1：「AIVideos_Content_Tap」 feature = 該項目的 feature
+步驟 3：「AIVideo_Feature_Tap」 feature = 所點的功能
+開啟的功能回報 from = AIVideo",P2,"R-168, R-172",,新增,新建表格
+TC-032,AI Videos 與 AI Photos 分頁,"1. 免費用戶（「Set to subscriber」 OFF）
+2. 「Test server」 ON，已開始擷取 log","1. 開啟「AI Photos」分頁
+2. 點一個功能
+3. 返回後點「My Artwork」","步驟 1：「AIMagicStudio_Feature_Appear」 feature = 畫面上顯示的每個功能
+步驟 2：「AIMagicStudio_Feature_Tap」 feature = 所點的功能，之後在該功能內 from = AIPhoto
+步驟 3：「AIMagicStudio_Feature_Tap」 feature = my_artwork",P2,"R-169, R-170",,新增,新建表格
+TC-035,UGC,"1. 免費用戶
+2. 「Force show UGC tab」 ON
+3. 「Test server」 ON，已開始擷取 log","1. 開啟 UGC（Discover）分頁
+2. 點一個內容項目
+3. 在預覽畫面點「Use」","步驟 1：「UGC_Content_Appear」 feature，style = 畫面上顯示的每個項目
+步驟 2：「UGC_Content_Tap」 feature，該項目的 style
+步驟 3：「UGC_Content_Use」 feature，該項目的 style",P2,"R-218, R-219, R-220",ai_creative_studio、ai_try_on、character_motion_swap 與 image_to_video 的項目都要各測一次。,新增,新建表格
+TC-036,UGC,"1. 免費用戶
+2. 「Force show UGC tab」 ON
+3. 「Test server」 ON，已開始擷取 log","1. 套用一個 UGC 風格，不修改 prompt 直接產生
+2. 套用另一個，修改 prompt 後再產生","步驟 1：「UGC_Content_Generate」 feature、style，prompt = <empty string>
+步驟 2：「UGC_Content_Generate」 prompt = 修改後的文字
+mode / upload_apparel_photo_quantity / video_length 依該功能實際使用的情況帶出",P2,R-221,每個功能各產生一次：ai_creative_studio、ai_try_on、character_motion_swap、image_to_video。,新增,新建表格
+TC-037,UGC,"1. 免費用戶
+2. 「Force show UGC tab」 ON
+3. 「Test server」 ON，已開始擷取 log",在 UGC 預覽畫面點創作者連結（藍勾勾）,「UGC_Hyperlink_Tap」 feature、style，user = $user_id,P3,R-222,,新增,新建表格
+TC-040,GenAI 功能,"1. 有點數的免費用戶
+2. 「Test server」 ON，已開始擷取 log","1. 從 Launcher 捷徑開啟 AI Creative Studio
+2. 選一個範本並上傳一張照片
+3. 點「Generate」
+4. 儲存結果","步驟 3：「GenAI_Feature_Generate」 feature = ai_creative_studio，style = 該範本的 $style_id，is_customize = false，from = Launcher_Shortcut，free_quantity = true / false
+步驟 3：「AICreativeStudio_Generate_Status」 generate_status = succeed，style
+步驟 4：「GenAI_Result_Save」 feature = ai_creative_studio，style",P1,"R-173, R-212, R-174","R0：is_customize 送出的是 ""FALSE""（大寫），為問題項目。Q-8",新增,新建表格
+TC-041,GenAI 功能,"1. 有點數的免費用戶
+2. 「Test server」 ON，已開始擷取 log","1. 開啟 AI Creative Studio 的「Custom」
+2. 選 GPT Image 2 並輸入 prompt 後產生
+3. 選 Nano Banana 並輸入 prompt 後產生","步驟 2：style = Style_002_Custom_ChatGPT，prompt = 輸入的文字
+步驟 3：style = Style_001_Custom_Gemini，prompt = 輸入的文字
+若有更改自訂選項，則 is_customize = true 且 customize_config = $json_string",P1,"R-173, R-212",,新增,新建表格
+TC-042,GenAI 功能,"1. 有點數的免費用戶
+2. 「Test server」 ON，已開始擷取 log","1. 用 Female 風格產生 AI Try-On
+2. 用 Male 風格產生
+3. 用 Pet & Doll 風格產生
+4. 用 Custom 並上傳 2 張服裝照片產生
+5. 儲存其中一個結果","「GenAI_Feature_Generate」 feature = ai_try_on，category = female / male / pet&doll
+「AITryOn_Generate_Status」 category、style，generate_status = succeed
+步驟 4：upload_apparel_photo_quantity = 2
+步驟 5：「GenAI_Result_Save」 feature = ai_try_on，model",P1,R-213,,新增,新建表格
+TC-043,GenAI 功能,"1. 有點數的免費用戶
+2. 「Test server」 ON，已開始擷取 log","1. 用 Female 風格產生 AI Hairstyle
+2. 用 Male 風格產生
+3. 產生 Hair Volume","feature = ai_hairstyle，之後是 hair_volume
+「AIHairStyle_Generate_Status」 category = female / male，style，generate_status = succeed",P2,R-214,,新增,新建表格
+TC-044,GenAI 功能,"1. 有點數的免費用戶
+2. 「Test server」 ON，已開始擷取 log","1. 開啟 AI Hair Color
+2. 選一個顏色產生
+3. 儲存結果","「GenAI_Feature_Generate」 feature = ai_hair_color，style = intense_cool / intense_warm / natural_cool / natural_warm
+「GenAI_Result_Save」 feature = ai_hair_color",P1,"R-173, R-174",,新增,新建表格
+TC-045,GenAI 功能,"1. 有點數的免費用戶
+2. 「Test server」 ON，已開始擷取 log","1. 用範例影片產生 Character Motion Swap
+2. 保留影片背景，產生 AI Video Try-On
+3. 儲存兩個結果","feature = character_motion_swap，帶 sample_video、video_length
+feature = ai_video_try_on，mode = keep_the_video_background
+兩者的「GenAI_Result_Save」都帶 feature、style、model",P2,"R-173, R-174",,新增,新建表格
+TC-046,GenAI 功能,"1. 有點數的免費用戶
+2. 「Test server」 ON，已開始擷取 log","1. 產生 AI Glow Up
+2. 產生 AI Face Swap（GenAI）
+3. 產生 AI Group Shot 並儲存","「GenAI_Feature_Generate」 feature = ai_glow_up、ai_face_swap、ai_group_shot，各自都帶 style
+「GenAI_Result_Save」 feature = ai_group_shot",P2,R-173,,新增,新建表格
+TC-047,GenAI 功能,"1. 有點數的免費用戶
+2. 「Test server」 ON，已開始擷取 log","1. 產生 AI Background
+2. 產生 AI Expand
+3. 產生 Image Fusion
+4. 用 prompt 產生 AI Replace
+5. 用參考圖產生 AI Replace","feature = ai_background、ai_expand（expand_ratio）、image_fusion（custom_add_image）、ai_replace
+步驟 4：replace_mode = prompt
+步驟 5：replace_mode = ref_image",P2,R-173,,新增,新建表格
+TC-048,GenAI 功能,"1. 有點數的免費用戶
+2. 「Test server」 ON，已開始擷取 log","1. 產生 AI Sketch（Realistic 與 Artistic）
+2. 產生 AI Cartoon
+3. 產生 AI Scene
+4. 產生 AI Anime",feature = ai_sketch（style = [$ai_sketch_realistic_id]）、ai_cartoon、ai_scene、ai_anime，各自都帶 style 與 from,P2,R-173,,新增,新建表格
+TC-049,GenAI 功能,"1. 有點數的免費用戶
+2. 「Test server」 ON，已開始擷取 log","1. 對一張照片執行 AI Enhance Advanced
+2. 儲存結果","「GenAI_Feature_Generate」 feature = ai_enhance_advanced
+「AIEnhanceAdvanced_Generate_Status」 generate_status = succeed
+「GenAI_Result_Save」 feature = ai_enhance_advanced",P2,R-216,,新增,新建表格
+TC-050,GenAI 功能,"1. 有點數的免費用戶
+2. 「Test server」 ON，已開始擷取 log","1. 從 Swipe Collage 開啟 Cinematic Reel Creator
+2. 套用先前的圖片後產生
+3. 不套用先前的圖片再產生一次
+4. 儲存 reel","「GenAI_Feature_Generate」 feature = cinematic_reel_creator，from = swipe_collage
+步驟 2：is_previous_images_applied = true
+步驟 3：is_previous_images_applied = false
+步驟 4：「GenAI_Result_Save」 feature = cinematic_reel_creator",P1,"R-173, R-174",,新增,新建表格
+TC-051,GenAI 功能,"1. 有點數的免費用戶
+2. 「Test server」 ON，已開始擷取 log","1. 從 Launcher 捷徑開啟 AI Replace 後返回
+2. 再從「AI Photos」分頁開啟
+3. 產生",「GenAI_Feature_Generate」 from = AIPhoto（以最後一次進入的來源為準）,P2,R-173,,新增,新建表格
+TC-052,GenAI 功能,"1. 有點數的免費用戶
+2. 「Test server」 ON，已開始擷取 log","1. 開始一次 AI Creative Studio 產生
+2. 在結果回來之前開啟飛航模式","「AICreativeStudio_Generate_Status」 generate_status = general_failed
+點數依 App 畫面所示退回",P2,R-212,不強制測 nsfw_failed：伺服器有回傳時才會回報。,新增,新建表格
+TC-053,GenAI 功能,"1. 有點數的免費用戶
+2. 已有一個用 prompt 做出的 AI Replace 結果","1. 在結果頁點「Replace More」並產生
+2. 在結果頁點「Generate More」
+3. 在 My Artwork 的結果點「Replace More」並產生
+4. 對用參考圖做出的結果執行步驟 3","步驟 1：「Replace_More_Generate」 replace_mode = prompt_resultpage
+步驟 2：「Replace_GenerateMore_Generate」 replace_mode = prompt
+步驟 3：「Replace_More_Generate」 replace_mode = prompt_artwork
+步驟 4：「Replace_More_Generate」 replace_mode = ref_image_artwork",P2,"R-206, R-207",,新增,新建表格
+TC-054,GenAI 功能,"1. 有點數的免費用戶
+2. 「Test server」 ON，已開始擷取 log","1. 用一次性免費試用產生 AI Art
+2. 改用點數再產生一次
+3. 儲存一個結果","「ArtisticAvatar_Result_Generate」 used_styles、category、from
+步驟 1：free_quantity = true
+步驟 2：free_quantity = false
+「ArtisticAvatar_Generate_Status」 category、style，generate_status = succeed
+步驟 3：「ArtisticAvatar_Result_Save」 used_styles、category",P2,"R-208, R-215, R-209",,新增,新建表格
+TC-055,GenAI 功能,"1. 有點數的免費用戶
+2. 「Test server」 ON，已開始擷取 log","1. 用 1 張臉產生 Face Swap
+2. 用 2 張臉產生 Face Swap
+3. 儲存一個結果
+4. 在結果頁點轉成 Image to Video 的按鈕","「FaceSwap_Result_Generate」 used_styles，face = 1 / 2，free_quantity，from
+「FaceSwap_Result_Save」 used_styles、face
+步驟 4：「Photo_Feature_Click」 feature = face_swap_2video",P2,"R-210, R-211",,新增,新建表格
+TC-060,Image to Video 與影片組合包,"1. 有點數的免費用戶
+2. 「Test server」 ON，已開始擷取 log","1. 從 Launcher 捷徑開啟 Image to Video
+2. 用單人照片、標準畫質、選一個風格產生
+3. 儲存影片","「ImageToVideo_Result_Generate」 duration，quality = standard，used_styles = [$style_id]，mode = 1_solo_photo，from = Launcher_Shortcut
+「ImageToVideo_Result_Save」帶相同的值，另外加上 model = [model guid]，bgm = on / off，input_mode = single",P1,"R-195, R-196",,新增,新建表格
+TC-061,Image to Video 與影片組合包,"1. 有點數的免費用戶
+2. 「Test server」 ON，已開始擷取 log","1. 用起始與結束照片、pro 畫質、自訂 prompt 產生
+2. 用一張雙人照片並關閉 BGM 產生
+3. 各自儲存","步驟 1：input_mode = start_end，quality = pro，used_styles = custom，prompt = 輸入的文字，mode = 2_solo_photos
+步驟 2：mode = 1_duo_photo，bgm = off
+duration 為 4 / 5 / 6 / 8 / 10 / 12 / 15 其中之一",P2,"R-195, R-196",,新增,新建表格
+TC-062,Image to Video 與影片組合包,"1. 有點數的免費用戶
+2. 「Test server」 ON，已開始擷取 log","1. 產生一組 Headshot 組合包
+2. 儲存一張大頭照","「Headshot_Pack_Generate」 plan = $number_of_images，used_styles
+「Headshot_Result_Save」 used_styles",P3,"R-230, R-231",,新增,新建表格
+TC-063,Image to Video 與影片組合包,"1. 有點數的免費用戶
+2. 「Test server」 ON，已開始擷取 log","1. 產生一組 AI Anime Video 組合包
+2. 儲存影片","「AnimeVideo_Pack_Generate」 plan = $number_of_sec，used_styles，from
+「AnimeVideo_Result_Save」 used_styles",P3,"R-232, R-233",,新增,新建表格
+TC-070,AI Edit Agent,"1. 有點數的免費使用者
+2. 「Test server」已開啟，log 擷取執行中","1. 從 Launcher 捷徑開啟 AI Edit Agent
+2. 從頂部 banner 進入
+3. 從「AI Photos」分頁進入
+4. 從編輯室進入
+5. 從 My Artwork 進入",「AIEditAgent_Entry_Appear」 from = Launcher_Shortcut、Launcher_TopBanner、AIPhoto、EditRoom、Artwork，每個入口各送一筆,P1,R-184,,新增,新表格
+TC-071,AI Edit Agent,"1. 還有免費聊天次數的免費使用者
+2. 「Test server」已開啟，log 擷取執行中","1. 加入一張帶標籤的照片
+2. 輸入需求並點「Send」
+3. 等待圖片回覆","「AIEditAgent_Request_Sent」 trigger_source = user_input、request_text = 輸入的文字、is_first_chat = true、input_image_count = 1、image_tag_used = true
+「AIEditAgent_Response_Received」 trigger_source = user_input、response_type = text / image、response_status = succeed
+「AIEditAgent_Generate_Status」 generate_status = succeed，並帶有 tool_type、prompt",P1,"R-185, R-186, R-217",,新增,新表格
+TC-072,AI Edit Agent,"1. 有點數的免費使用者
+2. 「Test server」已開啟，log 擷取執行中","1. 點選歡迎頁的建議並送出
+2. 再點另一個建議，修改文字後送出","步驟 1：trigger_source = welcome_suggestion_pool、request_text = 建議的標題
+步驟 2：trigger_source = user_input",P2,"R-185, R-186",,新增,新表格
+TC-073,AI Edit Agent,"1. 有點數的免費使用者
+2. 「Test server」已開啟，log 擷取執行中",送出照片分析後提供的建議,「AIEditAgent_Request_Sent」與「AIEditAgent_Response_Received」的 trigger_source 都是 analysis_suggestion_pool,P2,R-185,,新增,新表格
+TC-074,AI Edit Agent,"1. 有點數的免費使用者
+2. 「Test server」已開啟，log 擷取執行中",在靈感庫選一個風格並送出,「AIEditAgent_Request_Sent」 trigger_source = inspiration_library、inspiration_style = $style_id、inspiration_category = $category_id,P1,R-185,,新增,新表格
+TC-075,AI Edit Agent,"1. 有點數的免費使用者
+2. 「Test server」已開啟，log 擷取執行中","1. 請 agent 產生一段影片
+2. 對影片回覆按讚
+3. 儲存影片","「AIEditAgent_Response_Received」 response_type = video
+「AIEditAgent_ResponseFeedback_Click」 response_type = video
+「AIEditAgent_Result_Save」 result_type = video",P1,"R-186, R-190, R-187",,新增,新表格
+TC-076,AI Edit Agent,"1. 有點數的免費使用者
+2. 「Test server」已開啟，log 擷取執行中","1. 對文字回覆點 👍
+2. 對圖片回覆點 👎",「AIEditAgent_ResponseFeedback_Click」 feedback_type 依序為 like、dislike，且各自帶有該則回覆的 trigger_source、trigger_source_details、response_type、response_details,P2,R-190,,新增,新表格
+TC-077,AI Edit Agent,"1. 有點數的免費使用者
+2. 「Test server」已開啟，log 擷取執行中","1. 在 agent 房間儲存一張圖片結果
+2. 在 My Artwork 儲存一筆 agent 結果",「AIEditAgent_Result_Save」 from 依序為 agent_feature_room、artwork，result_type = image,P1,R-187,,新增,新表格
+TC-078,AI Edit Agent,"1. 已用完 3 次免費聊天的免費使用者
+2. 「Test server」已開啟，log 擷取執行中","1. 送出第 4 次需求
+2. 點彈出視窗的升級 CTA，再返回
+3. 再送一次，然後點關閉","「AIEditAgent_Dialog_Appear」 trigger_source = free_user_free_chats_exhausted
+步驟 2：「AIEditAgent_Dialog_Click」 cta_type = upgrade_premium
+步驟 3：「AIEditAgent_Dialog_Click」 cta_type = close",P1,"R-188, R-189",狀態不可逆：要排在所有需要免費聊天次數的案例（TC-071–TC-077）之後再跑。,新增,新表格
+TC-079,AI Edit Agent,"1. 免費聊天次數已用完，且點數不足以支付一次需求的免費使用者
+2. 「Test server」已開啟，log 擷取執行中",送出一次需求,"「AIEditAgent_Dialog_Appear」 trigger_source = credits_insufficient
+「AIEditAgent_Dialog_Click」對應所點的 CTA",P2,"R-188, R-189",需要先把 Test server 的點數用到不足，請最後再跑。,新增,新表格
+TC-080,AI Edit Agent,"1. 已用完 Pro 免費聊天次數的 Premium 使用者
+2. 「Test server」已開啟，log 擷取執行中",再送一次需求,"「AIEditAgent_Dialog_Appear」 trigger_source = pro_user_free_chats_exhausted
+不會送出 pro_plus 的值",P2,"R-006, R-188",,新增,新表格
+TC-081,AI Edit Agent,"1. 有點數的免費使用者
+2. 「Test server」已開啟，log 擷取執行中","1. 在尚未安裝 PowerDirector 的情況下，進到 agent 的 PowerDirector 推廣並點選
+2. 安裝 PowerDirector 後重複一次",「AIEditAgent_Xpromote_Appear」與「AIEditAgent_Xpromote_Tap」的 pdrm_install 依序為 false、true,P2,"R-192, R-191",從 Google Play 安裝 PowerDirector 是免費的，但安裝前要先問過使用者。,新增,新表格
+TC-090,編輯室,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中","1. 將一張有人臉和天空的照片匯入編輯室
+2. 依序點每個分頁：Edit、Enhance、Portrait、Effect","「Photo_User_Import」帶有 user_photo_background、user_photo_potrait 以及天空 / 人臉的值
+「Photo_Tab_Appear」 tab = Edit / Enhance / Portrait / Effect
+「Photo_Tab_Click」 tab = 所點的每個分頁",P2,"R-204, R-205, R-200, R-201","R0（12-10）：Photo_Tab_Appear 出現 tab = ""Quick Action""，表格中沒有這個值。Q-8",新增,新表格
+TC-091,編輯室,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中","1. 開啟並套用 Cutout (Cut)
+2. AI Enhance（標準與進階模式）
+3. AI Exposure
+4. AI Removal (GenAI)
+5. 自訂濾鏡
+6. Adjustment 裡的主體偵測","「Photo_Feature_Appear」 feature = cutout_cut、ai_enhance、ai_exposure、ai_removal_gai
+「Photo_Feature_Apply」 feature = 每個套用的功能；Enhance 模式帶 std_general / std_portrait / advanced_*，另有 custom_filter、subject_detection",P2,"R-197, R-198",,新增,新表格
+TC-092,編輯室,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中","1. 在 AI Removal 點「Remove」
+2. 點選已上傳的自訂濾鏡
+3. 點 Image to Video 的「View all」
+4. 點 Adjustment 裡的主體偵測",「Photo_Feature_Click」 feature = ai_removal、custom_filter、i2v_view_all、adjustment_subject_detection,P2,R-202,,新增,新表格
+TC-093,編輯室,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中","1. 套用快速動作（Auto、Subject、Retouch、Sky、Background、Presets、Wire）以及 AI Exposure
+2. 儲存照片",「Photo_Result_Save」 used_features = [用過的功能]，包含 quick_action_* 與 ai_exposure，並帶有 used_quick_action_* 的 id,P2,R-199,,新增,新表格
+TC-094,編輯室,"1. 已安裝 PowerDirector 的免費使用者
+2. 「Test server」已開啟，log 擷取執行中","1. 儲存照片並停留在儲存頁
+2. 點社群媒體圖示
+3. 點 PowerDirector 推廣
+4. 在儲存頁點「to video」","步驟 1：「SavePage_Media_Appear」 social_media = instagram / facebook / X / line / snapchat / tiktok / threads / pinterest / more
+步驟 1：「SavePage_Xpromo_Appear」 pdrm_install = true
+步驟 2：「SavePage_Media_Tap」
+步驟 3：「SavePage_Xpromo_Tap」
+步驟 4：「Photo_Feature_Click」 feature = save_page_2video",P1,"R-125, R-126, R-127, R-128",Q-4,新增,新表格
+TC-095,編輯室,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中",在 My Artwork 對一筆結果點「Reuse」,「Artwork_Reuse_Click」送出 1 次,P3,R-203,,新增,新表格
+TC-096,編輯室,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中","1. 去背一個主體並存成貼圖
+2. 讓照片動起來（Animate）並儲存","「Cutout_Result_Save」帶有 used_features 與 used_* 的 id
+「Animate_Result_Save」帶有 used_features 與 used_* 的 id",P3,"R-224, R-223",,新增,新表格
+TC-100,Swipe Collage、Collage 與 Batch Edit,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中","1. 從 Launcher 捷徑開啟 Swipe Collage
+2. 從頂部 banner 進入
+3. 從季節性 banner 卡片進入，以及從「View all」進入
+4. 從內容彈出視窗進入
+5. 從 collage 房間進入",「SwipeCollage_Room_Appear」 from = Launcher_Shortcut、Launcher_TopBanner、Launcher_SeasonalBanner、seasonal_banner_view_all、Launcher_ContentDialog、collage_room,P1,R-175,Q-6,新增,新表格
+TC-101,Swipe Collage、Collage 與 Batch Edit,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中","1. 在 Swipe Collage 使用貼圖、邊框、文字、濾鏡、背景、AI Enhance、AI Removal，並加入一張圖片
+2. 儲存",「SwipeCollage_Result_Save」 used_feature = 每個用過的功能、used_background = texture_background / solid_background、used_filter = [$filter_id]，並帶有 used_fonts、used_text_backgrounds,P1,R-176,,新增,新表格
+TC-102,Swipe Collage、Collage 與 Batch Edit,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中","1. 在 Collage 開啟並套用 replace、水平翻轉、垂直翻轉、adjust 與濾鏡
+2. 使用圖庫相片後儲存","「Collage_Feature_Appear」與「Collage_Feature_Apply」 feature = 各個功能
+「Collage_Result_Save」帶有 used_collage、used_filters，used_stocks = [getty] / [unsplash]",P3,"R-225, R-226, R-227",,新增,新表格
+TC-103,Swipe Collage、Collage 與 Batch Edit,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中","1. 選 3 張照片，從捷徑開啟 Batch Editing
+2. 開啟 AI Enhance、Crop & Rotate 與 Adjustment
+3. 其中一個功能點「Apply to all」，另一個不點
+4. 儲存","「BatchEdit_Room_Appear」 from = Launcher_Shortcut、photo_count = 3
+「BatchEdit_Feature_Appear」 feature = ai_enhance / crop_rotate / adjustment
+「BatchEdit_Feature_Apply」 apply_to_all = true 並帶有 apply_to_all_count，另一筆為 false
+「BatchEdit_Result_Save」帶有 used_features、used_adjustment，photo_count = 3",P1,"R-180, R-181, R-182, R-183",,新增,新表格
+TC-110,相機、影片與證件照,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中","1. 開啟 Camera，套用濾鏡與一個妝容
+2. 拍一張照片並儲存","「Camera_Shutter_Tap」送出 1 次
+「Camera_Result_Save」帶有 used_features、used_filters、used_makeup_* 的 id
+同時也會送出「Photo_Result_Save」（Android 兩個都會送）",P3,"R-228, R-229",,新增,新表格
+TC-111,相機、影片與證件照,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中","1. 從某個功能開啟影片編輯
+2. 加入貼圖、文字與音樂
+3. 儲存一段 5 秒的影片","「Video_Room_Appear」 from = 該功能
+「Video_Result_Save」帶有 used_features、used_stickers、used_fonts、used_music，video_duration = 5（整數）",P2,"R-193, R-194",,新增,新表格
+TC-112,相機、影片與證件照,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中","1. 在 ID Photo 開啟並套用尺寸與顏色
+2. 儲存","「IDPhoto_Feature_Appear」 / 「IDPhoto_Feature_Apply」 feature = size、color
+「IDPhoto_Result_Save」帶有 used_color，used_size = <width>x<height>",P3,"R-234, R-235, R-236",,新增,新表格
+TC-120,My Artwork,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中","1. 在「Recent」分頁開啟 My AI Artwork
+2. 開啟分類清單（☰）
+3. 選擇「AI Try-On」","步驟 2：「Artwork_FeatureList_Open」 tab = 目前開啟的分頁
+步驟 3：「Artwork_FeatureList_Select」 selected_feature = 所選的功能，tab = 點選當下開啟的分頁",P1,"R-177, R-178",,新增,新表格
+TC-121,My Artwork,"1. 在兩個功能中都有結果的免費使用者
+2. 「Test server」已開啟，log 擷取執行中","1. 在「AI Creative Studio」分頁儲存一筆結果
+2. 在另一個分頁儲存一筆結果",「Artwork_Result_Save」 tab = 儲存當下開啟的分頁,P1,R-179,"Q-9。R0：tab = ""AI Creative Studio""。",新增,新表格
+TC-130,訂閱（免費使用者）,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中","1. 從 Launcher 的皇冠開啟 Premium 頁
+2. 從 Settings 進入
+3. 從 Mine › 點數進入
+4. 從點數商店進入
+5. 從媒體選擇器的 banner 進入","「Monetize_Subscription_Appear」 room = launcher、settings、mine_credit、creditshop、media_picker，並依表格所列帶有 from、feature、sku、iap_layout
+不會有 pro_plus 的 layout 或值（Android 只有 Pro）",P1,"R-006, R-101",,新增,新表格
+TC-131,訂閱（免費使用者）,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中","1. 在編輯室套用付費功能（AI Removal、AI Enhance、AI Exposure）並點儲存
+2. 套用付費貼圖與濾鏡並點儲存","「Monetize_Subscription_Appear」 room = photo、feature = 該功能、iap_trigger_by = Premium tag / Paid style applied / Try before buy dialog
+AI Exposure 的 feature = ai_exposure
+used_stickers / used_filters = 用到的 id",P1,R-101,,新增,新表格
+TC-132,訂閱（免費使用者）,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中",套用付費髮色並點儲存,「Monetize_Subscription_Appear」 feature = ai_hair_color、used_hair_color = $guid,P1,R-101,,新增,新表格
+TC-133,訂閱（免費使用者）,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中","1. 在 Swipe Collage 使用付費的貼圖、濾鏡、邊框、背景、文字、範本、AI Enhance 與 AI Removal
+2. 點儲存",「Monetize_Subscription_Appear」 used_swipe_collage = 每個用到的付費項目,P1,R-101,,新增,新表格
+TC-134,訂閱（免費使用者）,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中","1. 在 Cinematic Reel Creator 使用 AI Transition、AI Cinematic Shorts 與 Creative Reel
+2. 點儲存",「Monetize_Subscription_Appear」 used_reel_creator = AITransition / AICinematicShorts / CreativeReel,P1,R-101,,新增,新表格
+TC-135,訂閱（免費使用者）,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中","1. 在 Premium 頁點年訂閱方案
+2. 取消 Google Play 付款視窗","「Monetize_Subscription_Buy」帶有該頁的 room、from、feature、sku 與試用資格
+取消後不會送出「Monetize_Subscription_Pay」",P1,R-102,,新增,新表格
+TC-136,訂閱（免費使用者）,"1. 已登入 Google Play 測試帳號的免費使用者
+2. 「Test server」已開啟，log 擷取執行中","1. 從 AI Hair Color 開啟 Premium 頁
+2. 點選一個方案
+3. 在 Google Play 付款視窗完成購買","「Monetize_Subscription_Pay」帶有 room、from、sku，feature = ai_hair_color
+測試過程中不會送出「Monetize_Trial_Pay」",P1,"R-103, R-104",REQ-003：只有 Android 會進行真實訂閱；最後一次點選前，要先告知使用者 SKU 與價格，等到使用者答應才能點。狀態不可逆：要排在所有 Free 案例之後再跑。Q-10,新增,新表格
+TC-137,訂閱（免費使用者）,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中","1. 開啟 Premium 頁
+2. 不購買直接關閉","「Monetize_DontLeave_Appear」 sku = $sku_id
+「Monetize_IAPDialog_Appear」 dialog_layout = wait_dont_leave_202605（或表格所列的其他 layout）",P1,"R-110, R-108",,新增,新表格
+TC-138,訂閱（免費使用者）,"1. 免費使用者
+2. 「Wait, don't leave」彈出視窗已開啟","1. 點「Subscribe」
+2. 取消 Google Play 付款視窗
+3. 重新開啟彈出視窗，並逐一點其他按鈕（AI Removal、Image to Video、Continue、Claim）","「Monetize_DontLeave_Click」帶有 sku，click = [subscribe]
+「Monetize_IAPDialog_Click」帶有 dialog_layout，button = ai_removal / image_to_video / continue / claim",P2,"R-111, R-109",,新增,新表格
+TC-140,IAP 單次購買包與點數,"1. 有點數的免費使用者
+2. 「Test server」已開啟，log 擷取執行中","1. 開啟單次購買包頁面（例如 Image to Video 購買包）
+2. 點購買
+3. 取消 Google Play 付款視窗
+4. 再購買一次並完成","步驟 1：「Monetize_IAP_Appear」 from = $feature_name / image_to_video
+步驟 2：「Monetize_IAP_Buy」帶有 from
+步驟 3：「Monetize_IAP_Pay」 status = failed
+步驟 4：「Monetize_IAP_Pay」 status = succeed",P1,"R-105, R-106, R-107",REQ-003：可以購買 IAP 購買包；最後一次點選前，要先告知使用者品項與價格。,新增,新表格
+TC-141,IAP 單次購買包與點數,"1. 有點數的免費使用者
+2. 「Test server」已開啟，log 擷取執行中","1. 從 GenAI 功能開啟點數購買頁
+2. 點選一個點數包
+3. 完成購買","「Monetize_Credit_Appear」 from = $feature_name、sku = $sku_id
+「Monetize_Credit_Buy」帶有 from、sku
+「Monetize_Credit_Pay」帶有 from、sku，status = succeed",P1,"R-112, R-113, R-114",REQ-003：可以購買點數；最後一次點選前，要先告知使用者點數包與價格。,新增,新表格
+TC-142,IAP 單次購買包與點數,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中","1. 在 Mine 點點數餘額
+2. 在那裡領取免費點數
+3. 在點數商店與點數中心也各領取一次","「Credit_View_Appear」 from = tabBar_mine_credit
+「Credit_Free_Claim」 from = mine_credit / credit_shop / credit_center",P2,"R-134, R-135",,新增,新表格
+TC-143,IAP 單次購買包與點數,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中","1. 開啟點數中心
+2. 領取每個能完成的任務（分享作品、追蹤 IG、追蹤 YT、邀請好友）","「CreditCenter_View_Appear」每次進入送出 1 次
+「CreditCenter_Task_Claim」 task_type = share_artwork / follow_ig / follow_yt / invite_friend",P2,"R-136, R-137",,新增,新表格
+TC-150,Premium 使用者,"1. Premium 使用者（「Set to subscriber」開啟）
+2. 「Test server」已開啟，log 擷取執行中","1. 從頁尾開啟 VIP Benefit 頁
+2. 捲到最底
+3. 點某個功能的媒體
+4. 點它下方的「View more」","「VIPBenefit_View」送出 1 次
+「VIPBenefit_Item_Appear」 feature = 每個顯示的項目
+步驟 2：「VIPBenefit_Scroll」送出 1 次
+步驟 3：「VIPBenefit_Item_Tap」 click = 該功能
+步驟 4：「VIPBenefit_Item_Tap」 click = view_more",P2,"R-118, R-119, R-120, R-121",,新增,新表格
+TC-151,Premium 使用者,"1. Premium 使用者（「Set to subscriber」開啟）
+2. 「Test server」已開啟，log 擷取執行中","1. 從 VIP Benefit 頁開啟點數購買頁
+2. 從 VIP Benefit 頁開啟 AI Edit Agent","「Monetize_Credit_Appear」 from = vip_benefit_page，不能是 mine_tab
+「AIEditAgent_Entry_Appear」 from = vip_benefit_page",P2,"R-112, R-184",,新增,新表格
+TC-160,其他提示與彈出視窗,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中","1. 觸發評分彈出視窗
+2. 選 4 顆星並送出
+3. 在後續提問中輸入文字回答","「RatingDialog_Appear」送出 1 次
+「RatingDialog_Tap」 star = 4
+「RatingDialog_ResponseFeedback」 response_details = 送出的文字",P1,"R-131, R-132, R-133",Q-12,新增,新表格
+TC-161,其他提示與彈出視窗,"1. 免費使用者
+2. Trick or Treat 活動進行中","1. 從某個功能觸發遊戲
+2. 逐一點每個按鈕（略過、關閉、收集 spook、查看收藏、今天不再顯示）","「TrickOrTreat_Result」帶有 feature、result = trick / treat、trick_style、bonus_pack
+「TrickOrTreat_Tap」 button = 所點的每個按鈕",P1,"R-129, R-130",這是萬聖節活動：活動沒開時無法進到，需請 RD 提供切換開關。,新增,新表格
+TC-162,其他提示與彈出視窗,"1. 已登出的免費使用者
+2. 「Test server」已開啟，log 擷取執行中",從 Settings › 「User Sign in」登入,「Account_SignIn_success」 from = setting,P2,R-115,Q-3。由使用者自己登入（agent 不能登入）。from = launcher_reinstall 需要在已登入狀態下重新安裝 App，無法測到。,新增,新表格
+TC-163,其他提示與彈出視窗,"1. 免費使用者（「Set to subscriber」關閉）
+2. 「Test server」已開啟，log 擷取執行中",重新啟動 App,App 送出但表格沒有列的事件，要整理給 PM（例如「Firebase_RemoteConfig_Fetch」 force = false）,P3,R-003,Q-13。僅供參考，不算失敗。,新增,新表格
