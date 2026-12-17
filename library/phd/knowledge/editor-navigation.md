@@ -70,34 +70,34 @@ comparison opens the page again after the switch.
 
 ## KP-156 「Remove AIGC Watermark」 is on after install and free to toggle
 - kind: fact · platform: android · use: analysis, run · tags: settings, watermark, aigc, free, paywall
-- source: event-tracking run 2026-12-14-r1 R1-d O-12, R1-g (S23; inbox I-041) · verified: 20.19.5 (2026-12-15)
+- source: event-tracking run 2026-12-14-r1 R1-d O-12, R1-g (S23; inbox I-044) · verified: 20.19.5 (2026-12-15)
 
 A fresh install (or `pm clear`) has Settings › 「Remove AIGC Watermark」 on; a Free user turns it off and on with no
 paywall. The only Settings paywall found is Image Quality › Ultra HD / Maximum (「Use Ultra HD」).
 
 ## KP-165 The photo video editor without credits
 - kind: howto · platform: android · use: run · tags: video-editor, artwork, navigation
-- source: event-tracking run 2026-12-14-r1 R1-c TC-111 (S23, Free; inbox I-026) · verified: 20.19.5 (2026-12-14)
+- source: event-tracking run 2026-12-14-r1 R1-c TC-111 (S23, Free; inbox I-029) · verified: 20.19.5 (2026-12-14)
 
 A Free user with no credits reaches the photo video editor from My AI Artwork › Recent › Video › an AI video result ›
 Save & Share › Add Text / Add Sticker / Add Music (entry from = Artwork). Needs one AI video made earlier.
 
 ## KP-166 The photo picker's Stock tab has Getty / iStock and Pexels
 - kind: fact · platform: android · use: analysis, run · tags: picker, stock, premium, collage, batch-editing
-- source: event-tracking run 2026-12-14-r1 R1-c TC-102, TC-112 (S23; inbox I-027) · verified: 20.19.5 (2026-12-14)
+- source: event-tracking run 2026-12-14-r1 R1-c TC-102, TC-112 (S23; inbox I-030) · verified: 20.19.5 (2026-12-14)
 
 In the Collage and Batch Editing picker, Stock has two sources: Getty / iStock (every photo crowned, Premium) and
 Pexels (free).
 
 ## KP-167 ID Photo is opened from the Home 「ID Photo」 card
 - kind: howto · platform: android · use: run · tags: id-photo, navigation, home
-- source: event-tracking run 2026-12-14-r1 R1-c TC-112 (S23; inbox I-027) · verified: 20.19.5 (2026-12-14)
+- source: event-tracking run 2026-12-14-r1 R1-c TC-112 (S23; inbox I-030) · verified: 20.19.5 (2026-12-14)
 
 Home 「ID Photo」 card (Trendy) opens the camera; its photo-picker button picks an existing photo.
 
 ## KP-170 Android 20.19.5 has no Image Fusion, Face Swap or AI Sketch entry
 - kind: fact · platform: android · use: analysis, run · tags: navigation, launcher, ai-photos, ai-art, headshot, ai-scene
-- source: event-tracking run 2026-12-14-r1 R1-b, R1-f O-21, O-22 (S23, Test server; inbox I-025, I-037) · verified: 20.19.5 (2026-12-15)
+- source: event-tracking run 2026-12-14-r1 R1-b, R1-f O-21, O-22 (S23, Test server; inbox I-028, I-040) · verified: 20.19.5 (2026-12-15)
 
 No Image Fusion, Face Swap or AI Sketch / Cartoon / Anime entry on the Launcher or in AI Photos; anime and cartoon
 looks are AI Art styles (feature artistic_avatar). AI Headshot has one Generate and no pack choice. AI Scene in AI
@@ -105,7 +105,7 @@ Photos opens the same room as the Edit room's AI Scene and generates on tapping 
 
 ## KP-173 The Android rating dialog has two buttons and no stars
 - kind: fact · platform: android · use: analysis, run, ebug · tags: rating, dialog, save
-- source: event-tracking run 2026-12-14-r1 R1-b O-4, R1-g (S23, Free; inbox I-039) · verified: 20.19.5 (2026-12-15)
+- source: event-tracking run 2026-12-14-r1 R1-b O-4, R1-g (S23, Free; inbox I-042) · verified: 20.19.5 (2026-12-15)
 
 「Rate Us」 / 「Your photo looks perfect! Enjoying PhotoDirector?」 with 「Not Now」 and 「Totally!」: no star picker and
 no feedback box. 「Totally!」 opens the app's Google Play page. It appeared by itself on the Save & Share page after

@@ -20,7 +20,7 @@
 ## Notes
 
 - No [PHD-A] tracking line was logged on the first launch after the clear (Production, debug off): first-launch
-  events cannot be read this way (inbox I-016).
+  events cannot be read this way (inbox I-019).
 - Before the clear (11:00, earlier use) the app sent `OpenIntro_UpgradeVideo_Appear` (sheet spells
   `OpenIntro_upgradevideo_Appear`) and `feature=updateintro_new_user` (sheet `update_intro_new_user`).
 - UMA and Mixpanel matched record for record.

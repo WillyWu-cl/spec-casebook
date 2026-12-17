@@ -67,7 +67,7 @@ second). A Free user gets 3 Edit Agent chats in all; 「Set to subscriber」 lif
 
 ## KP-161 Credit costs seen on Android 20.19.5
 - kind: fact · platform: android · use: analysis, run · tags: credits, price, removal, ai-enhance
-- source: KP-149's sources (swipe-collage run 2026-12-02-r2-pixel8a); event-tracking run 2026-12-14-r1 R1-b, R1-d, R1-e, R1-f O-22 (S23, Test server; inbox I-025, I-030, I-032, I-035); supersedes KP-149 · verified: 20.19.5 (2026-12-15)
+- source: KP-149's sources (swipe-collage run 2026-12-02-r2-pixel8a); event-tracking run 2026-12-14-r1 R1-b, R1-d, R1-e, R1-f O-22 (S23, Test server; inbox I-028, I-033, I-035, I-038); supersedes KP-149 · verified: 20.19.5 (2026-12-15)
 
 AI Scene 1; AI Art, AI Expand, Hair Volume, AI Glow Up 2; AI Hairstyle, AI Hair Color, AI Replace, AI Group Shot
 image, Advanced Enhance 6; AI Creative Studio template 6–8; AI Exposure, AI Headshot 8; AI Background 9; Image to
@@ -76,7 +76,7 @@ Premium (ObjectRemovalV2); nothing for Standard Enhance or a Removal with PRO (G
 
 ## KP-162 AI Edit Agent chats and costs on Android
 - kind: fact · platform: android · use: analysis, run · tags: credits, price, agent, chats, premium
-- source: KP-150's sources (tr-verify run 2026-11-25, inbox I-013); event-tracking run 2026-12-14-r1 R1-c O-7, R1-e, R1-f, R1-g (S23; inbox I-031, I-038, I-042); supersedes KP-150 · verified: 20.19.5 (2026-12-15)
+- source: KP-150's sources (tr-verify run 2026-11-25, inbox I-013); event-tracking run 2026-12-14-r1 R1-c O-7, R1-e, R1-f, R1-g (S23; inbox I-034, I-041, I-045); supersedes KP-150 · verified: 20.19.5 (2026-12-15)
 
 A Free user has 3 Edit Agent chats in all; once used, Send opens the limit dialog whatever the credit balance. A
 Premium user's text-only requests cost nothing, up to a daily limit (30 on the Test server 2026-12-14; KP-021: do not
@@ -85,7 +85,7 @@ assert a number), then 「Today's AI Chats Are Used Up」. An image request char
 
 ## KP-163 Cutting the network after Generate does not cancel an AI job
 - kind: fact · platform: android · use: analysis, run · tags: credits, network, refund, generate
-- source: event-tracking run 2026-12-14-r1 R1-b O-6 (S23, AI Creative Studio; inbox I-023) · verified: 20.19.5 (2026-12-14)
+- source: event-tracking run 2026-12-14-r1 R1-b O-6 (S23, AI Creative Studio; inbox I-026) · verified: 20.19.5 (2026-12-14)
 
 Airplane mode on before Generate: 「Network Error」, no charge, no job. On once the request is sent: still charged,
 the server finishes the job, and the result reaches My AI Artwork when the network is back; no failure, no refund.
@@ -93,7 +93,7 @@ Seen on AI Creative Studio only; a forced failure needs another way.
 
 ## KP-164 Credit-center tasks pay when the share sheet opens; the daily bonus is claimed only there
 - kind: fact · platform: android · use: analysis, run, ebug · tags: credits, task-center, daily-bonus, share
-- source: event-tracking run 2026-12-14-r1 R1-d O-11 (S23, Test server, Free; inbox I-029) · verified: 20.19.5 (2026-12-14)
+- source: event-tracking run 2026-12-14-r1 R1-d O-11 (S23, Test server, Free; inbox I-032) · verified: 20.19.5 (2026-12-14)
 
 The credit center is Mine › gift icon (TaskCenterActivity). 「Share Artwork」 +1 and 「Invite Friends」 +2 are paid as
 soon as the Android share sheet opens, even when it is cancelled; YouTube +2 and Instagram +2 pay after the app is
@@ -101,14 +101,14 @@ visited. The daily bonus (3 credits, valid 1 day) is claimed only there; Mine an
 
 ## KP-171 A test subscription's bonus credits do not arrive at once
 - kind: quirk · platform: android · use: run · tags: subscription, credits, premium, license-tester, mine
-- source: event-tracking run 2026-12-14-r1 R1-f O-19 (S23, Google Play test account; inbox I-038) · verified: 20.19.5 (2026-12-15)
+- source: event-tracking run 2026-12-14-r1 R1-f O-19 (S23, Google Play test account; inbox I-041) · verified: 20.19.5 (2026-12-15)
 
 Right after the test Annual Subscription (sku annual_subscription_20261106_100credits) Mine shows 「Hello VIP!」 but the
 balance is unchanged (2): the offer's bonus credits were not credited at once. Do not plan credits on them.
 
 ## KP-172 「Get Credit Refilled!」 shows only when the balance is below the cost
 - kind: fact · platform: android · use: run · tags: credits, iap, hair-color, dialog
-- source: event-tracking run 2026-12-14-r1 R1-f O-17, O-19 (S23, Free; inbox I-036) · verified: 20.19.5 (2026-12-15)
+- source: event-tracking run 2026-12-14-r1 R1-f O-17, O-19 (S23, Free; inbox I-039) · verified: 20.19.5 (2026-12-15)
 
 AI Hair Color's Generate with a balance below its cost (6) opens 「Get Credit Refilled!」 (「Get 10 for NT$100」, sku
 phd_10_credit_freeuser) or the 「Upgrade for 1200 free credits」 path; with enough credits Generate just generates.
@@ -116,7 +116,7 @@ Spend the balance down to reach them.
 
 ## KP-174 Signing in brings the account's own credit balance
 - kind: fact · platform: android · use: run · tags: credits, sign-in, account
-- source: event-tracking run 2026-12-14-r1 R1-g TC-162 (S23, Test server, 2026-12-15 10:39; inbox I-043) · verified: 20.19.5 (2026-12-15)
+- source: event-tracking run 2026-12-14-r1 R1-g TC-162 (S23, Test server, 2026-12-15 10:39; inbox I-046) · verified: 20.19.5 (2026-12-15)
 
 After Settings › User Sign in the balance is the account's (1740 on the Test server), not the device's anonymous one
 (2): a signed-in phone no longer has a low balance. Plan low-credit rows before a sign-in.

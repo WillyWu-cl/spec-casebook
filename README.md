@@ -454,6 +454,7 @@ of the repo.
 | Answer open questions | "Q-12: use the newer one" (answers become ledger entries and row changes) |
 | Run a table | "Run the AI Mini Drama Android table on the phone, phase by phase" |
 | Continue a run | "Continue the run" (resumes from the last checkpoint) |
+| Compare completed runs | "Compare the original and new test processes for managers" ([report format](.claude/skills/spec-agent-v2/references/run-comparison.md)) |
 | Recheck the open questions | "Do a run to check the open questions for …" (only the rows of the questions a run left not reached) |
 | Draft and file eBugs | "Draft the eBugs for P23", then sign off on the review page and "file them" |
 | Verify bugs and write a QR | `/qa-report <TR>` |
@@ -501,7 +502,8 @@ Before any work on a feature, the agent reads its product's profile (`node scrip
 - The draft's `phases.json` splits the table into phases and segments and tags what cases need (`video`, `purchase`,
   `new-account`, …). Needs the run can't meet are recorded Blocked up front.
 - **Each segment runs in a clean agent context.** The chat you talk to only orchestrates and doesn't ask between
-  segments. A background `run-watchdog.ts` wakes it when a segment finishes or stalls, so it never polls.
+  segments. Each segment's agent reads one brief (`segment-brief.ts`): the run rules, the product's rules and the
+  knowledge its rows need, cut from the files, instead of reading them all again. A background `run-watchdog.ts` wakes it when a segment finishes or stalls, so it never polls.
 - A run starts the pages server; the **Progress** tab shows every case, checkpoint, time and token use as it goes.
 - Rows that leave a state the UI can't undo (「Don't show again」) run after every row that needs the old state.
 - After every segment, app logs are pulled and cut per case (`log-slice.ts`), and every failure's credit charge and
@@ -509,7 +511,11 @@ Before any work on a feature, the agent reads its product's profile (`node scrip
 - Every press is logged with the element it hit and a small screenshot (`taps.jsonl`; Android also
   `actions.jsonl`, the source of AT locators). `device.ts <run dir> case TC-…` names the case running and arms the
   design captures.
-- Everything stays in the run's folder: `results.csv`, `run-state.md`, `observations.md`, `report.md`, screenshots,
+- A run is finished when `node scripts/run-log.ts <run dir> finish` passes: every case recorded, the run plan's
+  Status and Segments table complete, `report.md` with its generated tables (`report-tables --write`), every Open
+  question and observation with an outcome, AI usage in a ledger (`tokens.jsonl` for Claude, `tokens-codex.jsonl` for
+  Codex), every wrap-up step recorded in `wrapup.json` (a step that could not be done says why).
+- Everything stays in the run's folder: `results.csv`, `run-state.md`, `observations.md`, `report.md`, `wrapup.json`, screenshots,
   logs and ledger reads. Only the newest run keeps its media on disk; older runs' media goes to the Trash.
 - **Rechecking open questions.** A question a run left *not reached* (`question-status.json`) can be rechecked on
   its own: a small run folder with only the rows that observe it, the blocking step tried first (its gate), then each
@@ -534,8 +540,12 @@ before the IF3 form is filled and saved once.
 ### Converting a table to AT
 
 The `at-conversion` skill (`scripts/at.ts`, `--platform android|ios`) turns a finished table into automated tests in
-the shape of that product's AT repo on that platform: Android (Page Object + chained test classes) and iOS (the
-recorder suite: one flat test per checklist section) each have their own references, and each feature is written
+the shape of that product's AT repo on that platform. Four shapes have references: Page Object + chained test
+classes on Android (PowerDirector) and on iOS (PowerDirector, `AT_PDRi`), the scenario suite on Android
+(PhotoDirector, `qadm-phd-android`: one method per check) and the recorder suite on iOS (PhotoDirector: one flat
+test per checklist section). `at.ts` writes, checks and exports the code for all four (`scripts/lib/at-convert.ts`,
+`scripts/lib/at-shapes.ts`); a scenario suite's first skeleton needs the AT checkout, since its head is copied from
+a sibling file. Each feature is written
 against its own slice of the product's AT reference (`scripts/at-reference.ts`, read from the team's AT repo into
 `library/<product>/profile/at/<platform>/`). You pick P1, P2, P3 or a mix; failed cases are always included. The
 output is a checklist in the team's sheet format (one sheet per feature, Step / Expected Result / Note) wired along
@@ -599,8 +609,9 @@ second start just prints the running server's address.
   the versions under way and for AT, with readers' comments; it opens on the next GM), **Agentic runs** (tested by the
   agent, waiting for AT conversion), **Regression (AT)** (converted, with their Jenkins results), **Crashes &
   known bugs** (crash rates an agent read from iDelphiva, and the eBug report as the team's weekly report counts it,
-  snapshotted every Monday at 08:00) and **Released versions** (per version: escaped bugs, customer tickets,
-  hotfixes, DRE, crashes after launch and KPI lights). Each product and
+  snapshotted every Monday at 08:00) and **Released versions** (per version: what escaped and where it came from, the critical
+  ones from customers and whether a hotfix or a later version fixed them, hotfixes, DRE, crashes after launch and
+  KPI lights). Each product and
   platform is its own: no versions, results or answers are taken from another platform.
 - Features are grouped by the **app version** the Kanban roadmap puts them in, newest first, then 「Not tested yet」.
   Only the next GM is open; the Version menu adds the next GMs. The roadmap is re-read every few hours, or now with
@@ -627,6 +638,38 @@ dropdown opens on hover.
 
 **Sharing on the network.** With `--lan`, other computers enter a passcode once (printed at start, or set it with
 `--passcode <code>` to keep people signed in across restarts). It keeps the network out, but pages aren't encrypted.
+
+**The hub: one computer that holds everyone's files and hosts the pages.** Each working computer sends its files
+straight to the hub with rsync over SSH, so the hub's Dashboard is the complete one; git is not what carries them.
+
+- **Sending** (any computer): `node scripts/hub.ts push [<product>[/<feature>]] [--dry-run]` sends this checkout's
+  `library/` and `at/`: cases, results, run screenshots, logs, design boards and captures, committed or not. Nothing
+  is deleted on the hub, and a file that is newer there is never replaced (the push's line names it). Once per
+  computer, first: `ssh-copy-id <the account hub.json names>`.
+- **By itself**: `--light` is the small push (results, plans, cases, eBug drafts, and a 480 px copy of each run
+  screenshot): a run sends it after each recorded case, a Save and a To do save send it, and an open `pages.ts` sends
+  it every 10 minutes for a feature with a run going and every hour for everything. The full push (original
+  screenshots, logs, recordings) goes at each checkpoint and at the wrap-up. Results on the hub shows the small copy
+  until the original arrives. One push runs at a time; `node scripts/hub.ts` shows the last one. A push typed in a
+  terminal shows a moving bar on one line (files compared first, then percent, files and size sent, and the file
+  going); a push the pages or a run asks for, or one with `--quiet`, prints nothing until its result.
+- **Where the hub is**: `hub.json` at the repo root (committed): its pages' address, the SSH account and the folder
+  files go to. No passcode or key is ever committed.
+- **Becoming the hub** (that computer's own setting, never in git): `node scripts/hub.ts on` marks it, writes
+  `hub.json` (commit it) and makes the hub's folder, `~/spec-agent-v2-hub`: a clone for the code whose `library/` and
+  `at/` git leaves alone, filled first with that computer's own files. Turn on Remote Login in System Settings.
+  `node scripts/hub.ts serve` starts the hub's pages from that folder: shared on the network with one kept passcode,
+  on the address's port, following `origin/main` for its code every 5 minutes. They show and never save: review and
+  save on your own computer's pages, then push (To do comments are the exception: typed on the hub, kept there).
+  `node scripts/pages.ts --hub` starts this checkout's own pages and the hub's in one go (`hub.ts on --with-pages`:
+  every start does); `node scripts/hub.ts autostart on` starts the hub at login and keeps the computer awake.
+- **Removed and read elsewhere**: a run or eBug folder its sender removed is moved to `removed/<date>/` in the hub's
+  folder, never deleted; each computer's eBug statuses, TR details and crash and known-bug readings are folded into
+  the hub's own.
+- `node scripts/hub.ts` shows the hub, whether it answers, and on the hub which computer sent files when.
+
+Not on the hub yet: AT and Skip marks, an SSH key limited to the hub's folder, a way in from outside the office
+network, and a limit on how long the hub keeps original screenshots.
 
 **Settings and 「Rules and knowledge」.** `/settings/` holds this browser's appearance, language and name (usage is always shown as a
 share of a 6.25× Team seat; the seat is fixed). `/settings/rules/` (linked from Settings) shows what the agent is told and what it
@@ -741,6 +784,7 @@ Using `library/pdr/ai-mini-drama/` (`<p>` is a platform folder: `ios/`, `android
 | `<p>/ebugs/<date>/` | eBug drafts, review page, dedupe and filing records |
 | `<p>/design/plan.json` | Design check plan |
 | `<p>/recipes/`, `<p>/comparisons/` | Saved device command sequences; comparisons with other tools |
+| `comparisons/<date>_<topic>.json` and `.html` | Local management comparison draft and standalone report, both git-ignored. Start from [the fictional example](templates/comparison.example.json). |
 
 ## Features in this repository
 
@@ -786,7 +830,7 @@ current list.
 
 | Skill | Use |
 | --- | --- |
-| `spec-agent-v2` | Spec → reviewed table, updates, reuse; coverage passes, standing inputs, value check; on-device runs; MUI; reads Jira tickets |
+| `spec-agent-v2` | Spec → reviewed table, updates, reuse; coverage passes, standing inputs, value check; on-device runs and management comparisons; MUI; reads Jira tickets |
 | `ebug-draft-generator` | eBug drafts from failed cases |
 | `ebug-tr-filer` | Dedupe, format check, review page, filing through the IF3 API, read-back (needs `~/.ecl_token`) |
 | `qa-report` | Verify a TR's bugs on its build and file the QA Report (needs `~/.ecl_token`) |
@@ -863,11 +907,16 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | `device-android.ts <run dir> <command>` | The same on Android, plus `back`, `wifi`, `build`, `logcat`, `pull-logs` |
 | `app-setup.ts <run dir> <command>` | Build check, reinstall, first launch, developer server, log pulls |
 | `phone-settings.ts <command> <serial> …` | Android notifications, permissions and gallery contents a row needs |
-| `run-log.ts <run dir> <command>` | Results, dispositions, phases, gate, retest queue, checkpoints, time summary |
+| `run-log.ts <run dir> <command>` | Results, dispositions, phases, gate, retest queue, known failures carried forward, checkpoints, time summary; `observe` (an off-case finding with its category, later its outcome), `usage [--write]` (AI usage per segment from both ledgers; adds this computer's Codex sessions to `tokens-codex.jsonl`); at a wrap-up `wrapup` (the steps done or not), `report-tables --write` (the report's tables from the records) and `finish` (what the run still lacks) |
 | `run-watchdog.ts <run dir>` | Background watch that exits on a new checkpoint or a 20-minute stall |
+| `replay.ts <run dir>` | Replay flows for the rows that passed last time, in the last run's order (`--backtest` checks the idea on past runs) |
+| `carry-check.ts [<feature> <platform>]` | Back-test of carrying known failures forward (`run-log.ts <run dir> carry`) on past runs |
+| `segment-brief.ts <run dir> [<segment>]` | Writes the one brief a segment's agent reads (`<run dir>/briefs/`, local) |
+| `run-compare.ts <run before> [<run after>] [--segments a,d]` | AI usage, phone time and results of the same cases in two runs |
+| `comparison-page.ts <comparison.json> <report.html>` | Render the English / Traditional Chinese management report with usage, active time, cost per round and optional annual impact |
 | `log-slice.ts <run dir> <pull dir>` | Cuts a log pull into per-case excerpts |
 | `mui-strings.ts <feature> --apk <file>` | A feature's strings in every language, from the Android APK |
-| `runs-storage.ts` | Measures run folders; clears restorable copies only with `--apply` |
+| `runs-storage.ts` | Measures run folders; clears restorable copies with `--apply` (the agent does this when a run finishes) |
 | `token-usage.ts`, `usage-log.ts`, `settings.ts` | Token and plan usage for run reports (always a 6.25× Team seat); this computer's settings |
 
 **eBugs, QA Reports and AT**
@@ -886,18 +935,20 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | Script | What it does |
 | --- | --- |
 | `pages.ts [--lan] [--passcode <code>] [--port <n>] [--idle <min>]` | The Dashboard, every table's tabs, Settings and Rules and knowledge on one address |
+| `hub.ts [push [<product>[/<feature>]] \| on \| serve \| off \| address [<url>] \| pull]` | The hub: show it, send this checkout's files to it (rsync over SSH), become it, start its pages |
 | `plan-page.ts`, `results-page.ts`, `coverage-page.ts`, `design-page.ts` | Single pages, built or served alone |
 | `roadmap.ts <product\|all> fetch \| show` | Reads the Kanban roadmap into `releases.json` and each `release.json` |
 | `skip.ts [<product> <platform> "<item title>" [--note "<why>"] [--off]]` | Marks a roadmap item as skipped (no table, tested and filed by hand): listed apart on the Dashboard, left out of To do |
 | `log-check.ts parse <sheet.xlsx> --out <events.json> \| plan <events.json> --platform p \| check <events.json> <logs…> --platform p --product <product>` | Event tracking (`qa_log_check`): a tracking sheet → expectations and the sheet's own issues; what a platform has to verify; captured logs scored against the sheet, sink against sink, with coverage |
 | `crash.ts [due] \| <product> <platform> show \| template \| save <draft.json> --by <who>` | Crash rates for the Dashboard's last tab: which readings are missing or over a week old, the draft's shape, and saving what an agent read from iDelphiva (this computer only) |
 | `known-bugs.ts <product> <platform> [--cached] [--json] \| import <weekly.json>` | The product's eBug report, counted as the team's weekly eBug report is (Current, Others and each one's postponed; bugs new in the current version apart): writes this week's point and its list snapshot, prints the figures; `import <weekly.json>` takes in the team's weekly history (reading only) |
-| `quality.ts <product> <platform> [--cached] [--json] \| escapes [<version>] \| tag <BugCode> <case\|agent\|scope\|clear> …` | Quality after release per version of the roadmap (found before GM, escaped, [CS], hotfixes, DRE, shares, crash-free D+7 / D+30, KPI light), the escaped bugs, and why each was missed (kept in `library/<product>/escapes.<platform>.json`) |
-| `summary.ts due \| <product> <platform> facts \| save <draft.json> --by <agent> \| show` | The Dashboard's 「To do」 summaries: which need writing, today's facts for the agent, and saving its draft |
+| `quality.ts <product> <platform> [--cached] [--json] \| escapes [<version>] \| tag <BugCode> <case\|agent\|scope\|clear> … \| mark <BugCode> [--source …] [--fix …] [--version …]` | Quality after release per version of the roadmap (found before GM, escaped, [CS], hotfixes, DRE, shares, crash-free D+7 / D+30, KPI light), the escaped bugs, and why each was missed (kept in `library/<product>/escapes.<platform>.json`) |
+| `summary.ts due \| <product> <platform> facts \| save <draft.json> --by <agent> \| show \| owner <feature> "<Name>, <Name>"` | The Dashboard's 「To do」 summaries: which need writing, today's facts for the agent, and saving its draft |
 | `knowledge.ts <feature> [<platform>] [--for analysis\|run\|ebug\|verify\|at] …` | Merged domain knowledge, validation, inbox |
 | `page-lint.ts` | Holds pages to the shared components and HTML rules |
 | `skill-lint.ts`, `sync-skills.ts` | Keep skills product-neutral and one platform's detail in that platform's file; copy them to `.codex/skills/` |
 | `pr-check.ts` | Checks a branch before a push or PR |
+| `token-ledger.ts` | Checks every run's `tokens.jsonl` holds only its own sessions' messages (`--apply` removes the rest) |
 
 `npm run <name>` shortcuts exist for the common ones (`status`, `check`, `review`, `export`, `fingerprint`,
 `add-spec`, `new-draft`, `spec-boards`, `render-tiles`, `render-region`, `ebug-defaults`, `ebug-review`, `coverage`,
@@ -905,7 +956,7 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 
 ## What is not committed
 
-`.gitignore` keeps these on the computer that made them:
+`.gitignore` keeps these out of git, on the computer that made them (and on the hub, once `node scripts/hub.ts push` sent them there over SSH):
 
 - **Spec originals** (large PDFs, Figma exports) and rendered tiles. `spec-set.json`, extracted text and notes are
   committed.

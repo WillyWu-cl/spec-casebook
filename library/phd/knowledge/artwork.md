@@ -56,7 +56,7 @@ unconfirmed.
 
 ## KP-168 AI Replace results go straight to My AI Artwork
 - kind: fact · platform: android · use: analysis, run · tags: ai-replace, artwork, result
-- source: event-tracking run 2026-12-14-r1 R1-f O-20 (S23; inbox I-037) · verified: 20.19.5 (2026-12-15)
+- source: event-tracking run 2026-12-14-r1 R1-f O-20 (S23; inbox I-040) · verified: 20.19.5 (2026-12-15)
 
 An AI Replace generation shows no result page: it lands in My AI Artwork as 「Processing…」, so anything on a result
 page (Generate More) is unreachable; Replace More is reached from the item in My AI Artwork.

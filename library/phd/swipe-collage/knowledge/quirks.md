@@ -27,7 +27,7 @@ offered at the next entry. Run restore rows outside language launches, or enter 
 
 ## KF-007 A template slot's + sits under its frame sticker
 - kind: quirk · platform: android · use: run · tags: template, slot, frame, picker, toolbar
-- source: event-tracking run 2026-12-14-r1 R1-c, R1-e (S23; inbox I-028, I-033) · verified: 20.19.5 (2026-12-14)
+- source: event-tracking run 2026-12-14-r1 R1-c, R1-e (S23; inbox I-031, I-036) · verified: 20.19.5 (2026-12-14)
 
 In a template (Year-end Recap, 3 photos) the first tap on a slot's + selects the frame sticker on top of it; a second
 tap opens 「Select 1 to 3 photos」. A template slot's photo has Removal and AI Enhance (Premium) in its tool bar; an

@@ -35,7 +35,7 @@ the paid price before showing Free Trial. Seen on AI Hairstyle, AI Expand (Andro
 
 ## KP-160 Where a Free user meets the Premium page on Android 20.19.5
 - kind: fact · platform: android · use: analysis, run · tags: entitlement, paywall, premium, free, iap
-- source: event-tracking run 2026-12-14-r1 R1-b, R1-c, R1-d, R1-f O-9, O-22 (S23, Test server; inbox I-022, I-028, I-030, I-035) · verified: 20.19.5 (2026-12-15)
+- source: event-tracking run 2026-12-14-r1 R1-b, R1-c, R1-d, R1-f O-9, O-22 (S23, Test server; inbox I-025, I-031, I-033, I-038) · verified: 20.19.5 (2026-12-15)
 
 Paywalls open on the action, not on save. VIP-locked for Free (Premium page or 「UNLOCK TO VIP」): AI Removal's ✓
 (Remove itself runs), AI Enhance apply, AI Enhance Advanced (an 「Unlock Pro Premium」 dialog, no generation, no

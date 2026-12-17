@@ -47,6 +47,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 | Bugs, verifies and reports | Draft eBugs from a run's failures and show them on a review page | `ebug-draft-generator` | `ebugs` |
 | Bugs, verifies and reports | Dedupe, format-check and file the reviewed eBugs on a TR | `ebug-tr-filer` | `ebugs` |
 | Bugs, verifies and reports | Verify a TR's bugs on its build and file the QA Report | `qa-report` | `qr` |
+| Bugs, verifies and reports | Compare completed runs for managers in a bilingual HTML report | `spec-agent-v2` (run comparison) | `run-comparison` |
 | Design, Figma, AT and pages | Design check: does the app match the Design, screen by screen | `figma` (conformance) | `design` |
 | Design, Figma, AT and pages | Full Design Figma data (geometry, styling, text, variables, arrows) | `figma` (source) | `figma-data` |
 | Design, Figma, AT and pages | Convert a finished table to an AT checklist (team sheet format) and pytest code | `at-conversion` | `at` |
@@ -127,6 +128,12 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 - Makes: a batch folder under `<platform>/ebugs/` with drafts, the review page, and after filing the bug codes.
 - Say: "Draft the eBugs for the last run", then "file them" after the review.
 
+**Management comparison** (`spec-agent-v2`, `references/run-comparison.md`)
+- Bring: completed runs and the comparisons to make. The agent uses the Progress estimates and run evidence.
+  Supply plan fees for estimated costs and a testing budget for an annual scenario when available.
+- Output: local bilingual HTML with the conclusion, comparisons, methods and estimated impact. No phone or
+  account sign-in is needed to render a prepared draft. Sharing is a separate decision.
+
 **TR verify and QA Report** (`qa-report`)
 - Bring: the TR code; which phones to use if several are connected.
 - Access: the eCL token; the phone(s) with the TR's build (downloaded automatically).
@@ -161,7 +168,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
   <platform> --ids` (one line each), `--grep <word>`, `--check` (validates), `inbox` (what is parked).
 - Say: "What do you know about <topic> on <product>?", "Show me the knowledge page.", "Process the knowledge inbox."
 
-**AT conversion** (`at-conversion`; Android, and iOS where the product has an iOS AT repo)
+**AT conversion** (`at-conversion`; any platform where the product names its AT repo)
 - Bring: the platform and the priorities to convert (P1, P2, P3 or a mix); the team's checklist sample if the
   platform's format reference has none; for a product or platform new to AT, the AT repo's checkout (it is read
   into the product's AT reference: `scripts/at-reference.ts`).
@@ -180,7 +187,8 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
   token (`~/.ecl_token`).
 - Stays yours: connecting the connector; any notification, schedule or alert it could send.
 - Say: "Update the crash rates of <product> <platform>." The eBug report and the Released versions tab update
-  themselves every Monday at 08:00; "Say why the escaped bugs of <version> were missed." tags them.
+  themselves every Monday at 08:00; "Say why the escaped bugs of <version> were missed." tags them, and "<BugCode>
+  came from the forum and escaped <version>" adds what eCL does not show.
 
 **Starting, sharing and stopping the page servers** (`node scripts/pages.ts`)
 - **Start**: `node scripts/pages.ts` serves everything on `http://127.0.0.1:4386/` (the Dashboard; each table under
@@ -188,6 +196,16 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
   table (`pages.ts <product>/<feature> <platform> [--draft <id>] [--plan <RUN-PLAN.md>]`) it prints that table's
   address. One server is enough: a second start prints the running one's address and ends. The agent opens pages
   for you in the browser pane from this server, never as a file.
+- **The hub**: one computer holds everyone's files and hosts the pages. `node scripts/hub.ts` shows it (from
+  `hub.json`) and whether it answers; open its address and enter the passcode its owner gives you. `node
+  scripts/hub.ts push [<product>/<feature>]` sends this computer's cases, results, screenshots, logs and design
+  files there with rsync over SSH; once first, `ssh-copy-id` to the account it names. It also happens by itself:
+  the small files and small copies of the screenshots after each recorded case and, while `pages.ts` is open, every
+  10 minutes for a running feature and every hour for everything; the originals and logs at each checkpoint and
+  wrap-up. To make a computer the hub: `node scripts/hub.ts on`, turn on Remote Login, then `node scripts/pages.ts
+  --hub` (this checkout's pages and the hub's in one start) or `node scripts/hub.ts serve`; `hub.ts autostart on`
+  starts it at login. `node scripts/capabilities.ts hub` says whether this computer is ready for it. Stays yours: which computer is the hub, turning on Remote Login, starting it, adding each
+  computer's SSH key, the passcode.
 - **It looks after itself**: a table's pages start on the first visit and stop after 10 idle minutes (`--idle
   <minutes>`); a change to a script or to the library reaches open pages without a restart (only a change to
   `pages.ts` itself needs one). A second server for a test goes on its own port (`--port <n>`).
@@ -249,7 +267,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 
 **Disk and what stays local** (`scripts/runs-storage.ts`)
 - `node scripts/runs-storage.ts` measures the run folders; `logs` and `dedupe` are clean-ups that change no evidence
-  and do nothing without `--apply`, which is left to you. Run screenshots, logs, original spec files and app builds
+  that the agent applies itself when a run finishes (`--apply`). Run screenshots, logs, original spec files and app builds
   are never committed; older runs' media are moved to the Trash when a newer run finishes (you empty it).
 - Say: "How much disk do the runs use?"
 
@@ -264,7 +282,8 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 
 **Setting up this computer** (`scripts/capabilities.ts`, README › Setup)
 - `node scripts/capabilities.ts` says, per capability, Ready or what is missing and the fix (Node, npm packages,
-  Python, the eCL token, the Figma and Atlassian servers, each phone's tools, AT credentials).
+  Python, the eCL token, the Figma and Atlassian servers, each phone's tools, AT credentials, and for the hub:
+  whether one is named, whether this computer can send to it or hosts it, whether its pages answer).
   Sign-ins and tokens are yours to do; the agent walks you through each and never prints a token.
 - Say: "Is this computer ready for Android runs?"
 

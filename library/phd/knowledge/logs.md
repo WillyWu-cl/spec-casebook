@@ -14,7 +14,7 @@ UMAAgentHelper:D`) is therefore the event log for tracking rows. After `pm clear
 
 ## KP-155 After `pm clear` the [PHD-A] event lines stay off until 「Test server」 is on
 - kind: quirk · platform: android · use: run, ebug · tags: logs, analytics, uma, mixpanel, pm-clear, server
-- source: event-tracking qa_log_check run 2026-12-14-s23-r0 (S23; inbox I-016); event-tracking run 2026-12-14-r1 R1-g (S23; inbox I-041) · verified: 20.19.5 (2026-12-15)
+- source: event-tracking qa_log_check run 2026-12-14-s23-r0 (S23; inbox I-019); event-tracking run 2026-12-14-r1 R1-g (S23; inbox I-044) · verified: 20.19.5 (2026-12-15)
 
 A cleared app (Production, debug switches off) writes no 「[PHD-A][UMA]」 / 「[PHD-A][Mixpanel]」 lines (KP-140); they
 come back once 「Test server」 is on and the app relaunched (KP-137). Tag 「UMAAgentHelper」 still logs the UMA client's

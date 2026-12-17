@@ -10,7 +10,7 @@ a new row that needs a new state adds it here in the same draft.
 - PhotoDirector for Android 20.19.5 (90201950), as installed 2026-12-10. No TR named.
 - Server: 「Test server」 ON in the debug dialog (Launcher gear › About › tap below 「‹」 repeatedly), with 「Support
   ScreenShot for free user」 ON; the Launcher shows 「Test Server」. After a `pm clear` the app is back on Production
-  and logs no tracking line until the switch is on again (inbox I-016).
+  and logs no tracking line until the switch is on again (inbox I-019).
 - Tier: Free = 「Set to subscriber」 OFF, Premium = ON (KP-131, never a sign-in). Android has only Pro (REQ-002).
 - Credits: Test-server balance 202 after R0 (2026-12-14). GenAI rows spend 8–30 credits each.
 - Google account on the phone (acda test account) = the Google Play account for purchases. Purchases only in R1-f,

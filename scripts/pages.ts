@@ -27,7 +27,7 @@
 // accepted from this computer.
 import { spawn, type ChildProcess } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, statSync, watch } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, realpathSync, statSync, watch } from 'node:fs';
 import { createServer, request } from 'node:http';
 import { networkInterfaces } from 'node:os';
 import { join, relative, sep } from 'node:path';
@@ -36,7 +36,7 @@ import { filedBugs, hasDraft, listBoards, newestPlan, openDrafts } from './lib/b
 import { addComment, allSummaries, askUpdate, deleteComment, markStep } from './lib/summary.ts';
 import { trPending } from './lib/tr-info.ts';
 import { housekeeping } from './lib/housekeeping.ts';
-import { LIBRARY, PLATFORMS, PLATFORM_RE, arg, platformName, twinPlatform, assertIds, atDir, readManifest, tableDir } from './lib/library.ts';
+import { LIBRARY, ROOT, PLATFORMS, PLATFORM_RE, arg, platformName, twinPlatform, assertIds, atDir, readManifest, tableDir } from './lib/library.ts';
 import { isLocal } from './lib/local.ts';
 import { readRegression, setRegression } from './lib/regression.ts';
 import { setSkipped } from './lib/skipped.ts';
@@ -44,18 +44,32 @@ import { readRecords } from './lib/csv.ts';
 import { atBugFigures, atLink as atLinkOf, atReading, refreshAt, refreshSuites, setAtSource, type AtResult, type AtTests } from './lib/at-results.ts';
 import { className } from './lib/at-convert.ts';
 import { refreshBugs } from './lib/ebug-status.ts';
+import { linkedCodes } from './lib/closed-bugs.ts';
 import { crashView } from './lib/crash.ts';
 import { eclProduct, knownBugs, refreshKnownBugs, snapshotTargets, weekDue } from './lib/known-bugs.ts';
 import { token as eclToken } from './lib/ebug-status.ts';
-import { qualityStore, qualityView, refreshQuality, setTag } from './lib/quality.ts';
+import { markHotfixes, qualityStore, qualityView, refreshQuality, setTag } from './lib/quality.ts';
 import { markChecked, roadmapChecked, roadmapConfig, updateRoadmap } from './lib/roadmap.ts';
 import { COOKIE, attempts, hasSession, makePasscode, passcodeMatches, safeNext, sessionOf } from './lib/passcode.ts';
 import { withShared } from './lib/page-shared.ts';
 import { rulesData } from './lib/rules.ts';
 import { SEAT } from './lib/settings.ts';
+import { hubAddress, hubFolder, hubPort, hubSetting, hubSsh, isOwnAddress, kickPush, recentRuns } from './lib/hub.ts';
 
 const IDLE_MS = Number(arg('idle') ?? 10) * 60_000, MAX_LIVE = 12;
-const argv = process.argv.slice(2), lan = argv.includes('--lan');
+// The hub (user, 2026-12-11; lib/hub.ts): `--hub`, on the computer that marked itself with `hub.ts on` and from the
+// hub's own folder (`hub.ts serve` starts it so), shares on the network with the kept passcode, takes the port of the
+// committed address, follows origin/main by itself and saves nothing: it shows the files every computer sent.
+// A plain start on the same computer stays that checkout's own server, on the next port.
+// One start for both (user, 2026-12-17): `--hub` from a working checkout, or any start on a hub marked `--with-pages`,
+// keeps this checkout's own server and starts the hub's beside it (`hub.ts serve`, stopped with this one).
+const argv = process.argv.slice(2);
+const sameDir = (a: string, b: string) => { try { return realpathSync(a) === realpathSync(b); } catch { return a === b; } };
+const inHubFolder = sameDir(ROOT, hubFolder());
+const withHub = !inHubFolder && hubSetting().on && (argv.includes('--hub') || !!hubSetting().withPages);
+const hubMode = argv.includes('--hub') && inHubFolder ? hubSetting() : { on: false as const, passcode: undefined };
+if (argv.includes('--hub') && !hubSetting().on) { console.error('--hub: this computer is not marked as the hub (node scripts/hub.ts on).'); process.exit(2); }
+const lan = argv.includes('--lan') || hubMode.on;
 const [cliFeature, cliPlatform] = argv.filter((a, i) => !a.startsWith('--') && !['--draft', '--plan', '--plan-draft', '--port', '--idle', '--passcode'].includes(argv[i - 1]));
 if (cliFeature) assertIds(cliFeature, cliPlatform);
 
@@ -139,7 +153,7 @@ if (!arg('port')) {
   const ports = Array.from({ length: LAST_PORT - FIRST_PORT + 1 }, (_, i) => FIRST_PORT + i);
   const seen = await Promise.all(ports.map(async p => ({ p, hub: await hubAt(p) })));
   // a server already running here takes over: it is told the run plan, and this start ends
-  const found = seen.find(x => (x.hub?.spec_agent_v2 || x.hub?.casebook) && (x.hub.lan || !lan));
+  const found = seen.find(x => (x.hub?.spec_agent_v2 || x.hub?.casebook) && (x.hub.lan || !lan) && !!x.hub.hub_computer === hubMode.on && (x.hub.root ?? ROOT) === ROOT);   // another checkout's server (the hub's folder) is not this one
   if (found) {
     if (cli && (arg('plan') || arg('plan-draft'))) await hubAt(found.p, `?${new URLSearchParams({ feature: cli.feature, platform: cli.platform, plan: arg('plan') ?? '', planDraft: arg('plan-draft') ?? '' })}`);
     console.log(`Spec Agent v2 pages are already running: http://127.0.0.1:${found.p}${cli ? `${base(cli)}/cases/` : '/'}`);
@@ -149,10 +163,14 @@ if (!arg('port')) {
   }
   // the first port nothing answers on: listening alone is not enough, macOS lets 127.0.0.1:<port> sit beside a --lan
   // server's 0.0.0.0:<port> and take this computer's requests from it
-  port = seen.find(x => !x.hub)?.p ?? port;
+  // a working checkout's server leaves the hub's port to the hub
+  port = seen.find(x => !x.hub && !(hubSetting().on && !hubMode.on && x.p === hubPort()))?.p ?? port;
+  // the hub listens where hub.json says, or the other computers' links to it break
+  const want = hubMode.on ? hubPort() ?? FIRST_PORT : port;
+  if (want !== port) { if (await hubAt(want)) console.log(`Hub: port ${want} of the committed address is taken by another program; listening on ${port} instead, so ${hubAddress()} will not reach these pages.`); else port = want; }
 }
 if (arg('passcode') && !lan) console.log('--passcode only applies with --lan: this server is for this computer alone.');
-const passcode = lan ? arg('passcode') ?? makePasscode() : null, session = passcode ? sessionOf(passcode) : '', tries = attempts();
+const passcode = lan ? arg('passcode') ?? (hubMode.on ? hubMode.passcode : undefined) ?? makePasscode() : null, session = passcode ? sessionOf(passcode) : '', tries = attempts();
 const clean = () => { const { files, bytes } = housekeeping(); if (files) console.log(`Cleared ${files} old page files (${Math.round(bytes / 1e6)} MB).`); };
 clean(); setInterval(clean, 24 * 3_600_000).unref();
 // The Kanban roadmap is read again by itself (user, 2026-12-02): every product with product.json › roadmap, when its
@@ -176,6 +194,33 @@ const roadmaps = async () => {
   } finally { roadmapBusy = false; }
 };
 setTimeout(roadmaps, 5_000).unref(); setInterval(roadmaps, 30 * 60_000).unref();
+// The hub follows origin/main (lib/hub.ts › pullOnce: fast-forward only, never a merge or a discard), every 5 minutes,
+// in its own process so a slow fetch holds no page up. Pulled files reach open pages like any other change; only a
+// new pages.ts, lib/boards.ts or lib/hub.ts needs this server started again, and the log says so.
+let pulling = false;
+const followMain = () => {
+  if (pulling) return; pulling = true;
+  const p = spawn(process.execPath, [script('hub.ts'), 'pull', '--quiet'], { stdio: ['ignore', 'pipe', 'pipe'] });
+  let out = ''; p.stdout.on('data', x => out += x); p.stderr.on('data', x => out += x);
+  p.on('close', () => {
+    pulling = false; if (out.trim()) console.log(out.trim());
+    // its own code changed: end with 75 and `hub.ts serve` starts it again (2026-12-17); started any other way, the line above says to
+    if (/the pages server itself changed/.test(out) && process.env.SPEC_AGENT_V2_HUB_SERVE) { stop(); process.exit(75); }
+    // then what the other computers removed or read (lib/hub.ts › tidy, mergeState)
+    const t = spawn(process.execPath, [script('hub.ts'), 'tidy', '--quiet'], { stdio: ['ignore', 'pipe', 'pipe'] });
+    let said = ''; t.stdout.on('data', x => said += x); t.on('close', () => { if (said.trim()) console.log(said.trim()); }); t.on('error', () => {});
+  });
+  p.on('error', e => { pulling = false; console.log(`Hub: pull not run (${e.message})`); });
+};
+if (hubMode.on) { setTimeout(followMain, 15_000).unref(); setInterval(followMain, 5 * 60_000).unref(); }
+// A working checkout sends its files to the hub while its pages are open (user, 2026-12-17; lib/hub.ts › TIERS): every
+// 10 minutes the small files of each feature with a run that recorded something since, every hour the small files of
+// everything. Each push is its own process and a second one waits its turn; with no hub named nothing is asked.
+if (!hubMode.on && !inHubFolder && hubAddress() && (hubSetting().on || hubSsh())) {
+  const sendRunning = () => { for (const f of new Set(recentRuns(ROOT, ['library/'], 10 * 60_000).map(r => r.split('/').slice(1, 3).join('/')))) kickPush({ scope: f, tier: 'light', gapMs: 5 * 60_000 }); };
+  setInterval(sendRunning, 10 * 60_000).unref();
+  setTimeout(() => kickPush({ tier: 'light', gapMs: 50 * 60_000 }), 60_000).unref(); setInterval(() => kickPush({ tier: 'light', gapMs: 50 * 60_000 }), 60 * 60_000).unref();
+}
 // The Dashboard's reload button beside the Kanban link (user, 2026-12-03): read one product's sheet now, from any
 // computer that reached the page (the sheet is read without a sign-in); a second click joins the read under way.
 const roadmapReading = new Map<string, Promise<unknown>>();
@@ -476,7 +521,9 @@ async function refreshEbugs(req: import('node:http').IncomingMessage, res: impor
   let raw = ''; for await (const c of req) { raw += c; if (raw.length > 20_000) break; }
   try {
     const tables: [string, string][] = (JSON.parse(raw).tables ?? []).slice(0, 60);
-    const codes = tables.flatMap(([f, p]) => { assertIds(f, p); return filedBugs(f, p).map(b => b.code); });
+    // the eBugs the tables filed, and the existing tickets their failed cases are linked to: a case's Fail is counted by
+    // what eCL says about its eBugs (lib/closed-bugs.ts), so both are read
+    const codes = tables.flatMap(([f, p]) => { assertIds(f, p); return [...filedBugs(f, p).map(b => b.code), ...linkedCodes(f, p)]; });
     // one read per group at a time: a second request for the same tables joins the one under way
     const key = JSON.stringify(tables.map(([f, p]) => [f, p]).sort());
     let run = refreshing.get(key);
@@ -490,7 +537,7 @@ async function refreshEbugs(req: import('node:http').IncomingMessage, res: impor
 // read from iDelphiva and saved (lib/crash.ts) and the product's open eBugs read from eCL (lib/known-bugs.ts), for
 // one product and platform. Fetched when the tab is opened, not with every view of the Dashboard (a product's known
 // bugs are a few hundred rows).
-const liveData = (product: string, platform: string, week = '') => ({ product, platform, crash: crashView(product, platform), ecl_product: eclProduct(product, platform), known: knownBugs(product, platform, week) });
+const liveData = (product: string, platform: string, week = '') => ({ product, platform, crash: markHotfixes(product, platform, crashView(product, platform)), ecl_product: eclProduct(product, platform), known: knownBugs(product, platform, week) });
 // The Dashboard's 「Released versions」 tab (user, 2026-12-11; lib/quality.ts): the versions' bugs before and after
 // their GM, the KPI lights and the open-bug trend, from every bug of the product read from eCL; read again with the
 // Monday snapshot, and once when the tab is first opened with nothing read. Why an escaped bug was missed is set
@@ -498,11 +545,13 @@ const liveData = (product: string, platform: string, week = '') => ({ product, p
 const qualityData = (product: string, platform: string) => qualityView(product, platform);
 async function escapeTag(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
   const json = (status: number, body: unknown) => sendText(req, res, status, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(body));
-  if (!isLocal(req.socket.remoteAddress)) { json(403, { error: 'Only this computer can say why a bug was missed.' }); return; }
+  if (!isLocal(req.socket.remoteAddress)) { json(403, { error: 'Only this computer can change what is said about an escaped bug.' }); return; }
   let raw = ''; for await (const c of req) { raw += c; if (raw.length > 4096) break; }
   try {
     const b = JSON.parse(raw), product = String(b.product ?? ''), platform = String(b.platform ?? '');
-    setTag(product, platform, String(b.code ?? ''), { reason: String(b.reason ?? ''), table: String(b.table ?? ''), by: 'Dashboard' });
+    // only the fields the page sent change (why it was missed and its table, its source, where its fix went, the version it escaped)
+    const given = (k: string) => b[k] == null ? undefined : String(b[k]);
+    setTag(product, platform, String(b.code ?? '').trim(), { reason: given('reason'), table: given('table'), source: given('source'), fix: given('fix'), version: given('version'), by: 'Dashboard' });
     json(200, qualityData(product, platform));
   } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
 }
@@ -621,7 +670,7 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
       assertIds(feature, platform); plans.set(`${feature}|${platform}`, { md: q.get('plan') || undefined, draft: q.get('planDraft') || undefined });
       const c = children.get(`plan|${feature}|${platform}|`); if (c) stopChild(c);
     }
-    res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ spec_agent_v2: true, lan, live: live().map(c => c.key), ...(passcode && isLocal(req.socket.remoteAddress) ? { passcode } : {}) })); return;
+    res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ spec_agent_v2: true, lan, hub_computer: hubMode.on, ...(isLocal(req.socket.remoteAddress) ? { root: ROOT } : {}), live: live().map(c => c.key), ...(passcode && isLocal(req.socket.remoteAddress) ? { passcode } : {}) })); return;
   }
   if (url === '/settings' || url === '/settings/') { if (url === '/settings') { res.writeHead(301, { location: '/settings/' }); res.end(); return; } sendText(req, res, 200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, settingsPage(isLocal(req.socket.remoteAddress))); return; }
   if (url === '/settings/rules' || url === '/settings/rules/') { if (url === '/settings/rules') { res.writeHead(301, { location: '/settings/rules/' }); res.end(); return; } sendText(req, res, 200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, rulesPage()); return; }
@@ -664,6 +713,9 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
     return;
   }
   // the child sees every request as local, so the Save rule is enforced here
+  if (req.method !== 'GET' && hubMode.on) {
+    res.writeHead(403, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'The hub shows the files every computer sent and saves nothing. Save on your own computer\'s pages (node scripts/pages.ts), then send: node scripts/hub.ts push.' })); return;
+  }
   if (req.method !== 'GET' && !isLocal(req.socket.remoteAddress)) {
     res.writeHead(403, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'Save works only on the computer running scripts/pages.ts.' })); return;
   }
@@ -718,7 +770,15 @@ server.on('listening', () => {
   if (cli) console.log(`  ${cli.feature} / ${cli.platform}: http://127.0.0.1:${port}${base(cli)}/cases/`);
   if (!lan) return;
   for (const l of lanLines(port)) console.log(l);
-  console.log(`  Passcode for other computers: ${passcode}${arg('passcode') ? '' : '   (new at each start; --passcode <code> keeps one)'}`);
+  if (hubMode.on) console.log(`  Hub: this computer hosts the pages for everyone${hubAddress() ? ` at ${hubAddress()}` : ''}${isOwnAddress(hubAddress()) && hubPort() === port ? '' : '   (hub.json does not name this address: node scripts/hub.ts)'}; it follows origin/main every 5 minutes.`);
+  console.log(`  Passcode for other computers: ${passcode}${arg('passcode') ? '' : hubMode.on ? '   (kept with this computer\'s hub setting)' : '   (new at each start; --passcode <code> keeps one)'}`);
   console.log('  This computer needs no passcode. The pages travel unencrypted on the network. Review Save is accepted from this computer only.');
 });
 server.listen(port, host);
+// the hub's own pages beside this checkout's (withHub above): its lines follow in this terminal, and it stops with this server
+if (withHub) {
+  const h = spawn(process.execPath, [script('hub.ts'), 'serve'], { stdio: 'inherit' });
+  process.on('exit', () => { try { h.kill('SIGTERM'); } catch {} });
+  h.on('exit', code => { if (code) console.log(`Hub: its pages stopped (code ${code}); this checkout's pages go on. Start them again: node scripts/hub.ts serve`); });
+  h.on('error', e => console.log(`Hub: its pages were not started (${e.message}).`));
+}

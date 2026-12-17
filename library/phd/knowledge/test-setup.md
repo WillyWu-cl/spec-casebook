@@ -66,7 +66,7 @@ stays one unexplained occurrence (different signing key or server, not known).
 
 ## KP-137 After `pm clear`, turn 「Test server」 on again
 - kind: howto · platform: android · use: run, ebug · tags: setup, server, pm-clear
-- source: user, swipe-collage eBug review R1 2026-11-12 (F-46; inbox I-005, was swipe-collage KF-002); creative-reel run 2026-11-17-r1 O-3, O-13; tr-verify run 2026-11-25-tr261124-0075-verify segment E (S23; inbox I-012); swipe-collage run 2026-12-02-r2-pixel8a R2-g (Pixel 8a, two clears); event-tracking qa_log_check run 2026-12-14-s23-r0 (S23; inbox I-016) · verified: 20.19.5 (2026-12-14)
+- source: user, swipe-collage eBug review R1 2026-11-12 (F-46; inbox I-005, was swipe-collage KF-002); creative-reel run 2026-11-17-r1 O-3, O-13; tr-verify run 2026-11-25-tr261124-0075-verify segment E (S23; inbox I-012); swipe-collage run 2026-12-02-r2-pixel8a R2-g (Pixel 8a, two clears); event-tracking qa_log_check run 2026-12-14-s23-r0 (S23; inbox I-019) · verified: 20.19.5 (2026-12-14)
 
 `pm clear` puts the app back on Production with the debug switches reset. Before going on, open the debug dialog
 (KP-131), turn 「Test server」 on (and 「Set to subscriber」 as the plan needs), OK, relaunch; the Launcher then shows
@@ -190,7 +190,7 @@ canvas is dropped with no Discard dialog and no restore. When a page must surviv
 
 ## KP-157 Google Play's purchase sheet ignores UiAutomator2 clicks
 - kind: quirk · platform: android · use: run · tags: iap, purchase, billing, appium, uiautomator, tools
-- source: event-tracking run 2026-12-14-r1 R1-f O-18 (S23, 2026-12-15; inbox I-036) · verified: 20.19.5 (2026-12-15)
+- source: event-tracking run 2026-12-14-r1 R1-f O-18 (S23, 2026-12-15; inbox I-039) · verified: 20.19.5 (2026-12-15)
 
 A UiAutomator2 element click on the Play sheet's buy / subscribe button (「1-tap buy」) reports success and changes
 nothing; one `adb shell input tap` on the button buys. Play's follow-up offers after a purchase (「50 Credits (50%
@@ -198,7 +198,7 @@ off)」…) are declined with 「Not now」. Check the item and price on the she
 
 ## KP-158 The UGC preview page's playing video hangs UiAutomator
 - kind: quirk · platform: android · use: run · tags: ugc, discover, appium, uiautomator, tools
-- source: event-tracking run 2026-12-14-r1 R1-a (S23; inbox I-019) · verified: 20.19.5 (2026-12-14)
+- source: event-tracking run 2026-12-14-r1 R1-a (S23; inbox I-022) · verified: 20.19.5 (2026-12-14)
 
 On a Discover (UGC) item's preview page the looping video keeps UiAutomator from going idle: page dumps (`lbl`,
 `texts`) time out. Press its buttons by `adb shell input tap` (S23: 「Use This Template」 about 540,2098; the
@@ -206,7 +206,7 @@ creator link is the icon right of the blue check) and read the screen by `exec-o
 
 ## KP-159 「Force show UGC tab」 adds the Discover tab
 - kind: howto · platform: android · use: run · tags: setup, debug, ugc, discover
-- source: event-tracking run 2026-12-14-r1 R1-a (S23; inbox I-020) · verified: 20.19.5 (2026-12-14)
+- source: event-tracking run 2026-12-14-r1 R1-a (S23; inbox I-023) · verified: 20.19.5 (2026-12-14)
 
 The debug dialog's switch 「Force show UGC tab」 (KP-131) adds the Discover tab, with tabs All, GPT Trends, Animate,
 Pets, Photo Ideas, Avatars, Dress Up; its items open AI Creative Studio, AI Try-On, Character Motion Swap or Image to
