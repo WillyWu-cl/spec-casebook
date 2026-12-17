@@ -1,7 +1,7 @@
 {
   "product": "pdr",
   "platform": "ios",
-  "written_at": "2026-12-17T06:52:01.148Z",
+  "written_at": "2026-12-17T09:23:43.717Z",
   "by": "Claude",
   "fingerprint": "300a40bb9dba1642",
   "facts": {
@@ -382,8 +382,8 @@
       {
         "version": "16.9.0",
         "status": {
-          "en": "GM is on 12-18. Christmas & New Year Sales (211 cases) has no result on iOS: the table was approved on 12-04 while the iOS test build was not ready, no run has been recorded since, six PM questions are open (four are iOS-only) and no tester is named. AIGC Watermark has a result for all 306 cases, but from the 16.8.6 build of 12-09; the 16.9.0 build of 12-14 no longer shows the 「Remove AIGC Watermark」 switch or puts the AI label on saved files, so this version ships the Content Credentials only. Eight of its failures are not filed yet, two filed bugs (moderate) are with RD, and most of its 35 blocked cases need things the build or the phone lacks (models and entries not offered, Instagram not signed in). AI Mini Drama last had a full run on 10-22: 48 cases are blocked because video generation fails on the server every time, 72 cases have no result, 35 eBugs are open and 10 of them have a ",
-          "zh": "GM 在 12-18。Christmas & New Year Sales（211 個案例）在 iOS 上沒有任何結果：表格在 12-04 核准時 iOS 測試 build 還沒準備好，之後也沒有執行紀錄；有 6 個 PM 待答問題（其中 4 個只跟 iOS 有關），也還沒有指定測試負責人。AIGC Watermark 的 306 個案例都有結果，但來自 12-09 的 16.8.6 build；12-14 的 16.9.0 build 已不再顯示「Remove AIGC Watermark」開關，存檔也不再加上 AI 標籤，所以這一版只出 Content Credentials。它還有 8 個失敗沒有開單，2 張已開的 eBug（中等嚴重度）在 RD 手上，35 個受阻案例多半是 build 或手機缺少條件（沒有提供的模型與入口、Instagram 未登入）。AI Mini Drama 上次完整執行是 10-22：48 個案例因為伺服器端影片生成每次都失敗而受阻，72 個案例沒有結果，35 張 eBug 未結，其中 10 張已有修正、等 QA 驗證；MUI 案例與設計比對都還沒開始。iOS 路線圖在 16.9.0 沒有列 AI Mini Drama 項目，所以只把它嚴重的未結 bug 算作擋 GM。16.9.0 另有 5 個路線圖項目沒有表格。"
+          "en": "GM is on 12-18. Christmas & New Year Sales (211 cases) has no result on iOS: the table was approved on 12-04 while the iOS test build was not ready, no run has been recorded since, six PM questions are open (four are iOS-only) and no tester is named. AIGC Watermark has a result for all 306 cases, but from the 16.8.6 build of 12-09; the 16.9.0 builds no longer show the 「Remove AIGC Watermark」 switch or put the AI label on saved files, so this version ships the Content Credentials only. On 16.9.0 builds, the fix that hides the switch was verified on 12-15 and the fix that stops Image to Video results going to Photos without Save on 12-16; eight failures are still not filed, and most of its 35 blocked cases need things the build or the phone lacks. AI Mini Drama last had a full run on 10-22: 48 cases are blocked because video generation fails on the server every time, 72 cases have no resul",
+          "zh": "GM 在 12-18。Christmas & New Year Sales（211 個案例）在 iOS 上沒有任何結果：表格在 12-04 核准時 iOS 測試 build 還沒準備好，之後也沒有執行紀錄；有 6 個 PM 待答問題（其中 4 個只跟 iOS 有關），也還沒有指定測試負責人。AIGC Watermark 的 306 個案例都有結果，但來自 12-09 的 16.8.6 build；16.9.0 的 build 已不再顯示「Remove AIGC Watermark」開關，存檔也不再加上 AI 標籤，所以這一版只出 Content Credentials。在 16.9.0 build 上，隱藏開關的修正已於 12-15 驗證通過，Image to Video 結果未按 Save 就寫入相簿的修正也於 12-16 驗證通過；另有 8 個失敗還沒開單，35 個受阻案例多半是 build 或手機缺少條件。AI Mini Drama 上次完整執行是 10-22：48 個案例因為伺服器端影片生成每次都失敗而受阻，72 個案例沒有結果，10 個修正等待 QA 驗證；MUI 測試與設計比對都還沒開始。iOS 路線圖在 16.9.0 沒有列 AI Mini Drama 項目，所以只把它嚴重的未結 bug 算作擋 GM。16.9.0 另有 5 個路線圖項目沒有表格。"
         },
         "next": [
           {

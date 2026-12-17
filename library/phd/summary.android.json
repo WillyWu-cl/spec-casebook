@@ -1,9 +1,9 @@
 {
   "product": "phd",
   "platform": "android",
-  "written_at": "2026-12-17T07:32:50.180Z",
+  "written_at": "2026-12-17T09:25:18.562Z",
   "by": "Claude",
-  "fingerprint": "2e532743fce905a6",
+  "fingerprint": "aa9c038ed18db0bf",
   "facts": {
     "product": "phd",
     "product_name": "PhotoDirector",
@@ -118,7 +118,6 @@
         "uncovered_items": [
           "Makeup: Engine upgrade & content refinement",
           "AI Removal: Add Passerby segmentation",
-          "AI Creative Studio: support inspiration",
           "Foldable Phone Support: Phase 2 (Google Play Requirement)",
           "Image to video: new CMS type for template (action ID remote config)",
           "Settings: add option for users to clear download contents",
@@ -434,21 +433,42 @@
         }
       ],
       "suite": null,
-      "candidates": []
+      "candidates": [
+        {
+          "feature": "phd/ai-enhance",
+          "title": "AI Enhance",
+          "version": "20.19.5",
+          "owners": [],
+          "cases": 13,
+          "fail": 1,
+          "blocked": 0
+        },
+        {
+          "feature": "phd/event-tracking",
+          "title": "Event tracking (Mixpanel / UMA)",
+          "version": "20.19.0",
+          "owners": [
+            "Willy"
+          ],
+          "cases": 96,
+          "fail": 44,
+          "blocked": 32
+        }
+      ]
     }
   },
   "comments_read": [],
   "agentic": {
     "headline": {
-      "en": "Three things block the 20.19.7 GM on 12-23, all for its one roadmap item, the Uma setting adjustment for retiring Mixpanel, which has no test cases. The first is with RD: nobody has told QA which setting changes, so the build cannot be checked. For 20.20.0 (GM on 01-13), 179 written cases have never run and nine roadmap items have no table.",
-      "zh": "20.19.7 將於 12-23 GM，目前有三件事會擋住 GM，都屬於同一個路線圖項目：為了停用 Mixpanel 而調整 Uma 設定，這個項目還沒有任何測試案例。第一件要由 RD 處理：QA 還不知道改的是哪個設定，因此無法檢查 build。20.20.0（01-13 GM）有 179 個已寫好的案例從未執行，另有九個路線圖項目沒有測試表。"
+      "en": "Three things block the 20.19.7 GM on 12-23, all for its one roadmap item, the Uma setting adjustment for retiring Mixpanel, which has no test cases yet; the first is with RD, who has not told QA which setting changes. For 20.20.0 (GM on 01-13), 179 written cases have never run, nine roadmap items have no table, and 27 event-tracking bugs found on its first build wait for RD, three of them severe.",
+      "zh": "20.19.7 將於 12-23 GM，目前有三件事會擋住 GM，都屬於同一個路線圖項目：為了停用 Mixpanel 而調整 Uma 設定，這個項目還沒有測試案例；第一件在 RD 手上，RD 還沒告訴 QA 改的是哪個設定。20.20.0（01-13 GM）有 179 個已寫好的案例從未執行、九個路線圖項目沒有測試表，另有 27 張在它第一個 build 上發現的事件記錄 eBug 等 RD 修正，其中三張屬嚴重等級。"
     },
     "versions": [
       {
         "version": "20.19.7",
         "status": {
-          "en": "GM is on 12-23 and no table covers this version. The roadmap has reworded its only item: it is now an adjustment of the Uma setting for the Mixpanel sunset project. No spec in the repo says which setting changes, which log events it affects, or whether Mixpanel should stop logging in this version. The app writes both kinds of event to the phone's log, so a log capture on the build can show the result without access to a data dashboard.",
-          "zh": "GM 在 12-23，這個版本沒有任何測試表。路線圖改寫了唯一的項目，現在是「為停用 Mixpanel 專案調整 Uma 設定」。repo 裡沒有 spec 說明改哪個設定、影響哪些 log event，以及這個版本的 Mixpanel 是否要停止記錄。App 會把這兩種事件都寫進手機的 log，所以在 build 上抓 log 就能看出結果，不需要數據後台的權限。"
+          "en": "GM is on 12-23 and no table covers this version. Its only roadmap item is an adjustment of the Uma setting for the Mixpanel sunset project, and no spec in the repo says which setting changes, which log events it affects, or whether Mixpanel should stop logging in this version. The Event tracking (Mixpanel / UMA) check finished on 20.19.5 and was repeated on a 20.20.0 build on 12-17: the app sent every event to both Uma and Mixpanel, so the same log capture and its 96 journeys can check this build once RD says what changes.",
+          "zh": "GM 在 12-23，這個版本沒有任何測試表。唯一的路線圖項目是「為停用 Mixpanel 專案調整 Uma 設定」，但 repo 裡沒有 spec 說明改哪個設定、影響哪些 log event，以及這個版本的 Mixpanel 是否要停止記錄。Event tracking（Mixpanel / UMA）的檢查已在 20.19.5 上跑完，並於 12-17 在 20.20.0 的 build 上重測：App 把每個事件都同時送到 Uma 與 Mixpanel，所以只要 RD 說明改了什麼，就能用同一套抓 log 的方式與 96 條操作流程檢查這個 build。"
         },
         "next": [
           {
@@ -467,15 +487,15 @@
           },
           {
             "do": {
-              "en": "Turn RD's answer into a short check list for the Uma setting change, by handing it to the agent as the spec.",
-              "zh": "把 RD 的說明當成 spec 交給 agent，整理成 Uma 設定調整的簡短檢查清單。"
+              "en": "Turn RD's answer into a short check list for the Uma setting change, reusing the Event tracking journeys that touch the affected events.",
+              "zh": "把 RD 的說明整理成 Uma 設定調整的簡短檢查清單，沿用 Event tracking 中會觸發相關事件的操作流程。"
             },
             "why": {
               "en": "It waits on RD's answer. With the GM on 12-23 a short check list fits; a full table would not be ready in time.",
               "zh": "要等 RD 的說明。GM 在 12-23，簡短的檢查清單來得及，完整的測試表來不及。"
             },
             "who": "QA",
-            "owner": "QA",
+            "owner": "Willy",
             "gm": true,
             "when": "plan",
             "by": "2026-12-18"
@@ -490,7 +510,7 @@
               "zh": "要等 20.19.7 的 build 與檢查清單。這是本版本唯一路線圖項目的唯一測試，沒做完就無法為 12-23 的 GM 簽核。"
             },
             "who": "Agent",
-            "owner": "QA",
+            "owner": "Willy",
             "gm": true,
             "when": "plan",
             "by": "2026-12-22"
@@ -500,8 +520,8 @@
       {
         "version": "20.20.0",
         "status": {
-          "en": "GM is on 01-13. Two tables are written and approved and neither has been run, because no 20.20.0 build with these features has been tested yet: Batch Editing Phase 2 (100 cases, 6 open PM questions) and Swipe Collage Custom (79 cases, 12 open PM questions). The open questions are points the spec leaves unsaid, such as what the Android Back button does and whether Reset in the Filter room clears one photo or all; the cases are written on assumptions until PM answers. Nine roadmap items have no table: AI Edit Agent (Edit by Chat) Phase 3, Foldable Phone Support Phase 1, AI-Generated Content Labels, Artwork processing tasks in the Recent category, Swipe Collage animated thumbnails, Image to Video sample photo localization, the AI Agent Image to Video dialog for video duration, Filter UI/UX optimization and the Content dialog sunset.",
-          "zh": "GM 在 01-13。兩張測試表已寫好並核准，但都還沒執行，因為還沒有在包含這些功能的 20.20.0 build 上測過：Batch Editing Phase 2（100 個案例，6 個問題待 PM 回覆）與 Swipe Collage Custom（79 個案例，12 個問題待 PM 回覆）。這些問題都是 spec 沒寫清楚的地方，例如 Android 返回鍵的行為、Filter 頁的 Reset 是清除一張還是全部照片；PM 回覆前，案例只能依假設撰寫。有九個路線圖項目沒有測試表：AI Edit Agent (Edit by Chat) Phase 3、Foldable Phone Support Phase 1、AI-Generated Content Labels、Artwork 處理中的任務顯示在 Recent 分類、Swipe Collage 動態縮圖、Image to Video 範例照片在地化、AI Agent 的 Image to Video 影片長度對話框、Filter UI/UX 優化，以及 Content dialog 停用。"
+          "en": "GM is on 01-13. Two tables are written and approved and neither has run yet: Batch Editing Phase 2 (100 cases, 6 open PM questions) and Swipe Collage Custom (79 cases, 12 open PM questions); the cases are written on assumptions until PM answers. Event tracking was rechecked on the 20.20.0 build of 12-16: 27 wrong or missing events still reproduce and were filed as eBugs, three severe (the Premium page's layout value, the Credit Center events and the VIP Benefit page events); 16 cases wait on PM answers and seven proposed corrections to that table wait for Willy. Nine roadmap items have no table, among them Foldable Phone Support Phase 1, AI-Generated Content Labels and the Content dialog sunset.",
+          "zh": "GM 在 01-13。兩張測試表已寫好並核准，但都還沒執行：Batch Editing Phase 2（100 個案例，6 個問題待 PM 回覆）與 Swipe Collage Custom（79 個案例，12 個問題待 PM 回覆）；PM 回覆前，案例只能依假設撰寫。Event tracking 已在 12-16 的 20.20.0 build 上重測：27 個事件錯誤或漏送的問題仍會發生，已全部開成 eBug，其中三張屬嚴重等級（Premium 頁的版面值、Credit Center 的事件、VIP Benefit 頁的事件）；另有 16 個案例在等 PM 回覆，七項對該表的修正提案在等 Willy 決定。九個路線圖項目沒有測試表，包括 Foldable Phone Support Phase 1、AI-Generated Content Labels 與 Content dialog 停用。"
         },
         "next": [
           {
@@ -515,6 +535,20 @@
             },
             "who": "QA",
             "owner": "QA",
+            "gm": true,
+            "when": "now"
+          },
+          {
+            "do": {
+              "en": "Fix the three severe event-tracking bugs: the Premium page sends no layout value, the Credit Center sends no open or claim events, the VIP Benefit page sends no events.",
+              "zh": "修正三張嚴重的事件記錄 bug：Premium 頁沒送版面值、Credit Center 沒送開啟與領取事件、VIP Benefit 頁完全沒送事件。"
+            },
+            "why": {
+              "en": "Mixpanel stops on 12-31, so after that these screens have no usage data at all. Codes PHA262026P0275, P0279 and P0280; 24 milder ones were filed with them.",
+              "zh": "Mixpanel 在 12-31 停用，之後這些畫面就完全沒有使用數據。單號 PHA262026P0275、P0279、P0280；另有 24 張較輕微的一起開單。"
+            },
+            "who": "RD",
+            "owner": "RD",
             "gm": true,
             "when": "now"
           },
@@ -554,6 +588,22 @@
           },
           {
             "do": {
+              "en": "Write up the Event tracking questions for PM: 16 cases where the app and the event sheet disagree, nine of them already listed as sheet questions.",
+              "zh": "整理 Event tracking 要問 PM 的問題：16 個案例的 App 行為與事件表不一致，其中九題已列為事件表問題。"
+            },
+            "why": {
+              "en": "Until PM says which side is right, those cases stay failed and the GM cannot be signed off on them.",
+              "zh": "在 PM 決定哪一邊正確之前，這些案例都維持失敗，GM 無法就這些案例簽核。"
+            },
+            "who": "QA",
+            "owner": "Willy",
+            "gm": true,
+            "when": "now",
+            "feature": "phd/event-tracking",
+            "link": "results"
+          },
+          {
+            "do": {
               "en": "Run the 179 cases of Batch Editing Phase 2 and Swipe Collage Custom for the first time, on the first 20.20.0 build that contains both features.",
               "zh": "在第一個同時包含這兩個功能的 20.20.0 build 上，第一次執行 Batch Editing Phase 2 與 Swipe Collage Custom 的 179 個案例。"
             },
@@ -566,14 +616,64 @@
             "gm": true,
             "when": "plan",
             "by": "2027-01-06"
+          },
+          {
+            "do": {
+              "en": "Re-check the 27 event-tracking fixes on the first 20.20.0 build where RD marks them fixed, the three severe ones first.",
+              "zh": "在 RD 標示已修正的第一個 20.20.0 build 上重測 27 張事件記錄 eBug，先測三張嚴重的。"
+            },
+            "why": {
+              "en": "It waits on RD's fixes; a severe bug with no verified fix blocks the GM on 01-13.",
+              "zh": "要等 RD 修正；嚴重 bug 沒有驗證過的修正會擋住 01-13 的 GM。"
+            },
+            "who": "Agent",
+            "owner": "Willy",
+            "gm": true,
+            "when": "plan",
+            "by": "2027-01-06",
+            "feature": "phd/event-tracking",
+            "link": "results"
+          },
+          {
+            "do": {
+              "en": "Decide on the seven proposed corrections to the Event tracking table, such as the expected value after the AI Edit Agent's chat limit and steps that need Premium.",
+              "zh": "決定 Event tracking 表的七項修正提案，例如 AI Edit Agent 對話用完後的預期值，以及需要 Premium 的步驟。"
+            },
+            "why": {
+              "en": "They make the next run judge those cases correctly; they do not hold up the GM.",
+              "zh": "這些修正讓下次執行能正確判定這些案例；不影響 GM。"
+            },
+            "who": "QA",
+            "owner": "Willy",
+            "gm": false,
+            "when": "now",
+            "feature": "phd/event-tracking",
+            "link": "cases"
+          },
+          {
+            "do": {
+              "en": "Re-check the New Content dialog's 「Try Now」 event once the dialog appears on a 20.20.0 build.",
+              "zh": "等 20.20.0 build 上出現 New Content 對話框後，重測它的「Try Now」事件。"
+            },
+            "why": {
+              "en": "The dialog did not appear on five launches on 12-17, so this one bug was held; the Content dialog sunset on this version's roadmap may explain it.",
+              "zh": "12-17 啟動五次都沒有出現這個對話框，所以這張 bug 先保留；本版路線圖上的 Content dialog 停用可能就是原因。"
+            },
+            "who": "QA",
+            "owner": "Willy",
+            "gm": false,
+            "when": "plan",
+            "by": "2027-01-13",
+            "feature": "phd/event-tracking",
+            "link": "results"
           }
         ]
       },
       {
         "version": "20.21.0",
         "status": {
-          "en": "GM is on 03-17. AI Creative Studio Inspiration (26 cases, 5 open PM questions) is the only table and has not been run. The roadmap corrected the spelling of its item (「AI Creative Studio: support inspiration」), so the table's link to the roadmap no longer matches and the Dashboard counts that item as having no table until the link is fixed. Seven other items really have no table: the Makeup engine upgrade, AI Removal passerby segmentation, Foldable Phone Support Phase 2, the new template type for Image to Video, the Settings option to clear downloaded contents, automatic saving of Artwork video results and the AI Removal retry flow.",
-          "zh": "GM 在 03-17。這個版本只有 AI Creative Studio Inspiration 一張測試表（26 個案例，5 個問題待 PM 回覆），還沒執行過。路線圖修正了它對應項目的拼字（「AI Creative Studio: support inspiration」），這張表與路線圖的連結因此對不上，在連結修好之前，Dashboard 會把該項目算成沒有表。另外有七個項目確實沒有測試表：Makeup 引擎升級、AI Removal 路人分割、Foldable Phone Support Phase 2、Image to Video 的新範本類型、Settings 清除已下載內容的選項、Artwork 影片結果自動儲存，以及 AI Removal 的重試流程。"
+          "en": "GM is on 03-17. AI Creative Studio Inspiration (26 cases, 5 open PM questions) is the only table and has not been run. Seven roadmap items have no table: the Makeup engine upgrade, AI Removal passerby segmentation, Foldable Phone Support Phase 2, the new template type for Image to Video, the Settings option to clear downloaded contents, automatic saving of Artwork video results and the AI Removal retry flow.",
+          "zh": "GM 在 03-17。這個版本只有 AI Creative Studio Inspiration 一張測試表（26 個案例，5 個問題待 PM 回覆），還沒執行過。有七個路線圖項目沒有測試表：Makeup 引擎升級、AI Removal 路人分割、Foldable Phone Support Phase 2、Image to Video 的新範本類型、Settings 清除已下載內容的選項、Artwork 影片結果自動儲存，以及 AI Removal 的重試流程。"
         },
         "next": [
           {
@@ -624,22 +724,6 @@
             "by": "2027-03-03",
             "feature": "phd/ai-creative-studio-inspiration",
             "link": "progress"
-          },
-          {
-            "do": {
-              "en": "Fix the roadmap link of AI Creative Studio Inspiration so it names the item as the roadmap now spells it.",
-              "zh": "修正 AI Creative Studio Inspiration 與路線圖的連結，改用路線圖現在的項目名稱。"
-            },
-            "why": {
-              "en": "Until then 20.21.0 shows one more item without a table than it really has. It does not hold up the GM.",
-              "zh": "修好之前，20.21.0 顯示的「沒有測試表的項目」會多算一項。這不影響 GM。"
-            },
-            "who": "Agent",
-            "owner": "QA",
-            "gm": false,
-            "when": "now",
-            "feature": "phd/ai-creative-studio-inspiration",
-            "link": "cases"
           }
         ]
       }
@@ -647,8 +731,8 @@
   },
   "at": {
     "headline": {
-      "en": "Ten PhotoDirector Android tables were converted to AT on 12-17, covering their P1 cases only. All ten wait to be confirmed, and none has run on a phone or been handed to the AT repo. Most urgent is Xmas & NY Sale, whose tests only work on the sale's own dates. Ten tests in three other tables still have no code.",
-      "zh": "PhotoDirector Android 有十張測試表在 12-17 轉成 AT，只包含 P1 案例。十張都還在等人確認，尚未在手機上執行，也還沒交到 AT repo。最急的是 Xmas & NY Sale，它的測試只能在特賣期間的指定日期執行。另外三張表共有十個測試還沒有程式碼。"
+      "en": "Ten PhotoDirector Android tables were converted to AT on 12-17, covering their P1 cases only; all ten wait to be confirmed and none has run on a phone. Most urgent is Xmas & NY Sale, whose tests only work on the sale's own dates. Event tracking and AI Enhance are fully run and can be converted next.",
+      "zh": "PhotoDirector Android 有十張測試表在 12-17 轉成 AT，只包含 P1 案例；十張都還在等人確認，也都還沒在手機上執行。最急的是 Xmas & NY Sale，它的測試只能在特賣期間的指定日期執行。Event tracking 與 AI Enhance 已全部執行完，可以接著轉換。"
     },
     "next": [
       {
@@ -779,6 +863,32 @@
         "owner": "Willy / QA",
         "when": "plan",
         "by": "2027-01-13"
+      },
+      {
+        "do": {
+          "en": "Choose which Event tracking cases to convert to AT, starting with the journeys whose events passed.",
+          "zh": "挑選 Event tracking 要轉成 AT 的案例，先從事件通過的操作流程開始。"
+        },
+        "why": {
+          "en": "It is fully run on this platform; with 27 bugs open, many converted checks would fail until RD fixes them.",
+          "zh": "這張表在此平台已全部執行；目前有 27 張 bug 未修，很多轉換後的檢查在 RD 修好前會失敗。"
+        },
+        "who": "QA",
+        "owner": "Willy",
+        "when": "now",
+        "feature": "phd/event-tracking",
+        "link": "at"
+      },
+      {
+        "do": {
+          "en": "Convert AI Enhance to AT: its 13 cases are fully run and only one failed.",
+          "zh": "把 AI Enhance 轉成 AT：13 個案例都已執行，只有一個失敗。"
+        },
+        "who": "QA",
+        "owner": "QA",
+        "when": "now",
+        "feature": "phd/ai-enhance",
+        "link": "at"
       }
     ]
   }
