@@ -1,0 +1,1094 @@
+[
+ {
+  "col": "en",
+  "locale": "en-US",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "Follows long, detailed prompts precisely.",
+    "actual": "Follows long, detailed prompts precisely.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "Consistent characters, cinematic scenes & precise editing.",
+    "actual": "Consistent characters, cinematic scenes & precise editing.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "Faster video generation with cinematic visuals and smooth storytelling.",
+    "actual": "Faster video generation with cinematic visuals and smooth storytelling.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "Describe the subject and how they move in the scene, e.g. A dancer spins and jumps under stage lights.",
+    "actual": "Describe the subject and how they move in the scene, e.g. A dancer spins and jumps under stage lights.",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_en_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_en_happywan_panel.png"
+ },
+ {
+  "col": "cht",
+  "locale": "zh-TW",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "精準遵循冗長且詳細的提示詞。",
+    "actual": "精準遵循冗長且詳細的提示詞。",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "角色一致、電影感場景與精準編輯",
+    "actual": "角色一致、電影感場景與精準編輯",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "更快速的影片生成，兼具電影感畫面與流暢敘事",
+    "actual": "更快速的影片生成，兼具電影感畫面與流暢敘事",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "描述主體及其在場景中的動作，例如：舞者在舞台燈光下旋轉並跳躍。",
+    "actual": "描述主體及其在場景中的動作，例如：舞者在舞台燈光下旋轉並跳躍。",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_cht_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_cht_happywan_panel.png"
+ },
+ {
+  "col": "chs",
+  "locale": "zh-CN",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "精准遵循冗长且详细的提示词。",
+    "actual": "精准遵循冗长且详细的提示词。",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "角色一致、电影级场景与精准编辑",
+    "actual": "角色一致、电影级场景与精准编辑",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "更快的视频生成，兼具电影级画面与流畅叙事",
+    "actual": "更快的视频生成，兼具电影级画面与流畅叙事",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "描述主体及其在场景中的动作，例如：舞者在舞台灯光下旋转并跳跃。",
+    "actual": "描述主体及其在场景中的动作，例如：舞者在舞台灯光下旋转并跳跃。",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_chs_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_chs_happywan_panel.png"
+ },
+ {
+  "col": "ja",
+  "locale": "ja-JP",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "長く詳細なプロンプトにも正確に従います。",
+    "actual": "長く詳細なプロンプトにも正確に従います。",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "一貫したキャラクター、シネマティックなシーン、精密な編集",
+    "actual": "一貫したキャラクター、シネマティックなシーン、精密な編集",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "映画のような映像と滑らかなストーリー表現で、より高速な動画生成",
+    "actual": "映画のような映像と滑らかなストーリー表現で、より高速な動画生成",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "被写体とそのシーン内での動作を説明してください。例: 舞台照明の下で、ダンサーが回転しながらジャンプする。",
+    "actual": "被写体とそのシーン内での動作を説明してください。例: 舞台照明の下で、ダンサーが回転しながらジャンプする。",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_ja_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_ja_happywan_panel.png"
+ },
+ {
+  "col": "es",
+  "locale": "es-ES",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "Sigue con precisión indicaciones largas y detalladas.",
+    "actual": "Sigue con precisión indicaciones largas y detalladas.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "Personajes consistentes, escenas cinematográficas y edición precisa",
+    "actual": "Personajes consistentes, escenas cinematográficas y edición precisa",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "Generación de video más rápida con imágenes cinematográficas y una narrativa fluida",
+    "actual": "Generación de video más rápida con imágenes cinematográficas y una narrativa fluida",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "Describe al sujeto y cómo se mueve en la escena, p. ej., un bailarín gira y salta bajo las luces del escenario.",
+    "actual": "Describe al sujeto y cómo se mueve en la escena, p. ej., un bailarín gira y salta bajo las luces del escenario.",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_es_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_es_happywan_panel.png"
+ },
+ {
+  "col": "ko",
+  "locale": "ko-KR",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "길고 상세한 프롬프트도 정확하게 따릅니다.",
+    "actual": "길고 상세한 프롬프트도 정확하게 따릅니다.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "일관된 캐릭터, 영화 같은 장면, 정밀한 편집",
+    "actual": "일관된 캐릭터, 영화 같은 장면, 정밀한 편집",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "영화 같은 영상미와 자연스러운 스토리텔링으로 더 빠른 영상 생성",
+    "actual": "영화 같은 영상미와 자연스러운 스토리텔링으로 더 빠른 영상 생성",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "장면에서 대상과 그 움직임을 설명하세요. 예: 무대 조명 아래에서 무용수가 회전하고 점프합니다.",
+    "actual": "장면에서 대상과 그 움직임을 설명하세요. 예: 무대 조명 아래에서 무용수가 회전하고 점프합니다.",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_ko_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_ko_happywan_panel.png"
+ },
+ {
+  "col": "de",
+  "locale": "de-DE",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "Folgt langen, detaillierten Prompts präzise.",
+    "actual": "Folgt langen, detaillierten Prompts präzise.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "Konsistente Charaktere, filmische Szenen und präzise Bearbeitung",
+    "actual": "Konsistente Charaktere, filmische Szenen und präzise Bearbeitung",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "Schnellere Videogenerierung mit filmischen Bildern und flüssigem Storytelling",
+    "actual": "Schnellere Videogenerierung mit filmischen Bildern und flüssigem Storytelling",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "Beschreiben Sie das Motiv und seine Bewegung in der Szene, z. B. eine Tänzerin dreht sich und springt im Bühnenlicht.",
+    "actual": "Beschreiben Sie das Motiv und seine Bewegung in der Szene, z. B. eine Tänzerin dreht sich und springt im Bühnenlicht.",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_de_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_de_happywan_panel.png"
+ },
+ {
+  "col": "fr",
+  "locale": "fr-FR",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "Suit avec précision les prompts longs et détaillés.",
+    "actual": "Suit avec précision les prompts longs et détaillés.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "Personnages cohérents, scènes cinématographiques et montage précis",
+    "actual": "Personnages cohérents, scènes cinématographiques et montage précis",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "Génération vidéo plus rapide avec des visuels cinématographiques et une narration fluide",
+    "actual": "Génération vidéo plus rapide avec des visuels cinématographiques et une narration fluide",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "Décrivez le sujet et ses mouvements dans la scène, par ex. : « Une danseuse tourne et saute sous les projecteurs. »",
+    "actual": "Décrivez le sujet et ses mouvements dans la scène, par ex. : « Une danseuse tourne et saute sous les projecteurs. »",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_fr_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_fr_happywan_panel.png"
+ },
+ {
+  "col": "it",
+  "locale": "it-IT",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "Segue con precisione prompt lunghi e dettagliati.",
+    "actual": "Segue con precisione prompt lunghi e dettagliati.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "Personaggi coerenti, scene cinematografiche e montaggio preciso",
+    "actual": "Personaggi coerenti, scene cinematografiche e montaggio preciso",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "Generazione video più veloce con immagini cinematografiche e una narrazione fluida",
+    "actual": "Generazione video più veloce con immagini cinematografiche e una narrazione fluida",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "Descrivi il soggetto e come si muove nella scena, ad esempio: un ballerino ruota e salta sotto le luci del palco.",
+    "actual": "Descrivi il soggetto e come si muove nella scena, ad esempio: un ballerino ruota e salta sotto le luci del palco.",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_it_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_it_happywan_panel.png"
+ },
+ {
+  "col": "ru",
+  "locale": "ru-RU",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "Точно следует длинным и подробным запросам.",
+    "actual": "Точно следует длинным и подробным запросам.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "Стабильные персонажи, кинематографичные сцены и точное редактирование",
+    "actual": "Стабильные персонажи, кинематографичные сцены и точное редактирование",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "Более быстрая генерация видео с кинематографичной картинкой и плавным повествованием",
+    "actual": "Более быстрая генерация видео с кинематографичной картинкой и плавным повествованием",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "Опишите объект и его движение в сцене, например: танцор вращается и прыгает в лучах сценического света.",
+    "actual": "Опишите объект и его движение в сцене, например: танцор вращается и прыгает в лучах сценического света.",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_ru_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_ru_happywan_panel.png"
+ },
+ {
+  "col": "pt",
+  "locale": "pt-BR",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "Segue com precisão prompts longos e detalhados.",
+    "actual": "Segue com precisão prompts longos e detalhados.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "Personagens consistentes, cenas cinematográficas e edição precisa",
+    "actual": "Personagens consistentes, cenas cinematográficas e edição precisa",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "Geração de vídeo mais rápida com visuais cinematográficos e narrativa fluida",
+    "actual": "Geração de vídeo mais rápida com visuais cinematográficos e narrativa fluida",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "Descreva o sujeito e como ele se move na cena, ex.: uma dançarina gira e salta sob as luzes do palco.",
+    "actual": "Descreva o sujeito e como ele se move na cena, ex.: uma dançarina gira e salta sob as luzes do palco.",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_pt_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_pt_happywan_panel.png"
+ },
+ {
+  "col": "nl",
+  "locale": "nl-NL",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "Volgt lange, gedetailleerde prompts nauwkeurig.",
+    "actual": "Volgt lange, gedetailleerde prompts nauwkeurig.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "Consistente personages, filmische scènes en nauwkeurige bewerking",
+    "actual": "Consistente personages, filmische scènes en nauwkeurige bewerking",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "Snellere videogeneratie met filmische beelden en vloeiende verhalen",
+    "actual": "Snellere videogeneratie met filmische beelden en vloeiende verhalen",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "Beschrijf het onderwerp en hoe het beweegt in de scène, bijv.: een danser draait en springt onder de schijnwerpers.",
+    "actual": "Beschrijf het onderwerp en hoe het beweegt in de scène, bijv.: een danser draait en springt onder de schijnwerpers.",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_nl_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_nl_happywan_panel.png"
+ },
+ {
+  "col": "id",
+  "locale": "id-ID",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "Mengikuti prompt yang panjang dan detail dengan tepat.",
+    "actual": "Mengikuti prompt yang panjang dan detail dengan tepat.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "Karakter konsisten, adegan sinematik, dan pengeditan presisi",
+    "actual": "Karakter konsisten, adegan sinematik, dan pengeditan presisi",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "Pembuatan video lebih cepat dengan visual sinematik dan alur cerita yang mulus",
+    "actual": "Pembuatan video lebih cepat dengan visual sinematik dan alur cerita yang mulus",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "Jelaskan subjek dan cara bergeraknya dalam adegan, mis. penari berputar dan melompat di bawah lampu panggung.",
+    "actual": "Jelaskan subjek dan cara bergeraknya dalam adegan, mis. penari berputar dan melompat di bawah lampu panggung.",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_id_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_id_happywan_panel.png"
+ },
+ {
+  "col": "th",
+  "locale": "th-TH",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "ทำตามพรอมต์ที่ยาวและละเอียดได้อย่างแม่นยำ",
+    "actual": "ทำตามพรอมต์ที่ยาวและละเอียดได้อย่างแม่นยำ",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "ตัวละครสม่ำเสมอ ฉากสไตล์ภาพยนตร์ และการแก้ไขที่แม่นยำ",
+    "actual": "ตัวละครสม่ำเสมอ ฉากสไตล์ภาพยนตร์ และการแก้ไขที่แม่นยำ",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "สร้างวิดีโอได้เร็วขึ้น พร้อมภาพสไตล์ภาพยนตร์และการเล่าเรื่องที่ลื่นไหล",
+    "actual": "สร้างวิดีโอได้เร็วขึ้น พร้อมภาพสไตล์ภาพยนตร์และการเล่าเรื่องที่ลื่นไหล",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "อธิบายตัวเอกและวิธีที่เคลื่อนไหวในฉาก เช่น นักเต้นรำหมุนตัวและกระโดดภายใต้แสงเวที.",
+    "actual": "อธิบายตัวเอกและวิธีที่เคลื่อนไหวในฉาก เช่น นักเต้นรำหมุนตัวและกระโดดภายใต้แสงเวที.",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_th_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_th_happywan_panel.png"
+ },
+ {
+  "col": "ms",
+  "locale": "ms-MY",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "Mengikuti gesaan yang panjang dan terperinci dengan tepat.",
+    "actual": "Mengikuti gesaan yang panjang dan terperinci dengan tepat.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "Watak konsisten, adegan sinematik dan penyuntingan tepat",
+    "actual": "Watak konsisten, adegan sinematik dan penyuntingan tepat",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "Penjanaan video lebih pantas dengan visual sinematik dan penceritaan yang lancar",
+    "actual": "Penjanaan video lebih pantas dengan visual sinematik dan penceritaan yang lancar",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "Huraikan subjek dan cara ia bergerak dalam adegan, cth. seorang penari berpusing dan melompat di bawah cahaya pentas.",
+    "actual": "Huraikan subjek dan cara ia bergerak dalam adegan, cth. seorang penari berpusing dan melompat di bawah cahaya pentas.",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_ms_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_ms_happywan_panel.png"
+ },
+ {
+  "col": "hi",
+  "locale": "hi-IN",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "लंबे और विस्तृत प्रॉम्प्ट का सटीक रूप से पालन करता है।",
+    "actual": "लंबे और विस्तृत प्रॉम्प्ट का सटीक रूप से पालन करता है।",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "एकसमान किरदार, सिनेमाई दृश्य और सटीक एडिटिंग",
+    "actual": "एकसमान किरदार, सिनेमाई दृश्य और सटीक एडिटिंग",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "सिनेमाई विज़ुअल और सहज कहानी के साथ तेज़ वीडियो जनरेशन",
+    "actual": "सिनेमाई विज़ुअल और सहज कहानी के साथ तेज़ वीडियो जनरेशन",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "विषय और दृश्य में उसकी गतिविधि का वर्णन करें, जैसे एक नर्तक मंच प्रकाश के नीचे घूमता और कूदता है।",
+    "actual": "विषय और दृश्य में उसकी गतिविधि का वर्णन करें, जैसे एक नर्तक मंच प्रकाश के नीचे घूमता और कूदता है।",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_hi_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_hi_happywan_panel.png"
+ },
+ {
+  "col": "esm",
+  "locale": "es-MX",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "Sigue con precisión indicaciones largas y detalladas.",
+    "actual": "Sigue con precisión indicaciones largas y detalladas.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "Personajes consistentes, escenas cinematográficas y edición precisa",
+    "actual": "Personajes consistentes, escenas cinematográficas y edición precisa",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "Generación de video más rápida con imágenes cinematográficas y una narrativa fluida",
+    "actual": "Generación de video más rápida con imágenes cinematográficas y una narrativa fluida",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "Describe al sujeto y cómo se mueve en la escena, p. ej., un bailarín gira y salta bajo las luces del escenario.",
+    "actual": "Describe al sujeto y cómo se mueve en la escena, p. ej., un bailarín gira y salta bajo las luces del escenario.",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_esm_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_esm_happywan_panel.png"
+ },
+ {
+  "col": "ar",
+  "locale": "ar-SA",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "يتبع التعليمات الطويلة والمفصّلة بدقة.",
+    "actual": "يتبع التعليمات الطويلة والمفصّلة بدقة.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "شخصيات متسقة ومشاهد سينمائية وتحرير دقيق",
+    "actual": "شخصيات متسقة ومشاهد سينمائية وتحرير دقيق",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "إنشاء فيديو أسرع بمشاهد سينمائية وسرد سلس",
+    "actual": "إنشاء فيديو أسرع بمشاهد سينمائية وسرد سلس",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "صف الشخصية وكيفية تحركها في المشهد، مثال: راقص يدور ويقفز تحت أضواء المسرح.",
+    "actual": "صف الشخصية وكيفية تحركها في المشهد، مثال: راقص يدور ويقفز تحت أضواء المسرح.",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_ar_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_ar_happywan_panel.png"
+ },
+ {
+  "col": "vi",
+  "locale": "vi-VN",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "Bám sát chính xác các lời nhắc dài và chi tiết.",
+    "actual": "Bám sát chính xác các lời nhắc dài và chi tiết.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "Nhân vật nhất quán, cảnh quay điện ảnh và chỉnh sửa chính xác",
+    "actual": "Nhân vật nhất quán, cảnh quay điện ảnh và chỉnh sửa chính xác",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "Tạo video nhanh hơn với hình ảnh điện ảnh và mạch kể chuyện mượt mà",
+    "actual": "Tạo video nhanh hơn với hình ảnh điện ảnh và mạch kể chuyện mượt mà",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "Mô tả chủ thể và cách di chuyển trong cảnh, ví dụ: một vũ công xoay vòng và nhảy dưới ánh đèn sân khấu.",
+    "actual": "Mô tả chủ thể và cách di chuyển trong cảnh, ví dụ: một vũ công xoay vòng và nhảy dưới ánh đèn sân khấu.",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_vi_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_vi_happywan_panel.png"
+ },
+ {
+  "col": "pl",
+  "locale": "pl-PL",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "Precyzyjnie realizuje długie, szczegółowe prompty.",
+    "actual": "Precyzyjnie realizuje długie, szczegółowe prompty.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "Spójne postacie, filmowe sceny i precyzyjna edycja",
+    "actual": "Spójne postacie, filmowe sceny i precyzyjna edycja",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "Szybsze generowanie wideo z filmowymi obrazami i płynną narracją",
+    "actual": "Szybsze generowanie wideo z filmowymi obrazami i płynną narracją",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "Opisz obiekt i sposób jego poruszania się w scenie, np. tancerz wiruje i skacze pod światłami sceny.",
+    "actual": "Opisz obiekt i sposób jego poruszania się w scenie, np. tancerz wiruje i skacze pod światłami sceny.",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_pl_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_pl_happywan_panel.png"
+ },
+ {
+  "col": "tr",
+  "locale": "tr-TR",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "Uzun ve ayrıntılı istemleri tam olarak takip eder.",
+    "actual": "Uzun ve ayrıntılı istemleri tam olarak takip eder.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "Tutarlı karakterler, sinematik sahneler ve hassas düzenleme",
+    "actual": "Tutarlı karakterler, sinematik sahneler ve hassas düzenleme",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "Sinematik görseller ve akıcı hikâye anlatımıyla daha hızlı video üretimi",
+    "actual": "Sinematik görseller ve akıcı hikâye anlatımıyla daha hızlı video üretimi",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "Sahnedeki konuyu ve nasıl hareket ettiğini tanımlayın, örn. bir dansçı sahne ışıkları altında döner ve zıplar.",
+    "actual": "Sahnedeki konuyu ve nasıl hareket ettiğini tanımlayın, örn. bir dansçı sahne ışıkları altında döner ve zıplar.",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_tr_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_tr_happywan_panel.png"
+ },
+ {
+  "col": "fil",
+  "locale": "fil-PH",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "Tumpak na sumusunod sa mahaba at detalyadong prompt.",
+    "actual": "Tumpak na sumusunod sa mahaba at detalyadong prompt.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "Pare-parehong mga karakter, cinematic na eksena at tumpak na pag-edit",
+    "actual": "Pare-parehong mga karakter, cinematic na eksena at tumpak na pag-edit",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "Mas mabilis na video generation na may cinematic na visuals at maayos na pagkukuwento",
+    "actual": "Mas mabilis na video generation na may cinematic na visuals at maayos na pagkukuwento",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "Ilarawan ang paksa at kung paano sila gumagalaw sa eksena, hal. isang mananayaw ay umiinog at tumatalbog sa ilalim ng mga ilaw ng entablado.",
+    "actual": "Ilarawan ang paksa at kung paano sila gumagalaw sa eksena, hal. isang mananayaw ay umiinog at tumatalbog sa ilalim ng mga ilaw ng entablado.",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_fil_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_fil_happywan_panel.png"
+ },
+ {
+  "col": "fa",
+  "locale": "fa-IR",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "دستورهای طولانی و دقیق را به‌درستی دنبال می‌کند.",
+    "actual": "دستورهای طولانی و دقیق را به‌درستی دنبال می‌کند.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "شخصیت‌های یکدست، صحنه‌های سینمایی و ویرایش دقیق",
+    "actual": "شخصیت‌های یکدست، صحنه‌های سینمایی و ویرایش دقیق",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "تولید سریع‌تر ویدیو با تصاویر سینمایی و داستان‌گویی روان",
+    "actual": "تولید سریع‌تر ویدیو با تصاویر سینمایی و داستان‌گویی روان",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "موضوع و نحوه حرکت آن در صحنه را توضیح دهید، مثال: یک رقصنده زیر نور صحنه می‌چرخد و می‌پرد.",
+    "actual": "موضوع و نحوه حرکت آن در صحنه را توضیح دهید، مثال: یک رقصنده زیر نور صحنه می‌چرخد و می‌پرد.",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_fa_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_fa_happywan_panel.png"
+ },
+ {
+  "col": "he",
+  "locale": "he-IL",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "עוקב במדויק אחר הנחיות ארוכות ומפורטות.",
+    "actual": "עוקב במדויק אחר הנחיות ארוכות ומפורטות.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "דמויות עקביות, סצנות קולנועיות ועריכה מדויקת",
+    "actual": "דמויות עקביות, סצנות קולנועיות ועריכה מדויקת",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "יצירת וידאו מהירה יותר עם ויזואל קולנועי וסיפור זורם",
+    "actual": "יצירת וידאו מהירה יותר עם ויזואל קולנועי וסיפור זורם",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "תאר את הנושא וכיצד הוא נע בסצנה, למשל: רקדן מסתובב וקופץ תחת אורות הבמה.",
+    "actual": "תאר את הנושא וכיצד הוא נע בסצנה, למשל: רקדן מסתובב וקופץ תחת אורות הבמה.",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_he_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_he_happywan_panel.png"
+ },
+ {
+  "col": "sv",
+  "locale": "sv-SE",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "Följer långa, detaljerade prompter exakt.",
+    "actual": "Följer långa, detaljerade prompter exakt.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "Konsekventa karaktärer, filmiska scener och exakt redigering",
+    "actual": "Konsekventa karaktärer, filmiska scener och exakt redigering",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "Snabbare videogenerering med filmiska bilder och flytande berättande",
+    "actual": "Snabbare videogenerering med filmiska bilder och flytande berättande",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "Beskriv motivet och hur det rör sig i scenen, t.ex.: en dansare snurrar och hoppar under scenlamporna.",
+    "actual": "Beskriv motivet och hur det rör sig i scenen, t.ex.: en dansare snurrar och hoppar under scenlamporna.",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_sv_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_sv_happywan_panel.png"
+ },
+ {
+  "col": "da",
+  "locale": "da-DK",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "Følger lange, detaljerede prompts præcist.",
+    "actual": "Følger lange, detaljerede prompts præcist.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "Konsistente karakterer, filmiske scener og præcis redigering",
+    "actual": "Konsistente karakterer, filmiske scener og præcis redigering",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "Hurtigere videogenerering med filmiske billeder og flydende historiefortælling",
+    "actual": "Hurtigere videogenerering med filmiske billeder og flydende historiefortælling",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "Beskriv motivet og hvordan det bevæger sig i scenen, f.eks.: en danser snurrer og hopper under scenebelysningen.",
+    "actual": "Beskriv motivet og hvordan det bevæger sig i scenen, f.eks.: en danser snurrer og hopper under scenebelysningen.",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_da_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_da_happywan_panel.png"
+ },
+ {
+  "col": "nb",
+  "locale": "nb-NO",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "Følger lange, detaljerte ledetekster presist.",
+    "actual": "Følger lange, detaljerte ledetekster presist.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "Konsistente karakterer, filmatiske scener og presis redigering",
+    "actual": "Konsistente karakterer, filmatiske scener og presis redigering",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "Raskere videogenerering med filmatiske bilder og flytende historiefortelling",
+    "actual": "Raskere videogenerering med filmatiske bilder og flytende historiefortelling",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "Beskriv motivet og hvordan det beveger seg i scenen, f.eks.: en danser snurrer og hopper under scenebelysningen.",
+    "actual": "Beskriv motivet og hvordan det beveger seg i scenen, f.eks.: en danser snurrer og hopper under scenebelysningen.",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_nb_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_nb_happywan_panel.png"
+ },
+ {
+  "col": "uk",
+  "locale": "uk-UA",
+  "checks": [
+   {
+    "what": "Kling 4.5 description",
+    "expected": "Точно виконує довгі та докладні запити.",
+    "actual": "Точно виконує довгі та докладні запити.",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan description",
+    "expected": "Послідовні персонажі, кінематографічні сцени та точне редагування",
+    "actual": "Послідовні персонажі, кінематографічні сцени та точне редагування",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan Prime description",
+    "expected": "Швидша генерація відео з кінематографічною картинкою та плавним оповіданням",
+    "actual": "Швидша генерація відео з кінематографічною картинкою та плавним оповіданням",
+    "new_icon": true,
+    "premium_icon": false,
+    "ok": true
+   },
+   {
+    "what": "HappyWan prompt placeholder",
+    "expected": "Опишіть суб'єкт та те, як він рухається в сцені, наприклад: танцівниця крутиться та стрибає під сценічними вогнями.",
+    "actual": "Опишіть суб'єкт та те, як він рухається в сцені, наприклад: танцівниця крутиться та стрибає під сценічними вогнями.",
+    "ok": true
+   }
+  ],
+  "sheet_shot": "l10n_uk_model_sheet.png",
+  "model_button": "HappyWan",
+  "panel_shot": "l10n_uk_happywan_panel.png"
+ }
+]

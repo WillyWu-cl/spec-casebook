@@ -1,0 +1,26 @@
+[
+ {
+  "index": 1,
+  "model": "Pixverse V6",
+  "attempts": [
+   {
+    "attempt": 1,
+    "t_start": "09:47:59",
+    "balance_before": 1719,
+    "error": "tooling:item_not_selectable"
+   },
+   {
+    "attempt": 2,
+    "t_start": "09:49:03",
+    "error": "not_on_i2v:com.cyberlink.photodirector/com.cyberlink.photodirector.activity.launcher.LauncherActivity"
+   },
+   {
+    "attempt": 3,
+    "t_start": "09:49:24",
+    "balance_before": 1719,
+    "error": "tooling:item_not_selectable"
+   }
+  ],
+  "result": "tooling_failed"
+ }
+]

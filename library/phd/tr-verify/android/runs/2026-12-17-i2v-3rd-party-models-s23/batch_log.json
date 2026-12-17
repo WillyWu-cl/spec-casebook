@@ -1,0 +1,135 @@
+[
+ {
+  "index": 1,
+  "model": "Pixverse V6",
+  "attempts": [
+   {
+    "attempt": 1,
+    "t_start": "10:04:49",
+    "balance_before": null,
+    "error": "tooling:sheet_not_opened"
+   },
+   {
+    "attempt": 2,
+    "t_start": "10:05:09",
+    "balance_before": 1719,
+    "model_button": "Pixverse V6",
+    "model_new_icon": false,
+    "model_premium_icon": false,
+    "start_end_row": true,
+    "photo_readded": true,
+    "prompt_retyped": true,
+    "shot_top": "01_pixverse-v6_panel_top.png",
+    "panel_ids": {
+     "txtPromptLengthCounter": "69/2000",
+     "image_to_video_inspiration_title": "Inspiration",
+     "image_to_video_duration_title": "Duration (Seconds)",
+     "image_to_video_quality_title": "Video Quality",
+     "credit_cost": "20",
+     "image_to_video_bgm_title": "Generate Background Sound"
+    },
+    "panel_texts": [
+     "Custom",
+     "Templates",
+     "5",
+     "10",
+     "15",
+     "Standard",
+     "Pro",
+     "Off",
+     "On"
+    ],
+    "shot_options": "01_pixverse-v6_panel_options.png",
+    "cost": 20,
+    "generate_enabled": true,
+    "t_generate": "10:06:10",
+    "artwork_top_model": "Pixverse V6",
+    "artwork_top_status": "Processing…",
+    "artwork_time_left": "⁦2⁩ minutes remaining…",
+    "shot_artwork": "01_pixverse-v6_artwork.png",
+    "balance_after": 1699
+   }
+  ],
+  "result": "submitted"
+ },
+ {
+  "index": 2,
+  "model": "HappyWan",
+  "attempts": [
+   {
+    "attempt": 1,
+    "t_start": "10:06:42",
+    "balance_before": 1699,
+    "model_button": "HappyWan",
+    "model_new_icon": true,
+    "model_premium_icon": false,
+    "start_end_row": true,
+    "photo_readded": false,
+    "prompt_retyped": false,
+    "shot_top": "02_happywan_panel_top.png",
+    "panel_ids": {
+     "txtPromptLengthCounter": "69/25000",
+     "image_to_video_inspiration_title": "Inspiration",
+     "credit_cost": "30"
+    },
+    "panel_texts": [
+     "Custom",
+     "Templates"
+    ],
+    "shot_options": "02_happywan_panel_options.png",
+    "cost": 30,
+    "generate_enabled": true,
+    "t_generate": "10:07:32",
+    "artwork_top_model": "HappyWan",
+    "artwork_top_status": "Processing…",
+    "artwork_time_left": "⁦5⁩ minutes remaining…",
+    "shot_artwork": "02_happywan_artwork.png",
+    "balance_after": 1669
+   }
+  ],
+  "result": "submitted"
+ },
+ {
+  "index": 3,
+  "model": "HappyWan Prime",
+  "attempts": [
+   {
+    "attempt": 1,
+    "t_start": "10:09:51",
+    "balance_before": 1669,
+    "error": "tooling:sheet_not_opened"
+   },
+   {
+    "attempt": 2,
+    "t_start": "10:10:21",
+    "balance_before": 1669,
+    "model_button": "HappyWan Prime",
+    "model_new_icon": true,
+    "model_premium_icon": false,
+    "start_end_row": true,
+    "photo_readded": false,
+    "prompt_retyped": false,
+    "shot_top": "03_happywan-prime_panel_top.png",
+    "panel_ids": {
+     "txtPromptLengthCounter": "69/25000",
+     "image_to_video_inspiration_title": "Inspiration",
+     "credit_cost": "40"
+    },
+    "panel_texts": [
+     "Custom",
+     "Templates"
+    ],
+    "shot_options": "03_happywan-prime_panel_options.png",
+    "cost": 40,
+    "generate_enabled": true,
+    "t_generate": "10:11:11",
+    "artwork_top_model": "HappyWan Prime",
+    "artwork_top_status": "Processing…",
+    "artwork_time_left": "⁦5⁩ minutes remaining…",
+    "shot_artwork": "03_happywan-prime_artwork.png",
+    "balance_after": 1629
+   }
+  ],
+  "result": "submitted"
+ }
+]

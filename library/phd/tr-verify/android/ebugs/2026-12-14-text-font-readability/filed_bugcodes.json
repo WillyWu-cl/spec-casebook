@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "creator": "WILLY_WU",
+    "creators_read_back": [
+      "WILLY_WU"
+    ],
+    "token_owner": "",
+    "method": "api",
+    "tr": "TR261208-0038",
+    "server": "",
+    "version": "20.19.5",
+    "build": "202612081552",
+    "filed_on": "2026-12-14"
+  },
+  "bugs": [
+    {
+      "bugcode": "PHA262026P0251",
+      "short": "PHD-A 20.19.5 - [AIAgent][UI] Text: Some font names in the Font list are hard to read in light and dark mode",
+      "status": "NewCreated",
+      "severity": 3,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "created": "2026-12-14T15:38:35",
+      "build": "202612081552",
+      "tr": "TR261208-0038",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.19",
+      "assignee": null,
+      "handler": "JANE_LAI",
+      "version": "20.19.5",
+      "bug_source": "QA",
+      "reproduce": "2/2",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Set the phone's Dark theme to Off\n2. Launch the APP\n3. Tap Edit on the Launcher\n4. Select a photo\n5. Tap Text\n6. Tap Text in the menu\n7. Tap the Font tab\n8. Scroll through the whole font list\n9. Set the phone's Dark theme to On\n10. Repeat steps 2 to 8\n\nResult:\nIn the Font list, 7 font names are nearly invisible (grey) and 32 are too thin or small to read, in light and dark mode.\n摘要：字型清單中 7 個字型名稱幾乎看不見（灰色），32 個筆畫太細或太小難以辨識，淺色與深色模式皆然。\n{20.19.5_txt01_font_A_light.jpg}\n{20.19.5_txt01_font_A_dark.jpg}\n{20.19.5_txt01_font_B_light.jpg}\n{20.19.5_txt01_font_B_dark.jpg}\n\nExpect Result:\nEvery font name in the Font list is clearly readable in light and dark mode (full-contrast colour, a minimum size).\n摘要：所有字型名稱在淺色與深色模式下都應清楚可讀（字色對比足夠、預覽字有最小尺寸）。\n\nNote:\nDevice: Google Pixel 8a / Android 16, Test Server\nRelated: PHI252511-0058 (iOS, font list not obvious in light mode).\nSpec Link: none (readability of the font previews; no spec on file)\n<Claude Reviewed>",
+      "attachments": [
+        "20.19.5_txt01_font_A_light.jpg",
+        "20.19.5_txt01_font_A_dark.jpg",
+        "20.19.5_txt01_font_B_light.jpg",
+        "20.19.5_txt01_font_B_dark.jpg"
+      ],
+      "key": "TextFont-01",
+      "iss": "ISS-TF-01",
+      "feature": "Text",
+      "problem_type": "UI"
+    }
+  ],
+  "dispositions": {}
+}

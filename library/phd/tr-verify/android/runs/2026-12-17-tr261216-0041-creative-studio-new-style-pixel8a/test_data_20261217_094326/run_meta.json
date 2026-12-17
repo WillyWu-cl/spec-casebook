@@ -1,0 +1,226 @@
+{
+ "tested_feature": "AI Creative Studio",
+ "tr": "TR261216-0041 (12/18 PHDM AI Creative Studio New style) - PHDA AI Creative Studio - 14 new",
+ "device": "Pixel 8a (42201JEKB02229), Android, 1080x2400, locale en-US",
+ "app_build": "PhotoDirector 20.19.5 (versionCode 90201950), Test Server on",
+ "groups": [
+  "Portrait",
+  "Creative"
+ ],
+ "unit_cost": 8,
+ "source_asset": {
+  "Portrait": "00PHDa_Testing_Material/2.jpg (copied to Pictures/Casebook/tr261216_0041_src.jpg): one woman, front-facing, smiling, large clear face, half body, red top",
+  "Creative": "same as Portrait"
+ },
+ "start_point": "Launcher > AI Creative Studio > Try now > Template tab > Portrait / Creative category grid",
+ "time_limit": "No fixed limit set by the user; every one of the 14 new styles was run (no sampling). Actual: 09:43 - 11:27 (about 1 h 44 min), of which about 35 min went to my own tooling fixes and reruns, and about 10 min to a Wi-Fi problem the tester fixed by switching networks.",
+ "foreground_window": "com.cyberlink.photodirector/.pages.aiCreativeLab.AICreativeLabActivity",
+ "visible_main_entries": [
+  "Custom / Template tabs",
+  "category tabs (Christmas, Portrait, Creative, Halloween, Makeup, Collage)",
+  "template grid",
+  "credit balance",
+  "My AI Artwork shortcut"
+ ],
+ "candidate_actions": [
+  "open a template",
+  "upload photo",
+  "Customize (fill-in templates)",
+  "Generate",
+  "open My AI Artwork",
+  "Create More"
+ ],
+ "why_high_probability": "Every user of a new style takes this exact path: pick the style in its category, upload a photo, Generate, view the result in My AI Artwork.",
+ "reviewer_note_template": "Compare the result screenshot of '{item}' with its CMS thumbnail (refs/ folder): background, outfit, props and layout should match while the face stays the source person's.",
+ "undo_note": "Not applicable: generation has no undo; Create More returns to the same style page with the photo kept.",
+ "save_note": "Each output opened full screen in the My AI Artwork viewer (edit / share / delete / download icons shown); download was not exercised.",
+ "ledger_reconciliation": {
+  "credits_start": 2048,
+  "credits_end": 1936,
+  "charged_total": 112,
+  "charges": 14,
+  "unit_cost": 8,
+  "generations_submitted": 14,
+  "outputs_in_my_ai_artwork_today": 14,
+  "method": "My AI Artwork > AI Creative Studio > Select > Select All numbers items 1-24; items 1-14 are this run (item 14 = T01 Flash Party, item 13 = T03 Glam Reflection), items 15-24 are older outputs from another source photo.",
+  "result": "Matches: 14 styles x 8 = 112, no double charge, no charge without output. Tooling failures (T12 x2, T13 x1) stopped before Generate and charged nothing."
+ },
+ "strategy": "Read the TR and the style list sheet (Portrait Global / Creative Global tabs, en-US device so the Global list applies), match each of the 14 new GUIDs to its CMS thumbnail, then find every tile on the device by image signature (the grid has no text names), open it, check the style page preview against the thumbnail, upload the same source photo, Generate, wait for the job in My AI Artwork and inspect the full result. 12 styles ran through an ADB batch script with up to 3 attempts; T01 (flow exploration) and T02 (fill-in template, 1-4 photos, Greeting text) were run by hand. Credits were read before and after each generation, and the total output count was checked with Select All at the end.",
+ "balance_summary": "Mostly functional: style applied, output produced, credits charged once. UX was noted along the way (Customize sheet, Recommendation dialog every time, photo not kept between styles). Display order in the category was checked against the sheet because the TR requires it.",
+ "coverage_entry_list": [
+  "Portrait > Flash Party (Style_40324)",
+  "Portrait > New Year Frame customized (Style_40318)",
+  "Portrait > Glam Reflection (Style_40321)",
+  "Portrait > Hello 2027 (Style_40325)",
+  "Portrait > Frost Spark (Style_40320)",
+  "Portrait > Sunset Jetsetter (Style_40229)",
+  "Portrait > Warm Spark (Style_40323)",
+  "Portrait > Firework Night (Style_40319)",
+  "Portrait > Runway Descent (Style_40217)",
+  "Portrait > First Sunrise (Style_40322)",
+  "Portrait > Retro Road Trip (Style_40213)",
+  "Creative > Golden Gala Booth (Style_40303)",
+  "Creative > Crimson Gala (Style_40306)",
+  "Creative > Pink Velvet Lounge (Style_40308)",
+  "Fill-in: Customize > Greeting field (T02)",
+  "Category display order vs sheet (Portrait, Creative)",
+  "Credit ledger and output count"
+ ],
+ "covered_entry_list": [
+  "All 14 new styles generated once each and visually checked",
+  "Fill-in Greeting: label 'Greeting', default 'Happy New Year', entered 'Cheers to 2027' appears on the output sign",
+  "Credits 2048 -> 1936 = 14 x 8; 14 new items in My AI Artwork",
+  "Creative Global order: checked whole list (mismatch, ISSUE-01)",
+  "Portrait order: top of list consistent with the sheet (Baby Face, Flash Party NEW, Noir Satin, New Year Frame NEW ...)"
+ ],
+ "blocked": [
+  {
+   "entry": "CHT / JP style lists (Portrait CHT/JP, Creative CHT/JP tabs)",
+   "reason": "Device runs en-US; locale was not switched in this run, so only the Global lists were compared."
+  },
+  {
+   "entry": "Greeting label in other languages (祝福語 / 祝福语 / 挨拶 / Saludo / 인사 / Grüße / Salutation / Saluto / Приветствие)",
+   "reason": "Only en-US checked."
+  },
+  {
+   "entry": "T02 with 2-4 photos",
+   "reason": "Ran with 1 photo (the minimum); multi-person output not checked."
+  }
+ ],
+ "uncovered": [
+  "Portrait order checked only near the top of the list, not every one of the 11 new positions against the sheet's order numbers",
+  "Download / share of outputs"
+ ],
+ "issues": [
+  {
+   "issue_id": "ISSUE-01",
+   "title": "Creative (Global): the sheet's first six styles (order 1-6, incl. new Golden Gala Booth) are shown at the very end of the category - FIXED on recheck",
+   "classification": "Content / ordering (CMS data or app sort - not determined)",
+   "severity": "Medium",
+   "description": "The TR requires the category membership and display order to match the style list sheet. In the Creative tab the app shows the sheet's orders 7 -> 100 first and then orders 1-6 (GTA6 Grandma, GTA6 Poster, GTA6 Swagger, Playful Photobooth, Frosted Champagne, Golden Gala Booth NEW) after the last one. New styles Crimson Gala (order 10) and Pink Velvet Lounge (order 13) appear near the top as expected.",
+   "reproduction_path": "en-US device > AI Creative Studio > Try now > Template > Creative > scroll from top to the end",
+   "expected": "Order follows the Creative Global sheet: orders 1-6 first, Golden Gala Booth at position 6.",
+   "actual": "Orders 1-6 appear after order 100, at the end of the list; Golden Gala Booth is one of the last tiles.",
+   "evidence_steps": [
+    "creative_top.png",
+    "creative_bottom1.png",
+    "creative_bottom2.png",
+    "enum_creative/_sheet.jpg"
+   ],
+   "evidence_files": [
+    "creative_top.png",
+    "creative_bottom1.png",
+    "creative_bottom2.png",
+    "enum_creative/tiles.json"
+   ],
+   "reviewer_verification_notes": "creative_top.png: first tiles are sheet order 7 onwards (no GTA6 / Golden Gala). creative_bottom2.png: the GTA6 trio, Playful Photobooth, Frosted Champagne and Golden Gala Booth (NEW badge) are the last tiles. Could be CMS sort values or the app sorting; RD/content owner to confirm.",
+   "recheck": {
+    "date": "2026-12-17",
+    "by": "user said the order was corrected; app force-stopped and reopened, Creative tab rescanned",
+    "result": "fixed: tiles from the top now follow sheet orders 1,2,3,4,5,6,7,8,9,10,11,12 (GTA6 Poster Art, GTA6 Swagger Pose, GTA6 Grandma Scooter Heist, Frosted Champagne, Playful Photobooth, Golden Gala Booth NEW, Midnight Birthday, Life Storyboard, Midnight Glamour, Crimson Gala NEW, Midnight Martini, Heart Pop Flash)",
+    "evidence": [
+     "creative_recheck/s00.png",
+     "creative_recheck/s01.png",
+     "creative_recheck/s02.png",
+     "creative_recheck/s03.png"
+    ]
+   },
+   "status": "fixed (rechecked 2026-12-17)"
+  },
+  {
+   "issue_id": "ISSUE-02",
+   "title": "Golden Gala Booth: frame text says 'Goodbye 2027' next to 'hello 2027' (should be 'Goodbye 2026') in the thumbnail and in the output",
+   "classification": "Content (template thumbnail and generation prompt)",
+   "severity": "Low",
+   "description": "The booth frame shows 'Goodbye 2027' in a speech bubble and on a star beside 'hello 2027'. The CMS thumbnail already has the same text, and the generated output repeats it twice.",
+   "reproduction_path": "Template > Creative > Golden Gala Booth > upload any portrait > Generate",
+   "expected": "'Goodbye 2026' / 'hello 2027'.",
+   "actual": "'Goodbye 2027' / 'hello 2027'.",
+   "evidence_steps": [
+    "refs/T12.jpg",
+    "T12_a1_style.png",
+    "T12_a1_result.png"
+   ],
+   "evidence_files": [
+    "refs/T12.jpg",
+    "T12_a1_result.png"
+   ],
+   "reviewer_verification_notes": "T12_a1_result.png: speech bubble top-left and star bottom-left read 'Goodbye 2027'; bubble top-right reads 'hello 2027'. Same in refs/T12.jpg (CMS Def thumbnail)."
+  }
+ ],
+ "functional_findings": [
+  "All 14 new styles open from their category, accept a photo, generate in 31-51 s and produce an output that matches the style's thumbnail (background, outfit, props, layout) while keeping the source person's face and hair.",
+  "T02 New Year Frame (fill-in): Customize > 'Personalize Your Text' sheet with a 'Greeting' field (default 'Happy New Year'); status changes Not set -> Set and stays Set after picking a photo and after Create More; the entered text 'Cheers to 2027' is rendered on the frame's sign.",
+  "Upload title is 'Upload 1 Photo' for 13 styles and 'Upload 1 – 4 Photos' for New Year Frame; picker shows (1/4) and 'Select 1 to 4 photos to continue.'",
+  "Each Generate charged exactly 8 credits once (2048 -> 1936 over 14 generations); no failure text in any viewer."
+ ],
+ "stability_findings": [
+  "No crash, freeze or generation failure in 14 generations; generation time 31-51 s (median about 41 s).",
+  "On the first Wi-Fi the My AI Artwork thumbnails stayed on spinners (after_net_artwork.png); after the tester switched networks they all loaded within about 20 s (after_net_artwork2.png). The jobs had completed on the server; treated as environment, not filed."
+ ],
+ "ux_findings": [
+  "The Recommendation (photo tips) dialog appears every time the photo picker opens.",
+  "The uploaded photo is not kept when the user goes back and opens another style; it is kept on Create More (same style).",
+  "After Generate the app goes straight to My AI Artwork with the job 'Processing…' at the top; the result opens from there."
+ ],
+ "naming_findings": [
+  "The Greeting field label is 'Greeting' in en-US, matching the fill_in_params localization sheet.",
+  "Golden Gala Booth content text year error (ISSUE-02).",
+  "Observation: for Creative T12-T14 the app shows the ACMS 'Thumbnail (Def)' image (uploaded 12/03), not the image linked in the sheet's 'Thumbnails Link' column; the two differ visually.",
+  "Observation: sheet Portrait row for Style_40210 Midnight Vinyl carries 'New' in another column; it is not part of this TR."
+ ],
+ "lost_places": [
+  "Customize row on New Year Frame says only 'Not set'; a user may generate with the default greeting without noticing the text can be changed."
+ ],
+ "least_intuitive": [
+  "Grid tiles have no names, so a style can only be found by its picture."
+ ],
+ "unclear_names": [],
+ "abnormalities": [
+  "ISSUE-01 Creative order (fixed on recheck)",
+  "ISSUE-02 'Goodbye 2027'"
+ ],
+ "save_findings": [
+  "Outputs open full screen in the My AI Artwork viewer; T10's first capture caught the viewer before the image loaded (tool timing), a recheck shows the full 2-panel image."
+ ],
+ "undo_findings": [
+  "Not applicable."
+ ],
+ "credits_findings": [
+  "Cost shown 8 on every style; charged once per Generate at submit time; ledger and output count match (14 / 14)."
+ ],
+ "final_summary": "All 14 new AI Creative Studio styles (Portrait 11, Creative 3) were generated on Pixel 8a (PHD 20.19.5, Test Server) and every output shows its style correctly; the fill-in Greeting of New Year Frame is applied. Credits and outputs reconcile exactly (14 x 8 = 112, 14 new items). The Creative order problem found first (orders 1-6 at the end) was corrected and passes on recheck; one content problem remains: Golden Gala Booth says 'Goodbye 2027' instead of 'Goodbye 2026'. Tooling failures during the run (tile matching, scroll position, early screenshots) were mine, fixed and rerun with no credits spent.",
+ "top3": [
+  "Done: Creative (Global) order corrected and rechecked on the device.",
+  "Correct the Golden Gala Booth thumbnail and prompt text to 'Goodbye 2026'.",
+  "Confirm which thumbnail (sheet link or ACMS Def) is intended for Golden Gala Booth, Crimson Gala and Pink Velvet Lounge."
+ ],
+ "tooling_failures_not_product": [
+  {
+   "item": "T09 Runway Descent (probe)",
+   "cause": "a sample-face overlay on the preview broke my preview comparison (score 23.8)",
+   "fix": "mask overlays"
+  },
+  {
+   "item": "T10 First Sunrise",
+   "cause": "style page and result captured before the images loaded",
+   "fix": "wait until the image has loaded; result rechecked from My AI Artwork"
+  },
+  {
+   "item": "T12 Golden Gala Booth",
+   "cause": "1) my reference was the sheet thumbnail but the app shows the ACMS Def thumbnail, and the tile is at the end of the list; 2) square-cropped preview with two overlays",
+   "fix": "Def thumbnails as references, longer scroll, centre-square comparison"
+  },
+  {
+   "item": "T13 Crimson Gala",
+   "cause": "grid was not scrolled fully back to the top before searching",
+   "fix": "scroll until the grid stops moving"
+  },
+  {
+   "item": "During T12 rerun",
+   "cause": "stopping the script mid-flow plus Back left the feature and opened Swipe Collage",
+   "fix": "re-entered from Launcher; no credits spent"
+  }
+ ],
+ "source_photo_reason": "2.jpg: one person, front-facing, smiling, face large and unobstructed, no heavy coat - meets the app's Recommendation dialog. Excluded 5.jpg (runway photo that looks like a recognizable real model) and the cartoon / airplane / guitar / children images. The Stock tab is Premium-gated, so it was not used."
+}

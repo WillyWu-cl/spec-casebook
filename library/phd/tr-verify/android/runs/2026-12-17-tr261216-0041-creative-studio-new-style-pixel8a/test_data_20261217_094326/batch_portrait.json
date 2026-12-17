@@ -1,0 +1,380 @@
+[
+ {
+  "index": 2,
+  "key": "T01",
+  "item": "Flash Party",
+  "guid": "Style_40324_Portrait-Flash-Party_Gemini",
+  "group": "Portrait",
+  "status": "success",
+  "attempts": [
+   {
+    "attempt_no": 1,
+    "source": "manual",
+    "t_end": "2026-12-17 09:47:00",
+    "ledger_before": 2048,
+    "ledger_after": 2040,
+    "ledger_delta": -8,
+    "result": "ok",
+    "state": "ok",
+    "gen_seconds": 33,
+    "grid_match_score": null,
+    "preview_match_score": null,
+    "upload_title": null,
+    "fill_in": null,
+    "note": "4-panel mirror selfie + night flash; 'Happy New Year 2027' mirror writing present in full image (grid tile crop hides it); identity (dark wavy hair, red lips, smile) kept",
+    "classification": "product_ok"
+   }
+  ],
+  "screenshots": [
+   "T01_flash_party_result.png"
+  ]
+ },
+ {
+  "index": 4,
+  "key": "T02",
+  "item": "New Year Frame",
+  "guid": "Style_40318_Portrait-New-Year-Frame_customized_Gemini",
+  "group": "Portrait",
+  "status": "success",
+  "attempts": [
+   {
+    "attempt_no": 1,
+    "source": "batch script",
+    "t_end": "2026-12-17 09:58:40",
+    "ledger_before": 2040,
+    "ledger_after": null,
+    "ledger_delta": null,
+    "result": "needs_manual:fill_in_or_multi_photo",
+    "state": "needs_manual",
+    "gen_seconds": null,
+    "grid_match_score": 4.4,
+    "preview_match_score": 2.4,
+    "upload_title": "Upload ⁦1⁩ – ⁦4⁩ Photos",
+    "fill_in": null,
+    "note": null,
+    "classification": "needs_manual (handed to manual run)"
+   },
+   {
+    "attempt_no": 2,
+    "source": "manual",
+    "t_end": "2026-12-17 11:24:00",
+    "ledger_before": 1944,
+    "ledger_after": 1936,
+    "ledger_delta": -8,
+    "result": "ok",
+    "state": "ok",
+    "gen_seconds": 41,
+    "grid_match_score": null,
+    "preview_match_score": null,
+    "upload_title": "Upload 1 – 4 Photos",
+    "fill_in": {
+     "label": "Greeting",
+     "default": "Happy New Year",
+     "entered": "Cheers to 2027"
+    },
+    "note": "Customize sheet 'Personalize Your Text'; label Greeting (en, matches localization sheet); status Not set -> Set, kept after photo pick and after Create More. Output sign reads 'Cheers to 2027' = entered text applied; white star frame, gold balloons, champagne glasses match thumbnail. 1 photo used (1-4 allowed).",
+    "classification": "product_ok"
+   }
+  ],
+  "screenshots": [
+   "T02_a1_style.png",
+   "T02_m_customize.png",
+   "T02_m_picked.png",
+   "T02_m_ready.png",
+   "T02_m_style.png",
+   "T02_m_typed.png",
+   "T02_m_artwork.png",
+   "T02_m_result.png"
+  ]
+ },
+ {
+  "index": 6,
+  "key": "T03",
+  "item": "Glam Reflection",
+  "guid": "Style_40321_Portrait-Glam-Reflection_Gemini",
+  "group": "Portrait",
+  "status": "success",
+  "attempts": [
+   {
+    "attempt_no": 1,
+    "source": "batch script",
+    "t_end": "2026-12-17 10:01:10",
+    "ledger_before": 2040,
+    "ledger_after": 2032,
+    "ledger_delta": -8,
+    "result": "ok",
+    "state": "ok",
+    "gen_seconds": 41,
+    "grid_match_score": 3.6,
+    "preview_match_score": 1.3,
+    "upload_title": "Upload 1 Photo",
+    "fill_in": null,
+    "note": null,
+    "classification": "product_ok"
+   }
+  ],
+  "screenshots": [
+   "T03_a1_style.png",
+   "T03_a1_artwork.png",
+   "T03_a1_result.png"
+  ]
+ },
+ {
+  "index": 8,
+  "key": "T04",
+  "item": "Hello 2027",
+  "guid": "Style_40325_Portrait-Hello-2027_Gemini",
+  "group": "Portrait",
+  "status": "success",
+  "attempts": [
+   {
+    "attempt_no": 1,
+    "source": "batch script",
+    "t_end": "2026-12-17 10:03:44",
+    "ledger_before": 2032,
+    "ledger_after": 2024,
+    "ledger_delta": -8,
+    "result": "ok",
+    "state": "ok",
+    "gen_seconds": 40,
+    "grid_match_score": 8.4,
+    "preview_match_score": 1.3,
+    "upload_title": "Upload 1 Photo",
+    "fill_in": null,
+    "note": null,
+    "classification": "product_ok"
+   }
+  ],
+  "screenshots": [
+   "T04_a1_style.png",
+   "T04_a1_artwork.png",
+   "T04_a1_result.png"
+  ]
+ },
+ {
+  "index": 9,
+  "key": "T05",
+  "item": "Frost Spark",
+  "guid": "Style_40320_Portrait-Frost-Spark_Gemini",
+  "group": "Portrait",
+  "status": "success",
+  "attempts": [
+   {
+    "attempt_no": 1,
+    "source": "batch script",
+    "t_end": "2026-12-17 10:06:13",
+    "ledger_before": 2024,
+    "ledger_after": 2016,
+    "ledger_delta": -8,
+    "result": "ok",
+    "state": "ok",
+    "gen_seconds": 31,
+    "grid_match_score": 3.8,
+    "preview_match_score": 0.8,
+    "upload_title": "Upload 1 Photo",
+    "fill_in": null,
+    "note": null,
+    "classification": "product_ok"
+   }
+  ],
+  "screenshots": [
+   "T05_a1_style.png",
+   "T05_a1_artwork.png",
+   "T05_a1_result.png"
+  ]
+ },
+ {
+  "index": 17,
+  "key": "T06",
+  "item": "Sunset Jetsetter",
+  "guid": "Style_40229_Portrait-Sunset-Jetsetter_Gemini",
+  "group": "Portrait",
+  "status": "success",
+  "attempts": [
+   {
+    "attempt_no": 1,
+    "source": "batch script",
+    "t_end": "2026-12-17 10:09:27",
+    "ledger_before": 2016,
+    "ledger_after": 2008,
+    "ledger_delta": -8,
+    "result": "ok",
+    "state": "ok",
+    "gen_seconds": 45,
+    "grid_match_score": 2.3,
+    "preview_match_score": 0.4,
+    "upload_title": "Upload 1 Photo",
+    "fill_in": null,
+    "note": null,
+    "classification": "product_ok"
+   }
+  ],
+  "screenshots": [
+   "T06_a1_style.png",
+   "T06_a1_artwork.png",
+   "T06_a1_result.png"
+  ]
+ },
+ {
+  "index": 19,
+  "key": "T07",
+  "item": "Warm Spark",
+  "guid": "Style_40323_Portrait-Warm-Spark_Gemini",
+  "group": "Portrait",
+  "status": "success",
+  "attempts": [
+   {
+    "attempt_no": 1,
+    "source": "batch script",
+    "t_end": "2026-12-17 10:12:39",
+    "ledger_before": 2008,
+    "ledger_after": 2000,
+    "ledger_delta": -8,
+    "result": "ok",
+    "state": "ok",
+    "gen_seconds": 36,
+    "grid_match_score": 3.8,
+    "preview_match_score": 0.2,
+    "upload_title": "Upload 1 Photo",
+    "fill_in": null,
+    "note": null,
+    "classification": "product_ok"
+   }
+  ],
+  "screenshots": [
+   "T07_a1_style.png",
+   "T07_a1_artwork.png",
+   "T07_a1_result.png"
+  ]
+ },
+ {
+  "index": 22,
+  "key": "T08",
+  "item": "Firework Night",
+  "guid": "Style_40319_Portrait-Firework-Night_Gemini",
+  "group": "Portrait",
+  "status": "success",
+  "attempts": [
+   {
+    "attempt_no": 1,
+    "source": "batch script",
+    "t_end": "2026-12-17 10:16:09",
+    "ledger_before": 2000,
+    "ledger_after": 1992,
+    "ledger_delta": -8,
+    "result": "ok",
+    "state": "ok",
+    "gen_seconds": 35,
+    "grid_match_score": 2.6,
+    "preview_match_score": 0.5,
+    "upload_title": "Upload 1 Photo",
+    "fill_in": null,
+    "note": null,
+    "classification": "product_ok"
+   }
+  ],
+  "screenshots": [
+   "T08_a1_style.png",
+   "T08_a1_artwork.png",
+   "T08_a1_result.png"
+  ]
+ },
+ {
+  "index": 25,
+  "key": "T09",
+  "item": "Runway Descent",
+  "guid": "Style_40217_Portrait-Runway-Descent_Gemini",
+  "group": "Portrait",
+  "status": "success",
+  "attempts": [
+   {
+    "attempt_no": 1,
+    "source": "batch script",
+    "t_end": "2026-12-17 10:20:02",
+    "ledger_before": 1992,
+    "ledger_after": 1984,
+    "ledger_delta": -8,
+    "result": "ok",
+    "state": "ok",
+    "gen_seconds": 46,
+    "grid_match_score": 3.9,
+    "preview_match_score": 0.8,
+    "upload_title": "Upload 1 Photo",
+    "fill_in": null,
+    "note": null,
+    "classification": "product_ok"
+   }
+  ],
+  "screenshots": [
+   "T09_a1_style.png",
+   "T09_a2_style.png",
+   "T09_a1_artwork.png",
+   "T09_a1_result.png"
+  ]
+ },
+ {
+  "index": 32,
+  "key": "T10",
+  "item": "First Sunrise",
+  "guid": "Style_40322_Portrait-First-Sunrise_Gemini",
+  "group": "Portrait",
+  "status": "success",
+  "attempts": [
+   {
+    "attempt_no": 1,
+    "source": "batch script",
+    "t_end": "2026-12-17 10:23:50",
+    "ledger_before": 1984,
+    "ledger_after": 1976,
+    "ledger_delta": -8,
+    "result": "ok",
+    "state": "ok",
+    "gen_seconds": 31,
+    "grid_match_score": 2.5,
+    "preview_match_score": 21.7,
+    "upload_title": "Upload 1 Photo",
+    "fill_in": null,
+    "note": null,
+    "classification": "product_ok"
+   }
+  ],
+  "screenshots": [
+   "T10_a1_style.png",
+   "T10_a1_artwork.png",
+   "T10_a1_result.png",
+   "T10_a1_result_recheck.png"
+  ]
+ },
+ {
+  "index": 38,
+  "key": "T11",
+  "item": "Retro Road Trip",
+  "guid": "Style_40213_Portrait-Retro-Road-Trip_Gemini",
+  "group": "Portrait",
+  "status": "success",
+  "attempts": [
+   {
+    "attempt_no": 1,
+    "source": "batch script",
+    "t_end": "2026-12-17 10:28:22",
+    "ledger_before": 1976,
+    "ledger_after": 1968,
+    "ledger_delta": -8,
+    "result": "ok",
+    "state": "ok",
+    "gen_seconds": 43,
+    "grid_match_score": 4.3,
+    "preview_match_score": 1.5,
+    "upload_title": "Upload 1 Photo",
+    "fill_in": null,
+    "note": null,
+    "classification": "product_ok"
+   }
+  ],
+  "screenshots": [
+   "T11_a1_style.png",
+   "T11_a1_artwork.png",
+   "T11_a1_result.png"
+  ]
+ }
+]

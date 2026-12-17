@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "creator": "WILLY_WU",
+    "creators_read_back": [
+      "WILLY_WU"
+    ],
+    "token_owner": "",
+    "method": "api",
+    "tr": "TR261208-0038",
+    "server": "",
+    "version": "20.19.5",
+    "build": "202612081552",
+    "filed_on": "2026-12-15"
+  },
+  "bugs": [
+    {
+      "bugcode": "PHA262026P0252",
+      "short": "PHD-A 20.19.5 - [AIAgent] My_AI_Artwork: The selection is cleared after going back from Edit or Collage in select mode",
+      "status": "NewCreated",
+      "severity": 3,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "created": "2026-12-15T16:08:59",
+      "build": "202612081552",
+      "tr": "TR261208-0038",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.19",
+      "assignee": null,
+      "handler": "JANE_LAI",
+      "version": "20.19.5",
+      "bug_source": "QA",
+      "reproduce": "3/3",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap My Artwork on the Launcher\n3. Tap the [AI Art] tab (2 artworks)\n4. Tap the [Select] button\n5. Tap the first artwork\n6. Tap the [Edit] button on the bottom bar\n7. Press the system Back key\n8. Check the selection\n9. Tap the first artwork\n10. Tap the [Collage] button on the bottom bar\n11. Tap the [<] button at the top left\n12. Check the selection\n\nResult:\nAfter going back from Edit or Collage, still in select mode but nothing is selected and the bottom bar is gone.\n摘要：從 Edit 或 Collage 返回後，仍在選取模式，但已選的作品被取消、底部工具列也消失。\n{20.19.5_mas01_edit_back.jpg}\n{20.19.5_mas01_collage_back.jpg}\n\nExpect Result:\nAfter going back, the first artwork stays selected (「1」) and the bottom bar is shown, as before.\n摘要：返回後應保持原本狀態：第一張仍為選取（1），底部工具列仍顯示。\n\nNote:\nDevice: Samsung Galaxy S23 (SM-S9110) / Android 16, Test Server\nRelated: PHA252025-0563 (closed, 20.5.0: the selection was refreshed after closing the Share panel; RD's root cause then was onResume reloading the page).\nSpec Link: PM Figma UX-Issues, 26 11E UIUX Revamp board (My AI Artwork multi-select: 「多選的行為比照現行」) -\nhttps://www.figma.com/design/NacadNfWFAGglU880DupER/UX-Issues?node-id=14452-6990\n<Claude Reviewed>",
+      "attachments": [
+        "20.19.5_mas01_edit_back.jpg",
+        "20.19.5_mas01_collage_back.jpg"
+      ],
+      "key": "MAS-01",
+      "iss": "ISS-MAS-01",
+      "feature": "My_AI_Artwork",
+      "problem_type": "Functional"
+    },
+    {
+      "bugcode": "PHA262026P0253",
+      "short": "PHD-A 20.19.5 - [AIAgent] My_AI_Artwork: [Select All] stays checked after unselecting artworks one by one",
+      "status": "NewCreated",
+      "severity": 3,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "created": "2026-12-15T16:09:03",
+      "build": "202612081552",
+      "tr": "TR261208-0038",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.19",
+      "assignee": null,
+      "handler": "JANE_LAI",
+      "version": "20.19.5",
+      "bug_source": "QA",
+      "reproduce": "1/1",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap My Artwork on the Launcher\n3. Tap the [AI Art] tab (2 artworks)\n4. Tap the [Select] button\n5. Tap [Select All]\n6. Tap the second artwork\n7. Check the [Select All] check box\n8. Tap the first artwork\n9. Check the [Select All] check box\n\nResult:\n[Select All] stays checked after one artwork is unselected, and still after no artwork is selected.\n摘要：手動取消任一張後 [Select All] 仍為勾選，全部取消後也仍為勾選。\n{20.19.5_mas02_select_all.jpg}\n\nExpect Result:\n[Select All] is unchecked as soon as any artwork is unselected.\n摘要：只要取消任一張作品，[Select All] 就應取消勾選。\n\nNote:\nDevice: Samsung Galaxy S23 (SM-S9110) / Android 16, Test Server\n\nSpec Link: PM Figma UX-Issues, 26 11E UIUX Revamp board (My AI Artwork multi-select: 「多選的行為比照現行」) -\nhttps://www.figma.com/design/NacadNfWFAGglU880DupER/UX-Issues?node-id=14452-6990\n<Claude Reviewed>",
+      "attachments": [
+        "20.19.5_mas02_select_all.jpg"
+      ],
+      "key": "MAS-02",
+      "iss": "ISS-MAS-02",
+      "feature": "My_AI_Artwork",
+      "problem_type": "Functional"
+    },
+    {
+      "bugcode": "PHA262026P0254",
+      "short": "PHD-A 20.19.5 - [AIAgent] My_AI_Artwork: After [Select All] and one unselect, back from Edit or Collage reselects all",
+      "status": "NewCreated",
+      "severity": 3,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "created": "2026-12-15T16:09:06",
+      "build": "202612081552",
+      "tr": "TR261208-0038",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.19",
+      "assignee": null,
+      "handler": "JANE_LAI",
+      "version": "20.19.5",
+      "bug_source": "QA",
+      "reproduce": "3/3",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap My Artwork on the Launcher\n3. Tap the [AI Art] tab (2 artworks)\n4. Tap the [Select] button\n5. Tap [Select All]\n6. Tap the second artwork\n7. Tap the [Edit] button on the bottom bar\n8. Press the system Back key\n9. Check the selection\n10. Tap the second artwork\n11. Tap the [Collage] button on the bottom bar\n12. Tap the [<] button at the top left\n13. Check the selection\n\nResult:\nAfter going back from Edit or Collage, both artworks are selected again and [Select All] is checked.\n摘要：從 Edit 或 Collage 返回後，兩張作品又全被選取、[Select All] 為勾選，但離開前只選了第一張。\n{20.19.5_mas03_edit_back.jpg}\n{20.19.5_mas03_collage_back.jpg}\n\nExpect Result:\nAfter going back, only the first artwork is selected, as before entering Edit or Collage.\n摘要：返回後應保持原本狀態：只選取第一張。\n\nNote:\nDevice: Samsung Galaxy S23 (SM-S9110) / Android 16, Test Server\nRelated: PHA252025-0563 (closed, 20.5.0: the selection was refreshed after closing the Share panel; RD's root cause then was onResume reloading the page).\nSpec Link: PM Figma UX-Issues, 26 11E UIUX Revamp board (My AI Artwork multi-select: 「多選的行為比照現行」) -\nhttps://www.figma.com/design/NacadNfWFAGglU880DupER/UX-Issues?node-id=14452-6990\n<Claude Reviewed>",
+      "attachments": [
+        "20.19.5_mas03_edit_back.jpg",
+        "20.19.5_mas03_collage_back.jpg"
+      ],
+      "key": "MAS-03",
+      "iss": "ISS-MAS-03",
+      "feature": "My_AI_Artwork",
+      "problem_type": "Functional"
+    }
+  ],
+  "dispositions": {}
+}

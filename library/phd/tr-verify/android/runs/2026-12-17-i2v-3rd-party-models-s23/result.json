@@ -1,0 +1,65 @@
+{
+  "tested_feature": "Image to Video (3rd party AI models)",
+  "tr": "TR261216-0063 PhDA I2V 3rd party AI Model (CMS I2V_3rd_Party_AI_Model, contentVer 3.0, 20 models)",
+  "device": "Samsung S23 SM-S9110 (RFCW2198L7B)",
+  "app_version": "PhotoDirector Android 20.19.5 (SR PHA261029-01), Test server on",
+  "test_start_point": "Launcher > Image to Video > Custom tab",
+  "test_time_limit": "none set; run 2026-12-17 09:39-10:40",
+  "scope_note": "User narrowed scope mid-run: verify HappyWan, HappyWan Prime and Kling 4.5 (generation + translations); paid models with the account switched to Pro first. Pixverse V6 was also generated before the scope change.",
+  "test_strategy_summary": "Model list order, names, descriptions, New/Premium icons read from the model sheet and compared with the PHDA_I2V UI settings sheet and the Image to Video Model List (App) localization sheet. Each target model: panel options and price recorded, one 5 s Standard video generated from the app's own sample photo with one fixed prompt, result watched. Translations: per-app locale (cmd locale set-app-locales) for the 28 languages of the localization sheet; model descriptions and the HappyWan prompt placeholder read from the UI and compared string for string.",
+  "functional_vs_ux_balance_summary": "Functional: generation, billing, panel options. Content: names, descriptions, tags, 28 languages. UX: RTL layout and truncation spot-checked (ar, he, de, ru).",
+  "material": "PhotoDirector Sample Photos #2 (woman with folders, yellow background): app-provided stock, one clear frontal face, not a public figure. Prompt: 'The woman smiles and waves at the camera, then gently turns her head.'",
+  "account_state": "Started as Free user (Set to subscriber off). Free user tapping Generate on HappyWan opened the PhotoDirector Premium paywall (02_happywan_free_user_paywall.png, expected for a premium model). Switched to Pro via Settings > About > Debug settings > Set to subscriber (setup_debug_subscriber_on.png) before generating HappyWan / HappyWan Prime.",
+  "coverage_entry_list": ["HappyWan", "HappyWan Prime", "Kling 4.5", "Pixverse V6 (extra, before scope change)", "Model list order (20)", "Localization x28"],
+  "covered_entry_list": ["HappyWan", "HappyWan Prime", "Kling 4.5", "Pixverse V6", "Model list order (20)", "Localization x28"],
+  "blocked_inconclusive_skipped_list_with_reasons": [
+    {"item": "Other 16 models", "reason": "out of scope per user (2026-12-17)"},
+    {"item": "Output resolution (Standard 480p for Kling 4.5, 720p for HappyWan)", "reason": "video files not pulled; only playback checked"},
+    {"item": "Pro quality, 10 s / 15 s durations", "reason": "only defaults (5 s Standard) generated"}
+  ],
+  "visible_but_uncovered_important_entries": ["Specify Video Start / End switch (shown for all three models)"],
+  "issues": [],
+  "issue_list": [],
+  "issue_classification_and_severity": [],
+  "functional_correctness_findings": [
+    "Kling 4.5: listed 4th with NEW, no crown; description 'Follows long, detailed prompts precisely.'; prompt limit 0/22000; Duration 5/10/15; Video Quality Standard/Pro; Generate Background Sound forced On (Off disabled); 15 credits at 5 s Standard. Output 5 s portrait video: smile, wave, head turn, identity kept (kling45_frames.png).",
+    "HappyWan: 2nd with NEW + crown; 0/25000; 5/10/15; Standard/Pro; sound forced On; 30 credits. Output 5 s portrait: wave then head turn, identity kept (happywan_frames.png).",
+    "HappyWan Prime: 3rd with NEW + crown; 0/25000; 5/10/15; Standard/Pro; sound forced On; 40 credits. Output 5 s portrait: wave then head turn, identity kept (happywan-prime_frames.png).",
+    "Result page for each shows the model name, '5s', 'Sound on' and the prompt; Reuse button present.",
+    "Model order on the phone matches PHDA_I2V order 1-20; premium icons exactly on the 4 'paid' models (HappyWan, HappyWan Prime, Seedance 2.5, Seedance 2.0)."
+  ],
+  "stability_and_performance_findings": [
+    "Kling 4.5 job submitted 09:43 showed 'Processing... Almost Done' in My AI Artwork for a long time (App first said 10 minutes); it showed as finished after the user restarted the app (~10:30). Not established whether the job itself was slow or the list did not refresh: observation only, not filed.",
+    "Once, My AI Artwork stayed on a loading spinner for over 60 s right after 28 per-app locale switches; the user restarted the app and it loaded normally."
+  ],
+  "ui_ux_workflow_findings": [
+    "Generate jumps straight to My AI Artwork with the job queued; Create More returns to the Custom tab keeping photo and prompt."
+  ],
+  "content_localization_naming_findings": [
+    "28 languages x 4 strings (3 model descriptions + HappyWan prompt placeholder) = 112 checks, all identical to the localization sheet (l10n_results.json, l10n_<lang>_*.png). Arabic and Hebrew RTL layout correct, no truncation seen.",
+    "Spec-only note (not an app issue): the PHDA_I2V UI settings sheet marks Vidu Q4 and Wan 3.0 'new' but the app shows no NEW on them; the sheet's Wan 2.7 / Kling O3 descriptions differ from the localization sheet, and the app follows the localization sheet. Kling 4.5's Audio Settings cell is empty in the sheet while the app forces sound On. Worth confirming with PM."
+  ],
+  "places_where_general_users_are_most_likely_to_get_lost": [],
+  "least_intuitive_entry_points": [],
+  "unclear_names_or_labels": [],
+  "obvious_functional_abnormalities": [],
+  "save_export_preview_or_output_findings": ["All three outputs play to 00:05 in the preview player."],
+  "undo_redo_reset_findings": [],
+  "gating_subscription_credits_findings": [
+    "Free user: HappyWan Generate opens the Premium paywall (expected).",
+    "Ledger: 1734 -> 1719 (Kling 4.5, -15) -> 1699 (Pixverse V6, -20) -> 1669 (HappyWan, -30) -> 1629 (HappyWan Prime, -40). 4 charges = 4 submissions = 4 videos in My AI Artwork."
+  ],
+  "generation_run_statistics": {
+    "models_in_cms": 20,
+    "models_generated": 4,
+    "first_try_success": 4,
+    "product_failures": 0,
+    "credits_spent": 105,
+    "tooling_failures": "Several batch-script failures (page detection after Create More, sheet closed by a downward drag, intro page timing, panel scroll start inside the bottom sheet, screenshot crop on the full-screen preview). All were the agent's scripts, fixed and rerun; none is an app issue. Evidence in _tooling_fail/."
+  },
+  "final_summary": "Kling 4.5, HappyWan and HappyWan Prime are in the PHDA I2V model list in the specified order with the right tags, limits, options and translated descriptions in all 28 languages; each generated a correct 5 s video and charged once. No defects found.",
+  "top_3_fix_recommendations": [
+    "Ask PM to align the PHDA_I2V UI settings sheet (New tag on Vidu Q4 / Wan 3.0, Wan 2.7 and Kling O3 descriptions, Kling 4.5 audio) with what the CMS actually serves.",
+    "If the long 'Almost Done' state recurs, check whether My AI Artwork refreshes a finished job without restarting the app."
+  ]
+}

@@ -1,0 +1,149 @@
+[
+ {
+  "index": 6,
+  "key": "T12",
+  "item": "Golden Gala Booth",
+  "guid": "Style_40303_Dyn-Creative-Golden-Gala-Booth_Gemini",
+  "group": "Creative",
+  "status": "success",
+  "attempts": [
+   {
+    "attempt_no": 1,
+    "source": "batch script",
+    "t_end": "2026-12-17 10:31:18",
+    "ledger_before": 1968,
+    "ledger_after": null,
+    "ledger_delta": null,
+    "result": "tooling_failure:tile_not_found",
+    "state": "tooling_failure",
+    "gen_seconds": null,
+    "grid_match_score": 60.0,
+    "preview_match_score": null,
+    "upload_title": null,
+    "fill_in": null,
+    "note": null,
+    "classification": "tooling_failure (fixed, rerun)"
+   },
+   {
+    "attempt_no": 2,
+    "source": "batch script",
+    "t_end": "2026-12-17 10:45:59",
+    "ledger_before": 1968,
+    "ledger_after": null,
+    "ledger_delta": null,
+    "result": "tooling_failure:wrong_style_opened",
+    "state": "tooling_failure",
+    "gen_seconds": null,
+    "grid_match_score": 8.3,
+    "preview_match_score": 29.5,
+    "upload_title": "Upload ⁦1⁩ – ⁦4⁩ Photos",
+    "fill_in": null,
+    "note": null,
+    "classification": "tooling_failure (fixed, rerun)"
+   },
+   {
+    "attempt_no": 3,
+    "source": "batch script",
+    "t_end": "2026-12-17 10:53:49",
+    "ledger_before": 1968,
+    "ledger_after": 1960,
+    "ledger_delta": -8,
+    "result": "ok",
+    "state": "ok",
+    "gen_seconds": 49,
+    "grid_match_score": 8.3,
+    "preview_match_score": 0.8,
+    "upload_title": "Upload ⁦1⁩ – ⁦4⁩ Photos",
+    "fill_in": null,
+    "note": null,
+    "classification": "product_ok"
+   }
+  ],
+  "screenshots": [
+   "T12_a1_style.png",
+   "T12_a1_artwork.png",
+   "T12_a1_result.png"
+  ]
+ },
+ {
+  "index": 10,
+  "key": "T13",
+  "item": "Crimson Gala",
+  "guid": "Style_40306_Creative-Crimson-Gala_Gemini",
+  "group": "Creative",
+  "status": "success",
+  "attempts": [
+   {
+    "attempt_no": 1,
+    "source": "batch script",
+    "t_end": "2026-12-17 11:05:11",
+    "ledger_before": 1960,
+    "ledger_after": null,
+    "ledger_delta": null,
+    "result": "tooling_failure:tile_not_found",
+    "state": "tooling_failure",
+    "gen_seconds": null,
+    "grid_match_score": 59.0,
+    "preview_match_score": null,
+    "upload_title": null,
+    "fill_in": null,
+    "note": null,
+    "classification": "tooling_failure (fixed, rerun)"
+   },
+   {
+    "attempt_no": 2,
+    "source": "batch script",
+    "t_end": "2026-12-17 11:08:31",
+    "ledger_before": 1960,
+    "ledger_after": 1952,
+    "ledger_delta": -8,
+    "result": "ok",
+    "state": "ok",
+    "gen_seconds": 51,
+    "grid_match_score": 3.2,
+    "preview_match_score": 0.1,
+    "upload_title": "Upload 1 Photo",
+    "fill_in": null,
+    "note": null,
+    "classification": "product_ok"
+   }
+  ],
+  "screenshots": [
+   "T13_a1_style.png",
+   "T13_a1_artwork.png",
+   "T13_a1_result.png"
+  ]
+ },
+ {
+  "index": 13,
+  "key": "T14",
+  "item": "Pink Velvet Lounge",
+  "guid": "Style_40308_Creative-Pink-Velvet-Lounge_Gemini",
+  "group": "Creative",
+  "status": "success",
+  "attempts": [
+   {
+    "attempt_no": 1,
+    "source": "batch+manual_capture",
+    "t_end": "2026-12-17 11:20:00",
+    "ledger_before": 1952,
+    "ledger_after": 1944,
+    "ledger_delta": -8,
+    "result": "ok",
+    "state": "ok",
+    "gen_seconds": null,
+    "grid_match_score": null,
+    "preview_match_score": null,
+    "upload_title": null,
+    "fill_in": null,
+    "note": "batch submitted T14 (1952->1944); run stopped when Wi-Fi was switched by the tester at 11:11; after reconnect the job was in My AI Artwork and opened fine. Pink fur coat, corset, ram-horn headband, goat in sunglasses: matches Def thumbnail",
+    "classification": "product_ok"
+   }
+  ],
+  "screenshots": [
+   "T14_a1_style.png",
+   "T14_a1_artwork.png",
+   "T14_a1_result.png"
+  ]
+ }
+]

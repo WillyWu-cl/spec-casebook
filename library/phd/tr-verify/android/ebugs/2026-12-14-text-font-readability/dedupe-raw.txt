@@ -1,0 +1,37 @@
+
+2 of 2 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[1] PHD-A 20.19.5 - [AIAgent][UI] Text: Some font names in the Font list are hard to read in light and dark mode
+      feature='Text'  terms=['Text']  searched 199 candidate(s)
+    ! 22%  closed    PHA262026-0291  PHD-A 20.13.0 - Text: The [All Language] tab is overlapping with the font list title
+              shares phrase "font list"
+              why Close: old ASP ticket, no comment API — `bug PHA262026-0291 --log`
+    ! 22%  closed    PHA252025-0475  PHD-A 20.4.0 - [Light mode]Edit Room: The UI in Edit Room is changed to Dark mode after 
+              shares phrase "dark mode"
+              why Close: old ASP ticket, no comment API — `bug PHA252025-0475 --log`
+      44%  closed    PHA262026-0061  PHD-A 20.10.0 - [Light mode][UX]New_User_Offer: The font color of the countdown text is 
+              why Close: old ASP ticket, no comment API — `bug PHA262026-0061 --log`
+
+[2] Text font list font not obvious light mode
+      NO FEATURE NAME, fell back to keywords ['obvious', 'light', 'Text', 'font']  terms=['obvious', 'light', 'Text', 'font']  searched 355 candidate(s)
+    ! 33%  closed    PHA262026P0044  PHD-A 20.18.0 - [UX]AI_edit_agent: Text font size in long reply options are too small
+              shares phrase "text font"
+              why Close: no reason recognised  (1 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-02 WILLY_WU: Verified OK with 202610301914 build. Long reply options in AI Edit Agent now wrap onto several lines at normal text size. Risk test: n/a
+    ! 33%  closed    PHA262026-0291  PHD-A 20.13.0 - Text: The [All Language] tab is overlapping with the font list title
+              shares phrase "font list"
+              why Close: old ASP ticket, no comment API — `bug PHA262026-0291 --log`
+    ! 17%  closed    PHA252025-0556  PHD-A 20.5.0 - Quick_Actions-auto: The apply time of style "Focus" and "Light" is slow
+              shares label "light"
+              why Close: old ASP ticket, no comment API — `bug PHA252025-0556 --log`
+      67%  closed    PHA262026-0061  PHD-A 20.10.0 - [Light mode][UX]New_User_Offer: The font color of the countdown text is 
+              why Close: old ASP ticket, no comment API — `bug PHA262026-0061 --log`
+      67%  closed    PHA252025-0748  PHD-A 20.8.0 - [Light mode][UX]IAP-Christmas: The font color of a part of the text in IA
+              why Close: old ASP ticket, no comment API — `bug PHA252025-0748 --log`
+      50%  closed    PHA262026-0421  PHD-A 20.17.0 - [Light mode]AI_Agent: The text on "photo to video" dialog is hard to see
+              why Close: old ASP ticket, no comment API — `bug PHA262026-0421 --log`
+      50%  closed    PHA252025-0490  PHD-A 20.4.0 - [Light mode][UX]AI_Face_Swap: The shadow on the bottom of the style list 
+              why Close: old ASP ticket, no comment API — `bug PHA252025-0490 --log`
+
+== Open in the pool on 20.19.5: 0 ticket(s) of 355 searched. Judge every entry against each one; the ranking above misses rewordings.

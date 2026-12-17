@@ -1,0 +1,1817 @@
+{
+ "tested_feature": "AI Creative Studio",
+ "test_start_point": "Launcher > AI Creative Studio > Try now > Template tab > Portrait / Creative category grid",
+ "test_time_limit": "No fixed limit set by the user; every one of the 14 new styles was run (no sampling). Actual: 09:43 - 11:27 (about 1 h 44 min), of which about 35 min went to my own tooling fixes and reruns, and about 10 min to a Wi-Fi problem the tester fixed by switching networks.",
+ "test_strategy_summary": "Read the TR and the style list sheet (Portrait Global / Creative Global tabs, en-US device so the Global list applies), match each of the 14 new GUIDs to its CMS thumbnail, then find every tile on the device by image signature (the grid has no text names), open it, check the style page preview against the thumbnail, upload the same source photo, Generate, wait for the job in My AI Artwork and inspect the full result. 12 styles ran through an ADB batch script with up to 3 attempts; T01 (flow exploration) and T02 (fill-in template, 1-4 photos, Greeting text) were run by hand. Credits were read before and after each generation, and the total output count was checked with Select All at the end.",
+ "functional_vs_ux_balance_summary": "Mostly functional: style applied, output produced, credits charged once. UX was noted along the way (Customize sheet, Recommendation dialog every time, photo not kept between styles). Display order in the category was checked against the sheet because the TR requires it.",
+ "all_step_records": [
+  {
+   "step_id": "S001",
+   "elapsed_time": " -> 2026-12-17 09:47:00",
+   "current_scope": "AI Creative Studio > Portrait > Flash Party",
+   "foreground_window": "com.cyberlink.photodirector/.pages.aiCreativeLab.AICreativeLabActivity",
+   "screenshot": "T01_flash_party_result.png",
+   "screenshot_metadata": "T01_flash_party_result.png.json",
+   "visible_main_entries": [
+    "Custom / Template tabs",
+    "category tabs (Christmas, Portrait, Creative, Halloween, Makeup, Collage)",
+    "template grid",
+    "credit balance",
+    "My AI Artwork shortcut"
+   ],
+   "candidate_actions": [
+    "open a template",
+    "upload photo",
+    "Customize (fill-in templates)",
+    "Generate",
+    "open My AI Artwork",
+    "Create More"
+   ],
+   "chosen_action": "Select template 'Flash Party' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Portrait'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Flash Party'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Flash Party'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Flash Party' Portrait template",
+   "why_this_is_high_probability": "Every user of a new style takes this exact path: pick the style in its category, upload a photo, Generate, view the result in My AI Artwork.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Flash Party'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = 00PHDa_Testing_Material/2.jpg (copied to Pictures/Casebook/tr261216_0041_src.jpg): one woman, front-facing, smiling, large clear face, half body, red top, ledger = 2048",
+   "after_state": "result page with a new item; ledger = 2040",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "T01_flash_party_result.png"
+   ],
+   "reviewer_notes": "Compare the result screenshot of 'Flash Party' with its CMS thumbnail (refs/ folder): background, outfit, props and layout should match while the face stays the source person's.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More returns to the same style page with the photo kept.",
+   "save_or_export_validation": "Each output opened full screen in the My AI Artwork viewer (edit / share / delete / download icons shown); download was not exercised.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "AI Creative Studio > Portrait > Flash Party",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "source": "manual",
+     "t_end": "2026-12-17 09:47:00",
+     "ledger_before": 2048,
+     "ledger_after": 2040,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 33,
+     "grid_match_score": null,
+     "preview_match_score": null,
+     "upload_title": null,
+     "fill_in": null,
+     "note": "4-panel mirror selfie + night flash; 'Happy New Year 2027' mirror writing present in full image (grid tile crop hides it); identity (dark wavy hair, red lips, smile) kept",
+     "classification": "product_ok"
+    }
+   ]
+  },
+  {
+   "step_id": "S002",
+   "elapsed_time": " -> 2026-12-17 11:24:00",
+   "current_scope": "AI Creative Studio > Portrait > New Year Frame",
+   "foreground_window": "com.cyberlink.photodirector/.pages.aiCreativeLab.AICreativeLabActivity",
+   "screenshot": "T02_m_result.png",
+   "screenshot_metadata": "T02_m_result.png.json",
+   "visible_main_entries": [
+    "Custom / Template tabs",
+    "category tabs (Christmas, Portrait, Creative, Halloween, Makeup, Collage)",
+    "template grid",
+    "credit balance",
+    "My AI Artwork shortcut"
+   ],
+   "candidate_actions": [
+    "open a template",
+    "upload photo",
+    "Customize (fill-in templates)",
+    "Generate",
+    "open My AI Artwork",
+    "Create More"
+   ],
+   "chosen_action": "Select template 'New Year Frame' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Portrait'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'New Year Frame'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'New Year Frame'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'New Year Frame' Portrait template",
+   "why_this_is_high_probability": "Every user of a new style takes this exact path: pick the style in its category, upload a photo, Generate, view the result in My AI Artwork.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'New Year Frame'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = 00PHDa_Testing_Material/2.jpg (copied to Pictures/Casebook/tr261216_0041_src.jpg): one woman, front-facing, smiling, large clear face, half body, red top, ledger = 1944",
+   "after_state": "result page with a new item; ledger = 1936",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "T02_a1_style.png",
+    "T02_m_customize.png",
+    "T02_m_picked.png",
+    "T02_m_ready.png",
+    "T02_m_style.png",
+    "T02_m_typed.png",
+    "T02_m_artwork.png",
+    "T02_m_result.png"
+   ],
+   "reviewer_notes": "Compare the result screenshot of 'New Year Frame' with its CMS thumbnail (refs/ folder): background, outfit, props and layout should match while the face stays the source person's.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More returns to the same style page with the photo kept.",
+   "save_or_export_validation": "Each output opened full screen in the My AI Artwork viewer (edit / share / delete / download icons shown); download was not exercised.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "retried 2 times; outcomes: ['needs_manual:fill_in_or_multi_photo', 'ok']",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "re-entered the feature page and regenerated",
+   "coverage_entry_updated": "AI Creative Studio > Portrait > New Year Frame",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "source": "batch script",
+     "t_end": "2026-12-17 09:58:40",
+     "ledger_before": 2040,
+     "ledger_after": null,
+     "ledger_delta": null,
+     "result": "needs_manual:fill_in_or_multi_photo",
+     "state": "needs_manual",
+     "gen_seconds": null,
+     "grid_match_score": 4.4,
+     "preview_match_score": 2.4,
+     "upload_title": "Upload ⁦1⁩ – ⁦4⁩ Photos",
+     "fill_in": null,
+     "note": null,
+     "classification": "needs_manual (handed to manual run)"
+    },
+    {
+     "attempt_no": 2,
+     "source": "manual",
+     "t_end": "2026-12-17 11:24:00",
+     "ledger_before": 1944,
+     "ledger_after": 1936,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 41,
+     "grid_match_score": null,
+     "preview_match_score": null,
+     "upload_title": "Upload 1 – 4 Photos",
+     "fill_in": {
+      "label": "Greeting",
+      "default": "Happy New Year",
+      "entered": "Cheers to 2027"
+     },
+     "note": "Customize sheet 'Personalize Your Text'; label Greeting (en, matches localization sheet); status Not set -> Set, kept after photo pick and after Create More. Output sign reads 'Cheers to 2027' = entered text applied; white star frame, gold balloons, champagne glasses match thumbnail. 1 photo used (1-4 allowed).",
+     "classification": "product_ok"
+    }
+   ]
+  },
+  {
+   "step_id": "S003",
+   "elapsed_time": " -> 2026-12-17 10:01:10",
+   "current_scope": "AI Creative Studio > Portrait > Glam Reflection",
+   "foreground_window": "com.cyberlink.photodirector/.pages.aiCreativeLab.AICreativeLabActivity",
+   "screenshot": "T03_a1_result.png",
+   "screenshot_metadata": "T03_a1_result.png.json",
+   "visible_main_entries": [
+    "Custom / Template tabs",
+    "category tabs (Christmas, Portrait, Creative, Halloween, Makeup, Collage)",
+    "template grid",
+    "credit balance",
+    "My AI Artwork shortcut"
+   ],
+   "candidate_actions": [
+    "open a template",
+    "upload photo",
+    "Customize (fill-in templates)",
+    "Generate",
+    "open My AI Artwork",
+    "Create More"
+   ],
+   "chosen_action": "Select template 'Glam Reflection' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Portrait'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Glam Reflection'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Glam Reflection'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Glam Reflection' Portrait template",
+   "why_this_is_high_probability": "Every user of a new style takes this exact path: pick the style in its category, upload a photo, Generate, view the result in My AI Artwork.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Glam Reflection'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = 00PHDa_Testing_Material/2.jpg (copied to Pictures/Casebook/tr261216_0041_src.jpg): one woman, front-facing, smiling, large clear face, half body, red top, ledger = 2040",
+   "after_state": "result page with a new item; ledger = 2032",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "T03_a1_style.png",
+    "T03_a1_artwork.png",
+    "T03_a1_result.png"
+   ],
+   "reviewer_notes": "Compare the result screenshot of 'Glam Reflection' with its CMS thumbnail (refs/ folder): background, outfit, props and layout should match while the face stays the source person's.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More returns to the same style page with the photo kept.",
+   "save_or_export_validation": "Each output opened full screen in the My AI Artwork viewer (edit / share / delete / download icons shown); download was not exercised.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "AI Creative Studio > Portrait > Glam Reflection",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "source": "batch script",
+     "t_end": "2026-12-17 10:01:10",
+     "ledger_before": 2040,
+     "ledger_after": 2032,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 41,
+     "grid_match_score": 3.6,
+     "preview_match_score": 1.3,
+     "upload_title": "Upload 1 Photo",
+     "fill_in": null,
+     "note": null,
+     "classification": "product_ok"
+    }
+   ]
+  },
+  {
+   "step_id": "S004",
+   "elapsed_time": " -> 2026-12-17 10:03:44",
+   "current_scope": "AI Creative Studio > Portrait > Hello 2027",
+   "foreground_window": "com.cyberlink.photodirector/.pages.aiCreativeLab.AICreativeLabActivity",
+   "screenshot": "T04_a1_result.png",
+   "screenshot_metadata": "T04_a1_result.png.json",
+   "visible_main_entries": [
+    "Custom / Template tabs",
+    "category tabs (Christmas, Portrait, Creative, Halloween, Makeup, Collage)",
+    "template grid",
+    "credit balance",
+    "My AI Artwork shortcut"
+   ],
+   "candidate_actions": [
+    "open a template",
+    "upload photo",
+    "Customize (fill-in templates)",
+    "Generate",
+    "open My AI Artwork",
+    "Create More"
+   ],
+   "chosen_action": "Select template 'Hello 2027' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Portrait'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Hello 2027'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Hello 2027'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Hello 2027' Portrait template",
+   "why_this_is_high_probability": "Every user of a new style takes this exact path: pick the style in its category, upload a photo, Generate, view the result in My AI Artwork.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Hello 2027'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = 00PHDa_Testing_Material/2.jpg (copied to Pictures/Casebook/tr261216_0041_src.jpg): one woman, front-facing, smiling, large clear face, half body, red top, ledger = 2032",
+   "after_state": "result page with a new item; ledger = 2024",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "T04_a1_style.png",
+    "T04_a1_artwork.png",
+    "T04_a1_result.png"
+   ],
+   "reviewer_notes": "Compare the result screenshot of 'Hello 2027' with its CMS thumbnail (refs/ folder): background, outfit, props and layout should match while the face stays the source person's.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More returns to the same style page with the photo kept.",
+   "save_or_export_validation": "Each output opened full screen in the My AI Artwork viewer (edit / share / delete / download icons shown); download was not exercised.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "AI Creative Studio > Portrait > Hello 2027",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "source": "batch script",
+     "t_end": "2026-12-17 10:03:44",
+     "ledger_before": 2032,
+     "ledger_after": 2024,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 40,
+     "grid_match_score": 8.4,
+     "preview_match_score": 1.3,
+     "upload_title": "Upload 1 Photo",
+     "fill_in": null,
+     "note": null,
+     "classification": "product_ok"
+    }
+   ]
+  },
+  {
+   "step_id": "S005",
+   "elapsed_time": " -> 2026-12-17 10:06:13",
+   "current_scope": "AI Creative Studio > Portrait > Frost Spark",
+   "foreground_window": "com.cyberlink.photodirector/.pages.aiCreativeLab.AICreativeLabActivity",
+   "screenshot": "T05_a1_result.png",
+   "screenshot_metadata": "T05_a1_result.png.json",
+   "visible_main_entries": [
+    "Custom / Template tabs",
+    "category tabs (Christmas, Portrait, Creative, Halloween, Makeup, Collage)",
+    "template grid",
+    "credit balance",
+    "My AI Artwork shortcut"
+   ],
+   "candidate_actions": [
+    "open a template",
+    "upload photo",
+    "Customize (fill-in templates)",
+    "Generate",
+    "open My AI Artwork",
+    "Create More"
+   ],
+   "chosen_action": "Select template 'Frost Spark' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Portrait'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Frost Spark'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Frost Spark'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Frost Spark' Portrait template",
+   "why_this_is_high_probability": "Every user of a new style takes this exact path: pick the style in its category, upload a photo, Generate, view the result in My AI Artwork.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Frost Spark'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = 00PHDa_Testing_Material/2.jpg (copied to Pictures/Casebook/tr261216_0041_src.jpg): one woman, front-facing, smiling, large clear face, half body, red top, ledger = 2024",
+   "after_state": "result page with a new item; ledger = 2016",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "T05_a1_style.png",
+    "T05_a1_artwork.png",
+    "T05_a1_result.png"
+   ],
+   "reviewer_notes": "Compare the result screenshot of 'Frost Spark' with its CMS thumbnail (refs/ folder): background, outfit, props and layout should match while the face stays the source person's.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More returns to the same style page with the photo kept.",
+   "save_or_export_validation": "Each output opened full screen in the My AI Artwork viewer (edit / share / delete / download icons shown); download was not exercised.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "AI Creative Studio > Portrait > Frost Spark",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "source": "batch script",
+     "t_end": "2026-12-17 10:06:13",
+     "ledger_before": 2024,
+     "ledger_after": 2016,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 31,
+     "grid_match_score": 3.8,
+     "preview_match_score": 0.8,
+     "upload_title": "Upload 1 Photo",
+     "fill_in": null,
+     "note": null,
+     "classification": "product_ok"
+    }
+   ]
+  },
+  {
+   "step_id": "S006",
+   "elapsed_time": " -> 2026-12-17 10:09:27",
+   "current_scope": "AI Creative Studio > Portrait > Sunset Jetsetter",
+   "foreground_window": "com.cyberlink.photodirector/.pages.aiCreativeLab.AICreativeLabActivity",
+   "screenshot": "T06_a1_result.png",
+   "screenshot_metadata": "T06_a1_result.png.json",
+   "visible_main_entries": [
+    "Custom / Template tabs",
+    "category tabs (Christmas, Portrait, Creative, Halloween, Makeup, Collage)",
+    "template grid",
+    "credit balance",
+    "My AI Artwork shortcut"
+   ],
+   "candidate_actions": [
+    "open a template",
+    "upload photo",
+    "Customize (fill-in templates)",
+    "Generate",
+    "open My AI Artwork",
+    "Create More"
+   ],
+   "chosen_action": "Select template 'Sunset Jetsetter' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Portrait'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Sunset Jetsetter'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Sunset Jetsetter'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Sunset Jetsetter' Portrait template",
+   "why_this_is_high_probability": "Every user of a new style takes this exact path: pick the style in its category, upload a photo, Generate, view the result in My AI Artwork.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Sunset Jetsetter'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = 00PHDa_Testing_Material/2.jpg (copied to Pictures/Casebook/tr261216_0041_src.jpg): one woman, front-facing, smiling, large clear face, half body, red top, ledger = 2016",
+   "after_state": "result page with a new item; ledger = 2008",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "T06_a1_style.png",
+    "T06_a1_artwork.png",
+    "T06_a1_result.png"
+   ],
+   "reviewer_notes": "Compare the result screenshot of 'Sunset Jetsetter' with its CMS thumbnail (refs/ folder): background, outfit, props and layout should match while the face stays the source person's.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More returns to the same style page with the photo kept.",
+   "save_or_export_validation": "Each output opened full screen in the My AI Artwork viewer (edit / share / delete / download icons shown); download was not exercised.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "AI Creative Studio > Portrait > Sunset Jetsetter",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "source": "batch script",
+     "t_end": "2026-12-17 10:09:27",
+     "ledger_before": 2016,
+     "ledger_after": 2008,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 45,
+     "grid_match_score": 2.3,
+     "preview_match_score": 0.4,
+     "upload_title": "Upload 1 Photo",
+     "fill_in": null,
+     "note": null,
+     "classification": "product_ok"
+    }
+   ]
+  },
+  {
+   "step_id": "S007",
+   "elapsed_time": " -> 2026-12-17 10:12:39",
+   "current_scope": "AI Creative Studio > Portrait > Warm Spark",
+   "foreground_window": "com.cyberlink.photodirector/.pages.aiCreativeLab.AICreativeLabActivity",
+   "screenshot": "T07_a1_result.png",
+   "screenshot_metadata": "T07_a1_result.png.json",
+   "visible_main_entries": [
+    "Custom / Template tabs",
+    "category tabs (Christmas, Portrait, Creative, Halloween, Makeup, Collage)",
+    "template grid",
+    "credit balance",
+    "My AI Artwork shortcut"
+   ],
+   "candidate_actions": [
+    "open a template",
+    "upload photo",
+    "Customize (fill-in templates)",
+    "Generate",
+    "open My AI Artwork",
+    "Create More"
+   ],
+   "chosen_action": "Select template 'Warm Spark' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Portrait'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Warm Spark'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Warm Spark'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Warm Spark' Portrait template",
+   "why_this_is_high_probability": "Every user of a new style takes this exact path: pick the style in its category, upload a photo, Generate, view the result in My AI Artwork.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Warm Spark'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = 00PHDa_Testing_Material/2.jpg (copied to Pictures/Casebook/tr261216_0041_src.jpg): one woman, front-facing, smiling, large clear face, half body, red top, ledger = 2008",
+   "after_state": "result page with a new item; ledger = 2000",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "T07_a1_style.png",
+    "T07_a1_artwork.png",
+    "T07_a1_result.png"
+   ],
+   "reviewer_notes": "Compare the result screenshot of 'Warm Spark' with its CMS thumbnail (refs/ folder): background, outfit, props and layout should match while the face stays the source person's.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More returns to the same style page with the photo kept.",
+   "save_or_export_validation": "Each output opened full screen in the My AI Artwork viewer (edit / share / delete / download icons shown); download was not exercised.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "AI Creative Studio > Portrait > Warm Spark",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "source": "batch script",
+     "t_end": "2026-12-17 10:12:39",
+     "ledger_before": 2008,
+     "ledger_after": 2000,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 36,
+     "grid_match_score": 3.8,
+     "preview_match_score": 0.2,
+     "upload_title": "Upload 1 Photo",
+     "fill_in": null,
+     "note": null,
+     "classification": "product_ok"
+    }
+   ]
+  },
+  {
+   "step_id": "S008",
+   "elapsed_time": " -> 2026-12-17 10:16:09",
+   "current_scope": "AI Creative Studio > Portrait > Firework Night",
+   "foreground_window": "com.cyberlink.photodirector/.pages.aiCreativeLab.AICreativeLabActivity",
+   "screenshot": "T08_a1_result.png",
+   "screenshot_metadata": "T08_a1_result.png.json",
+   "visible_main_entries": [
+    "Custom / Template tabs",
+    "category tabs (Christmas, Portrait, Creative, Halloween, Makeup, Collage)",
+    "template grid",
+    "credit balance",
+    "My AI Artwork shortcut"
+   ],
+   "candidate_actions": [
+    "open a template",
+    "upload photo",
+    "Customize (fill-in templates)",
+    "Generate",
+    "open My AI Artwork",
+    "Create More"
+   ],
+   "chosen_action": "Select template 'Firework Night' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Portrait'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Firework Night'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Firework Night'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Firework Night' Portrait template",
+   "why_this_is_high_probability": "Every user of a new style takes this exact path: pick the style in its category, upload a photo, Generate, view the result in My AI Artwork.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Firework Night'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = 00PHDa_Testing_Material/2.jpg (copied to Pictures/Casebook/tr261216_0041_src.jpg): one woman, front-facing, smiling, large clear face, half body, red top, ledger = 2000",
+   "after_state": "result page with a new item; ledger = 1992",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "T08_a1_style.png",
+    "T08_a1_artwork.png",
+    "T08_a1_result.png"
+   ],
+   "reviewer_notes": "Compare the result screenshot of 'Firework Night' with its CMS thumbnail (refs/ folder): background, outfit, props and layout should match while the face stays the source person's.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More returns to the same style page with the photo kept.",
+   "save_or_export_validation": "Each output opened full screen in the My AI Artwork viewer (edit / share / delete / download icons shown); download was not exercised.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "AI Creative Studio > Portrait > Firework Night",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "source": "batch script",
+     "t_end": "2026-12-17 10:16:09",
+     "ledger_before": 2000,
+     "ledger_after": 1992,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 35,
+     "grid_match_score": 2.6,
+     "preview_match_score": 0.5,
+     "upload_title": "Upload 1 Photo",
+     "fill_in": null,
+     "note": null,
+     "classification": "product_ok"
+    }
+   ]
+  },
+  {
+   "step_id": "S009",
+   "elapsed_time": " -> 2026-12-17 10:20:02",
+   "current_scope": "AI Creative Studio > Portrait > Runway Descent",
+   "foreground_window": "com.cyberlink.photodirector/.pages.aiCreativeLab.AICreativeLabActivity",
+   "screenshot": "T09_a1_result.png",
+   "screenshot_metadata": "T09_a1_result.png.json",
+   "visible_main_entries": [
+    "Custom / Template tabs",
+    "category tabs (Christmas, Portrait, Creative, Halloween, Makeup, Collage)",
+    "template grid",
+    "credit balance",
+    "My AI Artwork shortcut"
+   ],
+   "candidate_actions": [
+    "open a template",
+    "upload photo",
+    "Customize (fill-in templates)",
+    "Generate",
+    "open My AI Artwork",
+    "Create More"
+   ],
+   "chosen_action": "Select template 'Runway Descent' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Portrait'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Runway Descent'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Runway Descent'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Runway Descent' Portrait template",
+   "why_this_is_high_probability": "Every user of a new style takes this exact path: pick the style in its category, upload a photo, Generate, view the result in My AI Artwork.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Runway Descent'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = 00PHDa_Testing_Material/2.jpg (copied to Pictures/Casebook/tr261216_0041_src.jpg): one woman, front-facing, smiling, large clear face, half body, red top, ledger = 1992",
+   "after_state": "result page with a new item; ledger = 1984",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "T09_a1_style.png",
+    "T09_a2_style.png",
+    "T09_a1_artwork.png",
+    "T09_a1_result.png"
+   ],
+   "reviewer_notes": "Compare the result screenshot of 'Runway Descent' with its CMS thumbnail (refs/ folder): background, outfit, props and layout should match while the face stays the source person's.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More returns to the same style page with the photo kept.",
+   "save_or_export_validation": "Each output opened full screen in the My AI Artwork viewer (edit / share / delete / download icons shown); download was not exercised.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "AI Creative Studio > Portrait > Runway Descent",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "source": "batch script",
+     "t_end": "2026-12-17 10:20:02",
+     "ledger_before": 1992,
+     "ledger_after": 1984,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 46,
+     "grid_match_score": 3.9,
+     "preview_match_score": 0.8,
+     "upload_title": "Upload 1 Photo",
+     "fill_in": null,
+     "note": null,
+     "classification": "product_ok"
+    }
+   ]
+  },
+  {
+   "step_id": "S010",
+   "elapsed_time": " -> 2026-12-17 10:23:50",
+   "current_scope": "AI Creative Studio > Portrait > First Sunrise",
+   "foreground_window": "com.cyberlink.photodirector/.pages.aiCreativeLab.AICreativeLabActivity",
+   "screenshot": "T10_a1_result_recheck.png",
+   "screenshot_metadata": "T10_a1_result_recheck.png.json",
+   "visible_main_entries": [
+    "Custom / Template tabs",
+    "category tabs (Christmas, Portrait, Creative, Halloween, Makeup, Collage)",
+    "template grid",
+    "credit balance",
+    "My AI Artwork shortcut"
+   ],
+   "candidate_actions": [
+    "open a template",
+    "upload photo",
+    "Customize (fill-in templates)",
+    "Generate",
+    "open My AI Artwork",
+    "Create More"
+   ],
+   "chosen_action": "Select template 'First Sunrise' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Portrait'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'First Sunrise'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'First Sunrise'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'First Sunrise' Portrait template",
+   "why_this_is_high_probability": "Every user of a new style takes this exact path: pick the style in its category, upload a photo, Generate, view the result in My AI Artwork.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'First Sunrise'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = 00PHDa_Testing_Material/2.jpg (copied to Pictures/Casebook/tr261216_0041_src.jpg): one woman, front-facing, smiling, large clear face, half body, red top, ledger = 1984",
+   "after_state": "result page with a new item; ledger = 1976",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "T10_a1_style.png",
+    "T10_a1_artwork.png",
+    "T10_a1_result.png",
+    "T10_a1_result_recheck.png"
+   ],
+   "reviewer_notes": "Compare the result screenshot of 'First Sunrise' with its CMS thumbnail (refs/ folder): background, outfit, props and layout should match while the face stays the source person's.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More returns to the same style page with the photo kept.",
+   "save_or_export_validation": "Each output opened full screen in the My AI Artwork viewer (edit / share / delete / download icons shown); download was not exercised.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "AI Creative Studio > Portrait > First Sunrise",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "source": "batch script",
+     "t_end": "2026-12-17 10:23:50",
+     "ledger_before": 1984,
+     "ledger_after": 1976,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 31,
+     "grid_match_score": 2.5,
+     "preview_match_score": 21.7,
+     "upload_title": "Upload 1 Photo",
+     "fill_in": null,
+     "note": null,
+     "classification": "product_ok"
+    }
+   ]
+  },
+  {
+   "step_id": "S011",
+   "elapsed_time": " -> 2026-12-17 10:28:22",
+   "current_scope": "AI Creative Studio > Portrait > Retro Road Trip",
+   "foreground_window": "com.cyberlink.photodirector/.pages.aiCreativeLab.AICreativeLabActivity",
+   "screenshot": "T11_a1_result.png",
+   "screenshot_metadata": "T11_a1_result.png.json",
+   "visible_main_entries": [
+    "Custom / Template tabs",
+    "category tabs (Christmas, Portrait, Creative, Halloween, Makeup, Collage)",
+    "template grid",
+    "credit balance",
+    "My AI Artwork shortcut"
+   ],
+   "candidate_actions": [
+    "open a template",
+    "upload photo",
+    "Customize (fill-in templates)",
+    "Generate",
+    "open My AI Artwork",
+    "Create More"
+   ],
+   "chosen_action": "Select template 'Retro Road Trip' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Portrait'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Retro Road Trip'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Retro Road Trip'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Retro Road Trip' Portrait template",
+   "why_this_is_high_probability": "Every user of a new style takes this exact path: pick the style in its category, upload a photo, Generate, view the result in My AI Artwork.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Retro Road Trip'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = 00PHDa_Testing_Material/2.jpg (copied to Pictures/Casebook/tr261216_0041_src.jpg): one woman, front-facing, smiling, large clear face, half body, red top, ledger = 1976",
+   "after_state": "result page with a new item; ledger = 1968",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "T11_a1_style.png",
+    "T11_a1_artwork.png",
+    "T11_a1_result.png"
+   ],
+   "reviewer_notes": "Compare the result screenshot of 'Retro Road Trip' with its CMS thumbnail (refs/ folder): background, outfit, props and layout should match while the face stays the source person's.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More returns to the same style page with the photo kept.",
+   "save_or_export_validation": "Each output opened full screen in the My AI Artwork viewer (edit / share / delete / download icons shown); download was not exercised.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "AI Creative Studio > Portrait > Retro Road Trip",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "source": "batch script",
+     "t_end": "2026-12-17 10:28:22",
+     "ledger_before": 1976,
+     "ledger_after": 1968,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 43,
+     "grid_match_score": 4.3,
+     "preview_match_score": 1.5,
+     "upload_title": "Upload 1 Photo",
+     "fill_in": null,
+     "note": null,
+     "classification": "product_ok"
+    }
+   ]
+  },
+  {
+   "step_id": "S012",
+   "elapsed_time": " -> 2026-12-17 10:53:49",
+   "current_scope": "AI Creative Studio > Creative > Golden Gala Booth",
+   "foreground_window": "com.cyberlink.photodirector/.pages.aiCreativeLab.AICreativeLabActivity",
+   "screenshot": "T12_a1_result.png",
+   "screenshot_metadata": "T12_a1_result.png.json",
+   "visible_main_entries": [
+    "Custom / Template tabs",
+    "category tabs (Christmas, Portrait, Creative, Halloween, Makeup, Collage)",
+    "template grid",
+    "credit balance",
+    "My AI Artwork shortcut"
+   ],
+   "candidate_actions": [
+    "open a template",
+    "upload photo",
+    "Customize (fill-in templates)",
+    "Generate",
+    "open My AI Artwork",
+    "Create More"
+   ],
+   "chosen_action": "Select template 'Golden Gala Booth' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Creative'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Golden Gala Booth'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Golden Gala Booth'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Golden Gala Booth' Creative template",
+   "why_this_is_high_probability": "Every user of a new style takes this exact path: pick the style in its category, upload a photo, Generate, view the result in My AI Artwork.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Golden Gala Booth'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = same as Portrait, ledger = 1968",
+   "after_state": "result page with a new item; ledger = 1960",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "T12_a1_style.png",
+    "T12_a1_artwork.png",
+    "T12_a1_result.png"
+   ],
+   "reviewer_notes": "Compare the result screenshot of 'Golden Gala Booth' with its CMS thumbnail (refs/ folder): background, outfit, props and layout should match while the face stays the source person's.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More returns to the same style page with the photo kept.",
+   "save_or_export_validation": "Each output opened full screen in the My AI Artwork viewer (edit / share / delete / download icons shown); download was not exercised.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "retried 3 times; outcomes: ['tooling_failure:tile_not_found', 'tooling_failure:wrong_style_opened', 'ok']",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "re-entered the feature page and regenerated",
+   "coverage_entry_updated": "AI Creative Studio > Creative > Golden Gala Booth",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "source": "batch script",
+     "t_end": "2026-12-17 10:31:18",
+     "ledger_before": 1968,
+     "ledger_after": null,
+     "ledger_delta": null,
+     "result": "tooling_failure:tile_not_found",
+     "state": "tooling_failure",
+     "gen_seconds": null,
+     "grid_match_score": 60.0,
+     "preview_match_score": null,
+     "upload_title": null,
+     "fill_in": null,
+     "note": null,
+     "classification": "tooling_failure (fixed, rerun)"
+    },
+    {
+     "attempt_no": 2,
+     "source": "batch script",
+     "t_end": "2026-12-17 10:45:59",
+     "ledger_before": 1968,
+     "ledger_after": null,
+     "ledger_delta": null,
+     "result": "tooling_failure:wrong_style_opened",
+     "state": "tooling_failure",
+     "gen_seconds": null,
+     "grid_match_score": 8.3,
+     "preview_match_score": 29.5,
+     "upload_title": "Upload ⁦1⁩ – ⁦4⁩ Photos",
+     "fill_in": null,
+     "note": null,
+     "classification": "tooling_failure (fixed, rerun)"
+    },
+    {
+     "attempt_no": 3,
+     "source": "batch script",
+     "t_end": "2026-12-17 10:53:49",
+     "ledger_before": 1968,
+     "ledger_after": 1960,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 49,
+     "grid_match_score": 8.3,
+     "preview_match_score": 0.8,
+     "upload_title": "Upload ⁦1⁩ – ⁦4⁩ Photos",
+     "fill_in": null,
+     "note": null,
+     "classification": "product_ok"
+    }
+   ]
+  },
+  {
+   "step_id": "S013",
+   "elapsed_time": " -> 2026-12-17 11:08:31",
+   "current_scope": "AI Creative Studio > Creative > Crimson Gala",
+   "foreground_window": "com.cyberlink.photodirector/.pages.aiCreativeLab.AICreativeLabActivity",
+   "screenshot": "T13_a1_result.png",
+   "screenshot_metadata": "T13_a1_result.png.json",
+   "visible_main_entries": [
+    "Custom / Template tabs",
+    "category tabs (Christmas, Portrait, Creative, Halloween, Makeup, Collage)",
+    "template grid",
+    "credit balance",
+    "My AI Artwork shortcut"
+   ],
+   "candidate_actions": [
+    "open a template",
+    "upload photo",
+    "Customize (fill-in templates)",
+    "Generate",
+    "open My AI Artwork",
+    "Create More"
+   ],
+   "chosen_action": "Select template 'Crimson Gala' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Creative'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Crimson Gala'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Crimson Gala'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Crimson Gala' Creative template",
+   "why_this_is_high_probability": "Every user of a new style takes this exact path: pick the style in its category, upload a photo, Generate, view the result in My AI Artwork.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Crimson Gala'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = same as Portrait, ledger = 1960",
+   "after_state": "result page with a new item; ledger = 1952",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "T13_a1_style.png",
+    "T13_a1_artwork.png",
+    "T13_a1_result.png"
+   ],
+   "reviewer_notes": "Compare the result screenshot of 'Crimson Gala' with its CMS thumbnail (refs/ folder): background, outfit, props and layout should match while the face stays the source person's.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More returns to the same style page with the photo kept.",
+   "save_or_export_validation": "Each output opened full screen in the My AI Artwork viewer (edit / share / delete / download icons shown); download was not exercised.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "retried 2 times; outcomes: ['tooling_failure:tile_not_found', 'ok']",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "re-entered the feature page and regenerated",
+   "coverage_entry_updated": "AI Creative Studio > Creative > Crimson Gala",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "source": "batch script",
+     "t_end": "2026-12-17 11:05:11",
+     "ledger_before": 1960,
+     "ledger_after": null,
+     "ledger_delta": null,
+     "result": "tooling_failure:tile_not_found",
+     "state": "tooling_failure",
+     "gen_seconds": null,
+     "grid_match_score": 59.0,
+     "preview_match_score": null,
+     "upload_title": null,
+     "fill_in": null,
+     "note": null,
+     "classification": "tooling_failure (fixed, rerun)"
+    },
+    {
+     "attempt_no": 2,
+     "source": "batch script",
+     "t_end": "2026-12-17 11:08:31",
+     "ledger_before": 1960,
+     "ledger_after": 1952,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 51,
+     "grid_match_score": 3.2,
+     "preview_match_score": 0.1,
+     "upload_title": "Upload 1 Photo",
+     "fill_in": null,
+     "note": null,
+     "classification": "product_ok"
+    }
+   ]
+  },
+  {
+   "step_id": "S014",
+   "elapsed_time": " -> 2026-12-17 11:20:00",
+   "current_scope": "AI Creative Studio > Creative > Pink Velvet Lounge",
+   "foreground_window": "com.cyberlink.photodirector/.pages.aiCreativeLab.AICreativeLabActivity",
+   "screenshot": "T14_a1_result.png",
+   "screenshot_metadata": "T14_a1_result.png.json",
+   "visible_main_entries": [
+    "Custom / Template tabs",
+    "category tabs (Christmas, Portrait, Creative, Halloween, Makeup, Collage)",
+    "template grid",
+    "credit balance",
+    "My AI Artwork shortcut"
+   ],
+   "candidate_actions": [
+    "open a template",
+    "upload photo",
+    "Customize (fill-in templates)",
+    "Generate",
+    "open My AI Artwork",
+    "Create More"
+   ],
+   "chosen_action": "Select template 'Pink Velvet Lounge' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Creative'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Pink Velvet Lounge'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Pink Velvet Lounge'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Pink Velvet Lounge' Creative template",
+   "why_this_is_high_probability": "Every user of a new style takes this exact path: pick the style in its category, upload a photo, Generate, view the result in My AI Artwork.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Pink Velvet Lounge'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = same as Portrait, ledger = 1952",
+   "after_state": "result page with a new item; ledger = 1944",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "T14_a1_style.png",
+    "T14_a1_artwork.png",
+    "T14_a1_result.png"
+   ],
+   "reviewer_notes": "Compare the result screenshot of 'Pink Velvet Lounge' with its CMS thumbnail (refs/ folder): background, outfit, props and layout should match while the face stays the source person's.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More returns to the same style page with the photo kept.",
+   "save_or_export_validation": "Each output opened full screen in the My AI Artwork viewer (edit / share / delete / download icons shown); download was not exercised.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "AI Creative Studio > Creative > Pink Velvet Lounge",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "source": "batch+manual_capture",
+     "t_end": "2026-12-17 11:20:00",
+     "ledger_before": 1952,
+     "ledger_after": 1944,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": null,
+     "grid_match_score": null,
+     "preview_match_score": null,
+     "upload_title": null,
+     "fill_in": null,
+     "note": "batch submitted T14 (1952->1944); run stopped when Wi-Fi was switched by the tester at 11:11; after reconnect the job was in My AI Artwork and opened fine. Pink fur coat, corset, ram-horn headband, goat in sunglasses: matches Def thumbnail",
+     "classification": "product_ok"
+    }
+   ]
+  }
+ ],
+ "coverage_entry_list": [
+  "Portrait > Flash Party (Style_40324)",
+  "Portrait > New Year Frame customized (Style_40318)",
+  "Portrait > Glam Reflection (Style_40321)",
+  "Portrait > Hello 2027 (Style_40325)",
+  "Portrait > Frost Spark (Style_40320)",
+  "Portrait > Sunset Jetsetter (Style_40229)",
+  "Portrait > Warm Spark (Style_40323)",
+  "Portrait > Firework Night (Style_40319)",
+  "Portrait > Runway Descent (Style_40217)",
+  "Portrait > First Sunrise (Style_40322)",
+  "Portrait > Retro Road Trip (Style_40213)",
+  "Creative > Golden Gala Booth (Style_40303)",
+  "Creative > Crimson Gala (Style_40306)",
+  "Creative > Pink Velvet Lounge (Style_40308)",
+  "Fill-in: Customize > Greeting field (T02)",
+  "Category display order vs sheet (Portrait, Creative)",
+  "Credit ledger and output count"
+ ],
+ "covered_entry_list": [
+  "All 14 new styles generated once each and visually checked",
+  "Fill-in Greeting: label 'Greeting', default 'Happy New Year', entered 'Cheers to 2027' appears on the output sign",
+  "Credits 2048 -> 1936 = 14 x 8; 14 new items in My AI Artwork",
+  "Creative Global order: checked whole list (mismatch, ISSUE-01)",
+  "Portrait order: top of list consistent with the sheet (Baby Face, Flash Party NEW, Noir Satin, New Year Frame NEW ...)"
+ ],
+ "blocked_inconclusive_skipped_list_with_reasons": [
+  {
+   "entry": "CHT / JP style lists (Portrait CHT/JP, Creative CHT/JP tabs)",
+   "reason": "Device runs en-US; locale was not switched in this run, so only the Global lists were compared."
+  },
+  {
+   "entry": "Greeting label in other languages (祝福語 / 祝福语 / 挨拶 / Saludo / 인사 / Grüße / Salutation / Saluto / Приветствие)",
+   "reason": "Only en-US checked."
+  },
+  {
+   "entry": "T02 with 2-4 photos",
+   "reason": "Ran with 1 photo (the minimum); multi-person output not checked."
+  }
+ ],
+ "visible_but_uncovered_important_entries": [
+  "Portrait order checked only near the top of the list, not every one of the 11 new positions against the sheet's order numbers",
+  "Download / share of outputs"
+ ],
+ "issues": [
+  {
+   "issue_id": "ISSUE-01",
+   "title": "Creative (Global): the sheet's first six styles (order 1-6, incl. new Golden Gala Booth) are shown at the very end of the category - FIXED on recheck",
+   "classification": "Content / ordering (CMS data or app sort - not determined)",
+   "severity": "Medium",
+   "description": "The TR requires the category membership and display order to match the style list sheet. In the Creative tab the app shows the sheet's orders 7 -> 100 first and then orders 1-6 (GTA6 Grandma, GTA6 Poster, GTA6 Swagger, Playful Photobooth, Frosted Champagne, Golden Gala Booth NEW) after the last one. New styles Crimson Gala (order 10) and Pink Velvet Lounge (order 13) appear near the top as expected.",
+   "reproduction_path": "en-US device > AI Creative Studio > Try now > Template > Creative > scroll from top to the end",
+   "expected": "Order follows the Creative Global sheet: orders 1-6 first, Golden Gala Booth at position 6.",
+   "actual": "Orders 1-6 appear after order 100, at the end of the list; Golden Gala Booth is one of the last tiles.",
+   "evidence_steps": [
+    "creative_top.png",
+    "creative_bottom1.png",
+    "creative_bottom2.png",
+    "enum_creative/_sheet.jpg"
+   ],
+   "evidence_files": [
+    "creative_top.png",
+    "creative_bottom1.png",
+    "creative_bottom2.png",
+    "enum_creative/tiles.json"
+   ],
+   "reviewer_verification_notes": "creative_top.png: first tiles are sheet order 7 onwards (no GTA6 / Golden Gala). creative_bottom2.png: the GTA6 trio, Playful Photobooth, Frosted Champagne and Golden Gala Booth (NEW badge) are the last tiles. Could be CMS sort values or the app sorting; RD/content owner to confirm.",
+   "recheck": {
+    "date": "2026-12-17",
+    "by": "user said the order was corrected; app force-stopped and reopened, Creative tab rescanned",
+    "result": "fixed: tiles from the top now follow sheet orders 1,2,3,4,5,6,7,8,9,10,11,12 (GTA6 Poster Art, GTA6 Swagger Pose, GTA6 Grandma Scooter Heist, Frosted Champagne, Playful Photobooth, Golden Gala Booth NEW, Midnight Birthday, Life Storyboard, Midnight Glamour, Crimson Gala NEW, Midnight Martini, Heart Pop Flash)",
+    "evidence": [
+     "creative_recheck/s00.png",
+     "creative_recheck/s01.png",
+     "creative_recheck/s02.png",
+     "creative_recheck/s03.png"
+    ]
+   },
+   "status": "fixed (rechecked 2026-12-17)"
+  },
+  {
+   "issue_id": "ISSUE-02",
+   "title": "Golden Gala Booth: frame text says 'Goodbye 2027' next to 'hello 2027' (should be 'Goodbye 2026') in the thumbnail and in the output",
+   "classification": "Content (template thumbnail and generation prompt)",
+   "severity": "Low",
+   "description": "The booth frame shows 'Goodbye 2027' in a speech bubble and on a star beside 'hello 2027'. The CMS thumbnail already has the same text, and the generated output repeats it twice.",
+   "reproduction_path": "Template > Creative > Golden Gala Booth > upload any portrait > Generate",
+   "expected": "'Goodbye 2026' / 'hello 2027'.",
+   "actual": "'Goodbye 2027' / 'hello 2027'.",
+   "evidence_steps": [
+    "refs/T12.jpg",
+    "T12_a1_style.png",
+    "T12_a1_result.png"
+   ],
+   "evidence_files": [
+    "refs/T12.jpg",
+    "T12_a1_result.png"
+   ],
+   "reviewer_verification_notes": "T12_a1_result.png: speech bubble top-left and star bottom-left read 'Goodbye 2027'; bubble top-right reads 'hello 2027'. Same in refs/T12.jpg (CMS Def thumbnail)."
+  }
+ ],
+ "issue_list": [
+  "Creative (Global): the sheet's first six styles (order 1-6, incl. new Golden Gala Booth) are shown at the very end of the category - FIXED on recheck",
+  "Golden Gala Booth: frame text says 'Goodbye 2027' next to 'hello 2027' (should be 'Goodbye 2026') in the thumbnail and in the output"
+ ],
+ "issue_classification_and_severity": [
+  {
+   "issue_id": "ISSUE-01",
+   "title": "Creative (Global): the sheet's first six styles (order 1-6, incl. new Golden Gala Booth) are shown at the very end of the category - FIXED on recheck",
+   "classification": "Content / ordering (CMS data or app sort - not determined)",
+   "severity": "Medium"
+  },
+  {
+   "issue_id": "ISSUE-02",
+   "title": "Golden Gala Booth: frame text says 'Goodbye 2027' next to 'hello 2027' (should be 'Goodbye 2026') in the thumbnail and in the output",
+   "classification": "Content (template thumbnail and generation prompt)",
+   "severity": "Low"
+  }
+ ],
+ "functional_correctness_findings": [
+  "All 14 new styles open from their category, accept a photo, generate in 31-51 s and produce an output that matches the style's thumbnail (background, outfit, props, layout) while keeping the source person's face and hair.",
+  "T02 New Year Frame (fill-in): Customize > 'Personalize Your Text' sheet with a 'Greeting' field (default 'Happy New Year'); status changes Not set -> Set and stays Set after picking a photo and after Create More; the entered text 'Cheers to 2027' is rendered on the frame's sign.",
+  "Upload title is 'Upload 1 Photo' for 13 styles and 'Upload 1 – 4 Photos' for New Year Frame; picker shows (1/4) and 'Select 1 to 4 photos to continue.'",
+  "Each Generate charged exactly 8 credits once (2048 -> 1936 over 14 generations); no failure text in any viewer."
+ ],
+ "stability_and_performance_findings": [
+  "No crash, freeze or generation failure in 14 generations; generation time 31-51 s (median about 41 s).",
+  "On the first Wi-Fi the My AI Artwork thumbnails stayed on spinners (after_net_artwork.png); after the tester switched networks they all loaded within about 20 s (after_net_artwork2.png). The jobs had completed on the server; treated as environment, not filed."
+ ],
+ "ui_ux_workflow_findings": [
+  "The Recommendation (photo tips) dialog appears every time the photo picker opens.",
+  "The uploaded photo is not kept when the user goes back and opens another style; it is kept on Create More (same style).",
+  "After Generate the app goes straight to My AI Artwork with the job 'Processing…' at the top; the result opens from there."
+ ],
+ "content_localization_naming_findings": [
+  "The Greeting field label is 'Greeting' in en-US, matching the fill_in_params localization sheet.",
+  "Golden Gala Booth content text year error (ISSUE-02).",
+  "Observation: for Creative T12-T14 the app shows the ACMS 'Thumbnail (Def)' image (uploaded 12/03), not the image linked in the sheet's 'Thumbnails Link' column; the two differ visually.",
+  "Observation: sheet Portrait row for Style_40210 Midnight Vinyl carries 'New' in another column; it is not part of this TR."
+ ],
+ "places_where_general_users_are_most_likely_to_get_lost": [
+  "Customize row on New Year Frame says only 'Not set'; a user may generate with the default greeting without noticing the text can be changed."
+ ],
+ "least_intuitive_entry_points": [
+  "Grid tiles have no names, so a style can only be found by its picture."
+ ],
+ "unclear_names_or_labels": [],
+ "obvious_functional_abnormalities": [
+  "ISSUE-01 Creative order (fixed on recheck)",
+  "ISSUE-02 'Goodbye 2027'"
+ ],
+ "save_export_preview_or_output_findings": [
+  "Outputs open full screen in the My AI Artwork viewer; T10's first capture caught the viewer before the image loaded (tool timing), a recheck shows the full 2-panel image."
+ ],
+ "undo_redo_reset_findings": [
+  "Not applicable."
+ ],
+ "gating_subscription_credits_findings": [
+  "Cost shown 8 on every style; charged once per Generate at submit time; ledger and output count match (14 / 14)."
+ ],
+ "final_summary": "All 14 new AI Creative Studio styles (Portrait 11, Creative 3) were generated on Pixel 8a (PHD 20.19.5, Test Server) and every output shows its style correctly; the fill-in Greeting of New Year Frame is applied. Credits and outputs reconcile exactly (14 x 8 = 112, 14 new items). The Creative order problem found first (orders 1-6 at the end) was corrected and passes on recheck; one content problem remains: Golden Gala Booth says 'Goodbye 2027' instead of 'Goodbye 2026'. Tooling failures during the run (tile matching, scroll position, early screenshots) were mine, fixed and rerun with no credits spent.",
+ "top_3_fix_recommendations": [
+  "Done: Creative (Global) order corrected and rechecked on the device.",
+  "Correct the Golden Gala Booth thumbnail and prompt text to 'Goodbye 2026'.",
+  "Confirm which thumbnail (sheet link or ACMS Def) is intended for Golden Gala Booth, Crimson Gala and Pink Velvet Lounge."
+ ],
+ "generation_run_statistics": {
+  "total_items_attempted": 14,
+  "per_group": {
+   "Portrait": 11,
+   "Creative": 3
+  },
+  "succeeded": 14,
+  "succeeded_first_attempt": 11,
+  "succeeded_after_retry": [
+   {
+    "item": "New Year Frame",
+    "group": "Portrait",
+    "attempts": 2
+   },
+   {
+    "item": "Golden Gala Booth",
+    "group": "Creative",
+    "attempts": 3
+   },
+   {
+    "item": "Crimson Gala",
+    "group": "Creative",
+    "attempts": 2
+   }
+  ],
+  "failed_after_max_attempts": [],
+  "billable_submissions": 14,
+  "ledger_reconciliation": {
+   "credits_start": 2048,
+   "credits_end": 1936,
+   "charged_total": 112,
+   "charges": 14,
+   "unit_cost": 8,
+   "generations_submitted": 14,
+   "outputs_in_my_ai_artwork_today": 14,
+   "method": "My AI Artwork > AI Creative Studio > Select > Select All numbers items 1-24; items 1-14 are this run (item 14 = T01 Flash Party, item 13 = T03 Glam Reflection), items 15-24 are older outputs from another source photo.",
+   "result": "Matches: 14 styles x 8 = 112, no double charge, no charge without output. Tooling failures (T12 x2, T13 x1) stopped before Generate and charged nothing."
+  }
+ }
+}
