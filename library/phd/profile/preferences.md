@@ -23,3 +23,6 @@ this file.
   subscriptions only: credit purchases (`Monetize_Credit_*`) and one-time IAP packs (`Monetize_IAP_*`, user
   2026-12-14) may be bought on both platforms, the item and price
   confirmed before the final tap.
+- **[UX], never [UI]; [AIAgent][UX] any owner (user, 2026-12-17).** On PhotoDirector eBugs the [UI] tag is never
+  used: what would be [UI] is tagged [UX], so [AIAgent][UX] is an ordinary spec-driven tag (any owner, RD usually),
+  not the PowerDirector PM-decision tag; [UI] is an error (`product.json` › `ebug`, `library/phd/profile/ebug-tr-filer.md`).

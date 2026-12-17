@@ -10,6 +10,14 @@ belongs to no skill.
 - **eBug descriptions (reviewers, 2026-10-21/27).** One action per Repro step, a Spec Link on every entry, an image on
   every entry and the log excerpt on every failure-related one (shown on the review card), no video unless asked;
   `check_ebug_format.py` enforces them (overlay rules 1–3).
+- **PhotoDirector: [UX] replaces [UI] (user, 2026-12-17).** Asked in chat by the PhotoDirector Android tester while
+  reviewing the Event Tracking R1 batch (`library/phd/event-tracking/android/ebugs/2026-12-14-r1`): the rule
+  "`[AIAgent][UX]` only for a PM decision, BugBelong PM" (overlay rule 5, 2026-11-11) is PowerDirector's; the
+  PhotoDirector team never uses `[UI]` and tags every finding that would be `[UI]` as `[UX]`, so on PhotoDirector
+  `[AIAgent][UX]` is a normal spec-driven tag with any owner (RD usually) and `[UI]` is an error. Kept product-neutral in
+  the skills: `library/phd/product.json` › `ebug` (`ui_tag`, `agent_ux_any_owner`), read by `check_ebug_format.py` and
+  `verify_ebug_drafts.py`; PowerDirector has no block and keeps overlay rule 5 unchanged
+  (`library/phd/profile/preferences.md`, `library/phd/profile/ebug-tr-filer.md`).
 - **Filing account.** Review pages prefill Creator, TRCode, source tag and method from the newest filed batch
   (`node scripts/ebug-defaults.ts`); "Same build" / "Same TR" means that batch's TR once its header names the tested
   build (overlay rule 4).

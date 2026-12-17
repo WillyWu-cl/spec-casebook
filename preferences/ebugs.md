@@ -26,7 +26,8 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   off the drafts and review page (kept in `dedupe.txt`) unless it is closed and the bug is back: then a new card
   naming it (overlay, *Dedupe per OS*).
 - **eBug owner and type (RD, 2026-10-21; revertible).** Spec Agent v2 findings are `[AIAgent]` Functional or `[UI]`, owner
-  RD, never `[UX]`; a finding with no spec basis goes to PM for a decision; exploration (`[AIFound]`) keeps `[UX]`.
+  RD, never `[UX]`; a finding with no spec basis goes to PM for a decision; exploration (`[AIFound]`) keeps `[UX]`
+  (pdr; PhotoDirector differs, see its profile).
   The 2026-10-20 rule and how to restore it: `AGENTS-HISTORY.md` (same title, "Revert") and overlay rule 5.
 - **Text bugs go to RD or PM (2026-11-11).** RD when the spec states the text and the app shows something else; PM
   when the spec's own text must change (wrong, unclear, sheets disagree, none states it) (`owner.md`, overlay rule 5).
@@ -41,7 +42,8 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
 - **PM decisions propose a solution (2026-11-27).** A PM-decision eBug's Expect Result proposes the behaviour
   (`Proposal: … (PM to confirm).`), never only 「PM to decide whether …」 (`entry.md` › *Expect Result*).
 - **PM decisions on user experience are `[UX]` (2026-11-11).** Filed only to PM and about user experience →
-  `[AIAgent][UX]`, BugBelong PM; text stays `[UI]`, broken behaviour Functional (overlay rule 5).
+  `[AIAgent][UX]`, BugBelong PM; text stays `[UI]`, broken behaviour Functional (overlay rule 5) (pdr; PhotoDirector
+  differs, see its profile).
 - **Spec Link URL on its own line (2026-11-11).** `Spec Link: <source>, <board> board (…) -`, then the URL alone on
   the next line (overlay rule 2).
 - **TR box = the build's TR (2026-12-07).** The review page's TRCode box starts with the TR whose build the cards were

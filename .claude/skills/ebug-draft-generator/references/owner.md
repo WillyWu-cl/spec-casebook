@@ -14,7 +14,9 @@ decisions and past examples are in its profile (`node scripts/profile.ts <produc
 
 Spec Agent v2 findings rest on the spec, so an interaction or flow problem is Functional or `[UI]`, owner RD, never
 `[UX]` (overlay rule 5); RD forwards one to PM when it wants a ruling. Put the Class call in the header and its
-reasoning in the QA note.
+reasoning in the QA note. Unless the product's profile says otherwise: a product whose `product.json › ebug` sets
+`ui_tag` uses that tag (and Class) wherever this table says `[UI]`, and with `agent_ux_any_owner` its `[AIAgent][UX]`
+takes any owner (overlay rule 5).
 
 ## The basis of an expectation
 

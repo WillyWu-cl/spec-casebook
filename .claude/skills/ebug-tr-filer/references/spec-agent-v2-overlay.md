@@ -43,6 +43,11 @@ Both eBug skills read this file before drafting or filing. Rule numbers are cite
    confirm).`, user 2026-11-27), never only 「PM to decide whether …」: the drafts propose Type UX for it, and the reviewer's Type UX on
    the review page adds the tag. `check_ebug_format.py` fails `[AIAgent][UX]` owned by anyone but PM. This supersedes
    the 2026-10-20 rule "a UX problem goes to PM (BugBelong PM)" for RD-owned findings.
+   **Unless the product's profile says otherwise (2026-12-17).** A product whose `product.json` has an `ebug` block
+   changes the tags for its own eBugs: `"ui_tag": "UX"` means the product never uses `[UI]` (a finding that would be
+   `[UI]` is tagged `[UX]`, and `[UI]` is an error); `"agent_ux_any_owner": true` makes `[AIAgent][UX]` an ordinary
+   spec-driven tag (any owner, RD usually; no PM owner, Basis line or `Proposal:` required). `check_ebug_format.py`
+   and `verify_ebug_drafts.py` read the block for the product being checked; a product without it keeps this rule.
    **To revert** (back to `[AIAgent][UX]` with BugBelong PM): delete this rule 5 from this file (`.claude` and
    `.codex` copies), restore the 2026-10-20 wording of *eBug owner and type* in `preferences/ebugs.md` (kept in
    `AGENTS-HISTORY.md` under "Revert"), drop the UX line in the spec agent v2 skill's *eBug drafts and review page* step 1, and run

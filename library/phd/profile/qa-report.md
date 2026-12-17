@@ -71,3 +71,14 @@ Filed with `qa-report/references/final-report.md` as written (team template QR26
   Fail row; neither → 「Failed by known serious bug(s)」. Checkbox values `S1S2BugFound`, `BugVerifyFail`,
   `FailedByKnownSeriousBugS`; read back, then Save once. R11–R17 closed this way 2026-12-14 (R11/R13/R14/R15 S1/S2,
   R17 Bug verify fail, R12/R16 known serious).
+
+## CMS content TRs (project "PhotoDirector for Android content from CMS", user 2026-12-17)
+
+A content TR (new AI models, styles, templates from CMS) has no eBug rows. Its QR is a text-only Standard Report
+(template 14830) following QR261214-0001 / QR261217-0007: Short Description = the TR's + ` - Test Report`; Test Result
+`PHD-A Summary: <what is new> - OK`; Details a numbered list, one line per item checked
+(`1. New AI Model *3 (A, B, C) - OK`, `2. Localization *28 - OK`); no OS, language, version or attachments.
+After Create the page may stay on the form with no redirect: reload the TR and look for the new QR in its list.
+- New styles example (2026-12-17, TR261216-0041 → QR261217-0021): Test Result `PHD-A Summary: New Style *14 (Portrait *11, Creative *3) - OK`;
+  Details `1. New Style *14 (…) - OK`, `2. Category & Display Order - OK`, `3. Fill-in Template *1 (New Year Frame) - OK`.
+  Content-text slips the user waives (e.g. a year typo in a thumbnail) stay off the QR.

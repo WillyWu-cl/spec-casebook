@@ -56,7 +56,7 @@ SHEETFILE={"Speed Ramp SPEC":"Speed Ramp - SPEC (live).md",
            "AI Minidrama - PDRM MX":"AI Minidrama - PDRM MX.md"}
 AMBIG=collections.Counter(n.split(' ')[0] for n in SHEETFILE)   # 12/E -> 2, others -> 1
 SHEET=re.compile(r'\b\d+/E\b|\bSFT\b|\bchecklist\b'); CITE=re.compile(r'\{([^}]*\.(?:png|jpg|jpeg|txt))\}')   # .txt = cited log excerpts (2026-10-12)
-URL=re.compile(r'^Spec Link: (?:none - .+|.+ -\nhttps://www\.figma\.com/design/\S+|.+ - https://www\.figma\.com/design/\S+)$')   # URL on the next line since 2026-11-11; same-line kept for old batches
+URL=re.compile(r'^Spec Link: (?:none - .+|.+ -\nhttps://(?:www\.figma\.com/design|docs\.google\.com/spreadsheets/d)/\S+|.+ - https://www\.figma\.com/design/\S+)$')   # URL on the next line since 2026-11-11; same-line kept for old batches; a tracking sheet (qa_log_check, 2026-12-15) is a Google Sheets URL
 def norm(t):
     t=unicodedata.normalize('NFKC',t).replace('’',"'").replace('“','"').replace('”','"').lower()
     return re.sub(r'\s+',' ',t)   # transcripts wrap mid-sentence; compare on collapsed whitespace
@@ -65,6 +65,11 @@ def norm(t):
 # is checked for completeness against the entries instead of against a fixed list.
 if len(sys.argv) > 1:
     SPEC = {a: None for a in sys.argv[1:]}
+def product_ebug(md):   # library/<product>/product.json › ebug (ui_tag, agent_ux_any_owner); {} = default rules (2026-12-17)
+    import json; parts=os.path.abspath(md).replace('\\','/').split('/')
+    if 'library' not in parts or len(parts)<=parts.index('library')+1: return {}
+    pj='/'.join(parts[:parts.index('library')+2])+'/product.json'
+    return (json.load(open(pj,encoding='utf-8')).get('ebug') or {}) if os.path.isfile(pj) else {}
 fails=[]; warns=[]
 def chk(c,m):
     if not c: fails.append(m)
@@ -77,7 +82,7 @@ for md,steps in SPEC.items():
     chk(not wd or min(wd)>max(set(nums)-set(wd),default=0),f"{md}: filed entry after a withdrawn one")
     chk(not wd or re.search(r'^# ⛔ ',txt,re.M),f"{md}: withdrawn entries but no ⛔ section heading")
     chk(nums==list(range(1,len(nums)+1)),f"{md}: numbers"); chk(len(set(ids))==len(ids),f"{md}: dup id")
-    nimg=nspec=maxsd=0; rep=[]; devs=set()
+    nimg=nspec=maxsd=0; rep=[]; devs=set(); PE=product_ebug(md)
     for (n,iid,t,cls,sev,own),body in zip(heads,bodies):
         body=body.split('\n# Not raised')[0]
         desc=re.search(r'\*\*Description:\*\*\s*\n\s*```\n(.+?)\n```',body,re.S).group(1)
@@ -88,6 +93,7 @@ for md,steps in SPEC.items():
         # MUI entries (user, 2026-11-24): Class UI, tagged [MUI] or language tags; check_ebug_format.py --mui has the detail
         if re.search(r'^MUI:',desc,re.M): chk(cls=='UI' and len(tags)>1,f"{md} e{n}: MUI entry needs Class UI and [MUI] or language tags")
         else: chk((len(tags)==1) if cls=='Functional' else (cls in tags[1:]),f"{md} e{n}: tag vs Class {cls}")
+        if PE.get('ui_tag','UI')!='UI': chk(cls!='UI' and 'UI' not in tags[1:],f"{md} e{n}: this product uses [{PE['ui_tag']}], not [UI] (product.json › ebug.ui_tag)")
         chk(desc.count('Device:')==1 and desc.count('<Claude Reviewed>')==1,f"{md} e{n}: note lines")
         prose=desc[:desc.rindex('Note:')]
         links=[m.group(0) for m in re.finditer(r'^Spec Link:.*(?:\nhttps?://\S+)?',desc,re.M)]; nspec+=len(links)
@@ -123,8 +129,9 @@ for md,steps in SPEC.items():
             if cls=='UX' and tags and tags[0]=='AIAgent':
                 # user, 2026-11-11: [AIAgent][UX] is a PM decision on a UX problem (BugBelong PM);
                 # ALLOW_AGENT_UX=1 is the revert switch (see check_ebug_format.py --allow-agent-ux)
-                chk(own=='PM' or os.environ.get('ALLOW_AGENT_UX')=='1',f"{md} e{n} ({iid}): [AIAgent] UX entries are PM decisions: Owner must be PM")
-            elif cls=='UX':
+                # product.json › ebug.agent_ux_any_owner: [AIAgent][UX] is an ordinary spec-driven tag on that product
+                chk(own=='PM' or PE.get('agent_ux_any_owner') or os.environ.get('ALLOW_AGENT_UX')=='1',f"{md} e{n} ({iid}): [AIAgent] UX entries are PM decisions: Owner must be PM")
+            elif cls=='UX' and PE.get('ui_tag')!='UX':
                 chk(re.search(r'^Basis: (External|None)\b',desc,re.M),f"{md} e{n} ({iid}): Class UX needs 'Basis: External — …' or 'Basis: None — …'")
         ipath=re.search(r'\*\*Images:\*\* `([^`]+)`',body).group(1).rstrip('/')
         pre=mdname[:9]

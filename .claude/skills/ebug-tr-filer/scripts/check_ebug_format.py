@@ -38,6 +38,15 @@ MUI entries (user, 2026-11-24; spec-agent-v2 references/mui.md): pass --mui <lib
 An entry with a 'MUI: <translation|truncation> — <tags|all>' Note line is tagged [AIAgent][MUI] when the translation
 is missing in every implemented language, else [AIAgent][<LANG>][<LANG>]… with the tags mui.json gives (read from
 the translation sheet or asked of the user, never invented); a truncation bug names exactly one language.
+
+Per-product eBug rules (2026-12-17): library/<product>/product.json › ebug may change the type tags for one product.
+  "ui_tag": "UX"             — the product never uses [UI]: a finding that would be [UI] is tagged [UX] (no Basis
+                               line needed), and [UI] is an error;
+  "agent_ux_any_owner": true — [AIAgent][UX] is an ordinary spec-driven tag (any owner, no Basis line, no PM
+                               Proposal requirement), not the PM-decision tag.
+The product folder comes from --product-dir, else from the bodies path (library/<product>/…), else from the
+product.json whose <platform>.short_prefix is --product, else from the folder named like the prefix's stem.
+With no ebug block the rules above apply unchanged.
 """
 import argparse, json, os, re, sys
 
@@ -45,6 +54,7 @@ SOURCE_TAGS = {"EDF", "AIFound", "AIAgent", "MXFound", "AMD", "OEM"}
 TYPE_TAGS = {"UI", "UX", "MX", "MUI"}
 TAG = r"[A-Za-z0-9_\-]+"
 MUI_LANGS = []      # language tags in mui.json order (--mui); base language excluded
+PRODUCT_EBUG = {}   # library/<product>/product.json › ebug (ui_tag, agent_ux_any_owner); empty = default rules
 BELONGS_WEB = {"RD", "Setup Kit", "PC-Art", "PC-Doc", "PM", "Marketing", "RD-ECL"}
 # Old "API spellings": the server stores them as sent, matching no web-form option.
 BELONGS_OLD = {"RDSK": "Setup Kit", "PCArt": "PC-Art", "PCDoc": "PC-Doc"}
@@ -192,6 +202,18 @@ def check_basis(key, tags, note, belong, rep, allow_agent_ux):
         if k != "None" and len(text) < 8:
             rep.err(key, f"Basis: {k} names no feature / product and document",
                     "e.g. 'Basis: In-product — Text to Image: Stop keeps the credits (Spec Link 8/E Stop)'")
+    if PRODUCT_EBUG.get("ui_tag", "UI") != "UI" and "UI" in tags[1:]:
+        ui = PRODUCT_EBUG["ui_tag"]
+        rep.err(key, f"this product uses [{ui}], not [UI] (product.json › ebug.ui_tag)",
+                f"replace [UI] with [{ui}] in the Short Description")
+    if tags and tags[0] == "AIAgent" and ux and PRODUCT_EBUG.get("agent_ux_any_owner"):
+        # product.json › ebug.agent_ux_any_owner: [AIAgent][UX] is a spec-driven tag here, any owner, no Basis
+        if kinds & {"External", "None"}:
+            rep.err(key, "[AIAgent] entry rests on another product or on nothing — not a spec-driven bug",
+                    "hold it and raise it as an exploration (AIFound) UX finding or a PM question")
+        return
+    if ux and tags[0] != "AIAgent" and PRODUCT_EBUG.get("ui_tag") == "UX":
+        return  # [UX] also stands for what would be [UI] on this product: no Basis line required
     if tags and tags[0] == "AIAgent":
         # user, 2026-11-11: a user-experience problem that goes only to PM for a decision is [AIAgent][UX], owner PM
         if ux and belong != "PM" and not allow_agent_ux:
@@ -280,7 +302,8 @@ def check_proposal(key, expect, tags, belong, rep):
            "to the Menu it was opened from (PM to confirm).' / 摘要：建議：…（請 PM 確認）; reasoning in the QA note")
     if asks and not has_proposal:
         rep.err(key, "Expect Result only asks for a decision — propose a solution (user, 2026-11-27)", fix)
-    elif (tags or [])[:1] == ["AIAgent"] and "UX" in (tags or [])[1:] and belong == "PM" and not has_proposal:
+    elif (tags or [])[:1] == ["AIAgent"] and "UX" in (tags or [])[1:] and belong == "PM" and not has_proposal \
+            and not PRODUCT_EBUG.get("agent_ux_any_owner"):
         rep.err(key, "[AIAgent][UX] PM decision has no 'Proposal:' Expect Result (user, 2026-11-27)", fix)
 
 
@@ -491,6 +514,44 @@ def check_meta(key, e, rep):
             rep.err(key, f"reproduce probability is {out}/{times}, which is impossible")
 
 
+def _repo_root():
+    d = os.path.dirname(os.path.abspath(__file__))
+    for _ in range(6):
+        if os.path.isdir(os.path.join(d, "library")):
+            return d
+        d = os.path.dirname(d)
+    return None
+
+
+def load_product_ebug(product_dir, bodies, prefix):
+    """library/<product>/product.json › ebug for the product being checked ({} when there is none)."""
+    root = _repo_root()
+    cands = []
+    if product_dir:
+        cands.append(os.path.abspath(product_dir))
+    parts = os.path.abspath(bodies).replace("\\", "/").split("/")
+    if "library" in parts and len(parts) > parts.index("library") + 1:
+        cands.append("/".join(parts[:parts.index("library") + 2]))
+    if root:
+        lib = os.path.join(root, "library")
+        for d in sorted(os.listdir(lib)):
+            pj = os.path.join(lib, d, "product.json")
+            if not os.path.isfile(pj):
+                continue
+            try:
+                prod = json.load(open(pj, encoding="utf-8"))
+            except ValueError:
+                continue
+            if any(isinstance(v, dict) and v.get("short_prefix") == prefix for v in prod.values()):
+                cands.append(os.path.join(lib, d))
+        cands.append(os.path.join(lib, prefix.split("-")[0].lower()))
+    for c in cands:
+        pj = os.path.join(c, "product.json")
+        if os.path.isfile(pj):
+            return json.load(open(pj, encoding="utf-8")).get("ebug") or {}
+    return {}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("bodies")
@@ -505,11 +566,15 @@ def main():
                     help="the user explicitly asked for video attachments on this batch")
     ap.add_argument("--allow-agent-ux", action="store_true",
                     help="permit [AIAgent][UX] (revert switch for the 2026-10-21 RD rule)")
+    ap.add_argument("--product-dir", default=None,
+                    help="library/<product> folder whose product.json › ebug holds per-product tag rules "
+                         "(default: worked out from the bodies path or --product)")
     ap.add_argument("--mui", default=None,
                     help="the feature's mui.json: language tags MUI entries may carry (spec-agent-v2 references/mui.md)")
     ap.add_argument("--no-link-ok", default="", type=lambda v: {k for k in v.split(",") if k},
                     help="comma-separated keys the reviewer approved without a Spec Link (record it in decisions.md)")
     a = ap.parse_args()
+    PRODUCT_EBUG.update(load_product_ebug(a.product_dir, a.bodies, a.product))
 
     if a.mui:
         cfg = json.load(open(a.mui, encoding="utf-8"))

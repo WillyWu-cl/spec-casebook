@@ -216,5 +216,10 @@
     "stop": [
       "TBD"
     ]
+  },
+  "ebug": {
+    "_note": "Per-product eBug tag rules (user, 2026-12-17), read by check_ebug_format.py and verify_ebug_drafts.py. ui_tag: this product never uses [UI]; a finding that would be [UI] is tagged [UX], and [UI] is an error. agent_ux_any_owner: [AIAgent][UX] is an ordinary spec-driven tag (any owner, RD usually), not the PM-decision tag (overlay rule 5 applies unchanged where this block is absent).",
+    "ui_tag": "UX",
+    "agent_ux_any_owner": true
   }
 }
