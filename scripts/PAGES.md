@@ -176,16 +176,17 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   after it went out, those a hotfix fixed and those a later version fixed listed apart, read automatically where
   possible and filled in on the page where not; each version sums up what leaked, from CS, from VIP, and what QA
   saw on the forum and reproduced, 「不只是 GM 後發的 bug」; and the two menus had not shown**).** A bug is escaped by
-  where it came from: a customer-service ticket (the 「[CS] …」 project, a 「_CS:」 or [CS] title), a VIP user's report
-  ([VIP] / [VVIP]), a forum report QA reproduced ([Forum], or said on the page: eCL has no mark for it), or a bug QA
+  where it came from: a customer-service ticket (the 「[CS] …」 project, a 「_CS:」 or [CS] title);
+  a CS tag also with its ticket number, 「[CS003194680]」: anything opening with 「[CS」 that goes on
+  with no letter (user, 2026-12-18), a forum report QA reproduced ([Forum], or said on the page: eCL has no mark for it), or a bug QA
   filed after the GM day for that version. A customer's report counts for the release that was out when it was
   filed, whatever version its title names; a QA bug filed after the GM day whose fix went into a build of that same
   version did not escape (it counts as found before). Where a fix went comes from eCL's 「Close to build」
   (「17.0.0.2612151」 → 17.0.0): a version off the Kanban is a hotfix, a later Kanban version is 「later」, a bug still
-  open is 「not fixed yet」, a closed one with no build is 「not said」. Critical = S1 or S2. **The table** replaces
-  [CS] with 「CS / VIP critical」 (the critical ones from CS, VIP and the forum; its tooltip counts those not fixed
+  open is 「not fixed yet」, a closed one with no build is 「not said」. Critical = S1 or S2. **VIP is not a source (user, 2026-12-18:** VIP is no longer part of CS, so the tab drops it too**):** no VIP count, column, chip or menu choice; a [VIP] / [VVIP] title tag says nothing here, so such a bug is read like any other (a QA bug: escaped only when filed after the GM day and not fixed in that version), and an older 「vip」 mark is read as not said. **The table** replaces
+  [CS] with 「CS critical」 (the critical ones from CS and the forum; its tooltip counts those not fixed
   or not said), 「Fixed by hotfix」 and 「Fixed in later version」. **Under the table**, a folded block per released
-  version, its summary line the counts by source (「16.8.0: 15 escaped · CS 2 · VIP 0 · forum 0 · QA after GM 13 ·
+  version, its summary line the counts by source (「16.8.0: 15 escaped · CS 2 · forum 0 · QA after GM 13 ·
   14 critical」); inside, one sentence on the customers' critical issues by fix, two rows of count chips that filter
   the list (Came from; Fix: the shared `.cb-facets`, each count true to the other choice), then one row per bug:
   its title without the shared 「PDR-A 16.8.0 - 」 prefix, a muted line (code, S, status, filed), the source and the
@@ -199,7 +200,7 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   `library/<product>/escapes.<platform>.json` (`reason`, `table`, `source`, `fix`, `version`; also
   `scripts/quality.ts … mark`). The store keeps each bug's build and 「Close to build」 since 2026-12-16; a store read
   before shows the fix after its next read, and the notes say so.
-- **AT pages and Confirm (user, 2026-12-01).** A table's conversion lives in `at/<platform>/<feature>/` at the repo root
+- **AT pages and Confirm (user, 2026-12-01).** A table's conversion lives in `at/<platform>/<product>/<feature>/` at the repo root
   (moved out of the library 2026-12-04). Once its `conversion.json` exists the Dashboard lists the table under Regression (AT) as 「Waiting to be confirmed」
   while it stays under Agentic runs, where its AT cell is 「Confirm AT」 (this computer only): the checklist is
   accepted, and the whole table leaves Agentic runs. On the Regression (AT) tab a converted feature opens its AT
@@ -292,6 +293,17 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   Blocked, Skipped, [AT Found] eBugs (this run / open: filed since the latest build started, of every one still open; eCL Short Descriptions tagged `[AT Found]`, or `[AT]`; user, 2026-12-02; no PM column), and the build's own
   report last (Allure, ReportPortal, else JUnit). The job is `at.json` in the feature folder (「Link Jenkins job」 or
   `regression.ts … --jenkins <job URL>`); keys stay in `config/at-credentials.json` (git-ignored, user 2026-11-27: copy `config/at-credentials.example.json`; `~/.spec-agent-v2/` still read) (`lib/at-results.ts`).
+  **Allure suites (user, 2026-12-18; PhotoDirector Android, `PHD_Android_SFT`):** a suite job that publishes an Allure
+  report on Jenkins and nothing else is read from that report (`product.json` › `at`: `"jenkins"`, `"source":
+  "allure"`; a build that lists no Allure action is still asked for the report before its console counts). Each
+  Allure suite the entry names (`suites[].allure_suite`) is a line of its own, 「<job> › <Allure suite>」, counted from
+  the report's suite tree; a sub-suite (one scenario file's id) is a folder, as a ReportPortal folder is. A converted
+  table links itself to the sub-suite its one scenario file names (`@allure.sub_suite`) and is counted by its own
+  stories (its checklist's scenarios): where its blocks were merged into a file the team already had, only those
+  stories are its figures and the rest stay on the suite's line; until one of them is in the latest build it stays
+  「Not run yet」. Its AT results page reads each test from the report (class and method, message, the report's
+  history) and lays it on the checklist by story and title: in a scenario suite a step with a title is a test, the
+  action steps before it run inside it. The job's [AT Found] eBugs are counted on its first suite line only.
   **Core AT suite (user, 2026-11-27):** the automated cases the spec agent v2 did not create are one line, named after its
   job, from the product's suite job (`product.json` › `at`; PDR Android: `PDR_Android_SFT`). **SFT only, a section of
   its own (user, 2026-12-03):** the suite shows SFT results alone (no BFT or other jobs) in a 「Core AT suite」 section
@@ -301,7 +313,7 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   whose tests sit in the suite is linked to its top-level folder (`regression.ts <feature> android --folder
   <folder>`, or 「Link AT results」), and its row is that folder of the same launch. **Linked by itself (user,
   2026-12-04):** a converted table with no link is linked at the next refresh when its AT code's one tests folder
-  (`at/<platform>/<feature>/code/tests/<folder>`) is a folder of that launch by exactly that name; unlinking keeps it off (`"auto": false`). **The suite row holds only the
+  (`at/<platform>/<product>/<feature>/code/tests/<folder>`) is a folder of that launch by exactly that name; unlinking keeps it off (`"auto": false`). **The suite row holds only the
   cases not created by the spec agent v2 (user, 2026-11-27):** a converted table's linked folder leaves its figures. Folders
   are not spec agent v2 features by name: `ai_video_upscaler` is AI Video Upscaler, not Video Enhance (KP-138).
 - **Settings: this computer and this browser (user, 2026-11-27).** The Settings page keeps this computer's settings
@@ -313,7 +325,13 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   and remove this entry.
 - **Dashboard versions and results (user, 2026-11-27).** Pass, Fail and Blocked count each case at its newest result
   from any run (R1 pass, pass, fail; R2 re-runs 2 and 3 as fail, blocked → 1 / 1 / 1), opening Results' 「Latest
-  results」 (`boards.ts latestTally`, `results-page.ts`). **A Fail follows its eBugs (user, 2026-12-16):** 「Refresh
+  results」 (`boards.ts latestTally`, `results-page.ts`). **A run going now counts from zero (user, 2026-12-17):** while a
+  table's last run is Running, its Pass, Fail and Blocked, the bar under its name and the group's total show that run's
+  own results as recorded, 0 0 0 when it starts and rising as it records, the same figures Progress shows (user,
+  2026-12-18: no Fail follows its eBugs while the run goes; that rule counts again when it has stopped), each count opening
+  Results on that run; the page reads them again every 10 seconds while any run is Running, as Progress does. When
+  the run is no longer Running the newest results from any run come back (`latestTally` › `only`, `running` in
+  `/boards.json`, `shown` in `boards-page.tpl`). **A Fail follows its eBugs (user, 2026-12-16):** 「Refresh
   eBugs」 lowered the open eBugs but left the Fail count, so a version read as few bugs with many failures. A case whose
   newest result is Fail and whose linked eBugs are all finished in eCL is counted by what eCL says, on the Dashboard,
   in To do and on Results › Latest results alike, without touching results.csv: all Close (fix verified) → Pass; all

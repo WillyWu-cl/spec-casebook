@@ -13,7 +13,7 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   (`scripts/at.ts`): ask which priorities (P1, P2, P3 or a combination) when not said; cases that failed in the run
   are always included; MUI rows and design checks are never converted; locators come only from what runs recorded
   (`actions.jsonl`: runs call `case <ID>` at every row and prefer `id` / `lbl` over `tap X Y`); files go in
-  `at/<platform>/<feature>/` at the repo root (2026-12-04), and nothing is copied into the AT checkout or marked as AT until the
+  `at/<platform>/<product>/<feature>/` at the repo root (2026-12-04), and nothing is copied into the AT checkout or marked as AT until the
   user says so; test files come only from the product's AT material album, `product.json` › `at.material`
   (2026-12-04, `at-conversion/references/code-android.md` › *Test files*) (`at-conversion/SKILL.md`).
 - **AT chains link only actions (2026-12-07).** In converted AT code a `Check …` step is no link of the dependency
@@ -30,4 +30,8 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   read from the team's AT repo into `library/<product>/profile/at/<platform>/`; no test data or credential is
   copied; a locator the reference shows counts as recorded) (`at-conversion/SKILL.md` › *Platforms*, *The feature's reference*).
 - **AT results linked by themselves (2026-12-04).** A converted table's Regression (AT) row links itself to the suite
-  launch's folder named exactly as its `at/<platform>/<feature>/code/tests/<folder>`; never by a similar name (`scripts/PAGES.md`).
+  launch's folder named exactly as its `at/<platform>/<product>/<feature>/code/tests/<folder>`; never by a similar name (`scripts/PAGES.md`).
+- **AT results from an Allure report (2026-12-18).** A suite whose Jenkins job publishes Allure (`product.json` ›
+  `at`: `jenkins`, `source: allure`, `suites[].allure_suite`) shows one line per Allure suite; a converted table is
+  the sub-suite its scenario file names, counted only by its own stories where it shares the file with the team's
+  tests (`scripts/PAGES.md` › *Allure suites*, `lib/at-results.ts`).

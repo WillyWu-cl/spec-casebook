@@ -655,6 +655,13 @@ belongs to no skill.
   originals at checkpoints; the hub keeps every original (no limit yet); removed folders are moved aside, never
   deleted. Found on the way: this Mac's hub setting was gone and its folder followed the old repository address.
   Left to the user: Remote Login, starting the shared server, `--with-pages` and `autostart`.
+- **The hub's push key (2026-12-18).** User asked why a pushing computer must type the hub computer's password
+  (`ssh-copy-id`, once per computer) and whether it could go: the repo is only reached by authorized people, and they
+  wanted the fewest manual steps, "no putting in passcode or sending files manually", a key in the repo that works
+  for everyone being fine. Chosen over automatic enrolment through the hub's pages: one key pair committed in
+  `hub-key/`, which the hub installs limited to `scripts/hub-gate.ts` (rsync receiving into the hub folder's data,
+  in a sandbox on a Mac). This ends "no key is ever committed" for that one key, and `pr-check.ts` lets that file
+  through. Rule: `scripts/lib/hub.ts` › PUSH KEY; README › *The hub*.
 - **Escaped bugs by source and fix; hotfix marks; To do for everyone (2026-12-16).** User, as a list of notes on the
   Dashboard (from a review of it): on the Crash page, 「Hotfix 版要標出來（不在 kanban 的就是 hotfix）」; per released
   version, how many critical CS / VIP issues it had (「hotfix 修掉的，後續版本解掉的，這兩個可以分開列」; 「可以自動撈就
@@ -673,6 +680,11 @@ belongs to no skill.
   not there yet, alternatively before running new tests ask the user for the name". The filed batches already kept
   each ticket's Creator, so nothing was added to the filing; the owner is read from it, and a run on a table with
   nothing filed asks first.
+- **A run going now counts from zero (2026-12-17).** User: "on the dashboard, when a new run is started, the results
+  column should be cleared to be 0 0 0 and start going up in real time like the progress page". Before, the columns
+  kept every case's newest result from any run, so a new run changed them one case at a time and the page was read
+  again only when it came back into view. 2026-12-18, on a run whose Dashboard Fail (5) differed from Progress (13)
+  because eight failures had eBugs ruled not a bug: "match progress, update to follow the ebug rule at the end".
 - **A Fail follows its eBugs (2026-12-16).** User, on the Dashboard's Agentic tab: "when clicking the 'refresh ebug'
   button, if a bug have been closed, the ebug number gets updated, but the case results didn't so the numbers gave the
   appearance that there's little bugs with a lot of failures" (Christmas & New Year Sales Android showed Fail 88 beside
@@ -709,3 +721,20 @@ belongs to no skill.
   tested the table by hand. Kept per product in `product.json` › `at` › `results_owner`; `save` refuses an AT step
   linking `at-results` under another name. The agent's reading: conversions, priorities and checklist steps with no
   code keep the table's owners.
+
+- **AT results from an Allure report (user, 2026-12-18).** "this is the jenkins location of the phda results, figure
+  out how the AT tab should be wired in" (`http://192.168.17.37:8080/job/PHD_Android_SFT/`), then "Wire it in". The
+  job publishes only an Allure report (no ReportPortal launch, no JUnit), lists no Allure action, and its console's
+  pytest lines made the reader report 0 tests; five of the ten converted PhotoDirector Android tables are blocks
+  merged into a scenario file the team already had, so a sub-suite alone would have counted the team's tests as the
+  table's. The agent's reading: two lines (editor and GenAI), since their pass rates differ widely.
+- **CS tags with a ticket number (user, 2026-12-18).** "for anything regarding CS tag (CS/VIP), add regular
+  expression or add the \"[CS\" string (or both)", with four filed bugs titled 「PDR-A 17.0.0 - [AIFound][CS003194680]
+  …」: the Released versions tab matched only a bare [CS], so these were not counted as customer-service bugs. The
+  agent's reading: a letter after the tag's name ([CSV]) is another tag. The agent had widened [VIP] / [VVIP] the same
+  way; the user had it taken out the same day ("remove vip from CS section").
+- **VIP is not a source on Released versions (user, 2026-12-18).** "since VIP is no longer included in CS, the
+  released version should remove that as well": the VIP count, the 「CS / VIP critical」 column name (now 「CS
+  critical」), the VIP chip and the menu choice are gone. The agent's reading: a [VIP] / [VVIP] title is then read
+  like any other bug (a QA bug, escaped only when filed after the GM day and not fixed in that version), not
+  dropped and not counted as CS; an older 「vip」 mark is read as not said.

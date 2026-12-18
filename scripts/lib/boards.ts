@@ -294,25 +294,29 @@ export function designStatus(feature: string, platform: string) {
  *  Results opens the same view as its 「Latest results」 run (results-page.ts).
  *  A Fail whose eBugs are all finished in eCL is counted by what eCL says (user, 2026-12-16; lib/closed-bugs.ts): all
  *  Close → Pass (`fixed` of the passes); ruled not a bug (NAB…) → Pass too (`ruled` of the passes; user, 2026-12-17);
- *  Won't fix, Postpone → still Fail. */
-export function latestTally(feature: string, platform: string): { pass: number; fail: number; blocked: number; other: number; fixed: number; ruled: number } | null {
+ *  Won't fix, Postpone → still Fail.
+ *  `only` (user, 2026-12-17): one run's own results from zero, for the run going now: the Dashboard's Pass, Fail and
+ *  Blocked start at 0 0 0 when a run starts and rise as it records. They are the run's results as recorded, the same
+ *  figures Progress shows (user, 2026-12-18): no Fail follows its eBugs while the run goes; that rule counts again
+ *  when the run has stopped and the newest results from any run are shown. */
+export function latestTally(feature: string, platform: string, only?: string): { pass: number; fail: number; blocked: number; other: number; fixed: number; ruled: number; run?: string } | null {
   const csv = join(tableDir(feature, platform), 'cases.csv'), dir = join(tableDir(feature, platform), 'runs');
   const ids = new Set(byFile(csv, () => readRecords(readFileSync(csv, 'utf8')).filter(r => r.ID && r.Section !== 'MUI').map(r => r.ID), 'ids:') ?? []);
   const best = new Map<string, { at: number; result: string; run: string; carried: string }>();
   for (const n of names(dir).sort()) {
-    if (n.startsWith('_')) continue;
+    if (n.startsWith('_') || (only && n !== only)) continue;
     const c = join(dir, n, 'results.csv');
     const recs = byFile(c, () => readRecords(readFileSync(c, 'utf8')).filter(r => r.ID && r.Section !== 'MUI' && r.Result && !/^not run/i.test(r.Result)).map(r => ({ id: r.ID, at: Date.parse(r['Recorded At']) || 0, result: r.Result, carried: r.Carried ?? '' })), 'latest2:') ?? [];
     for (const r of recs) if (ids.has(r.id) && (best.get(r.id)?.at ?? -1) <= r.at) best.set(r.id, { at: r.at, result: r.result, run: n, carried: r.carried });
   }
-  if (!best.size) return null;
-  const settled = settledBy(feature, platform);
+  if (!best.size) return only ? { pass: 0, fail: 0, blocked: 0, other: 0, fixed: 0, ruled: 0, run: only } : null;
+  const settled = only ? () => null : settledBy(feature, platform);
   let pass = 0, fail = 0, blocked = 0, fixed = 0, ruled = 0;
   for (const [id, x] of best) {
     if (/^pass/i.test(x.result)) pass++; else if (/^block/i.test(x.result)) blocked++;
     else if (/^fail/i.test(x.result)) { const s = settled(id, x.at); if (s?.state === 'fixed') { pass++; fixed++; } else if (s) { pass++; ruled++; } else fail++; }
   }
-  return { pass, fail, blocked, other: best.size - pass - fail - blocked, fixed, ruled };
+  return { pass, fail, blocked, other: best.size - pass - fail - blocked, fixed, ruled, ...(only ? { run: only } : {}) };
 }
 
 /** A table's AT side (user, 2026-11-27): its Jenkins job (at.json), the latest build read from it and its [AT] eBugs
@@ -331,11 +335,11 @@ export function listBoards() {
     let title = '';
     // a table being saved right now (a half-written file) sits out this view; the rest of the list still shows
     const platforms = PLATFORMS.filter(p => existsSync(tableDir(id, p))).flatMap(platform => { try {
-      const m = readManifest(id, platform), drafts = openDrafts(id, platform), plan = newestPlan(id, platform);
+      const m = readManifest(id, platform), drafts = openDrafts(id, platform), plan = newestPlan(id, platform), last = lastRun(id, platform);
       title ||= m?.title ?? json(join(draftsDir(id, platform), drafts.at(-1) ?? '', 'spec.json'))?.title ?? '';
       const n = m ? caseCounts(id, platform) : null, plannedFor = planned(id, platform), ran = testedVersion(id, platform);
-      return [{ platform, version: m?.version ?? null, cases: n?.cases ?? m?.cases ?? null, mui_cases: n?.mui ?? 0, ran_cases: m ? ranCases(id, platform) : 0, approved_at: m?.approved_at ?? null, drafts, plan: !!(plan.md && plan.draft), runs: runCount(id, platform), last: lastRun(id, platform), latest: m ? latestTally(id, platform) : null, waiting: waiting(id, platform, m ? undefined : drafts.at(-1)), app: plannedFor?.version || ran, ran, items: plannedFor?.items ?? [], tested: lastTested(id, platform), at: readRegression(id)[platform] ?? null, ...atOf(id, platform),
-        // a table the at-conversion skill has converted (at/<platform>/<feature>/conversion.json, scripts/at.ts): listed under Regression (AT)
+      return [{ platform, version: m?.version ?? null, cases: n?.cases ?? m?.cases ?? null, mui_cases: n?.mui ?? 0, ran_cases: m ? ranCases(id, platform) : 0, approved_at: m?.approved_at ?? null, drafts, plan: !!(plan.md && plan.draft), runs: runCount(id, platform), last, latest: m ? latestTally(id, platform) : null, ...(m && last?.live ? { running: latestTally(id, platform, last.id) } : {}), waiting: waiting(id, platform, m ? undefined : drafts.at(-1)), app: plannedFor?.version || ran, ran, items: plannedFor?.items ?? [], tested: lastTested(id, platform), at: readRegression(id)[platform] ?? null, ...atOf(id, platform),
+        // a table the at-conversion skill has converted (at/<platform>/<product>/<feature>/conversion.json, scripts/at.ts): listed under Regression (AT)
         // as waiting to be confirmed until its AT mark is set (user, 2026-12-01)
         conversion: json(join(atDir(id, platform), 'conversion.json')) ?? null,
         bugs: bugCounts(id, platform), mui: m ? muiStatus(id, platform) : null, design: designStatus(id, platform) }];
@@ -347,7 +351,8 @@ export function listBoards() {
   for (const pr of products.values()) for (const su of pr.at_suites as any[]) {
     const r = su.result; if (!r?.folders) continue;
     const linked = (pr.features as any[]).flatMap(f => f.platforms.filter((p: any) => p.platform === su.platform && p.version && p.at && p.at.state !== 'na' && p.at_job?.folder && p.at_job.suite === su.id && r.folders[p.at_job.folder])
-      .map((p: any) => ({ folder: p.at_job.folder, title: f.title, ...r.folders[p.at_job.folder] })));
+      // the table's own figures of this build (a sub-suite it shares with other tests gives only its scenarios), else the folder's
+      .map((p: any) => ({ folder: p.at_job.folder, title: f.title, ...(p.at_result?.build === r.build && p.at_result.folder === p.at_job.folder ? { total: p.at_result.total, pass: p.at_result.pass, fail: p.at_result.fail, skip: p.at_result.skip } : r.folders[p.at_job.folder]) })));
     if (!linked.length) continue;
     const less = (k: 'total' | 'pass' | 'fail' | 'skip') => r[k] - linked.reduce((n: number, x: any) => n + x[k], 0);
     const total = less('total'), pass = less('pass'), fail = less('fail'), skip = less('skip');

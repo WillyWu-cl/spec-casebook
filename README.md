@@ -101,7 +101,7 @@ flowchart LR
 | **Run** | The table runs in phases and segments on the QA phone; every case is recorded with evidence, app logs and credit reads. | `runs/<date>-<phase>/` |
 | **eBugs** | Failed cases become eBug drafts, deduplicated against ECL, shown on a review page, filed only after your sign-off. | `ebugs/<date>/` |
 | **Coverage** | Figma boards with every control and arrow marked pressed, blocked, planned or excluded, with tap screenshots as proof. | Coverage page |
-| **AT** | A finished Android table becomes a checklist in the team's sheet format and pytest code. | `at/android/<feature>/` |
+| **AT** | A finished Android table becomes a checklist in the team's sheet format and pytest code. | `at/android/<product>/<feature>/` |
 
 ## Key concepts
 
@@ -550,7 +550,7 @@ against its own slice of the product's AT reference (`scripts/at-reference.ts`, 
 `library/<product>/profile/at/<platform>/`). You pick P1, P2, P3 or a mix; failed cases are always included. The
 output is a checklist in the team's sheet format (one sheet per feature, Step / Expected Result / Note) wired along
 the last run's segments, and pytest code in the AT repo's shape whose locators come from what the run recorded and
-from the existing AT tests of the feature. Files go in `at/<platform>/<feature>/` at the repo root; nothing is
+from the existing AT tests of the feature. Files go in `at/<platform>/<product>/<feature>/` at the repo root; nothing is
 copied into the AT repo until you say so. 「Mark as AT」 on the Dashboard (or `regression.ts`) then moves the table
 into the Regression (AT) list.
 
@@ -644,20 +644,47 @@ straight to the hub with rsync over SSH, so the hub's Dashboard is the complete 
 
 - **Sending** (any computer): `node scripts/hub.ts push [<product>[/<feature>]] [--dry-run]` sends this checkout's
   `library/` and `at/`: cases, results, run screenshots, logs, design boards and captures, committed or not. Nothing
-  is deleted on the hub, and a file that is newer there is never replaced (the push's line names it). Once per
-  computer, first: `ssh-copy-id <the account hub.json names>`.
+  is deleted on the hub, and a file that is newer there is never replaced (the push's line names it). Nothing is
+  set up or typed on a sending computer: the push signs in with the repo's own key (`hub-key/`, below).
+- **The push key** (2026-12-18): one SSH key pair is committed in `hub-key/`, so having the repo is what lets a
+  computer send. The hub installs it by itself (at `on`, and within 5 minutes of the pull that brings a new one),
+  limited to `scripts/hub-gate.ts`: the key can only let rsync write into the hub folder's `library/`, `at/`,
+  `pushes/` and `state-in/`. It opens no shell, reads no file back and cannot touch the hub's code (on a Mac hub,
+  rsync runs in a sandbox). `node scripts/hub.ts key` shows whether the hub accepts it. When someone leaves or the
+  key leaks: on the hub `node scripts/hub.ts key new`, commit and push; the old key stops working at the hub's next
+  pull and every other computer sends again after its own `git pull`.
+- **Repo key or personal key.** Sending needs only the repo key. A personal key is a computer's own SSH key added
+  to the hub's account: a full login, for whoever looks after the hub.
+
+  | | Repo key (the default) | Personal key |
+  | --- | --- | --- |
+  | What it is | The pair committed in `hub-key/`; every checkout has it | Your computer's own key, `~/.ssh/id_ed25519` |
+  | What it can do on the hub | Send files into the hub folder's data; no shell, no reading back, no change to the hub's code | Everything the hub's account can |
+  | Pick it when | You send files (everyone) | You sign in to the hub from another computer to look after it (logs, restarting its pages) |
+  | Set up on your computer | Nothing: `git pull` | `ssh-keygen -t ed25519` if you have no `~/.ssh/id_ed25519.pub`, then `ssh-copy-id <the account hub.json names>` and the hub account's password, once; or send the `.pub` file's one line to the hub's owner |
+  | Set up on the hub | Nothing by hand: `hub.ts on` installs it, and a new one within 5 minutes of the pull that brings it; `node scripts/hub.ts key` shows it and installs it if missing | `ssh-copy-id` does it; or the owner appends the line to `~/.ssh/authorized_keys` |
+  | Check it | On the hub `node scripts/hub.ts key`; anywhere `node scripts/hub.ts push --dry-run` | `ssh <the account hub.json names> true` returns without asking for a password |
+  | Take it away | On the hub `node scripts/hub.ts key new`, commit and push (it ends for everyone until they pull) | The owner deletes that computer's line from `~/.ssh/authorized_keys` |
+
+  A push offers both: a personal key loaded in the computer's SSH agent is tried first, then the repo key. So a
+  computer that ran `ssh-copy-id` before 2026-12-18 keeps working, and nobody has to choose. The hub account's
+  password is never needed for sending.
 - **By itself**: `--light` is the small push (results, plans, cases, eBug drafts, and a 480 px copy of each run
   screenshot): a run sends it after each recorded case, a Save and a To do save send it, and an open `pages.ts` sends
   it every 10 minutes for a feature with a run going and every hour for everything. The full push (original
   screenshots, logs, recordings) goes at each checkpoint and at the wrap-up. Results on the hub shows the small copy
   until the original arrives. One push runs at a time; `node scripts/hub.ts` shows the last one. A push typed in a
   terminal shows a moving bar on one line (files compared first, then percent, files and size sent, and the file
-  going); a push the pages or a run asks for, or one with `--quiet`, prints nothing until its result.
+  going); a push the pages or a run asks for, or one with `--quiet`, prints nothing until its result. Every push
+  first reads the token usage of the runs that recorded in the last day (their `tokens.jsonl`, from this computer's
+  own transcripts), so the hub's Progress shows it without anyone opening Progress on the run's computer.
 - **Where the hub is**: `hub.json` at the repo root (committed): its pages' address, the SSH account and the folder
-  files go to. No passcode or key is ever committed.
+  files go to. No passcode is committed; the one key that is, `hub-key/`, only sends files (above).
 - **Becoming the hub** (that computer's own setting, never in git): `node scripts/hub.ts on` marks it, writes
   `hub.json` (commit it) and makes the hub's folder, `~/spec-agent-v2-hub`: a clone for the code whose `library/` and
-  `at/` git leaves alone, filled first with that computer's own files. Turn on Remote Login in System Settings.
+  `at/` git leaves alone, filled first with that computer's own files. Turn on Remote Login in System Settings. The folder gets its own
+  packages (`npm install --omit=dev`, by `on` and at every start of `serve` when one is missing or the lock file
+  changed): without them a page that needs one does not start.
   `node scripts/hub.ts serve` starts the hub's pages from that folder: shared on the network with one kept passcode,
   on the address's port, following `origin/main` for its code every 5 minutes. They show and never save: review and
   save on your own computer's pages, then push (To do comments are the exception: typed on the hub, kept there).
@@ -668,7 +695,7 @@ straight to the hub with rsync over SSH, so the hub's Dashboard is the complete 
   the hub's own.
 - `node scripts/hub.ts` shows the hub, whether it answers, and on the hub which computer sent files when.
 
-Not on the hub yet: AT and Skip marks, an SSH key limited to the hub's folder, a way in from outside the office
+Not on the hub yet: AT and Skip marks, a way in from outside the office
 network, and a limit on how long the hub keeps original screenshots.
 
 **Settings and 「Rules and knowledge」.** `/settings/` holds this browser's appearance, language and name (usage is always shown as a
@@ -711,7 +738,7 @@ has no Figma screenshot from its spec PDF; `--runs <folders>` limits the page to
 │   ├── figma/                # Figma plugin scripts run through use_figma
 │   └── test/                 # npm test
 ├── templates/                # Exported table template
-├── at/<platform>/<feature>/  # AT conversion of a table: selection, flow, checklist, pytest code (at-conversion)
+├── at/<platform>/<product>/<feature>/  # AT conversion of a table: selection, flow, checklist, pytest code (at-conversion)
 └── library/
     ├── knowledge/            # Facts true of every CyberLink product (KC-…)
     └── <product>/            # pdr = PowerDirector, phd = PhotoDirector
@@ -840,7 +867,7 @@ current list.
 | `whats-next` | Refreshes the Dashboard's 「To do」 summary after every test on a device (run, recheck, MUI, design check, verification), Save, filing or AT conversion |
 | `crash-rate` | The Dashboard's 「Crashes & known bugs」 tab: crash rates per version read from iDelphiva (the connector must be connected in the session) and saved; the product's open eBugs read from eCL |
 | `qa_log_check` | Event tracking (Mixpanel, UMA…) against the product's tracking sheet: parse every tab, list what each platform has to verify, journeys and account states, log capture, and the log scored event by event (wrong values, missing params, events missing from one sink) |
-| `capabilities` | `/capabilities`: everything the repo can do (the workflows, and also knowledge, rules, page servers, settings, roadmap, upkeep, where things are), what each needs, and whether this computer is ready |
+| `capabilities` | `/capabilities`: everything the repo can do (the workflows, and also knowledge, rules, page servers, settings, roadmap, upkeep, where things are), what each needs, whether this computer is ready, and for each a guide: when to pick it, how to set it up, how to use it (`references/guides.md`, one more per phone platform) |
 
 Each skill's `SKILL.md` holds its workflow; details sit in `references/` and are read only when a task needs them,
 so a run segment doesn't load the analysis rules. **Products and platforms are kept apart the same way:** a skill
@@ -935,7 +962,7 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | Script | What it does |
 | --- | --- |
 | `pages.ts [--lan] [--passcode <code>] [--port <n>] [--idle <min>]` | The Dashboard, every table's tabs, Settings and Rules and knowledge on one address |
-| `hub.ts [push [<product>[/<feature>]] \| on \| serve \| off \| address [<url>] \| pull]` | The hub: show it, send this checkout's files to it (rsync over SSH), become it, start its pages |
+| `hub.ts [push [<product>[/<feature>]] \| on \| serve \| key [new] \| off \| address [<url>] \| pull]` | The hub: show it, send this checkout's files to it (rsync over SSH), become it, start its pages |
 | `plan-page.ts`, `results-page.ts`, `coverage-page.ts`, `design-page.ts` | Single pages, built or served alone |
 | `roadmap.ts <product\|all> fetch \| show` | Reads the Kanban roadmap into `releases.json` and each `release.json` |
 | `skip.ts [<product> <platform> "<item title>" [--note "<why>"] [--off]]` | Marks a roadmap item as skipped (no table, tested and filed by hand): listed apart on the Dashboard, left out of To do |

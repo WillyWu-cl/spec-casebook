@@ -125,7 +125,7 @@ function start(c: Child) {
     proc.stdout!.on('data', b => { if (c.port) return; out += b; const m = out.match(/http:\/\/127\.0\.0\.1:(\d+)\//); if (m && c.proc === proc) { c.port = +m[1]; out = ''; done(); } });
     proc.stderr!.on('data', b => { err += b; process.stderr.write(`[${c.key}] ${b}`); });
     // stopped on purpose (idle, code change) or replaced: nothing to report, the next request starts it again
-    proc.on('exit', code => { if (c.proc !== proc) { done(); return; } c.proc = undefined; const was = c.port; c.port = undefined; c.error = `${c.def.label} ${was ? 'stopped' : 'did not start'} (exit ${code}): ${err.trim().split('\n').slice(-3).join(' ')}`; done(); });
+    proc.on('exit', code => { if (c.proc !== proc) { done(); return; } c.proc = undefined; const was = c.port; c.port = undefined; c.error = `${c.def.label} ${was ? 'stopped' : 'did not start'} (exit ${code}): ${err.split('\n').map(l => l.trim()).find(l => /^(?:Uncaught )?\w*Error\b/.test(l)) ?? err.trim().split('\n').slice(-3).join(' ')}`; done(); });
   });
 }
 // a start stopped on purpose before it was up (a scripts change, the oldest of too many) leaves no port and no error:
@@ -343,7 +343,7 @@ const shareNote = () => lan ? tx('Shared on the network', '已在區域網路分
 // 「All features」 opens the Dashboard on this table's product and platform (user, 2026-12-01: from PDR iOS it went back
 // to the default PDR Android).
 // A converted table's agentic pages link to its AT pages (user, 2026-12-01: 「Agentic results」 on the AT pages led here with
-// no way back). Not a sixth tab: a link out, shown only once the table has a conversion (at/<platform>/<feature>/conversion.json).
+// no way back). Not a sixth tab: a link out, shown only once the table has a conversion (at/<platform>/<product>/<feature>/conversion.json).
 const atLink = (r: Ref) => existsSync(join(atDir(r.feature, r.platform), 'conversion.json'))
   ? `<span class="cb-sep"></span><a href="/${r.feature}/${r.platform}/at/" title="${esc('The AT pages of this table: checklist, coverage, AT results')}">${tx('AT checklist ↗', 'AT 清單 ↗')}</a>` : '';
 const tabBar = (r: Ref, current: string, version = '', gone = false) => {
@@ -488,6 +488,7 @@ async function saveAtSource(req: import('node:http').IncomingMessage, res: impor
     const body = JSON.parse(raw), feature = String(body.feature), platform = String(body.platform);
     // a URL is the table's own Jenkins job; a bare name is a folder of the product's suite launch
     const v = String(body.jenkins ?? '').trim();
+    // (the suite is the one whose last reading has a folder of that name: setAtSource)
     setAtSource(feature, platform, !v ? null : /^https?:\/\//.test(v) ? { jenkins: v } : { folder: v.replace(/^tests[\\/]/, '').replace(/[\\/]+$/, '') });
     if (v) await refreshAt([[feature, platform]]);
     json(200, boardsData(true));
@@ -569,7 +570,7 @@ setTimeout(weeklySnapshots, 20_000).unref(); setInterval(weeklySnapshots, 10 * 6
 
 // The AT pages of a table (user, 2026-12-01): its converted checklist, how far it covers the chosen cases, and its
 // automated results (scripts/at-page.tpl). A page set of its own at /<feature>/<platform>/at/, apart from the agentic
-// Cases / Progress / Results / Coverage / Design; read from the table's at/<platform>/<feature>/ folder on every view, no process of its own.
+// Cases / Progress / Results / Coverage / Design; read from the table's at/<platform>/<product>/<feature>/ folder on every view, no process of its own.
 function atData(ref: Ref, local: boolean) {
   const dir = atDir(ref.feature, ref.platform), j = (f: string) => { try { return JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch { return null; } };
   const m = readManifest(ref.feature, ref.platform), reading = atReading(ref.feature, ref.platform);
@@ -583,7 +584,14 @@ function atData(ref: Ref, local: boolean) {
 // The latest launch's tests on the checklist (user, 2026-12-04): Test_<section>::test_NNN is step NNN of the section
 // whose title gives that class name (lib/at-convert.ts className); a test of no section (code not made by the
 // at-conversion skill) keeps k = -1 and its own names. Read only for the launch the result counts.
-function atTestsOf(flow: { classes?: { title: string }[] } | null, t: AtTests | undefined, r: AtResult | null | undefined) {
+// From an Allure report (user, 2026-12-18): a test's story is its scenario and its title the title of the step that
+// checks (one test per check; the action steps before it run inside it), so k and i come from those.
+function atTestsOf(flow: { classes?: { title: string; steps?: { title?: string }[] }[] } | null, t: AtTests | undefined, r: AtResult | null | undefined) {
+  if (t && r?.allure && t.launch === r.build) {
+    const cls = new Map((flow?.classes ?? []).map((c, k) => [c.title, k]));
+    return { allure: r.allure, items: t.items.map(x => { const k = cls.get(x.st ?? '') ?? -1, i = k >= 0 ? (flow!.classes![k].steps ?? []).findIndex(s => s.title && s.title === x.d) : -1;
+      return { ...x, c: x.c || x.st || '', k: i >= 0 ? k : -1, i }; }), logs_capped: !!t.logs_capped };
+  }
   if (!t || !r?.launch || t.launch !== r.launch.id) return null;
   const cls = new Map((flow?.classes ?? []).map((c, k) => [className(c.title), k]));
   return { launch: r.launch, items: t.items.map(x => { const k = cls.get(x.c) ?? -1, m = /^test_(\d+)$/.exec(x.n);
