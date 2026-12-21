@@ -1,0 +1,74 @@
+
+5 of 13 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[Batch-Editing-Phase-2-01] PHD-A 20.20.0 - [AIAgent] Batch_Editing: Removing down to 1 photo asks 「Only 1 photo left」 and shows no switch toast
+      feature='Batch_Editing'  terms=['Batch_Editing']  searched 14 candidate(s)
+      no likely duplicate
+
+[Batch-Editing-Phase-2-02] PHD-A 20.20.0 - [AIAgent] Batch_Editing: Background Art 「All」 does not skip photos with no subject
+      feature='Batch_Editing'  terms=['Batch_Editing']  searched 14 candidate(s)
+      no likely duplicate
+
+[Batch-Editing-Phase-2-03] PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Batch Edit Discard Dialog keep button reads 「Keep」, not 「Keep Editing」
+      feature='Batch_Editing'  terms=['Batch_Editing']  searched 14 candidate(s)
+      no likely duplicate
+
+[Batch-Editing-Phase-2-04] PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Launcher shortcut reads 「Batch Editing」, not 「Batch Edit」
+      feature='Batch_Editing'  terms=['Batch_Editing']  searched 14 candidate(s)
+    ! 67%  OPEN      PHA262026P0255  PHD-A 20.20.0 - [AIAgent] Launcher: Tracking: Launcher_Shortcut_Appear on launch lists h
+              shares phrase "batch editing", phrase "launcher shortcut"
+
+[Batch-Editing-Phase-2-05] PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Filter room Reset clears only the current photo after 「All」
+      feature='Batch_Editing'  terms=['Batch_Editing']  searched 14 candidate(s)
+    ! 38%  OPEN      PHA262026P0121  PHD-A 20.19.0 - [AIAgent][UX] Batch_Editing: One Undo after an edit and 「All」 keeps the 
+              shares phrase "current photo"
+
+[Batch-Editing-Phase-2-06] PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: System Back with the Text menu open leaves Batch Edit Room
+      feature='Batch_Editing'  terms=['Batch_Editing']  searched 14 candidate(s)
+    ! 22%  closed    PHA262026P0059  PHD-A 20.19.0 - [AIAgent] Batch_Editing: System Back does not close the 「Discard changes
+              shares phrase "system back"
+              why Close: no reason recognised  (1 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-19 WILLY_WU: Verified OK with 202611181947 build. System Back now closes the 「Discard changes?」 dialog like Keep Editing and the edits are kept. Risk test: n/a
+    ! 22%  closed    PHA262026P0058  PHD-A 20.19.0 - [AIAgent] Batch_Editing: System Back does not close the AI Enhance confi
+              shares phrase "system back"
+              why Close: no reason recognised  (1 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-19 WILLY_WU: Verified OK with 202611181947 build. System Back now closes the 「Enhance 12 photos?」 dialog like Cancel and nothing is processed. Risk test: n/a
+
+[Batch-Editing-Phase-2-07] PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: ✕ in an untouched Text Room opens the Discard Dialog
+      feature='Batch_Editing'  terms=['Batch_Editing']  searched 14 candidate(s)
+      no likely duplicate
+
+[Batch-Editing-Phase-2-08] PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Sticker 「All」 keeps the other photos' committed objects
+      feature='Batch_Editing'  terms=['Batch_Editing']  searched 14 candidate(s)
+    ! 29%  OPEN      PHA262026P0121  PHD-A 20.19.0 - [AIAgent][UX] Batch_Editing: One Undo after an edit and 「All」 keeps the 
+              shares phrase "all keeps"
+
+[Batch-Editing-Phase-2-09] PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Background Art Room has no ⊕ and no 「Favorites」 category
+      feature='Batch_Editing'  terms=['Batch_Editing']  searched 14 candidate(s)
+      no likely duplicate
+
+[Batch-Editing-Phase-2-10] PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Background Art blocks the screen about 14 s detecting subjects on entry
+      feature='Batch_Editing'  terms=['Batch_Editing']  searched 14 candidate(s)
+      no likely duplicate
+
+[Batch-Editing-Phase-2-11] PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: A stock background applied to 12 photos is logged as one Stock_Usage
+      feature='Batch_Editing'  terms=['Batch_Editing']  searched 14 candidate(s)
+      no likely duplicate
+
+[Batch-Editing-Phase-2-12] PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Free user is not stopped at 「All」 with a Pexels stock background
+      feature='Batch_Editing'  terms=['Batch_Editing']  searched 14 candidate(s)
+      no likely duplicate
+
+[Batch-Editing-Phase-2-13] PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Home after a removal alone goes to the Launcher with no Discard Dialog
+      feature='Batch_Editing'  terms=['Batch_Editing']  searched 14 candidate(s)
+      43%  closed    PHA262026P0059  PHD-A 20.19.0 - [AIAgent] Batch_Editing: System Back does not close the 「Discard changes
+              why Close: no reason recognised  (1 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-19 WILLY_WU: Verified OK with 202611181947 build. System Back now closes the 「Discard changes?」 dialog like Keep Editing and the edits are kept. Risk test: n/a
+
+== Open in the pool on 20.20.0: 3 ticket(s) of 14 searched. Judge every entry against each one; the ranking above misses rewordings.
+      PHA262026P0224  Assigned     RD   202612040909  PHD-A 20.20.0 - [AIFound][Foldable][Inner-Portrait] Batch Editing: Tapping a Pexels photo opens the single-photo editor
+      PHA262026P0255  NewCreated   RD   202612161943  PHD-A 20.20.0 - [AIAgent] Launcher: Tracking: Launcher_Shortcut_Appear on launch lists hidden shortcuts, misses Batch_Editing
+      PHA262026P0272  NewCreated   RD   202612161943  PHD-A 20.20.0 - [AIAgent] Batch Editing: Tracking: apply_to_all sent as "TRUE" / "FALSE", sheet lists true / false

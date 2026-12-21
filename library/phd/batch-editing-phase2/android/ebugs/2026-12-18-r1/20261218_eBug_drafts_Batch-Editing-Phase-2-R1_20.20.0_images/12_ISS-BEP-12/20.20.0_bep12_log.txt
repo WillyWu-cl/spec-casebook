@@ -1,0 +1,6 @@
+# logcat excerpt, run 2026-12-18-r1, TC-088 (PhotoDirector 20.20.0, Galaxy S23, Free tier). Every [PHD-A][Analytics]
+# line from the Getty pick (19:50:56) to 「All」 with a Pexels background (19:52:33): no Monetize line at 「All」.
+2026-12-18 19:50:56.170 15310 15310 I [PHD-A][Analytics]: Photo_Feature_Apply:{"feature":"getty"}
+2026-12-18 19:50:56.263 15310 15310 I [PHD-A][Analytics]: Monetize_Subscription_Appear:{"feature":"background","room":"media_picker","from":"EditRoom"}
+2026-12-18 19:51:49.485 15310 15310 I [PHD-A][Analytics]: Photo_Feature_Appear:{"feature":"pexels"}
+2026-12-18 19:52:33.345 15310 15310 I [PHD-A][Analytics]: BatchEdit_Feature_Apply:{"feature":"background","apply_to_all":"TRUE","apply_to_all_count":"1"}

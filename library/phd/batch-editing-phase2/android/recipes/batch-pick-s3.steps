@@ -1,0 +1,11 @@
+# Starts in the photo picker on 「Batch」 (0/20) with album 「Casebook」 open (the Section 3 stand-ins ① ② ③ ④, /sdcard/Pictures/Casebook/).
+# The picker does not keep this album after leaving it (it went back to Set01): open the album dropdown and scroll the list down to 「Casebook」 by hand first (the album rows are not in the page source).
+# Picks the four tiles in the order ① ② ③ ④, then Next. Ends in Batch Edit Room with 4 photos.
+expect "Casebook"
+tap 195 680
+tap 540 680
+tap 880 680
+tap 195 1030
+expect "(4/20)"
+id pickedApplyBtn
+waitfor "Photo 1 of 4" --timeout 15

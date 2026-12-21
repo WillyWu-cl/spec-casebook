@@ -1,0 +1,8 @@
+Batch Editing Phase 2 Android R1 (20.20.0 / 90202000, Galaxy S23) — dedupe per OS, 2026-12-18
+Pool: PhotoDirector Mobile for Android; ecl_query dedupe on upload/bodies.json (dedupe-raw.txt: 14 Batch_Editing candidates per entry), plus bugs --text 「Batch」, 「Background Art」, 「Only 1 photo」 (pool-batch.txt, 19 tickets). Open on 20.20.0: P0224, P0255, P0272 — none matches an entry. No same-OS duplicate: every finding stays a card.
+# PHA262026P0255	Not a duplicate (open, 20.20.0): Launcher_Shortcut_Appear tracking; ISS-BEP-04 is the shortcut's label and position	TC-002
+# PHA262026P0121	Not a duplicate (open, PM): one Undo after 「All」; ISS-BEP-05 is Reset's reach, ISS-BEP-08 the Sticker 「All」 object set	TC-041, TC-074
+# PHA262026P0058 / P0059	Not duplicates (closed, verified fixed 2026-11-19): system Back on the Enhance / Discard dialogs; ISS-BEP-06 is Back with the Text menu open, ISS-BEP-13 Home after a removal	TC-051, TC-095
+# PHA262026P0224	Not a duplicate (open, foldable): a Pexels photo in the picker opens the single editor; ISS-BEP-12 is the Free gate at 「All」	TC-088
+# PHA262026P0272	Not a duplicate (open): apply_to_all tracking values	-
+# PHA262026P0057, P0060, P0061, P0120, P0122 – P0125	Not duplicates: phase-1 Batch Editing findings ranked by shared words only	-

@@ -1,0 +1,59 @@
+{
+ "steps": {
+  "logs": {
+   "state": "done",
+   "note": "",
+   "at": "2026-12-18T12:14:57.466Z"
+  },
+  "ebug-drafts": {
+   "state": "done",
+   "note": "",
+   "at": "2026-12-18T12:14:57.700Z"
+  },
+  "ebug-dedupe": {
+   "state": "done",
+   "note": "",
+   "at": "2026-12-18T12:15:19.297Z"
+  },
+  "ebug-review-page": {
+   "state": "done",
+   "note": "rebuilt as 20261218_eBug_review_Batch-Editing-Phase-2-R1_20.20.0.html (drafts renamed -R1 so the page reads round R1); 13 cards, 18 images load, no overflow at 600 px (orchestrator, built-in browser)",
+   "at": "2026-12-18T12:18:53.021Z"
+  },
+  "questions": {
+   "state": "done",
+   "note": "",
+   "at": "2026-12-18T12:16:01.487Z"
+  },
+  "coverage": {
+   "state": "not-done",
+   "note": "coverage.html built, but coverage-page.ts reads only taps.jsonl and the Android run has actions.jsonl only: 0 taps matched, counts unusable (O-19)",
+   "at": "2026-12-18T12:16:38.612Z"
+  },
+  "knowledge": {
+   "state": "done",
+   "note": "I-073–I-078 filed: new KF-007–KF-010; KP-137, KP-166 extended; verified 20.20.0 on KP-131/137/140/143/148/153/166, KF-001–003",
+   "at": "2026-12-18T12:20:03.745Z"
+  },
+  "todo": {
+   "state": "done",
+   "note": "Saved C:\\Users\\willy_wu\\Desktop\\Agent\\spec-casebook\\library\\phd\\summary.android.json: 3 versions (21 steps), 12 AT steps, by Claude.",
+   "at": "2026-12-18T12:22:10.321Z"
+  },
+  "hub": {
+   "state": "not-done",
+   "note": "hub.ts push phd/batch-editing-phase2: not sent, spawnSync rsync ENOENT (rsync not installed on this computer); the To do refresh it follows was not run either",
+   "at": "2026-12-18T12:17:11.208Z"
+  },
+  "storage": {
+   "state": "done",
+   "note": "",
+   "at": "2026-12-18T12:17:17.710Z"
+  },
+  "usage": {
+   "state": "done",
+   "note": "",
+   "at": "2026-12-18T12:17:36.595Z"
+  }
+ }
+}

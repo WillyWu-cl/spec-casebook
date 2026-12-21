@@ -1,0 +1,44 @@
+{
+  "Q-11": {
+    "state": "filed",
+    "by": "R1 (2026-12-18-r1, 20.20.0)",
+    "at": "2026-12-18",
+    "note": "System Back with the Text / Text Bubble menu open leaves Batch Edit Room for the picker (TC-051); other Back rows (TC-067, TC-080, TC-093, TC-096 – TC-099) do what the screen's own close does. Drafted to PM with the proposal that Back closes the menu.",
+    "codes": ["ISS-BEP-06"]
+  },
+  "Q-25": {
+    "state": "filed",
+    "by": "R1 (2026-12-18-r1, 20.20.0)",
+    "at": "2026-12-18",
+    "note": "A blocking 「Detecting subjects n / 12」 overlay with a progress bar runs about 14 s on every Background Art entry; 「All」 is instant, ✓ shows 「Applying n / 12」 ~15 s (TC-083, O-12). Drafted to PM.",
+    "codes": ["ISS-BEP-10"]
+  },
+  "Q-27": {
+    "state": "filed",
+    "by": "R1 (2026-12-18-r1, 20.20.0)",
+    "at": "2026-12-18",
+    "note": "Filter room Reset after 「All」 clears only the current photo; Undo brings it back in one step (TC-041). Drafted to PM with the proposal to keep the current-photo reach.",
+    "codes": ["ISS-BEP-05"]
+  },
+  "Q-30": {
+    "state": "filed",
+    "by": "R1 (2026-12-18-r1, 20.20.0)",
+    "at": "2026-12-18",
+    "note": "One Getty background on 12 photos logs one Stock_Usage at the pick; 「All」, ✓ and the save log none (TC-087, O-14). Drafted to PM.",
+    "codes": ["ISS-BEP-11"]
+  },
+  "Q-32": {
+    "state": "filed",
+    "by": "R1 (2026-12-18-r1, 20.20.0)",
+    "at": "2026-12-18",
+    "note": "Free user: Getty / iStock opens the Premium page at the pick, so photo 1 keeps nothing; Pexels applies to every photo through 「All」 and ✓ with no upgrade, so photo 1 keeps it (TC-088, O-15). Drafted to PM with DR-02c.",
+    "codes": ["ISS-BEP-12"]
+  },
+  "Q-33": {
+    "state": "filed",
+    "by": "R1 (2026-12-18-r1, 20.20.0)",
+    "at": "2026-12-18",
+    "note": "A removal alone is not an edit: Home after it goes straight to the Launcher (TC-095); with another edit the Discard Dialog shows (TC-094). Drafted to PM with the proposal to keep it.",
+    "codes": ["ISS-BEP-13"]
+  }
+}

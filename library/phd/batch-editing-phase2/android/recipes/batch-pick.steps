@@ -1,0 +1,23 @@
+# Starts on the Launcher (S23, 1080x2340), picker album already $1 (the picker keeps the last album; Set01 = 13 portrait 1537x2049 photos).
+# Opens Edit › Batch and picks the first 12 tiles (rows 1-4), then Next. Ends in Batch Edit Room with 12 photos.
+# A tile tapped on 「Single」 opens the single-photo Edit Room, so the Batch tab is confirmed by its counter first.
+id launcherMainFunctionBtnContainer1
+waitfor "Single" --timeout 10
+id batchToggleBatch
+waitfor "(0/20)" --timeout 10
+expect "$1"
+tap 150 650
+tap 500 650
+tap 850 650
+tap 150 1000
+tap 500 1000
+tap 850 1000
+tap 150 1340
+tap 500 1340
+tap 850 1340
+tap 150 1650
+tap 500 1650
+tap 850 1650
+expect "(12/20)"
+id pickedApplyBtn
+waitfor "Photo 1 of 12" --timeout 15

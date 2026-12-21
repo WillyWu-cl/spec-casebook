@@ -1,0 +1,20 @@
+{
+ "tr": "TR261216-0065",
+ "build": "202612161943",
+ "lede": "Run R1 on the Galaxy S23 (20.20.0, versionCode 90202000): 86 Pass, 14 Fail, 0 Blocked. 4 entries to RD (switch-to-single dialog and toast, no-subject skip, two labels) and 9 open questions to PM with proposals.",
+ "why": {
+  "ISS-BEP-01": "D1-05 / D1-16: 2 left → single Edit Room with 「Switched to single photo editing」. The app asks first and shows no toast.",
+  "ISS-BEP-02": "D1-04: no-subject photos are skipped with a red ! and a skip toast. They get the background (RD feasibility was open).",
+  "ISS-BEP-03": "D1-06: the Discard Dialog's keep button is 「Keep Editing」. Main screen reads 「Keep」.",
+  "ISS-BEP-04": "Design Launcher 225:3699 and D0-01: 「Batch Edit」 between AI Removal and Beautify. The grid order may be server config.",
+  "ISS-BEP-05": "Q-27: Reset's reach in a room after 「All」. It clears the current photo only.",
+  "ISS-BEP-06": "Q-11: Back with the Text menu open leaves the room for the picker.",
+  "ISS-BEP-07": "D1-07: ✕ with no edit returns at once. The auto-added 「Text here」 counts as an edit.",
+  "ISS-BEP-08": "DR-04c / DR-04e: the whole layer replaces the other photos' set. Objects merged by ✓ stay.",
+  "ISS-BEP-09": "The board's room layout (Favorites, Teens, ⊕) against the app's server categories and Undo / Redo.",
+  "ISS-BEP-10": "Q-25: 「⭐ waiting time?」. A ~14 s blocking detection on every entry.",
+  "ISS-BEP-11": "Q-30: 「套 N 張算 N 次」. One Stock_Usage for 12 photos.",
+  "ISS-BEP-12": "Q-32 / DR-02c: Free is blocked at 「All」 for stock. Getty blocks at the pick, Pexels is never blocked.",
+  "ISS-BEP-13": "Q-33: does a removal alone count as an edit for Home? It does not."
+ }
+}

@@ -1,0 +1,67 @@
+{
+  "draft": "20261202-162746",
+  "current": [
+    "R1"
+  ],
+  "needs": {},
+  "unavailable": {},
+  "phases": [
+    {
+      "id": "R1",
+      "name": "Round 1: first full run of table v2 on 20.20.0.v202612161943 (TR261216-0065 R2, S23)",
+      "round": true,
+      "note": "First run of this table (REQ-003). Build 20.20.0.v202612161943 (versionCode 90202000) is a 1/M build: the Batch Edit bottom bar shows Filter, Text, Sticker (checked 2026-12-18). Premium through the About debug dialog 「Set to subscriber」 unless the segment says Free (fixtures.md, KP-131). Section 3 rows use the four stand-in photos in the 「Spec Agent v2」 album, selected ① ② ③ ④. 「All」 states are read from the screenshot and the element's enabled flag. 「Don't show again today」 rows run last (R1-e).",
+      "origin": {},
+      "segments": [
+        {
+          "id": "R1-a",
+          "name": "Entry, main screen, delete mode and Android Back",
+          "note": "First: build check (About shows 20.20.0 and its SR; versionCode 90202000) and the tier (Premium: Mine 「Hello VIP!」); the app showed a Premium page on first launch after the install, so the tier may be Free: switch it to Premium by the About backdoor. Entry rows, the Batch Edit Room main screen, delete mode in the main screen and in every room (Crop & Rotate, Adjustment, AI Enhance, Filter, Text, Sticker, Background Art), Android Back on delete mode and the rooms. Do not tick 「Don't show again today」 in this segment (TC-025 – TC-027 are last).",
+          "cases": [
+            "TC-100", "TC-001", "TC-002", "TC-003", "TC-004",
+            "TC-005", "TC-006", "TC-007", "TC-008", "TC-009", "TC-010", "TC-011", "TC-012", "TC-013",
+            "TC-014", "TC-015", "TC-016", "TC-017", "TC-018", "TC-019", "TC-020", "TC-021", "TC-022", "TC-023", "TC-024",
+            "TC-096", "TC-097", "TC-098", "TC-099"
+          ]
+        },
+        {
+          "id": "R1-b",
+          "name": "Crop & Rotate, Adjustment and AI Enhance leaving, Filter room (Premium)",
+          "note": "Discard / Keep Editing on Crop & Rotate, Adjustment and AI Enhance; the Filter room: thumbnails, 「All」, Undo / Redo, Reset, Custom Filter, leaving and Save. TC-047 (Free) is in R1-e.",
+          "cases": [
+            "TC-028", "TC-029", "TC-030", "TC-031", "TC-032", "TC-033", "TC-034",
+            "TC-035", "TC-036", "TC-037", "TC-038", "TC-039", "TC-040", "TC-041", "TC-042", "TC-043", "TC-044", "TC-045", "TC-046", "TC-048"
+          ]
+        },
+        {
+          "id": "R1-c",
+          "name": "Text and Sticker rooms (Premium)",
+          "note": "Most rows on the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」); TC-049, TC-050, TC-051, TC-060, TC-069 on 12 gallery photos. ⊕ › 「Add Photo」 (TC-059) needs a small PNG logo in the gallery (fixtures.md): push a stand-in if none. Free rows TC-068, TC-079, TC-080 are in R1-e.",
+          "cases": [
+            "TC-049", "TC-050", "TC-051", "TC-060", "TC-052", "TC-053", "TC-054", "TC-055", "TC-056", "TC-057", "TC-058", "TC-059",
+            "TC-061", "TC-062", "TC-063", "TC-064", "TC-065", "TC-066", "TC-067",
+            "TC-069", "TC-070", "TC-071", "TC-072", "TC-073", "TC-074", "TC-075", "TC-076", "TC-077", "TC-078"
+          ]
+        },
+        {
+          "id": "R1-d",
+          "name": "Background Art room (Premium) and leaving Batch Edit",
+          "note": "12 photos of people (fixtures.md); TC-086 needs the two no-subject stand-ins as photos 3 and 7 (generate and push if missing). Read the credit balance before and after each 「All」. TC-087 pulls the log after the stock-photo 「All」. Then Home / Keep Editing / Discard (TC-094) and Home after a delete (TC-095, 「Don't show again today」 not ticked).",
+          "cases": [
+            "TC-081", "TC-082", "TC-083", "TC-084", "TC-085", "TC-086", "TC-087", "TC-090", "TC-091", "TC-092", "TC-093",
+            "TC-094", "TC-095"
+          ]
+        },
+        {
+          "id": "R1-e",
+          "name": "Free tier paid content, then 「Don't show again today」",
+          "note": "Switch to Free (「Set to subscriber」 off, Mine 「Upgrade to Premium!」) for TC-047, TC-068, TC-079, TC-080, TC-088, TC-089; never buy; switch back to Premium after. Then TC-025, TC-026 (pm clear and the phone's sign-in, then restore Test server, tier and logging as the profile and knowledge say), TC-027 (phone date to the next day and back to automatic, phone settings for fixtures).",
+          "cases": [
+            "TC-047", "TC-068", "TC-079", "TC-080", "TC-088", "TC-089",
+            "TC-025", "TC-026", "TC-027"
+          ]
+        }
+      ]
+    }
+  ]
+}

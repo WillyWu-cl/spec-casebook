@@ -1,0 +1,5 @@
+# logcat excerpt, run 2026-12-18-r1, TC-087 (PhotoDirector 20.20.0, Galaxy S23). One Getty background picked at
+# 19:38:28 and applied to 12 photos with 「All」, ✓ and Batch Save: the only Stock_Usage line in the capture is the pick.
+2026-12-18 19:38:28.636 21709 21709 I [PHD-A][Analytics]: Photo_Feature_Apply:{"feature":"getty"}
+2026-12-18 19:38:30.877 21709 21709 D UMAAgentHelper: [UMA] addTrackingGettyImagesID, id = 1631456564
+2026-12-18 19:38:30.892 21709 21709 D UMAAgentHelper: [UMA] Send --> recordEvent name=Stock_Usage, Parameters is {event_uuid=b0f55802-67a8-458a-80ac-b9adebfc04df, event_value={"source":"GettyImagesFree", "stock_type":"ImageStock", "ver":"1", "usage_date":"2026-12-18 19:38:30 +08:00", "stock_id":"1631456564", "session_id":"1797588440", "session_id_idx":"0"}, productInfo={"LANGUAGE":"en_US", "SR":"PHA261201-01", "VERSIONTYPE":"Deluxe", "VERSION":"20.20.0", "UNO_VER":"UMA_ver", "OS":"Android", "PRODUCT":"PhotoDirector Mobile for Android", "OSVERSION":"36", "BUILDNUMBER":"90202000"}}, Count: 1
