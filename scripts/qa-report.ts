@@ -274,7 +274,7 @@ function render(d: Draft, draftPath: string) {
   const base = dirname(draftPath);
   const data = {
     tr: d.tr, build: full(d), tester: d.tester, template: d.template, shortDescription: shortDescription(d),
-    testResult: testResult(d), details: details(d), evidence: d.evidence ?? null, perBug: perBug(d), errors: check(d, base),
+    testResult: testResult(d), details: details(d), evidence: d.evidence ?? null, perBug: perBug(d), textOnly: !!d.textOnly, errors: check(d, base),
     rows: d.rows.map(r => ({ ...r, reason: r.result === 'Hold' ? '' : reason(d, r),
       inline: r.images.map(f => inline(join(base, f))) })),
   };
