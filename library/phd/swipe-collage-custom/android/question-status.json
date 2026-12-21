@@ -1,0 +1,83 @@
+{
+  "Q-1": {
+    "state": "not-reached",
+    "by": "R1 (2026-12-18-r1-pixel8a, 20.20.0)",
+    "at": "2026-12-18",
+    "note": "The alpha dialog does not exist on 20.20.0 (TC-090 Fail, ISS-SCC-12), so its button labels could not be seen. Stays open for the next run."
+  },
+  "Q-2": {
+    "state": "not-reached",
+    "by": "R1 (2026-12-18-r1-pixel8a, 20.20.0)",
+    "at": "2026-12-18",
+    "note": "TC-097 Blocked behind TC-090: no dialog, so no tick with Cancel could be made (ISS-SCC-12). Stays open."
+  },
+  "Q-4": {
+    "state": "determined",
+    "by": "R1 (2026-12-18-r1-pixel8a, 20.20.0)",
+    "at": "2026-12-18",
+    "note": "A tap on a frame that holds a photo selects the frame first (frame toolbar, 「Frame Selected」), a second tap selects the photo: base F6 unchanged (TC-034 Pass). The table's assumption holds; no row changes."
+  },
+  "Q-5": {
+    "state": "filed",
+    "by": "R1 (2026-12-18-r1-pixel8a, 20.20.0)",
+    "at": "2026-12-18",
+    "note": "No guide or snap inside a frame at all, centre lines or edges (TC-110 – TC-113); filed with the snap defect, which names Q-5.",
+    "codes": [
+      "ISS-SCC-11"
+    ]
+  },
+  "Q-6": {
+    "state": "determined",
+    "by": "R1 (2026-12-18-r1-pixel8a, 20.20.0)",
+    "at": "2026-12-18",
+    "note": "After Export the cut-out layer's mask is still editable in the room (Cutout › Change Mask opens the earlier mask); only the saved file is flattened (TC-052). Matches the assumption; TC-052's expectation becomes this outcome at the next draft."
+  },
+  "Q-7": {
+    "state": "determined",
+    "by": "R1 (2026-12-18-r1-pixel8a, 20.20.0)",
+    "at": "2026-12-18",
+    "note": "An element across two pages is exported in parts: each page holds its own half (TC-122 Pass, two images saved). Matches the assumption."
+  },
+  "Q-8": {
+    "state": "not-reached",
+    "by": "R1 (2026-12-18-r1-pixel8a, 20.20.0)",
+    "at": "2026-12-18",
+    "note": "TC-045 Blocked behind TC-044: the Cutout hint bubble never shows (ISS-SCC-10), so its colour could not be compared. Stays open."
+  },
+  "Q-9": {
+    "state": "filed",
+    "by": "R1 (2026-12-18-r1-pixel8a, 20.20.0)",
+    "at": "2026-12-18",
+    "note": "No template with a cutout slot on any tab of the Test server (O-5; TC-065 – TC-069, TC-099 Blocked); filed to PM to name the template.",
+    "codes": [
+      "ISS-SCC-14"
+    ]
+  },
+  "Q-10": {
+    "state": "filed",
+    "by": "R1 (2026-12-18-r1-pixel8a, 20.20.0)",
+    "at": "2026-12-18",
+    "note": "The photo editor's AI Removal shows no alpha dialog either (TC-100); the check is in no room on 20.20.0 (string absent from the APK). Named in the alpha-dialog entry.",
+    "codes": [
+      "ISS-SCC-12"
+    ]
+  },
+  "Q-11": {
+    "state": "determined",
+    "by": "R1 (2026-12-18-r1-pixel8a, 20.20.0)",
+    "at": "2026-12-18",
+    "note": "The app shows the PM wording 「Custom my canvas」 (TC-001); the dialog copy has no screen yet (ISS-SCC-12). The PM wording stands; no row changes."
+  },
+  "Q-13": {
+    "state": "determined",
+    "by": "R1 (2026-12-18-r1-pixel8a, 20.20.0)",
+    "at": "2026-12-18",
+    "note": "A page added on a Custom canvas is square and white like the first (TC-009 Pass). Matches the assumption."
+  },
+  "Q-14": {
+    "state": "determined",
+    "by": "R1 (2026-12-18-r1-pixel8a, 20.20.0)",
+    "at": "2026-12-18",
+    "note": "System Back acts as ✕ on the Cutout editor, Adjust and Filter panels (TC-131 – TC-133 Pass); on an empty frame in selection it deselects and stays on the canvas (TC-135; TC-135's expectation becomes this at the next draft). The alpha dialog's Back (TC-134) is not reached: no dialog on 20.20.0."
+  }
+}

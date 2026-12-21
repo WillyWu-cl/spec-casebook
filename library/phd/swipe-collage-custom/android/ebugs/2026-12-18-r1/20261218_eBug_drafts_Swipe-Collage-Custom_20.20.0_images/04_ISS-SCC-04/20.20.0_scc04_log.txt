@@ -1,0 +1,5 @@
+# logcat excerpt, run 2026-12-18-r1-pixel8a, TC-012 (PhotoDirector 20.20.0, Pixel 8a). Every [PHD-A][Mixpanel] line
+# from opening 「Custom my canvas」 (18:20:38) to its Save (18:20:48), and the Save of a real template (18:22:19).
+# The capture since 18:04 holds 0 lines with 「template_guid」.
+2026-12-18 18:20:48.998  5608  5608 I [PHD-A][Mixpanel]: SwipeCollage_Result_Save:{"subscription_plan":"paid","used_feature":[],"used_fonts":[],"used_text_backgrounds":[],"used_stickers":[],"pages":"1","used_text_styles":[],"used_background":["solid_background"],"used_text_bubbles":[],"used_filter":[],"ratio":"1:1"}
+2026-12-18 18:22:19.625  5608  5608 I [PHD-A][Mixpanel]: SwipeCollage_Result_Save:{"subscription_plan":"paid","used_feature":["stickers","frame","text"],"used_fonts":["Better_Fonts"],"used_text_backgrounds":[],"used_stickers":["aisticker_2611_whitedoodle333[333-fs8]","aisticker_2611_whitedoodle331[331-fs8]"],"pages":"1","used_text_styles":[],"used_background":["solid_background"],"used_text_bubbles":[],"used_filter":[],"ratio":"9:16"}

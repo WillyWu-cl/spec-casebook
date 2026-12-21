@@ -1,0 +1,10 @@
+Swipe Collage Custom Android R1 (20.20.0 / 90202000, Pixel 8a) — dedupe per OS, 2026-12-18
+Pool: PhotoDirector Mobile for Android; ecl_query dedupe on upload/bodies.json (dedupe-raw.txt: 53 Swipe_Collage candidates per entry), plus bugs --text 「Collage」 (pool-collage.txt), 「Swipe Collage」, 「Cutout」, 「Transparent」, 「template_guid」. Open on 20.20.0: P0228, P0278 — neither matches any entry. No same-OS duplicate: every finding stays a card.
+# PHA262026P0071	Not a duplicate (closed): 20.19.0 template thumbnails blank; ISS-SCC-01/02/03 are about timing and page order of thumbnails that now play	TC-020, TC-023
+# PHA262026P0162	Not a duplicate (closed): Removal room shows the photo without its Adjustments; ISS-SCC-12 is the missing alpha dialog	TC-090
+# PHA262026P0085	Not a duplicate (closed): Removal opened nothing on 20.19.0; it opens now	TC-082
+# PHA262026P0082	Not a duplicate (closed): no swap hint while dragging a photo; ISS-SCC-11 is the in-frame guide and snap	TC-110
+# PHA262026P0095 / P0096 / P0097 / P0103 / P0164	Not duplicates: Pages sheet and PRO template findings ranked by shared words only	-
+# PHA262026P0228	Not a duplicate (open, 20.20.0): Premium page close saves without watermark (foldable)	-
+# PHA262026P0278	Not a duplicate (open, 20.20.0): paywall tracking source; ISS-SCC-04 is template_guid on Save	TC-012
+# PHA262026P0063 – P0069, P0190	Not duplicates: the Cutout room (Edit), not the Swipe Collage in-room Cutout	TC-042

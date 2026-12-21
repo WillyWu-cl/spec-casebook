@@ -1,0 +1,117 @@
+
+6 of 17 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[Swipe-Collage-Custom-01] PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Template thumbnails change page every 3 s instead of every 1.5 s
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 53 candidate(s)
+      50%  closed    PHA262026P0103  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Free user tapping a PRO template card gets the 
+              why Close: no reason recognised  (1 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-25 WILLY_WU: Verified OK with 202611241407 build. Tapping a crowned PRO template no longer opens the IAP; the template can be previewed and used on the Canvas, and the IAP shows only at export…
+      50%  closed    PHA262026P0095  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Pages has no ✓ or ✕; leaving keeps every page c
+              why Close: no reason recognised  (3 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-13 AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Scrollable Collage（Swipe Collage）Pages」功能（Jira PHDA-642：Year End Recap: Scrollable Collage），故先指派給 Archer Chen。判斷依據為標題版本 20.19.0 與重現步驟皆在 Scrollable Co…
+                2026-11-23 WILLY_WU: Verified Fail with 202611231214 build. Result: Pages now has ✕ / ✓ and ✓ applies the changes, but ✕ and system Back drop the changes at once with no 「Discard changes?」. 摘要：Pages 已…
+                2026-11-25 WILLY_WU: Verified OK with 202611241407 build. Pages now has ✕ and ✓: ✓ applies the changes and ✕ asks 「Discard changes?」 first when there are changes. Risk test: n/a
+      50%  closed    PHA262026P0071  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Template card thumbnails and the Template Previ
+              why Close: no reason recognised  (1 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-24 WILLY_WU: Verified OK with 202611232103 build. Template cards now show the template's first page with page dots, and the Template Preview shows its pages and dots. Risk test: n/a
+
+[Swipe-Collage-Custom-02] PHD-A 20.20.0 - [AIAgent] Swipe_Collage: A thumbnail scrolled into view shows a later page, not page 1
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 53 candidate(s)
+      no likely duplicate
+
+[Swipe-Collage-Custom-03] PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Trending Styles 「15 photos · 5 pages」 thumbnail never changes page
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 53 candidate(s)
+      38%  closed    PHA262026P0096  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Pages keeps ↶ and ↷ on screen and they undo pag
+              why Close: no reason recognised  (2 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-13 AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Scrollable Collage（Swipe Collage）」（Jira PHDA-642：Year End Recap: Scrollable Collage），故先指派給 Archer Chen。依據：標題功能為 Swipe_Collage，重現步驟經由 Scrollable Colla…
+                2026-11-23 WILLY_WU: Verified OK with 202611231214 build. Pages no longer shows ↶ / ↷; its bottom bar holds only ✕ and ✓. Risk test: n/a
+      38%  closed    PHA262026P0095  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Pages has no ✓ or ✕; leaving keeps every page c
+              why Close: no reason recognised  (3 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-13 AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Scrollable Collage（Swipe Collage）Pages」功能（Jira PHDA-642：Year End Recap: Scrollable Collage），故先指派給 Archer Chen。判斷依據為標題版本 20.19.0 與重現步驟皆在 Scrollable Co…
+                2026-11-23 WILLY_WU: Verified Fail with 202611231214 build. Result: Pages now has ✕ / ✓ and ✓ applies the changes, but ✕ and system Back drop the changes at once with no 「Discard changes?」. 摘要：Pages 已…
+                2026-11-25 WILLY_WU: Verified OK with 202611241407 build. Pages now has ✕ and ✓: ✓ applies the changes and ✕ asks 「Discard changes?」 first when there are changes. Risk test: n/a
+
+[Swipe-Collage-Custom-04] PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Events of a 「Custom my canvas」 canvas carry no template_guid 「custom」
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 53 candidate(s)
+      no likely duplicate
+
+[Swipe-Collage-Custom-05] PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Long-pressing an empty frame opens Pages instead of frame select
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 53 candidate(s)
+      no likely duplicate
+
+[Swipe-Collage-Custom-06] PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Closing the Photo Picker without a photo leaves the empty frame selected
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 53 candidate(s)
+    ! 38%  closed    PHA262026P0073  PHD-A 20.19.0 - [AIAgent][UI] Swipe_Collage: Selected photos are not marked in the photo
+              shares phrase "photo picker"
+              why Close: no reason recognised  (2 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-13 AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Scrollable Collage / Swipe Collage」（Jira PHDA-642：Year End Recap: Scrollable Collage），重現流程為 Collage 的 Try Scrollable Collage 入口與 Year End 模板，故先指派給 Ar…
+                2026-11-25 WILLY_WU: Verified OK with 202611241407 build. Selected photos are now marked with numbers in the photo picker grid. Risk test: n/a
+    ! 25%  closed    PHA262026P0074  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Photo picker limit counts only the current page
+              shares phrase "photo picker"
+              why Close: no reason recognised  (2 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-13 AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Scrollable Collage」（Jira PHDA-642：Year End Recap: Scrollable Collage），故先指派給 Archer Chen。判斷依據：標題版本 20.19.0、功能為 Swipe_Collage，且重現步驟從 Scrollable Collage…
+                2026-11-25 WILLY_WU: Verified OK with 202611241407 build. The picker limit now counts the empty frames on all pages (all 7 photos can be picked at once on the 7-photo · 3-page template), as RD's fix d…
+
+[Swipe-Collage-Custom-07] PHD-A 20.20.0 - [AIAgent][UX] Swipe_Collage: Image-layer toolbar does not start with Cutout and has no Replace
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 53 candidate(s)
+      no likely duplicate
+
+[Swipe-Collage-Custom-08] PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Cutout opens no in-room panel; mask edits need a full-screen editor
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 53 candidate(s)
+      no likely duplicate
+
+[Swipe-Collage-Custom-09] PHD-A 20.20.0 - [AIAgent] Swipe_Collage: ✕ in Cutout does not return the layer to the uncut photo
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 53 candidate(s)
+      no likely duplicate
+
+[Swipe-Collage-Custom-10] PHD-A 20.20.0 - [AIAgent][UX] Swipe_Collage: Cutout shows no 「Tap to edit cutout area manually」 hint bubble
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 53 candidate(s)
+      38%  closed    PHA262026P0097  PHD-A 20.19.0 - [AIAgent][UI] Swipe_Collage: Pages move button selects on a tap; draggin
+              why Close: no reason recognised  (3 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-13 AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Scrollable Collage」（Jira PHDA-642：Year End Recap: Scrollable Collage），repro 步驟為 Scrollable Collage 的 Pages 頁面（≡ 移動按鈕），故先指派給 Archer Chen。若判斷有誤，請直接改派給正…
+                2026-11-19 WILLY_WU: Verified Fail with 202611181947 build. Result: Tapping the move button under a page still selects that page (orange frame, Insert Left / Insert Right / Delete enabled). Dragging n…
+                2026-11-25 WILLY_WU: Verified OK with 202611241407 build. A dragged page is now enlarged, tilted and translucent, and long-press-and-drag reorders pages, as RD's fix describes. Risk test: n/a
+
+[Swipe-Collage-Custom-11] PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Photo dragged or scaled inside its frame shows no guide and does not snap
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 53 candidate(s)
+      no likely duplicate
+
+[Swipe-Collage-Custom-12] PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Removal / AI Enhance on a transparent image open with no alpha warning dialog
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 53 candidate(s)
+      no likely duplicate
+
+[Swipe-Collage-Custom-13] PHD-A 20.20.0 - [AIAgent][UX] Swipe_Collage: 「Removal」 on a framed photo shows no PRO badge for a Premium user
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 53 candidate(s)
+      43%  closed    PHA262026P0162  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Removal room shows the photo without its Adjust
+              why Close: no reason recognised  (2 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-23 AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Swipe Collage」（Jira PHDA-642：Year End Recap: Swipe Collage），症狀為從 Swipe Collage 畫布進入 Removal 房間時，照片未顯示已套用的 Adjustments，故先指派給 Archer Chen。若判斷有誤（例如問題實際在…
+                2026-11-25 WILLY_WU: Verified OK with 202611241407 build. The Removal room now shows the photo with its Adjustments, as on the Canvas. Risk test: n/a
+
+[Swipe-Collage-Custom-14] PHD-A 20.20.0 - [AIAgent] Swipe_Collage: No template offers a cutout slot on the Test server (Q-9)
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 53 candidate(s)
+      no likely duplicate
+
+[Swipe-Collage-Custom-15] PHD-A 20.20.0 - [AIAgent][UX] Swipe_Collage: New text on a 「Custom my canvas」 page is white on white and invisible
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 53 candidate(s)
+      43%  OPEN      PHA262026P0164  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Pages ✓ returns the Canvas to page 3, not the s
+
+[Swipe-Collage-Custom-16] PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Dragging the tilted film-strip element straightens it
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 53 candidate(s)
+      no likely duplicate
+
+[Swipe-Collage-Custom-17] PHD-A 20.20.0 - [AIAgent][UX] Swipe_Collage: Selected film strip outline is drawn as two long lines across the page
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 53 candidate(s)
+      no likely duplicate
+
+== Open in the pool on 20.20.0: 2 ticket(s) of 53 searched. Judge every entry against each one; the ranking above misses rewordings.
+      PHA262026P0228  NewCreated   PM   202612040909  PHD-A 20.20.0 - [AIFound][Foldable][Inner-Portrait] Swipe Collage: Closing the Premium page still saves the collage without a watermark
+      PHA262026P0278  NeedCodeRevi RD   202612161943  PHD-A 20.20.0 - [AIAgent] Swipe Collage: Tracking: every paywall sends from "collage", not the room's entry (Launcher_TopBanner)

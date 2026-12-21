@@ -29,7 +29,7 @@ iPhone it replaces reinstalling.
 
 ## KP-131 Switching Free / Premium on Android with 「Set to subscriber」
 - kind: howto · platform: android · use: run · tags: setup, debug, tier, subscription
-- source: user 2026-11-09 (chat; inbox I-002); batch-editing run 2026-11-13-r3 R3-a, R3-g (S23); creative-reel run 2026-11-17-r1 O-1, O-3, O-13 (Pixel 8a, S23); i2v-reuse run 2026-11-19-r1 R1-setup (Pixel 8a); ai-hair-color-custom run 2026-11-20-r3 R3-e, R3-f (Pixel 8a, on and off); xmas-ny-sale run 2026-11-20-r1 R1-c (SM-A5560: gear id corrected); swipe-collage run 2026-12-02-r2-pixel8a R2-a, R2-g (Pixel 8a, on and off); event-tracking run 2026-12-14-r1 R1-a – R1-g (S23, off and on) · verified: 20.19.5 (2026-12-15)
+- source: user 2026-11-09 (chat; inbox I-002); batch-editing run 2026-11-13-r3 R3-a, R3-g (S23); creative-reel run 2026-11-17-r1 O-1, O-3, O-13 (Pixel 8a, S23); i2v-reuse run 2026-11-19-r1 R1-setup (Pixel 8a); ai-hair-color-custom run 2026-11-20-r3 R3-e, R3-f (Pixel 8a, on and off); xmas-ny-sale run 2026-11-20-r1 R1-c (SM-A5560: gear id corrected); swipe-collage run 2026-12-02-r2-pixel8a R2-a, R2-g (Pixel 8a, on and off); event-tracking run 2026-12-14-r1 R1-a – R1-g (S23, off and on); swipe-collage-custom run 2026-12-18-r1-pixel8a R1-a, R1-d (Pixel 8a, on and off); batch-editing-phase2 run 2026-12-18-r1 R1-e (S23, on and off) · verified: 20.20.0 (90202000) (2026-12-18)
 
 No sign-in needed. Launcher gear (top right; id `btnSetting` on the SM-A5560, earlier notes said `topToolBarSettingBtn`) › About: tap repeatedly just below the ‹ button
 until the debug dialog opens; turn 「Set to subscriber」 on (Premium) or off (Free), tap OK, then relaunch the app.
@@ -66,18 +66,19 @@ stays one unexplained occurrence (different signing key or server, not known).
 
 ## KP-137 After `pm clear`, turn 「Test server」 on again
 - kind: howto · platform: android · use: run, ebug · tags: setup, server, pm-clear
-- source: user, swipe-collage eBug review R1 2026-11-12 (F-46; inbox I-005, was swipe-collage KF-002); creative-reel run 2026-11-17-r1 O-3, O-13; tr-verify run 2026-11-25-tr261124-0075-verify segment E (S23; inbox I-012); swipe-collage run 2026-12-02-r2-pixel8a R2-g (Pixel 8a, two clears); event-tracking qa_log_check run 2026-12-14-s23-r0 (S23; inbox I-019) · verified: 20.19.5 (2026-12-14)
+- source: user, swipe-collage eBug review R1 2026-11-12 (F-46; inbox I-005, was swipe-collage KF-002); creative-reel run 2026-11-17-r1 O-3, O-13; tr-verify run 2026-11-25-tr261124-0075-verify segment E (S23; inbox I-012); swipe-collage run 2026-12-02-r2-pixel8a R2-g (Pixel 8a, two clears); event-tracking qa_log_check run 2026-12-14-s23-r0 (S23; inbox I-019); batch-editing-phase2 run 2026-12-18-r1 O-16, TC-026 (S23; inbox I-077: the backup dialog) · verified: 20.20.0 (90202000) (2026-12-18)
 
 `pm clear` puts the app back on Production with the debug switches reset. Before going on, open the debug dialog
 (KP-131), turn 「Test server」 on (and 「Set to subscriber」 as the plan needs), OK, relaunch; the Launcher then shows
 「Test Server」. Otherwise templates may open blank or say No connection (Swipe Collage). On the way the cleared app
 shows consent 「Get Started」, notifications, three What's-new pages, a Premium page (×), on a Free relaunch often an
 interstitial ad (its Skip / Install opens Google Play: close it) and a 「New Content」 popup; photo access and feature
-intros are asked again. The clear also turns off 「Support ScreenShot for free user」 (without it a Free user's Edit
+intros are asked again; on 20.20.0 the first Mine visit also shows 「Check Backup Protection」 (「Back up now」 / 「Later」 /
+「Don't show again」): 「Later」 closes it. The clear also turns off 「Support ScreenShot for free user」 (without it a Free user's Edit
 Room screenshots are black) and the fake credit UUID (KP-148): turn the screenshot switch on again with Test server. The [PHD-A] event lines are off until then too (KP-155).
 ## KP-148 Each server keeps its own credit UUID; `pm clear` keeps a device UUID but drops a fake one
 - kind: quirk · platform: android · use: run · tags: setup, credits, install, uuid, server, pm-clear
-- source: KP-136's sources (creative-reel 2026-11-17-r1 O-1, O-3, O-13; ai-hair-color-custom 2026-11-20-r3 R3-a); tr-verify run 2026-11-25-tr261124-0075-verify segment E (S23; inbox I-011); swipe-collage run 2026-12-02-r2-pixel8a O-22 and its R2-g logs (Pixel 8a, two clears); supersedes KP-136 · verified: 20.19.5 (90201950) (2026-12-02)
+- source: KP-136's sources (creative-reel 2026-11-17-r1 O-1, O-3, O-13; ai-hair-color-custom 2026-11-20-r3 R3-a); tr-verify run 2026-11-25-tr261124-0075-verify segment E (S23; inbox I-011); swipe-collage run 2026-12-02-r2-pixel8a O-22 and its R2-g logs (Pixel 8a, two clears); supersedes KP-136; batch-editing-phase2 run 2026-12-18-r1 O-18 (S23, fake UUID dropped: 1779 → 1986) · verified: 20.20.0 (90202000) (2026-12-18)
 
 The balance belongs to a creditSystemUUID per server, not to the install; 「Test server」 on / off switches UUID and
 balance. Without the fake UUID the app derives it from the device (log 「UUID resolved: … method=ANDROID_ID」) and a
@@ -115,7 +116,7 @@ long run checks it is still active.
 
 ## KP-143 Setting the Android clock by adb, without root
 - kind: howto · platform: android · use: run · tags: setup, clock, date, adb, sale
-- source: orchestrator, xmas-ny-sale probe 2026-11-20 (inbox I-010); xmas-ny-sale run 2026-11-20-r1 R1-a – R1-d (SM-A5560) · verified: 20.19.0 (90201901) (2026-11-20)
+- source: orchestrator, xmas-ny-sale probe 2026-11-20 (inbox I-010); xmas-ny-sale run 2026-11-20-r1 R1-a – R1-d (SM-A5560); batch-editing-phase2 run 2026-12-18-r1 TC-027 (S23) · verified: 20.20.0 (90202000) (2026-12-18)
 
 `adb shell settings put global auto_time 0`, then `adb shell cmd alarm set-time <epoch ms>`; relaunch the app so it
 reads the new date (date-driven UI changes on the next launch). Restore with `settings put global auto_time 1` and
@@ -174,7 +175,7 @@ Check the pid before calling it an app crash; read the screen with `device-andro
 
 ## KP-153 Screen captures written to /sdcard enter the photo picker
 - kind: quirk · platform: android · use: run · tags: screenshot, picker, mediastore, tools
-- source: swipe-collage run 2026-12-02-r2-pixel8a O-10 (Pixel 8a; TC-057, TC-070, TC-071) · verified: 20.19.5 (90201950) (2026-12-02)
+- source: swipe-collage run 2026-12-02-r2-pixel8a O-10 (Pixel 8a; TC-057, TC-070, TC-071); batch-editing-phase2 run 2026-12-18-r1 O-18 (S23, Mine captures headed 「All」 after a clear) · verified: 20.20.0 (90202000) (2026-12-18)
 
 An `adb shell screencap` saved under /sdcard is indexed by MediaStore and heads the app's photo picker (All), where a
 later row may pick it as a photo. Write mid-gesture captures to /data/local/tmp (or straight to the computer); if one

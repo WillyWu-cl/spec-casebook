@@ -1,0 +1,24 @@
+{
+ "tr": "TR261216-0065",
+ "build": "202612161943",
+ "lede": "Run R1 on the Pixel 8a (20.20.0, versionCode 90202000): 41 Pass, 21 Fail, 17 Blocked. The transparency dialog (pm-4) is missing everywhere, so seven of its rows are Blocked behind ISS-SCC-12.",
+ "why": {
+  "ISS-SCC-01": "R-012 (D1-56): every 1.5 s. Measured 3.0 s between page changes.",
+  "ISS-SCC-02": "R-018 (D1-56): a thumbnail that scrolls in starts at page 1.",
+  "ISS-SCC-03": "R-016 (D1-56): all thumbnails share one clock; one 5-page card never moves.",
+  "ISS-SCC-04": "R-009 (D1-44): template_guid 「custom」. No Swipe Collage event carries template_guid at all.",
+  "ISS-SCC-05": "R-021 / flow arrow 2880-305: long press on an empty frame enters frame select.",
+  "ISS-SCC-06": "R-019 and the PM ruling REQ-002 (Q-12): canvas unchanged, frame empty and not selected.",
+  "ISS-SCC-07": "R-026 (D1-45): Cutout first, then Replace. Cutout is 4th and Replace is missing.",
+  "ISS-SCC-08": "R-027 / R-042 (D1-52): Cutout opens a panel in this room. 20.20.0 cuts at once and edits in a full-screen editor.",
+  "ISS-SCC-09": "R-044 (D1-52): ✕ discards the change. The auto cut-out is already committed.",
+  "ISS-SCC-10": "R-040 (D1-54): the hint bubble is kept. It never shows.",
+  "ISS-SCC-11": "R-063 / R-064 (D1-48): guides and snap inside the frame while dragging and scaling. None; Q-5 (edges) named.",
+  "ISS-SCC-12": "R-049 – R-055 (D1-53): the alpha dialog. Not in the APK's strings; Q-10 named, O-8 in the note.",
+  "ISS-SCC-13": "TC-060 question: the mockup draws Removal with PRO; a subscriber sees none. PM decides.",
+  "ISS-SCC-14": "Q-9: no template with a cutout slot exists on the Test server; six rows Blocked.",
+  "ISS-SCC-15": "O-1: white is the Custom default (D1-44) and new text is white too. PM decides the text colour.",
+  "ISS-SCC-16": "O-7: no row covers it; base behaviour keeps rotation when an element moves.",
+  "ISS-SCC-17": "O-3: no row covers it; the outline should box the element."
+ }
+}

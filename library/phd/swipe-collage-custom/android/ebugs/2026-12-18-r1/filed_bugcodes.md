@@ -1,0 +1,25 @@
+# Filed eBugs — Swipe Collage Custom R1 (Android), 2026-12-21
+
+TR261216-0065 (R2) · PhotoDirector Mobile for Android 20.20.0 (build 202612161943) · Creator WILLY_WU (read back on every ticket) · IF3 API (create + attachment upload) · `[AIAgent]` · template PHD_Android_Generic 20.20
+
+Run: `runs/2026-12-18-r1-pixel8a/` (Google Pixel 8a / Android 16, Test Server, Premium by the debug switch). Decisions: `decisions.md` (the user, 2026-12-21: all 17 filed as drafted, Short Descriptions as on the review page). Read back 2026-12-21: Creator, Severity, BugBelong, TR, Version, Build and the attachments on the page match `upload/bodies.json`; all NewCreated. Due date: filed as 2026-12-28, changed on every ticket to 2027-01-13 (the TR's Due date, user 2026-12-21) with the eBug page's 「Edit Due Date」 and read back.
+
+| ISS | BugCode | Sev | Belong | Files | Short Description |
+|---|---|---|---|---|---|
+| ISS-SCC-01 | [PHA262026P0282](https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=PHA262026P0282) | 3 | RD | 1 | PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Template thumbnails change page every 3 s instead of every 1.5 s |
+| ISS-SCC-02 | [PHA262026P0283](https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=PHA262026P0283) | 3 | RD | 1 | PHD-A 20.20.0 - [AIAgent] Swipe_Collage: A thumbnail scrolled into view shows a later page, not page 1 |
+| ISS-SCC-03 | [PHA262026P0284](https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=PHA262026P0284) | 3 | RD | 1 | PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Trending Styles 「15 photos · 5 pages」 thumbnail never changes page |
+| ISS-SCC-04 | [PHA262026P0285](https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=PHA262026P0285) | 3 | RD | 2 | PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Events of a 「Custom my canvas」 canvas carry no template_guid 「custom」 |
+| ISS-SCC-05 | [PHA262026P0286](https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=PHA262026P0286) | 3 | RD | 2 | PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Long-pressing an empty frame opens Pages instead of frame select |
+| ISS-SCC-06 | [PHA262026P0287](https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=PHA262026P0287) | 3 | RD | 2 | PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Closing the Photo Picker without a photo leaves the empty frame selected |
+| ISS-SCC-07 | [PHA262026P0288](https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=PHA262026P0288) | 3 | RD | 2 | PHD-A 20.20.0 - [AIAgent][UX] Swipe_Collage: Image-layer toolbar does not start with Cutout and has no Replace |
+| ISS-SCC-08 | [PHA262026P0289](https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=PHA262026P0289) | 2 | RD | 2 | PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Cutout opens no in-room panel; mask edits need a full-screen editor |
+| ISS-SCC-09 | [PHA262026P0291](https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=PHA262026P0291) | 3 | RD | 2 | PHD-A 20.20.0 - [AIAgent] Swipe_Collage: ✕ in Cutout does not return the layer to the uncut photo |
+| ISS-SCC-10 | [PHA262026P0293](https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=PHA262026P0293) | 4 | RD | 2 | PHD-A 20.20.0 - [AIAgent][UX] Swipe_Collage: Cutout shows no 「Tap to edit cutout area manually」 hint bubble |
+| ISS-SCC-11 | [PHA262026P0295](https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=PHA262026P0295) | 3 | RD | 2 | PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Photo dragged or scaled inside its frame shows no guide and does not snap |
+| ISS-SCC-12 | [PHA262026P0297](https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=PHA262026P0297) | 2 | RD | 5 | PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Removal / AI Enhance on a transparent image open with no alpha warning dialog |
+| ISS-SCC-13 | [PHA262026P0299](https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=PHA262026P0299) | 4 | PM | 1 | PHD-A 20.20.0 - [AIAgent][UX] Swipe_Collage: 「Removal」 on a framed photo shows no PRO badge for a Premium user |
+| ISS-SCC-14 | [PHA262026P0300](https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=PHA262026P0300) | 3 | PM | 1 | PHD-A 20.20.0 - [AIAgent] Swipe_Collage: No template offers a cutout slot on the Test server (Q-9) |
+| ISS-SCC-15 | [PHA262026P0302](https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=PHA262026P0302) | 3 | PM | 1 | PHD-A 20.20.0 - [AIAgent][UX] Swipe_Collage: New text on a 「Custom my canvas」 page is white on white and invisible |
+| ISS-SCC-16 | [PHA262026P0304](https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=PHA262026P0304) | 3 | RD | 2 | PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Dragging the tilted film-strip element straightens it |
+| ISS-SCC-17 | [PHA262026P0306](https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=PHA262026P0306) | 4 | RD | 1 | PHD-A 20.20.0 - [AIAgent][UX] Swipe_Collage: Selected film strip outline is drawn as two long lines across the page |

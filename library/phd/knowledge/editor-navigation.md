@@ -84,10 +84,11 @@ Save & Share › Add Text / Add Sticker / Add Music (entry from = Artwork). Need
 
 ## KP-166 The photo picker's Stock tab has Getty / iStock and Pexels
 - kind: fact · platform: android · use: analysis, run · tags: picker, stock, premium, collage, batch-editing
-- source: event-tracking run 2026-12-14-r1 R1-c TC-102, TC-112 (S23; inbox I-030) · verified: 20.19.5 (2026-12-14)
+- source: event-tracking run 2026-12-14-r1 R1-c TC-102, TC-112 (S23; inbox I-030); batch-editing-phase2 run 2026-12-18-r1 O-15, TC-088 (S23, Batch Background Art; inbox I-076) · verified: 20.20.0 (90202000) (2026-12-18)
 
 In the Collage and Batch Editing picker, Stock has two sources: Getty / iStock (every photo crowned, Premium) and
-Pexels (free).
+Pexels (free). For a Free user a Getty / iStock pick opens 「PhotoDirector Premium」 at once, before anything is applied
+(Monetize_Subscription_Appear, room media_picker; seen in Batch Edit's Background Art room); a Pexels pick applies.
 
 ## KP-167 ID Photo is opened from the Home 「ID Photo」 card
 - kind: howto · platform: android · use: run · tags: id-photo, navigation, home
