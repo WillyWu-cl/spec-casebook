@@ -1,9 +1,9 @@
 {
   "product": "pdr",
   "platform": "ios",
-  "written_at": "2026-12-21T04:37:13.272Z",
+  "written_at": "2026-12-21T06:30:33.820Z",
   "by": "Claude",
-  "fingerprint": "36e017b28e347293",
+  "fingerprint": "4e2606905f2e9a62",
   "facts": {
     "product": "pdr",
     "product_name": "PowerDirector",
@@ -214,7 +214,19 @@
       "results_owner": "Angol",
       "tables": [],
       "suite": null,
-      "candidates": []
+      "candidates": [
+        {
+          "feature": "pdr/aigc-watermark",
+          "title": "AIGC Watermark",
+          "version": "16.9.0",
+          "owners": [
+            "Ethan"
+          ],
+          "cases": 306,
+          "fail": 10,
+          "blocked": 122
+        }
+      ]
     }
   },
   "comments_read": [],
@@ -434,9 +446,25 @@
   },
   "at": {
     "headline": {
-      "en": "Nothing on iOS is converted to AT yet, so there are no AT run results to look after; once there are, Angol owns them. No iOS table is ready for conversion today. AIGC Watermark finished its full iOS run on 12-21 and becomes the first one once that run is closed.",
-      "zh": "iOS 目前還沒有任何表格轉成 AT，所以也還沒有 AT 執行結果要處理；之後有結果時由 Angol 負責。今天還沒有可轉換的 iOS 表格。AIGC Watermark 已在 12-21 跑完 iOS 完整輪，該輪結案後就會是第一個可轉換的表格。"
+      "en": "Nothing on iOS is converted to AT yet, so there are no AT run results to look after; once there are, Angol owns them. AIGC Watermark (16.9.0) has finished its full iOS run and is the first iOS table ready for conversion, with Ethan as its owner.",
+      "zh": "iOS 目前還沒有任何表格轉成 AT，所以也還沒有 AT 執行結果要處理；之後有結果時由 Angol 負責。AIGC Watermark（16.9.0）已跑完 iOS 完整輪，是第一個可以轉成 AT 的 iOS 表格，負責人是 Ethan。"
     },
-    "next": []
+    "next": [
+      {
+        "do": {
+          "en": "Convert AIGC Watermark to an AT checklist and AT code for iOS",
+          "zh": "把 AIGC Watermark 轉成 iOS 的 AT 檢查清單與 AT 程式"
+        },
+        "why": {
+          "en": "Its full iOS run is done, so its passed cases can become automated tests that recheck the watermark on every new build. Cases blocked for missing test data or open questions stay manual until they are settled.",
+          "zh": "它的 iOS 完整輪已跑完，通過的案例可以轉成自動化測試，之後每個新 build 都能自動重驗浮水印。因缺測試資料或待答問題而 Blocked 的案例，在釐清前先維持手動。"
+        },
+        "who": "Agent",
+        "owner": "Ethan",
+        "when": "now",
+        "feature": "pdr/aigc-watermark",
+        "link": "at"
+      }
+    ]
   }
 }
