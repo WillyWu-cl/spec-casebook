@@ -1,0 +1,28 @@
+QA Report (Standard Report, QRTemplateID=14830) for TR261218-0027
+Template: CMS content TR precedent QR261217-0007 / QR261217-0021 / QR261218-0024 (library/phd/profile/qa-report.md › CMS content TRs)
+Status: FILED as QR261218-0037 (2026-12-18 15:18).
+
+Short Description:
+PhDA Launcher Update 1218 - PhotoDirector Mobile for Android 1.0 Deluxe Android - Test Report
+
+Test Result:
+PHD-A Summary: Launcher Update 1218 - New Content *16 (Christmas Collection *4, Year-end Glam *9, Top Banner *1, Content Dialog *2) - OK
+
+Testing Date:
+2026-12-18
+
+Test Result Details:
+1. Seasonal Banner Order - OK
+2. New Category Year-end Glam & Translation - OK
+3. Christmas Collection New Content *4 (Winter Knit, Pink Satin Holiday, Crimson Frost, Festive Felt) - OK
+4. Year-end Glam New Content *9 - OK
+5. Top Banner New Content *1 (Swipe Collages) - OK
+6. Content Dialog New Content *2 (Image to Video, New Backgrounds) - OK
+
+Bug rows: none (the TR has no eBugs). Attachments: none.
+
+Held, not on the QR (not verified on 20.19.7):
+- Top banner "change 1 UI naming": the renamed banner never showed. 14 relaunches only rotated Holiday Post Inspo / Swipe Collages / Christmas Looks (Game On with AI once). Which banner was renamed is not stated in the TR; Custom Hair Colors (contentVer 16.0) is the likely one.
+
+Kept off the QR (not filed, user to decide):
+- AI Try-On Garnet Glint returned a flat-lay outfit collage with the face pasted on once out of 3 generations (attempts 2 and 3 correct; 8 credits charged for the bad one). Evidence: test_data_20261218_133217/y04_attempts.png.

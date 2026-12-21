@@ -1,0 +1,21 @@
+{
+ "qr": "QR261218-0037",
+ "url": "https://ecl.cyberlink.com/IF3/qr/BPM/FormView/QR261218-0037",
+ "tr": "TR261218-0027",
+ "template": "Standard Report (QRTemplateID=14830)",
+ "filed": "2026-12-18 15:18",
+ "tester": "WILLY_WU",
+ "approval": "user in chat: File it (on qr-draft.txt as shown)",
+ "precedent": "QR261217-0007 / QR261217-0021 / QR261218-0024 (CMS content TRs)",
+ "fields": {
+  "shortDescription": "PhDA Launcher Update 1218 - PhotoDirector Mobile for Android 1.0 Deluxe Android - Test Report",
+  "testResult": "PHD-A Summary: Launcher Update 1218 - New Content *16 (Christmas Collection *4, Year-end Glam *9, Top Banner *1, Content Dialog *2) - OK",
+  "testingDate": "2026-12-18",
+  "details": "1. Seasonal Banner Order - OK\n2. New Category Year-end Glam & Translation - OK\n3. Christmas Collection New Content *4 (Winter Knit, Pink Satin Holiday, Crimson Frost, Festive Felt) - OK\n4. Year-end Glam New Content *9 - OK\n5. Top Banner New Content *1 (Swipe Collages) - OK\n6. Content Dialog New Content *2 (Image to Video, New Backgrounds) - OK"
+ },
+ "bugRows": 0,
+ "attachments": 0,
+ "readBack": "all fields match the draft; the TR lists only QR261218-0037",
+ "held": "Top banner 'change 1 UI naming' (renamed banner never shown in 14 relaunches) - not on the QR",
+ "note": "Create left the form on screen with no redirect; Create was pressed once and the QR was found on the TR after reload."
+}

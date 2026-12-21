@@ -1,0 +1,129 @@
+[
+ {
+  "index": 1,
+  "key": "X01",
+  "item": "Winter Knit",
+  "group": "Christmas",
+  "attempts": [
+   {
+    "attempt_no": 1,
+    "t_start": "14:16:30",
+    "t_end": "14:17:40",
+    "ledger_before": 906,
+    "ledger_after": 898,
+    "ledger_delta": -8,
+    "result": "ok",
+    "state": "ok",
+    "gen_seconds": 35,
+    "landing": "AICreativeLabActivity",
+    "landing_selected": null,
+    "cost_shown": "8",
+    "note": null
+   }
+  ],
+  "screenshots": [
+   "P2_christmas_01.png",
+   "G01_ready.png",
+   "G01_result.png"
+  ],
+  "status": "success"
+ },
+ {
+  "index": 2,
+  "key": "X02",
+  "item": "Pink Satin Holiday",
+  "group": "Christmas",
+  "attempts": [
+   {
+    "attempt_no": 1,
+    "t_start": "14:19:51",
+    "t_end": "14:21:33",
+    "ledger_before": 898,
+    "ledger_after": 890,
+    "ledger_delta": -8,
+    "result": "ok",
+    "state": "ok",
+    "gen_seconds": 48,
+    "landing": "AICreativeLabActivity",
+    "landing_selected": [],
+    "cost_shown": "8",
+    "note": null
+   }
+  ],
+  "screenshots": [
+   "X02_pink_satin_style.png",
+   "X02_pink_satin_ready.png",
+   "X02_pink_satin_result.png"
+  ],
+  "status": "success"
+ },
+ {
+  "index": 3,
+  "key": "X03",
+  "item": "Crimson Frost",
+  "group": "Christmas",
+  "attempts": [
+   {
+    "attempt_no": 1,
+    "t_start": "14:34:40",
+    "t_end": "14:36:00",
+    "ledger_before": 858,
+    "ledger_after": 850,
+    "ledger_delta": -8,
+    "result": "ok",
+    "state": "ok",
+    "gen_seconds": 27,
+    "landing": "AITryOnActivity",
+    "landing_selected": [
+     "Import",
+     "Female",
+     "All",
+     "Crimson Frost"
+    ],
+    "cost_shown": "8",
+    "note": null
+   }
+  ],
+  "screenshots": [
+   "X03_crimson_frost_style.png",
+   "X03_crimson_frost_ready.png",
+   "X03_crimson_frost_result.png"
+  ],
+  "status": "success"
+ },
+ {
+  "index": 4,
+  "key": "X04",
+  "item": "Festive Felt",
+  "group": "Christmas",
+  "attempts": [
+   {
+    "attempt_no": 1,
+    "t_start": "14:37:02",
+    "t_end": "14:38:30",
+    "ledger_before": 850,
+    "ledger_after": 842,
+    "ledger_delta": -8,
+    "result": "ok",
+    "state": "ok",
+    "gen_seconds": 28,
+    "landing": "AITryOnActivity",
+    "landing_selected": [
+     "Import",
+     "Male",
+     "All",
+     "Festive Felt"
+    ],
+    "cost_shown": "8",
+    "note": null
+   }
+  ],
+  "screenshots": [
+   "X04_festive_felt_style.png",
+   "X04_festive_felt_ready.png",
+   "X04_festive_felt_result.png",
+   "X04_festive_felt_full.png"
+  ],
+  "status": "success"
+ }
+]

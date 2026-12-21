@@ -1,0 +1,254 @@
+{
+  "tested_feature": "Image to Video",
+  "tr": "TR261216-0025 (12/18 PHDM Image to Video New Style)",
+  "device": "Samsung Galaxy S23 (SM-S9110, RFCW2198L7B), Android, PhotoDirector 20.19.5 (90201950), free user, test credits",
+  "test_start_point": "Launcher > Image to Video > Templates tab, Try with Example photo",
+  "test_time_limit": "none set; actual 15:18-15:31 (about 13 min incl. generation)",
+  "test_strategy_summary": "Verify the 5 new PixVerse templates now run at Standard (std) quality instead of Pro: (1) ACMS cms_data support_modes per template, (2) the template's settings sheet in the app, (3) the Mixpanel ImageToVideo_Result_Generate quality param, (4) credits charged against the known 5 s Standard price (20), (5) each output produced in My AI Artwork.",
+  "functional_vs_ux_balance_summary": "Functional verification of one setting across all 5 templates; no UX exploration.",
+  "all_step_records": [
+    {
+      "step": 1,
+      "template": "Xmas Globe",
+      "acms_guid": "Example_474_Xmas-Globe",
+      "action": "Templates tab > select template > open settings (adjust) > close > Generate",
+      "observed_settings": {
+        "duration_s": [
+          "5"
+        ],
+        "video_quality": [
+          "Standard"
+        ],
+        "background_sound": [
+          "Off",
+          "On*"
+        ]
+      },
+      "credit_cost": "20",
+      "ledger": "1919 -> 1899",
+      "mixpanel_generate": "ImageToVideo_Result_Generate:{\"subscription_plan\":\"free\",\"duration\":\"5s\",\"mode\":\"1_solo_photo\",\"used_style\":\"Example_474_Xmas-Globe\",\"from\":\"Launcher_Shortcut\",\"input_mode\":\"single\",\"quality\":\"std\",\"free_quantity\":\"false\"}",
+      "checks": {
+        "ui_quality_only_standard": true,
+        "mixpanel_quality_std": true,
+        "mixpanel_style_matches_acms_guid": true,
+        "duration_matches_acms": true,
+        "cost_matches_std_price": true,
+        "ledger_drop_equals_cost": true,
+        "output_in_my_ai_artwork": true
+      },
+      "result": "Pass",
+      "evidence_files": [
+        "xmas-globe_settings.png",
+        "xmas-globe_after_generate.png",
+        "artwork_list_done.png",
+        "artwork_list_done_2.png"
+      ]
+    },
+    {
+      "step": 2,
+      "template": "Santa Peek",
+      "acms_guid": "Example_475_Santa-Peek",
+      "action": "Templates tab > select template > open settings (adjust) > close > Generate",
+      "observed_settings": {
+        "duration_s": [
+          "8"
+        ],
+        "video_quality": [
+          "Standard"
+        ],
+        "background_sound": [
+          "Off",
+          "On*"
+        ]
+      },
+      "credit_cost": "40",
+      "ledger": "1899 -> 1859",
+      "mixpanel_generate": "ImageToVideo_Result_Generate:{\"subscription_plan\":\"free\",\"duration\":\"8s\",\"mode\":\"1_solo_photo\",\"used_style\":\"Example_475_Santa-Peek\",\"from\":\"Launcher_Shortcut\",\"input_mode\":\"single\",\"quality\":\"std\",\"free_quantity\":\"false\"}",
+      "checks": {
+        "ui_quality_only_standard": true,
+        "mixpanel_quality_std": true,
+        "mixpanel_style_matches_acms_guid": true,
+        "duration_matches_acms": true,
+        "cost_matches_std_price": true,
+        "ledger_drop_equals_cost": true,
+        "output_in_my_ai_artwork": true
+      },
+      "result": "Pass",
+      "evidence_files": [
+        "santa-peek_settings.png",
+        "santa-peek_after_generate.png",
+        "artwork_list_done.png",
+        "artwork_list_done_2.png"
+      ]
+    },
+    {
+      "step": 3,
+      "template": "Xmas Magic",
+      "acms_guid": "Example_473_Xmas-Magic",
+      "action": "Templates tab > select template > open settings (adjust) > close > Generate",
+      "observed_settings": {
+        "duration_s": [
+          "5"
+        ],
+        "video_quality": [
+          "Standard"
+        ],
+        "background_sound": [
+          "Off",
+          "On*"
+        ]
+      },
+      "credit_cost": "20",
+      "ledger": "1859 -> 1839",
+      "mixpanel_generate": "ImageToVideo_Result_Generate:{\"subscription_plan\":\"free\",\"duration\":\"5s\",\"mode\":\"1_solo_photo\",\"used_style\":\"Example_473_Xmas-Magic\",\"from\":\"Launcher_Shortcut\",\"input_mode\":\"single\",\"quality\":\"std\",\"free_quantity\":\"false\"}",
+      "checks": {
+        "ui_quality_only_standard": true,
+        "mixpanel_quality_std": true,
+        "mixpanel_style_matches_acms_guid": true,
+        "duration_matches_acms": true,
+        "cost_matches_std_price": true,
+        "ledger_drop_equals_cost": true,
+        "output_in_my_ai_artwork": true
+      },
+      "result": "Pass",
+      "evidence_files": [
+        "xmas-magic_settings.png",
+        "xmas-magic_after_generate.png",
+        "artwork_list_done.png",
+        "artwork_list_done_2.png"
+      ]
+    },
+    {
+      "step": 4,
+      "template": "Chicken Heist",
+      "acms_guid": "Example_472_Chicken-Heist",
+      "action": "Templates tab > select template > open settings (adjust) > close > Generate",
+      "observed_settings": {
+        "duration_s": [
+          "5"
+        ],
+        "video_quality": [
+          "Standard"
+        ],
+        "background_sound": [
+          "Off",
+          "On*"
+        ]
+      },
+      "credit_cost": "20",
+      "ledger": "1839 -> 1819",
+      "mixpanel_generate": "ImageToVideo_Result_Generate:{\"subscription_plan\":\"free\",\"duration\":\"5s\",\"mode\":\"1_solo_photo\",\"used_style\":\"Example_472_Chicken-Heist\",\"from\":\"Launcher_Shortcut\",\"input_mode\":\"single\",\"quality\":\"std\",\"free_quantity\":\"false\"}",
+      "checks": {
+        "ui_quality_only_standard": true,
+        "mixpanel_quality_std": true,
+        "mixpanel_style_matches_acms_guid": true,
+        "duration_matches_acms": true,
+        "cost_matches_std_price": true,
+        "ledger_drop_equals_cost": true,
+        "output_in_my_ai_artwork": true
+      },
+      "result": "Pass",
+      "evidence_files": [
+        "chicken-heist_settings.png",
+        "chicken-heist_after_generate.png",
+        "artwork_list_done.png",
+        "artwork_list_done_2.png"
+      ]
+    },
+    {
+      "step": 5,
+      "template": "Club Party",
+      "acms_guid": "Example_471_Club-Party",
+      "action": "Templates tab > select template > open settings (adjust) > close > Generate",
+      "observed_settings": {
+        "duration_s": [
+          "8"
+        ],
+        "video_quality": [
+          "Standard"
+        ],
+        "background_sound": [
+          "Off",
+          "On*"
+        ]
+      },
+      "credit_cost": "40",
+      "ledger": "1819 -> 1779",
+      "mixpanel_generate": "ImageToVideo_Result_Generate:{\"subscription_plan\":\"free\",\"duration\":\"8s\",\"mode\":\"1_solo_photo\",\"used_style\":\"Example_471_Club-Party\",\"from\":\"Launcher_Shortcut\",\"input_mode\":\"single\",\"quality\":\"std\",\"free_quantity\":\"false\"}",
+      "checks": {
+        "ui_quality_only_standard": true,
+        "mixpanel_quality_std": true,
+        "mixpanel_style_matches_acms_guid": true,
+        "duration_matches_acms": true,
+        "cost_matches_std_price": true,
+        "ledger_drop_equals_cost": true,
+        "output_in_my_ai_artwork": true
+      },
+      "result": "Pass",
+      "evidence_files": [
+        "club-party_settings.png",
+        "club-party_after_generate.png",
+        "artwork_list_done.png",
+        "artwork_list_done_2.png"
+      ]
+    }
+  ],
+  "coverage_entry_list": [
+    "Xmas Globe",
+    "Santa Peek",
+    "Xmas Magic",
+    "Chicken Heist",
+    "Club Party"
+  ],
+  "covered_entry_list": [
+    "Xmas Globe",
+    "Santa Peek",
+    "Xmas Magic",
+    "Chicken Heist",
+    "Club Party"
+  ],
+  "blocked_inconclusive_skipped_list_with_reasons": [
+    "Output video resolution not measured (videos not exported); the Standard setting is evidenced by the UI, the analytics param and the charged price.",
+    "Category, order, HOT/NEW and localization (TR scope 2-3) not part of this request."
+  ],
+  "visible_but_uncovered_important_entries": [],
+  "issues": [],
+  "issue_list": [],
+  "issue_classification_and_severity": [],
+  "functional_correctness_findings": [
+    "Xmas Globe: Video Quality offers only Standard; Generate logs quality=std; 20 credits for 5 s.",
+    "Santa Peek: Video Quality offers only Standard; Generate logs quality=std; 40 credits for 8 s.",
+    "Xmas Magic: Video Quality offers only Standard; Generate logs quality=std; 20 credits for 5 s.",
+    "Chicken Heist: Video Quality offers only Standard; Generate logs quality=std; 20 credits for 5 s.",
+    "Club Party: Video Quality offers only Standard; Generate logs quality=std; 40 credits for 8 s."
+  ],
+  "stability_and_performance_findings": [
+    "All 5 generations finished within about 8 minutes of submission; no failures, no retries."
+  ],
+  "ui_ux_workflow_findings": [],
+  "content_localization_naming_findings": [],
+  "places_where_general_users_are_most_likely_to_get_lost": [],
+  "least_intuitive_entry_points": [],
+  "unclear_names_or_labels": [],
+  "obvious_functional_abnormalities": [],
+  "save_export_preview_or_output_findings": [
+    "Each template produced one video in My AI Artwork > Image to Video with the template's name and the ACMS duration (8/5/5/5/8 s)."
+  ],
+  "undo_redo_reset_findings": [],
+  "gating_subscription_credits_findings": [
+    "Charged 20 credits per 5 s and 40 per 8 s video, the Standard price; ledger 1919 -> 1779 = 140 = 20+40+20+20+40."
+  ],
+  "source_asset_note": "The app's own 'Try with Example' photo (a rabbit, offered while the pet template Xmas Globe was selected) was used for all 5; no personal or celebrity photo. The female templates still generated, which is fine for a quality-setting check.",
+  "generation_run_statistics": {
+    "total": 5,
+    "groups": 1,
+    "succeeded": 5,
+    "first_try": 5,
+    "retries": [],
+    "failed": [],
+    "charges": 5,
+    "ledger_reconciliation": "1919 -> 1779, 140 credits = 5 submissions, matches"
+  },
+  "final_summary": "5/5 Pass: all five new templates (Santa Peek, Xmas Globe, Xmas Magic, Chicken Heist, Club Party) run at Standard quality on S23.",
+  "top_3_fix_recommendations": []
+}

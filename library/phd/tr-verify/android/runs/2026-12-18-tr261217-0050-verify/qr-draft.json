@@ -1,0 +1,93 @@
+{
+ "tr": "TR261217-0050",
+ "product": "PhotoDirector Mobile for Android",
+ "tester": "WILLY_WU",
+ "template": "Standard Report",
+ "testingDate": "2026/12/18",
+ "version": "20.19.7",
+ "build": "202612171817",
+ "buildDay": "1217",
+ "os": "Android 16",
+ "osLanguage": "English",
+ "style": "phd-a",
+ "textOnly": true,
+ "shortDescription": "20.19.7.v202612171817 (Deluxe) for CyberLink 9 Languages + RUS + PTB (Enu, Cht, Chs, Jpn, Kor, Deu, Esp, Fra, Ita, Rus, Ptb) (R19)",
+ "testResult": "PHD-A - Bug verification [OK=4, Fail=1]",
+ "env": {
+  "device": "Google Pixel 8a / Android 16",
+  "server": "Test Server",
+  "account": "Not signed in; debug 「Set to subscriber」 ON during the run (Premium), OFF again at the end",
+  "testedBy": "AI agent (Claude Opus 5.5) driving the phone over Appium; verdicts and evidence reviewed by WILLY_WU",
+  "install": "TR build 20.19.7.v202612171817; installed APK MD5 3D50F09F1C455B5A6021DFA8E0C90B40 equals the TR folder's Cyberlink.MD5",
+  "scope": "every eBug on this TR's verify list (PHD-A rule): 5 bugs, all created by WILLY_WU"
+ },
+ "observations": [
+  "C2PA was checked from the app's signing log line and a JPEG manifest check (c2patool / clc2pa-cli not on this computer); signature validity was not re-validated.",
+  "A GPT-failed Advanced AI Enhance falls back to the CyberLink engine, is charged 6 credits and is saved without C2PA; RD's Solution says fallback results keep the previous value.",
+  "During the Xmas Sale the Launcher shows the Santa-hat crown; P0188 was checked on the regular icon with the phone date set to 2026-12-10."
+ ],
+ "rows": [
+  {
+   "bug": "PHA262026P0173",
+   "title": "PHD-A 20.19.0 - AI_Enhance: The loading cursor disappears before fallback image shown",
+   "creator": "WILLY_WU",
+   "severity": "2",
+   "images": [
+    "recordings/p0173-general-tile.png",
+    "recordings/p0173-zoom.png"
+   ],
+   "result": "OK",
+   "summary": "In AI Enhance Advanced (General and Anime) the loading cursor now stays until the fallback image is shown."
+  },
+  {
+   "bug": "PHA262026P0174",
+   "title": "PHD-A 20.19.0 - My_AI_Artwork: The failure images of AI Enhance are showing in My AI Artwork",
+   "creator": "WILLY_WU",
+   "severity": "2",
+   "images": [
+    "screenshots/p0174-01-artwork.png",
+    "screenshots/p0174-03-artwork-recent.png"
+   ],
+   "result": "OK",
+   "summary": "My AI Artwork no longer shows error or broken AI Enhance results; a failed generation shows only its fallback result."
+  },
+  {
+   "bug": "PHA262026P0188",
+   "title": "PHD-A 20.19.5 - Launcher: The color of the crown icon of IAP does not sync to spec",
+   "creator": "WILLY_WU",
+   "severity": "2",
+   "images": [
+    "screenshots/p0188-02-launcher-regular.png",
+    "figma/crops.png"
+   ],
+   "result": "OK",
+   "summary": "The Launcher IAP crown and Settings icons now match the guideline colours in dark and light mode."
+  },
+  {
+   "bug": "PHA26V202P0002",
+   "title": "PHD-A 20.19.5 - [AIAgent] AI Glow Up: Saved AI result has no C2PA Content Credentials (no manifest)",
+   "creator": "WILLY_WU",
+   "severity": "2",
+   "images": [
+    "screenshots/p0002-04-savepage.png"
+   ],
+   "result": "OK",
+   "summary": "The saved AI Glow Up result now has a CyberLink C2PA manifest, from the Launcher and from Edit › Portrait › Beautify."
+  },
+  {
+   "bug": "PHA26V202P0005",
+   "title": "PHD-A 20.19.5 - [AIAgent] AI Enhance: Saved AI result has no C2PA Content Credentials (no manifest)",
+   "creator": "WILLY_WU",
+   "severity": "2",
+   "images": [
+    "screenshots/se-05-batch-saved.png"
+   ],
+   "result": "Fail",
+   "summary": "AI Enhance Advanced is signed from the Launcher and the editor, but Batch Edit's Advanced AI Enhance results are still saved without C2PA.",
+   "observed": "AI Enhance Advanced results saved from the Launcher and from the editor now have a C2PA manifest, but Batch Edit's Advanced AI Enhance results are still saved without a C2PA manifest.",
+   "observedZh": "從 Launcher 和編輯器存的 AI Enhance Advanced 結果已有 C2PA 簽章，但 Batch Edit 的 Advanced AI Enhance 結果存檔後仍沒有 C2PA 簽章。",
+   "expected": "Advanced AI Enhance results saved from Batch Edit should also have valid CyberLink C2PA Content Credentials, as RD's Solution states.",
+   "expectedZh": "依 RD 的 Solution，Batch Edit 存出的 Advanced AI Enhance 結果也應附上有效的 CyberLink C2PA 簽章。"
+  }
+ ]
+}

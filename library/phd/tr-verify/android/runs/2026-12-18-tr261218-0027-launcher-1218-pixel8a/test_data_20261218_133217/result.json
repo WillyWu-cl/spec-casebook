@@ -1,0 +1,1614 @@
+{
+ "tested_feature": "Launcher Update 1218",
+ "test_start_point": "Fresh launch (force-stop + relaunch) > Content Dialog > Launcher (Top banner, Seasonal banners) > View all > Christmas Collection / Year-end Glam detail tabs",
+ "test_time_limit": "none set; actual 13:32-15:20 (about 1 h 50 min including reading the TR sheet)",
+ "test_strategy_summary": "Read the TR's six sheet tabs (via the user's signed-in sheet tab), then check every item on Pixel 8a: Content Dialog tabs, colours and Try Now deeplinks; Top banner over 14 relaunches and its new Swipe Collages deeplink; Android seasonal banner order; every item in Christmas Collection and Year-end Glam opened from View all and its landing checked; one generation for each of the 13 new items (4 Christmas + 9 Year-end Glam) with the output inspected; Year-end Glam and the other banner names in 10 app languages; credits ledger and My AI Artwork numbering reconciled.",
+ "functional_vs_ux_balance_summary": "Mostly functional (content present, order, deeplinks, generation output); light UX/localization checks on names and dialog.",
+ "all_step_records": [
+  {
+   "step_id": "S001",
+   "elapsed_time": "14:16:30 -> 14:17:40",
+   "current_scope": "Launcher Update 1218 > Christmas > Winter Knit",
+   "foreground_window": "com.cyberlink.photodirector LauncherActivity / LauncherSeasonalBannerDetailActivity",
+   "screenshot": "G01_result.png",
+   "screenshot_metadata": "G01_result.png.json",
+   "visible_main_entries": [
+    "Content Dialog New Content",
+    "Top banner",
+    "Christmas Collection",
+    "Year-end Glam",
+    "Image Transitions",
+    "Creative Reels",
+    "Winter Looks"
+   ],
+   "candidate_actions": [
+    "open detail tab item",
+    "add photo",
+    "Generate",
+    "Back"
+   ],
+   "chosen_action": "Select template 'Winter Knit' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Christmas'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Winter Knit'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Winter Knit'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Winter Knit' Christmas template",
+   "why_this_is_high_probability": "Each new CMS item is reached by users from the launcher seasonal banner; a wrong deeplink or style shows up first there.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Winter Knit'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = Pictures/Casebook/tr261218_0027_female.jpg (stock woman, front-facing, half body, red top) for female styles; Pictures/Casebook/tr261218_0027_male.jpg (= 1_Fashion/Man_Eastern_New (1).jpg, stock man, front-facing, near full body) for Festive Felt, ledger = 906",
+   "after_state": "result page with a new item; ledger = 898",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "P2_christmas_01.png",
+    "G01_ready.png",
+    "G01_result.png"
+   ],
+   "reviewer_notes": "Compare the Winter Knit result screenshot (top-left tile of My AI Artwork, or *_full.png) with the style thumbnail in *_style.png / P2_*.png.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "n/a (generation only)",
+   "save_or_export_validation": "Outputs land in My AI Artwork (AI Creative Studio / AI Try-On tabs); not exported.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Launcher Update 1218 > Christmas > Winter Knit",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "t_start": "14:16:30",
+     "t_end": "14:17:40",
+     "ledger_before": 906,
+     "ledger_after": 898,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 35,
+     "landing": "AICreativeLabActivity",
+     "landing_selected": null,
+     "cost_shown": "8",
+     "note": null
+    }
+   ]
+  },
+  {
+   "step_id": "S002",
+   "elapsed_time": "14:19:51 -> 14:21:33",
+   "current_scope": "Launcher Update 1218 > Christmas > Pink Satin Holiday",
+   "foreground_window": "com.cyberlink.photodirector LauncherActivity / LauncherSeasonalBannerDetailActivity",
+   "screenshot": "X02_pink_satin_result.png",
+   "screenshot_metadata": "X02_pink_satin_result.png.json",
+   "visible_main_entries": [
+    "Content Dialog New Content",
+    "Top banner",
+    "Christmas Collection",
+    "Year-end Glam",
+    "Image Transitions",
+    "Creative Reels",
+    "Winter Looks"
+   ],
+   "candidate_actions": [
+    "open detail tab item",
+    "add photo",
+    "Generate",
+    "Back"
+   ],
+   "chosen_action": "Select template 'Pink Satin Holiday' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Christmas'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Pink Satin Holiday'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Pink Satin Holiday'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Pink Satin Holiday' Christmas template",
+   "why_this_is_high_probability": "Each new CMS item is reached by users from the launcher seasonal banner; a wrong deeplink or style shows up first there.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Pink Satin Holiday'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = Pictures/Casebook/tr261218_0027_female.jpg (stock woman, front-facing, half body, red top) for female styles; Pictures/Casebook/tr261218_0027_male.jpg (= 1_Fashion/Man_Eastern_New (1).jpg, stock man, front-facing, near full body) for Festive Felt, ledger = 898",
+   "after_state": "result page with a new item; ledger = 890",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "X02_pink_satin_style.png",
+    "X02_pink_satin_ready.png",
+    "X02_pink_satin_result.png"
+   ],
+   "reviewer_notes": "Compare the Pink Satin Holiday result screenshot (top-left tile of My AI Artwork, or *_full.png) with the style thumbnail in *_style.png / P2_*.png.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "n/a (generation only)",
+   "save_or_export_validation": "Outputs land in My AI Artwork (AI Creative Studio / AI Try-On tabs); not exported.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Launcher Update 1218 > Christmas > Pink Satin Holiday",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "t_start": "14:19:51",
+     "t_end": "14:21:33",
+     "ledger_before": 898,
+     "ledger_after": 890,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 48,
+     "landing": "AICreativeLabActivity",
+     "landing_selected": [],
+     "cost_shown": "8",
+     "note": null
+    }
+   ]
+  },
+  {
+   "step_id": "S003",
+   "elapsed_time": "14:34:40 -> 14:36:00",
+   "current_scope": "Launcher Update 1218 > Christmas > Crimson Frost",
+   "foreground_window": "com.cyberlink.photodirector LauncherActivity / LauncherSeasonalBannerDetailActivity",
+   "screenshot": "X03_crimson_frost_result.png",
+   "screenshot_metadata": "X03_crimson_frost_result.png.json",
+   "visible_main_entries": [
+    "Content Dialog New Content",
+    "Top banner",
+    "Christmas Collection",
+    "Year-end Glam",
+    "Image Transitions",
+    "Creative Reels",
+    "Winter Looks"
+   ],
+   "candidate_actions": [
+    "open detail tab item",
+    "add photo",
+    "Generate",
+    "Back"
+   ],
+   "chosen_action": "Select template 'Crimson Frost' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Christmas'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Crimson Frost'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Crimson Frost'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Crimson Frost' Christmas template",
+   "why_this_is_high_probability": "Each new CMS item is reached by users from the launcher seasonal banner; a wrong deeplink or style shows up first there.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Crimson Frost'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = Pictures/Casebook/tr261218_0027_female.jpg (stock woman, front-facing, half body, red top) for female styles; Pictures/Casebook/tr261218_0027_male.jpg (= 1_Fashion/Man_Eastern_New (1).jpg, stock man, front-facing, near full body) for Festive Felt, ledger = 858",
+   "after_state": "result page with a new item; ledger = 850",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "X03_crimson_frost_style.png",
+    "X03_crimson_frost_ready.png",
+    "X03_crimson_frost_result.png"
+   ],
+   "reviewer_notes": "Compare the Crimson Frost result screenshot (top-left tile of My AI Artwork, or *_full.png) with the style thumbnail in *_style.png / P2_*.png.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "n/a (generation only)",
+   "save_or_export_validation": "Outputs land in My AI Artwork (AI Creative Studio / AI Try-On tabs); not exported.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Launcher Update 1218 > Christmas > Crimson Frost",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "t_start": "14:34:40",
+     "t_end": "14:36:00",
+     "ledger_before": 858,
+     "ledger_after": 850,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 27,
+     "landing": "AITryOnActivity",
+     "landing_selected": [
+      "Import",
+      "Female",
+      "All",
+      "Crimson Frost"
+     ],
+     "cost_shown": "8",
+     "note": null
+    }
+   ]
+  },
+  {
+   "step_id": "S004",
+   "elapsed_time": "14:37:02 -> 14:38:30",
+   "current_scope": "Launcher Update 1218 > Christmas > Festive Felt",
+   "foreground_window": "com.cyberlink.photodirector LauncherActivity / LauncherSeasonalBannerDetailActivity",
+   "screenshot": "X04_festive_felt_full.png",
+   "screenshot_metadata": "X04_festive_felt_full.png.json",
+   "visible_main_entries": [
+    "Content Dialog New Content",
+    "Top banner",
+    "Christmas Collection",
+    "Year-end Glam",
+    "Image Transitions",
+    "Creative Reels",
+    "Winter Looks"
+   ],
+   "candidate_actions": [
+    "open detail tab item",
+    "add photo",
+    "Generate",
+    "Back"
+   ],
+   "chosen_action": "Select template 'Festive Felt' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Christmas'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Festive Felt'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Festive Felt'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Festive Felt' Christmas template",
+   "why_this_is_high_probability": "Each new CMS item is reached by users from the launcher seasonal banner; a wrong deeplink or style shows up first there.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Festive Felt'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = Pictures/Casebook/tr261218_0027_female.jpg (stock woman, front-facing, half body, red top) for female styles; Pictures/Casebook/tr261218_0027_male.jpg (= 1_Fashion/Man_Eastern_New (1).jpg, stock man, front-facing, near full body) for Festive Felt, ledger = 850",
+   "after_state": "result page with a new item; ledger = 842",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "X04_festive_felt_style.png",
+    "X04_festive_felt_ready.png",
+    "X04_festive_felt_result.png",
+    "X04_festive_felt_full.png"
+   ],
+   "reviewer_notes": "Compare the Festive Felt result screenshot (top-left tile of My AI Artwork, or *_full.png) with the style thumbnail in *_style.png / P2_*.png.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "n/a (generation only)",
+   "save_or_export_validation": "Outputs land in My AI Artwork (AI Creative Studio / AI Try-On tabs); not exported.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Launcher Update 1218 > Christmas > Festive Felt",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "t_start": "14:37:02",
+     "t_end": "14:38:30",
+     "ledger_before": 850,
+     "ledger_after": 842,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 28,
+     "landing": "AITryOnActivity",
+     "landing_selected": [
+      "Import",
+      "Male",
+      "All",
+      "Festive Felt"
+     ],
+     "cost_shown": "8",
+     "note": null
+    }
+   ]
+  },
+  {
+   "step_id": "S005",
+   "elapsed_time": "14:21:45 -> 14:23:24",
+   "current_scope": "Launcher Update 1218 > YearEndGlam > Midnight Limo Flash",
+   "foreground_window": "com.cyberlink.photodirector LauncherActivity / LauncherSeasonalBannerDetailActivity",
+   "screenshot": "Y01_limo_flash_result.png",
+   "screenshot_metadata": "Y01_limo_flash_result.png.json",
+   "visible_main_entries": [
+    "Content Dialog New Content",
+    "Top banner",
+    "Christmas Collection",
+    "Year-end Glam",
+    "Image Transitions",
+    "Creative Reels",
+    "Winter Looks"
+   ],
+   "candidate_actions": [
+    "open detail tab item",
+    "add photo",
+    "Generate",
+    "Back"
+   ],
+   "chosen_action": "Select template 'Midnight Limo Flash' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'YearEndGlam'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Midnight Limo Flash'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Midnight Limo Flash'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Midnight Limo Flash' YearEndGlam template",
+   "why_this_is_high_probability": "Each new CMS item is reached by users from the launcher seasonal banner; a wrong deeplink or style shows up first there.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Midnight Limo Flash'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = same female photo; male photo for Midnight Satin Flash; female + 1 extra stock woman (red hair close-up) for Midnight Vinyl (Upload 1-4 photos), ledger = 890",
+   "after_state": "result page with a new item; ledger = 882",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "Y01_limo_flash_style.png",
+    "Y01_limo_flash_ready.png",
+    "Y01_limo_flash_result.png"
+   ],
+   "reviewer_notes": "Compare the Midnight Limo Flash result screenshot (top-left tile of My AI Artwork, or *_full.png) with the style thumbnail in *_style.png / P2_*.png.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "n/a (generation only)",
+   "save_or_export_validation": "Outputs land in My AI Artwork (AI Creative Studio / AI Try-On tabs); not exported.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Launcher Update 1218 > YearEndGlam > Midnight Limo Flash",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "t_start": "14:21:45",
+     "t_end": "14:23:24",
+     "ledger_before": 890,
+     "ledger_after": 882,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 41,
+     "landing": "AICreativeLabActivity",
+     "landing_selected": [],
+     "cost_shown": "8",
+     "note": null
+    }
+   ]
+  },
+  {
+   "step_id": "S006",
+   "elapsed_time": "14:27:00 -> 14:33:50",
+   "current_scope": "Launcher Update 1218 > YearEndGlam > Midnight Vinyl",
+   "foreground_window": "com.cyberlink.photodirector LauncherActivity / LauncherSeasonalBannerDetailActivity",
+   "screenshot": "Y02_vinyl_result.png",
+   "screenshot_metadata": "Y02_vinyl_result.png.json",
+   "visible_main_entries": [
+    "Content Dialog New Content",
+    "Top banner",
+    "Christmas Collection",
+    "Year-end Glam",
+    "Image Transitions",
+    "Creative Reels",
+    "Winter Looks"
+   ],
+   "candidate_actions": [
+    "open detail tab item",
+    "add photo",
+    "Generate",
+    "Back"
+   ],
+   "chosen_action": "Select template 'Midnight Vinyl' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'YearEndGlam'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Midnight Vinyl'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Midnight Vinyl'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Midnight Vinyl' YearEndGlam template",
+   "why_this_is_high_probability": "Each new CMS item is reached by users from the launcher seasonal banner; a wrong deeplink or style shows up first there.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Midnight Vinyl'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = same female photo; male photo for Midnight Satin Flash; female + 1 extra stock woman (red hair close-up) for Midnight Vinyl (Upload 1-4 photos), ledger = 866",
+   "after_state": "result page with a new item; ledger = 858",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "Y02_vinyl_style.png",
+    "Y02_vinyl_ready.png",
+    "Y02_vinyl_result.png"
+   ],
+   "reviewer_notes": "Compare the Midnight Vinyl result screenshot (top-left tile of My AI Artwork, or *_full.png) with the style thumbnail in *_style.png / P2_*.png.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "n/a (generation only)",
+   "save_or_export_validation": "Outputs land in My AI Artwork (AI Creative Studio / AI Try-On tabs); not exported.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Launcher Update 1218 > YearEndGlam > Midnight Vinyl",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "t_start": "14:27:00",
+     "t_end": "14:33:50",
+     "ledger_before": 866,
+     "ledger_after": 858,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 48,
+     "landing": "AICreativeLabActivity",
+     "landing_selected": null,
+     "cost_shown": "8",
+     "note": "2 photos (Upload 1-4). First Generate tap of the batch tool did not register (no charge, no submission); re-tapped, generated."
+    }
+   ]
+  },
+  {
+   "step_id": "S007",
+   "elapsed_time": "14:23:29 -> 14:25:00",
+   "current_scope": "Launcher Update 1218 > YearEndGlam > Midnight Satin Flash",
+   "foreground_window": "com.cyberlink.photodirector LauncherActivity / LauncherSeasonalBannerDetailActivity",
+   "screenshot": "Y03_satin_flash_result.png",
+   "screenshot_metadata": "Y03_satin_flash_result.png.json",
+   "visible_main_entries": [
+    "Content Dialog New Content",
+    "Top banner",
+    "Christmas Collection",
+    "Year-end Glam",
+    "Image Transitions",
+    "Creative Reels",
+    "Winter Looks"
+   ],
+   "candidate_actions": [
+    "open detail tab item",
+    "add photo",
+    "Generate",
+    "Back"
+   ],
+   "chosen_action": "Select template 'Midnight Satin Flash' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'YearEndGlam'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Midnight Satin Flash'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Midnight Satin Flash'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Midnight Satin Flash' YearEndGlam template",
+   "why_this_is_high_probability": "Each new CMS item is reached by users from the launcher seasonal banner; a wrong deeplink or style shows up first there.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Midnight Satin Flash'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = same female photo; male photo for Midnight Satin Flash; female + 1 extra stock woman (red hair close-up) for Midnight Vinyl (Upload 1-4 photos), ledger = 882",
+   "after_state": "result page with a new item; ledger = 874",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "Y03_satin_flash_style.png",
+    "Y03_satin_flash_ready.png",
+    "Y03_satin_flash_result.png"
+   ],
+   "reviewer_notes": "Compare the Midnight Satin Flash result screenshot (top-left tile of My AI Artwork, or *_full.png) with the style thumbnail in *_style.png / P2_*.png.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "n/a (generation only)",
+   "save_or_export_validation": "Outputs land in My AI Artwork (AI Creative Studio / AI Try-On tabs); not exported.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Launcher Update 1218 > YearEndGlam > Midnight Satin Flash",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "t_start": "14:23:29",
+     "t_end": "14:25:00",
+     "ledger_before": 882,
+     "ledger_after": 874,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 37,
+     "landing": "AICreativeLabActivity",
+     "landing_selected": [],
+     "cost_shown": "8",
+     "note": null
+    }
+   ]
+  },
+  {
+   "step_id": "S008",
+   "elapsed_time": "14:49:08 -> 14:50:39",
+   "current_scope": "Launcher Update 1218 > YearEndGlam > Garnet Glint",
+   "foreground_window": "com.cyberlink.photodirector LauncherActivity / LauncherSeasonalBannerDetailActivity",
+   "screenshot": "Y04_garnet_glint_a3_full.png",
+   "screenshot_metadata": "Y04_garnet_glint_a3_full.png.json",
+   "visible_main_entries": [
+    "Content Dialog New Content",
+    "Top banner",
+    "Christmas Collection",
+    "Year-end Glam",
+    "Image Transitions",
+    "Creative Reels",
+    "Winter Looks"
+   ],
+   "candidate_actions": [
+    "open detail tab item",
+    "add photo",
+    "Generate",
+    "Back"
+   ],
+   "chosen_action": "Select template 'Garnet Glint' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'YearEndGlam'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Garnet Glint'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Garnet Glint'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Garnet Glint' YearEndGlam template",
+   "why_this_is_high_probability": "Each new CMS item is reached by users from the launcher seasonal banner; a wrong deeplink or style shows up first there.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Garnet Glint'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = same female photo; male photo for Midnight Satin Flash; female + 1 extra stock woman (red hair close-up) for Midnight Vinyl (Upload 1-4 photos), ledger = 794",
+   "after_state": "result page with a new item; ledger = 786",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "Y04_garnet_glint_style.png",
+    "Y04_garnet_glint_ready.png",
+    "Y04_garnet_glint_result.png",
+    "Y04_garnet_glint_full.png",
+    "Y04_garnet_glint_a2_style.png",
+    "Y04_garnet_glint_a2_ready.png",
+    "Y04_garnet_glint_a2_result.png",
+    "Y04_garnet_glint_a2_full.png",
+    "Y04_garnet_glint_a3_style.png",
+    "Y04_garnet_glint_a3_ready.png",
+    "Y04_garnet_glint_a3_result.png",
+    "Y04_garnet_glint_a3_full.png"
+   ],
+   "reviewer_notes": "Compare the Garnet Glint result screenshot (top-left tile of My AI Artwork, or *_full.png) with the style thumbnail in *_style.png / P2_*.png.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "n/a (generation only)",
+   "save_or_export_validation": "Outputs land in My AI Artwork (AI Creative Studio / AI Try-On tabs); not exported.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "retried 3 times; outcomes: ['wrong_output:flat_lay_collage_with_pasted_head', 'ok', 'ok']",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "re-entered the feature page and regenerated",
+   "coverage_entry_updated": "Launcher Update 1218 > YearEndGlam > Garnet Glint",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "t_start": "14:39:09",
+     "t_end": "14:40:38",
+     "ledger_before": 842,
+     "ledger_after": 834,
+     "ledger_delta": -8,
+     "result": "wrong_output:flat_lay_collage_with_pasted_head",
+     "state": "product_output_wrong",
+     "gen_seconds": 27,
+     "landing": "AITryOnActivity",
+     "landing_selected": [
+      "Import",
+      "Female",
+      "All",
+      "Garnet Glint"
+     ],
+     "cost_shown": "8",
+     "note": null
+    },
+    {
+     "attempt_no": 2,
+     "t_start": "14:47:36",
+     "t_end": "14:49:06",
+     "ledger_before": 802,
+     "ledger_after": 794,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 28,
+     "landing": "AITryOnActivity",
+     "landing_selected": [
+      "Import",
+      "Female",
+      "All",
+      "Garnet Glint"
+     ],
+     "cost_shown": "8",
+     "note": null
+    },
+    {
+     "attempt_no": 3,
+     "t_start": "14:49:08",
+     "t_end": "14:50:39",
+     "ledger_before": 794,
+     "ledger_after": 786,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 29,
+     "landing": "AITryOnActivity",
+     "landing_selected": [
+      "Import",
+      "Female",
+      "All",
+      "Garnet Glint"
+     ],
+     "cost_shown": "8",
+     "note": null
+    }
+   ]
+  },
+  {
+   "step_id": "S009",
+   "elapsed_time": "14:25:05 -> 14:26:41",
+   "current_scope": "Launcher Update 1218 > YearEndGlam > Sparkling Toast",
+   "foreground_window": "com.cyberlink.photodirector LauncherActivity / LauncherSeasonalBannerDetailActivity",
+   "screenshot": "Y05_sparkling_toast_result.png",
+   "screenshot_metadata": "Y05_sparkling_toast_result.png.json",
+   "visible_main_entries": [
+    "Content Dialog New Content",
+    "Top banner",
+    "Christmas Collection",
+    "Year-end Glam",
+    "Image Transitions",
+    "Creative Reels",
+    "Winter Looks"
+   ],
+   "candidate_actions": [
+    "open detail tab item",
+    "add photo",
+    "Generate",
+    "Back"
+   ],
+   "chosen_action": "Select template 'Sparkling Toast' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'YearEndGlam'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Sparkling Toast'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Sparkling Toast'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Sparkling Toast' YearEndGlam template",
+   "why_this_is_high_probability": "Each new CMS item is reached by users from the launcher seasonal banner; a wrong deeplink or style shows up first there.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Sparkling Toast'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = same female photo; male photo for Midnight Satin Flash; female + 1 extra stock woman (red hair close-up) for Midnight Vinyl (Upload 1-4 photos), ledger = 874",
+   "after_state": "result page with a new item; ledger = 866",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "Y05_sparkling_toast_style.png",
+    "Y05_sparkling_toast_ready.png",
+    "Y05_sparkling_toast_result.png"
+   ],
+   "reviewer_notes": "Compare the Sparkling Toast result screenshot (top-left tile of My AI Artwork, or *_full.png) with the style thumbnail in *_style.png / P2_*.png.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "n/a (generation only)",
+   "save_or_export_validation": "Outputs land in My AI Artwork (AI Creative Studio / AI Try-On tabs); not exported.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Launcher Update 1218 > YearEndGlam > Sparkling Toast",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "t_start": "14:25:05",
+     "t_end": "14:26:41",
+     "ledger_before": 874,
+     "ledger_after": 866,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 41,
+     "landing": "AICreativeLabActivity",
+     "landing_selected": [],
+     "cost_shown": "8",
+     "note": null
+    }
+   ]
+  },
+  {
+   "step_id": "S010",
+   "elapsed_time": "14:40:41 -> 14:42:10",
+   "current_scope": "Launcher Update 1218 > YearEndGlam > Orchid Draping",
+   "foreground_window": "com.cyberlink.photodirector LauncherActivity / LauncherSeasonalBannerDetailActivity",
+   "screenshot": "Y06_orchid_draping_full.png",
+   "screenshot_metadata": "Y06_orchid_draping_full.png.json",
+   "visible_main_entries": [
+    "Content Dialog New Content",
+    "Top banner",
+    "Christmas Collection",
+    "Year-end Glam",
+    "Image Transitions",
+    "Creative Reels",
+    "Winter Looks"
+   ],
+   "candidate_actions": [
+    "open detail tab item",
+    "add photo",
+    "Generate",
+    "Back"
+   ],
+   "chosen_action": "Select template 'Orchid Draping' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'YearEndGlam'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Orchid Draping'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Orchid Draping'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Orchid Draping' YearEndGlam template",
+   "why_this_is_high_probability": "Each new CMS item is reached by users from the launcher seasonal banner; a wrong deeplink or style shows up first there.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Orchid Draping'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = same female photo; male photo for Midnight Satin Flash; female + 1 extra stock woman (red hair close-up) for Midnight Vinyl (Upload 1-4 photos), ledger = 834",
+   "after_state": "result page with a new item; ledger = 826",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "Y06_orchid_draping_style.png",
+    "Y06_orchid_draping_ready.png",
+    "Y06_orchid_draping_result.png",
+    "Y06_orchid_draping_full.png"
+   ],
+   "reviewer_notes": "Compare the Orchid Draping result screenshot (top-left tile of My AI Artwork, or *_full.png) with the style thumbnail in *_style.png / P2_*.png.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "n/a (generation only)",
+   "save_or_export_validation": "Outputs land in My AI Artwork (AI Creative Studio / AI Try-On tabs); not exported.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Launcher Update 1218 > YearEndGlam > Orchid Draping",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "t_start": "14:40:41",
+     "t_end": "14:42:10",
+     "ledger_before": 834,
+     "ledger_after": 826,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 28,
+     "landing": "AITryOnActivity",
+     "landing_selected": [
+      "Import",
+      "Female",
+      "All",
+      "Orchid Draping"
+     ],
+     "cost_shown": "8",
+     "note": null
+    }
+   ]
+  },
+  {
+   "step_id": "S011",
+   "elapsed_time": "14:42:13 -> 14:43:45",
+   "current_scope": "Launcher Update 1218 > YearEndGlam > Sangria Plume",
+   "foreground_window": "com.cyberlink.photodirector LauncherActivity / LauncherSeasonalBannerDetailActivity",
+   "screenshot": "Y07_sangria_plume_full.png",
+   "screenshot_metadata": "Y07_sangria_plume_full.png.json",
+   "visible_main_entries": [
+    "Content Dialog New Content",
+    "Top banner",
+    "Christmas Collection",
+    "Year-end Glam",
+    "Image Transitions",
+    "Creative Reels",
+    "Winter Looks"
+   ],
+   "candidate_actions": [
+    "open detail tab item",
+    "add photo",
+    "Generate",
+    "Back"
+   ],
+   "chosen_action": "Select template 'Sangria Plume' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'YearEndGlam'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Sangria Plume'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Sangria Plume'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Sangria Plume' YearEndGlam template",
+   "why_this_is_high_probability": "Each new CMS item is reached by users from the launcher seasonal banner; a wrong deeplink or style shows up first there.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Sangria Plume'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = same female photo; male photo for Midnight Satin Flash; female + 1 extra stock woman (red hair close-up) for Midnight Vinyl (Upload 1-4 photos), ledger = 826",
+   "after_state": "result page with a new item; ledger = 818",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "Y07_sangria_plume_style.png",
+    "Y07_sangria_plume_ready.png",
+    "Y07_sangria_plume_result.png",
+    "Y07_sangria_plume_full.png"
+   ],
+   "reviewer_notes": "Compare the Sangria Plume result screenshot (top-left tile of My AI Artwork, or *_full.png) with the style thumbnail in *_style.png / P2_*.png.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "n/a (generation only)",
+   "save_or_export_validation": "Outputs land in My AI Artwork (AI Creative Studio / AI Try-On tabs); not exported.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Launcher Update 1218 > YearEndGlam > Sangria Plume",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "t_start": "14:42:13",
+     "t_end": "14:43:45",
+     "ledger_before": 826,
+     "ledger_after": 818,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 27,
+     "landing": "AITryOnActivity",
+     "landing_selected": [
+      "Import",
+      "Female",
+      "All",
+      "Sangria Plume"
+     ],
+     "cost_shown": "8",
+     "note": null
+    }
+   ]
+  },
+  {
+   "step_id": "S012",
+   "elapsed_time": "14:43:47 -> 14:45:19",
+   "current_scope": "Launcher Update 1218 > YearEndGlam > Blush Nocturne",
+   "foreground_window": "com.cyberlink.photodirector LauncherActivity / LauncherSeasonalBannerDetailActivity",
+   "screenshot": "Y08_blush_nocturne_full.png",
+   "screenshot_metadata": "Y08_blush_nocturne_full.png.json",
+   "visible_main_entries": [
+    "Content Dialog New Content",
+    "Top banner",
+    "Christmas Collection",
+    "Year-end Glam",
+    "Image Transitions",
+    "Creative Reels",
+    "Winter Looks"
+   ],
+   "candidate_actions": [
+    "open detail tab item",
+    "add photo",
+    "Generate",
+    "Back"
+   ],
+   "chosen_action": "Select template 'Blush Nocturne' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'YearEndGlam'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Blush Nocturne'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Blush Nocturne'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Blush Nocturne' YearEndGlam template",
+   "why_this_is_high_probability": "Each new CMS item is reached by users from the launcher seasonal banner; a wrong deeplink or style shows up first there.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Blush Nocturne'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = same female photo; male photo for Midnight Satin Flash; female + 1 extra stock woman (red hair close-up) for Midnight Vinyl (Upload 1-4 photos), ledger = 818",
+   "after_state": "result page with a new item; ledger = 810",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "Y08_blush_nocturne_style.png",
+    "Y08_blush_nocturne_ready.png",
+    "Y08_blush_nocturne_result.png",
+    "Y08_blush_nocturne_full.png"
+   ],
+   "reviewer_notes": "Compare the Blush Nocturne result screenshot (top-left tile of My AI Artwork, or *_full.png) with the style thumbnail in *_style.png / P2_*.png.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "n/a (generation only)",
+   "save_or_export_validation": "Outputs land in My AI Artwork (AI Creative Studio / AI Try-On tabs); not exported.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Launcher Update 1218 > YearEndGlam > Blush Nocturne",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "t_start": "14:43:47",
+     "t_end": "14:45:19",
+     "ledger_before": 818,
+     "ledger_after": 810,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 27,
+     "landing": "AITryOnActivity",
+     "landing_selected": [
+      "Import",
+      "Female",
+      "All",
+      "Blush Nocturne"
+     ],
+     "cost_shown": "8",
+     "note": null
+    }
+   ]
+  },
+  {
+   "step_id": "S013",
+   "elapsed_time": "14:45:22 -> 14:46:54",
+   "current_scope": "Launcher Update 1218 > YearEndGlam > Pearly Ruffle",
+   "foreground_window": "com.cyberlink.photodirector LauncherActivity / LauncherSeasonalBannerDetailActivity",
+   "screenshot": "Y09_pearly_ruffle_full.png",
+   "screenshot_metadata": "Y09_pearly_ruffle_full.png.json",
+   "visible_main_entries": [
+    "Content Dialog New Content",
+    "Top banner",
+    "Christmas Collection",
+    "Year-end Glam",
+    "Image Transitions",
+    "Creative Reels",
+    "Winter Looks"
+   ],
+   "candidate_actions": [
+    "open detail tab item",
+    "add photo",
+    "Generate",
+    "Back"
+   ],
+   "chosen_action": "Select template 'Pearly Ruffle' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'YearEndGlam'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Pearly Ruffle'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Pearly Ruffle'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Pearly Ruffle' YearEndGlam template",
+   "why_this_is_high_probability": "Each new CMS item is reached by users from the launcher seasonal banner; a wrong deeplink or style shows up first there.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Pearly Ruffle'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = same female photo; male photo for Midnight Satin Flash; female + 1 extra stock woman (red hair close-up) for Midnight Vinyl (Upload 1-4 photos), ledger = 810",
+   "after_state": "result page with a new item; ledger = 802",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8.",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "Y09_pearly_ruffle_style.png",
+    "Y09_pearly_ruffle_ready.png",
+    "Y09_pearly_ruffle_result.png",
+    "Y09_pearly_ruffle_full.png"
+   ],
+   "reviewer_notes": "Compare the Pearly Ruffle result screenshot (top-left tile of My AI Artwork, or *_full.png) with the style thumbnail in *_style.png / P2_*.png.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "n/a (generation only)",
+   "save_or_export_validation": "Outputs land in My AI Artwork (AI Creative Studio / AI Try-On tabs); not exported.",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Launcher Update 1218 > YearEndGlam > Pearly Ruffle",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "attempt_no": 1,
+     "t_start": "14:45:22",
+     "t_end": "14:46:54",
+     "ledger_before": 810,
+     "ledger_after": 802,
+     "ledger_delta": -8,
+     "result": "ok",
+     "state": "ok",
+     "gen_seconds": 28,
+     "landing": "AITryOnActivity",
+     "landing_selected": [
+      "Import",
+      "Female",
+      "All",
+      "Pearly Ruffle"
+     ],
+     "cost_shown": "8",
+     "note": null
+    }
+   ]
+  }
+ ],
+ "coverage_entry_list": [
+  "1 Seasonal Banner order (Android Global)",
+  "2 New category Year-end Glam + translations",
+  "3 Christmas Collection: 4 new items (Winter Knit, Pink Satin Holiday, Crimson Frost, Festive Felt)",
+  "4 Year-end Glam: 9 new items",
+  "5 Top banner: new Swipe Collages; Custom Hair Colors (16.0)",
+  "6 Content Dialog: 1218_01 Image to Video (350+), 1218_02 New Backgrounds (45+)"
+ ],
+ "covered_entry_list": [
+  "1 Seasonal Banner order: Christmas Collection > Year-end Glam > Image Transitions > Creative Reels > Winter Looks - matches the sheet (Android, Global; JPN/CHS/KO and CHT columns empty = same order, seen the same in those languages)",
+  "2 Year-end Glam name matches the sheet in en, zh-TW, zh-CN, ja, ko, de, es, fr, it, ru, pt-BR (Christmas Collection and Image Transitions also match)",
+  "3 Christmas Collection shows 13 items in the sheet's order: the 4 new yellow rows first, then the existing ones; row 2 Santa Whispered (dark grey row) and row 15 Christmas-01 (struck through) are not shown. Every item opens its feature with the right style (Creative Studio style page / Try On with the outfit selected / Image to Video with the template selected)",
+  "4 Year-end Glam shows 9 items in the sheet's order; each opens the right feature and style",
+  "13 new items generated: all 13 produce the right style on the source person (Garnet Glint wrong once out of 3, see ISS-01)",
+  "5 Top banner: Swipe Collages appears (rotation over relaunches) and opens Swipe Collage; Christmas Looks and Holiday Post Inspo also seen; Game On with AI opened AI Creative Studio > Creative category",
+  "6 Content Dialog: New Content with tabs Image to Video (350+), New Backgrounds (45+), Christmas Template (100+), Seasonal Stickers (90+) in sheet order; background red #870002 / green #00671C; Try Now opens Image to Video with Santa Skydive selected and AI Background (Outdoor/Indoor/Solid)"
+ ],
+ "blocked_inconclusive_skipped_list_with_reasons": [
+  {
+   "entry": "Top banner Custom Hair Colors (contentVer 16.0) and the 'change 1 UI naming'",
+   "reason": "14 relaunches only rotated Holiday Post Inspo / Swipe Collages / Christmas Looks (Game On with AI seen once on the first launch). Custom Hair Colors never came up, so its banner and the renamed label are not verified. Needs the rotation rule (how many banners rotate) from PM/RD, or a way to force a banner."
+  }
+ ],
+ "visible_but_uncovered_important_entries": [
+  "iOS (out of scope: Android TR)",
+  "Image Transitions / Creative Reels / Winter Looks contents (not changed by this TR)"
+ ],
+ "issues": [
+  {
+   "issue_id": "ISS-01",
+   "title": "AI Try-On Garnet Glint (Year-end Glam) once returned a flat-lay outfit collage with the user's face pasted on the tights instead of the person wearing the outfit",
+   "classification": "AI output quality - intermittent (1 of 3)",
+   "severity": "Low (intermittent; credits charged for the bad output)",
+   "reproduction_path": "Launcher > Year-end Glam > View all > item 4 (Garnet Glint) > Import female photo > Generate (8 credits)",
+   "expected": "The person from the photo wearing the burgundy sequin dress and faux fur coat, like the thumbnail",
+   "actual": "Attempt 1 (14:41): white flat-lay of coat, dress, earrings, heels and tights with the face cut out and pasted above the tights. Attempts 2 and 3 (14:47, 14:49) were correct.",
+   "evidence_steps": [
+    "Y04_garnet_glint_style.png (Garnet Glint selected)",
+    "Y04_garnet_glint_full.png (wrong output)",
+    "Y04_garnet_glint_a2_full.png, Y04_garnet_glint_a3_full.png (correct)",
+    "A03_selectall_scrolled.png (My AI Artwork Try-On item 7 = wrong output)"
+   ],
+   "evidence_files": [
+    "Y04_garnet_glint_full.png",
+    "Y04_garnet_glint_a2_full.png",
+    "Y04_garnet_glint_a3_full.png",
+    "y04_attempts.png"
+   ],
+   "reviewer_verification_notes": "Look at y04_attempts.png: left = attempt 1 (collage), middle/right = attempts 2/3. Ledger 842->834 for attempt 1: charged.",
+   "recommendation": "Report to the template owner as a style-prompt robustness note; not filed as an eBug without the user's decision (repo rule: AI quality issues filed only with evidence and the user's go-ahead)."
+  }
+ ],
+ "issue_list": [
+  "AI Try-On Garnet Glint (Year-end Glam) once returned a flat-lay outfit collage with the user's face pasted on the tights instead of the person wearing the outfit"
+ ],
+ "issue_classification_and_severity": [
+  {
+   "issue_id": "ISS-01",
+   "title": "AI Try-On Garnet Glint (Year-end Glam) once returned a flat-lay outfit collage with the user's face pasted on the tights instead of the person wearing the outfit",
+   "classification": "AI output quality - intermittent (1 of 3)",
+   "severity": "Low (intermittent; credits charged for the bad output)"
+  }
+ ],
+ "functional_correctness_findings": [
+  "All 13 new items open the right feature and pre-select the right style from the seasonal banner detail page.",
+  "All 13 generate the intended style on the source person; faces kept; group style Midnight Vinyl uses both uploaded faces.",
+  "Cost shown 8 credits for every new Creative Studio and Try On item; each generation charged exactly 8."
+ ],
+ "stability_and_performance_findings": [
+  "No crash or freeze. Generation 27-48 s on Test Server (Creative Studio 35-48 s, Try On 27-29 s)."
+ ],
+ "ui_ux_workflow_findings": [
+  "Content Dialog Try Now keeps the dialog for later visits within the session until closed (seen after returning from AI Background)."
+ ],
+ "content_localization_naming_findings": [
+  "Year-end Glam, Christmas Collection, Image Transitions names match the sheet in 11 languages checked."
+ ],
+ "places_where_general_users_are_most_likely_to_get_lost": [],
+ "least_intuitive_entry_points": [],
+ "unclear_names_or_labels": [],
+ "obvious_functional_abnormalities": [
+  "ISS-01 Garnet Glint flat-lay output (1 of 3)."
+ ],
+ "save_export_preview_or_output_findings": [
+  "Outputs numbered in My AI Artwork: Try-On items 1-9 = this run's 9 Try On generations; Creative Studio 6 new outputs at the top."
+ ],
+ "undo_redo_reset_findings": [],
+ "gating_subscription_credits_findings": [
+  "Ledger 906 -> 786 = 120 = 15 generations x 8."
+ ],
+ "final_summary": "TR261218-0027 on Pixel 8a, PhotoDirector 20.19.7, Test Server: Seasonal banner order, Christmas Collection (+4), Year-end Glam (9 new, new category and translations), Content Dialog (+2) and the new Top banner Swipe Collages are all OK. One open point: the Top banner's Custom Hair Colors (16.0) and the renamed label never appeared in 14 relaunches. One intermittent AI quality note: Garnet Glint once produced a flat-lay collage (1 of 3).",
+ "top_3_fix_recommendations": [
+  "Confirm the Top banner rotation rule (or how to force Custom Hair Colors) so the 16.0 banner and the renamed label can be verified.",
+  "Check the Garnet Glint style prompt: 1 of 3 runs returned a flat-lay collage with a pasted face.",
+  "None else from this TR."
+ ],
+ "generation_run_statistics": {
+  "total_items_attempted": 13,
+  "per_group": {
+   "Christmas": 4,
+   "YearEndGlam": 9
+  },
+  "succeeded": 13,
+  "succeeded_first_attempt": 12,
+  "succeeded_after_retry": [
+   {
+    "item": "Garnet Glint",
+    "group": "YearEndGlam",
+    "attempts": 3
+   }
+  ],
+  "failed_after_max_attempts": [],
+  "billable_submissions": 15,
+  "ledger_reconciliation": {
+   "credits_start": 906,
+   "credits_end": 786,
+   "charged_total": 120,
+   "charges": 15,
+   "unit_cost": 8,
+   "generations_submitted": 15,
+   "breakdown": "Creative Studio 6 (Winter Knit, Pink Satin Holiday, Midnight Limo Flash, Midnight Vinyl, Midnight Satin Flash, Sparkling Toast) + Try On 9 (Crimson Frost, Festive Felt, Garnet Glint x3, Orchid Draping, Sangria Plume, Blush Nocturne, Pearly Ruffle)",
+   "outputs_counted": "My AI Artwork > AI Try-On > Select All: items 1-9 are this run (item 10 older); AI Creative Studio: 6 new outputs at the top of the list in the result screenshots",
+   "result": "Matches: 15 submissions, 15 charges, 15 outputs. The Midnight Vinyl Generate tap that did not register charged nothing."
+  }
+ }
+}

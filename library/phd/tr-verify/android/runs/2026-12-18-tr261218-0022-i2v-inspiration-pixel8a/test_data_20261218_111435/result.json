@@ -1,0 +1,2067 @@
+{
+ "tested_feature": "Image to Video Inspiration",
+ "test_start_point": "Launcher > Image to Video > Custom tab > Model: Kling 4.5 Preview > Inspiration row (Specify Video Start / End off = Normal, on = StartEnd)",
+ "test_time_limit": "none set by the user; run took about 1 h 45 min of phone time (11:14-13:00), most of it waiting for generations",
+ "test_strategy_summary": "Read the TR (I2V_Inspiration, 32 contents, 'Add Kling 4.5 Inspiration') and the CMS project diff (APPCMS20261218-0002 vs 20261211-0008: same 32 contents, nothing added, modified or removed, so the change is which models show them). Surveyed the Inspiration row of all 20 I2V models in both modes to see what Kling 4.5 now shows (Normal 7, StartEnd 10 = 17). Ran one Inspiration by hand, then submitted the other 16 with an adb/Appium script that re-resolves every element, checks the prompt counter equals the Inspiration's full prompt length before Generate, and reads the credit balance before and after. Then opened every My AI Artwork card, saved each video, pulled it and cut 4 frames to judge the result against the Inspiration's intent.",
+ "functional_vs_ux_balance_summary": "Mostly functional (17 generations, ledger, outputs); UX checked on the two Inspiration dialogs.",
+ "all_step_records": [
+  {
+   "step_id": "S001",
+   "elapsed_time": "11:49:30 -> 11:51:55",
+   "current_scope": "Image to Video Inspiration > Normal > Film Projection",
+   "foreground_window": "com.cyberlink.photodirector ImageToVideo / My AI Artwork (PhotoDirector 20.19.7 Android, Pixel 8a 42201JEKB02229, Test Server)",
+   "screenshot": "videos/01_film-projection_strip.jpg",
+   "screenshot_metadata": "videos/01_film-projection_strip.jpg.json",
+   "visible_main_entries": [
+    "Custom",
+    "Templates",
+    "Model",
+    "Specify Video Start / End",
+    "Add your image",
+    "Prompts",
+    "My Prompts",
+    "Inspiration",
+    "Duration",
+    "Video Quality",
+    "Generate Background Sound",
+    "Generate"
+   ],
+   "candidate_actions": [
+    "pick photo",
+    "tap Inspiration thumbnail",
+    "Generate",
+    "Create More",
+    "open artwork card"
+   ],
+   "chosen_action": "Select template 'Film Projection' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Normal'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Film Projection'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Film Projection'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Film Projection' Normal template",
+   "why_this_is_high_probability": "TR261218-0022 adds Kling 4.5 Inspirations; every Inspiration Kling 4.5 shows is what a user of the new model reaches first.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Film Projection'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = per item, gallery photos chosen to fit each prompt (see coverage notes), ledger = 1841",
+   "after_state": "result page with a new item; ledger = 1786",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 55.",
+   "actual_result": "Completed, new output shown, ledger -55.",
+   "functional_expected_state_change": "output count +1, ledger -55",
+   "functional_actual_state_change": "ledger_delta=-55, final state=submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "res_01_film-projection.png",
+    "videos/01_film-projection_strip.jpg"
+   ],
+   "reviewer_notes": "Open videos/<idx>_<slug>_strip.jpg for 'Film Projection': the 4 frames should show the Inspiration's described motion/look; the result page screenshot shows model Kling 4.5 Preview, 5s, Sound on and the same prompt.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More kept the photo, prompt and options.",
+   "save_or_export_validation": "Save wrote the mp4 to DCIM/PhotoDirector/Video; pulled and checked (5.04 s, audio).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Image to Video Inspiration > Normal > Film Projection",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "11:49:30",
+     "t_end": "11:51:55",
+     "ledger_before": 1841,
+     "ledger_after": 1786,
+     "ledger_delta": -55,
+     "state": "submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+     "result": "5 s video with audio produced",
+     "options": [
+      "5",
+      "Pro",
+      "On"
+     ],
+     "cost_shown": "55"
+    }
+   ]
+  },
+  {
+   "step_id": "S002",
+   "elapsed_time": "11:53:22 -> 11:54:15",
+   "current_scope": "Image to Video Inspiration > Normal > Furry Chop",
+   "foreground_window": "com.cyberlink.photodirector ImageToVideo / My AI Artwork (PhotoDirector 20.19.7 Android, Pixel 8a 42201JEKB02229, Test Server)",
+   "screenshot": "videos/02_furry-chop_strip.jpg",
+   "screenshot_metadata": "videos/02_furry-chop_strip.jpg.json",
+   "visible_main_entries": [
+    "Custom",
+    "Templates",
+    "Model",
+    "Specify Video Start / End",
+    "Add your image",
+    "Prompts",
+    "My Prompts",
+    "Inspiration",
+    "Duration",
+    "Video Quality",
+    "Generate Background Sound",
+    "Generate"
+   ],
+   "candidate_actions": [
+    "pick photo",
+    "tap Inspiration thumbnail",
+    "Generate",
+    "Create More",
+    "open artwork card"
+   ],
+   "chosen_action": "Select template 'Furry Chop' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Normal'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Furry Chop'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Furry Chop'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Furry Chop' Normal template",
+   "why_this_is_high_probability": "TR261218-0022 adds Kling 4.5 Inspirations; every Inspiration Kling 4.5 shows is what a user of the new model reaches first.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Furry Chop'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = per item, gallery photos chosen to fit each prompt (see coverage notes), ledger = 1786",
+   "after_state": "result page with a new item; ledger = 1731",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 55.",
+   "actual_result": "Completed, new output shown, ledger -55.",
+   "functional_expected_state_change": "output count +1, ledger -55",
+   "functional_actual_state_change": "ledger_delta=-55, final state=submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "res_02_furry-chop.png",
+    "videos/02_furry-chop_strip.jpg"
+   ],
+   "reviewer_notes": "Open videos/<idx>_<slug>_strip.jpg for 'Furry Chop': the 4 frames should show the Inspiration's described motion/look; the result page screenshot shows model Kling 4.5 Preview, 5s, Sound on and the same prompt.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More kept the photo, prompt and options.",
+   "save_or_export_validation": "Save wrote the mp4 to DCIM/PhotoDirector/Video; pulled and checked (5.04 s, audio).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Image to Video Inspiration > Normal > Furry Chop",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "11:53:22",
+     "t_end": "11:54:15",
+     "ledger_before": 1786,
+     "ledger_after": 1731,
+     "ledger_delta": -55,
+     "state": "submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+     "result": "5 s video with audio produced",
+     "options": [
+      "5",
+      "Pro"
+     ],
+     "cost_shown": "55"
+    }
+   ]
+  },
+  {
+   "step_id": "S003",
+   "elapsed_time": "11:54:15 -> 11:55:05",
+   "current_scope": "Image to Video Inspiration > Normal > Dog",
+   "foreground_window": "com.cyberlink.photodirector ImageToVideo / My AI Artwork (PhotoDirector 20.19.7 Android, Pixel 8a 42201JEKB02229, Test Server)",
+   "screenshot": "videos/03_dog_strip.jpg",
+   "screenshot_metadata": "videos/03_dog_strip.jpg.json",
+   "visible_main_entries": [
+    "Custom",
+    "Templates",
+    "Model",
+    "Specify Video Start / End",
+    "Add your image",
+    "Prompts",
+    "My Prompts",
+    "Inspiration",
+    "Duration",
+    "Video Quality",
+    "Generate Background Sound",
+    "Generate"
+   ],
+   "candidate_actions": [
+    "pick photo",
+    "tap Inspiration thumbnail",
+    "Generate",
+    "Create More",
+    "open artwork card"
+   ],
+   "chosen_action": "Select template 'Dog' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Normal'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Dog'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Dog'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Dog' Normal template",
+   "why_this_is_high_probability": "TR261218-0022 adds Kling 4.5 Inspirations; every Inspiration Kling 4.5 shows is what a user of the new model reaches first.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Dog'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = per item, gallery photos chosen to fit each prompt (see coverage notes), ledger = 1731",
+   "after_state": "result page with a new item; ledger = 1676",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 55.",
+   "actual_result": "Completed, new output shown, ledger -55.",
+   "functional_expected_state_change": "output count +1, ledger -55",
+   "functional_actual_state_change": "ledger_delta=-55, final state=submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "res_03_dog.png",
+    "videos/03_dog_strip.jpg"
+   ],
+   "reviewer_notes": "Open videos/<idx>_<slug>_strip.jpg for 'Dog': the 4 frames should show the Inspiration's described motion/look; the result page screenshot shows model Kling 4.5 Preview, 5s, Sound on and the same prompt.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More kept the photo, prompt and options.",
+   "save_or_export_validation": "Save wrote the mp4 to DCIM/PhotoDirector/Video; pulled and checked (5.04 s, audio).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Image to Video Inspiration > Normal > Dog",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "11:54:15",
+     "t_end": "11:55:05",
+     "ledger_before": 1731,
+     "ledger_after": 1676,
+     "ledger_delta": -55,
+     "state": "submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+     "result": "5 s video with audio produced",
+     "options": [
+      "5",
+      "Pro"
+     ],
+     "cost_shown": "55"
+    }
+   ]
+  },
+  {
+   "step_id": "S004",
+   "elapsed_time": "11:55:05 -> 11:55:54",
+   "current_scope": "Image to Video Inspiration > Normal > Dog Spirit",
+   "foreground_window": "com.cyberlink.photodirector ImageToVideo / My AI Artwork (PhotoDirector 20.19.7 Android, Pixel 8a 42201JEKB02229, Test Server)",
+   "screenshot": "videos/04_dog-spirit_strip.jpg",
+   "screenshot_metadata": "videos/04_dog-spirit_strip.jpg.json",
+   "visible_main_entries": [
+    "Custom",
+    "Templates",
+    "Model",
+    "Specify Video Start / End",
+    "Add your image",
+    "Prompts",
+    "My Prompts",
+    "Inspiration",
+    "Duration",
+    "Video Quality",
+    "Generate Background Sound",
+    "Generate"
+   ],
+   "candidate_actions": [
+    "pick photo",
+    "tap Inspiration thumbnail",
+    "Generate",
+    "Create More",
+    "open artwork card"
+   ],
+   "chosen_action": "Select template 'Dog Spirit' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Normal'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Dog Spirit'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Dog Spirit'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Dog Spirit' Normal template",
+   "why_this_is_high_probability": "TR261218-0022 adds Kling 4.5 Inspirations; every Inspiration Kling 4.5 shows is what a user of the new model reaches first.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Dog Spirit'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = per item, gallery photos chosen to fit each prompt (see coverage notes), ledger = 1676",
+   "after_state": "result page with a new item; ledger = 1621",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 55.",
+   "actual_result": "Completed, new output shown, ledger -55.",
+   "functional_expected_state_change": "output count +1, ledger -55",
+   "functional_actual_state_change": "ledger_delta=-55, final state=submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "res_04_dog-spirit.png",
+    "videos/04_dog-spirit_strip.jpg"
+   ],
+   "reviewer_notes": "Open videos/<idx>_<slug>_strip.jpg for 'Dog Spirit': the 4 frames should show the Inspiration's described motion/look; the result page screenshot shows model Kling 4.5 Preview, 5s, Sound on and the same prompt.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More kept the photo, prompt and options.",
+   "save_or_export_validation": "Save wrote the mp4 to DCIM/PhotoDirector/Video; pulled and checked (5.04 s, audio).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Image to Video Inspiration > Normal > Dog Spirit",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "11:55:05",
+     "t_end": "11:55:54",
+     "ledger_before": 1676,
+     "ledger_after": 1621,
+     "ledger_delta": -55,
+     "state": "submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+     "result": "5 s video with audio produced",
+     "options": [
+      "5",
+      "Pro"
+     ],
+     "cost_shown": "55"
+    }
+   ]
+  },
+  {
+   "step_id": "S005",
+   "elapsed_time": "12:31:25 -> 12:32:17",
+   "current_scope": "Image to Video Inspiration > Normal > Bubblegum",
+   "foreground_window": "com.cyberlink.photodirector ImageToVideo / My AI Artwork (PhotoDirector 20.19.7 Android, Pixel 8a 42201JEKB02229, Test Server)",
+   "screenshot": "videos/01_bubblegum-r3_strip.jpg",
+   "screenshot_metadata": "videos/01_bubblegum-r3_strip.jpg.json",
+   "visible_main_entries": [
+    "Custom",
+    "Templates",
+    "Model",
+    "Specify Video Start / End",
+    "Add your image",
+    "Prompts",
+    "My Prompts",
+    "Inspiration",
+    "Duration",
+    "Video Quality",
+    "Generate Background Sound",
+    "Generate"
+   ],
+   "candidate_actions": [
+    "pick photo",
+    "tap Inspiration thumbnail",
+    "Generate",
+    "Create More",
+    "open artwork card"
+   ],
+   "chosen_action": "Select template 'Bubblegum' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Normal'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Bubblegum'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Bubblegum'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Bubblegum' Normal template",
+   "why_this_is_high_probability": "TR261218-0022 adds Kling 4.5 Inspirations; every Inspiration Kling 4.5 shows is what a user of the new model reaches first.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Bubblegum'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = per item, gallery photos chosen to fit each prompt (see coverage notes), ledger = 961",
+   "after_state": "result page with a new item; ledger = 906",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 55.",
+   "actual_result": "Completed, new output shown, ledger -55.",
+   "functional_expected_state_change": "output count +1, ledger -55",
+   "functional_actual_state_change": "ledger_delta=-55, final state=submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "res_01_bubblegum-r3.png",
+    "videos/01_bubblegum-r3_strip.jpg"
+   ],
+   "reviewer_notes": "Open videos/<idx>_<slug>_strip.jpg for 'Bubblegum': the 4 frames should show the Inspiration's described motion/look; the result page screenshot shows model Kling 4.5 Preview, 5s, Sound on and the same prompt.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More kept the photo, prompt and options.",
+   "save_or_export_validation": "Save wrote the mp4 to DCIM/PhotoDirector/Video; pulled and checked (5.04 s, audio).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "retried 3 times; outcomes: [\"error 'An Error Has Occurred - credits refunded' (source image 15182bb8…jpg)\", \"error 'An Error Has Occurred - credits refunded' (source image 15182bb8…jpg)\", 'retry with hc_portrait_4x5.jpg: 5 s video with audio produced']",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "re-entered the feature page and regenerated",
+   "coverage_entry_updated": "Image to Video Inspiration > Normal > Bubblegum",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "11:55:54",
+     "t_end": "11:56:47",
+     "ledger_before": 1621,
+     "ledger_after": 1621,
+     "ledger_delta": 0,
+     "state": "submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+     "result": "error 'An Error Has Occurred - credits refunded' (source image 15182bb8…jpg)",
+     "options": [
+      "5",
+      "Pro"
+     ],
+     "cost_shown": "55"
+    },
+    {
+     "t_start": "12:30:20",
+     "t_end": "12:31:25",
+     "ledger_before": 961,
+     "ledger_after": 961,
+     "ledger_delta": 0,
+     "state": "submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+     "result": "error 'An Error Has Occurred - credits refunded' (source image 15182bb8…jpg)",
+     "options": [
+      "5",
+      "Pro"
+     ],
+     "cost_shown": "55"
+    },
+    {
+     "t_start": "12:31:25",
+     "t_end": "12:32:17",
+     "ledger_before": 961,
+     "ledger_after": 906,
+     "ledger_delta": -55,
+     "state": "submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+     "result": "retry with hc_portrait_4x5.jpg: 5 s video with audio produced",
+     "options": [
+      "5",
+      "Pro"
+     ],
+     "cost_shown": "55"
+    }
+   ]
+  },
+  {
+   "step_id": "S006",
+   "elapsed_time": "11:56:47 -> 11:57:42",
+   "current_scope": "Image to Video Inspiration > Normal > Singing",
+   "foreground_window": "com.cyberlink.photodirector ImageToVideo / My AI Artwork (PhotoDirector 20.19.7 Android, Pixel 8a 42201JEKB02229, Test Server)",
+   "screenshot": "videos/06_singing_strip.jpg",
+   "screenshot_metadata": "videos/06_singing_strip.jpg.json",
+   "visible_main_entries": [
+    "Custom",
+    "Templates",
+    "Model",
+    "Specify Video Start / End",
+    "Add your image",
+    "Prompts",
+    "My Prompts",
+    "Inspiration",
+    "Duration",
+    "Video Quality",
+    "Generate Background Sound",
+    "Generate"
+   ],
+   "candidate_actions": [
+    "pick photo",
+    "tap Inspiration thumbnail",
+    "Generate",
+    "Create More",
+    "open artwork card"
+   ],
+   "chosen_action": "Select template 'Singing' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Normal'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Singing'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Singing'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Singing' Normal template",
+   "why_this_is_high_probability": "TR261218-0022 adds Kling 4.5 Inspirations; every Inspiration Kling 4.5 shows is what a user of the new model reaches first.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Singing'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = per item, gallery photos chosen to fit each prompt (see coverage notes), ledger = 1621",
+   "after_state": "result page with a new item; ledger = 1566",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 55.",
+   "actual_result": "Completed, new output shown, ledger -55.",
+   "functional_expected_state_change": "output count +1, ledger -55",
+   "functional_actual_state_change": "ledger_delta=-55, final state=submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "res_06_singing.png",
+    "videos/06_singing_strip.jpg"
+   ],
+   "reviewer_notes": "Open videos/<idx>_<slug>_strip.jpg for 'Singing': the 4 frames should show the Inspiration's described motion/look; the result page screenshot shows model Kling 4.5 Preview, 5s, Sound on and the same prompt.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More kept the photo, prompt and options.",
+   "save_or_export_validation": "Save wrote the mp4 to DCIM/PhotoDirector/Video; pulled and checked (5.04 s, audio).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Image to Video Inspiration > Normal > Singing",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "11:56:47",
+     "t_end": "11:57:42",
+     "ledger_before": 1621,
+     "ledger_after": 1566,
+     "ledger_delta": -55,
+     "state": "submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+     "result": "5 s video with audio produced",
+     "options": [
+      "5",
+      "Pro"
+     ],
+     "cost_shown": "55"
+    }
+   ]
+  },
+  {
+   "step_id": "S007",
+   "elapsed_time": "11:57:42 -> 11:58:37",
+   "current_scope": "Image to Video Inspiration > Normal > Shrine",
+   "foreground_window": "com.cyberlink.photodirector ImageToVideo / My AI Artwork (PhotoDirector 20.19.7 Android, Pixel 8a 42201JEKB02229, Test Server)",
+   "screenshot": "videos/07_shrine_strip.jpg",
+   "screenshot_metadata": "videos/07_shrine_strip.jpg.json",
+   "visible_main_entries": [
+    "Custom",
+    "Templates",
+    "Model",
+    "Specify Video Start / End",
+    "Add your image",
+    "Prompts",
+    "My Prompts",
+    "Inspiration",
+    "Duration",
+    "Video Quality",
+    "Generate Background Sound",
+    "Generate"
+   ],
+   "candidate_actions": [
+    "pick photo",
+    "tap Inspiration thumbnail",
+    "Generate",
+    "Create More",
+    "open artwork card"
+   ],
+   "chosen_action": "Select template 'Shrine' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Normal'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Shrine'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Shrine'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Shrine' Normal template",
+   "why_this_is_high_probability": "TR261218-0022 adds Kling 4.5 Inspirations; every Inspiration Kling 4.5 shows is what a user of the new model reaches first.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Shrine'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = per item, gallery photos chosen to fit each prompt (see coverage notes), ledger = 1566",
+   "after_state": "result page with a new item; ledger = 1511",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 55.",
+   "actual_result": "Completed, new output shown, ledger -55.",
+   "functional_expected_state_change": "output count +1, ledger -55",
+   "functional_actual_state_change": "ledger_delta=-55, final state=submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "res_07_shrine.png",
+    "videos/07_shrine_strip.jpg"
+   ],
+   "reviewer_notes": "Open videos/<idx>_<slug>_strip.jpg for 'Shrine': the 4 frames should show the Inspiration's described motion/look; the result page screenshot shows model Kling 4.5 Preview, 5s, Sound on and the same prompt.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More kept the photo, prompt and options.",
+   "save_or_export_validation": "Save wrote the mp4 to DCIM/PhotoDirector/Video; pulled and checked (5.04 s, audio).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Image to Video Inspiration > Normal > Shrine",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "11:57:42",
+     "t_end": "11:58:37",
+     "ledger_before": 1566,
+     "ledger_after": 1511,
+     "ledger_delta": -55,
+     "state": "submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+     "result": "5 s video with audio produced",
+     "options": [
+      "5",
+      "Pro"
+     ],
+     "cost_shown": "55"
+    }
+   ]
+  },
+  {
+   "step_id": "S008",
+   "elapsed_time": "11:58:37 -> 11:59:46",
+   "current_scope": "Image to Video Inspiration > StartEnd > Interior Renovation",
+   "foreground_window": "com.cyberlink.photodirector ImageToVideo / My AI Artwork (PhotoDirector 20.19.7 Android, Pixel 8a 42201JEKB02229, Test Server)",
+   "screenshot": "videos/08_interior-renovation_strip.jpg",
+   "screenshot_metadata": "videos/08_interior-renovation_strip.jpg.json",
+   "visible_main_entries": [
+    "Custom",
+    "Templates",
+    "Model",
+    "Specify Video Start / End",
+    "Add your image",
+    "Prompts",
+    "My Prompts",
+    "Inspiration",
+    "Duration",
+    "Video Quality",
+    "Generate Background Sound",
+    "Generate"
+   ],
+   "candidate_actions": [
+    "pick photo",
+    "tap Inspiration thumbnail",
+    "Generate",
+    "Create More",
+    "open artwork card"
+   ],
+   "chosen_action": "Select template 'Interior Renovation' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'StartEnd'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Interior Renovation'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Interior Renovation'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Interior Renovation' StartEnd template",
+   "why_this_is_high_probability": "TR261218-0022 adds Kling 4.5 Inspirations; every Inspiration Kling 4.5 shows is what a user of the new model reaches first.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Interior Renovation'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = the Inspiration's own template first/last frames (the app replaces the user's frames), ledger = 1511",
+   "after_state": "result page with a new item; ledger = 1456",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 55.",
+   "actual_result": "Completed, new output shown, ledger -55.",
+   "functional_expected_state_change": "output count +1, ledger -55",
+   "functional_actual_state_change": "ledger_delta=-55, final state=submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "res_08_interior-renovation.png",
+    "videos/08_interior-renovation_strip.jpg"
+   ],
+   "reviewer_notes": "Open videos/<idx>_<slug>_strip.jpg for 'Interior Renovation': the 4 frames should show the Inspiration's described motion/look; the result page screenshot shows model Kling 4.5 Preview, 5s, Sound on and the same prompt.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More kept the photo, prompt and options.",
+   "save_or_export_validation": "Save wrote the mp4 to DCIM/PhotoDirector/Video; pulled and checked (5.04 s, audio).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Image to Video Inspiration > StartEnd > Interior Renovation",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "11:58:37",
+     "t_end": "11:59:46",
+     "ledger_before": 1511,
+     "ledger_after": 1456,
+     "ledger_delta": -55,
+     "state": "submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+     "result": "5 s video with audio produced",
+     "options": [
+      "5",
+      "Pro"
+     ],
+     "cost_shown": "55"
+    }
+   ]
+  },
+  {
+   "step_id": "S009",
+   "elapsed_time": "11:59:46 -> 12:00:52",
+   "current_scope": "Image to Video Inspiration > StartEnd > Makeup Transformation",
+   "foreground_window": "com.cyberlink.photodirector ImageToVideo / My AI Artwork (PhotoDirector 20.19.7 Android, Pixel 8a 42201JEKB02229, Test Server)",
+   "screenshot": "videos/09_makeup_strip.jpg",
+   "screenshot_metadata": "videos/09_makeup_strip.jpg.json",
+   "visible_main_entries": [
+    "Custom",
+    "Templates",
+    "Model",
+    "Specify Video Start / End",
+    "Add your image",
+    "Prompts",
+    "My Prompts",
+    "Inspiration",
+    "Duration",
+    "Video Quality",
+    "Generate Background Sound",
+    "Generate"
+   ],
+   "candidate_actions": [
+    "pick photo",
+    "tap Inspiration thumbnail",
+    "Generate",
+    "Create More",
+    "open artwork card"
+   ],
+   "chosen_action": "Select template 'Makeup Transformation' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'StartEnd'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Makeup Transformation'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Makeup Transformation'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Makeup Transformation' StartEnd template",
+   "why_this_is_high_probability": "TR261218-0022 adds Kling 4.5 Inspirations; every Inspiration Kling 4.5 shows is what a user of the new model reaches first.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Makeup Transformation'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = the Inspiration's own template first/last frames (the app replaces the user's frames), ledger = 1456",
+   "after_state": "result page with a new item; ledger = 1401",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 55.",
+   "actual_result": "Completed, new output shown, ledger -55.",
+   "functional_expected_state_change": "output count +1, ledger -55",
+   "functional_actual_state_change": "ledger_delta=-55, final state=submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "res_09_makeup.png",
+    "videos/09_makeup_strip.jpg"
+   ],
+   "reviewer_notes": "Open videos/<idx>_<slug>_strip.jpg for 'Makeup Transformation': the 4 frames should show the Inspiration's described motion/look; the result page screenshot shows model Kling 4.5 Preview, 5s, Sound on and the same prompt.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More kept the photo, prompt and options.",
+   "save_or_export_validation": "Save wrote the mp4 to DCIM/PhotoDirector/Video; pulled and checked (5.04 s, audio).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Image to Video Inspiration > StartEnd > Makeup Transformation",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "11:59:46",
+     "t_end": "12:00:52",
+     "ledger_before": 1456,
+     "ledger_after": 1401,
+     "ledger_delta": -55,
+     "state": "submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+     "result": "5 s video with audio produced",
+     "options": [
+      "5",
+      "Pro"
+     ],
+     "cost_shown": "55"
+    }
+   ]
+  },
+  {
+   "step_id": "S010",
+   "elapsed_time": "12:00:52 -> 12:01:59",
+   "current_scope": "Image to Video Inspiration > StartEnd > Body Transformation",
+   "foreground_window": "com.cyberlink.photodirector ImageToVideo / My AI Artwork (PhotoDirector 20.19.7 Android, Pixel 8a 42201JEKB02229, Test Server)",
+   "screenshot": "videos/10_body_strip.jpg",
+   "screenshot_metadata": "videos/10_body_strip.jpg.json",
+   "visible_main_entries": [
+    "Custom",
+    "Templates",
+    "Model",
+    "Specify Video Start / End",
+    "Add your image",
+    "Prompts",
+    "My Prompts",
+    "Inspiration",
+    "Duration",
+    "Video Quality",
+    "Generate Background Sound",
+    "Generate"
+   ],
+   "candidate_actions": [
+    "pick photo",
+    "tap Inspiration thumbnail",
+    "Generate",
+    "Create More",
+    "open artwork card"
+   ],
+   "chosen_action": "Select template 'Body Transformation' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'StartEnd'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Body Transformation'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Body Transformation'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Body Transformation' StartEnd template",
+   "why_this_is_high_probability": "TR261218-0022 adds Kling 4.5 Inspirations; every Inspiration Kling 4.5 shows is what a user of the new model reaches first.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Body Transformation'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = the Inspiration's own template first/last frames (the app replaces the user's frames), ledger = 1401",
+   "after_state": "result page with a new item; ledger = 1346",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 55.",
+   "actual_result": "Completed, new output shown, ledger -55.",
+   "functional_expected_state_change": "output count +1, ledger -55",
+   "functional_actual_state_change": "ledger_delta=-55, final state=submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "res_10_body.png",
+    "videos/10_body_strip.jpg"
+   ],
+   "reviewer_notes": "Open videos/<idx>_<slug>_strip.jpg for 'Body Transformation': the 4 frames should show the Inspiration's described motion/look; the result page screenshot shows model Kling 4.5 Preview, 5s, Sound on and the same prompt.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More kept the photo, prompt and options.",
+   "save_or_export_validation": "Save wrote the mp4 to DCIM/PhotoDirector/Video; pulled and checked (5.04 s, audio).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Image to Video Inspiration > StartEnd > Body Transformation",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "12:00:52",
+     "t_end": "12:01:59",
+     "ledger_before": 1401,
+     "ledger_after": 1346,
+     "ledger_delta": -55,
+     "state": "submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+     "result": "5 s video with audio produced",
+     "options": [
+      "5",
+      "Pro",
+      "On"
+     ],
+     "cost_shown": "55"
+    }
+   ]
+  },
+  {
+   "step_id": "S011",
+   "elapsed_time": "12:01:59 -> 12:03:09",
+   "current_scope": "Image to Video Inspiration > StartEnd > Day to Night",
+   "foreground_window": "com.cyberlink.photodirector ImageToVideo / My AI Artwork (PhotoDirector 20.19.7 Android, Pixel 8a 42201JEKB02229, Test Server)",
+   "screenshot": "videos/11_day-to-night_strip.jpg",
+   "screenshot_metadata": "videos/11_day-to-night_strip.jpg.json",
+   "visible_main_entries": [
+    "Custom",
+    "Templates",
+    "Model",
+    "Specify Video Start / End",
+    "Add your image",
+    "Prompts",
+    "My Prompts",
+    "Inspiration",
+    "Duration",
+    "Video Quality",
+    "Generate Background Sound",
+    "Generate"
+   ],
+   "candidate_actions": [
+    "pick photo",
+    "tap Inspiration thumbnail",
+    "Generate",
+    "Create More",
+    "open artwork card"
+   ],
+   "chosen_action": "Select template 'Day to Night' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'StartEnd'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Day to Night'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Day to Night'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Day to Night' StartEnd template",
+   "why_this_is_high_probability": "TR261218-0022 adds Kling 4.5 Inspirations; every Inspiration Kling 4.5 shows is what a user of the new model reaches first.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Day to Night'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = the Inspiration's own template first/last frames (the app replaces the user's frames), ledger = 1346",
+   "after_state": "result page with a new item; ledger = 1291",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 55.",
+   "actual_result": "Completed, new output shown, ledger -55.",
+   "functional_expected_state_change": "output count +1, ledger -55",
+   "functional_actual_state_change": "ledger_delta=-55, final state=submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "res_11_day-to-night.png",
+    "videos/11_day-to-night_strip.jpg"
+   ],
+   "reviewer_notes": "Open videos/<idx>_<slug>_strip.jpg for 'Day to Night': the 4 frames should show the Inspiration's described motion/look; the result page screenshot shows model Kling 4.5 Preview, 5s, Sound on and the same prompt.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More kept the photo, prompt and options.",
+   "save_or_export_validation": "Save wrote the mp4 to DCIM/PhotoDirector/Video; pulled and checked (5.04 s, audio).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Image to Video Inspiration > StartEnd > Day to Night",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "12:01:59",
+     "t_end": "12:03:09",
+     "ledger_before": 1346,
+     "ledger_after": 1291,
+     "ledger_delta": -55,
+     "state": "submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+     "result": "5 s video with audio produced",
+     "options": [
+      "5",
+      "Pro"
+     ],
+     "cost_shown": "55"
+    }
+   ]
+  },
+  {
+   "step_id": "S012",
+   "elapsed_time": "12:03:09 -> 12:04:18",
+   "current_scope": "Image to Video Inspiration > StartEnd > Growing Up",
+   "foreground_window": "com.cyberlink.photodirector ImageToVideo / My AI Artwork (PhotoDirector 20.19.7 Android, Pixel 8a 42201JEKB02229, Test Server)",
+   "screenshot": "videos/12_growing-up_strip.jpg",
+   "screenshot_metadata": "videos/12_growing-up_strip.jpg.json",
+   "visible_main_entries": [
+    "Custom",
+    "Templates",
+    "Model",
+    "Specify Video Start / End",
+    "Add your image",
+    "Prompts",
+    "My Prompts",
+    "Inspiration",
+    "Duration",
+    "Video Quality",
+    "Generate Background Sound",
+    "Generate"
+   ],
+   "candidate_actions": [
+    "pick photo",
+    "tap Inspiration thumbnail",
+    "Generate",
+    "Create More",
+    "open artwork card"
+   ],
+   "chosen_action": "Select template 'Growing Up' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'StartEnd'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Growing Up'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Growing Up'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Growing Up' StartEnd template",
+   "why_this_is_high_probability": "TR261218-0022 adds Kling 4.5 Inspirations; every Inspiration Kling 4.5 shows is what a user of the new model reaches first.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Growing Up'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = the Inspiration's own template first/last frames (the app replaces the user's frames), ledger = 1291",
+   "after_state": "result page with a new item; ledger = 1236",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 55.",
+   "actual_result": "Completed, new output shown, ledger -55.",
+   "functional_expected_state_change": "output count +1, ledger -55",
+   "functional_actual_state_change": "ledger_delta=-55, final state=submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "res_12_growing-up.png",
+    "videos/12_growing-up_strip.jpg"
+   ],
+   "reviewer_notes": "Open videos/<idx>_<slug>_strip.jpg for 'Growing Up': the 4 frames should show the Inspiration's described motion/look; the result page screenshot shows model Kling 4.5 Preview, 5s, Sound on and the same prompt.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More kept the photo, prompt and options.",
+   "save_or_export_validation": "Save wrote the mp4 to DCIM/PhotoDirector/Video; pulled and checked (5.04 s, audio).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Image to Video Inspiration > StartEnd > Growing Up",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "12:03:09",
+     "t_end": "12:04:18",
+     "ledger_before": 1291,
+     "ledger_after": 1236,
+     "ledger_delta": -55,
+     "state": "submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+     "result": "5 s video with audio produced",
+     "options": [
+      "5",
+      "Pro",
+      "On"
+     ],
+     "cost_shown": "55"
+    }
+   ]
+  },
+  {
+   "step_id": "S013",
+   "elapsed_time": "12:04:18 -> 12:05:32",
+   "current_scope": "Image to Video Inspiration > StartEnd > Cherry Blossoms",
+   "foreground_window": "com.cyberlink.photodirector ImageToVideo / My AI Artwork (PhotoDirector 20.19.7 Android, Pixel 8a 42201JEKB02229, Test Server)",
+   "screenshot": "videos/13_cherry-blossoms_strip.jpg",
+   "screenshot_metadata": "videos/13_cherry-blossoms_strip.jpg.json",
+   "visible_main_entries": [
+    "Custom",
+    "Templates",
+    "Model",
+    "Specify Video Start / End",
+    "Add your image",
+    "Prompts",
+    "My Prompts",
+    "Inspiration",
+    "Duration",
+    "Video Quality",
+    "Generate Background Sound",
+    "Generate"
+   ],
+   "candidate_actions": [
+    "pick photo",
+    "tap Inspiration thumbnail",
+    "Generate",
+    "Create More",
+    "open artwork card"
+   ],
+   "chosen_action": "Select template 'Cherry Blossoms' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'StartEnd'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Cherry Blossoms'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Cherry Blossoms'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Cherry Blossoms' StartEnd template",
+   "why_this_is_high_probability": "TR261218-0022 adds Kling 4.5 Inspirations; every Inspiration Kling 4.5 shows is what a user of the new model reaches first.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Cherry Blossoms'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = the Inspiration's own template first/last frames (the app replaces the user's frames), ledger = 1236",
+   "after_state": "result page with a new item; ledger = 1181",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 55.",
+   "actual_result": "Completed, new output shown, ledger -55.",
+   "functional_expected_state_change": "output count +1, ledger -55",
+   "functional_actual_state_change": "ledger_delta=-55, final state=submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "res_13_cherry-blossoms.png",
+    "videos/13_cherry-blossoms_strip.jpg"
+   ],
+   "reviewer_notes": "Open videos/<idx>_<slug>_strip.jpg for 'Cherry Blossoms': the 4 frames should show the Inspiration's described motion/look; the result page screenshot shows model Kling 4.5 Preview, 5s, Sound on and the same prompt.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More kept the photo, prompt and options.",
+   "save_or_export_validation": "Save wrote the mp4 to DCIM/PhotoDirector/Video; pulled and checked (5.04 s, audio).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Image to Video Inspiration > StartEnd > Cherry Blossoms",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "12:04:18",
+     "t_end": "12:05:32",
+     "ledger_before": 1236,
+     "ledger_after": 1181,
+     "ledger_delta": -55,
+     "state": "submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+     "result": "5 s video with audio produced",
+     "options": [
+      "5",
+      "Pro",
+      "On"
+     ],
+     "cost_shown": "55"
+    }
+   ]
+  },
+  {
+   "step_id": "S014",
+   "elapsed_time": "12:05:32 -> 12:06:43",
+   "current_scope": "Image to Video Inspiration > StartEnd > Barbie Dream",
+   "foreground_window": "com.cyberlink.photodirector ImageToVideo / My AI Artwork (PhotoDirector 20.19.7 Android, Pixel 8a 42201JEKB02229, Test Server)",
+   "screenshot": "videos/14_barbie-dream_strip.jpg",
+   "screenshot_metadata": "videos/14_barbie-dream_strip.jpg.json",
+   "visible_main_entries": [
+    "Custom",
+    "Templates",
+    "Model",
+    "Specify Video Start / End",
+    "Add your image",
+    "Prompts",
+    "My Prompts",
+    "Inspiration",
+    "Duration",
+    "Video Quality",
+    "Generate Background Sound",
+    "Generate"
+   ],
+   "candidate_actions": [
+    "pick photo",
+    "tap Inspiration thumbnail",
+    "Generate",
+    "Create More",
+    "open artwork card"
+   ],
+   "chosen_action": "Select template 'Barbie Dream' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'StartEnd'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Barbie Dream'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Barbie Dream'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Barbie Dream' StartEnd template",
+   "why_this_is_high_probability": "TR261218-0022 adds Kling 4.5 Inspirations; every Inspiration Kling 4.5 shows is what a user of the new model reaches first.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Barbie Dream'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = the Inspiration's own template first/last frames (the app replaces the user's frames), ledger = 1181",
+   "after_state": "result page with a new item; ledger = 1126",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 55.",
+   "actual_result": "Completed, new output shown, ledger -55.",
+   "functional_expected_state_change": "output count +1, ledger -55",
+   "functional_actual_state_change": "ledger_delta=-55, final state=submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "res_14_barbie-dream.png",
+    "videos/14_barbie-dream_strip.jpg"
+   ],
+   "reviewer_notes": "Open videos/<idx>_<slug>_strip.jpg for 'Barbie Dream': the 4 frames should show the Inspiration's described motion/look; the result page screenshot shows model Kling 4.5 Preview, 5s, Sound on and the same prompt.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More kept the photo, prompt and options.",
+   "save_or_export_validation": "Save wrote the mp4 to DCIM/PhotoDirector/Video; pulled and checked (5.04 s, audio).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Image to Video Inspiration > StartEnd > Barbie Dream",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "12:05:32",
+     "t_end": "12:06:43",
+     "ledger_before": 1181,
+     "ledger_after": 1126,
+     "ledger_delta": -55,
+     "state": "submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+     "result": "5 s video with audio produced",
+     "options": [
+      "5",
+      "Pro"
+     ],
+     "cost_shown": "55"
+    }
+   ]
+  },
+  {
+   "step_id": "S015",
+   "elapsed_time": "12:06:43 -> 12:07:58",
+   "current_scope": "Image to Video Inspiration > StartEnd > Shift House",
+   "foreground_window": "com.cyberlink.photodirector ImageToVideo / My AI Artwork (PhotoDirector 20.19.7 Android, Pixel 8a 42201JEKB02229, Test Server)",
+   "screenshot": "videos/15_shift-house_strip.jpg",
+   "screenshot_metadata": "videos/15_shift-house_strip.jpg.json",
+   "visible_main_entries": [
+    "Custom",
+    "Templates",
+    "Model",
+    "Specify Video Start / End",
+    "Add your image",
+    "Prompts",
+    "My Prompts",
+    "Inspiration",
+    "Duration",
+    "Video Quality",
+    "Generate Background Sound",
+    "Generate"
+   ],
+   "candidate_actions": [
+    "pick photo",
+    "tap Inspiration thumbnail",
+    "Generate",
+    "Create More",
+    "open artwork card"
+   ],
+   "chosen_action": "Select template 'Shift House' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'StartEnd'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Shift House'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Shift House'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Shift House' StartEnd template",
+   "why_this_is_high_probability": "TR261218-0022 adds Kling 4.5 Inspirations; every Inspiration Kling 4.5 shows is what a user of the new model reaches first.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Shift House'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = the Inspiration's own template first/last frames (the app replaces the user's frames), ledger = 1126",
+   "after_state": "result page with a new item; ledger = 1071",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 55.",
+   "actual_result": "Completed, new output shown, ledger -55.",
+   "functional_expected_state_change": "output count +1, ledger -55",
+   "functional_actual_state_change": "ledger_delta=-55, final state=submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "res_15_shift-house.png",
+    "videos/15_shift-house_strip.jpg"
+   ],
+   "reviewer_notes": "Open videos/<idx>_<slug>_strip.jpg for 'Shift House': the 4 frames should show the Inspiration's described motion/look; the result page screenshot shows model Kling 4.5 Preview, 5s, Sound on and the same prompt.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More kept the photo, prompt and options.",
+   "save_or_export_validation": "Save wrote the mp4 to DCIM/PhotoDirector/Video; pulled and checked (5.04 s, audio).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Image to Video Inspiration > StartEnd > Shift House",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "12:06:43",
+     "t_end": "12:07:58",
+     "ledger_before": 1126,
+     "ledger_after": 1071,
+     "ledger_delta": -55,
+     "state": "submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+     "result": "5 s video with audio produced",
+     "options": [
+      "5",
+      "Pro"
+     ],
+     "cost_shown": "55"
+    }
+   ]
+  },
+  {
+   "step_id": "S016",
+   "elapsed_time": "12:07:58 -> 12:09:15",
+   "current_scope": "Image to Video Inspiration > StartEnd > Anime Awakening",
+   "foreground_window": "com.cyberlink.photodirector ImageToVideo / My AI Artwork (PhotoDirector 20.19.7 Android, Pixel 8a 42201JEKB02229, Test Server)",
+   "screenshot": "videos/16_anime-awakening_strip.jpg",
+   "screenshot_metadata": "videos/16_anime-awakening_strip.jpg.json",
+   "visible_main_entries": [
+    "Custom",
+    "Templates",
+    "Model",
+    "Specify Video Start / End",
+    "Add your image",
+    "Prompts",
+    "My Prompts",
+    "Inspiration",
+    "Duration",
+    "Video Quality",
+    "Generate Background Sound",
+    "Generate"
+   ],
+   "candidate_actions": [
+    "pick photo",
+    "tap Inspiration thumbnail",
+    "Generate",
+    "Create More",
+    "open artwork card"
+   ],
+   "chosen_action": "Select template 'Anime Awakening' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'StartEnd'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Anime Awakening'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Anime Awakening'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Anime Awakening' StartEnd template",
+   "why_this_is_high_probability": "TR261218-0022 adds Kling 4.5 Inspirations; every Inspiration Kling 4.5 shows is what a user of the new model reaches first.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Anime Awakening'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = the Inspiration's own template first/last frames (the app replaces the user's frames), ledger = 1071",
+   "after_state": "result page with a new item; ledger = 1016",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 55.",
+   "actual_result": "Completed, new output shown, ledger -55.",
+   "functional_expected_state_change": "output count +1, ledger -55",
+   "functional_actual_state_change": "ledger_delta=-55, final state=submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "res_16_anime-awakening.png",
+    "videos/16_anime-awakening_strip.jpg"
+   ],
+   "reviewer_notes": "Open videos/<idx>_<slug>_strip.jpg for 'Anime Awakening': the 4 frames should show the Inspiration's described motion/look; the result page screenshot shows model Kling 4.5 Preview, 5s, Sound on and the same prompt.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More kept the photo, prompt and options.",
+   "save_or_export_validation": "Save wrote the mp4 to DCIM/PhotoDirector/Video; pulled and checked (5.04 s, audio).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Image to Video Inspiration > StartEnd > Anime Awakening",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "12:07:58",
+     "t_end": "12:09:15",
+     "ledger_before": 1071,
+     "ledger_after": 1016,
+     "ledger_delta": -55,
+     "state": "submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+     "result": "5 s video with audio produced",
+     "options": [
+      "5",
+      "Pro"
+     ],
+     "cost_shown": "55"
+    }
+   ]
+  },
+  {
+   "step_id": "S017",
+   "elapsed_time": "12:09:15 -> 12:10:34",
+   "current_scope": "Image to Video Inspiration > StartEnd > King of Beasts",
+   "foreground_window": "com.cyberlink.photodirector ImageToVideo / My AI Artwork (PhotoDirector 20.19.7 Android, Pixel 8a 42201JEKB02229, Test Server)",
+   "screenshot": "videos/17_king-of-beasts_strip.jpg",
+   "screenshot_metadata": "videos/17_king-of-beasts_strip.jpg.json",
+   "visible_main_entries": [
+    "Custom",
+    "Templates",
+    "Model",
+    "Specify Video Start / End",
+    "Add your image",
+    "Prompts",
+    "My Prompts",
+    "Inspiration",
+    "Duration",
+    "Video Quality",
+    "Generate Background Sound",
+    "Generate"
+   ],
+   "candidate_actions": [
+    "pick photo",
+    "tap Inspiration thumbnail",
+    "Generate",
+    "Create More",
+    "open artwork card"
+   ],
+   "chosen_action": "Select template 'King of Beasts' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'StartEnd'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'King of Beasts'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'King of Beasts'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'King of Beasts' StartEnd template",
+   "why_this_is_high_probability": "TR261218-0022 adds Kling 4.5 Inspirations; every Inspiration Kling 4.5 shows is what a user of the new model reaches first.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'King of Beasts'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = the Inspiration's own template first/last frames (the app replaces the user's frames), ledger = 1016",
+   "after_state": "result page with a new item; ledger = 961",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 55.",
+   "actual_result": "Completed, new output shown, ledger -55.",
+   "functional_expected_state_change": "output count +1, ledger -55",
+   "functional_actual_state_change": "ledger_delta=-55, final state=submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "res_17_king-of-beasts.png",
+    "videos/17_king-of-beasts_strip.jpg"
+   ],
+   "reviewer_notes": "Open videos/<idx>_<slug>_strip.jpg for 'King of Beasts': the 4 frames should show the Inspiration's described motion/look; the result page screenshot shows model Kling 4.5 Preview, 5s, Sound on and the same prompt.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "Not applicable: generation has no undo; Create More kept the photo, prompt and options.",
+   "save_or_export_validation": "Save wrote the mp4 to DCIM/PhotoDirector/Video; pulled and checked (5.04 s, audio).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Image to Video Inspiration > StartEnd > King of Beasts",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "12:09:15",
+     "t_end": "12:10:34",
+     "ledger_before": 1016,
+     "ledger_after": 961,
+     "ledger_delta": -55,
+     "state": "submitted; card on My AI Artwork with model Kling 4.5 Preview and the Inspiration prompt",
+     "result": "5 s video with audio produced",
+     "options": [
+      "5",
+      "Pro",
+      "On"
+     ],
+     "cost_shown": "55"
+    }
+   ]
+  }
+ ],
+ "coverage_entry_list": [
+  "Kling 4.5 Normal Inspirations (7)",
+  "Kling 4.5 StartEnd Inspirations (10)",
+  "Inspiration lists of the other 19 models (display only)",
+  "Use Another Inspiration? dialog",
+  "Replace input image dialog",
+  "Result page Prompts & Settings / Save",
+  "Credit ledger"
+ ],
+ "covered_entry_list": [
+  "Kling 4.5 Normal: Film Projection, Furry Chop, Dog, Dog Spirit, Bubblegum, Singing, Shrine",
+  "Kling 4.5 StartEnd: Interior Renovation, Makeup Transformation, Body Transformation, Day to Night, Growing Up, Cherry Blossoms, Barbie Dream, Shift House, Anime Awakening, King of Beasts",
+  "Inspiration row per model, both modes (model_inspiration.json, model_inspiration_se.json)",
+  "both dialogs",
+  "Save to gallery for all 17",
+  "ledger"
+ ],
+ "blocked_inconclusive_skipped_list_with_reasons": [],
+ "visible_but_uncovered_important_entries": [
+  {
+   "entry": "Generating the other models' Inspirations",
+   "reason": "out of this TR's scope (Kling 4.5); their lists were only recorded"
+  },
+  {
+   "entry": "10 s / 15 s, Standard quality, sound off",
+   "reason": "defaults (5 s, Pro, sound on) used for every item"
+  }
+ ],
+ "issues": [
+  {
+   "issue_id": "ISSUE-1",
+   "title": "[UX] 'Replace input image' dialog says only the first frame is replaced, but both frames are replaced by template images",
+   "classification": "UX / wording",
+   "severity": "Low",
+   "reproduction_path": "Image to Video > Custom > Kling 4.5 Preview > Specify Video Start / End on > add own First and Last Frame > tap a StartEnd Inspiration (e.g. Interior Renovation)",
+   "expected": "The dialog names what will change: both the first and the last frame are replaced",
+   "actual": "Message: 'First frame image will be replaced by template image'; after Continue both First Frame and Last Frame show the template images",
+   "evidence_steps": [
+    "ux_04_own_frames.png",
+    "ux_05_se_dialog.png",
+    "ux_06_after_replace.png"
+   ],
+   "evidence_files": [
+    "screenshots/ux_04_own_frames.png",
+    "screenshots/ux_05_se_dialog.png",
+    "screenshots/ux_06_after_replace.png"
+   ],
+   "reviewer_verification_notes": "Compare the two frame boxes in ux_04 (cat, cat) with ux_06 (empty room, renovated room); read the dialog message in ux_05."
+  },
+  {
+   "issue_id": "ISSUE-2",
+   "title": "[UX] 'Use Another Inspiration?' warns that the description will be replaced when the prompt is empty",
+   "classification": "UX",
+   "severity": "Low",
+   "reproduction_path": "Image to Video > Custom > Kling 4.5 Preview > clear the prompt with the trash icon (counter 0/22000) > tap any Inspiration",
+   "expected": "With an empty prompt the Inspiration is applied directly, no warning",
+   "actual": "Dialog 'Use Another Inspiration? Your current description will be replaced…' with Keep / Continue",
+   "evidence_steps": [
+    "ux_03_empty_prompt_tap.png"
+   ],
+   "evidence_files": [
+    "screenshots/ux_03_empty_prompt_tap.png"
+   ],
+   "reviewer_verification_notes": "Counter read 0/22000 just before the tap (step log); the dialog is in ux_03."
+  }
+ ],
+ "issue_list": [
+  "[UX] 'Replace input image' dialog says only the first frame is replaced, but both frames are replaced by template images",
+  "[UX] 'Use Another Inspiration?' warns that the description will be replaced when the prompt is empty"
+ ],
+ "issue_classification_and_severity": [
+  {
+   "issue_id": "ISSUE-1",
+   "title": "[UX] 'Replace input image' dialog says only the first frame is replaced, but both frames are replaced by template images",
+   "classification": "UX / wording",
+   "severity": "Low"
+  },
+  {
+   "issue_id": "ISSUE-2",
+   "title": "[UX] 'Use Another Inspiration?' warns that the description will be replaced when the prompt is empty",
+   "classification": "UX",
+   "severity": "Low"
+  }
+ ],
+ "functional_correctness_findings": [
+  "Kling 4.5 Preview shows 7 Inspirations in Normal mode (same set and order as Kling 3.0 / 4.0) and 10 in Start/End mode (5 Kling 3.0 start/end examples + 5 Style start/end); together 17 of the project's 32 contents.",
+  "Every Inspiration fills the full prompt (counter equals the prompt length, e.g. 2193/22000) and all 17 generated a 5 s video with sound on Kling 4.5 Preview; each card and result page shows model Kling 4.5 Preview, 5s, Sound on and the Inspiration's prompt.",
+  "All 17 results follow their Inspiration: Film Projection (pink faded film with black border), Furry Chop (cat chops spring onions on a mustard wall), Dog (dog runs to the woman), Dog Spirit (glowing beagle into a bedroom, 3D cartoon), Bubblegum (bubble bursts into a flower field), Singing (woman sings with a microphone, lyrics captions), Shrine (pair turns and makes V signs), and the 10 start/end transformations (renovation, makeup, body, day to night, growing up, cherry blossoms, Barbie room, winter cabin, anime awakening, cat to lion).",
+  "Start/End Inspirations load their own template first and last frames, so those 10 were judged on the template's intended images."
+ ],
+ "stability_and_performance_findings": [
+  "No crash or freeze. Each generation showed about 10 minutes remaining and finished in 10-12 minutes; up to 17 ran in parallel."
+ ],
+ "ui_ux_workflow_findings": [
+  "ISSUE-1 and ISSUE-2.",
+  "Before an image is added the Generate button shows 15 credits; with an image and the same defaults it shows 55, which is what is charged (observation, not filed)."
+ ],
+ "content_localization_naming_findings": [
+  "The model is named 'Kling 4.5 Preview' in the app (the TR says 'Kling 4.5'; yesterday's run on the S23 saw 'Kling 4.5')."
+ ],
+ "places_where_general_users_are_most_likely_to_get_lost": [],
+ "least_intuitive_entry_points": [
+  "Start/End Inspirations silently overwrite the user's own frames after a dialog that names only the first frame."
+ ],
+ "unclear_names_or_labels": [],
+ "obvious_functional_abnormalities": [],
+ "save_export_preview_or_output_findings": [
+  "Save on all 17 result pages wrote an mp4 to DCIM/PhotoDirector/Video (5.04 s, 1440x1440 for square sources, with audio)."
+ ],
+ "undo_redo_reset_findings": [],
+ "gating_subscription_credits_findings": [
+  "Each accepted generation charged 55 (5 s, Pro, sound on). Bubblegum with the photo 15182bb8…jpg was rejected twice with 'An Error Has Occurred - The credits have been refunded. Modify the prompt or image, and then try again.' and refunded within seconds; the same Inspiration with hc_portrait_4x5.jpg succeeded, so the rejection is about that source photo, not the Inspiration."
+ ],
+ "final_summary": "TR261218-0022 (I2V Inspiration for Kling 4.5) passes on PhotoDirector 20.19.7 Android, Pixel 8a, Test Server: Kling 4.5 Preview shows 7 Normal and 10 Start/End Inspirations, each fills its prompt and generated a 5 s video that matches its intent; 17/17 produced, ledger exact. Two low UX wording issues in the Inspiration dialogs; one source photo was rejected by moderation and refunded (not a product defect).",
+ "top_3_fix_recommendations": [
+  "Make the Start/End 'Replace input image' message name both frames (ISSUE-1).",
+  "Skip 'Use Another Inspiration?' when the prompt is empty (ISSUE-2).",
+  "Consider showing the price for the current settings before an image is added (15 vs 55)."
+ ],
+ "generation_run_statistics": {
+  "total_items_attempted": 17,
+  "per_group": {
+   "Normal": 7,
+   "StartEnd": 10
+  },
+  "succeeded": 17,
+  "succeeded_first_attempt": 16,
+  "succeeded_after_retry": [
+   {
+    "item": "Bubblegum",
+    "group": "Normal",
+    "attempts": 3
+   }
+  ],
+  "failed_after_max_attempts": [],
+  "billable_submissions": 17,
+  "ledger_reconciliation": "1841 -> 906 = 935 = 17 x 55. 19 submissions, 2 refunded (Bubblegum with 15182bb8…jpg, twice), 17 charged, 17 videos saved."
+ }
+}

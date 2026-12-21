@@ -1,0 +1,95 @@
+{
+ "tested_feature": "Launcher Update 1218",
+ "tr": "TR261218-0027 PhDA Launcher Update 1218 - PhotoDirector Mobile for Android 1.0 Deluxe Android (CMS Launcher_Entry_AIGCPhoto, contentVer 16.0)",
+ "spec": "PhDM AIGC Record (Google Sheet 1sNoheTQ5euCHz4bJnXgBiHtGsk5kyC9Ld07a1wUPY68): tabs Seasonal Banner order, Translation (NEW), Christmas Collection, Year-end Glam, Top banner, Content Dialog",
+ "device": "Pixel 8a (42201JEKB02229), Android, 1080x2400, locale en-US",
+ "app_build": "PhotoDirector 20.19.7 (versionCode 90201970), Test Server on",
+ "groups": ["Christmas", "YearEndGlam"],
+ "unit_cost": 8,
+ "source_asset": {
+  "Christmas": "Pictures/Casebook/tr261218_0027_female.jpg (stock woman, front-facing, half body, red top) for female styles; Pictures/Casebook/tr261218_0027_male.jpg (= 1_Fashion/Man_Eastern_New (1).jpg, stock man, front-facing, near full body) for Festive Felt",
+  "YearEndGlam": "same female photo; male photo for Midnight Satin Flash; female + 1 extra stock woman (red hair close-up) for Midnight Vinyl (Upload 1-4 photos)"
+ },
+ "source_photo_reason": "Front-facing, large clear face, no occlusion, matches the pickers' Recommendation dialogs; the female photo was already used on the 12/17 Creative Studio TR. 1_Fashion's female full-body photos (Alice, Jau, Liu) look like identifiable real people (executives / public figures), so they were not used.",
+ "start_point": "Fresh launch (force-stop + relaunch) > Content Dialog > Launcher (Top banner, Seasonal banners) > View all > Christmas Collection / Year-end Glam detail tabs",
+ "time_limit": "none set; actual 13:32-15:20 (about 1 h 50 min including reading the TR sheet)",
+ "foreground_window": "com.cyberlink.photodirector LauncherActivity / LauncherSeasonalBannerDetailActivity",
+ "visible_main_entries": ["Content Dialog New Content", "Top banner", "Christmas Collection", "Year-end Glam", "Image Transitions", "Creative Reels", "Winter Looks"],
+ "candidate_actions": ["open detail tab item", "add photo", "Generate", "Back"],
+ "why_high_probability": "Each new CMS item is reached by users from the launcher seasonal banner; a wrong deeplink or style shows up first there.",
+ "reviewer_note_template": "Compare the {item} result screenshot (top-left tile of My AI Artwork, or *_full.png) with the style thumbnail in *_style.png / P2_*.png.",
+ "undo_note": "n/a (generation only)",
+ "save_note": "Outputs land in My AI Artwork (AI Creative Studio / AI Try-On tabs); not exported.",
+ "strategy": "Read the TR's six sheet tabs (via the user's signed-in sheet tab), then check every item on Pixel 8a: Content Dialog tabs, colours and Try Now deeplinks; Top banner over 14 relaunches and its new Swipe Collages deeplink; Android seasonal banner order; every item in Christmas Collection and Year-end Glam opened from View all and its landing checked; one generation for each of the 13 new items (4 Christmas + 9 Year-end Glam) with the output inspected; Year-end Glam and the other banner names in 10 app languages; credits ledger and My AI Artwork numbering reconciled.",
+ "balance_summary": "Mostly functional (content present, order, deeplinks, generation output); light UX/localization checks on names and dialog.",
+ "coverage_entry_list": [
+  "1 Seasonal Banner order (Android Global)",
+  "2 New category Year-end Glam + translations",
+  "3 Christmas Collection: 4 new items (Winter Knit, Pink Satin Holiday, Crimson Frost, Festive Felt)",
+  "4 Year-end Glam: 9 new items",
+  "5 Top banner: new Swipe Collages; Custom Hair Colors (16.0)",
+  "6 Content Dialog: 1218_01 Image to Video (350+), 1218_02 New Backgrounds (45+)"
+ ],
+ "covered_entry_list": [
+  "1 Seasonal Banner order: Christmas Collection > Year-end Glam > Image Transitions > Creative Reels > Winter Looks - matches the sheet (Android, Global; JPN/CHS/KO and CHT columns empty = same order, seen the same in those languages)",
+  "2 Year-end Glam name matches the sheet in en, zh-TW, zh-CN, ja, ko, de, es, fr, it, ru, pt-BR (Christmas Collection and Image Transitions also match)",
+  "3 Christmas Collection shows 13 items in the sheet's order: the 4 new yellow rows first, then the existing ones; row 2 Santa Whispered (dark grey row) and row 15 Christmas-01 (struck through) are not shown. Every item opens its feature with the right style (Creative Studio style page / Try On with the outfit selected / Image to Video with the template selected)",
+  "4 Year-end Glam shows 9 items in the sheet's order; each opens the right feature and style",
+  "13 new items generated: all 13 produce the right style on the source person (Garnet Glint wrong once out of 3, see ISS-01)",
+  "5 Top banner: Swipe Collages appears (rotation over relaunches) and opens Swipe Collage; Christmas Looks and Holiday Post Inspo also seen; Game On with AI opened AI Creative Studio > Creative category",
+  "6 Content Dialog: New Content with tabs Image to Video (350+), New Backgrounds (45+), Christmas Template (100+), Seasonal Stickers (90+) in sheet order; background red #870002 / green #00671C; Try Now opens Image to Video with Santa Skydive selected and AI Background (Outdoor/Indoor/Solid)"
+ ],
+ "blocked": [
+  {"entry": "Top banner Custom Hair Colors (contentVer 16.0) and the 'change 1 UI naming'", "reason": "14 relaunches only rotated Holiday Post Inspo / Swipe Collages / Christmas Looks (Game On with AI seen once on the first launch). Custom Hair Colors never came up, so its banner and the renamed label are not verified. Needs the rotation rule (how many banners rotate) from PM/RD, or a way to force a banner."}
+ ],
+ "uncovered": ["iOS (out of scope: Android TR)", "Image Transitions / Creative Reels / Winter Looks contents (not changed by this TR)"],
+ "issues": [
+  {
+   "issue_id": "ISS-01",
+   "title": "AI Try-On Garnet Glint (Year-end Glam) once returned a flat-lay outfit collage with the user's face pasted on the tights instead of the person wearing the outfit",
+   "classification": "AI output quality - intermittent (1 of 3)",
+   "severity": "Low (intermittent; credits charged for the bad output)",
+   "reproduction_path": "Launcher > Year-end Glam > View all > item 4 (Garnet Glint) > Import female photo > Generate (8 credits)",
+   "expected": "The person from the photo wearing the burgundy sequin dress and faux fur coat, like the thumbnail",
+   "actual": "Attempt 1 (14:41): white flat-lay of coat, dress, earrings, heels and tights with the face cut out and pasted above the tights. Attempts 2 and 3 (14:47, 14:49) were correct.",
+   "evidence_steps": ["Y04_garnet_glint_style.png (Garnet Glint selected)", "Y04_garnet_glint_full.png (wrong output)", "Y04_garnet_glint_a2_full.png, Y04_garnet_glint_a3_full.png (correct)", "A03_selectall_scrolled.png (My AI Artwork Try-On item 7 = wrong output)"],
+   "evidence_files": ["Y04_garnet_glint_full.png", "Y04_garnet_glint_a2_full.png", "Y04_garnet_glint_a3_full.png", "y04_attempts.png"],
+   "reviewer_verification_notes": "Look at y04_attempts.png: left = attempt 1 (collage), middle/right = attempts 2/3. Ledger 842->834 for attempt 1: charged.",
+   "recommendation": "Report to the template owner as a style-prompt robustness note; not filed as an eBug without the user's decision (repo rule: AI quality issues filed only with evidence and the user's go-ahead)."
+  }
+ ],
+ "functional_findings": [
+  "All 13 new items open the right feature and pre-select the right style from the seasonal banner detail page.",
+  "All 13 generate the intended style on the source person; faces kept; group style Midnight Vinyl uses both uploaded faces.",
+  "Cost shown 8 credits for every new Creative Studio and Try On item; each generation charged exactly 8."
+ ],
+ "stability_findings": ["No crash or freeze. Generation 27-48 s on Test Server (Creative Studio 35-48 s, Try On 27-29 s)."],
+ "ux_findings": ["Content Dialog Try Now keeps the dialog for later visits within the session until closed (seen after returning from AI Background)."],
+ "naming_findings": ["Year-end Glam, Christmas Collection, Image Transitions names match the sheet in 11 languages checked."],
+ "lost_places": [],
+ "least_intuitive": [],
+ "unclear_names": [],
+ "abnormalities": ["ISS-01 Garnet Glint flat-lay output (1 of 3)."],
+ "save_findings": ["Outputs numbered in My AI Artwork: Try-On items 1-9 = this run's 9 Try On generations; Creative Studio 6 new outputs at the top."],
+ "undo_findings": [],
+ "credits_findings": ["Ledger 906 -> 786 = 120 = 15 generations x 8."],
+ "ledger_reconciliation": {
+  "credits_start": 906, "credits_end": 786, "charged_total": 120, "charges": 15, "unit_cost": 8,
+  "generations_submitted": 15,
+  "breakdown": "Creative Studio 6 (Winter Knit, Pink Satin Holiday, Midnight Limo Flash, Midnight Vinyl, Midnight Satin Flash, Sparkling Toast) + Try On 9 (Crimson Frost, Festive Felt, Garnet Glint x3, Orchid Draping, Sangria Plume, Blush Nocturne, Pearly Ruffle)",
+  "outputs_counted": "My AI Artwork > AI Try-On > Select All: items 1-9 are this run (item 10 older); AI Creative Studio: 6 new outputs at the top of the list in the result screenshots",
+  "result": "Matches: 15 submissions, 15 charges, 15 outputs. The Midnight Vinyl Generate tap that did not register charged nothing."
+ },
+ "final_summary": "TR261218-0027 on Pixel 8a, PhotoDirector 20.19.7, Test Server: Seasonal banner order, Christmas Collection (+4), Year-end Glam (9 new, new category and translations), Content Dialog (+2) and the new Top banner Swipe Collages are all OK. One open point: the Top banner's Custom Hair Colors (16.0) and the renamed label never appeared in 14 relaunches. One intermittent AI quality note: Garnet Glint once produced a flat-lay collage (1 of 3).",
+ "top3": [
+  "Confirm the Top banner rotation rule (or how to force Custom Hair Colors) so the 16.0 banner and the renamed label can be verified.",
+  "Check the Garnet Glint style prompt: 1 of 3 runs returned a flat-lay collage with a pasted face.",
+  "None else from this TR."
+ ],
+ "tooling_failures_not_product": [
+  "probe_detail.py: fixed-step scrolling clicked the same tile repeatedly in the lower rows (Christmas 10/12/14, Year-end 6/8/10). Replaced by probe_detail2.py.",
+  "probe_detail2.py: tiles half under the tab bar were counted as new; animated Image to Video tiles defeated the image-hash dedupe and looped. Order was read from the unique landings.",
+  "Midnight Vinyl: the first Generate tap sent from the shell loop did not register (credits unchanged); re-tapped and generated.",
+  "Top banner sampling with fast swipes tapped the banner instead (opened Game On with AI > Creative Studio)."
+ ]
+}

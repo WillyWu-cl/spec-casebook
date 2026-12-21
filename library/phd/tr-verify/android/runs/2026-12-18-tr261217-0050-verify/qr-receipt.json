@@ -1,0 +1,21 @@
+{
+ "qr": "QR261218-0013",
+ "url": "https://ecl.cyberlink.com/IF3/qr/BPM/FormView/QR261218-0013",
+ "tr": "TR261217-0050",
+ "template": "Standard Report (QRTemplateID=14830), PHD-A text only",
+ "createdAt": "2026-12-18 11:15 (Asia/Taipei)",
+ "tester": "WILLY_WU",
+ "testResult": "PHD-A - Bug verification [OK=4, Fail=1]",
+ "testingDate": "2026-12-18",
+ "counts": { "OK": 4, "Fail": 1, "leftNotYetVerified": 0 },
+ "rows": [
+  { "bug": "PHA262026P0173", "state": "OK" },
+  { "bug": "PHA262026P0174", "state": "OK" },
+  { "bug": "PHA26V202P0002", "state": "OK" },
+  { "bug": "PHA26V202P0005", "state": "Fail" },
+  { "bug": "PHA262026P0188", "state": "OK" }
+ ],
+ "files": "none (text-only QR, nothing uploaded)",
+ "readBack": "every field, State and Reason equal to qa-report.ts text; no mismatch",
+ "bugStatusAfterSave": "P0173, P0174, V202P0002, P0188 Close (11:15); V202P0005 Fail"
+}

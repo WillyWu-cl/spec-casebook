@@ -1,0 +1,144 @@
+{
+ "tested_feature": "Image to Video Inspiration",
+ "groups": [
+  "Normal",
+  "StartEnd"
+ ],
+ "unit_cost": 55,
+ "start_point": "Launcher > Image to Video > Custom tab > Model: Kling 4.5 Preview > Inspiration row (Specify Video Start / End off = Normal, on = StartEnd)",
+ "time_limit": "none set by the user; run took about 1 h 45 min of phone time (11:14-13:00), most of it waiting for generations",
+ "foreground_window": "com.cyberlink.photodirector ImageToVideo / My AI Artwork (PhotoDirector 20.19.7 Android, Pixel 8a 42201JEKB02229, Test Server)",
+ "visible_main_entries": [
+  "Custom",
+  "Templates",
+  "Model",
+  "Specify Video Start / End",
+  "Add your image",
+  "Prompts",
+  "My Prompts",
+  "Inspiration",
+  "Duration",
+  "Video Quality",
+  "Generate Background Sound",
+  "Generate"
+ ],
+ "candidate_actions": [
+  "pick photo",
+  "tap Inspiration thumbnail",
+  "Generate",
+  "Create More",
+  "open artwork card"
+ ],
+ "why_high_probability": "TR261218-0022 adds Kling 4.5 Inspirations; every Inspiration Kling 4.5 shows is what a user of the new model reaches first.",
+ "source_asset": {
+  "Normal": "per item, gallery photos chosen to fit each prompt (see coverage notes)",
+  "StartEnd": "the Inspiration's own template first/last frames (the app replaces the user's frames)"
+ },
+ "strategy": "Read the TR (I2V_Inspiration, 32 contents, 'Add Kling 4.5 Inspiration') and the CMS project diff (APPCMS20261218-0002 vs 20261211-0008: same 32 contents, nothing added, modified or removed, so the change is which models show them). Surveyed the Inspiration row of all 20 I2V models in both modes to see what Kling 4.5 now shows (Normal 7, StartEnd 10 = 17). Ran one Inspiration by hand, then submitted the other 16 with an adb/Appium script that re-resolves every element, checks the prompt counter equals the Inspiration's full prompt length before Generate, and reads the credit balance before and after. Then opened every My AI Artwork card, saved each video, pulled it and cut 4 frames to judge the result against the Inspiration's intent.",
+ "balance_summary": "Mostly functional (17 generations, ledger, outputs); UX checked on the two Inspiration dialogs.",
+ "coverage_entry_list": [
+  "Kling 4.5 Normal Inspirations (7)",
+  "Kling 4.5 StartEnd Inspirations (10)",
+  "Inspiration lists of the other 19 models (display only)",
+  "Use Another Inspiration? dialog",
+  "Replace input image dialog",
+  "Result page Prompts & Settings / Save",
+  "Credit ledger"
+ ],
+ "covered_entry_list": [
+  "Kling 4.5 Normal: Film Projection, Furry Chop, Dog, Dog Spirit, Bubblegum, Singing, Shrine",
+  "Kling 4.5 StartEnd: Interior Renovation, Makeup Transformation, Body Transformation, Day to Night, Growing Up, Cherry Blossoms, Barbie Dream, Shift House, Anime Awakening, King of Beasts",
+  "Inspiration row per model, both modes (model_inspiration.json, model_inspiration_se.json)",
+  "both dialogs",
+  "Save to gallery for all 17",
+  "ledger"
+ ],
+ "blocked": [],
+ "uncovered": [
+  {
+   "entry": "Generating the other models' Inspirations",
+   "reason": "out of this TR's scope (Kling 4.5); their lists were only recorded"
+  },
+  {
+   "entry": "10 s / 15 s, Standard quality, sound off",
+   "reason": "defaults (5 s, Pro, sound on) used for every item"
+  }
+ ],
+ "issues": [
+  {
+   "issue_id": "ISSUE-1",
+   "title": "[UX] 'Replace input image' dialog says only the first frame is replaced, but both frames are replaced by template images",
+   "classification": "UX / wording",
+   "severity": "Low",
+   "reproduction_path": "Image to Video > Custom > Kling 4.5 Preview > Specify Video Start / End on > add own First and Last Frame > tap a StartEnd Inspiration (e.g. Interior Renovation)",
+   "expected": "The dialog names what will change: both the first and the last frame are replaced",
+   "actual": "Message: 'First frame image will be replaced by template image'; after Continue both First Frame and Last Frame show the template images",
+   "evidence_steps": [
+    "ux_04_own_frames.png",
+    "ux_05_se_dialog.png",
+    "ux_06_after_replace.png"
+   ],
+   "evidence_files": [
+    "screenshots/ux_04_own_frames.png",
+    "screenshots/ux_05_se_dialog.png",
+    "screenshots/ux_06_after_replace.png"
+   ],
+   "reviewer_verification_notes": "Compare the two frame boxes in ux_04 (cat, cat) with ux_06 (empty room, renovated room); read the dialog message in ux_05."
+  },
+  {
+   "issue_id": "ISSUE-2",
+   "title": "[UX] 'Use Another Inspiration?' warns that the description will be replaced when the prompt is empty",
+   "classification": "UX",
+   "severity": "Low",
+   "reproduction_path": "Image to Video > Custom > Kling 4.5 Preview > clear the prompt with the trash icon (counter 0/22000) > tap any Inspiration",
+   "expected": "With an empty prompt the Inspiration is applied directly, no warning",
+   "actual": "Dialog 'Use Another Inspiration? Your current description will be replaced…' with Keep / Continue",
+   "evidence_steps": [
+    "ux_03_empty_prompt_tap.png"
+   ],
+   "evidence_files": [
+    "screenshots/ux_03_empty_prompt_tap.png"
+   ],
+   "reviewer_verification_notes": "Counter read 0/22000 just before the tap (step log); the dialog is in ux_03."
+  }
+ ],
+ "functional_findings": [
+  "Kling 4.5 Preview shows 7 Inspirations in Normal mode (same set and order as Kling 3.0 / 4.0) and 10 in Start/End mode (5 Kling 3.0 start/end examples + 5 Style start/end); together 17 of the project's 32 contents.",
+  "Every Inspiration fills the full prompt (counter equals the prompt length, e.g. 2193/22000) and all 17 generated a 5 s video with sound on Kling 4.5 Preview; each card and result page shows model Kling 4.5 Preview, 5s, Sound on and the Inspiration's prompt.",
+  "All 17 results follow their Inspiration: Film Projection (pink faded film with black border), Furry Chop (cat chops spring onions on a mustard wall), Dog (dog runs to the woman), Dog Spirit (glowing beagle into a bedroom, 3D cartoon), Bubblegum (bubble bursts into a flower field), Singing (woman sings with a microphone, lyrics captions), Shrine (pair turns and makes V signs), and the 10 start/end transformations (renovation, makeup, body, day to night, growing up, cherry blossoms, Barbie room, winter cabin, anime awakening, cat to lion).",
+  "Start/End Inspirations load their own template first and last frames, so those 10 were judged on the template's intended images."
+ ],
+ "stability_findings": [
+  "No crash or freeze. Each generation showed about 10 minutes remaining and finished in 10-12 minutes; up to 17 ran in parallel."
+ ],
+ "ux_findings": [
+  "ISSUE-1 and ISSUE-2.",
+  "Before an image is added the Generate button shows 15 credits; with an image and the same defaults it shows 55, which is what is charged (observation, not filed)."
+ ],
+ "naming_findings": [
+  "The model is named 'Kling 4.5 Preview' in the app (the TR says 'Kling 4.5'; yesterday's run on the S23 saw 'Kling 4.5')."
+ ],
+ "lost_places": [],
+ "least_intuitive": [
+  "Start/End Inspirations silently overwrite the user's own frames after a dialog that names only the first frame."
+ ],
+ "unclear_names": [],
+ "abnormalities": [],
+ "save_findings": [
+  "Save on all 17 result pages wrote an mp4 to DCIM/PhotoDirector/Video (5.04 s, 1440x1440 for square sources, with audio)."
+ ],
+ "undo_findings": [],
+ "credits_findings": [
+  "Each accepted generation charged 55 (5 s, Pro, sound on). Bubblegum with the photo 15182bb8…jpg was rejected twice with 'An Error Has Occurred - The credits have been refunded. Modify the prompt or image, and then try again.' and refunded within seconds; the same Inspiration with hc_portrait_4x5.jpg succeeded, so the rejection is about that source photo, not the Inspiration."
+ ],
+ "ledger_reconciliation": "1841 -> 906 = 935 = 17 x 55. 19 submissions, 2 refunded (Bubblegum with 15182bb8…jpg, twice), 17 charged, 17 videos saved.",
+ "final_summary": "TR261218-0022 (I2V Inspiration for Kling 4.5) passes on PhotoDirector 20.19.7 Android, Pixel 8a, Test Server: Kling 4.5 Preview shows 7 Normal and 10 Start/End Inspirations, each fills its prompt and generated a 5 s video that matches its intent; 17/17 produced, ledger exact. Two low UX wording issues in the Inspiration dialogs; one source photo was rejected by moderation and refunded (not a product defect).",
+ "top3": [
+  "Make the Start/End 'Replace input image' message name both frames (ISSUE-1).",
+  "Skip 'Use Another Inspiration?' when the prompt is empty (ISSUE-2).",
+  "Consider showing the price for the current settings before an image is added (15 vs 55)."
+ ],
+ "reviewer_note_template": "Open videos/<idx>_<slug>_strip.jpg for '{item}': the 4 frames should show the Inspiration's described motion/look; the result page screenshot shows model Kling 4.5 Preview, 5s, Sound on and the same prompt.",
+ "undo_note": "Not applicable: generation has no undo; Create More kept the photo, prompt and options.",
+ "save_note": "Save wrote the mp4 to DCIM/PhotoDirector/Video; pulled and checked (5.04 s, audio)."
+}

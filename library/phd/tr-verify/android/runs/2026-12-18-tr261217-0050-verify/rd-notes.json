@@ -1,0 +1,107 @@
+[
+  {
+    "bug": "PHA262026P0173",
+    "status": "TRCreated",
+    "creator": "WILLY_WU",
+    "resolvedIn": [
+      "20.19.7.v202612171817"
+    ],
+    "resolve": {
+      "RootCause": "Hide the waiting cursor before calling fallback api",
+      "Solution": "Hide the waiting cursor after completing the fallback flow",
+      "Function": "Related feature: AI Enhance",
+      "Changeset": "https://github.com/CyberLink-Team/photodirector-android-app/pull/2231/changes/dab6b7335335cd99bc7a3c6a2a1b7ca7550209ba"
+    },
+    "resolveCount": 1,
+    "comments": [
+      {
+        "by": "AGENT_MANTIS",
+        "time": "2026-11-26T14:59",
+        "text": "[自動分派] 此 ticket 由自動分派程式初步判斷屬於「AI Enhance」（Jira PHDA-629：AI Enhance: Support 4 Different Scenarios & layout redefined；PHDA-630：AI Enhance: Feature room UI Refinement），故先指派給 Jane Lai。若判斷有誤，請直接改派給正確的負責人，謝謝。"
+      }
+    ]
+  },
+  {
+    "bug": "PHA262026P0174",
+    "status": "TRCreated",
+    "creator": "WILLY_WU",
+    "resolvedIn": [
+      "20.19.7.v202612171817"
+    ],
+    "resolve": {
+      "RootCause": "Issue in previous build",
+      "Solution": "Skip error result in Artwork",
+      "Function": "Related feature: AI Enhance + Artwork",
+      "Changeset": "https://github.com/CyberLink-Team/photodirector-android-app/pull/2231/changes/120463c4965a3a0b7d83f70dff7b1249d81c642f"
+    },
+    "resolveCount": 1,
+    "comments": [
+      {
+        "by": "AGENT_MANTIS",
+        "time": "2026-11-26T15:30",
+        "text": "[自動分派] 此 ticket 由自動分派程式初步判斷屬於「AI Enhance／My AI Artwork」（Jira PHDA-629：AI Enhance: Support 4 Different Scenarios & layout redefined；另參考 PHDA-658 My Artwork GAI 結果），症狀為 AI Enhance 失敗的圖片出現在 My AI Artwork，故先指派給 Jane Lai。若判斷有誤，請直接改派給正確的負責人，謝謝。"
+      }
+    ]
+  },
+  {
+    "bug": "PHA262026P0188",
+    "status": "TRCreated",
+    "creator": "WILLY_WU",
+    "resolvedIn": [
+      "20.20.0.v202612161943"
+    ],
+    "resolve": {
+      "RootCause": "Issue reported by PM",
+      "Solution": "Confirmed by PM: adjust settings icon per guideline",
+      "Function": "Guideline: https://www.figma.com/design/t4n0Yo9tG5WFXIi4ThrX8e/20240904_launcher?node-id=6481-10097&t=1TA5bbqeH5piRRGx-4",
+      "Changeset": "https://github.com/CyberLink-Team/photodirector-android-app/pull/2361"
+    },
+    "resolveCount": 1,
+    "comments": [
+      {
+        "by": "AGENT_MANTIS",
+        "time": "2026-12-04T11:13",
+        "text": "[自動分派] 此 ticket 由自動分派程式初步判斷屬於「Launcher」（Jira PHDA-635：Launcher Design Refinement），故先指派給 Jane Lai。判斷依據：標題功能為 Launcher，且問題為 IAP 皇冠 icon 顏色與設計 spec 不一致，與該 story 的設計調整範圍相近。若判斷有誤，請直接改派給正確的負責人，謝謝。"
+      },
+      {
+        "by": "JANE_LAI",
+        "time": "2026-12-04T14:50",
+        "text": "[Note]\nAdjust settings & IAP button style per this guideline: https://www.figma.com/design/t4n0Yo9tG5WFXIi4ThrX8e/20240904_launcher?node-id=6481-10097&t=mGHwxkGMUnktaJNP-4"
+      }
+    ]
+  },
+  {
+    "bug": "PHA26V202P0002",
+    "status": "TRCreated",
+    "creator": "WILLY_WU",
+    "resolvedIn": [
+      "20.19.5.v202612081056",
+      "20.19.7.v202612171817"
+    ],
+    "resolve": {
+      "RootCause": "- Leaving the Beautify room restored the extra data saved on entry over the new result, so the AI-generated flag set by AI Glow Up was lost and the saved photo was not signed with C2PA\n- AI Enhance (Advanced) never set the AI-generated flag when it saved its result to the Edit Room",
+      "Solution": "- Add ImageExtraData.copyFaceInfo and use it when leaving Beautify and when updating session face data, so only face data is overwritten; add instrumented tests\n- Set needAigcWatermark for Advanced results in AI Enhance and Batch Edit; Standard and fallback results keep the previous value",
+      "Function": "only affect \"ai group up room\" and  \"ai enhance room\"",
+      "Changeset": "http://github.com/CyberLink-Team/photodirector-android-app/commit/785b3df0476f6cc2767caea06eafad3d06897c36\n785b3df0476f6cc2767caea06eafad3d06897c36"
+    },
+    "resolveCount": 2,
+    "comments": []
+  },
+  {
+    "bug": "PHA26V202P0005",
+    "status": "TRCreated",
+    "creator": "WILLY_WU",
+    "resolvedIn": [
+      "20.19.5.v202612081056",
+      "20.19.7.v202612171817"
+    ],
+    "resolve": {
+      "RootCause": "- Leaving the Beautify room restored the extra data saved on entry over the new result, so the AI-generated flag set by AI Glow Up was lost and the saved photo was not signed with C2PA\n- AI Enhance (Advanced) never set the AI-generated flag when it saved its result to the Edit Room",
+      "Solution": "- Add ImageExtraData.copyFaceInfo and use it when leaving Beautify and when updating session face data, so only face data is overwritten; add instrumented tests\n- Set needAigcWatermark for Advanced results in AI Enhance and Batch Edit; Standard and fallback results keep the previous value",
+      "Function": "only affect \"ai group up room\" and  \"ai enhance room\"",
+      "Changeset": "http://github.com/CyberLink-Team/photodirector-android-app/commit/785b3df0476f6cc2767caea06eafad3d06897c36\n785b3df0476f6cc2767caea06eafad3d06897c36"
+    },
+    "resolveCount": 2,
+    "comments": []
+  }
+]
