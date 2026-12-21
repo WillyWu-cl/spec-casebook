@@ -46,6 +46,8 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   differs, see its profile).
 - **Spec Link URL on its own line (2026-11-11).** `Spec Link: <source>, <board> board (…) -`, then the URL alone on
   the next line (overlay rule 2).
+- **Due date = the TR's due date (user, 2026-12-21).** Every eBug filed on a TR gets that TR's own Due date
+  (`ecl_query.py tr <TR>` › Due) as `--due-date`, never a date picked by the agent (`ebug-tr-filer/references/api-filing.md`).
 - **TR box = the build's TR (2026-12-07).** The review page's TRCode box starts with the TR whose build the cards were
   run on (`review.json` › `tr`, else the drafts' Source line), never blank or an earlier batch's TR (`ebugs.md` step 4).
 - **eBug review page by script (2026-11-19).** Built right after the drafts by `node scripts/ebug-review.ts <batch

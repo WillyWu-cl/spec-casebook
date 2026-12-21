@@ -54,7 +54,7 @@ them all):
 
 | Before | Read |
 |---|---|
-| Drafting, reviewing, deduping or filing an eBug, and any eBug step of a run wrap-up | `preferences/ebugs.md` (15 rules) |
+| Drafting, reviewing, deduping or filing an eBug, and any eBug step of a run wrap-up | `preferences/ebugs.md` (16 rules) |
 | Reading a spec, writing or changing a table or its drafts, MUI rows, and taking in domain knowledge | `preferences/analysis.md` (21 rules) |
 | Any Figma read, the control and arrow inventory, and the design check | `preferences/figma.md` (19 rules) |
 | Planning or running any segment on a phone, a recheck, or a phase wrap-up | `preferences/runs.md` (30 rules) |

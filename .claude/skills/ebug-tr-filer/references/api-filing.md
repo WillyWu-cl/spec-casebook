@@ -92,6 +92,8 @@ Two things to hold onto:
 
 `ProductID` / `ProductName` / `ProductCode` / `TemplateID` / `TemplateName` are copied from `preflight`'s line for
 the TR's template (the numbers above are made up).
+`DueDate` is the TR's own Due date (`ecl_query.py tr <TR>` prints it), never one the agent picks (user, 2026-12-21). A wrong one is fixed on each ticket's IF3 page (the Creator's 「Edit Due Date」 button
+below the attachments → date box → Save), then read back from `TSR.EbugSearch` › `DueDate`; the API has no edit call.
 
 Returns **200** (not 204) with `FormCode` — the new BugCode — and `Href`. Record `FormCode`.
 
