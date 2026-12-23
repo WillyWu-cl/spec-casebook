@@ -311,21 +311,130 @@ h3 { margin: 0; font-size: var(--fs-lg); font-weight: 700; letter-spacing: -0.03
 .rpi { padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); min-width: 0 } .rp > .rpi { margin-top: 8px } .rpi p { margin: 0 } .rpi ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6px } .rpi .rpg { color: var(--muted) } .rpi .rpg b { color: var(--ink); font-weight: 600 }
 .vcard .rpl { margin: 2px 0 0; max-width: none } .rpt { margin-top: 8px; font-size: var(--fs-sm) } .rpt td.sd { white-space: normal; min-width: 280px } .rpt tbody th { font-weight: 500 }
 @media (max-width: 760px) { .rpb { grid-template-columns: minmax(0, 1fr) } }
-.rlt td.x { color: var(--fail); font-weight: 600 } .rlt tr.nx > * { color: var(--muted) } .rlt .sh { min-width: 116px } .rlt .sh .shb { width: 56px }
+/* Released versions: one common count scale in the comparison, then a single release's breakdown. */
+.rel { --rel-risk: var(--fail); --rel-fixed: var(--accent-ink); --rel-on: color-mix(in srgb, var(--accent) 9%, var(--panel)); --rel-muted: color-mix(in srgb, var(--muted) 88%, var(--ink)) }
+.rel :is(.meta, .fx, .kpi .kl, .kb .ks) { color: var(--rel-muted) }
+.rel .sec .meta { font-size: var(--fs-sm) }
+.rel-next { margin-left: auto; font-size: var(--fs-sm); color: var(--rel-muted) }
+.rel-next b { color: var(--ink) }
+.rlt { width: 100%; border-spacing: 0; table-layout: fixed; font-variant-numeric: tabular-nums }
+.rlt th, .rlt td { border-bottom: 1px solid var(--line); text-align: right; padding: 4px 12px; line-height: 1.35 }
+.rlt thead th { padding-block: 12px; font-weight: 600; font-size: var(--fs-xs); color: var(--rel-muted) }
+.rlt .rv-version { text-align: left; width: 16%; padding-left: 20px }
+.rlt .rv-light, .rlt .rv-total { width: 11%; text-align: center }
+.rlt .rv-bar { text-align: left }
+.rlt .rv-open { width: 10% } .rlt .rv-dre { width: 9% } .rlt .rv-crash { width: 12% } .rlt .rv-cs { width: 9%; padding-right: 20px }
+.rlt .rv-cs a { display: inline-flex; min-height: 32px; min-width: 32px; justify-content: flex-end; align-items: center }
+.rlt tbody tr:hover { background: var(--hover) }
+/* Compare releases and one tab per version (2026-12-23): the strip stays above both views, so a version is one click away */
+.rel-tabs { position: relative; display: flex; gap: 0 4px; overflow-x: auto; margin-bottom: 12px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums }
+.rel-tabs button { flex: none; min-height: 40px; padding: 8px 12px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--rel-muted); font-size: var(--fs-sm); font-weight: 550; white-space: nowrap; outline-offset: -2px }
+.rel-tabs button:hover { color: var(--ink) }
+.rel-tabs button[aria-current] { color: var(--accent-ink); border-color: var(--accent) }
+.rv-pick { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 10px; min-height: 34px; padding: 0; border: 0; background: none; text-align: left; font-weight: 600; font-variant-numeric: tabular-nums }
+.rv-pick small { font-size: var(--fs-xs); font-weight: 400; color: var(--rel-muted); white-space: nowrap }
+.rv-pick .rv-id { color: var(--accent-ink); text-underline-offset: 3px }
+.rv-pick:hover .rv-id { text-decoration: underline }
+.rv-pick .rv-phone { display: none }
+.rel-risk { color: var(--fail); font-weight: 650 }
+.rel-parts { display: grid; grid-template-columns: minmax(2ch, max-content) 1fr; text-align: right; align-items: center; gap: 12px }
+.rel-bar { height: 10px; display: flex; min-width: 0; border-radius: var(--r-sm); overflow: hidden }
+.rel-bar i { flex: none }
+.rel-unfixed { background: var(--rel-risk) } .rel-fixed { background: var(--rel-fixed) }
+.rel-unknown { background: repeating-linear-gradient(125deg, var(--muted) 0 2px, var(--track) 2px 4px) }
+.rel-key { --cb-gap: 6px 16px; color: var(--rel-muted); font-size: var(--fs-xs) }
+.rel-key span { display: inline-flex; gap: 6px; align-items: center } .rel-key i { flex: none; width: 12px; height: 10px; border-radius: var(--r-sm) }
+.rel-foot { padding: 12px 20px; justify-content: space-between; --cb-gap: 8px 16px }
+.rel-panel { font-variant-numeric: tabular-nums }
+.rel-panel h3, .rel-panel h4 { margin: 0; font-weight: 600 }
+.rel-panel h3 { font-size: var(--fs-lg); letter-spacing: -.02em }
+.rel-panel h4 { font-size: var(--fs-md) }
+.rel-panel .meta { font-size: var(--fs-sm) }
+.rel-panel .fx { margin-block: 6px 0; max-width: none; overflow-wrap: anywhere }
+.rel-info { padding: 0 20px 16px; min-width: 0 }
+.rel-head { justify-content: space-between; border-bottom: 1px solid var(--line); --cb-gap: 0 12px }
+.rel-head .rel-name { padding: 10px 0 }
+.rel-options { display: flex; flex-wrap: wrap; gap: 0 16px; align-self: stretch }
+.rel-options button { background: none; border: 0; padding: 8px 0; min-height: 40px; color: var(--rel-muted); font-size: var(--fs-sm); font-weight: 550; border-bottom: 2px solid transparent }
+.rel-options button:hover { color: var(--ink) }
+.rel-options button[aria-pressed="true"] { color: var(--accent-ink); border-color: var(--accent) }
+.rel-body { padding-top: 12px }
+.rel-body .kbl { margin: 0; border: 0 }
+.rel-body .kb { padding: 8px 0; font-size: var(--fs-sm) }
+.rel-body .kb .t { font-weight: 600; overflow-wrap: anywhere }
+.rel-body .ks { font-size: var(--fs-xs) }
+.rel-body .rel-links { margin-top: 12px; font-size: var(--fs-sm); color: var(--accent-ink) }
+.rel-duo, .rel-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px }
+.rel-duo > :nth-child(2) { border-left: 1px solid var(--line); padding-left: 24px }
+.rel-duo .rel-fixes { margin-top: 12px }
+.rel-facts { margin: 0; gap: 0 24px; font-size: var(--fs-sm) }
+.rel-facts > div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line) }
+.rel-facts dt { color: var(--rel-muted) } .rel-facts dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere }
+.rel-fixes .rel-facts > div { border: 0; padding: 4px 0 0 }
+.rel-brief .rel-info { padding: 20px 24px; align-self: start }
+.rel-brief .rel-header { justify-content: space-between }
+.rel-stats { margin: 16px 0 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+.rel-stats .kpi { min-width: 0; gap: 4px }
+.rel-stats .kpi + .kpi { border-left: 1px solid var(--line); padding-left: 16px }
+.rel-stats .kpi .kv { font-size: var(--fs-2xl) }
+.rel-brief .rel-key { margin-top: 8px }
+.rel-checks { margin: 12px 0 4px; padding: 12px 16px; background: var(--hover); border-radius: var(--r-lg); font-size: var(--fs-sm) }
+.rel-checks ul { margin: 4px 0 0; padding: 0; list-style: none }
+.rel-checks li { margin-top: 4px } .rel-checks b { font-weight: 600; margin-right: 6px }
+.rel-ok { color: var(--accent-ink) } .rel-wait { color: var(--amber) }
+.rel-rest > .resc:first-of-type { margin-top: 12px }
+@media (max-width: 1060px) {
+  .rlt th, .rlt td { padding-inline: 6px }
+  .rlt .rv-version { width: 13%; padding-left: 12px } .rlt .rv-cs { padding-right: 12px }
+  .rlt .rv-light { width: 13% }
+  .rlt .rv-pick { flex-direction: column; justify-content: center; align-items: flex-start; gap: 0 }
+  .rel-brief .rel-info { padding: 16px }
+  .rel-brief .rel-duo { grid-template-columns: minmax(0, 1fr) }
+  .rel-brief .rel-duo > :nth-child(2) { padding: 0; border: 0 }
+  .rel-stats .kpi .kv { font-size: var(--fs-xl) }
+}
+@media (max-width: 760px) {
+  .rlt .rv-crash { display: none }
+  .rlt .rv-light { width: 15% } .rlt .rv-dre, .rlt .rv-cs { width: 11% } .rlt .rv-total { width: 12% }
+  .rel-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .rel-stats .kpi:nth-child(3) { border: 0; padding-left: 0 }
+  .rel-duo, .rel-brief .rel-metrics { grid-template-columns: minmax(0, 1fr) }
+  .rel-duo > :nth-child(2) { border: 0; padding: 0 }
+  .rel-info, .rel-brief .rel-info { padding-inline: 12px }
+  .rel-foot { padding: 10px 12px }
+}
+@media (max-width: 600px) {
+  .rlt .rv-light, .rlt .rv-cs, .rlt .rv-dre, .rlt .rv-date, .rlt .rv-wide { display: none }
+  .rlt th, .rlt td { padding: 4px 2px; font-size: var(--fs-sm) }
+  .rlt .rv-version { width: 23%; padding-left: 8px } .rlt .rv-total { width: 22% } .rlt .rv-open { width: 21%; padding-right: 8px }
+  .rlt .rv-pick { min-height: 38px; font-size: var(--fs-sm) }
+  .rv-pick .rv-phone { display: inline-flex; height: auto; background: none; padding: 2px 0 }
+  .rel-parts { gap: 6px }
+  .rel-metrics { grid-template-columns: minmax(0, 1fr) }
+  .rel-options { gap: 0 10px; justify-content: space-between; width: 100% }
+  .rel-options button { font-size: var(--fs-xs) }
+  .rel-head .rel-name { padding-bottom: 0 }
+  .rel-panel .kb { gap: 4px }
+  .rel-checks { padding: 10px }
+  .rel-facts { column-gap: 12px }
+  .rel-next { margin-left: 0 }
+}
+@media (pointer: coarse) { .rel .rv-pick, .rel-tabs button, .rel-options button, .rel .ghost, .rlt .rv-cs a { min-height: var(--tap) } }
 .lcs > .lc:only-child { max-width: 640px } .resc { margin-top: 24px } .resc h3 { margin: 0 0 4px; font-size: var(--fs-md); font-weight: 600 }
 /* an escaped bug: its title, one muted line, then the four menus under it, wrapping; the source and the fix as tags at the right */
-.ebox { padding: 4px 0 16px } .ebox .esum { margin: 8px 0 12px } .ebox .kb .t { font-weight: 600; overflow-wrap: anywhere } .ebox .kb.off .t, .ebox .kb.off .ks { color: var(--muted); font-weight: 400 }
+.ebox { padding: 4px 0 16px } .ebox .esum { margin: 8px 0 12px } .ever { margin-top: 20px } .ever h4 { margin: 0; font-size: var(--fs-md); font-weight: 600 } .ever .esum, .ever .esay { margin: 4px 0 0; max-width: 76ch; text-wrap: pretty } .ever .esum { color: var(--muted); font-size: var(--fs-sm) } .eby { margin-top: 12px; width: 220px } .ebox .kb .t { font-weight: 600; overflow-wrap: anywhere } .ebox .kb.off .t, .ebox .kb.off .ks { color: var(--muted); font-weight: 400 }
 .ebd { display: flex; flex: none; flex-wrap: wrap; justify-content: flex-end; gap: 4px; max-width: 240px } .mono { font-family: var(--mono, ui-monospace, monospace) }
 .ef, .eadd { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; margin-top: 4px } .eadd { margin-top: 16px }
 .el { display: grid; gap: 2px; min-width: 0; color: var(--muted); font-size: var(--fs-xs) }
-.esel, .eadd input { height: 32px; max-width: 100%; border: 1px solid var(--line); border-radius: var(--r-lg); background-color: var(--panel); color: var(--ink); font-size: var(--fs-sm) }
+.esel, .eadd input, .eby input { height: 32px; max-width: 100%; border: 1px solid var(--line); border-radius: var(--r-lg); background-color: var(--panel); color: var(--ink); font-size: var(--fs-sm) }
 .esel { appearance: none; -webkit-appearance: none; width: 220px; padding: 0 28px 0 8px; text-overflow: ellipsis; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; cursor: pointer }
-.esel:hover:not(:disabled), .eadd input:hover { border-color: var(--muted) } .esel:disabled { opacity: 0.55; cursor: default } .eadd input { width: 200px; padding: 0 8px } .ef .ghost, .eadd .ghost { height: 32px }
-@media (pointer: coarse) { .esel, .eadd input, .ef .ghost, .eadd .ghost { min-height: 44px } }
-@media (max-width: 600px) { .esel, .eadd input { width: 100%; font-size: max(16px, 1em) } .el { flex: 1 1 100% } .ebd { justify-content: flex-start; max-width: none; order: -1 } }
+.esel:hover:not(:disabled), .eadd input:hover, .eby input:hover { border-color: var(--muted) } .esel:disabled { opacity: 0.55; cursor: default } .eadd input, .eby input { width: 200px; padding: 0 8px } .ef .ghost, .eadd .ghost { height: 32px }
+@media (pointer: coarse) { .esel, .eadd input, .eby input, .ef .ghost, .eadd .ghost { min-height: 44px } }
+@media (max-width: 600px) { .esel, .eadd input, .eby input { width: 100%; font-size: max(16px, 1em) } .el { flex: 1 1 100% } .ebd { justify-content: flex-start; max-width: none; order: -1 } }
 .vcard .st .cb-scroll { max-width: none } .vcard .kbd { max-width: none; margin-top: 20px } .vcard .kbd > .cb-facets { margin-top: 12px }
 .cb-chip i.f { background: var(--fail) } .cb-chip i.b { background: var(--amber) }
 .vcard .bar { margin-top: 16px } .vcard .bar + .fx { margin-top: 12px }
+.crk { flex: none; min-width: 2ch; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right } .kb .cdesc { max-width: 76ch; text-wrap: pretty } .resc .kb .t { font-weight: 600; overflow-wrap: anywhere } .resc .sg .cb-facets { margin-bottom: 4px }
 .kbl { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line) }
 .kb { display: flex; align-items: flex-start; gap: 8px 16px; padding: 12px 0; border-bottom: 1px solid var(--line) } .kb:last-child { border-bottom: 0; padding-bottom: 0 }
 .kb .kt { flex: 1 1 auto; min-width: 0; display: grid; gap: 4px } .kb .kt > a { justify-self: start; font-weight: 600; overflow-wrap: anywhere }
@@ -365,7 +474,10 @@ footer { color: var(--muted); font-size: var(--fs-sm); margin-top: 24px }
 <div id="toast" role="status" hidden></div>
 <script>
 /*__SHARED_JS__*/
+/*__LIVE_JS__*/
 let D = __DATA__;
+// live updates (user, 2026-12-18): the version of the list this page shows and the stamps of the moment it was built
+const LIVE0 = __LIVE__; let D_V = LIVE0.v;
 let L = 'en'; try { if (localStorage.getItem('spec-agent-v2-lang') === 'zh') L = 'zh'; } catch (e) {}
 const $ = id => document.getElementById(id), tx = (en, zh) => L === 'zh' ? zh : en;
 const PAGES = [['cases', 'Cases', '案例'], ['progress', 'Progress', '進度'], ['results', 'Results', '結果'], ['coverage', 'Coverage', '覆蓋率'], ['design', 'Design', '設計比對']];
@@ -390,7 +502,9 @@ const verKey = v => v.split('.').map(n => n.padStart(6, '0')).join('.');
 // Regression (AT) (user, 2026-11-27): the latest Jenkins build's tests, its [AT Found] eBugs, and its report last; no PM column.
 // The eBugs cell is this run's of every one still open (user, 2026-12-02; was open / filed): filed since the latest build
 // started / all [AT Found] tickets of the table (or suite) still open in eCL.
-const AT_COLS = () => [['tests', tx('Tests', '測試數')], ['pass', tx('Pass', '通過')], ['fail', tx('Fail', '失敗')], ['blocked', tx('Blocked', '受阻')], ['skip', tx('Skipped', '略過')],
+// Regression (AT) says Broken where the agentic tabs say Blocked (user, 2026-12-23): it is Allure's own word for a test
+// that stopped on an error before its check; the data keeps the key `blocked`.
+const AT_COLS = () => [['tests', tx('Tests', '測試數')], ['pass', tx('Pass', '通過')], ['fail', tx('Fail', '失敗')], ['blocked', tx('Broken', '中斷')], ['skip', tx('Skipped', '略過')],
   ['bugs', tx('[AT Found] eBugs<br>this\u00a0run\u00a0/\u00a0open', '[AT Found] eBug<br>本次\u00a0/\u00a0未結')], ['report', tx('Report', '報告')]];
 const COLS = () => VIEW.tab === 'at' ? AT_COLS() : [['cases', tx('Cases', '案例')], ['pass', tx('Pass', '通過')], ['fail', tx('Fail', '失敗')], ['blocked', tx('Blocked', '受阻')],
   ['bugs', tx('eBugs<br>open\u00a0/\u00a0filed', 'eBug<br>未結\u00a0/\u00a0已開')], ['mui', tx('MUI bugs<br>open\u00a0/\u00a0filed', 'MUI bug<br>未結\u00a0/\u00a0已開')], ['design', tx('Design bugs<br>open\u00a0/\u00a0filed', '設計 bug<br>未結\u00a0/\u00a0已開')], ['qs', tx('PM<br>questions', 'PM<br>待答問題')], ['at', 'AT']];
@@ -457,7 +571,7 @@ function launchBand(x) {
   const r = x.result, a = r?.launch_all; if (!a || r.note || !a.total) return '';
   const conv = r.excluded ?? [], nConv = conv.reduce((n, e) => n + e.total, 0), total = a.total;
   const w = n => `${Math.max(0, n ?? 0) / total * 100}%`, pct = Math.round((a.pass ?? 0) / total * 100);
-  const label = tx(`${num(a.pass)} passed, ${num(a.fail)} failed, ${num(a.blocked ?? 0)} blocked, ${num(a.skip ?? 0)} skipped of ${num(total)} tests (${pct}% passed)`, `${num(total)} 個測試：${num(a.pass)} 通過、${num(a.fail)} 失敗、${num(a.blocked ?? 0)} 受阻、${num(a.skip ?? 0)} 略過（通過 ${pct}%）`);
+  const label = tx(`${num(a.pass)} passed, ${num(a.fail)} failed, ${num(a.blocked ?? 0)} broken, ${num(a.skip ?? 0)} skipped of ${num(total)} tests (${pct}% passed)`, `${num(total)} 個測試：${num(a.pass)} 通過、${num(a.fail)} 失敗、${num(a.blocked ?? 0)} 中斷、${num(a.skip ?? 0)} 略過（通過 ${pct}%）`);
   const when = cbWhen(r.when).slice(0, 5);
   const facts = [cbEsc(x.job.split('/').filter(Boolean).at(-1) ?? x.name),
     `<a class="cb-link" href="${cbEsc(r.build_url)}" target="_blank" rel="noopener">Jenkins #${r.build}${r.status && r.status !== 'SUCCESS' ? ` · ${cbEsc(r.status.toLowerCase())}` : ''}</a>`,
@@ -467,7 +581,7 @@ function launchBand(x) {
   const share = conv.length ? metaLine('', [`<span title="${cbEsc(tx('Counted on their tables\' lines under their versions:\n', '計入各版本下各自表格的列：\n') + conv.map(e => `tests/${e.folder} → ${e.title} (${e.total})`).join('\n'))}">${tx(`${num(nConv)} in ${conv.length} converted ${conv.length === 1 ? 'table' : 'tables'}`, `${conv.length} 個已轉換表格 ${num(nConv)} 個`)}</span>`, tx(`${num(r.total)} legacy tests`, `舊有測試 ${num(r.total)} 個`)], 'p', 'meta lb-share') : '';
   return `<section class="launch-band" aria-label="${cbEsc(tx('Whole launch', '整個 launch'))}"><div class="lb-head"><h2>${tx('Whole launch', '整個 launch')}${r.launch?.name ?? x.part ? ` · ${cbEsc(r.launch?.name ?? x.part)}` : ''}</h2>${metaLine('', facts, 'span', 'meta')}</div>`
     + `<div class="lb-bar" role="img" aria-label="${cbEsc(label)}" title="${cbEsc(label)}"><i class="p" style="width:${w(a.pass)}"></i><i class="f" style="width:${w(a.fail)}"></i><i class="b" style="width:${w(a.blocked)}"></i><i class="s" style="width:${w(a.skip)}"></i></div>`
-    + `<div class="lb-figs">${chip('', 'Tests', '測試', total)}${chip('p', 'Pass', '通過', a.pass)}${chip('f', 'Fail', '失敗', a.fail)}${chip('b', 'Blocked', '受阻', a.blocked)}${chip('s', 'Skipped', '略過', a.skip)}<span class="meta">${tx(`${pct}% passed`, `通過 ${pct}%`)}</span></div>${share}</section>`;
+    + `<div class="lb-figs">${chip('', 'Tests', '測試', total)}${chip('p', 'Pass', '通過', a.pass)}${chip('f', 'Fail', '失敗', a.fail)}${chip('b', 'Broken', '中斷', a.blocked)}${chip('s', 'Skipped', '略過', a.skip)}<span class="meta">${tx(`${pct}% passed`, `通過 ${pct}%`)}</span></div>${share}</section>`;
 }
 function suiteRow(x) {
   const r = x.result, when = r ? cbWhen(r.when).slice(0, 5) : '';
@@ -529,14 +643,14 @@ const atKey = (list, suites = []) => JSON.stringify({ tables: list.map(x => [x.f
 function resultBar(r, total, en, zh) {
   if (!r || !total) return '';
   const w = n => `${Math.max(0, n) / total * 100}%`, rest = total - (r.pass ?? 0) - (r.fail ?? 0) - (r.blocked ?? 0);
-  const label = tx(`${r.pass ?? 0} pass, ${r.fail ?? 0} fail, ${r.blocked ?? 0} blocked, ${rest} ${en} of ${total}`, `${total} 個中：${r.pass ?? 0} 通過、${r.fail ?? 0} 失敗、${r.blocked ?? 0} 受阻、${rest} ${zh}`);
+  const label = tx(`${r.pass ?? 0} pass, ${r.fail ?? 0} fail, ${r.blocked ?? 0} ${en === 'skipped' ? 'broken' : 'blocked'}, ${rest} ${en} of ${total}`, `${total} 個中：${r.pass ?? 0} 通過、${r.fail ?? 0} 失敗、${r.blocked ?? 0} ${en === 'skipped' ? '中斷' : '受阻'}、${rest} ${zh}`);
   return `<span class="rbar" role="img" aria-label="${cbEsc(label)}" title="${cbEsc(label)}"><i class="p" style="width:${w(r.pass ?? 0)}"></i><i class="f" style="width:${w(r.fail ?? 0)}"></i><i class="b" style="width:${w(r.blocked ?? 0)}"></i>${en === 'skipped' ? `<i class="s" style="width:${w(rest)}"></i>` : ''}</span>`;
 }
 // A gauge in the result colours (user, 2026-12-07): pass, fail, blocked and skipped as shares of the tests, the colours
 // of the table's columns; the figure beside it stays 「passed / tests」.
 function stackGauge(r, title) {
   const total = r.total, w = n => `${Math.max(0, n ?? 0) / total * 100}%`, pct = Math.round(r.pass / total * 100);
-  const label = tx(`${num(r.pass)} passed, ${num(r.fail)} failed, ${num(r.blocked ?? 0)} blocked, ${num(r.skip ?? 0)} skipped of ${num(total)} tests (${pct}% passed)`, `${num(total)} 個測試：${num(r.pass)} 通過、${num(r.fail)} 失敗、${num(r.blocked ?? 0)} 受阻、${num(r.skip ?? 0)} 略過（通過 ${pct}%）`) + (title ? `\n${title}` : '');
+  const label = tx(`${num(r.pass)} passed, ${num(r.fail)} failed, ${num(r.blocked ?? 0)} broken, ${num(r.skip ?? 0)} skipped of ${num(total)} tests (${pct}% passed)`, `${num(total)} 個測試：${num(r.pass)} 通過、${num(r.fail)} 失敗、${num(r.blocked ?? 0)} 中斷、${num(r.skip ?? 0)} 略過（通過 ${pct}%）`) + (title ? `\n${title}` : '');
   return `<span class="right" title="${cbEsc(label)}"><span class="gauge stack" role="img" aria-label="${cbEsc(label)}"><i class="p" style="width:${w(r.pass)}"></i><i class="f" style="width:${w(r.fail)}"></i><i class="b" style="width:${w(r.blocked)}"></i><i class="s" style="width:${w(r.skip)}"></i></span><span class="mono"><b>${num(r.pass)}</b>/${num(total)}</span><span class="meta">${tx('tests passed', '測試通過')}</span></span>`;
 }
 // what Pass, Fail and Blocked show for a table: the run going now, else each case's newest result from any run
@@ -614,10 +728,10 @@ const groupHtml = (g, s) => { const { key, title, list, gm, gauge, stage, folded
   // column): .tbl takes role table and its lines rows, cells and headers (tableRoles); a folded version keeps a header
   // row that only screen readers see, so its one line is still read with its column names
   const tbl = rows => `<div class="tbl" aria-label="${cbEsc(title)}">${rows}</div>`, hdRow = cls => `<div class="feat hd${cls}"><div class="name">${tx('Feature', '功能')}</div>${headLine()}</div>`;
-  if (folded) return `<section class="folded">${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow(' vh')}${suites.length ? suites.map(x => suiteRow(x)).join('') : ''}${list.length ? total(nFeat(list.length)) : suites.length ? '' : `<div class="feat empty"><div class="name">${held.length ? metaLine('', held) : `<small>${tx('Nothing listed', '沒有項目')}</small>`}</div></div>`}`)}</div></section>`;
-  const rows = list.map(({ f, p }) => { const root = `/${f.id}/${p.platform}`; return `<div class="feat"><div class="name"><a href="${AT && p.conversion ? atHref(f, p) : featHref(root, s)}" title="${cbEsc(f.id)}">${cbEsc(f.title)}</a>${AT ? atSubLine(f, p) : subLine(f, p)}${AT ? resultBar(p.at_result, p.at_result?.total, 'skipped', '略過') : resultBar(shown(p), p.version ? p.cases : 0, 'not run', '尚未執行')}</div>${AT ? atLine(f, p) : tableLine(f, p, s)}</div>`; }).join('');
+  if (folded) return `<section class="folded" id="s-${cbEsc(key)}">${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow(' vh')}${suites.length ? suites.map(x => suiteRow(x)).join('') : ''}${list.length ? total(nFeat(list.length)) : suites.length ? '' : `<div class="feat empty"><div class="name">${held.length ? metaLine('', held) : `<small>${tx('Nothing listed', '沒有項目')}</small>`}</div></div>`}`)}</div></section>`;
+  const rows = list.map(({ f, p }) => { const root = `/${f.id}/${p.platform}`; return `<div class="feat" id="r-${cbEsc(f.id)}-${p.platform}"><div class="name"><a href="${AT && p.conversion ? atHref(f, p) : featHref(root, s)}" title="${cbEsc(f.id)}">${cbEsc(f.title)}</a>${AT ? atSubLine(f, p) : subLine(f, p)}${AT ? resultBar(p.at_result, p.at_result?.total, 'skipped', '略過') : resultBar(shown(p), p.version ? p.cases : 0, 'not run', '尚未執行')}</div>${AT ? atLine(f, p) : tableLine(f, p, s)}</div>`; }).join('');
   const none = !list.length && !g.items.length && !suites.length ? `<div class="feat empty"><div class="name"><small>${tx('No feature table for this version yet.', '此版本還沒有功能表格。')}</small></div></div>` : '';
-  return `<section>${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow('')}${suites.map(x => suiteRow(x)).join('')}${rows}${items.map(itemLine).join('')}${skipped.map(itemLine).join('')}${none}${list.length > 1 ? total(tx('Total', '合計')) : ''}`)}${AT ? atRefreshHtml(list, suites) : refreshHtml(list)}</div></section>`; };
+  return `<section id="s-${cbEsc(key)}">${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow('')}${suites.map(x => suiteRow(x)).join('')}${rows}${items.map(itemLine).join('')}${skipped.map(itemLine).join('')}${none}${list.length > 1 ? total(tx('Total', '合計')) : ''}`)}${AT ? atRefreshHtml(list, suites) : refreshHtml(list)}</div></section>`; };
 function tableRoles(root) {
   for (const t of root.querySelectorAll('.tbl')) { t.setAttribute('role', 'table');
     for (const r of t.querySelectorAll(':scope > .feat')) { const hd = r.classList.contains('hd'); r.setAttribute('role', 'row');
@@ -642,11 +756,29 @@ const LIVE = {}, LIVE_BUSY = {}; let LIVE_KEY = '';
 const KB = { week: '' };   // the week whose lists the eBug report shows ('' = the newest)
 const LOPEN = new Set();
 let CR = 'm';   // the period the crash trend shows: w, m, y or all
+// The roadmap's ?ver belongs to To do and Agentic runs. A release selection is per product and platform.
+const REL_VIEWS = new Map();
+function readRelease(u) {
+  return { version: u.get('release') || '', brief: u.get('brief') === '1', all: u.get('releases') === 'all',
+    detail: ['reports', 'unfixed', 'metrics'].includes(u.get('detail')) ? u.get('detail') : '' };
+}
+function releaseState() {
+  const k = `${VIEW.prod}/${VIEW.plat}`;
+  if (!REL_VIEWS.has(k)) REL_VIEWS.set(k, readRelease(new URLSearchParams()));
+  return REL_VIEWS.get(k);
+}
+function writeRelease(u, s) {
+  if (s.version) u.set('release', s.version);
+  if (s.brief) u.set('brief', '1');
+  if (s.all) u.set('releases', 'all');
+  if (s.detail) u.set('detail', s.detail);
+}
 // The view is also in the address (?prod=pdr&plat=android&tab=runs&ver=16.9.0&sort=name&q=…), so a link opens the same
 // view; a link's view wins over what this browser remembers, and is remembered only once the reader changes something.
 const fromUrl = () => { const u = new URLSearchParams(location.search), g = k => u.get(k) ?? '';
   if (g('prod')) VIEW.prod = g('prod'); if (g('plat')) VIEW.plat = g('plat'); if (['next', 'runs', 'at', 'live', 'rel'].includes(g('tab'))) VIEW.tab = g('tab');
   KB.week = g('kweek');
+  if (VIEW.tab === 'rel') REL_VIEWS.set(`${VIEW.prod}/${VIEW.plat}`, readRelease(u));
   CR = ['w', 'm', 'y', 'all'].includes(g('crange')) ? g('crange') : 'm';
   if (u.has('ver')) VIEW.ver = g('ver'); if (SORTS.some(x => x[0] === g('sort'))) SORT = g('sort'); if (g('q')) $('q').value = g('q'); };
 fromUrl();
@@ -655,6 +787,7 @@ const toUrl = () => { const u = new URLSearchParams(), q = $('q').value.trim();
   for (const [k, v] of [['prod', VIEW.prod], ['plat', VIEW.plat], ['tab', VIEW.tab], ['ver', VIEW.ver], ['sort', SORT], ['q', q]]) if (v || k === 'ver') u.set(k, v);
   // the known bugs' own filters, on their tab only
   if (VIEW.tab === 'live') for (const [k, v] of [['kweek', KB.week], ['crange', CR === 'm' ? '' : CR]]) if (v) u.set(k, v);
+  if (VIEW.tab === 'rel') writeRelease(u, releaseState());
   const next = `${location.pathname}?${u}`; if (next !== location.pathname + location.search) history.replaceState(null, '', next); };
 const draftAt = d => (d.match(/^(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)(\d\d)/) ?? []).slice(1).reduce((a, x, i) => a + ['', '-', '-', 'T', ':', ':'][i] + x, '');
 const activity = f => f.platforms.flatMap(p => [p.last?.at, p.approved_at, ...p.drafts.map(draftAt)]).filter(Boolean).map(t => t.slice(0, 19)).sort().at(-1) ?? '';
@@ -771,7 +904,7 @@ function renderNext(prodName, nTables) {
   const agentic = `<section><div class="sec"><h2>${tx('Agentic runs: to do', 'Agent 執行：待辦')}</h2><span class="meta">${vers.length < allVers.length ? tx(`${vers.length} of ${allVers.length} versions under way shown`, `顯示 ${allVers.length} 個進行中版本中的 ${vers.length} 個`) : tx(`${allVers.length} ${allVers.length === 1 ? 'version' : 'versions'} under way`, `${allVers.length} 個版本進行中`)}</span></div>${sum ? `<p class="lede">${tt(sum.agentic.headline)}</p>` : ''}${vers.map(vCard).join('') || `<div class="card vcard"><p class="none" style="margin:0">${tx('No version is under way: no table or draft belongs to a version still before its GM.', '沒有進行中的版本：尚未 GM 的版本都還沒有表格或草稿。')}</p></div>`}</section>`;
   // the AT side: today's figures of the converted tables and the product's suite, then the agent's steps
   const A = F.at, inAt = A.tables.filter(x => x.state === 'in-at'), toConfirm = A.tables.length - inAt.length, sumA = k => A.tables.reduce((n, x) => n + x[k], 0);
-  const resFacts = (r, tests) => [fact(tx('Tests', '測試'), num(tests)), fact(tx('Pass', '通過'), num(r.pass), 'ok'), fact(tx('Fail', '失敗'), num(r.fail), 'x'), r.blocked ? fact(tx('Blocked', '受阻'), num(r.blocked), 'am') : '', fact(tx('Skipped', '略過'), num(r.skip), 'sk')].join('');
+  const resFacts = (r, tests) => [fact(tx('Tests', '測試'), num(tests)), fact(tx('Pass', '通過'), num(r.pass), 'ok'), fact(tx('Fail', '失敗'), num(r.fail), 'x'), r.blocked ? fact(tx('Broken', '中斷'), num(r.blocked), 'am') : '', fact(tx('Skipped', '略過'), num(r.skip), 'sk')].join('');
   const atFacts = [`<span><a class="cb-link" href="?prod=${VIEW.prod}&plat=${VIEW.plat}&tab=at" data-go="at">${tx(`${A.tables.length} converted ${A.tables.length === 1 ? 'table' : 'tables'}`, `${A.tables.length} 個已轉換表格`)}</a></span>`,
     A.tables.length ? resFacts({ pass: sumA('pass'), fail: sumA('fail'), skip: sumA('skip') }, sumA('tests')) : '',
     toConfirm ? fact(tx('Waiting to be confirmed', '待確認'), toConfirm, 'am') : '', fact(tx('Ready to convert', '可轉換'), A.candidates.length),
@@ -1011,53 +1144,282 @@ function knownHtml(X, where, k) {
 // share of S1+S2 and of agent-found bugs, crash-free users over the first 7 and 30 days, and a light from the KPI
 // thresholds; under it each version's escaped bugs with why they were missed, and the open bugs week by week rebuilt
 // from create and close times. From /quality.json (lib/quality.ts), fetched when the tab is opened.
-const QUAL = {}, QUAL_BUSY = {}; let QUAL_KEY = '', QUAL_ALL = false;
+const QUAL = {}, QUAL_BUSY = {}; let QUAL_KEY = '', REL_PANEL_KEY = '';
 const ESC_F = {};   // the chips chosen over each version's escaped bugs: { '16.9.0': { src: 'cs', fix: 'hotfix' } }
 async function loadQual(k) {
   const [product, platform] = k.split('/'); QUAL_BUSY[k] = 1;
   try { const r = await fetch(`/quality.json?prod=${encodeURIComponent(product)}&plat=${encodeURIComponent(platform)}`, { cache: 'no-store' }); const j = await r.json(); if (!r.ok || j.error) throw new Error(j.error ?? r.status); QUAL[k] = { ...j, got: Date.now() }; }
   catch (e) { QUAL[k] = { failed: String(e.message ?? e), got: Date.now() }; }
-  delete QUAL_BUSY[k]; if (VIEW.tab === 'rel') render();
+  delete QUAL_BUSY[k]; if (VIEW.tab === 'rel') redraw();
 }
 const REASONS = () => [['', tx('Not said yet', '尚未標示')], ['case', tx('No case covered it', 'Case 漏掉')], ['agent', tx('A case covered it, the run missed it', 'Agent 沒抓到')], ['scope', tx('Outside what is tested', '範圍外')]];
 // where an escaped bug came from, and where its fix went (user, 2026-12-16)
-const SRC = () => ({ cs: tx('CS', '客服 (CS)'), forum: tx('Forum, reproduced by QA', '論壇（QA 重現）'), qa: tx('QA, after the GM', 'GM 後 QA 發現'), none: tx('Not an escape', '不算外漏') });
+const SRC = () => ({ cs: tx('CS', '客服 (CS)'), forum: tx('Forum, reproduced by QA', '論壇（QA 重現）'), qa: tx('QA, after GM', 'QA（GM 後）'), none: tx('Leave out', '不列入') });
 const FIX = () => ({ hotfix: tx('Fixed by a hotfix', 'Hotfix 修掉'), later: tx('Fixed in a later version', '後續版本解掉'), open: tx('Not fixed yet', '尚未修正'), '': tx('Fix not said', '未標示修正版本') });
-function relHtml(Q, where) {
-  const head = meta => `<section><div class="sec"><h2>${tx('Released versions', '已發布版本')}</h2><span class="meta cb-meta">${meta}</span></div>`;
-  if (!Q.ecl_product) return `${head('')}<div class="card vcard"><p class="cnone">${tx(`${where} has no eCL product name yet (product.json › ${VIEW.plat} › ecl_product), so its eBugs cannot be read.`, `${where} 尚未設定 eCL 產品名稱（product.json › ${VIEW.plat} › ecl_product），無法讀取其 eBug。`)}</p></div></section>`;
-  if (!Q.read?.at) return `${head(`<span>${cbEsc(Q.ecl_product)}</span>`)}<div class="card vcard"><p class="cnone">${Q.read?.error ? tx(`eCL was not read: ${cbEsc(Q.read.error)}`, `未能讀取 eCL：${cbEsc(Q.read.error)}`) : tx('The bugs are not read from eCL yet. The pages server reads them with the Monday 08:00 snapshot.', '尚未從 eCL 讀取問題。頁面伺服器於每週一 08:00 的快照一併讀取。')}</p></div></section>`;
-  const p1 = v => v == null ? dash : `${v.toFixed(1)}%`, p2 = v => v == null ? dash : `${v.toFixed(2)}%`, K = Q.kpi;
-  const LIGHT = { green: ['go', tx('All met', '全部達標')], amber: ['amber', tx('Not all judged yet', '尚未全部可判定')], red: ['fail', tx('Missed', '未達標')], none: ['', tx('Not released', '尚未發布')] };
-  const KPI = { escapes_s12: c => tx(`S1+S2 escaped: ${c.value ?? '–'} (limit ${c.limit})`, `外漏 S1+S2：${c.value ?? '–'}（上限 ${c.limit}）`), crash_vs_previous: c => tx(`Crash-free users, first 7 days: ${c.value == null ? 'no data' : `${c.value.toFixed(2)}%`} against ${c.limit == null ? 'no earlier version to compare' : `${c.limit.toFixed(2)}% before`}`, `前 7 天無當機使用者：${c.value == null ? '無資料' : `${c.value.toFixed(2)}%`}，前版 ${c.limit == null ? '無可比較' : `${c.limit.toFixed(2)}%`}`),
-    dre: c => `DRE: ${c.value == null ? '–' : `${c.value}%`} (≥ ${c.limit}%)`, crash_free: c => tx(`Crash-free users, first 7 days: ${c.value == null ? 'no data' : `${c.value.toFixed(2)}%`} (≥ ${c.limit}%)`, `前 7 天無當機使用者：${c.value == null ? '無資料' : `${c.value.toFixed(2)}%`}（≥ ${c.limit}%）`) };
+// Customer support on 「Released versions」 (user, 2026-12-21): what the support team's weekly report says customers
+// hit after a version went out, and what they raise most whatever the version. From the same /quality.json (its
+// `cs`, lib/cs.ts): readings an agent saved from each week's report (the cs-report skill) and the suggestion sheet.
+// Two blocks: 「CS issues after release」, a folded block per version the report names, the issues the support team
+// raises first; and 「Top customer concerns」, the incidents with no version, then the ranking with its chips (how
+// many, category, source), then the suggestion sheet's requests where the product has one. Counts keep the report's
+// own unit, tickets and store reviews apart; an item the report does not split by platform is said to be combined.
+const CS_F = { top: 10, per: null, cat: null, src: null, sug: 'cumulative' }, CS_OPENED = {};
+const wk = w => /^\d{4}W\d{2}$/.test(w ?? '') ? `WK${w.slice(5)}` : '';
+function csLabels(C) {
+  const UNIT = { tickets: [tx('ticket', '件客服單'), tx('tickets', '件客服單')], cases: [tx('case', '件案件'), tx('cases', '件案件')], inquiries: [tx('inquiry', '件詢問'), tx('inquiries', '件詢問')] };
+  const TREND = { new: ['amber', tx('New', '新出現')], worsening: ['fail', tx('Worsening', '惡化中')], ongoing: ['', tx('Ongoing', '持續中')], improving: ['go', tx('Improving', '改善中')], resolved: ['go', tx('Resolved', '已解決')], awaiting: ['', tx('Awaiting update', '等待更新')] };
+  const sep = tx(', ', '、'), n1 = (n, one, many, zh) => tx(`${num(n)} ${n === 1 ? one : many}`, `${num(n)} ${zh}`);
+  const counts = (c, u) => !c ? [] : [c.cs != null ? `${num(c.cs)} ${UNIT[u][c.cs === 1 ? 0 : 1]}` : '', c.store != null ? n1(c.store, 'store review', 'store reviews', '則商店評論') : '', c.customers != null ? n1(c.customers, 'customer', 'customers', '位客戶') : ''].filter(Boolean);
+  const period = p => `${liveDay(p.from)} → ${liveDay(p.to)}`, platsOf = r => r.scope ? tx(r.scope.en, r.scope.zh) : r.platforms.map(platName).join(' + ');
+  const cap = t => t.charAt(0).toUpperCase() + t.slice(1), together = (rep, own) => own != null ? tx(`${cap(platsOf(rep))} together, ${platName(C.platform)} ${num(own)}`, `${platsOf(rep)} 合計，其中 ${platName(C.platform)} ${num(own)}`) : tx(`${cap(platsOf(rep))} together`, `${platsOf(rep)} 合計`);
+  return { TREND, sep, n1, counts, period, platsOf, cap, together };
+}
+function csHtml(C, known = [], version) {
+  if (!C) return '';
+  const { TREND, sep, n1, counts, period, platsOf, cap, together } = csLabels(C);
+  const CAT = { issue: tx('Product issue', '產品問題'), purchase: tx('Purchase', '購買與訂閱'), howto: tx('How-to', '使用方式'), service: tx('Service', '服務'), suggestion: tx('Suggestion', '功能建議'), other: tx('Other', '其他') };
+  const ebug = e => /^[A-Z]{2,5}\d{6}[A-Z0-9-]+$/.test(e) ? `<a class="cb-link mono" href="https://ecl.cyberlink.com/IF3/ebug/BPM/FormView/${encodeURIComponent(e)}" target="_blank" rel="noopener">${cbEsc(e)}</a>` : `<span class="mono">${cbEsc(e)}</span>`;
+  const raised = `<span class="badge fail" title="${cbEsc(tx('The support team raises it in the report\'s summary, watch or incident part', '客服團隊在報告的摘要、觀察或事件部分提報'))}">${tx('Raised by CS', '客服提報')}</span>`;
+  // 3. an issue tied to several versions is listed in full under the newest; under the others one line points there
+  const pointer = it => `<li class="kb"><div class="kt"><span class="t">${cbEsc(tx(it.title.en, it.title.zh))}</span><span class="ks cb-meta"><span>${tx('Listed in full under', '完整內容列於')} <a class="cb-link" href="#csv-${cbEsc(it.under)}" data-csv="${cbEsc(it.under)}">${cbEsc(it.under)}</a></span>${counts(it.counts, it.unit).map(c => `<span>${cbEsc(c)}</span>`).join('')}</span></div><span class="ebd">${it.level === 'critical' ? raised : ''}</span></li>`;
+  const item = (it, rank) => { if (it.under) return pointer(it);
+    const rep = C.reports.find(r => r.id === it.report), was = counts(it.was, it.unit), T = TREND[it.trend];
+    const facts = [...counts(it.counts, it.unit), it.share != null ? tx(`${it.share}% of the week`, `占當週 ${it.share}%`) : '', was.length ? tx(`week before: ${was.join(sep)}`, `前一週：${was.join(sep)}`) : '',
+      it.combined ? together(rep, it.own) : '',
+      it.first_week !== it.week ? tx(`first reported ${wk(it.first_week)}`, `${wk(it.first_week)} 首次回報`) : '', it.trend === 'awaiting' ? tx(`last reported ${wk(it.week)}`, `最後回報於 ${wk(it.week)}`) : '',
+      rank == null && it.versions.length > 1 ? tx(`also on ${it.versions.join(', ')}`, `涉及版本：${it.versions.join('、')}`) : '', it.relation === 'introduced' ? tx('the report ties it to this release', '報告指出由此版本造成') : it.relation === 'affects' ? tx('an earlier problem, still seen', '既有問題，仍在發生') : '',
+      rank != null ? CAT[it.category] : '', it.corrected ? tx('corrected here', '已在此修正') : ''].filter(Boolean).map(s => `<span>${cbEsc(s)}</span>`).join('');
+    const fix = it.fix ? [it.fix.version ? tx(`Fix in ${it.fix.version}`, `修正版本 ${it.fix.version}`) : '', it.fix.with_users === false ? tx('the fix has not reached users', '修正尚未送達使用者') : it.fix.with_users === true ? tx('the fix has reached users', '修正已送達使用者') : ''].filter(Boolean).join(tx(': ', '：')) : '';
+    const more = [it.cs_status ? `<span>${tx('CS status', '客服狀態')}: ${cbEsc(it.cs_status)}</span>` : '', it.ebugs?.length ? `<span>eBug ${it.ebugs.map(ebug).join(sep)}</span>` : '', fix ? `<span>${cbEsc(fix.charAt(0).toUpperCase() + fix.slice(1))}</span>` : ''].join('');
+    return `<li class="kb">${rank != null ? `<span class="crk" aria-hidden="true">${rank}</span>` : ''}<div class="kt"><span class="t">${cbEsc(tx(it.title.en, it.title.zh))}</span><span class="ks cb-meta">${facts}</span>${it.summary ? `<span class="cdesc">${cbEsc(tx(it.summary.en, it.summary.zh))}</span>` : ''}${more ? `<span class="ks cb-meta">${more}</span>` : ''}${fixMenus(it)}</div>
+      <span class="ebd">${it.level === 'critical' ? raised : ''}${it.fix?.with_users === false ? `<span class="badge amber">${tx('Fix not with users', '修正未送達')}</span>` : ''}${T ? `<span class="badge${T[0] ? ` ${T[0]}` : ''}"${it.trend === 'awaiting' ? ` title="${cbEsc(tx('The newest report no longer mentions it; nothing says it is resolved', '最新報告未再提及；沒有資料指出已解決'))}"` : ''}>${T[1]}</span>` : ''}</span></li>`; };
+  // what a person can correct over the report (this computer only, kept in git): the version an issue belongs to and
+  // its category; the first choice of each menu says what the report says and takes the correction back
+  const o = (v, label, cur) => `<option value="${cbEsc(v)}"${cur === v ? ' selected' : ''}>${cbEsc(label)}</option>`;
+  const verList = [...new Set([...known, ...C.versions.map(v => v.version)])].sort((a, b) => verKey(b).localeCompare(verKey(a)));
+  function fixMenus(it) { if (!D.local || it.trend === 'awaiting') return '';
+    const saidV = it.corrected?.versions ?? it.versions, saidC = it.corrected?.category ?? it.category, curV = it.corrected?.versions ? it.versions[0] ?? 'none' : 'auto';
+    const sel = (f, label, opts, cur) => `<label class="el"><span>${label}</span><select class="esel" data-csfix="${cbEsc(it.key)}" data-r="${cbEsc(it.report)}" data-f="${f}">${opts.map(([v, l]) => o(v, l, cur)).join('')}</select></label>`;
+    return `<div class="ef">${sel('version', tx('Version', '版本'), [['auto', tx(`As the report says: ${saidV.join(', ') || 'no version'}`, `依報告：${saidV.join('、') || '未指明版本'}`)], ['none', tx('Tied to no version', '不歸於任何版本')], ...[...new Set([...verList, ...it.versions])].map(v => [v, v])], curV)}${sel('category', tx('Category', '類別'), [['auto', tx(`As the report says: ${CAT[saidC]}`, `依報告：${CAT[saidC]}`)], ...Object.keys(CAT).map(c => [c, CAT[c]])], it.corrected?.category ? it.category : 'auto')}</div>`; }
+  // where the figures come from: each report's newest week, what it counted, and whether a week is missing
+  const src = C.reports.map(r => { const l = r.latest; if (!l) return `<p class="fx"><span class="cb-warn">${tx(`No weekly report read yet for ${platsOf(r)} (「${cbEsc(r.subject)}」).`, `尚未讀取 ${platsOf(r)} 的每週報告（「${cbEsc(r.subject)}」）。`)}</span></p>`;
+    const tot = l.totals.flatMap(t => {
+      const name = t.platform === 'all' ? (r.combined ? cap(platsOf(r)) : platName(C.platform)) : platName(t.platform);
+      return counts(t, r.unit).map(c => `<span>${cbEsc(name)} ${cbEsc(c)}</span>`);
+    }).join('');
+    return `<p class="fx">${cbEsc(l.source)}<span class="cb-meta"><span>${wk(l.week)} (${period(l.period)})</span>${tot}<span>${tx(`read ${cbWhen(l.read_at)} by ${cbEsc(l.by)}`, `${cbEsc(l.by)} 於 ${cbWhen(l.read_at)} 讀取`)}</span>${r.stale ? `<span class="cb-warn">${tx(`${wk(r.next_week)} is not read yet`, `${wk(r.next_week)} 尚未讀取`)}</span>` : ''}</span>${l.note ? cbEsc(tx(l.note.en, l.note.zh)) : ''}</p>`; }).join('');
+  const bitsOf = v => { const n = v.issues.length, t = k => v.issues.filter(i => i.trend === k).length;
+    return [n1(n, 'issue', 'issues', '項問題'), v.critical ? tx(`${num(v.critical)} raised by CS`, `客服提報 ${num(v.critical)} 項`) : '', ...['new', 'worsening', 'improving', 'awaiting'].filter(t).map(k => tx(`${num(t(k))} ${TREND[k][1].toLowerCase()}`, `${TREND[k][1]} ${num(t(k))} 項`))].filter(Boolean).join(sep); };
+  const afterNote = `<p class="fx">${tx('What the customer-support team\'s weekly report ties to this version; the issues the team itself raises come first. Counts are the report\'s own, tickets and store reviews apart.', '客服團隊每週報告中歸於此版本的問題；客服團隊自行提報的問題排在最前。數字為報告原始數字，客服單與商店評論分開計算。')}</p>`;
+  // one version's tab (user, 2026-12-23: what belongs to a version sits in that version's tab): its issues, unfolded
+  if (version != null) { if (!C.reports.length) return '';
+    const v = C.versions.find(x => x.version === version);
+    return `<div class="resc" id="csv-${cbEsc(version)}" tabindex="-1"><h3>${tx('CS issues after release', '發布後的客服問題')}${v ? ` <span class="meta">${bitsOf(v)}</span>` : ''}</h3>${afterNote}${src}${v ? `<ul class="kbl">${v.issues.map(i => item(i)).join('')}</ul>` : C.reports.some(r => r.latest) ? `<p class="cnone">${tx('The reports read tie no issue to this version.', '已讀取的報告沒有歸於此版本的問題。')}</p>` : ''}</div>`; }
+  // outside the version tabs: only a version the report names that has no tab (a hotfix, or a product with no eBugs read)
+  const vers = C.versions.filter(v => !known.includes(v.version)).map(v => `<details class="st rpl" id="csv-${cbEsc(v.version)}" data-k="cs-${cbEsc(v.version)}"><summary>${cbEsc(v.version)}${tx(': ', '：')}${bitsOf(v)}</summary><div class="ebox"><ul class="kbl">${v.issues.map(i => item(i)).join('')}</ul></div></details>`).join('');
+  const after = vers ? `<div class="resc"><h3>${known.length ? tx('CS issues on versions with no tab', '沒有分頁的版本的客服問題') : tx('CS issues after release', '發布後的客服問題')}</h3><p class="fx">${tx('What the weekly report ties to a version that is not among the released versions above.', '週報歸於某個版本、但該版本不在上方已發布版本中的問題。')}</p>${vers}</div>` : '';
+  // the concerns tied to no version: the ones the support team raises first, then the ranking
+  const f = CS_F, cust = it => it.counts.customers ?? it.peak?.customers ?? null, tot = (it, s = f.src) => s === 'store' ? it.counts.store ?? null : s === 'cs' ? it.counts.cs ?? cust(it) : it.counts.cs != null || it.counts.store != null ? (it.counts.cs ?? 0) + (it.counts.store ?? 0) : cust(it);
+  // the period (user, 2026-12-21): the newest week, or the sums of the weeks read among the last 4 or 12
+  const P = f.per ? C.periods?.[f.per] : null, all = P ? P.items : C.concerns, lastWk = C.reports.map(r => r.latest?.week).filter(Boolean).sort().at(-1);
+  const inCat = it => !f.cat || it.category === f.cat, inSrc = (it, s = f.src) => !s || tot(it, s) != null;
+  const sumItem = (it, rank) => { const rep = C.reports.find(r => r.id === it.report);
+    const facts = [...counts(it.counts, it.unit), it.peak ? tx(`up to ${num(it.peak.customers)} ${it.peak.customers === 1 ? 'customer' : 'customers'} in a week (${wk(it.peak.week)})`, `單週最多 ${num(it.peak.customers)} 位客戶（${wk(it.peak.week)}）`) : '', it.combined ? together(rep, it.own) : '',
+      tx(`in ${num(it.in_weeks)} of the ${num(P.weeks.length)} ${P.weeks.length === 1 ? 'week' : 'weeks'} read`, `已讀取的 ${num(P.weeks.length)} 週中出現 ${num(it.in_weeks)} 週`), CAT[it.category]].filter(Boolean).map(s => `<span>${cbEsc(s)}</span>`).join('');
+    return `<li class="kb"><span class="crk" aria-hidden="true">${rank}</span><div class="kt"><span class="t">${cbEsc(tx(it.title.en, it.title.zh))}</span><span class="ks cb-meta">${facts}</span></div><span class="ebd">${it.flagged ? raised : ''}</span></li>`; };
+  const chip = (d, v, label, n) => `<button type="button" class="cb-chip" data-cf="${d}" data-v="${v ?? '*'}" aria-pressed="${(f[d] ?? null) === v}">${label}${n == null ? '' : ` <b>${num(n)}</b>`}</button>`;
+  const group = (label, chips) => `<div class="cb-facet" role="group" aria-label="${cbEsc(label)}"><span class="cb-facet-l">${label}</span><div class="cb-cluster">${chips}</div></div>`;
+  const pers = group(tx('Period', '期間'), [[null, lastWk ? tx(`Newest week (${wk(lastWk)})`, `最新一週（${wk(lastWk)}）`) : tx('Newest week', '最新一週')], ['w4', tx('Last 4 weeks', '近 4 週')], ['w12', tx('Last 12 weeks', '近 12 週')]].map(([v, l]) => chip('per', v, l)).join(''));
+  const perNote = P ? `<p class="sgn">${tx(`Sums of the weeks read: ${cbEsc(P.weeks.map(wk).join(', ')) || 'none'} (${num(P.weeks.length)} of ${P.of}). A week with no reading is missing, not zero. Customers are not summed (one can write in two weeks): the highest week is shown.`, `已讀取週次的加總：${cbEsc(P.weeks.map(wk).join('、')) || '無'}（${P.of} 週中的 ${num(P.weeks.length)} 週）。未讀取的週次視為缺漏，不計為 0。客戶數不加總（同一位客戶可能在兩週都來信）：顯示單週最高值。`)}</p>` : '';
+  const tops = group(tx('Show', '顯示'), [[10, tx('Top 10', '前 10 名')], [15, tx('Top 15', '前 15 名')], [0, tx('All', '全部')]].map(([v, l]) => chip('top', v, l)).join(''));
+  const ranked = all.filter(it => inCat(it) && inSrc(it)).sort((a, b) => Number(a.trend === 'awaiting') - Number(b.trend === 'awaiting') || (tot(b) ?? -1) - (tot(a) ?? -1)), shown = f.top ? ranked.slice(0, f.top) : ranked;
+  const facets = all.length || P ? `<div class="cb-facets">${pers}${tops}${group(tx('Category', '類別'), chip('cat', null, tx('All', '全部'), all.filter(it => inSrc(it)).length) + Object.keys(CAT).filter(c => all.some(it => it.category === c)).map(c => chip('cat', c, CAT[c], all.filter(it => it.category === c && inSrc(it)).length)).join(''))}${group(tx('Source', '來源'), chip('src', null, tx('All', '全部'), all.filter(inCat).length) + [['cs', tx('CS', '客服')], ['store', tx('Store reviews', '商店評論')]].map(([v, l]) => chip('src', v, l, all.filter(it => inCat(it) && inSrc(it, v)).length)).join(''))}</div>` : '';
+  const inc = C.incidents.length && !P ? `<div class="sg"><h4>${tx('Raised by CS, tied to no version', '客服提報、未歸於特定版本')} <span class="meta">${num(C.incidents.length)}</span></h4><ul class="kbl">${C.incidents.map(i => item(i)).join('')}</ul></div>` : '';
+  const rank = all.length || P ? `<div class="sg"><h4>${tx('Ranking', '排名')} <span class="meta">${shown.length < ranked.length ? tx(`${num(shown.length)} of ${num(ranked.length)}`, `${num(ranked.length)} 項中的 ${num(shown.length)} 項`) : num(ranked.length)}</span></h4>${facets}${perNote}${shown.length ? `<ol class="kbl">${shown.map((it, i) => (P ? sumItem : item)(it, i + 1)).join('')}</ol>` : `<p class="cnone">${tx('No concern matches these chips.', '沒有符合篩選的項目。')}</p>`}</div>` : '';
+  // the suggestion sheet: requests counted per week by the support team, ranked apart from the problems
+  const S = C.suggestions, by = { cumulative: [tx('Cumulative', '累計'), 'cumulative'], w12: [tx('Last 12 weeks', '近 12 週'), 'w12'], w4: [tx('Last 4 weeks', '近 4 週'), 'w4'], week: [tx('Newest week', '最新一週'), 'week'] };
+  const sugRows = !S ? [] : S.rows.filter(r => (r[by[f.sug][1]] ?? 0) > 0).sort((a, b) => b[by[f.sug][1]] - a[by[f.sug][1]] || (b.cumulative ?? 0) - (a.cumulative ?? 0)), sugShown = f.top ? sugRows.slice(0, f.top) : sugRows;
+  const sug = !S ? '' : `<div class="sg"><h4>${tx('Feature requests', '功能建議')} <span class="meta">${shown.length || !all.length ? (sugShown.length < sugRows.length ? tx(`${num(sugShown.length)} of ${num(sugRows.length)}`, `${num(sugRows.length)} 項中的 ${num(sugShown.length)} 項`) : num(sugRows.length)) : ''}</span></h4>
+    <p class="sgn">${S.read_at ? tx(`From the support team's suggestion sheet, weekly counts up to ${wk(S.latest_week)}, read ${cbWhen(S.read_at)}.`, `取自客服團隊的建議表，每週數字至 ${wk(S.latest_week)}，${cbWhen(S.read_at)} 讀取。`) : tx('The suggestion sheet is not read yet (node scripts/cs.ts <product> sheet).', '尚未讀取建議表（node scripts/cs.ts <product> sheet）。')}${S.stale && S.read_at ? ` <span class="cb-warn">${tx('Over a week old.', '已超過一週。')}</span>` : ''}${S.url ? ` <a class="cb-link" href="${cbEsc(S.url)}" target="_blank" rel="noopener">${tx('Open the sheet', '開啟建議表')}</a>` : ''}</p>
+    <div class="cb-facets">${all.length || P ? '' : tops}${group(tx('Rank by', '排序依據'), Object.keys(by).map(k => chip('sug', k, by[k][0])).join(''))}</div>
+    ${sugShown.length ? `<div class="cb-scroll" tabindex="0" role="region" aria-label="${cbEsc(tx('Feature requests', '功能建議'))}"><table class="qt rpt"><thead><tr><th scope="col" class="n">#</th><th scope="col">${tx('Request', '建議')}</th><th scope="col" class="n">${by[f.sug][0]}</th>${f.sug === 'cumulative' ? '' : `<th scope="col" class="n">${by.cumulative[0]}</th>`}<th scope="col">${tx('Status', '狀態')}</th><th scope="col">${tx('Est. release', '預計發布')}</th><th scope="col">eBug</th></tr></thead><tbody>${sugShown.map((r, i) => `<tr><td class="n">${i + 1}</td><td class="sd">${cbEsc(r.title)}</td><td class="n">${num(r[by[f.sug][1]])}</td>${f.sug === 'cumulative' ? '' : `<td class="n">${r.cumulative == null ? dash : num(r.cumulative)}</td>`}<td>${r.status ? cbEsc(r.status) : dash}</td><td>${r.est ? cbEsc(r.est) : dash}</td><td>${r.ebug ? ebug(r.ebug) : dash}</td></tr>`).join('')}</tbody></table></div>` : `<p class="cnone">${tx('No request was counted in these weeks.', '這段期間沒有計入任何建議。')}</p>`}</div>`;
+  const top = inc || rank || sug ? `<div class="resc"><h3>${tx('Top customer concerns', '客戶最關注的問題')}</h3><p class="fx">${tx('What customers raise whatever the version, from the newest weekly report: the report names no version for these, so none is given one here. What the report ties to a version is in that version\'s tab.', '不分版本、客戶最常提出的問題，取自最新的每週報告：報告未指明版本，因此這裡也不歸於任何版本。報告歸於特定版本的問題，請看該版本的分頁。')}</p>${src}${inc}${rank}${sug}</div>` : C.reports.length ? `<div class="resc"><h3>${tx('Top customer concerns', '客戶最關注的問題')}</h3>${src}<p class="cnone">${tx('The reports read name no concern without a version.', '已讀取的報告沒有不分版本的問題。')}</p></div>` : '';
+  return top + after;
+}
+// what QA filed on a release after its GM day, by the kind of work it came from, and the day when it was one batch
+const qaSay = r => { const k = r.qa_kinds, parts = [[k.explore, tx('exploration testing', '探索測試')], [k.content, tx('server content (CMS)', '伺服器內容（CMS）')], [k.other, tx('other testing', '其他測試')]].filter(([n]) => n).map(([n, l]) => tx(`${num(n)} from ${l}`, `${l} ${num(n)} 張`));
+  return `${parts.join(tx(', ', '、'))}${r.qa_batch ? tx(`; ${num(r.qa_batch.n)} of the ${num(r.qa)} filed on one day, ${liveDay(r.qa_batch.day)}`, `；其中 ${num(r.qa_batch.n)} 張在 ${liveDay(r.qa_batch.day)} 同一天開立`) : ''}`; };
+// Keep the next GM apart from the comparison. A link to an older release also opens the longer list.
+function releaseRows(Q, state) {
+  const released = (Q.rows ?? []).filter(r => r.released), index = released.findIndex(r => r.version === state.version);
+  const rows = state.all || index >= 7 ? released : released.slice(0, 7);
+  return { rows, active: released[index] ?? rows[0], count: released.length };
+}
+function criticalBar(r, scale) {
+  const n = r.escapes_s12, fixed = r.crit_hotfix + r.crit_later;
+  if (!n) return '';
+  const label = tx(`${num(r.crit_open)} unfixed, ${num(fixed)} with a recorded fix, ${num(r.crit_unsaid)} with no fix version`,
+    `尚未修正 ${num(r.crit_open)}，有修正紀錄 ${num(fixed)}，未註明修正版本 ${num(r.crit_unsaid)}`);
+  return `<span class="rel-bar" role="img" aria-label="${cbEsc(label)}" style="width:${100 * n / scale}%">${[['unfixed', r.crit_open], ['fixed', fixed], ['unknown', r.crit_unsaid]]
+    .map(([cls, count]) => `<i class="rel-${cls}" style="width:${100 * count / n}%"></i>`).join('')}</span>`;
+}
+function criticalKey(r) {
+  const bit = (cls, n, label) => `<span><i class="rel-${cls}" aria-hidden="true"></i>${r ? num(n) + ' ' : ''}${label}</span>`;
+  return `<div class="rel-key cb-cluster">${bit('unfixed', r?.crit_open, tx('Unfixed', '尚未修正'))}${bit('fixed', r && r.crit_hotfix + r.crit_later, tx('Fix recorded', '有修正紀錄'))}${bit('unknown', r?.crit_unsaid, tx('Fix version unknown', '修正版本未知'))}${r ? '' : `<span>${tx('– No data', '– 無資料')}</span>`}</div>`;
+}
+function releaseSupport(C, r, v) {
+  if (!C?.reports.length) return '';
+  const { counts, together, TREND, period } = csLabels(C), reports = C.reports.filter(rep => rep.latest);
+  const heading = tx('Weekly CS report', '客服週報'), latest = reports.length === 1 ? reports[0].latest : null;
+  const missing = !reports.length ? tx('No weekly report read yet.', '尚未讀取客服週報。')
+    : reports.every(rep => rep.latest.period.to < r.gm) ? tx('The reporting period ended before this GM.', '報告的統計期間在此版本 GM 前結束。')
+    : tx('No issues linked to this version in the available reports.', '現有報告未將問題歸於此版本。');
+  const issues = (v?.issues ?? []).slice(0, 2).map(it => {
+    const rep = C.reports.find(x => x.id === it.report), trend = TREND[it.trend];
+    const facts = [wk(it.week), ...counts(it.counts, it.unit), it.combined ? together(rep, it.own) : '',
+      it.under ? tx(`Details under ${it.under}`, `詳見 ${it.under}`) : '', it.fix?.with_users === false ? tx('Fix not with users', '修正未送達') : ''];
+    return `<li class="kb"><div class="kt"><span class="t">${tt(it.title)}</span>${metaLine('', facts.map(cbEsc), 'span', 'ks')}</div>${trend ? `<span class="badge ${trend[0]}">${trend[1]}</span>` : ''}</li>`;
+  }).join('');
+  return `<div><div class="cb-cluster rel-header"><h4>${heading}</h4>${latest ? `<span class="meta">${period(latest.period)}</span>` : ''}</div>
+    ${issues ? `<ul class="kbl">${issues}</ul><div class="rel-links"><a class="cb-link" data-csv="${cbEsc(r.version)}" href="#csv-${cbEsc(r.version)}">${tx(`CS issue details (${num(v.issues.length)})`, `客服問題明細（${num(v.issues.length)}）`)}</a></div>` : `<p class="fx">${missing}</p>`}</div>`;
+}
+function releasePanel(Q, state) {
+  const { rows, active: r, count } = releaseRows(Q, state);
+  if (!r) return `<p class="cnone">${tx('No released versions on the roadmap yet.', '路線圖尚無已發布版本。')}</p>`;
+  const csN = new Map((Q.cs?.versions ?? []).map(v => [v.version, v]));
+  const brief = state.brief && r.version === state.version, version = cbEsc(r.version);
+  const detail = state.detail || (brief && r.crit_open ? 'unfixed' : 'reports');
+  const more = count > rows.length ? `<button type="button" data-qall>${tx(`Show all ${num(count)} releases`, `顯示全部 ${num(count)} 個已發布版本`)}</button>` : '';
+  const limit = Math.max(1, ...rows.map(x => x.escapes_s12));
+  const p1 = v => v == null ? dash : `${v.toFixed(1)}%`, p2 = v => v == null ? dash : `${v.toFixed(2)}%`;
+  const LIGHT = { green: ['go', tx('All met', '全部達標')], amber: ['amber', tx('Pending', '待判定')], red: ['fail', tx('Missed', '未達標')], none: ['', tx('Not released', '尚未發布')] };
+  const KPI = {
+    escapes_s12: c => tx(`${c.value ?? '–'} S1+S2 escapes (limit ${c.limit})`, `外漏 S1+S2 共 ${c.value ?? '–'} 張（上限 ${c.limit} 張）`),
+    crash_vs_previous: c => c.value == null ? tx('No D+7 crash-free reading yet', '尚無前 7 天無當機使用者占比')
+      : c.limit == null ? tx('No earlier D+7 reading for comparison', '沒有較早的 D+7 數據可供比較')
+      : tx(`Crash-free users at D+7 reached ${p2(c.value)} (previously ${p2(c.limit)})`, `前 7 天無當機使用者占比為 ${p2(c.value)}（前次 ${p2(c.limit)}）`),
+    dre: c => `DRE ${c.value == null ? '–' : c.value + '%'} (≥ ${c.limit}%)`,
+    crash_free: c => tx(`Crash-free users at D+7 ${c.value == null ? '–' : p2(c.value)} (≥ ${c.limit}%)`, `前 7 天無當機使用者占比 ${c.value == null ? '–' : p2(c.value)}（≥ ${c.limit}%）`)
+  };
   const mark = m => m === true ? '✓' : m === false ? '✕' : '…';
-  const light = r => `<span class="badge${LIGHT[r.light][0] ? ` ${LIGHT[r.light][0]}` : ''}" title="${cbEsc(r.checks.map(c => `${mark(c.met)} ${KPI[c.kpi](c)}`).join('\n'))}">${LIGHT[r.light][1]}</span>`;
-  const bar = v => v == null ? dash : `<span class="shb" aria-hidden="true"><i style="width:${Math.max(2, Math.min(100, v))}%"></i></span><span>${Math.round(v)}%</span>`;
-  const rows = QUAL_ALL ? Q.rows : Q.rows.slice(0, 8);
-  const tr = r => `<tr${r.released ? '' : ' class="nx"'}><th scope="row">${cbEsc(r.version)}${r.released ? '' : ` <span class="dim">${tx('(next)', '（下一版）')}</span>`}</th><td>${liveDay(r.gm)}</td><td>${light(r)}</td><td class="n">${num(r.before)}</td><td class="n${r.escaped ? ' r' : ''}">${r.released ? num(r.escaped) : dash}</td><td class="n${r.escapes_s12 ? ' x' : ''}">${r.released ? num(r.escapes_s12) : dash}</td><td class="n${r.crit_customer ? ' x' : ''}"${r.crit_open || r.crit_unsaid ? ` title="${cbEsc(tx(`${r.crit_open} not fixed yet, ${r.crit_unsaid} with no fix said`, `${r.crit_open} 張尚未修正，${r.crit_unsaid} 張未標示修正版本`))}"` : ''}>${r.released ? num(r.crit_customer) : dash}</td><td class="n">${r.released ? num(r.crit_hotfix) : dash}</td><td class="n">${r.released ? num(r.crit_later) : dash}</td><td>${r.hotfixes.length ? cbEsc(r.hotfixes.join(', ')) : dash}</td><td class="n">${r.dre == null ? dash : `${r.dre.toFixed(1)}%`}</td><td class="sh">${bar(r.s12_share)}</td><td class="sh">${bar(r.ai_share)}</td><td class="n">${p2(r.d7)}</td><td class="n">${p2(r.d30)}</td></tr>`;
-  const table = `<div class="cb-scroll" tabindex="0" role="region" aria-label="${cbEsc(tx('Released versions', '已發布版本'))}"><table class="qt rlt"><thead><tr><th scope="col">${tx('Version', '版本')}</th><th scope="col">GM</th><th scope="col">${tx('KPIs', 'KPI')}</th><th scope="col" class="n">${tx('Found before GM', 'GM 前發現')}</th><th scope="col" class="n">${tx('Escaped', '外漏')}</th><th scope="col" class="n">${tx('S1+S2 escaped', '外漏 S1+S2')}</th><th scope="col" class="n" title="${cbEsc(tx('Critical (S1 or S2) issues reported by customer service or the forum after the release', '發布後由客服或論壇回報的 critical（S1、S2）問題'))}">${tx('CS critical', 'CS critical')}</th><th scope="col" class="n" title="${cbEsc(tx('Of those: fixed by a hotfix', '其中由 hotfix 修掉'))}">${tx('Fixed by hotfix', 'Hotfix 修掉')}</th><th scope="col" class="n" title="${cbEsc(tx('Of those: fixed in a later version', '其中在後續版本解掉'))}">${tx('Fixed in later version', '後續版本解掉')}</th><th scope="col">${tx('Hotfixes', 'Hotfix 版本')}</th><th scope="col" class="n">DRE</th><th scope="col">${tx('S1+S2 share', 'S1+S2 占比')}</th><th scope="col">${tx('Found by an agent', 'AI 發現占比')}</th><th scope="col" class="n">${tx('Crash-free D+7', '無當機 D+7')}</th><th scope="col" class="n">D+30</th></tr></thead><tbody>${rows.map(tr).join('')}</tbody></table></div>${Q.rows.length > rows.length ? `<p class="kmore"><button type="button" class="ghost" data-qall>${tx(`Show all ${Q.rows.length} versions`, `顯示全部 ${Q.rows.length} 個版本`)}</button></p>` : ''}`;
-  // What escaped each released version (user, 2026-12-16): a summary by where it came from (CS, VIP, the forum, QA
-  // after the GM) and by where each fix went, as chips that filter the list under them; then one row per bug, the
-  // title first, and under it the four things a person can say about it. The menus sit under the title, never in a
-  // wide table's last columns (they were scrolled out of sight there). Set from this computer only.
-  const o = (v, label, cur) => `<option value="${cbEsc(v)}"${cur === v ? ' selected' : ''}>${cbEsc(label)}</option>`, can = D.local ? '' : ' disabled', S = SRC(), F = FIX();
+  const light = (r, extra = '') => `<span class="badge${extra}${LIGHT[r.light][0] ? ` ${LIGHT[r.light][0]}` : ''}" title="${cbEsc(r.checks.map(c => `${mark(c.met)} ${KPI[c.kpi](c)}`).join('\n'))}">${LIGHT[r.light][1]}</span>`;
+  // the numbers are customer service's (2026-12-23); what the forum and QA found after the GM is said beside them
+  const others = r => tx(`Also found after GM, in no number: forum ${num(r.forum)}, QA ${num(r.qa)}`, `GM 後另有發現、不計入數字：論壇 ${num(r.forum)}、QA ${num(r.qa)}`);
+  const whoSay = r => tx(`eBugs from customer service. ${others(r)}`, `來自客服的 eBug。${others(r)}`);
+  const pick = x => {
+    const v = cbEsc(x.version), date = cbEsc(liveDay(x.gm));
+    return `<button type="button" class="rv-pick" data-release="${v}" aria-label="${cbEsc(tx(`Open the ${v} tab`, `開啟 ${v} 分頁`))} (GM ${date}, KPI ${LIGHT[x.light][1]})">
+      <span><span class="rv-id">${v}</span></span><small class="rv-date">${date}</small>${light(x, ' rv-phone')}</button>`;
+  };
+  // Compare releases, then a tab per version: above both views, so a version changes with one click from anywhere
+  const tab = x => `<button type="button" data-release="${cbEsc(x.version)}" title="GM ${cbEsc(liveDay(x.gm))} · KPI ${cbEsc(LIGHT[x.light][1])}"${brief && x === r ? ' aria-current="true"' : ''} aria-label="${cbEsc(x.version)}, GM ${cbEsc(liveDay(x.gm))}, KPI ${cbEsc(LIGHT[x.light][1])}">${cbEsc(x.version)}</button>`;
+  const tabs = `<div class="rel-tabs" role="group" aria-label="${tx('Compare releases or open a version', '比較版本或開啟單一版本')}"><button type="button" data-rel-back${brief ? '' : ' aria-current="true"'}>${tx('Compare releases', '比較版本')}</button>${rows.map(tab).join('')}${more}</div>`;
+  const checkList = `<div class="rel-checks"><strong>${Q.kpi_set ? tx('KPI checks', 'KPI 檢核') : tx('Default KPI checks', '預設 KPI 檢核')}</strong><ul>${r.checks.map(c => {
+    const [cls, status] = c.met == null ? ['rel-wait', tx('Pending', '待判定')] : c.met ? ['rel-ok', tx('Met', '達標')] : ['rel-risk', tx('Missed', '未達標')];
+    return `<li><b class="${cls}">${status}</b> ${cbEsc(KPI[c.kpi](c))}</li>`;
+  }).join('')}</ul></div>`;
+  const name = `<div class="cb-cluster rel-name"><h3>${version}</h3>${light(r)}<span class="meta">GM ${liveDay(r.gm)}</span></div>`;
+  const critical = tx('S1+S2 escaped', '外漏 S1+S2'), unfixed = tx('Unfixed S1+S2', '未修正 S1+S2'), total = tx('Escaped', '外漏'), crash = tx('Crash-free D+7', '無當機 D+7');
+  const headline = [[total, num(r.escaped)], [critical, num(r.escapes_s12)], [unfixed, num(r.crit_open)], ['DRE', p1(r.dre)]];
+  const fixes = [[tx('Unfixed', '尚未修正'), num(r.crit_open)], [tx('Fixed by hotfix', 'Hotfix 修正'), num(r.crit_hotfix)],
+    [tx('Fixed later', '後續版本修正'), num(r.crit_later)], [tx('Fix version unknown', '修正版本未知'), num(r.crit_unsaid)]];
+  const facts = (pairs, cls) => `<dl class="rel-facts ${cls}">${pairs.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
+  const listed = r.listed ?? r.escapes.filter(b => b.counted).length;
+  const link = listed || (Q.can_set ?? D.local) ? `<div class="rel-links"><a class="cb-link" href="#esc-${version}" data-rel-esc="${version}">${listed ? tx(`All bugs found after GM (${num(listed)})`, `GM 後發現的全部問題（${num(listed)}）`) : tx('Add an escaped bug', '加入外漏問題')}</a></div>` : '';
+  function breakdown() {
+    const summary = r.summary ? `<p class="fx"><b>${tx('What users reported', '使用者回報')}</b> ${tt(r.summary)}${r.summary.newer ? ` <span class="cb-warn">${tx(`${num(r.summary.newer)} newer reports`, `另有 ${num(r.summary.newer)} 張新回報`)}</span>` : ''}</p>` : '';
+    return `<div class="rel-duo"><div><h4>${tx(`${num(r.escaped)} escaped eBug${r.escaped === 1 ? '' : 's'} from customer service`, `${num(r.escaped)} 張來自客服的外漏 eBug`)}</h4>
+      ${r.forum || r.qa ? `<p class="fx">${cbEsc(others(r))}</p>` : ''}${r.qa ? `<p class="fx">QA — ${cbEsc(qaSay(r))}</p>` : ''}
+      <div class="rel-fixes"><h4>${tx(`${num(r.escapes_s12)} critical (S1+S2)`, `其中 ${num(r.escapes_s12)} 張為 S1+S2`)}</h4>${r.escapes_s12 ? facts(fixes, '') : ''}</div>${link}</div>
+      ${releaseSupport(Q.cs, r, csN.get(r.version))}</div>${summary}`;
+  }
+  function unresolved() {
+    const bugs = r.escapes.filter(b => b.counted && b.source === 'cs' && b.severity != null && b.severity <= 2 && b.fix === 'open');
+    const item = b => {
+      const text = b.short.replace(/^[A-Za-z]{2,5}-[A-Za-z]\s+\d+(?:\.\d+)+\s+-\s+/, '');
+      const code = `<a class="cb-link mono" href="https://ecl.cyberlink.com/IF3/ebug/BPM/FormView/${encodeURIComponent(b.code)}" target="_blank" rel="noopener">${cbEsc(b.code)} ↗</a>`;
+      return `<li class="kb"><div class="kt"><span class="t">${cbEsc(text || b.code)}</span>${metaLine('', [`S${b.severity}`, code, SRC()[b.source]], 'span', 'ks')}</div>
+        <span class="badge amber">${cbEsc(b.status || tx('Unfixed', '尚未修正'))}</span></li>`;
+    };
+    return (bugs.length ? `<ul class="kbl">${bugs.map(item).join('')}</ul>` : `<p class="fx">${tx('No unfixed S1 or S2 escapes in this snapshot.', '本次快照沒有尚未修正的 S1 或 S2 外漏問題。')}</p>`) + link;
+  }
+  function metrics() {
+    const pairs = [[tx('Found before GM', 'GM 前發現'), num(r.before)], ...headline, ...fixes.slice(1), [crash, p2(r.d7)], [tx('Crash-free D+30', '無當機 D+30'), p2(r.d30)],
+      [tx('S1+S2 share of all bugs', '所有問題中 S1+S2 占比'), p1(r.s12_share)], [tx('Found by an agent', 'AI 發現占比'), p1(r.ai_share)],
+      [tx('Hotfix versions', 'Hotfix 版本'), r.hotfixes.length ? cbEsc(r.hotfixes.join(', ')) : tx('None listed', '未列出')],
+      [tx('CS issues', '客服問題'), csN.has(r.version) ? num(csN.get(r.version).issues.length) : dash]];
+    return facts(pairs, 'rel-metrics') + link;
+  }
+  const options = [['reports', tx('Reports', '回報')], ['unfixed', tx(`Unfixed S1+S2 (${num(r.crit_open)})`, `未修正 S1+S2（${num(r.crit_open)}）`)], ['metrics', tx('All metrics', '全部指標')]];
+  const details = `<div class="rel-head cb-cluster"><div class="rel-options" role="group" aria-label="${tx('Release details', '版本明細')}">
+    ${options.map(([id, label]) => `<button type="button" data-rel-detail="${id}" aria-pressed="${detail === id}" aria-controls="rel-body">${label}</button>`).join('')}</div></div>
+    <div class="rel-body" id="rel-body" aria-live="polite">${detail === 'metrics' ? metrics() : detail === 'unfixed' ? unresolved() : breakdown()}</div>`;
+  if (brief) {
+    const stats = headline.map(([label, value], i) => `<div class="kpi"><span class="kl">${label}</span><span class="kv${i === 2 && r.crit_open ? ' rel-risk' : ''}">${value}</span></div>`).join('');
+    return `${tabs}<article class="card rel-panel rel-brief">
+      <div class="rel-info"><div class="cb-cluster rel-header">${name}<span class="meta">${crash} ${p2(r.d7)}</span></div><div class="rel-stats">${stats}</div>
+      ${r.escapes_s12 ? criticalBar(r, r.escapes_s12) + criticalKey(r) : ''}${checkList}${details}</div></article>`;
+  }
+  const th = (cls, label, tip) => `<th class="rv-${cls}" scope="col" title="${cbEsc(tip)}">${label}</th>`;
+  const heads = [
+    th('version', tx('Version', '版本') + '<span class="rv-wide"> / GM</span>', tx('Select a version to open its tab', '選擇版本以開啟其分頁')),
+    th('light', 'KPI', tx('Status against the release thresholds', '是否達到版本品質門檻')),
+    th('total', total, tx('eBugs from customer service found on the version after its GM', 'GM 後來自客服的 eBug')),
+    th('bar', tx('Critical <span class="rv-wide">escapes </span>(S1+S2)', '外漏 S1+S2'), tx('S1 and S2 eBugs from customer service, grouped by fix status', '來自客服的 S1、S2 外漏問題，依修正狀態分組')),
+    th('open', tx('Unfixed<br>S1+S2', '未修正<br>S1+S2'), tx('Critical escaped bugs still awaiting a fix', '仍待修正的重大外漏問題')),
+    th('dre', 'DRE', tx('Found before GM ÷ (found before GM + escaped)', 'GM 前發現 ÷（GM 前發現＋外漏）')),
+    th('crash', tx('Crash-free<br>D+7', '無當機<br>D+7'), tx('Users without a crash over the first seven days', '前七天無當機使用者占比')),
+    Q.cs ? th('cs', tx('CS<br>issues', '客服<br>問題'), tx('Weekly CS issues tied to this version, separate from escaped eBugs', '週報歸於此版的客服問題，與外漏 eBug 分開計算')) : ''
+  ].join('');
+  const tr = x => {
+    const v = cbEsc(x.version), issue = csN.get(x.version);
+    const support = issue ? `<a class="cb-link" href="#csv-${v}" data-csv="${v}" title="${cbEsc(tx(`${issue.critical} raised by CS`, `客服提報 ${issue.critical} 項`))}">${num(issue.issues.length)}</a>` : dash;
+    return `<tr id="release-${v}">
+      <th scope="row" class="rv-version">${pick(x)}</th><td class="rv-light">${light(x)}</td><td class="rv-total" title="${cbEsc(whoSay(x))}">${num(x.escaped)}</td>
+      <td class="rv-bar"><div class="rel-parts">${num(x.escapes_s12)}${criticalBar(x, limit)}</div></td><td class="rv-open${x.crit_open ? ' rel-risk' : ''}">${num(x.crit_open)}</td>
+      <td class="rv-dre">${p1(x.dre)}</td><td class="rv-crash">${p2(x.d7)}</td>${Q.cs ? `<td class="rv-cs${issue?.critical ? ' rel-risk' : ''}">${support}</td>` : ''}</tr>`;
+  };
+  const table = `<div class="card"><table class="rlt" aria-label="${tx('Compare releases', '比較版本')}"><thead><tr>${heads}</tr></thead><tbody>${rows.map(tr).join('')}</tbody></table>
+    <div class="rel-foot cb-cluster">${criticalKey()}<span class="meta">${tx('Numbers count eBugs from customer service only.', '數字只計來自客服的 eBug。')}</span></div></div>`;
+  return tabs + table;
+}
+function relHtml(Q, where, state) {
+  const known = (Q.rows ?? []).filter(r => r.released).map(r => r.version), cs = csHtml(Q.cs, known);
+  const upcoming = Q.rows?.find(r => !r.released);
+  const next = upcoming ? `<span class="rel-next"><span class="cb-meta"><span>${tx('Next GM', '下個 GM')} <b>${cbEsc(upcoming.version)}</b></span><span>${liveDay(upcoming.gm)}</span>${upcoming.before ? `<span>${tx(`${num(upcoming.before)} found before GM`, `GM 前發現 ${num(upcoming.before)} 張`)}</span>` : ''}</span></span>` : '';
+  const head = meta => `<section class="rel"><div class="sec"><h2>${tx('Released versions', '已發布版本')}</h2><span class="meta cb-meta">${meta}</span>${next}</div>`;
+  if (!Q.ecl_product) return `${head('')}<div class="card vcard"><p class="cnone">${cs ? tx(`No eBugs are read for ${where}: it has no eCL product name (product.json › ${VIEW.plat} › ecl_product). Only what customer support reported is shown.`, `${where} 未讀取 eBug：尚未設定 eCL 產品名稱（product.json › ${VIEW.plat} › ecl_product）。僅顯示客服回報的內容。`) : tx(`${where} has no eCL product name yet (product.json › ${VIEW.plat} › ecl_product), so its eBugs cannot be read.`, `${where} 尚未設定 eCL 產品名稱（product.json › ${VIEW.plat} › ecl_product），無法讀取其 eBug。`)}</p>${cs}</div></section>`;
+  if (!Q.read?.at) return `${head(`<span>${cbEsc(Q.ecl_product)}</span>`)}<div class="card vcard"><p class="cnone">${Q.read?.error ? tx(`eCL was not read: ${cbEsc(Q.read.error)}`, `未能讀取 eCL：${cbEsc(Q.read.error)}`) : tx('The bugs are not read from eCL yet. The pages server reads them with the Monday 08:00 snapshot.', '尚未從 eCL 讀取問題。頁面伺服器於每週一 08:00 的快照一併讀取。')}</p>${cs}</div></section>`;
+  // Outside (Compare releases): the comparison, what each figure means, the customers' concerns tied to no version,
+  // and the open-bug trend. Inside a version's tab: its brief, its CS issues and the bugs found on it after its GM
+  // (user, 2026-12-23: "分版本的整進每個版本的tab；外面只放不分版本的top x issue").
+  const { active } = releaseRows(Q, state), inTab = !!(state.brief && active && active.version === state.version), K = Q.kpi, mayset = Q.can_set ?? D.local;
+  // What escaped each released version (user, 2026-12-16; one list whoever found it, 2026-12-22): the written summary, the counts, chips that filter the list by source and by fix, then one row per
+  // bug, the title first and under it the four things a person can say about it. The menus sit under the title, never
+  // in a wide table's last columns (they were scrolled out of sight there). Anyone who reached the page may set them,
+  // like a To do comment, except on the hub, which saves nothing (`can_set`).
+  const o = (v, label, cur) => `<option value="${cbEsc(v)}"${cur === v ? ' selected' : ''}>${cbEsc(label)}</option>`, can = mayset ? '' : ' disabled', S = SRC(), F = FIX();
   const pick = (b, f, label, opts, cur, off = '') => `<label class="el"><span>${label}</span><select class="esel" data-esc="${cbEsc(b.code)}" data-f="${f}"${can || off}>${opts.map(([v, l]) => o(v, l, cur)).join('')}</select></label>`;
   const fixAuto = b => b.fix_auto ? `${F[b.fix]}${b.fix_version ? ` (${b.fix_version})` : ''}` : tx('not said', '未標示');
-  const item = b => { const t = b.tag ?? {}, fixTag = b.counted ? `<span class="badge${b.fix === 'open' ? ' amber' : b.fix ? ' go' : ''}">${cbEsc(F[b.fix])}${b.fix_version ? ` · ${cbEsc(b.fix_version)}` : ''}</span>` : '';
-    return `<li class="kb${b.counted ? '' : ' off'}"><div class="kt">${b.missing ? `<span class="t">${tx('Not among the bugs read from eCL (older than the read, or another product\'s)', '不在已從 eCL 讀取的問題中（早於讀取範圍，或屬其他產品）')}</span>` : `<span class="t">${cbEsc(b.short.replace(/^[A-Za-z]{2,5}-[A-Za-z]\s+\d+(?:\.\d+)+\s+-\s+/, ''))}</span>`}
-      <span class="ks cb-meta"><span><a class="cb-link mono" href="https://ecl.cyberlink.com/IF3/ebug/BPM/FormView/${encodeURIComponent(b.code)}" target="_blank" rel="noopener">${cbEsc(b.code)}</a></span>${b.severity ? `<span>S${b.severity}</span>` : ''}${b.status ? `<span>${cbEsc(b.status)}</span>` : ''}${b.created ? `<span>${tx(`filed ${liveDay(b.created)}`, `${liveDay(b.created)} 開立`)}</span>` : ''}${b.added ? `<span>${tx('added by hand', '手動加入')}</span>` : ''}</span>
-      <div class="ef">${pick(b, 'source', tx('Came from', '來源'), [['', b.source_auto ? tx(`From eCL: ${S[b.source_auto]}`, `依 eCL：${S[b.source_auto]}`) : tx('Not said yet', '尚未標示')], ...['cs', 'forum', 'qa', 'none'].map(v => [v, S[v]])], t.source ?? '')}${pick(b, 'fix', tx('Fix went into', '修正版本'), [['', tx(`From eCL: ${fixAuto(b)}`, `依 eCL：${fixAuto(b)}`)], ...['hotfix', 'later', 'open'].map(v => [v, F[v]])], t.fix ?? '')}${pick(b, 'reason', tx('Why it was missed', '外漏原因'), REASONS(), t.reason ?? '')}${pick(b, 'table', tx('Table that should have caught it', '應涵蓋的測試表'), [['', tx('None named', '未指定')], ...Q.tables.map(tb => [tb, `${tb.split('/')[1]}${tb === b.suggest ? tx(' (its title names it)', '（標題提及）') : ''}`])], t.table ?? '', t.reason ? '' : ' disabled')}${b.added && D.local ? `<button type="button" class="ghost" data-edel="${cbEsc(b.code)}">${tx('Take off the list', '從清單移除')}</button>` : ''}</div></div>
+  const item = b => { const t = b.tag ?? {}, fixTag = b.source !== 'none' ? `<span class="badge${b.fix === 'open' ? ' amber' : b.fix ? ' go' : ''}">${cbEsc(F[b.fix])}${b.fix_version ? ` · ${cbEsc(b.fix_version)}` : ''}</span>` : '';
+    return `<li class="kb${b.source === 'none' ? ' off' : ''}"><div class="kt">${b.missing ? `<span class="t">${tx('Not among the bugs read from eCL (older than the read, or another product\'s)', '不在已從 eCL 讀取的問題中（早於讀取範圍，或屬其他產品）')}</span>` : `<span class="t">${cbEsc(b.short.replace(/^[A-Za-z]{2,5}-[A-Za-z]\s+\d+(?:\.\d+)+\s+-\s+/, ''))}</span>`}
+      <span class="ks cb-meta"><span><a class="cb-link mono" href="https://ecl.cyberlink.com/IF3/ebug/BPM/FormView/${encodeURIComponent(b.code)}" target="_blank" rel="noopener">${cbEsc(b.code)}</a></span>${b.severity ? `<span>S${b.severity}</span>` : ''}${b.status ? `<span>${cbEsc(b.status)}</span>` : ''}${b.created ? `<span>${tx(`filed ${liveDay(b.created)}`, `${liveDay(b.created)} 開立`)}</span>` : ''}${b.reported ? `<span title="${cbEsc(tx('From its CS ticket number: a ticket with a higher number was already filed by then', '依客服單號推算：當天已有號碼更大的單開立'))}">${tx(`reported by ${liveDay(b.reported)}`, `${liveDay(b.reported)} 前已回報`)}</span>` : ''}${b.added ? `<span>${tx('added by hand', '手動加入')}</span>` : ''}${t.by && t.by !== 'Dashboard' ? `<span>${tx(`set by ${cbEsc(t.by)}`, `由 ${cbEsc(t.by)} 標示`)}</span>` : ''}</span>
+      <div class="ef">${pick(b, 'source', tx('Came from', '來源'), [['', b.source_auto ? tx(`From eCL: ${S[b.source_auto]}`, `依 eCL：${S[b.source_auto]}`) : tx('Not said yet', '尚未標示')], ...['cs', 'forum', 'qa', 'none'].map(v => [v, S[v]])], t.source ?? '')}${pick(b, 'fix', tx('Fix went into', '修正版本'), [['', tx(`From eCL: ${fixAuto(b)}`, `依 eCL：${fixAuto(b)}`)], ...['hotfix', 'later', 'open'].map(v => [v, F[v]])], t.fix ?? '')}${pick(b, 'reason', tx('Why it was missed', '外漏原因'), REASONS(), t.reason ?? '')}${pick(b, 'table', tx('Table that should have caught it', '應涵蓋的測試表'), [['', tx('None named', '未指定')], ...Q.tables.map(tb => [tb, `${tb.split('/')[1]}${tb === b.suggest ? tx(' (its title names it)', '（標題提及）') : ''}`])], t.table ?? '', t.reason ? '' : ' disabled')}${b.added && mayset ? `<button type="button" class="ghost" data-edel="${cbEsc(b.code)}">${tx('Take off the list', '從清單移除')}</button>` : ''}</div></div>
       <span class="ebd"><span class="badge${b.source === 'none' ? '' : b.source === 'qa' ? '' : ' blue'}">${cbEsc(b.source === 'forum' ? tx('Forum', '論壇') : b.source === 'qa' ? 'QA' : S[b.source])}</span>${fixTag}</span></li>`; };
-  const esc = rows.filter(r => r.released && (r.escapes.length || D.local)).map(r => { const f = ESC_F[r.version] ?? {}, all = r.escapes.filter(b => b.counted), inSrc = b => !f.src || b.source === f.src, inFix = b => f.fix == null || b.fix === f.fix;
+  const escOf = r => { const f = ESC_F[r.version] ?? {}, all = r.escapes.filter(b => b.counted), inSrc = b => !f.src || b.source === f.src, inFix = b => f.fix == null || b.fix === f.fix;
     const chip = (dim, v, label, n, tip = '') => `<button type="button" class="cb-chip" data-ef="${cbEsc(r.version)}" data-d="${dim}" data-v="${v ?? '*'}" aria-pressed="${(f[dim] ?? null) === v}"${tip ? ` title="${cbEsc(tip)}"` : ''}>${label} <b>${num(n)}</b></button>`;
-    const facets = all.length ? `<div class="cb-facets"><div class="cb-facet" role="group" aria-label="${cbEsc(tx('Came from', '來源'))}"><span class="cb-facet-l">${tx('Came from', '來源')}</span><div class="cb-cluster">${chip('src', null, tx('All', '全部'), all.filter(inFix).length)}${['cs', 'forum', 'qa'].map(v => chip('src', v, v === 'forum' ? tx('Forum', '論壇') : v === 'qa' ? tx('QA after GM', 'GM 後 QA') : S[v], all.filter(b => b.source === v && inFix(b)).length, S[v])).join('')}</div></div>
+    const facets = all.length > 1 ? `<div class="cb-facets"><div class="cb-facet" role="group" aria-label="${cbEsc(tx('Came from', '來源'))}"><span class="cb-facet-l">${tx('Came from', '來源')}</span><div class="cb-cluster">${chip('src', null, tx('All', '全部'), all.filter(inFix).length)}${['cs', 'forum', 'qa'].map(v => chip('src', v, v === 'forum' ? tx('Forum', '論壇') : S[v], all.filter(b => b.source === v && inFix(b)).length, S[v])).join('')}</div></div>
       <div class="cb-facet" role="group" aria-label="${cbEsc(tx('Fix', '修正'))}"><span class="cb-facet-l">${tx('Fix', '修正')}</span><div class="cb-cluster">${chip('fix', null, tx('All', '全部'), all.filter(inSrc).length)}${['hotfix', 'later', 'open', ''].map(v => chip('fix', v, F[v], all.filter(b => b.fix === v && inSrc(b)).length)).join('')}</div></div></div>` : '';
-    const crit = r.crit_customer ? tx(`Critical (S1+S2) from CS and the forum: ${num(r.crit_customer)}. Fixed by a hotfix ${num(r.crit_hotfix)}, in a later version ${num(r.crit_later)}, not fixed yet ${num(r.crit_open)}${r.crit_unsaid ? `, fix not said ${num(r.crit_unsaid)}` : ''}.`, `客服與論壇回報的 critical（S1+S2）：${num(r.crit_customer)} 張。Hotfix 修掉 ${num(r.crit_hotfix)}，後續版本解掉 ${num(r.crit_later)}，尚未修正 ${num(r.crit_open)}${r.crit_unsaid ? `，未標示修正版本 ${num(r.crit_unsaid)}` : ''}。`)
-      : all.length ? tx('No critical (S1+S2) issue from CS or the forum.', '客服與論壇沒有回報 critical（S1+S2）問題。') : tx('Nothing is listed as escaped.', '目前沒有列為外漏的問題。');
-    const list = r.escapes.filter(b => b.counted ? inSrc(b) && inFix(b) : !f.src && f.fix == null), said = all.filter(b => b.tag?.reason).length;
-    const add = D.local ? `<form class="eadd" data-eadd="${cbEsc(r.version)}"><label class="el"><span>${tx(`Add a bug that escaped ${cbEsc(r.version)}`, `加入 ${cbEsc(r.version)} 的外漏問題`)}</span><input name="code" required autocomplete="off" spellcheck="false" placeholder="${cbEsc(tx('eBug code', 'eBug 編號'))}" pattern="[A-Za-z0-9\\-]{6,40}"></label><label class="el"><span>${tx('Came from', '來源')}</span><select class="esel" name="source">${['cs', 'forum', 'qa'].map(v => o(v, S[v], 'forum')).join('')}</select></label><button type="submit" class="ghost">${tx('Add', '加入')}</button></form>` : '';
-    return `<details class="st rpl" data-k="esc-${cbEsc(r.version)}"><summary>${!all.length ? tx(`${cbEsc(r.version)}: nothing listed as escaped`, `${cbEsc(r.version)}：沒有列為外漏的問題`) : tx(`${cbEsc(r.version)}: ${num(all.length)} escaped · CS ${num(r.cs)} · forum ${num(r.forum)} · QA after GM ${num(r.after)} · ${num(r.escapes_s12)} critical`, `${cbEsc(r.version)}：外漏 ${num(all.length)} 張 · 客服 ${num(r.cs)} · 論壇 ${num(r.forum)} · GM 後 QA ${num(r.after)} · critical ${num(r.escapes_s12)} 張`)}</summary><div class="ebox"><p class="esum">${crit}${all.length ? ` ${tx(`${num(said)} of ${num(all.length)} have a reason.`, `${num(all.length)} 張中 ${num(said)} 張已標示外漏原因。`)}` : ''}</p>${facets}${list.length ? `<ul class="kbl">${list.map(item).join('')}</ul>` : all.length ? `<p class="cnone">${tx('No bug matches these chips.', '沒有符合篩選的問題。')}</p>` : ''}${add}</div></details>`; }).join('');
+    const list = all.filter(b => inSrc(b) && inFix(b)), said = all.filter(b => b.tag?.reason).length, out = r.escapes.filter(b => b.source === 'none');
+    const crit = !all.length ? tx('No bug has been filed on this version after its GM, as far as eCL shows.', '就 eCL 所見，此版本 GM 後尚無問題。')
+      : `${r.escapes_s12 ? tx(`Critical (S1+S2) from customer service: ${num(r.escapes_s12)}. Fixed by a hotfix ${num(r.crit_hotfix)}, in a later version ${num(r.crit_later)}, not fixed yet ${num(r.crit_open)}${r.crit_unsaid ? `, fix not said ${num(r.crit_unsaid)}` : ''}.`, `來自客服的 critical（S1+S2）：${num(r.escapes_s12)} 張。Hotfix 修掉 ${num(r.crit_hotfix)}，後續版本解掉 ${num(r.crit_later)}，尚未修正 ${num(r.crit_open)}${r.crit_unsaid ? `，未標示修正版本 ${num(r.crit_unsaid)}` : ''}。`) : tx('None from customer service is critical (S1+S2).', '來自客服的問題中沒有 critical（S1+S2）。')} ${tx(`${num(said)} of ${num(all.length)} have a reason for being missed.`, `${num(all.length)} 張中 ${num(said)} 張已標示外漏原因。`)}`;
+    const sum = r.summary ? `<p class="esay"><b>${tx('What users reported:', '使用者回報：')}</b> ${cbEsc(r.summary[L] || r.summary.en)}${r.summary.newer ? ` <span class="cb-warn">${tx(`${num(r.summary.newer)} reported since this was written.`, `此摘要寫成後又有 ${num(r.summary.newer)} 張回報。`)}</span>` : ''}</p>` : '';
+    const add = mayset ? `<form class="eadd" data-eadd="${cbEsc(r.version)}"><label class="el"><span>${tx(`Add a bug that escaped ${cbEsc(r.version)}`, `加入 ${cbEsc(r.version)} 的外漏問題`)}</span><input name="code" required autocomplete="off" spellcheck="false" placeholder="${cbEsc(tx('eBug code', 'eBug 編號'))}" pattern="[A-Za-z0-9\\-]{6,40}"></label><label class="el"><span>${tx('Came from', '來源')}</span><select class="esel" name="source">${['cs', 'forum', 'qa'].map(v => o(v, S[v], 'forum')).join('')}</select></label><button type="submit" class="ghost">${tx('Add', '加入')}</button></form>` : '';
+    const sub = (key, label, note, l) => l.length ? `<details class="st rpl" data-k="${key}-${cbEsc(r.version)}"><summary>${label}</summary><div class="ebox">${note ? `<p class="esum">${note}</p>` : ''}<ul class="kbl">${l.map(item).join('')}</ul></div></details>` : '';
+    return `<div class="ever"><h4>${all.length ? tx(`${num(all.length)} found after GM: customer service ${num(r.cs)} (the numbers), forum ${num(r.forum)}, QA ${num(r.qa)}`, `GM 後發現 ${num(all.length)} 張：客服 ${num(r.cs)}（計入數字）、論壇 ${num(r.forum)}、QA ${num(r.qa)}`) : tx('Nothing found after GM', 'GM 後沒有發現問題')}</h4>${sum}<p class="esum">${crit}${r.qa ? ` ${tx(`QA's: ${qaSay(r)}.`, `QA 發現的：${qaSay(r)}。`)}` : ''}</p>
+      ${all.length || add ? `<details class="st rpl" id="esc-${cbEsc(r.version)}" data-k="esc-${cbEsc(r.version)}"><summary>${all.length ? tx(`Bugs found after GM (${num(all.length)})`, `GM 後發現的問題（${num(all.length)} 張）`) : tx('Add an escaped bug', '加入外漏問題')}</summary><div class="ebox">${facets}${list.length ? `<ul class="kbl">${list.map(item).join('')}</ul>` : all.length ? `<p class="cnone">${tx('No bug matches these chips.', '沒有符合篩選的問題。')}</p>` : ''}${add}</div></details>` : ''}
+      ${sub('out', tx(`Left out: ${num(out.length)}`, `不列入：${num(out.length)} 張`), '', out)}</div>`; };
+  const esc = inTab && (active.escapes.length || mayset) ? escOf(active) : '';
   // the open bugs on each Monday, rebuilt from create and close times
   const day = d => new Date(`${d}T00:00:00Z`).getTime() / 864e5;
   const trend = Q.trend.length > 1 ? lineChart('q-open', tx('Open bugs by create and close time, per week', '依開立與結案時間回推的未結問題，每週'),
@@ -1066,30 +1428,45 @@ function relHtml(Q, where) {
   const kpiLine = [tx(`S1+S2 escaped: at most ${K.escapes_s12_max}`, `外漏 S1+S2：至多 ${K.escapes_s12_max}`), ...(K.crash_not_below_previous ? [tx('crash-free users over the first 7 days: not below the version before', '前 7 天無當機使用者：不低於前一版')] : []), ...(K.dre_min != null ? [`DRE ≥ ${K.dre_min}%`] : []), ...(K.crash_free_min != null ? [tx(`crash-free users ≥ ${K.crash_free_min}%`, `無當機使用者 ≥ ${K.crash_free_min}%`)] : [])];
   const notes = [
     `<b>${tx('KPI thresholds', 'KPI 門檻')}</b> ${kpiLine.map(cbEsc).join('; ')}. ${Q.kpi_set ? '' : tx(`These are the review's two examples, used until the team sets its own (product.json › ${VIEW.plat} › kpi).`, `此為建議文件的兩個範例，待團隊自訂（product.json › ${VIEW.plat} › kpi）。`)} ${tx('A light is red when a threshold is missed, amber when none is missed but one cannot be judged yet, green when all are met; hover it for each check.', '任一門檻未達為紅燈；無未達但尚有無法判定者為黃燈；全部達標為綠燈。滑鼠移至燈號可看各項。')}`,
-    tx('Escaped = what reached users of a release, by where it came from: a customer-service ticket (the [CS] project, a 「_CS:」 or [CS] title, also with its ticket number: [CS003194680]), a forum report QA reproduced ([Forum] in the title, or said here), and a bug QA filed after the GM day for that version. A customer\'s report counts for the release that was out when it was filed, whatever version its title names. A QA bug filed after the GM day whose fix went into a build of that same version did not escape. eCL has no field for the source, so each bug\'s 「Came from」 can be corrected here, a bug can be left out (「Not an escape」) and one the list lacks can be added by its code. Critical = S1 or S2; 「CS critical」 counts the critical ones from CS and the forum.', '外漏＝發布後到使用者手上的問題，依來源計：客服單（[CS] 專案，或標題含「_CS:」、[CS]）、QA 在論壇看到後重現的問題（標題含 [Forum]，或在此標示），以及 QA 在該版 GM 日之後開立的問題。客戶回報的問題計入開立當時已發布的版本，不論標題寫哪一版。QA 在 GM 日之後開立、但修正進了同一版 build 的問題不算外漏。eCL 沒有來源欄位，因此每張單的「來源」可在此修正，也可標為「不算外漏」，清單沒有的問題可用 eBug 編號加入。Critical＝S1、S2；「CS critical」為客服與論壇回報中的 critical。'),
-    tx(`Where a fix went comes from eCL\'s 「Close to build」 (17.0.0.2612151 is version 17.0.0): a version that is not on the Kanban is a hotfix, a later Kanban version is 「fixed in a later version」; a bug still open is 「not fixed yet」, and a closed one with no build is for a person to say here.${Q.has_fix_builds ? '' : ' The bugs on this page were read before that field was kept: the fix shows after the next read (Monday 08:00).'} DRE = found before GM ÷ (found before + escaped). The roadmap (Kanban) gives GM days, not FCS days. A version on the Kanban is a planned release, never a hotfix: a hotfix is a version that is not on the Kanban (seen in the crash readings or in at least 3 eBug titles), listed under the Kanban version before it.`, `修正版本取自 eCL 的「Close to build」（17.0.0.2612151 即 17.0.0 版）：不在 Kanban 上的版本算 hotfix，之後的 Kanban 版本算「後續版本解掉」；尚未結案為「尚未修正」，已結案但沒有 build 的請在此標示。${Q.has_fix_builds ? '' : '此頁的問題是在保存該欄位之前讀取的，下次讀取（週一 08:00）後才會顯示修正版本。'}DRE＝GM 前發現 ÷（GM 前發現＋外漏）。Roadmap（Kanban）只有 GM 日，沒有 FCS 日。Kanban 上的版本是計畫中的發布，不算 hotfix：hotfix 為不在 Kanban 上的版本（出現在當機讀數或至少 3 張 eBug 標題中），列在它前一個 Kanban 版本下。`),
-    tx('Crash-free D+7 and D+30: users with no crash ÷ users over the first 7 and 30 days from the version\'s launch (the first day it had 1,000 users); empty until those days have passed or where no crash reading holds the version. Fatal crashes and ANRs cannot be told apart: the connected source (GA4) has no such field, and Crashlytics and Play Console are not connected.', '無當機 D+7、D+30：版本上線（首次達 1,000 位使用者之日）後前 7 天與 30 天，未遇當機的使用者 ÷ 使用者；天數未滿或當機讀數未含該版本時為空。無法區分 fatal crash 與 ANR：已連接的來源（GA4）沒有該欄位，Crashlytics 與 Play Console 尚未連接。')].map(t => `<p class="fx">${t}</p>`).join('');
-  const meta = `<span>${cbEsc(Q.ecl_product)}</span><span>${tx(`${num(Q.read.bugs)} bugs filed since ${liveDay(Q.read.since)}, read ${cbWhen(new Date(Q.read.at).toISOString())}`, `${liveDay(Q.read.since)} 起 ${num(Q.read.bugs)} 張，${cbWhen(new Date(Q.read.at).toISOString())} 讀取`)}</span>${Q.read.complete ? '' : `<span class="cb-warn">${tx(`read back to ${liveDay(Q.read.reached)} only`, `僅讀到 ${liveDay(Q.read.reached)}`)}</span>`}${Q.read.error ? `<span class="cb-warn" title="${cbEsc(Q.read.error)}">${tx('last read failed', '上次讀取失敗')}</span>` : ''}`;
-  return `${head(meta)}<article class="card vcard">${table}${esc ? `<div class="resc"><h3>${tx('Escaped bugs and why they were missed', '外漏問題與原因')}</h3><p class="fx">${D.local ? tx('Per version: what escaped, where it came from and where its fix went. What eCL shows is filled in; correct or complete it in the menus under each bug.', '每個版本：外漏了什麼、從哪裡來、修正進了哪一版。eCL 有的資料已自動帶入，其餘請在每張單下方的選單修正或補上。') : tx('Per version: what escaped, where it came from and where its fix went. The menus are set on the computer that serves these pages.', '每個版本：外漏了什麼、從哪裡來、修正進了哪一版。選單僅能在提供此頁面的電腦上設定。')}</p>${esc}</div>` : ''}${trend ? `<div class="lcs">${trend}</div>` : ''}${notes}</article></section>`;
+    tx('<b>Found before GM</b> bugs whose title names the version, filed up to its GM day, or later but fixed in a build of that same version.', '<b>GM 前發現</b> 標題為該版本、在 GM 日（含）以前開立的問題；之後開立但修正進了同一版 build 的也算在內。'),
+    tx('<b>Escaped</b> the eBugs from customer service (a [CS] project or a CS mark in the title, or 「Came from」 set to customer service in the version\'s tab) found on a version after its GM. A report counts for the version the customer was on, as eCL keeps it, else the version that was out when the ticket was opened. What the forum and QA found after the GM is listed in the version\'s tab and counts in no number: hover the number to see how many.', '<b>外漏</b> 該版本 GM 之後、來自客服的 eBug（[CS] 專案、標題有 CS 標記，或在版本分頁將「來源」設為客服）。回報以 eCL 記錄的客戶使用版本計，沒有記錄時計入開單當時已發布的版本。論壇與 QA 在 GM 後發現的問題列在該版本的分頁，不計入任何數字；滑鼠移到數字上可看張數。'),
+    tx('<b>DRE</b> (defect removal efficiency) found before GM ÷ (found before GM + escaped): the share of known bugs caught before customers reported one; escaped counts customer service\'s eBugs only. Empty where no bug was filed on the version before its GM.', '<b>DRE</b>（缺陷移除率）GM 前發現 ÷（GM 前發現＋外漏）：已知問題中在客戶回報之前就攔下的比例；外漏只計來自客服的 eBug。GM 前沒有開立問題的版本不計算。'),
+    tx(`<b>Critical and its fix</b> critical = S1 or S2. Where a fix went is read from eCL\'s 「Close to build」: a version not on the Kanban is a hotfix, a later Kanban version is 「fixed in a later version」, a bug still open is 「not fixed yet」; a closed one with no build is for a person to say here. GM days come from the roadmap (Kanban), which keeps no FCS day.${Q.has_fix_builds ? '' : ' The bugs on this page were read before that field was kept: the fix shows after the next read (Monday 08:00).'}`, `<b>Critical 與修正版本</b> Critical＝S1、S2。修正版本取自 eCL 的「Close to build」：不在 Kanban 上的版本算 hotfix，之後的 Kanban 版本算「後續版本解掉」，未結案為「尚未修正」；已結案但沒有 build 的請在此標示。GM 日取自 roadmap（Kanban），其中沒有 FCS 日。${Q.has_fix_builds ? '' : '此頁的問題是在保存該欄位之前讀取的，下次讀取（週一 08:00）後才會顯示修正版本。'}`),
+    tx('<b>Crash-free D+7 and D+30</b> users with no crash ÷ users over the first 7 and 30 days from the version\'s launch (the first day it had 1,000 users); empty until those days have passed or where no crash reading holds the version. Fatal crashes and ANRs cannot be told apart: the connected source (GA4) has no such field, and Crashlytics and Play Console are not connected.', '<b>無當機 D+7、D+30</b> 版本上線（首次達 1,000 位使用者之日）後前 7 天與 30 天，未遇當機的使用者 ÷ 使用者；天數未滿或當機讀數未含該版本時為空。無法區分 fatal crash 與 ANR：已連接的來源（GA4）沒有該欄位，Crashlytics 與 Play Console 尚未連接。')].map(t => `<p class="fx">${t}</p>`).join('');
+  const meta = `<span>${tx(`${num(Q.read.bugs)} eBugs since ${liveDay(Q.read.since)}`, `${liveDay(Q.read.since)} 起共 ${num(Q.read.bugs)} 張 eBug`)}</span><span>${tx('eCL read', 'eCL 讀取時間')} ${cbWhen(new Date(Q.read.at).toISOString())}</span>`
+    + `${Q.read.complete ? '' : `<span class="cb-warn">${tx(`read back to ${liveDay(Q.read.reached)} only`, `僅讀到 ${liveDay(Q.read.reached)}`)}</span>`}${Q.read.error ? `<span class="cb-warn" title="${cbEsc(Q.read.error)}">${tx('last read failed', '上次讀取失敗')}</span>` : ''}`;
+  return `${head(meta)}<div id="rel-view">${releasePanel(Q, state)}</div><article class="card vcard rel-rest">${inTab ? csHtml(Q.cs, known, active.version) : `<details class="st rpl" data-k="rel-means"><summary>${tx('What each figure means', '各項數字的意義')}</summary><div class="ebox">${notes}</div></details>${cs}`}${esc ? `<div class="resc"><h3>${tx('Bugs found after GM and why they were missed', 'GM 後發現的問題與外漏原因')}</h3><p class="fx">${mayset ? tx('Every bug found on this version after its GM, whoever found it; only customer service\'s count in the numbers. What eCL shows is filled in; correct or complete it in the menus under each bug.', '此版本 GM 後發現的所有問題，不論由誰發現；只有來自客服的計入數字。eCL 有的資料已自動帶入，其餘請在每張單下方的選單修正或補上。') : tx('Every bug found on this version after its GM, whoever found it; only customer service\'s count in the numbers. The menus are set on the team\'s own pages, not on the hub.', '此版本 GM 後發現的所有問題，不論由誰發現；只有來自客服的計入數字。選單需在團隊自己的頁面上設定，hub 上無法儲存。')}</p>${mayset && !D.local ? `<label class="el eby"><span>${tx('Your name, kept with what you set', '你的名字（會與標示一起保存）')}</span><input id="eby" autocomplete="name" maxlength="60" value="${cbEsc(signedAs())}"></label>` : ''}${esc}</div>` : ''}${!inTab && trend ? `<div class="lcs">${trend}</div>` : ''}</article></section>`;
 }
 function renderRel(prodName) {
   $('none').hidden = true; document.querySelector('.bar').hidden = true;
   const where = `${prodName} ${platName(VIEW.plat)}`, k = `${VIEW.prod}/${VIEW.plat}`;
-  $('f').textContent = tx('Bugs are read from eCL with the Monday snapshot and kept on the computer that serves these pages; why a bug was missed is kept in the repo. All times Taipei.', '問題隨每週一的快照從 eCL 讀取，保存在提供此頁面的電腦上；外漏原因保存在儲存庫中。時間皆為台北時間。');
+  $('f').textContent = tx('Bugs are read from eCL with the Monday snapshot and kept on the computer that serves these pages; why a bug was missed is kept in the repo. CS issues come from the support team\'s weekly report, read by an agent and kept on the same computer. All times Taipei.', '問題隨每週一的快照從 eCL 讀取，保存在提供此頁面的電腦上；外漏原因保存在儲存庫中。客服問題取自客服團隊的每週報告，由 agent 讀取後保存在同一台電腦上。時間皆為台北時間。');
   toUrl();
   if (!VIEW.plat) { QUAL_KEY = ''; $('list').innerHTML = ''; $('none').hidden = false; $('none').textContent = tx(`No table for ${prodName} yet.`, `${prodName} 還沒有表格。`); return; }
   const Q = QUAL[k];
   if ((!Q || Date.now() - Q.got > 300_000) && !QUAL_BUSY[k]) loadQual(k);
   if (!Q) { QUAL_KEY = ''; $('list').innerHTML = `<p class="cnone lwait" role="status">${tx('Reading… (the first read of a product takes about a minute)', '讀取中…（產品首次讀取約需一分鐘）')}</p>`; return; }
   if (Q.failed) { QUAL_KEY = ''; $('list').innerHTML = `<p class="cnone lwait" role="alert">${cbEsc(tx(`Not read: ${Q.failed}`, `未讀取：${Q.failed}`))} <button type="button" class="ghost" data-qre>${tx('Try again', '再試一次')}</button></p>`; return; }
-  const key = JSON.stringify([L, k, Q.got, QUAL_ALL, ESC_F, matchMedia('(max-width: 600px)').matches]);
-  if (key !== QUAL_KEY || !$('list').firstChild) { QUAL_KEY = key; $('list').innerHTML = relHtml(Q, where); }
+  // A detail inside a tab rebuilds only the panel; another tab rebuilds what is under it too (it is that version's).
+  const state = releaseState(), { rows, active } = releaseRows(Q, state), tab = state.brief && active?.version === state.version ? active.version : '';
+  // a version's list of bugs starts open the first time its tab is shown
+  if (tab && !CS_OPENED[`${k}/${tab}`]) { CS_OPENED[`${k}/${tab}`] = 1; LOPEN.add(`esc-${tab}`); }
+  const key = JSON.stringify([L, k, Q.got, rows.length, tab, ESC_F, CS_F, matchMedia('(max-width: 600px)').matches]);
+  const panelKey = JSON.stringify(state);
+  if (key !== QUAL_KEY || !$('list').firstChild || panelKey !== REL_PANEL_KEY) {
+    if (key !== QUAL_KEY || !$('list').firstChild) $('list').innerHTML = relHtml(Q, where, state);
+    else if ($('rel-view')) $('rel-view').innerHTML = releasePanel(Q, state);
+    QUAL_KEY = key; REL_PANEL_KEY = panelKey;
+    // keep the open tab in sight inside its strip, without moving the page
+    const strip = $('rel-view')?.querySelector('.rel-tabs'), cur = strip?.querySelector('[aria-current]');
+    if (cur && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = cur.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2;
+  }
   document.querySelectorAll('#list details[data-k]').forEach(d => { if (d.dataset.w) return; d.dataset.w = 1; if (LOPEN.has(d.dataset.k)) d.open = true; d.addEventListener('toggle', () => d.open ? LOPEN.add(d.dataset.k) : LOPEN.delete(d.dataset.k)); });
   wireCharts();
 }
 async function postEscape(body, done) {
   const k = `${VIEW.prod}/${VIEW.plat}`;
-  try { const r = await fetch('/escapes/tag', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ product: VIEW.prod, platform: VIEW.plat, ...body }) }); const j = await r.json(); if (!r.ok || j.error) throw new Error(j.error ?? r.status);
+  try { const r = await fetch('/escapes/tag', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ product: VIEW.prod, platform: VIEW.plat, by: $('eby')?.value.trim() || signedAs(), ...body }) }); const j = await r.json(); if (!r.ok || j.error) throw new Error(j.error ?? r.status);
     QUAL[k] = { ...j, got: Date.now() }; render(); done?.(); return true; }
   catch (e) { alert(tx(`Not saved: ${e.message}`, `未儲存：${e.message}`)); render(); return false; }
 }
@@ -1113,9 +1490,14 @@ function renderLive(prodName) {
   document.querySelectorAll('#list details[data-k]').forEach(d => { if (d.dataset.w) return; d.dataset.w = 1; if (LOPEN.has(d.dataset.k)) d.open = true; d.addEventListener('toggle', () => d.open ? LOPEN.add(d.dataset.k) : LOPEN.delete(d.dataset.k)); });
   wireCharts();
 }
-$('list').addEventListener('change', e => { if (e.target.dataset?.esc) { tagEscape(e.target); return; }
+// one menu under a customer-support issue changed: its version or its category, over what the report says
+async function fixCs(sel) { const k = `${VIEW.prod}/${VIEW.plat}`, key = sel.dataset.csfix, f = sel.dataset.f;
+  try { const r = await fetch('/cs/correct', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ product: VIEW.prod, platform: VIEW.plat, report: sel.dataset.r, key, [f]: sel.value }) }); const j = await r.json(); if (!r.ok || j.error) throw new Error(j.error ?? r.status);
+    QUAL[k] = { ...j, got: Date.now() }; render(); document.querySelector(`[data-csfix="${CSS.escape(key)}"][data-f="${f}"]`)?.focus(); toast(cbEsc(tx('Saved.', '已儲存。'))); }
+  catch (e) { alert(tx(`Not saved: ${e.message}`, `未儲存：${e.message}`)); QUAL_KEY = ''; render(); } }
+$('list').addEventListener('change', e => { if (e.target.id === 'eby') { try { localStorage.setItem('spec-agent-v2-q-by', e.target.value.trim()); } catch (err) {} return; } if (e.target.dataset?.csfix) { fixCs(e.target); return; } if (e.target.dataset?.esc) { tagEscape(e.target); return; }
   if (e.target.id === 'kweek') { KB.week = e.target.value; toUrl(); loadLive(`${VIEW.prod}/${VIEW.plat}`); return; } });
-// a bug the list lacks, added by its code to the version it escaped (this computer only)
+// a bug the list lacks, added by its code to the version it escaped
 $('list').addEventListener('submit', e => { const fm = e.target.closest('[data-eadd]'); if (!fm) return; e.preventDefault();
   const code = fm.elements.code.value.trim().toUpperCase(), version = fm.dataset.eadd; if (!code) return;
   postEscape({ code, version, source: fm.elements.source.value }, () => toast(cbEsc(tx(`${code} added to ${version}.`, `已將 ${code} 加入 ${version}。`)))); });
@@ -1123,7 +1505,35 @@ $('list').addEventListener('click', e => {
   const k = `${VIEW.prod}/${VIEW.plat}`;
   if (e.target.closest('[data-livere]')) { delete LIVE[k]; render(); return; }
   if (e.target.closest('[data-qre]')) { delete QUAL[k]; render(); return; }
-  if (e.target.closest('[data-qall]')) { QUAL_ALL = true; render(); return; }
+  const pick = e.target.closest('[data-release]'), detail = e.target.closest('[data-rel-detail]');
+  if (pick || detail || e.target.closest('[data-rel-back], [data-qall]')) {
+    const s = releaseState(), wasBrief = s.brief;
+    if (pick) {
+      if (!wasBrief) history.pushState(null, '', location.href);
+      s.version = pick.dataset.release; s.brief = true;
+      if (!wasBrief) s.detail = '';
+    } else if (detail) s.detail = detail.dataset.relDetail;
+    else if (e.target.closest('[data-rel-back]')) { s.brief = false; s.detail = 'reports'; }
+    else s.all = true;
+    render();
+    const focus = detail ? '[data-rel-detail][aria-pressed="true"]' : '.rel-tabs [aria-current]';
+    const target = $('rel-view')?.querySelector(focus);
+    target?.focus({ preventScroll: true });
+    if (s.brief && !wasBrief) $('rel-view')?.scrollIntoView({ block: 'start' });
+    else if (!detail) target?.scrollIntoView({ block: 'nearest' });
+    return;
+  }
+  const jump = e.target.closest('[data-rel-esc], [data-csv]');
+  if (jump) {
+    e.preventDefault();
+    // what belongs to a version is in its tab: open that tab first when the link is followed from outside it
+    const v = jump.dataset.csv ?? jump.dataset.relEsc, id = jump.dataset.csv ? `csv-${v}` : `esc-${v}`;
+    if (!$(id) && (QUAL[k]?.rows ?? []).some(r => r.released && r.version === v)) { const s = releaseState(); if (!s.brief) history.pushState(null, '', location.href); s.version = v; s.brief = true; s.detail = ''; render(); }
+    const box = $(id);
+    if (box) { if (box.tagName === 'DETAILS') box.open = true; box.scrollIntoView({ block: 'start' }); (box.querySelector('summary') ?? box).focus({ preventScroll: true }); }
+    return;
+  }
+  const cf = e.target.closest('[data-cf]'); if (cf) { const d = cf.dataset.cf, v = cf.dataset.v; CS_F[d] = v === '*' ? null : d === 'top' ? +v : v; if (d === 'per') { CS_F.cat = null; CS_F.src = null; } render(); document.querySelector(`[data-cf="${d}"][data-v="${CSS.escape(v)}"]`)?.focus(); return; }
   const ef = e.target.closest('[data-ef]'); if (ef) { const v = ef.dataset.ef, f = ESC_F[v] ??= {}; if (ef.dataset.v === '*') delete f[ef.dataset.d]; else f[ef.dataset.d] = ef.dataset.v; render(); document.querySelector(`[data-ef="${CSS.escape(v)}"][data-d="${ef.dataset.d}"][data-v="${CSS.escape(ef.dataset.v)}"]`)?.focus(); return; }
   const ed = e.target.closest('[data-edel]'); if (ed) { postEscape({ code: ed.dataset.edel, version: '' }, () => toast(cbEsc(tx(`${ed.dataset.edel} is off the list.`, `已將 ${ed.dataset.edel} 從清單移除。`)))); return; }
   const cr = e.target.closest('[data-cr]'); if (cr) { CR = cr.dataset.cr; toUrl(); render(); document.querySelector(`[data-cr="${CR}"]`)?.focus(); return; }
@@ -1149,8 +1559,11 @@ function render() {
   // the platform: the one chosen while this product has tables on it, else the one with the most; one without a table
   // cannot be chosen
   const nPlat = pl => mine.filter(x => x.p.platform === pl).length;
-  if (!nPlat(VIEW.plat)) VIEW.plat = mine.length ? [...PLATS].sort((a, b) => nPlat(b) - nPlat(a))[0] : '';
-  $('plats').innerHTML = (VIEW.plat ? '' : `<option value="" selected disabled hidden>${tx('No platform yet', '尚無平台')}</option>`) + PLATS.map(pl => `<option value="${pl}"${VIEW.plat === pl ? ' selected' : ''}${nPlat(pl) ? '' : ' disabled'}>${platName(pl)}</option>`).join('');
+  // (user, 2026-12-21) on Released versions a platform with customer-support data can be chosen too: PC, Mac and a
+  // product with no table at all have their weekly report and suggestion sheet there
+  const csPl = VIEW.tab === 'rel' ? D.cs?.[VIEW.prod] ?? [] : [], okPlat = pl => nPlat(pl) > 0 || csPl.includes(pl);
+  if (!okPlat(VIEW.plat)) VIEW.plat = mine.length ? [...PLATS].sort((a, b) => nPlat(b) - nPlat(a))[0] : csPl[0] ?? '';
+  $('plats').innerHTML = (VIEW.plat ? '' : `<option value="" selected disabled hidden>${tx('No platform yet', '尚無平台')}</option>`) + PLATS.map(pl => `<option value="${pl}"${VIEW.plat === pl ? ' selected' : ''}${okPlat(pl) ? '' : ' disabled'}>${platName(pl)}</option>`).join('');
   const platted = mine.filter(x => x.p.platform === VIEW.plat), nAt = platted.filter(isAt).length;
   $('tabs').innerHTML = [['next', tx('To do', '待辦事項'), 0, tx('Tasks to plan or do now for the versions under way and for AT, summarised by an agent', '進行中版本與 AT 現在該規劃或執行的工作，由 Agent 摘要')], ['runs', tx('Agentic runs', 'Agent 執行'), platted.length - nAt, tx('Tables tested by the agent, waiting for their conversion to AT', '由 Agent 測試、待轉成 AT 的表格')], ['at', tx('Regression (AT)', '回歸測試（AT）'), nAt, tx('Tables converted to automated tests', '已轉成自動化測試的表格')], ['live', tx('Crashes & known bugs', '當機與已知問題'), 0, tx('Crash rates from iDelphiva and the open eBugs of this product in eCL', '來自 iDelphiva 的當機率，以及此產品在 eCL 的未結 eBug')], ['rel', tx('Released versions', '已發布版本'), 0, tx('Quality after release: escaped bugs, customer tickets, hotfixes, DRE, crashes and the KPI lights, a row per version', '發布後品質：每版的外漏問題、客服單、hotfix、DRE、當機與 KPI 燈號')]]
     .map(([id, label, n, tip]) => `<button type="button" role="tab" id="tab-${id}" data-tab="${id}" aria-controls="list" aria-selected="${VIEW.tab === id}" tabindex="${VIEW.tab === id ? 0 : -1}" title="${cbEsc(tip)}">${label}</button>`).join('');
@@ -1206,7 +1619,7 @@ function render() {
     + `<optgroup label="${cbEsc(tx('One version', '單一版本'))}">${vers.map(v => opt(v, vName(v), nVer(v))).join('')}</optgroup>`;
   $('q').placeholder = tx('Search features…', '搜尋功能…'); $('q').setAttribute('aria-label', tx('Search features', '搜尋功能'));
   const lgi = (c, en, zh) => `<span><i class="${c}" aria-hidden="true"></i>${tx(en, zh)}</span>`;
-  $('lg').innerHTML = `<span>${tx('Bar under each feature:', '功能下方長條：')}</span>${lgi('p', 'Pass', '通過')}${lgi('f', 'Fail', '失敗')}${lgi('b', 'Blocked', '受阻')}${VIEW.tab === 'at' ? lgi('s', 'Skipped', '略過') : lgi('n', 'Not run', '尚未執行')}`;
+  $('lg').innerHTML = `<span>${tx('Bar under each feature:', '功能下方長條：')}</span>${lgi('p', 'Pass', '通過')}${lgi('f', 'Fail', '失敗')}${VIEW.tab === 'at' ? lgi('b', 'Broken', '中斷') : lgi('b', 'Blocked', '受阻')}${VIEW.tab === 'at' ? lgi('s', 'Skipped', '略過') : lgi('n', 'Not run', '尚未執行')}`;
   $('sort').setAttribute('aria-label', tx('Sort features', '功能排序'));
   $('sort').innerHTML = SORTS.map(([id, en, zh]) => `<option value="${id}"${id === SORT ? ' selected' : ''}>${tx(`Sort: ${en}`, `排序：${zh}`)}</option>`).join('');
   document.querySelector('.bar').hidden = !platted.length; $('q').hidden = false; $('sort').hidden = false;
@@ -1416,7 +1829,35 @@ addEventListener('pageshow', e => { if (e.persisted) refresh(); });
 addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 // a version known only from a TR is still being looked up: fetch the list once more when it is in
 let trWait = 0; const trAgain = () => { if (D.trPending && trWait++ < 5) setTimeout(refresh, 3000); };
-async function refresh() { try { const r = await fetch('/boards.json', { cache: 'no-store' }); if (r.ok) { D = await r.json(); render(); trAgain(); } } catch (e) {} }
+// A redraw nobody asked for (the files changed, a run recorded a result) must not move what is being read (user,
+// 2026-12-18): only the nodes that differ are touched (cbQuiet), and the first row in view is put back where it
+// was when rows came or went above it. Rows are known by their id, else by the first link they hold.
+// (cbKeep, shared with the table pages' tab bar and the AT pages: scripts/pages.ts › QUIET_JS).
+const redraw = () => cbKeep(render, '#list [id], #list .feat, #list tr, #list li, #list article');
+// the list again, when it is no longer the one shown (?v: nothing comes back otherwise); one at a time
+let REFRESHING = false, REFRESH_AGAIN = false;
+async function refresh() {
+  if (REFRESHING) { REFRESH_AGAIN = true; return; } REFRESHING = true;
+  try { const r = await fetch(`/boards.json?v=${encodeURIComponent(D_V)}`, { cache: 'no-store' }); if (r.status === 200) { D = await r.json(); D_V = r.headers.get('x-spec-agent-v2-v') ?? ''; redraw(); trAgain(); } } catch (e) {}
+  REFRESHING = false; if (REFRESH_AGAIN) { REFRESH_AGAIN = false; refresh(); }
+}
+// The server says when what this page shows may have changed (cbLive: pushed, or asked every 3 s from another
+// computer): the lists (dash), and what the last two tabs fetched on their own (crash, quality), read again only for
+// the tab that is open. A hidden tab asks for nothing and catches up when it is shown.
+// A change to this page's own script reloads it once that disturbs nobody (cbFresh: back in view, or 30 s with no
+// input), never over a comment being written; other scripts or a server that started again only mean: read again.
+const SEEN = { code: LIVE0.code, dash: LIVE0.dash, crash: LIVE0.crash, quality: LIVE0.quality };
+const fresh = cbFresh(() => Object.values(C_DRAFT).some(Boolean));
+function stamped(s) {
+  if (s.pages && s.pages.boards !== LIVE0.page) { fresh(); return; }
+  if (document.hidden) return;
+  if (s.code > SEEN.code) { SEEN.code = s.code; SEEN.dash = Math.max(SEEN.dash, s.dash); for (const k in LIVE) LIVE[k].got = 0; for (const k in QUAL) QUAL[k].got = 0; refresh(); }
+  if (s.dash > SEEN.dash) { SEEN.dash = s.dash; refresh(); }
+  if (s.crash > SEEN.crash) { SEEN.crash = s.crash; for (const k in LIVE) LIVE[k].got = 0; if (VIEW.tab === 'live') redraw(); }
+  if (s.quality > SEEN.quality) { SEEN.quality = s.quality; for (const k in QUAL) QUAL[k].got = 0; if (VIEW.tab === 'rel') redraw(); }
+}
+cbLive(stamped);
+addEventListener('visibilitychange', async () => { if (document.hidden) return; try { stamped(await (await fetch('/__stamp', { cache: 'no-store' })).json()); } catch (e) {} });
 // while a run is going, its counts are read again every 10 seconds, as Progress does (user, 2026-12-17)
 setInterval(() => { if (!document.hidden && D.products?.some(pr => pr.features.some(f => f.platforms.some(p => p.last?.live)))) refresh(); }, 10000);
 render(); trAgain();

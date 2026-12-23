@@ -56,9 +56,9 @@ The spec agent v1's cases as an input (REQ-008, REQ-011) and the one Design sour
   screenshots the Launcher; what it removed (local History, Pink toggles) goes in the checkpoint.
 - **No sign-in on iOS; buy sandbox credits as needed (user, 2026-12-16).** PowerDirector iOS runs, rechecks and
   verifies work signed out (`Account: Not signed in (Free)`): a signed-out app is never a blocker and never a user
-  step. When a row needs credits the agent buys the sandbox pack itself (`app-setup.ts <run dir> topup --confirm`,
-  only when Apple's sheet says 「You will not be charged」; it still stops at a password prompt), with no separate
-  go-ahead.
+  step. When a row needs credits the agent buys the sandbox packs itself (`app-setup.ts <run dir> topup --need auto
+  --confirm`, before the run's first segment; only when Apple's sheet says 「You will not be charged」; at
+  Apple's password prompt it waits for the user, then exit 3), with no separate go-ahead.
 - **Segment start.** `device.ts <run dir> restart` brings PowerDirector back in front, with a fresh WDA when the live one is over 3 h old or gone.
 - **Pink debug overlay (run steps 3 and 4).** Fault injection (PDR builds): on the Launcher scrolled to the top,
   `burst 267 95 10` reveals the Pink debug overlay; tap its bubble (37, 95) › ☰ tweaks › `[z] <feature>`. Record
@@ -142,6 +142,11 @@ The spec agent v1's cases as an input (REQ-008, REQ-011) and the one Design sour
 
 ### AIGC Watermark runs on Android
 
+- **Known ways (2026-12-21, REQ-057).** R6 and R7 took about nine AI steps a case, three times the Reel Creator
+  tables. From the next run: `credits`, `c2pa-tool`, `share-app` and `observability-asset` rows are in the replay
+  flows like any other, the rows with no flow have their last route, and `recipes/reel-templates-walk.steps` and
+  `recipes/music-controls.steps` are drafts from R7 (read each and finish its comment before its first use). The
+  first run on them is the check: compare it with R7 (`run-compare.ts`).
 - **Use the wait is on (user, 2026-12-18, REQ-039; run step 9).** A segment runs its `phases.json` ›
   `while_waiting` rows (entry-opening and source rows of the next entries) during a generation, then goes back to
   the result. Each AI tool keeps its tasks in its own task list (☰ Menu or Mine › My Artwork › <tool>, or the tool's

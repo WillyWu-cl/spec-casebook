@@ -6,17 +6,27 @@ import { join } from 'node:path';
 import { sharedCss } from './lib/page-shared.ts';
 
 type Copy = { en: string; zh: string };
+// Disjoint groups of logged work, in the same order on both sides of a comparison.
+type Activity = { tokens: number; weeklyPct: number; activeMinutes: number };
+type Findings = { title: Copy; findings: { name: Copy; detail: Copy }[] };
 type Run = {
   plan: string;
   weeklyPct: number | null;  // Progress estimate in percentage points, before any scenario adjustment
+  testAgents?: { weighted: number; runWeighted: number }; // matched cases and full Progress run
   activeMinutes: number | null;
   adjustment?: { factor: number; reason: Copy };
+  activity?: { tokens: number; parts: (Activity | null)[] };
 };
 type Pair = { workflow: string; label: Copy; before: string; after: string; project?: boolean };
 export type Comparison = {
   scope: string[]; period: string; headline: Copy; summary: Copy;
   runs: Record<string, Run>; comparisons: Pair[];
   methods: { name: Copy; detail: Copy }[];
+  analysis?: Findings | (Findings & {
+    activities: Copy[]; basis: Copy; breakdownTitle?: Copy; otherWork?: Copy;
+    // Optional disjoint test areas following the named activities in each run's parts.
+    remainingAreas?: Copy[];
+  });
   monthlyUSD?: Record<string, number>;
   annual?: { currency: string; spend: number; testingPct: number };
   notes?: Copy[];
@@ -43,11 +53,22 @@ function amount(value: number, field: string) {
   return value;
 }
 
+// Preserve the Progress calibration. Apply the matched test-agent fraction only to
+// process comparisons. A separate comparison across plans retains the full run.
+function agentWeekly(run: Run) {
+  if (!run.testAgents || run.weeklyPct === null) throw new Error('Missing test-agent usage or Progress estimate');
+  const { weighted, runWeighted } = run.testAgents;
+  if (!amount(runWeighted, 'run weight') || amount(weighted, 'test-agent weight') > runWeighted)
+    throw new Error('Test-agent weight must be within the full run');
+  return amount(run.weeklyPct, 'weeklyPct') * weighted / runWeighted;
+}
+
 // Keep full precision until display. Plan percentages do not share a denominator across plans.
-function measures(run: Run, fee?: number) {
+function measures(run: Run, fee?: number, agentsOnly = false) {
   const factor = run.adjustment ? amount(run.adjustment.factor, 'adjustment factor') : 1;
   if (!factor) throw new Error('Adjustment factor must be positive');
-  const weekly = run.weeklyPct === null ? null : amount(run.weeklyPct, 'weeklyPct') * factor;
+  const share = agentsOnly ? agentWeekly(run) : run.weeklyPct;
+  const weekly = share === null ? null : amount(share, 'weeklyPct') * factor;
   const time = run.activeMinutes === null ? null : amount(run.activeMinutes, 'activeMinutes');
   const cost = weekly === null || fee === undefined ? null : weekly / 100 * amount(fee, 'monthlyUSD') * 12 / 52;
   return { weekly, time, cost };
@@ -68,7 +89,7 @@ function metric(a: number | null, b: number | null, kind: 'weekly' | 'time' | 'c
   return cell(kind === 'time' ? timeDelta : delta, pair, tone(change));
 }
 
-function impact(reductions: number[], annual: Comparison['annual'], notes: string[]) {
+function impact(reductions: number[], annual: Comparison['annual'], notes: string[], portfolio?: number) {
   if (!reductions.length) {
     if (annual) throw new Error('Annual impact needs at least one comparable pair marked project');
     return '';
@@ -83,6 +104,17 @@ function impact(reductions: number[], annual: Comparison['annual'], notes: strin
     const budget = amount(spend, 'annual spend') * testingPct / 100;
     const money = new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 0 });
     const estimate = new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumSignificantDigits: 2 });
+    if (portfolio !== undefined) {
+      const volume = 1 / (1 - portfolio);
+      notes.push(tx(
+        `We assume an annual AI budget of ${money.format(spend)} with ${testingPct}% for testing. Using the lowest and highest suite reductions (${savings}) gives ${range(r => estimate.format(budget * r))} per year.`,
+        `假設每年 AI 預算為 ${money.format(spend)}，其中 ${testingPct}% 用於測試。若套用各組最低與最高降幅（${savings}），每年可節省 ${range(r => estimate.format(budget * r))}。`));
+      return `<section class="projection"><h2>${tx('Annual outlook at the same mix of tests', '按相同測試組合估算全年效益')}</h2>
+        <div class="impact"><div>${tx('Potential annual savings', '全年可節省金額')}<b>${estimate.format(budget * portfolio)}</b>
+          <small>${money.format(budget)} × ${pct(portfolio * 100)} ${tx('less AI usage', '用量降幅')}</small></div>
+        <div>${tx('Or, with the same AI allowance', '或維持相同的 AI 額度')}<b>${tx(`${Math.round((volume - 1) * 100)}% more test rounds`, `可多執行 ${Math.round((volume - 1) * 100)}% 的測試輪次`)}</b>
+          <small>${tx('Fixed subscription fees may stay the same.', '固定訂閱費用可能維持不變。')}</small></div></div></section>`;
+    }
     cards.push(`<div>${tx('Potential annual savings', '全年可省成本')}<b>${range(r => estimate.format(budget * r))}</b>
       <small>${tx('Annual testing spend', '全年測試費用')} ${money.format(budget)} × ${savings}</small></div>`);
     notes.push(tx(`Testing accounts for ${testingPct}% of an assumed ${money.format(spend)} annual AI budget. Fixed fees may stay the same.`,
@@ -97,19 +129,148 @@ function impact(reductions: number[], annual: Comparison['annual'], notes: strin
     <div class="impact">${cards.join('')}</div></section>`;
 }
 
+// Count each interval once and retain the remainder. These are observed changes in
+// the same groups of cases, not estimates of independent treatment effects.
+function savings(data: Comparison, methods: string, agentsOnly: boolean) {
+  const analysis = data.analysis;
+  const cards = analysis?.findings.map(f => `<div><strong>${bi(f.name)}</strong><small>${bi(f.detail)}</small></div>`).join('');
+  const findings = analysis && cards ? `<section><h2>${bi(analysis.title)}</h2><div class="findings">${cards}</div></section>` : '';
+  if (!analysis || !('activities' in analysis))
+    return `${findings}<section><h2>${tx('What changed', '優化方案')}</h2>${methods}</section>`;
+  const fields: (keyof Activity)[] = agentsOnly ? ['weeklyPct', 'activeMinutes'] : ['tokens', 'weeklyPct', 'activeMinutes'];
+  const areas = analysis.remainingAreas ?? [];
+  const labels = [...analysis.activities, ...areas].map(bi);
+  if (areas.length && (!agentsOnly || !analysis.activities.length))
+    throw new Error('Remaining areas require named test-agent activities');
+  const seen = new Set<string>(), plans = new Set<string>();
+  function values(id: string) {
+    const r = data.runs[id], log = r.activity;
+    if (!log || r.adjustment || r.activeMinutes == null || r.weeklyPct == null || log.parts.length !== labels.length)
+      throw new Error('Activity breakdown needs complete, unadjusted measures and matching groups');
+    if (seen.has(id)) throw new Error('Activity breakdown cannot count the same run twice');
+    seen.add(id);
+    plans.add(r.plan);
+    const total = { tokens: log.tokens, weeklyPct: agentsOnly ? agentWeekly(r) : r.weeklyPct, activeMinutes: r.activeMinutes };
+    const remainder = { ...total };
+    for (const k of ['tokens', 'weeklyPct', 'activeMinutes'] as const) {
+      amount(total[k], k);
+      for (const part of log.parts) if (part !== null) remainder[k] -= amount(part[k], k);
+      if (remainder[k] < -1e-7) throw new Error('Activity groups exceed the run total');
+      if (Math.abs(remainder[k]) < 1e-7) remainder[k] = 0;
+    }
+    if (areas.length) {
+      if (Object.values(remainder).some(n => n > 0)) throw new Error('Remaining areas must account for the full run');
+      return [total, ...log.parts];
+    }
+    return [total, ...log.parts, remainder];
+  }
+  const pairs = data.comparisons.filter(p => data.runs[p.before].plan === data.runs[p.after].plan &&
+    (data.runs[p.before].activity || data.runs[p.after].activity)).map(p => {
+    const before = values(p.before), after = values(p.after);
+    if (before.some((a, i) => (a === null) !== (after[i] === null)))
+      throw new Error('Use the same activity groups before and after');
+    return { name: esc(p.workflow), before, after };
+  });
+  if (!pairs.length || plans.size !== 1 || !labels.length) throw new Error('Activity breakdown requires one plan and matched runs');
+  const scopes = pairs.map(p => ({ name: p.name, items: [p] }));
+  if (pairs.length > 1) scopes.unshift({ name: tx('All workflows', '全部流程'), items: pairs });
+  const names = [tx('Net reduction', '淨降幅'), ...labels];
+  if (!areas.length) names.push(agentsOnly ? tx('Other and shared work', '其他與重疊工作') : tx('Other work and overhead', '其他工作與收尾'));
+  const buttons = scopes.map(({ name }, i) => `<button class="cb-chip" type="button" aria-controls="scope-${i}" aria-pressed="${!i}">${name}</button>`).join('');
+  const panels = scopes.map(({ name, items }, index) => {
+    let hasOffset = false;
+    const sum = (side: 'before' | 'after', j: number, k: keyof Activity) =>
+      items.reduce((s, p) => s + (p[side][j]?.[k] ?? 0), 0);
+    const delta = (j: number, k: keyof Activity) => sum('before', j, k) - sum('after', j, k);
+    // The original total is the common denominator, including for negative or zero net savings.
+    const row = (label: string, indexes: number[], style = '') => {
+      const i = indexes[0];
+      if (!indexes.some(j => items.some(p => p.before[j]))) return '';
+      const cells = fields.map(k => {
+        const net = delta(0, k), change = indexes.reduce((s, j) => s + delta(j, k), 0), abs = Math.abs(change);
+        if (i && !indexes.some(j => sum('before', j, k) || sum('after', j, k))) return cell('—');
+        if (agentsOnly) {
+          const baseline = sum('before', 0, k);
+          if (!baseline) return cell('—');
+          const rate = 100 * change / baseline;
+          const rounded = +rate.toFixed(2);
+          const text = (rounded < 0 ? '−' : '') + Math.abs(rounded).toFixed(2) + '%';
+          if (rounded < 0) hasOffset = true;
+          if (style) return `<td class="${rounded < 0 ? 'up' : ''}">${text}</td>`;
+          const width = Math.min(100, Math.abs(rate)).toFixed(2);
+          return `<td><span class="share ${rounded < 0 ? 'up' : ''}"><span aria-hidden="true" class="track"><i style="width:${width}%"></i></span>${text}</span></td>`;
+        }
+        const share = net > 0 ? pct(100 * change / net).replace('-', '−') : '—';
+        const unit = k === 'tokens' ? (abs / 1e6).toFixed(1) + 'M' : k === 'weeklyPct' ? abs.toFixed(2) + '&nbsp;pp' : minutes(abs);
+        const value = (change < 0 ? '−' : '') + unit;
+        const relative = sum('before', 0, k) > 0 ? signedPct(-100 * net / sum('before', 0, k)) : '';
+        return i === 0 ? cell(value, relative, tone(-change)) : cell(share, value, change < 0 ? 'up' : '');
+      }).join('');
+      const explanation = !areas.length && i === names.length - 1 && agentsOnly
+        ? `<small>${analysis.otherWork ? bi(analysis.otherWork) : tx(
+          'Other checks and work shared by several changes, counted once.',
+          '其他檢查與多項調整重疊的工作，每項只計一次。')}</small>`
+        : '';
+      return `<tr${style ? ` class="${style}"` : ''}><th scope="row">${label}${explanation}</th>${cells}</tr>`;
+    };
+    const ids = names.map((_, j) => j).slice(1);
+    const lines = (indexes: number[]) => indexes.map(j => row(names[j], [j])).join('');
+    const section = (title: string, indexes: number[]) => row(title, indexes, 'subtotal') + lines(indexes);
+    const rows = agentsOnly
+      ? (areas.length
+        ? section(tx('Work using the changes', '採用調整措施的工作'), ids.slice(0, analysis.activities.length))
+          + section(tx('Remaining checks by area', '其餘檢查依測試項目分類'), ids.slice(analysis.activities.length))
+        : lines(ids)) + row(names[0], [0], 'net')
+      : row(tx('Net savings', '合計節省'), [0]) + lines(ids);
+    return `<div id="scope-${index}"${index ? ' hidden' : ''}><table>
+      <caption>${name}</caption><thead><tr>
+      <th scope="col">${tx('Activity', '測試活動')}</th>${agentsOnly ? '' : `<th scope="col">${tx('Tokens saved', '節省的 token')}</th>`}
+      <th scope="col">${agentsOnly ? tx('AI usage saved', 'AI 用量節省幅度') : tx('Est. weekly savings', '每週預估節省額度')}</th><th scope="col">${agentsOnly ? tx('Testing time saved', '測試時間節省幅度') : tx('Time saved', '節省的時間')}</th>
+      </tr></thead><tbody>${rows}</tbody></table>${hasOffset ? `<small>${tx(
+        'Negative values show extra usage or time that reduced the overall savings.',
+        '負值代表增加的用量或時間，會抵銷部分節省量。')}</small>` : ''}</div>`;
+  }).join('');
+  if (agentsOnly) {
+    return `${analysis.breakdownTitle ? findings : ''}<section class="breakdown shares">
+      <h2 id="split-title">${bi(analysis.breakdownTitle ?? analysis.title)}</h2>
+      <p>${bi(analysis.basis)}</p>
+      <div class="cb-cluster" role="group" aria-labelledby="split-title">${buttons}</div>
+      <div aria-live="polite">${panels}</div>
+      <small>${tx('Percentages use the old format’s total usage or time. The changes ran together, so we cannot isolate what each one caused. Rounding may affect totals.',
+        '各列以舊流程的總用量或總時間為基準。多項措施同時實施，無法單獨判定各項成效。四捨五入可能造成合計差異。')}</small>
+      <details><summary>${tx('How the changes worked', '四項調整的做法')}</summary>${methods}</details></section>`;
+  }
+  return `${findings}
+    <section class="breakdown">
+      <h2 id="split-title">${tx('Share of net savings by activity', '各項活動占淨節省量的比例')}</h2>
+      <p>${tx('The changes ran together, so we can measure where savings occurred but cannot isolate each change’s effect. A share can exceed 100% when other work took longer.',
+        '多項調整同時實施，只能看出哪些活動節省了用量或時間，無法單獨判定各項調整的成效。其他工作若更耗時，部分活動的節省占比會超過 100%。')}</p>
+      <div class="cb-cluster" role="group" aria-labelledby="split-title">${buttons}</div>
+      <div aria-live="polite">${panels}</div>
+      <small>${tx('M = million tokens, including cache reads. pp = percentage points of the weekly allowance.',
+        'M 代表百萬個 token，含快取讀取。pp 代表每週額度的百分點。')}</small>
+      <details><summary>${tx('How we measured the changes', '各項調整的計算方式')}</summary>
+        <p>${bi(analysis.basis)}</p>${methods}</details>
+    </section>`;
+}
+
 export function comparisonPage(data: Comparison) {
   if (!data.comparisons.length || !data.methods.length || !data.scope.length) throw new Error('Provide scope, comparisons and methods');
   const used = new Set<string>(), plans = new Set<string>(), notes = new Set<string>();
   const groups = new Map<string, string[]>(), reductions: number[] = [];
+  const agentsOnly = data.comparisons.some(p => data.runs[p.before]?.testAgents || data.runs[p.after]?.testAgents);
+  const projectedRuns = new Set<string>(), projectedPlans = new Set<string>();
+  let oldTotal = 0, newTotal = 0;
   for (const pair of data.comparisons) {
     if (pair.before === pair.after) throw new Error('Choose two different runs');
+    const processPair = data.runs[pair.before]?.plan === data.runs[pair.after]?.plan;
     const [a, b] = [pair.before, pair.after].map(id => {
       if (!Object.hasOwn(data.runs, id)) throw new Error(`Unknown run: ${id}`);
       const run = data.runs[id];
       if (typeof run.plan !== 'string' || !run.plan.trim()) throw new Error(`Missing plan for ${id}`);
       used.add(id);
       plans.add(run.plan);
-      const m = measures(run, data.monthlyUSD?.[run.plan]);
+      const m = measures(run, data.monthlyUSD?.[run.plan], agentsOnly && processPair);
       if (run.adjustment && m.weekly !== null) {
         notes.add(`${bi(run.adjustment.reason)} ${run.weeklyPct!.toFixed(2)}% × ${run.adjustment.factor} ≈ ${pct(m.weekly)}`);
       }
@@ -120,25 +281,38 @@ export function comparisonPage(data: Comparison) {
       if (!same || a.weekly === null || b.weekly === null || b.weekly <= 0 || b.weekly >= a.weekly)
         throw new Error('Project only a verified same-plan reduction with positive estimates');
       reductions.push(1 - b.weekly / a.weekly);
+      if (agentsOnly) {
+        projectedPlans.add(a.plan);
+        for (const id of [pair.before, pair.after]) {
+          if (projectedRuns.has(id) || projectedPlans.size > 1) throw new Error('Annual estimate needs distinct runs on one plan');
+          projectedRuns.add(id);
+        }
+        oldTotal += a.weekly;
+        newTotal += b.weekly;
+      }
     }
     const rows = groups.get(pair.workflow) ?? [];
     rows.push(`<tr><th scope="row">${esc(pair.workflow)}<small>${bi(pair.label)}</small></th>
       ${metric(a.weekly, b.weekly, 'weekly', same)}${metric(a.time, b.time, 'time', same)}${metric(a.cost, b.cost, 'cost', same)}</tr>`);
     groups.set(pair.workflow, rows);
   }
-  notes.add(tx('Weekly figures use unrounded Progress estimates for each run. Plan limits differ.',
-    '每週用量採用進度頁各輪未四捨五入的估計值。不同方案的額度各自計算。'));
+  notes.add(agentsOnly ? tx('Each format comparison uses the test agents’ share of the Progress estimate for matching cases. Other sessions and final reporting are excluded.',
+    '各組流程比較只計入測試代理執行相同案例時占進度頁預估用量的比例，排除其他對話與最後撰寫報告的用量。') :
+    tx('Weekly figures use unrounded Progress estimates for each run. Plan limits differ.',
+      '每週用量採用進度頁各輪未四捨五入的估計值。不同方案的額度各自計算。'));
   const fees = [...plans].filter(p => data.monthlyUSD?.[p] !== undefined).map(p => `${esc(p)} ${usd(data.monthlyUSD![p])}`);
   if (fees.length) notes.add(tx('Cost per round ≈ weekly share × monthly fee × 12 ÷ 52.', '每輪成本 ≈ 每週用量占比 × 月費 × 12 ÷ 52。') + ' ' + fees.join(' / '));
   if (fees.length < plans.size) notes.add(tx('Cost requires a monthly fee for each plan.', '估算成本需要各方案月費。'));
   const footnotes = [...notes];
-  const annual = impact(reductions, data.annual, footnotes);
+  const annual = impact(reductions, data.annual, footnotes, oldTotal ? 1 - newTotal / oldTotal : undefined);
+  const list = `<ul class="notes">${[...footnotes, ...(data.notes ?? []).map(bi)].map(n => `<li>${n}</li>`).join('\n')}</ul>`;
   const fields: Record<string, string> = {
     TITLE: esc(data.headline.en), SCOPE: data.scope.map(s => `<span><span class="fact">${esc(s)}</span></span>`).join(''),
     HEADLINE: bi(data.headline), SUMMARY: bi(data.summary),
     ROWS: [...groups.values()].flat().join('\n'),
-    METHODS: data.methods.map(m => `<li><strong>${bi(m.name)}</strong><small>${bi(m.detail)}</small></li>`).join('\n'),
-    IMPACT: annual, NOTES: [...footnotes, ...(data.notes ?? []).map(bi)].map(n => `<li>${n}</li>`).join('\n'),
+    ANALYSIS: savings(data, `<ol class="methods">${data.methods.map(m => `<li><strong>${bi(m.name)}</strong><small>${bi(m.detail)}</small></li>`).join('\n')}</ol>`, agentsOnly),
+    FORECAST: agentsOnly ? annual : '', IMPACT: agentsOnly ? '' : annual,
+    NOTES: agentsOnly ? `<details class="assumptions"><summary>${tx('Results and assumptions', '測試結果與估算依據')}</summary>${list}</details>` : list,
     COUNT: tx(`${used.size} runs`, `${used.size} 輪測試`), PERIOD: esc(data.period),
   };
   return readFileSync(join(import.meta.dirname, 'comparison-page.tpl'), 'utf8')

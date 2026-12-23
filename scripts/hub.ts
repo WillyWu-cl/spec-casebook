@@ -9,11 +9,11 @@
 //                                               (what a run sends after each recorded case); --quiet: say nothing
 //                                               unless it fails for a new reason (the asks made in the background)
 // On the computer that is to be the hub:
-//   node scripts/hub.ts on [--passcode <code>] [--with-pages | --no-pages]
+//   node scripts/hub.ts on [--passcode <code> | --no-passcode] [--with-pages | --no-pages]
 //                                               mark it (its own setting), make the hub's folder, write hub.json.
 //                                               --with-pages: every `node scripts/pages.ts` on this computer also
 //                                               starts the hub's pages (one start for both); --no-pages undoes it
-//   node scripts/hub.ts serve                   start the hub's pages from that folder (network, kept passcode);
+//   node scripts/hub.ts serve                   start the hub's pages from that folder (network; a passcode only if one is set);
 //                                               starts them again by itself when a pull changed the server's own code
 //   node scripts/hub.ts autostart [on|off]      start the hub's pages at login and keep the computer awake for them
 //                                               (a LaunchAgent of this account; with no word: whether it is set)
@@ -29,7 +29,8 @@ import { ROOT, arg } from './lib/library.ts';
 import { DEFAULT_PORT, PUSH_KEY, SYNCED, freeSpace, hubAddress, hubFile, hubFolder, hubPort, hubSetting, hubSsh, installPushKey, isOwnAddress, lastPull, newPushKey, pushKeyInstalled, pushKeyPrint, lastPush, mergeState, ownAddress, pullLine, pullOnce, pushLine, pushMarks, pushOnce,
   recordPull, recordPush, setHub, setupHubFolder, hubPackages, size, tidy, writeHubAddress } from './lib/hub.ts';
 import { settingsFile } from './lib/settings.ts';
-import { execFileSync, spawn } from 'node:child_process';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
+import { supervise, supervised } from './lib/supervise.ts';
 import { existsSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { STATE_HOME } from './lib/legacy-names.ts';
@@ -76,7 +77,7 @@ if (!cmd) {
   console.log(`Hub (hub.json, committed): ${!a ? 'none named. On the computer that is to be the hub: node scripts/hub.ts on' : `${a}${isOwnAddress(a) ? ' (this computer)' : ''}`}`);
   if (a) console.log(`  ${await answers(a)}`);
   if (a && !s.on) console.log(`  Files go to ${hubSsh() ?? '(no ssh account in hub.json)'} with: node scripts/hub.ts push   (${existsSync(join(ROOT, PUSH_KEY)) ? 'signed in with the repo\'s own key, hub-key/: nothing to set up' : 'this checkout has no push key yet: git pull'})`);
-  console.log(`This computer: ${s.on ? `is the hub (since ${s.since?.slice(0, 10) ?? '?'}); passcode for other computers: ${s.passcode}` : 'is not the hub'}   (${settingsFile()})`);
+  console.log(`This computer: ${s.on ? `is the hub (since ${s.since?.slice(0, 10) ?? '?'}); ${s.passcode ? `passcode for other computers: ${s.passcode}` : 'no passcode (node scripts/hub.ts on --passcode <code> sets one)'}` : 'is not the hub'}   (${settingsFile()})`);
   if (s.on) {
     if (!isOwnAddress(a)) console.log(`  hub.json does not name this computer (${ownAddress(hubPort() ?? DEFAULT_PORT)}): node scripts/hub.ts address, then commit hub.json.`);
     const f = hubFolder();
@@ -94,12 +95,12 @@ if (!cmd) {
   const lp = lastPush();
   if (lp) console.log(`Last push from this checkout: ${lp.at.slice(0, 16).replace('T', ' ')} UTC, ${lp.what}: ${lp.line}${!lp.ok && lp.last_ok ? `   (last one that arrived: ${lp.last_ok.slice(0, 16).replace('T', ' ')} UTC)` : ''}`);
 } else if (cmd === 'on') {
-  const s = setHub(true, arg('passcode'), has('--with-pages') ? true : has('--no-pages') ? false : undefined);
+  const s = setHub(true, has('--no-passcode') ? null : arg('passcode'), has('--with-pages') ? true : has('--no-pages') ? false : undefined);
   if (!isOwnAddress(hubAddress())) { writeHubAddress(ownAddress(hubPort() ?? DEFAULT_PORT)); console.log(`${relative(process.cwd(), hubFile())}: now names this computer (${hubAddress()}, files to ${hubSsh()}). Commit and push it.`); }
   else if (!hubSsh()) { writeHubAddress(hubAddress()!); console.log(`${relative(process.cwd(), hubFile())}: added where files are sent (${hubSsh()}). Commit and push it.`); }
   const folder = hubFolder();
   for (const l of [...setupHubFolder(folder), ...seed(folder), ...installPushKey(folder)]) console.log(`  ${l}`);
-  console.log(`This computer is the hub. Folder: ${folder}. Passcode for other computers: ${s.passcode}`);
+  console.log(`This computer is the hub. Folder: ${folder}. ${s.passcode ? `Passcode for other computers: ${s.passcode}   (--no-passcode drops it)` : 'No passcode: anyone on the network with the address can open its pages (--passcode <code> sets one).'}`);
   console.log(`Other computers send files over SSH: turn on Remote Login here (System Settings › General › Sharing). They sign in with the repo's own key (hub-key/)${pushKeyInstalled(folder) ? ', which this computer now accepts for sending files only' : existsSync(join(ROOT, PUSH_KEY)) ? ': commit and push it, and this computer accepts it after its next pull' : ': make it with node scripts/hub.ts key new'}; nothing is typed on them.`);
   console.log(s.withPages ? 'The hub\'s pages start with every node scripts/pages.ts on this computer.' : 'Start the hub\'s pages: node scripts/hub.ts serve   (or with this checkout\'s own pages: node scripts/pages.ts --hub; always so: node scripts/hub.ts on --with-pages)');
 } else if (cmd === 'off') {
@@ -113,7 +114,7 @@ if (!cmd) {
   // --quiet (the server's own calls): say only what is new, not the same refusal every 5 minutes
   const before = lastPull(), p = pullOnce(), quiet = process.argv.includes('--quiet'); recordPull(p);
   if (!quiet || (p.state !== 'current' && (p.state === 'updated' || !before || pullLine(before) !== pullLine(p)))) console.log(`Hub: ${pullLine(p)}`);
-  if (p.state === 'updated' && p.scripts) console.log('Hub: the pages server itself changed; stop it and start it again (node scripts/hub.ts serve).');
+  if (p.state === 'updated' && p.scripts) console.log(supervised() ? 'Hub: the pages server itself changed; it starts again by itself.' : 'Hub: the pages server itself changed; if it is running it starts again by itself (started with SPEC_AGENT_V2_SUPERVISED=0: stop it and start it again).');
 } else if (cmd === 'push') {
   const quiet = has('--quiet'), run = arg('run'), dryRun = has('--dry-run');
   const p = pushOnce({ scope: run ? undefined : value, run, tier: has('--light') ? 'light' : 'full', dryRun, check: !quiet, progress: !quiet && !!process.stderr.isTTY });
@@ -167,13 +168,10 @@ if (!cmd) {
   if (!hubSetting().on) { console.error('This computer is not marked as the hub: node scripts/hub.ts on'); process.exit(2); }
   const folder = hubFolder();
   if (!existsSync(join(folder, 'scripts', 'pages.ts'))) { console.error(`${folder} is not made yet: node scripts/hub.ts on`); process.exit(2); }
-  // exit code 75 = "my own code changed in a pull, start me again" (pages.ts › followMain); anything else ends here
-  let child: ReturnType<typeof spawn>, stopping = false;
-  const start = () => {
-    for (const l of hubPackages(folder)) console.log(`Hub: ${l}`);   // also after a pull changed what the pages need
-    child = spawn(process.execPath, [join(folder, 'scripts', 'pages.ts'), '--hub', ...process.argv.slice(3)], { cwd: folder, stdio: 'inherit', env: { ...process.env, SPEC_AGENT_V2_HUB_SERVE: '1' } });
-    child.on('exit', code => { if (code === 75 && !stopping) { console.log('Hub: starting the pages again with the new code.'); setTimeout(start, 1_000); } else process.exit(code ?? 0); });
-  };
-  for (const sig of ['SIGINT', 'SIGTERM'] as const) process.on(sig, () => { stopping = true; child.kill(sig); });
-  start();
-} else { console.error('Usage: node scripts/hub.ts [push [<product>[/<feature>] | --run <run dir>] [--light] [--dry-run] | on [--passcode <code>] [--with-pages] | serve | autostart [on|off] | tidy | key [new] | off | address [<url>] | pull]'); process.exit(2); }
+  // the server ends with RESTART when its own code changed in a pull and is started again; when the new code does not
+  // start, pull and try again (lib/supervise.ts): the server that does the pulling is the one that is down
+  supervise({ args: [join(folder, 'scripts', 'pages.ts'), '--hub', ...process.argv.slice(3)], cwd: folder, env: { SPEC_AGENT_V2_HUB_SERVE: '1' },
+    before: () => { for (const l of hubPackages(folder)) console.log(`Hub: ${l}`); },   // also after a pull changed what the pages need
+    onFail: () => { spawnSync(process.execPath, [join(folder, 'scripts', 'hub.ts'), 'pull', '--quiet'], { cwd: folder, stdio: 'inherit', timeout: 150_000 }); },
+    say: l => console.log(l.replace(/^Pages:/, 'Hub: its pages')) });
+} else { console.error('Usage: node scripts/hub.ts [push [<product>[/<feature>] | --run <run dir>] [--light] [--dry-run] | on [--passcode <code> | --no-passcode] [--with-pages] | serve | autostart [on|off] | tidy | key [new] | off | address [<url>] | pull]'); process.exit(2); }

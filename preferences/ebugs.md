@@ -29,6 +29,11 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   RD, never `[UX]`; a finding with no spec basis goes to PM for a decision; exploration (`[AIFound]`) keeps `[UX]`
   (pdr; PhotoDirector differs, see its profile).
   The 2026-10-20 rule and how to restore it: `AGENTS-HISTORY.md` (same title, "Revert") and overlay rule 5.
+- **Spec-defined is S2, S4 is never filed (2026-12-23).** A departure from what the spec states explicitly is S2; an S4
+  is only listed under Not raised, never raised to S3 to file it (`owner.md` › Severity, overlay rule 9,
+  `check_ebug_format.py`).
+- **OS Language (2026-12-23).** Left empty on an API filing, with no question or To do for it; when a ticket is edited
+  on the web form, which requires it, tick 「24 Languages」 (`web-form.md` › *Correcting a filed IF3 ticket*).
 - **Text bugs go to RD or PM (2026-11-11).** RD when the spec states the text and the app shows something else; PM
   when the spec's own text must change (wrong, unclear, sheets disagree, none states it) (`owner.md`, overlay rule 5).
 - **Translation problems go to PC-Doc (2026-11-26).** Anything fixed by rewording a translated string is BugBelong
@@ -36,9 +41,7 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
 - **Better translations are filed (2026-11-30).** A translation doubt with a confidently better wording, seen on a
   walked screen, is filed to PC-Doc without asking, one bug per language; a possible brand or short form, or one no
   walk showed, stays on the review page (`mui.md` §4).
-- **Visible defects and open questions are filed (2026-11-11).** A plainly wrong screen is filed even when its
-  expected wording is only a proposal; a question the run cannot settle is filed to PM, not held; one already
-  answered is cited instead (`ebugs.md` step 1, overlay rule 5).
+- **Defects and PM clarifications (2026-12-22).** File plainly wrong behaviour even when wording is undecided. Route a clarification alone to Knowledge Center and cite existing answers (`ebugs.md` step 1, overlay rule 5).
 - **PM decisions propose a solution (2026-11-27).** A PM-decision eBug's Expect Result proposes the behaviour
   (`Proposal: … (PM to confirm).`), never only 「PM to decide whether …」 (`entry.md` › *Expect Result*).
 - **PM decisions on user experience are `[UX]` (2026-11-11).** Filed only to PM and about user experience →

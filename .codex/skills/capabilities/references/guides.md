@@ -47,6 +47,24 @@ Every capability needs the base set-up first:
   - `node scripts/status.ts` lists every table and open draft; `node scripts/export.ts <product>/<feature>
     <platform>` writes Excel and HTML copies.
 
+## pm-questions: Knowledge Center dry run and PM decisions
+
+- **Pick it when** you want to see the questions PM would receive before anyone contacts the team. A missing
+  product rule gets a PM decision. A behavior already specified gets a test. Keep reproducible defects in the
+  eBug workflow.
+- **Set up once** with Node 22.18 or newer and the local library. No network, installer, token or client settings
+  are needed for a dry run. The readiness card only checks that local step.
+- **Use** `node scripts/kc-pm.ts --dry-run` across the library. It uses the latest open draft for each platform
+  when available. For one approved table, use `node scripts/kc-pm.ts <product>/<feature> <platform> --dry-run`.
+  Insert `--draft <id>` before the final flag for a named draft.
+  - Show the project, platform, question ID and proposed `ask_question` text. Keep missing confirmation fields
+    visibly pending. The PM inbox uses `assignedFunction` set to `pm`.
+  - Treat `review` as local material. Check legacy wording, decisions already in the source, duplicates, open
+    eBug drafts, missing evidence and non-PM issues. Report proposed rewrites separately from `previews`.
+    Preserve platform boundaries. When the Dashboard count differs, explain any draft changes.
+  - Do not call KC, change tags or save answers or receipts during a dry run. For a subsequent request to
+    send a specific question, follow `spec-agent-v2/references/pm-questions.md`.
+
 ## run-android, run-ios: run a table on a phone (`spec-agent-v2`, run)
 
 - **Pick it when** a table is approved and you want it executed on a build, case by case, with screenshots and logs.
@@ -195,6 +213,15 @@ Every capability needs the base set-up first:
 - **Use**: "Update the crash rates of <product> <platform>." The eBug report and the released-versions figures
   refresh themselves weekly.
 
+## cs: weekly customer-support reports (`cs-report`)
+
+- **Pick it when** you have the support team's weekly report and want its issues under the versions they hit, or
+  the customers' top concerns of a product.
+  - Crash rates and open eBugs → `crash`. Filing what a report describes as a bug → `ebugs`.
+- **Set up once**: the product's reports named in its `product.json` › `cs` (subject, platforms, unit); a mail
+  connector helps only when your mailbox receives the report.
+- **Use**: "Read this week's CS report for <product>." Readings stay on this computer.
+
 ## dashboard: the pages (`node scripts/pages.ts`)
 
 - **Pick it when** you want to see anything: tables, a run's progress and results, coverage, the design check, AT,
@@ -206,7 +233,7 @@ Every capability needs the base set-up first:
     By hand: run that command and open `http://127.0.0.1:4386/`.
   - One table: `node scripts/pages.ts <product>/<feature> <platform>` prints its address; its tabs are Cases,
     Progress, Results, Coverage, Design and AT.
-  - For a colleague on the network: `node scripts/pages.ts --lan` prints a passcode they enter once. Saving a
+  - For a colleague on the network: `node scripts/pages.ts --lan` prints the address they open (add `--passcode <code>` to ask them for one). Saving a
     review, marking AT and changing Settings work only on the computer running the server.
   - Stop: Ctrl+C in its terminal. The agent never stops a server you started.
 
@@ -224,7 +251,7 @@ Every capability needs the base set-up first:
   3. Commit and push `hub.json` (and `hub-key/` if `node scripts/hub.ts key new` just made it).
   4. Start its pages: `node scripts/hub.ts serve`, or `node scripts/pages.ts --hub` for this checkout's pages and
      the hub's in one start. `node scripts/hub.ts autostart on` starts them at login.
-  5. Give the passcode `node scripts/hub.ts` prints to the people who open the hub's pages.
+  5. Give the hub's address to the people who open its pages (to ask them for a passcode: `node scripts/hub.ts on --passcode <code>`, and give them that).
 - **Use**:
   - Send: `node scripts/hub.ts push [<product>[/<feature>]]` (`--dry-run` shows what would go). It also happens by
     itself during a run and while the pages are open.

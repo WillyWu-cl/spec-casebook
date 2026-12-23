@@ -655,6 +655,31 @@ belongs to no skill.
   originals at checkpoints; the hub keeps every original (no limit yet); removed folders are moved aside, never
   deleted. Found on the way: this Mac's hub setting was gone and its folder followed the old repository address.
   Left to the user: Remote Login, starting the shared server, `--with-pages` and `autostart`.
+- **The pages server restarts itself (2026-12-18).** User: "some parts of the pages can refresh without reloading
+  the entire page, some parts require reloading the entire page, and some parts require stopping and starting the
+  pages/hub again … is it possible to make it so that the page can refresh without reloading the entire page or
+  quitting and restarting again?" Found: the server held 32 files in memory, its watcher asked for a restart for 2 of
+  them and the hub restarted itself for 3, so the hub served a pulled `boards-page.tpl` with the old `lib/quality.ts`
+  the same afternoon. Phase 1 of the plan agreed that day (branch `pages-live-updates`): every start is supervised
+  and restarts for any file it imports. Phase 2, the same day: the Dashboard listens to the server's stamps (it only
+  refreshed on coming back to the tab, on its own buttons, or every 10 s during a run), the repo's `at/` folder and
+  the state folder's readings are watched (nothing watched them), the lists are built once for every viewer (130 ms
+  per view, each holding the server up), and a background redraw holds the row being read (taken from a second
+  agent's plan the user shared, with the rule that a run going quiet changes the page with no file changing; its
+  worker hot-swap, status light and per-dataset revisions were left out as more than this needs). Cutting repeated
+  file reads in `listBoards` was dropped: once the lists are kept it runs once per change, not per view. Phase 3
+  (2026-12-21): the AT pages update in place; a page is asked to reload only when its own script changed (before,
+  every scripts change and every server restart showed the Reload button), and does so by itself when its tab comes
+  back into view or after 30 s without input (the agent's recommendation, offered with "the button always" as the
+  other choice; the user went on to the phase without choosing). Phase 4 (2026-12-21): Cases takes new data in place while nothing
+  is unsaved, and a Save says what the page was built from. Found on the way: Save had no check at all (a page opened
+  on v3 wrote v5 from v3's rows after someone else's v4), edits kept in the browser were put back over a draft that
+  had changed on disk, and `templates/table.html` was watched by nothing. The refusal asks before dropping edits (a
+  native confirm, the agent's choice: no new control on the page). Phase 5 (2026-12-21): images streamed and
+  answered 304 (`lib/send-file.ts`; the Results page read each 0.7 to 1.4 MB PNG whole into memory and sent it again
+  every five minutes), pages compressed off the server's thread (6 ms for a Dashboard and 20 ms for a Progress page
+  during which nothing else was answered), 30 minutes of idle time on the hub. Shared CSS and script as cacheable
+  files was measured and dropped: about 11 KB of 129 KB.
 - **The hub's push key (2026-12-18).** User asked why a pushing computer must type the hub computer's password
   (`ssh-copy-id`, once per computer) and whether it could go: the repo is only reached by authorized people, and they
   wanted the fewest manual steps, "no putting in passcode or sending files manually", a key in the repo that works
@@ -738,3 +763,29 @@ belongs to no skill.
   critical」), the VIP chip and the menu choice are gone. The agent's reading: a [VIP] / [VVIP] title is then read
   like any other bug (a QA bug, escaped only when filed after the GM day and not fixed in that version), not
   dropped and not counted as CS; an older 「vip」 mark is read as not said.
+- **Escaped is what users reported (user, 2026-12-22).** "figure out the escaped bug and after GM etc., are the numbers
+  correct, what does each thing mean, is there a better way to implement that". The sums followed the rules, but QA's own
+  bugs after the GM were 340 of 379 escapes on PowerDirector Android and 262 of 301 on iOS; 74 of 16.9.0's came from one
+  exploration batch filed on 12-04. Four old customer tickets filed again on 12-18 had counted against 17.0.0, two days
+  after its GM. The agent's reading: the user's list of 12-16 named CS and the forum as the sources, so QA's own bugs
+  are listed and not counted.
+- **Escaped is one number (user, 2026-12-22, later the same day).** Shown the split, the user answered 「count all, maybe
+  it should just be one number?」. Every bug found after the GM counts again and the 「QA after GM」 column is gone; the
+  version a customer's bug belongs to, the summaries and the explanations stay. Who found the bugs is a detail.
+- **To do: a named QA (user, 2026-12-22).** Asked who takes QA steps with no tester: PhotoDirector, both platforms,
+  「Willy」; PowerDirector 「for now leave them as QA, there is jira tickets that could be checked」. The Jira look-up gave
+  PM and RD names for the items that have a ticket. The two look-ups of `product.json` first shared one cache entry, so
+  the QA owner read as the AT results owner; table owners had the same fault between platforms.
+- **Spec-defined is S2, S4 is never filed (user, 2026-12-23).** 「讓AI不要發S4, S4的bug RD基本不看」; then, on
+  DRA262612P0259 (the shortest song length is 00:30, the PM board says 10 seconds; filed as S3), 「SPEC有明確定義要發S2」.
+  Until then S3 and S4 had one word each. How S3 is told from S4 is the agent's wording, not the user's.
+- **OS Language (user, 2026-12-23).** 「有需要填的時候(edit bug)填24Language, 沒有必要填的話 (自動api發bug) 就不填」. Replaces asking
+  the user each time (2026-11-06).
+- **Released page and Dashboard notes (user, 2026-12-23).** A pasted list: 「Released page: 外面的點了不會換version，要點進去才能換；
+  都改成只看CS issue當數字；Kpi definition (Google sheet？一個一個問？)；分版本的整進每個版本的tab；外面只放不分版本的top x issue」,
+  「Blocked 改成broken」, 「Github auto email notification to forked users」. Asked which, the user chose: the numbers
+  count escaped eBugs from customer service only (not forum, not QA after GM, not the weekly report's issue count);
+  the KPI thresholds come through a Google Sheet the agent drafts for the team to fill in; Broken on Regression (AT)
+  only (Allure's word), agentic results keep Blocked; fork owners are @mentioned on one issue, every weekday at 08:00 Taipei (「8am taiwan time every weekday」, the same day; first set to daily 09:00), by a
+  GitHub Action (`.github/workflows/fork-digest.yml`), no SMTP. The tab strip per version is the agent's reading of
+  the first, fourth and fifth notes.

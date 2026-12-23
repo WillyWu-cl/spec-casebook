@@ -41,6 +41,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 | Group | Capability | Skill / page | Script id |
 |---|---|---|---|
 | Tables and analysis | Turn a spec (PM / Design / MX PDF, Figma link or Jira ticket) into a reviewed test-case table per platform; update it for a new spec; reuse an approved one | `spec-agent-v2` | `table` |
+| Tables and analysis | Dry run current PM questions across the library, review one draft, or send one explicitly approved question to Knowledge Center | `spec-agent-v2` (PM questions) | `pm-questions` |
 | Tables and analysis | Answer open questions, add a check or a standing rule, record a ruling | `spec-agent-v2` (request ledger) | `table` |
 | Tables and analysis | Add domain knowledge (terms, product rules, PM decisions, debug menus, quirks) | `domain-knowledge` | `knowledge` |
 | Tables and analysis | Compare the spec agent v2 with another tool's cases (on request only) | `spec-agent-v2` | `table` |
@@ -59,6 +60,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 | Design, Figma, AT and pages | Convert a finished table to an AT checklist (team sheet format) and pytest code | `at-conversion` | `at` |
 | Design, Figma, AT and pages | Refresh the Dashboard's 「To do」 summary (done by itself after every test on a device) | `whats-next` | `whats-next` |
 | Design, Figma, AT and pages | Crash rates from iDelphiva and the product's known bugs from eCL, on the Dashboard's last tab | `crash-rate` | `crash` |
+| Design, Figma, AT and pages | The support team's weekly report read into each version's CS issues and the customers' top concerns | `cs-report` | `cs` |
 | Design, Figma, AT and pages | Read a team's AT repo into the product's AT reference; mark a table as AT and read its AT results | `at-conversion`, `scripts/at-reference.ts`, `scripts/regression.ts` | `at` |
 | Design, Figma, AT and pages | Dashboard and pages: Cases, Progress, Results, Coverage, Design, AT, Settings | `node scripts/pages.ts` | `dashboard` |
 | Design, Figma, AT and pages | Start, share on the network, and stop the page servers | `node scripts/pages.ts` | `dashboard` |
@@ -92,6 +94,7 @@ When a goal could belong to two capabilities, this is how they divide. The full 
 | A TR's bugs verified and its QA Report filed | `qa-report` | the eBug skills (those raise new tickets) |
 | Automated tests from a finished table | `at-conversion` | running the AT suite (done in the team's AT repo) |
 | Crash rates, open eBugs of a product | `crash-rate` | the eBug skills |
+| What customers reported after a release, from the weekly support report | `cs-report` | `crash-rate` (crashes and eBugs) |
 | To see tables, runs and results on this computer | `node scripts/pages.ts` | the hub |
 | One Dashboard with every computer's files | the hub (`hub.ts`) | `pages.ts --lan` (that shows one computer's pages) |
 | To send files to the hub | nothing to choose: `hub.ts push` with the repo's key | a personal key (only for looking after the hub) |
@@ -111,6 +114,16 @@ When a goal could belong to two capabilities, this is how they divide. The full 
 - Say: "Make the Android and iOS test cases for <feature> from these spec files." or "Run spec agent v2 on
   <Jira ticket link>" (the ticket's PM and Design links, text, attachments and comments are used, for the platform
   of the ticket's project).
+
+**PM decisions** (`spec-agent-v2`, `references/pm-questions.md`)
+- Say "Dry run all existing PM questions and show me the proposed Knowledge Center messages. Do not post."
+- Run `node scripts/kc-pm.ts --dry-run` for the library or put `<product>/<feature> <platform> [--draft <id>]`
+  before `--dry-run` for one source. This uses local files and Node only. Follow the `pm-questions` guide.
+- Report the tagged previews separately from older unmarked questions, settled items and holds. Show proposed
+  wording without invented replies, search results or spec approvals. Send only with explicit approval for one question.
+- Live use also needs the company network, a trusted certificate, the platform's KC project and your account
+  and token entered privately in Terminal. The readiness check covers local preview only.
+- Keep the decision separate from device cases and eBugs. Link the verified KC number and apply the PM reply in review.
 
 **Run on a phone** (`spec-agent-v2`, run)
 - Bring: which table and platform; the build under test or its TR (the build is downloaded from the TR's folder
@@ -229,6 +242,12 @@ When a goal could belong to two capabilities, this is how they divide. The full 
   themselves every Monday at 08:00; "Say why the escaped bugs of <version> were missed." tags them, and "<BugCode>
   came from the forum and escaped <version>" adds what eCL does not show.
 
+**Customer-support reports** (`cs-report`)
+- Bring: the product and the week's support report (the mail as a file, or its link), or a mail connector whose
+  mailbox receives it. Access: none for the suggestion sheet (shared by link).
+- Stays yours: forwarding the report when your mailbox does not get it; anything sent back to the support team.
+- Say: "Read this week's CS report for <product>." `node scripts/cs.ts due` lists the weeks still missing.
+
 **Starting, sharing and stopping the page servers** (`node scripts/pages.ts`)
 - **Start**: `node scripts/pages.ts` serves everything on `http://127.0.0.1:4386/` (the Dashboard; each table under
   `/<product>/<feature>/<platform>/cases|progress|results|coverage|design|at/`; Settings under `/settings/`). With a
@@ -236,7 +255,7 @@ When a goal could belong to two capabilities, this is how they divide. The full 
   address. One server is enough: a second start prints the running one's address and ends. The agent opens pages
   for you in the browser pane from this server, never as a file.
 - **The hub**: one computer holds everyone's files and hosts the pages. `node scripts/hub.ts` shows it (from
-  `hub.json`) and whether it answers; open its address and enter the passcode its owner gives you. `node
+  `hub.json`) and whether it answers; open its address (it asks for a passcode only if its owner set one). `node
   scripts/hub.ts push [<product>/<feature>]` sends this computer's cases, results, screenshots, logs and design
   files there with rsync over SSH, signed in with the repo's own key (`hub-key/`): nothing is set up or typed first. It also happens by itself:
   the small files and small copies of the screenshots after each recorded case and, while `pages.ts` is open, every
@@ -244,17 +263,18 @@ When a goal could belong to two capabilities, this is how they divide. The full 
   wrap-up. To make a computer the hub: `node scripts/hub.ts on`, turn on Remote Login, then `node scripts/pages.ts
   --hub` (this checkout's pages and the hub's in one start) or `node scripts/hub.ts serve`; `hub.ts autostart on`
   starts it at login. `node scripts/capabilities.ts hub` says whether this computer is ready for it. Stays yours:
-  which computer is the hub, turning on Remote Login, starting it, the passcode, and who gets a personal key.
+  which computer is the hub, turning on Remote Login, starting it, an optional passcode, and who gets a personal key.
 - **The hub's two keys**: the **repo key** (`hub-key/`, committed) is what every push signs in with; it needs no
   set-up on a sending computer and can only send files into the hub folder's data. A **personal key** (a computer's
   own `~/.ssh` key, added with `ssh-copy-id <the account hub.json names>` and the hub account's password, or by the
   hub's owner) is a full login to the hub and is only for whoever looks after it. Which to pick, how to set up, check
   and take away each: `references/guides.md` › *hub* › The two keys.
 - **It looks after itself**: a table's pages start on the first visit and stop after 10 idle minutes (`--idle
-  <minutes>`); a change to a script or to the library reaches open pages without a restart (only a change to
-  `pages.ts` itself needs one). A second server for a test goes on its own port (`--port <n>`).
-- **Share on the network**: `--lan` lets other computers open it after a passcode (printed at start; `--passcode
-  <code>` keeps people signed in across restarts). Pages are not encrypted. Saving a review, marking AT and changing
+  <minutes>`); a change to a script or to the library reaches open pages without a restart, and when the
+  server's own code changes (`pages.ts` or a lib file it imports) it starts again by itself on the same address, with
+  nobody signed out (only a change to `lib/supervise.ts` needs Ctrl+C and a new start). A second server for a test goes on its own port (`--port <n>`).
+- **Share on the network**: `--lan` lets other computers on the network open it; it asks them for a passcode only
+  when started with `--passcode <code>`. Pages are not encrypted. Saving a review, marking AT and changing
   Settings work only on the computer running the server.
 - **Stop**: Ctrl+C in its terminal. The agent stops a server it started for a table once you say you saved, and
   never stops one you started or another feature's without being asked.
