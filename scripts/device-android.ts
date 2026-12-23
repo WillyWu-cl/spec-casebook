@@ -114,6 +114,7 @@
 // to name the element under the spot, so prefer `id` / `lbl` where the element has one. The script never changes a system setting
 // except `wifi` (other settings a row needs: scripts/phone-settings.ts); UiAutomator2 itself relaxes the hidden-API
 // policy while a session is open and restores it on `stop`.
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { execFileSync, spawn } from 'node:child_process';
 import { homedir } from 'node:os';
@@ -153,11 +154,11 @@ function serial(): string {
   throw new Error(`Several adb devices (${devs.map(d => d.serial).join(', ')}): pass the serial to start or set SPEC_AGENT_V2_SERIAL.`);
 }
 function adbDevices() {
-  const out = execFileSync(ADB, ['devices', '-l'], { encoding: 'utf8' });
+  const out = execFileSync(ADB, ['devices', '-l'], { windowsHide: true, encoding: 'utf8' });
   return out.split('\n').slice(1).filter(l => l.trim()).map(l => { const [serial, state] = l.trim().split(/\s+/); return { serial, state, line: l.trim() }; });
 }
 const adb = (args: string[], opts: { timeout?: number } = {}) =>
-  execFileSync(ADB, ['-s', serial(), ...args], { encoding: 'utf8', timeout: opts.timeout ?? 60_000, maxBuffer: 256 * 1024 * 1024 });
+  execFileSync(ADB, ['-s', serial(), ...args], { windowsHide: true, encoding: 'utf8', timeout: opts.timeout ?? 60_000, maxBuffer: 256 * 1024 * 1024 });
 const sh = (line: string) => adb(['shell', line]);
 
 // App language (user, 2026-10-30). Android 13+ has per-app languages (`cmd locale set-app-locales`). Below that the app
@@ -201,12 +202,12 @@ function ensurePhone(sn?: string) {
   if (!d) blocker(`adb does not see ${id} (unplugged, cable or hub problem, or USB debugging off).`);
   if (d.state === 'unauthorized') blocker(`${id} is unauthorized: accept "Allow USB debugging?" on the phone (tick Always allow from this computer).`);
   if (d.state !== 'device') blocker(`${id} is ${d.state}.`);
-  const st = () => { const w = execFileSync(ADB, ['-s', id, 'shell', 'dumpsys power 2>/dev/null | grep -m1 mWakefulness=; dumpsys window 2>/dev/null | grep -E "isKeyguardShowing=|mDreamingLockscreen=" | head -2'], { encoding: 'utf8' });
+  const st = () => { const w = execFileSync(ADB, ['-s', id, 'shell', 'dumpsys power 2>/dev/null | grep -m1 mWakefulness=; dumpsys window 2>/dev/null | grep -E "isKeyguardShowing=|mDreamingLockscreen=" | head -2'], { windowsHide: true, encoding: 'utf8' });
     return { awake: /mWakefulness=Awake/.test(w), locked: /isKeyguardShowing=true|mDreamingLockscreen=true/.test(w) }; };
   let v = st();
   if (!v.awake || v.locked) {
-    execFileSync(ADB, ['-s', id, 'shell', 'input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard'], { encoding: 'utf8' });
-    execFileSync('sleep', ['1.5']); v = st();
+    execFileSync(ADB, ['-s', id, 'shell', 'input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard'], { windowsHide: true, encoding: 'utf8' });
+    execFileSync('sleep', ['1.5'], { windowsHide: true }); v = st();
   }
   if (!v.awake) blocker(`${id}: the screen stays off.`);
   if (v.locked) blocker(`${id} is locked (PIN/pattern keyguard).`);
@@ -391,7 +392,7 @@ function startLogcat() {
   mkdirSync(LIVE, { recursive: true });
   const file = join(LIVE, `logcat-${stamp()}.txt`); const fd = openSync(file, 'a');
   // -T 1: from now on (the ring buffer's past goes into pull-logs' dump instead), app uid only, wall-clock with year.
-  const p = spawn(ADB, ['-s', serial(), 'logcat', '-b', 'main,system,crash', '-v', 'threadtime,year', '-T', '1', `--uid=${uid()}`], { detached: true, stdio: ['ignore', fd, fd] });
+  const p = spawn(ADB, ['-s', serial(), 'logcat', '-b', 'main,system,crash', '-v', 'threadtime,year', '-T', '1', `--uid=${uid()}`], { windowsHide: true, detached: true, stdio: ['ignore', fd, fd] });
   p.unref(); closeSync(fd); writeFileSync(LOGCAT_PID, String(p.pid)); writeFileSync(join(LIVE, 'current'), file);
   return file;
 }
@@ -439,7 +440,7 @@ switch (cmd) {
   case 'restart': {
     const sn = rest[0] ?? (existsSync(SERIAL_FILE) ? readFileSync(SERIAL_FILE, 'utf8').trim() : undefined);
     if (existsSync(SID)) await call('DELETE', `/session/${sid()}`).catch(() => {});
-    try { execFileSync(ADB, ['-s', sn ?? serial(), 'shell', 'am force-stop io.appium.uiautomator2.server; am force-stop io.appium.uiautomator2.server.test']); } catch {}
+    try { execFileSync(ADB, ['-s', sn ?? serial(), 'shell', 'am force-stop io.appium.uiautomator2.server; am force-stop io.appium.uiautomator2.server.test'], { windowsHide: true }); } catch {}
     await sleep(2);
     await run('start', sn ? [sn] : []);
     await mobile('activateApp', { appId: PKG }).catch(() => {});
@@ -492,7 +493,7 @@ switch (cmd) {
       console.log('(the screen kept changing: this screenshot may show it moving)');
     try { writeFileSync(p, Buffer.from((await s('GET', '/screenshot')).value, 'base64')); }
     catch (e) { if (existsSync(SID) && !UIA_GONE.test(String(e))) throw e;
-      writeFileSync(p, execFileSync(ADB, ['-s', serial(), 'exec-out', 'screencap', '-p'], { maxBuffer: 64 * 1024 * 1024 })); }
+      writeFileSync(p, execFileSync(ADB, ['-s', serial(), 'exec-out', 'screencap', '-p'], { windowsHide: true, maxBuffer: 64 * 1024 * 1024 })); }
     console.log(p);
     return p;
   }

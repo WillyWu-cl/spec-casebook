@@ -1,0 +1,59 @@
+{
+ "steps": {
+  "logs": {
+   "state": "done",
+   "note": "last pull R1-b2-20261222-170359 (--end): live logcat capture stopped; S23 back to Free (Set to subscriber OFF) as found; no phone commands in the wrap-up",
+   "at": "2026-12-22T09:07:17.975Z"
+  },
+  "knowledge": {
+   "state": "done",
+   "note": "domain-knowledge subagent: added KP-192..KP-198 and KF-001..KF-006; KP-162 replaced by KP-192; KP-148, KP-105 corrected; KP-137/145/157 verified; inbox I-080, I-081, I-082, I-087, I-091, I-092, I-094 closed (I-091 corrected by I-094 -> KP-193)",
+   "at": "2026-12-22T09:13:23.389Z"
+  },
+  "ebug-drafts": {
+   "state": "done",
+   "note": "ebugs/2026-12-22-r1: 16 entries (12 RD, 4 PM) from 16 Fail, the Blocked/Inconclusive rows behind them and 5 observations; ISS-AFR-13 withdrawn as PHA262026-0422; reconciliation maps every Fail and O-1..O-17; format check 0 errors",
+   "at": "2026-12-22T09:21:17.263Z"
+  },
+  "ebug-dedupe": {
+   "state": "done",
+   "note": "ecl_query dedupe on PhotoDirector Mobile for Android (21 candidates, both name spellings) + pool text search; every open 20.20.0 ticket read: PHA262026-0422 (open) covers TC-044's Network Error, ISS-AFR-13 withdrawn to dedupe.txt; no other duplicate",
+   "at": "2026-12-22T09:21:17.007Z"
+  },
+  "ebug-review-page": {
+   "state": "done",
+   "note": "ebugs/2026-12-22-r1/20261222_eBug_review_AI-Edit-Agent-Feature-Rooms_20.20.0.html: 16 cards, TR261216-0065 prefilled; checked at 600 px with every section open, nothing past the right edge",
+   "at": "2026-12-22T09:21:50.676Z"
+  },
+  "questions": {
+   "state": "done",
+   "note": "question-status.json: Q-12 determined; Q-7, Q-9, Q-13, Q-14 filed (ISS-AFR-12, -15, -04, -11); TC-028/029/033-038 stay Inconclusive under Q-9",
+   "at": "2026-12-22T09:22:07.187Z"
+  },
+  "coverage": {
+   "state": "done",
+   "note": "android/coverage.html (run 2026-12-22-r1-s23): controls 7 ran, 3 not run, 13 n/a; notes 22 ran, 5 not run, 2 n/a; 0 taps (the run left no taps.jsonl, so no tap proof)",
+   "at": "2026-12-22T09:22:23.805Z"
+  },
+  "usage": {
+   "state": "done",
+   "note": "report.md › Usage: wall 7h00m, test 5h31m; 15.2 M weighted tokens (888 steps); usage card only R1-a readings (5-hour 7->16%, weekly 63->65%)",
+   "at": "2026-12-22T09:22:57.196Z"
+  },
+  "todo": {
+   "state": "done",
+   "note": "whats-next subagent: saved library/phd/summary.android.json (4 versions, 20 steps, 10 AT steps)",
+   "at": "2026-12-22T09:25:07.688Z"
+  },
+  "hub": {
+   "state": "done",
+   "note": "Hub: not sent: spawnSync rsync ENOENT (rsync not installed on this Windows computer); reported once, not retried",
+   "at": "2026-12-22T09:25:12.355Z"
+  },
+  "storage": {
+   "state": "done",
+   "note": "runs-storage logs --apply: 0 MB freed; dedupe --apply: 0 MB; only run of the feature, no older media to prune",
+   "at": "2026-12-22T09:25:19.662Z"
+  }
+ }
+}

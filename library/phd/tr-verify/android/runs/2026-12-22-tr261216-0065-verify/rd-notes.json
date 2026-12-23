@@ -1,0 +1,142 @@
+[
+  {
+    "bug": "PHA262026-0063",
+    "status": "TRCreated",
+    "creator": "WILLY_WU",
+    "resolvedIn": [
+      "20.20.0.v202612161943"
+    ],
+    "resolve": {
+      "RootCause": "Current UI  flow",
+      "Solution": "Checks NSFW results and retries; no source-image NSFW precheck found.",
+      "Function": "Related feature: AI Art",
+      "Changeset": "-"
+    },
+    "resolveCount": 2,
+    "comments": []
+  },
+  {
+    "bug": "PHA262026-0064",
+    "status": "TRCreated",
+    "creator": "WILLY_WU",
+    "resolvedIn": [
+      "20.20.0.v202612161943"
+    ],
+    "resolve": {
+      "RootCause": "Current UI  flow",
+      "Solution": "Blocks NSFW results and handles error 4002; photo validation only checks aspect ratio.",
+      "Function": "Related feature: AI Creative Studio\n2026/12/8: PHDI 20.16.6 add NSFW check for source image, per PM's comments:這版的項目 android 都不用跟進",
+      "Changeset": "-"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "PHA262026-0065",
+    "status": "TRCreated",
+    "creator": "WILLY_WU",
+    "resolvedIn": [
+      "20.20.0.v202612161943"
+    ],
+    "resolve": {
+      "RootCause": "Current UI  flow",
+      "Solution": "Handles NSFW results; no source-image NSFW precheck found.",
+      "Function": "Related feature: AI Glow Up\n2026/12/8: PHDI 20.16.6 add NSFW check for source image, per PM's comments:這版的項目 android 都不用跟進",
+      "Changeset": "-"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "PHA262026-0067",
+    "status": "TRCreated",
+    "creator": "WILLY_WU",
+    "resolvedIn": [
+      "20.20.0.v202612161943"
+    ],
+    "resolve": {
+      "RootCause": "Currect UI flow",
+      "Solution": "Handles NSFW results through retries and errors; no source-image NSFW precheck found.",
+      "Function": "Related feature: AI Background",
+      "Changeset": "-"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "PHA262026P0157",
+    "status": "TRCreated",
+    "creator": "WILLY_WU",
+    "resolvedIn": [
+      "20.20.0.v202612161943"
+    ],
+    "resolve": {
+      "RootCause": "When the Reel Creator was opened from the Edit Room, the Edit Room passed only an entry flag and dropped the edited photo's id, so Use Template opened the photo picker with nothing selected. This was a regression from the Reel Creator room redesign.",
+      "Solution": "The Edit Room now passes the saved photo's id to the Reel Creator, which keeps it for that entry and hands it to the picker as the pre-selected photo when Use Template is tapped. The picker still runs its normal photo checks on that photo.",
+      "Function": "Edit Room > Reel Creator > Continue > Use Template flow and the Reel Creator photo picker's pre-selection. Other Reel Creator entries (launcher, deeplink, Create More) are unchanged.",
+      "Changeset": "https://github.com/CyberLink-Team/photodirector-android-app/pull/2339"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "PHA262026P0171",
+    "status": "TRCreated",
+    "creator": "WILLY_WU",
+    "resolvedIn": [
+      "20.20.0.v202612161943"
+    ],
+    "resolve": {
+      "RootCause": "The text panel's ✕/✓ showed next to the picker's own buttons, and dragging in the picker added the preview color to the custom swatch even if the user then tapped Cancel.",
+      "Solution": "Hide the text panel's ✕/✓ while the picker is open. While it is open, the swatch row only highlights the current color; the custom swatch is added only when the user taps Done.",
+      "Function": "only affect swipe collage Color Picker page",
+      "Changeset": "https://github.com/CyberLink-Team/photodirector-android-app/commit/cccd334acf93180bf7b6a82a6dabe609dcda1e22\ncccd334acf93180bf7b6a82a6dabe609dcda1e22"
+    },
+    "resolveCount": 1,
+    "comments": [
+      {
+        "by": "AGENT_MANTIS",
+        "time": "2026-11-26T14:59",
+        "text": "[自動分派] 此 ticket 由自動分派程式初步判斷屬於「Swipe Collage」（Jira PHDA-642：Year End Recap: Swipe Collage），重現流程為 Collage > Try Swipe Collage! > Year-end Recap 範本 > 文字 STYLE > 顏色選擇器，故先指派給 Archer Chen。若判斷有誤，請直接改派給正確的負責人，謝謝。"
+      }
+    ]
+  },
+  {
+    "bug": "PHA262026P0172",
+    "status": "TRCreated",
+    "creator": "WILLY_WU",
+    "resolvedIn": [
+      "20.20.0.v202612161943"
+    ],
+    "resolve": {
+      "RootCause": "The text Style and Preset category tabs should use the capsule tab design. AddPhoto text presets have favorites and a No effect item, but Swipe Collage had neither.",
+      "Solution": "- Change both TabLayouts to a rounded capsule indicator with matching colors, text, height and padding, and remove the divider line under them. The four Style tabs split the row equally with a capsule that fits the text; the Preset category tabs scroll with extra space between capsules.",
+      "Function": "only affect swipe collage text panel",
+      "Changeset": "http://github.com/CyberLink-Team/photodirector-android-app/commit/8ef7294cc6b26ab06b74dfb75c4c1b20595003f6\n8ef7294cc6b26ab06b74dfb75c4c1b20595003f6"
+    },
+    "resolveCount": 1,
+    "comments": [
+      {
+        "by": "AGENT_MANTIS",
+        "time": "2026-11-26T14:58",
+        "text": "[自動分派] 此 ticket 由自動分派程式初步判斷屬於「Swipe Collage」（Jira PHDA-642：Year End Recap: Swipe Collage），故先指派給 Archer Chen。依據：標題功能為 Swipe_Collage，版本 20.19.0，且重現路徑經由 Year-end Recap 範本進入 Text 頁面。若判斷有誤，請直接改派給正確的負責人，謝謝。"
+      }
+    ]
+  },
+  {
+    "bug": "PHA262026P0184",
+    "status": "TRCreated",
+    "creator": "WILLY_WU",
+    "resolvedIn": [
+      "20.20.0.v202612161943"
+    ],
+    "resolve": {
+      "RootCause": "When a photo is saved, the makeup export looked for the face with the live Clair tracker\n(clairForLive). That tracker is shared with the preview, set up from the first preview frame\nand only reset afterwards, so on the captured photo it found no face (face_num: 0). With no\nlandmarks, Muse drew nothing and the photo was saved without makeup. The still-image detector\nfinds the face in the same photo.",
+      "Solution": "- LiveMakeupFilter.drawExportProcess() calls the new doStillClairFaceDetection() instead of\n  doLiveClairFaceDetection().\n- doStillClairFaceDetection() keeps yuv2bgra for the BGRA buffer Muse uses, then runs\n  ClairFaceDetectHelper.doClairFaceDetectionNow() on that same buffer, so the landmarks match\n  the frame sent to Muse. The preview flow is unchanged.",
+      "Function": "only affect camera.\n按下拍照後離開鏡頭，看看有沒有辦法覆現\n問題是出在輸出的畫面跟preview的畫面不同張(相機是一個連續的流)，在 preview 的時候有臉，但是擷取的當下那個 frame 人臉消失了",
+      "Changeset": "https://github.com/CyberLink-Team/photodirector-android-app/commit/f9c27b32baad274ea6b42639b5d6043b0168cd47\nf9c27b32baad274ea6b42639b5d6043b0168cd47"
+    },
+    "resolveCount": 1,
+    "comments": []
+  }
+]

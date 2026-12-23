@@ -7,6 +7,7 @@
 //   x, y   canvas point of the screenshot's top-left (the node's box; a section render has a 40-pt margin round it)
 //   scale  screenshot pixels per canvas point (returned width / original_width)
 // Needs Python 3 with Pillow (as figma-check.ts --shot).
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { spawnSync } from 'node:child_process';
 import { PYTHON } from './lib/python.ts';
 import { existsSync } from 'node:fs';

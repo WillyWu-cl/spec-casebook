@@ -1,0 +1,38 @@
+
+2 of 4 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[Batch-Editing-UX-Refinement-R1-01] PHD-A 20.20.0 - [AIAgent] Batch_Editing: A tap on a dimmed control in delete mode closes delete mode
+      feature='Batch_Editing'  terms=['Batch_Editing']  searched 27 candidate(s)
+      no likely duplicate
+
+[Batch-Editing-UX-Refinement-R1-02] PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Filter, Text, Sticker and Background Art rooms have no ⓘ
+      feature='Batch_Editing'  terms=['Batch_Editing']  searched 27 candidate(s)
+      no likely duplicate
+
+[Batch-Editing-UX-Refinement-R1-03] PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Filter room has no ⊕ and no 「Lomo」 「Artistic」 「B&W」 filters
+      feature='Batch_Editing'  terms=['Batch_Editing']  searched 27 candidate(s)
+    ! 40%  OPEN      PHA262026P0298  PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Filter room Reset clears only the current p
+              shares phrase "filter room"
+
+[Batch-Editing-UX-Refinement-R1-04] PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Text room has no compare button
+      feature='Batch_Editing'  terms=['Batch_Editing']  searched 27 candidate(s)
+    ! 50%  OPEN      PHA262026P0303  PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: ✕ in an untouched Text Room opens the Disca
+              shares phrase "text room"
+      50%  OPEN      PHA262026P0301  PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: System Back with the Text menu open leaves 
+
+== Open in the pool on 20.20.0: 15 ticket(s) of 27 searched. Judge every entry against each one; the ranking above misses rewordings.
+      PHA262026P0224  Assigned     RD   202612040909  PHD-A 20.20.0 - [AIFound][Foldable][Inner-Portrait] Batch Editing: Tapping a Pexels photo opens the single-photo editor
+      PHA262026P0255  NewCreated   RD   202612161943  PHD-A 20.20.0 - [AIAgent] Launcher: Tracking: Launcher_Shortcut_Appear on launch lists hidden shortcuts, misses Batch_Editing
+      PHA262026P0272  NewCreated   RD   202612161943  PHD-A 20.20.0 - [AIAgent] Batch Editing: Tracking: apply_to_all sent as "TRUE" / "FALSE", sheet lists true / false
+      PHA262026P0292  Propose Wont RD   202612161943  PHD-A 20.20.0 - [AIAgent] Batch_Editing: Background Art 「All」 does not skip photos with no subject
+      PHA262026P0294  Propose Wont RD   202612161943  PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Batch Edit Discard Dialog keep button reads 「Keep」, not 「Keep Editing」
+      PHA262026P0296  NewCreated   RD   202612161943  PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Launcher shortcut reads 「Batch Editing」, not 「Batch Edit」
+      PHA262026P0298  NewCreated   PM   202612161943  PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Filter room Reset clears only the current photo after 「All」
+      PHA262026P0301  NewCreated   PM   202612161943  PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: System Back with the Text menu open leaves Batch Edit Room
+      PHA262026P0303  NewCreated   PM   202612161943  PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: ✕ in an untouched Text Room opens the Discard Dialog
+      PHA262026P0305  NewCreated   PM   202612161943  PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Sticker 「All」 keeps the other photos' committed objects
+      PHA262026P0307  NewCreated   PM   202612161943  PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Background Art Room has no ⊕ and no 「Favorites」 category
+      PHA262026P0308  NewCreated   PM   202612161943  PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Background Art blocks the screen about 14 s detecting subjects on entry
+      PHA262026P0309  NewCreated   PM   202612161943  PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: A stock background applied to 12 photos is logged as one Stock_Usage
+      PHA262026P0310  NewCreated   PM   202612161943  PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Free user is not stopped at 「All」 with a Pexels stock background
+      PHA262026P0311  NewCreated   PM   202612161943  PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Home after a removal alone goes to the Launcher with no Discard Dialog

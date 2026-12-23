@@ -84,6 +84,7 @@
 //                             「Generation failed, credits returned +60」) into <run dir>/ledger/<ID>-<time>.json and print them
 // The Appium server and WebDriverAgent are shared services: this script never stops them, and `stop` only
 // deletes the session this run created.
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';

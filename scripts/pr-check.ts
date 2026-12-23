@@ -5,6 +5,7 @@
 // library layout, .codex/skills edited without .claude/skills, cases.csv changed without a review-page Save, or a page
 // that breaks the shared component rules (scripts/page-lint.ts), or a run token ledger holding other sessions'
 // messages (scripts/token-ledger.ts).
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { PLATFORM_RE, arg, ROOT } from './lib/library.ts';

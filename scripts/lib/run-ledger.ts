@@ -6,6 +6,7 @@
 // - Claude tokens. Transcripts live in ~/.claude of the machine that ran the session. Each run folder now keeps
 //   tokens.jsonl: one line per assistant message (id, time, model, token counts; no text) from the sessions that name
 //   the run folder, inside its active spans. Every build adds what this machine sees; the page counts the file.
+import './hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';

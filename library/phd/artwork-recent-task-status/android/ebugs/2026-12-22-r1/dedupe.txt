@@ -1,0 +1,7 @@
+Artwork: processing tasks shown in Recent Android R1 (20.20.0 / 90202000, Pixel 8a) — dedupe per OS, 2026-12-22
+Pool: PhotoDirector Mobile for Android; ecl_query dedupe on upload/bodies.json (dedupe-raw.txt: 61 My_AI_Artwork candidates per entry), plus bugs --text 「My_AI_Artwork」, 「Artwork」, 「Failed Tasks」, 「Show Failed」, 「notification」, 「Processing」 (every open one read against every entry). No same-OS duplicate: all 4 entries are new.
+# PHA262026-0090	Not a duplicate (closed 20.13.0 fix: sync the long-task pack on the FCM push): the same symptom is back on 20.20.0, so ISS-ART-04 is a new card naming it	TC-005
+# PHA262026P0156	Not a duplicate (open, Cinematic Reel Creator: tile stays Processing after the reel finished on another page); ISS-ART-04 is Image to Video with the ready push received	TC-005
+# PHA262026P0189	Not a duplicate (open): Photo/Video switch centred in Recent; ISS-ART-03 is the failed-task control	TC-001
+# PHA262026-0401	Not a duplicate (closed): Group Shot Save goes back to the Recent tab; ISS-ART-02 is the switch state	TC-008
+# PHA252025-0566, PHA262026P0264, PHA262026P0239, PHA262026P0252 – P0254	Not duplicates: other My AI Artwork findings ranked by shared words only	-

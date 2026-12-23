@@ -18,6 +18,7 @@
 // Writes specs/<set>/extracted/board-lint-<platform>.json; acknowledged warnings (extracted/board-lint-acks.json,
 // committed: a mark that is right although it looks wrong) are left out. Images under 0.9 px per point (PM main flow,
 // error handling, top mockups) are too small to read reliably: only their arrows are checked. Exit 0 none, 10 warnings.
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { spawnSync } from 'node:child_process';
 import { PYTHON } from './lib/python.ts';
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';

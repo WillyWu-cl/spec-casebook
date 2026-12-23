@@ -1,0 +1,59 @@
+{
+ "steps": {
+  "logs": {
+   "state": "done",
+   "note": "",
+   "at": "2026-12-22T04:02:23.687Z"
+  },
+  "ebug-drafts": {
+   "state": "done",
+   "note": "",
+   "at": "2026-12-22T04:08:42.401Z"
+  },
+  "ebug-dedupe": {
+   "state": "done",
+   "note": "",
+   "at": "2026-12-22T04:08:54.569Z"
+  },
+  "ebug-review-page": {
+   "state": "done",
+   "note": "",
+   "at": "2026-12-22T04:09:26.711Z"
+  },
+  "questions": {
+   "state": "done",
+   "note": "",
+   "at": "2026-12-22T04:09:26.904Z"
+  },
+  "coverage": {
+   "state": "not-done",
+   "note": "coverage.html built, but coverage-page.ts reads only taps.jsonl and the Android run writes actions.jsonl: 0 presses matched, counts by result only (27 ran, 8 not run, 22 n/a) (O-11)",
+   "at": "2026-12-22T04:09:49.366Z"
+  },
+  "usage": {
+   "state": "done",
+   "note": "usage.jsonl readings at every segment; run-log usage per segment",
+   "at": "2026-12-22T04:11:05.895Z"
+  },
+  "storage": {
+   "state": "done",
+   "note": "runs-storage logs + dedupe --apply: 0 MB freed (no unzipped copies, no identical files)",
+   "at": "2026-12-22T04:11:20.054Z"
+  },
+  "knowledge": {
+   "state": "done",
+   "note": "I-088–I-090 filed; batch KF-001–004 of batch-editing and phase2 promoted to KP-179–182 (new library/phd/knowledge/batch-edit.md), new KP-183–185 (batch AI Enhance no credits, Don't-show-again date equality, dialog buttons by id); KP-131, KP-143 verified 2026-12-22",
+   "at": "2026-12-22T04:12:43.193Z"
+  },
+  "todo": {
+   "state": "done",
+   "note": "phd android To do refreshed: summary.android.json, 3 versions / 16 steps, 10 AT steps",
+   "at": "2026-12-22T04:14:17.193Z"
+  },
+  "hub": {
+   "state": "not-done",
+   "note": "Hub: not sent: spawnSync rsync ENOENT (rsync not installed on this Windows computer)",
+   "at": "2026-12-22T04:14:24.965Z"
+  }
+ }
+}

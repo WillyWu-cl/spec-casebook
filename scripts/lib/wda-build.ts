@@ -6,6 +6,7 @@
 // shared QA Apple ID's certificate is revoked whenever another Mac signs in to Xcode with it, and the build to use was
 // chosen by an environment variable that a segment's shell did not always carry. So the build is chosen here, the same
 // way for `start`, `install-wda` and `status`, and an unusable build is refused before Appium can touch the phone.
+import './hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { execFileSync } from 'node:child_process';
 import { createHash, X509Certificate } from 'node:crypto';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';

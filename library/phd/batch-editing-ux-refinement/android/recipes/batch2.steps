@@ -1,0 +1,11 @@
+# Starts on the Launcher Home tab (Pixel 8a, 1080x2400), picker on album 「All」. Opens Edit › Batch and picks the first
+# 2 tiles of row 1 (on 2026-12-22 R1-c: red ladder graphic, man portrait), then Next. Ends in Batch Edit Room with 2 photos.
+id launcherMainFunctionBtnContainer1
+waitfor "Single" --timeout 10
+id batchToggleBatch
+waitfor "(0/20)" --timeout 10
+tap 194 684
+tap 540 684
+expect "(2/20)"
+id pickedApplyBtn
+waitfor "Photo 1 of 2" --timeout 20

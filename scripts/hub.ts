@@ -24,6 +24,7 @@
 //   node scripts/hub.ts off                     stop being the hub (the folder and its files stay)
 //   node scripts/hub.ts address [<url>]         write hub.json again with this computer's address (or the one given)
 //   node scripts/hub.ts pull [--quiet]          fast-forward this checkout's code to origin/main (the hub's server does it)
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { ROOT, arg } from './lib/library.ts';
 import { DEFAULT_PORT, PUSH_KEY, SYNCED, freeSpace, hubAddress, hubFile, hubFolder, hubPort, hubSetting, hubSsh, installPushKey, isOwnAddress, lastPull, newPushKey, pushKeyInstalled, pushKeyPrint, lastPush, mergeState, ownAddress, pullLine, pullOnce, pushLine, pushMarks, pushOnce,
   recordPull, recordPush, setHub, setupHubFolder, hubPackages, size, tidy, writeHubAddress } from './lib/hub.ts';

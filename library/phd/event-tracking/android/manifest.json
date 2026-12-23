@@ -2,9 +2,9 @@
   "feature": "phd/event-tracking",
   "platform": "android",
   "title": "Event tracking (Mixpanel / UMA)",
-  "version": 1,
-  "approved_at": "2026-12-14T05:43:39.179Z",
-  "draft": "20261214-133334",
+  "version": 2,
+  "approved_at": "2026-12-23T03:30:32.523Z",
+  "draft": "20261223-112730",
   "spec_folder": "specs/2026-12-14",
   "spec_files": [
     {
@@ -14,7 +14,7 @@
     }
   ],
   "spec_set_sha256": "93fdfb449467a082f5720777b5d292c8557264a409f7e06a7844ffadbc5e3ce4",
-  "cases": 96,
+  "cases": 92,
   "history": [
     {
       "version": 1,
@@ -22,6 +22,15 @@
       "spec_set_sha256": "93fdfb449467a082f5720777b5d292c8557264a409f7e06a7844ffadbc5e3ce4",
       "draft": "20261214-133334",
       "cases": 96,
+      "csv": "history/v1.csv",
+      "requirements": "history/v1-requirements.md"
+    },
+    {
+      "version": 2,
+      "approved_at": "2026-12-23T03:30:32.523Z",
+      "spec_set_sha256": "93fdfb449467a082f5720777b5d292c8557264a409f7e06a7844ffadbc5e3ce4",
+      "draft": "20261223-112730",
+      "cases": 92,
       "csv": "cases.csv",
       "requirements": "requirements.md"
     }

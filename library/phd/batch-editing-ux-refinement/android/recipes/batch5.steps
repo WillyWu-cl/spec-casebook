@@ -1,0 +1,16 @@
+# Starts on the Launcher (Pixel 8a, 1080x2400), picker on album 「All」 (newest first: new saves and copies come to the top and shift these tiles). Opens Edit › Batch and picks 5 tiles,
+# on 2026-12-22 at R1-a start:
+# row 1 tiles 1-3 (man, man turned, woman rotated), row 2 tile 1 (woman portrait), row 3 tile 3 (red ladder graphic),
+# then Next. Ends in Batch Edit Room with 5 photos.
+id launcherMainFunctionBtnContainer1
+waitfor "Single" --timeout 10
+id batchToggleBatch
+waitfor "(0/20)" --timeout 10
+tap 194 684
+tap 540 684
+tap 886 684
+tap 194 1030
+tap 886 1376
+expect "(5/20)"
+id pickedApplyBtn
+waitfor "Photo 1 of 5" --timeout 20

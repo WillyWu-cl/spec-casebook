@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "creator": "WILLY_WU",
+    "creators_read_back": [
+      "WILLY_WU"
+    ],
+    "token_owner": "",
+    "method": "api",
+    "tr": "TR261216-0065",
+    "server": "",
+    "version": "20.20.0",
+    "build": "202612161943",
+    "filed_on": "2026-12-22"
+  },
+  "bugs": [
+    {
+      "bugcode": "PHA262026P0317",
+      "short": "PHD-A 20.20.0 - [AIAgent] My_AI_Artwork: Feature tabs have no 「Show Failed Tasks」 control",
+      "status": "NewCreated",
+      "severity": 3,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "created": "2026-12-22T16:43:33",
+      "build": "202612161943",
+      "tr": "TR261216-0065",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.20",
+      "assignee": null,
+      "handler": "JANE_LAI",
+      "version": "20.20.0",
+      "bug_source": "QA",
+      "reproduce": "21/21",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap 「AI Photos」 on the Launcher\n3. Tap 「My Artwork」\n4. Tap 「Video」\n5. Tap 「Failed」 to turn it off\n6. Tap the 「Image to Video」 tab\n7. Check the top of the list\n\nResult:\nNo feature tab has the 「Show Failed Tasks」 control; the failed task stays listed on 「Image to Video」.\n摘要：21 個功能分頁都沒有此選項，Image to Video 分頁仍顯示失敗任務。\n{20.20.0_art01_recent_failed_off.png} {20.20.0_art01_i2v_tab_no_control.png} {20.20.0_art01_headshot_tab_no_control.png} {20.20.0_art01_log.txt}\n\nExpect Result:\nEvery feature tab shows the 「Show Failed Tasks」 check box; unticked, it hides the tab's failed tasks.\n摘要：Recent 與每個功能分頁都要有「Show Failed Tasks」勾選框；取消勾選時該分頁的失敗任務也要隱藏。\n\nNote:\nDevice: Google Pixel 8a / Android 16\nSpec Link: UX-Issues PM Figma (page 「27 1M UIUX Revamp」, block 「Artwork Refinement」 14898:162), Artwork Refinement board (14898:161 note: each category gets the 「Show Failed Tasks」 check box; the state is shared by every category within one Artwork session; Recent follows the same show/hide rule as each feature tab) -\nhttps://www.figma.com/design/NacadNfWFAGglU880DupER/UX-Issues?node-id=14898-161\nSpec Link: UX-Issues PM Figma (page 「27 1M UIUX Revamp」, block 「Artwork Refinement」 14898:162), Artwork Refinement board (14898:2675 mockup 「Photo Recent」: the check box at the right of the 「Photo」 / 「Video」 row) -\nhttps://www.figma.com/design/NacadNfWFAGglU880DupER/UX-Issues?node-id=14898-2675\n<Claude Reviewed>",
+      "attachments": [
+        "20.20.0_art01_recent_failed_off.png",
+        "20.20.0_art01_i2v_tab_no_control.png",
+        "20.20.0_art01_headshot_tab_no_control.png",
+        "20.20.0_art01_log.txt"
+      ],
+      "key": "Artwork-Recent-Task-Status-R1-01",
+      "iss": "ISS-ART-01",
+      "feature": "Artwork-Recent-Task-Status-R1",
+      "problem_type": "Functional"
+    },
+    {
+      "bugcode": "PHA262026P0318",
+      "short": "PHD-A 20.20.0 - [AIAgent] My_AI_Artwork: Coming back to Recent from a feature tab turns 「Failed」 back on",
+      "status": "NewCreated",
+      "severity": 3,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "created": "2026-12-22T16:43:38",
+      "build": "202612161943",
+      "tr": "TR261216-0065",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.20",
+      "assignee": null,
+      "handler": "JANE_LAI",
+      "version": "20.20.0",
+      "bug_source": "QA",
+      "reproduce": "3/3",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap 「AI Photos」 on the Launcher\n3. Tap 「My Artwork」\n4. Tap 「Video」\n5. Tap 「Failed」 to turn it off\n6. Tap the 「Image to Video」 tab\n7. Tap 「Recent」\n8. Check 「Failed」\n\nResult:\n「Failed」 is on again and the failed task (「View Detail」) is listed again in Recent.\n摘要：從功能分頁回到 Recent 後，「Failed」又被打開，失敗任務重新出現。\n{20.20.0_art02_recent_failed_off.png} {20.20.0_art02_back_on_recent_failed_on.png} {20.20.0_art02_log.txt}\n\nExpect Result:\nThe state is kept within one visit: back on Recent it is still off and the failed task stays hidden.\n摘要：同一次進入 My AI Artwork 期間，狀態在各分類間共用：回到 Recent 仍為關閉，失敗任務維持隱藏。\n\nNote:\nDevice: Google Pixel 8a / Android 16\nSpec Link: UX-Issues PM Figma (page 「27 1M UIUX Revamp」, block 「Artwork Refinement」 14898:162), Artwork Refinement board (14898:161 note: 「一次 artwork session, check box 狀態跨 category 共用」) -\nhttps://www.figma.com/design/NacadNfWFAGglU880DupER/UX-Issues?node-id=14898-161\n<Claude Reviewed>",
+      "attachments": [
+        "20.20.0_art02_recent_failed_off.png",
+        "20.20.0_art02_back_on_recent_failed_on.png",
+        "20.20.0_art02_log.txt"
+      ],
+      "key": "Artwork-Recent-Task-Status-R1-02",
+      "iss": "ISS-ART-02",
+      "feature": "Artwork-Recent-Task-Status-R1",
+      "problem_type": "Functional"
+    },
+    {
+      "bugcode": "PHA262026P0319",
+      "short": "PHD-A 20.20.0 - [AIAgent][UX] My_AI_Artwork: Recent shows a 「Failed」 switch instead of the 「Show Failed Tasks」 check box",
+      "status": "NewCreated",
+      "severity": 4,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "created": "2026-12-22T16:43:43",
+      "build": "202612161943",
+      "tr": "TR261216-0065",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.20",
+      "assignee": null,
+      "handler": "JANE_LAI",
+      "version": "20.20.0",
+      "bug_source": "QA",
+      "reproduce": "3/3",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap 「AI Photos」 on the Launcher\n3. Tap 「My Artwork」\n4. Check the row under 「Photo」 / 「Video」\n\nResult:\nA switch 「Failed」 sits on its own row under 「Photo」 / 「Video」, not a check box beside them.\n摘要：Recent 顯示「Failed」開關在下一列，不是 Photo / Video 右側的勾選框。\n{20.20.0_art03_recent_failed_switch.png} {20.20.0_art03_log.txt}\n\nExpect Result:\nA check box 「Show Failed Tasks」 at the right of the 「Photo」 / 「Video」 row, ticked on entry.\n摘要：Photo / Video 那一列的右側顯示「Show Failed Tasks」勾選框，進入時為勾選。\n\nNote:\nDevice: Google Pixel 8a / Android 16\nSpec Link: UX-Issues PM Figma (page 「27 1M UIUX Revamp」, block 「Artwork Refinement」 14898:162), Artwork Refinement board (14898:2675 mockup 「Photo Recent」: 「Show Failed Tasks」 check box at the right of the 「Photo」 / 「Video」 row) -\nhttps://www.figma.com/design/NacadNfWFAGglU880DupER/UX-Issues?node-id=14898-2675\nSpec Link: UX-Issues PM Figma (page 「27 1M UIUX Revamp」, block 「Artwork Refinement」 14898:162), Artwork Refinement board (14898:161 note: the check box is selected on every entry) -\nhttps://www.figma.com/design/NacadNfWFAGglU880DupER/UX-Issues?node-id=14898-161\n<Claude Reviewed>",
+      "attachments": [
+        "20.20.0_art03_recent_failed_switch.png",
+        "20.20.0_art03_log.txt"
+      ],
+      "key": "Artwork-Recent-Task-Status-R1-03",
+      "iss": "ISS-ART-03",
+      "feature": "Artwork-Recent-Task-Status-R1",
+      "problem_type": "UX"
+    }
+  ],
+  "dispositions": {
+    "ISS-ART-04": "不開單（使用者 2026-12-22 審查決定 hold，暫不提交）"
+  }
+}

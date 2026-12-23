@@ -141,3 +141,11 @@ took 34–36 s (Pixel 8a, 2026-11-20) against 16.2 s (S23, 2026-11-17), same bui
 The guide shown before the photo picker uses the app-wide heading 「Recommendation」. Its recommend / avoid items
 change per feature, and the picker's first tab shows the album name, which changes by itself. Do not file the
 heading, the items or the tab name as differing from the spec.
+
+## KP-178 Android does not follow iOS's source-photo NSFW check
+- kind: decision · platform: android · use: analysis, run, ebug · tags: nsfw, source, ai-art, creative-studio, glow-up, ai-background
+- source: PM decision relayed by user WILLY_WU in chat, 2026-12-22 (TR261216-0065 verify; bugs -0063 / -0064 / -0065 / -0067; inbox I-086)
+
+PM decided PhotoDirector Android does not add the source-photo NSFW check iOS 20.16.6 has in AI Art, AI Creative
+Studio, AI Glow Up and AI Background. That the source photo is still accepted (KP-176) is not a bug: those bugs are
+reported OK per PM, and no row asserts a source-photo rejection on Android.

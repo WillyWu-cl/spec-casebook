@@ -1,0 +1,41 @@
+{
+  "arrows": [
+    {
+      "arrow": "3422-615",
+      "node": "3422-615",
+      "edge": "Agent chat I2I result · chip 「Soften the yellow wash」 (Continue editing in other rooms) → Feature room · Adjustment",
+      "expected": "The Adjustment room opens on the result image (R-008, R-009)",
+      "source": "pm-frame-name",
+      "flow": true,
+      "checked": "2026-12-21: PM arrow drawn as a frame named 「… --> …」; blue = forward on tap (legend)"
+    },
+    {
+      "arrow": "3422-627",
+      "node": "3422-627",
+      "edge": "Feature room · Adjustment 「‹」 → Agent chat I2I result",
+      "expected": "Back in the original chat with its history (R-013)",
+      "source": "pm-frame-name",
+      "flow": true,
+      "checked": "2026-12-21: red = return with ‹ (legend)"
+    },
+    {
+      "arrow": "3432-916",
+      "node": "3432-916",
+      "edge": "Feature room · Adjustment 「✓」 Apply → Edit Room · after Apply",
+      "expected": "Edit Room opens with the room's edit applied (R-012)",
+      "source": "pm-frame-name",
+      "flow": true,
+      "checked": "2026-12-21"
+    },
+    {
+      "arrow": "3432-920",
+      "node": "3432-920",
+      "edge": "Edit Room · after Apply 「AI Edit Agent」 (first button) → Agent chat（原 chat，保留歷史）",
+      "expected": "The original chat opens with its history kept, no extra chat quota or credits (R-014, R-015)",
+      "source": "pm-frame-name",
+      "flow": true,
+      "checked": "2026-12-21"
+    }
+  ],
+  "count": 4
+}

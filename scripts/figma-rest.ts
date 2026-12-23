@@ -27,6 +27,7 @@
 // Token (never written to the repo or a log): FIGMA_TOKEN, else the macOS keychain item
 // `com.cyberlink.figma-retrieval` (security add-generic-password -a "$USER" -s com.cyberlink.figma-retrieval -w),
 // else ~/.spec-agent-v2/figma-token. Folder: specs/<set>/extracted/figma-source/design/rest/ (git-ignored, local only).
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { STATE_HOME } from './lib/legacy-names.ts';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, appendFileSync, writeFileSync, copyFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';

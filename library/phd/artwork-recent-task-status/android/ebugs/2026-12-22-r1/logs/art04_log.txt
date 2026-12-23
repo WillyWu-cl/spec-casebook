@@ -1,0 +1,6 @@
+# PhotoDirector 20.20.0 (90202000), Pixel 8a, logcat excerpt — run 2026-12-22-r1-pixel8a, pull R1-a-20261222-162446. Image to Video generated 16:00:46 (pack image_to_video_credit_create_1797926444577); FCM 「Image To Video Ready!」 received 16:02:10; the tile stayed 「Processing…」 until about 16:12.
+2026-12-22 16:00:46.036  5321  5321 D AIEditorPreferenceUtil: updatePackItems column: status packIds: [image_to_video_credit_create_1797926444577]
+2026-12-22 16:00:46.843  5321  5321 D AIEditorPreferenceUtil: updatePackItems column: status packIds: [image_to_video_credit_create_1797926444577]
+2026-12-22 16:00:46.847  5321  5321 D AIEditorPreferenceUtil: updatePackItems column value: UploadFile
+2026-12-22 16:02:10.640  5321  9463 D FcmFirebaseMessagingService: Message data payload: {Msg=Tap to see your results., Nid=112, IsSilent=false, Title=Image To Video Ready!, Link=phd://navigate/page?name=image_to_video_done}
+2026-12-22 16:02:10.641  5321  9463 D NotificationUtil: sendNotification: nNid = -1

@@ -1,0 +1,421 @@
+{
+ "PHA262026P0157": {
+  "HQQAAssignee": "",
+  "ProductID": 216,
+  "ProductName": "PhotoDirector Mobile for Android",
+  "ProductCode": "PHA",
+  "IF3TemplateID": 23298,
+  "TemplateID": 23298,
+  "TemplateName": "PHD_Android_Generic 20.19",
+  "Creator": "WILLY_WU",
+  "CreatorID": 3259,
+  "Version": "20.19.0",
+  "BuildNo": "202611231214",
+  "BuildNoPrefix": "2026",
+  "BugSource": "QA",
+  "ParentTRCode": "TR261123-0041",
+  "ParentSRCode": "",
+  "BugBelong": "RD",
+  "ReproduceOut": 3,
+  "ReproduceTimes": 3,
+  "IsHappened": "Unknown",
+  "IssueType": "",
+  "CustomerIssueID": "",
+  "DueDate": "2026-12-04",
+  "ShortDescription": "PHD-A 20.19.0 - [AIFound] Cinematic_Reel_Creator: Entry from Edit Room does not carry the edited photo into the template",
+  "IssueReproducer": "QA",
+  "IsOEM": false,
+  "AssignedBugHandler": "AGENT_MIRA",
+  "NextRunHandler": "",
+  "CloseToBuild": "20.20.0.v202612161943",
+  "NeedMoreInfoAssignee": "",
+  "NeedCodeReview": true,
+  "CodeReviewer": "JANE_LAI",
+  "CodeReviewerID": 989,
+  "ModuleOwner": "NoNeed",
+  "ModuleOwnerID": -1,
+  "NewProfileName": "",
+  "ProfileName": "",
+  "ProfilePage": "EbugCreate",
+  "ProfileData": "",
+  "MoveToProductID": "",
+  "MoveToTemplateID": "",
+  "BugBelongLog": [],
+  "EditBugBelongLog": [],
+  "BugAssignees": [
+   "RD@AGENT_MIRA"
+  ],
+  "HQQAAssignees": [],
+  "ResolveComment": [
+   {
+    "RootCause": "When the Reel Creator was opened from the Edit Room, the Edit Room passed only an entry flag and dropped the edited photo's id, so Use Template opened the photo picker with nothing selected. This was a regression from the Reel Creator room redesign.",
+    "Solution": "The Edit Room now passes the saved photo's id to the Reel Creator, which keeps it for that entry and hands it to the picker as the pre-selected photo when Use Template is tapped. The picker still runs its normal photo checks on that photo.",
+    "Function": "Edit Room > Reel Creator > Continue > Use Template flow and the Reel Creator photo picker's pre-selection. Other Reel Creator entries (launcher, deeplink, Create More) are unchanged.",
+    "Changeset": "https://github.com/CyberLink-Team/photodirector-android-app/pull/2339"
+   }
+  ],
+  "ModuleOwners": [
+   ""
+  ],
+  "CodeReviewers": [
+   "JANE_LAI"
+  ],
+  "NextRunHandlers": [
+   ""
+  ],
+  "BuildResolveInfos": [
+   "20.20.0.v202612161943"
+  ],
+  "NABReasons": [],
+  "PEIInfos": [],
+  "Priority": 2,
+  "Severity": 2,
+  "DescribeIssue": "Repro Steps:\n1. Launch the APP\n2. Tap Edit, open a photo, tap Crop > Rotate and apply\n3. Tap Effects > Reel Creator > Continue\n4. Tap Horror Movie > Use Template\n5. Check the result\n\nResult:\nThe picker opens with no photo selected; the edited photo is only saved to the PhotoDirector album.\n摘要：選圖頁沒有預選任何照片，編輯後照片只被存到 PhotoDirector 相簿。\n{20.19.0_crc04_edited_photo.jpg}\n{20.19.0_crc04_continue_dialog.jpg}\n{20.19.0_crc04_picker_after_continue.jpg}\n{20.19.0_crc04_saved_photo_not_selected.jpg}\n{20.19.0_crc04_picker_no_photo.jpg}\n\nExpect Result:\nThe edited photo should be pre-selected for the template.\n摘要：應自動帶入剛編輯的照片作為模板素材。\n\nNote:\nDevice: Samsung SM-A5560 / Android 15\n<Claude Reviewed>",
+  "UploadFiles": [
+   {
+    "objectKey": "iForm/2026/11/27/5cc9cda6-1b15-489b-997b-f94f55687b9f.jpg",
+    "filePath": "iForm/2026/11/27/5cc9cda6-1b15-489b-997b-f94f55687b9f.jpg",
+    "displayName": "20.19.0_crc04_edited_photo.jpg",
+    "forcedDownload": false,
+    "contentType": "",
+    "contentDisposition": "",
+    "expires": 0,
+    "fileLocation": "/home/storagetemp",
+    "creator": "WILLY_WU",
+    "apiMsg": "",
+    "fileURL": "https://ecl.cyberlink.com/IF3/Data/Download?o=iForm/2026/11/27/5cc9cda6-1b15-489b-997b-f94f55687b9f.jpg",
+    "presignedURL": "",
+    "urlExpiredTime": "2026-11-27T16:11:33.4097803+08:00",
+    "fileID": 74931,
+    "createTime": "2026-11-27T16:11:33.5203932+08:00",
+    "physicalPath": "/home/storagetemp/iForm/2026/11/27/5cc9cda6-1b15-489b-997b-f94f55687b9f.jpg"
+   },
+   {
+    "objectKey": "iForm/2026/11/27/d512c018-1660-4e25-bc0b-e9ed3bb5c8f9.jpg",
+    "filePath": "iForm/2026/11/27/d512c018-1660-4e25-bc0b-e9ed3bb5c8f9.jpg",
+    "displayName": "20.19.0_crc04_continue_dialog.jpg",
+    "forcedDownload": false,
+    "contentType": "",
+    "contentDisposition": "",
+    "expires": 0,
+    "fileLocation": "/home/storagetemp",
+    "creator": "WILLY_WU",
+    "apiMsg": "",
+    "fileURL": "https://ecl.cyberlink.com/IF3/Data/Download?o=iForm/2026/11/27/d512c018-1660-4e25-bc0b-e9ed3bb5c8f9.jpg",
+    "presignedURL": "",
+    "urlExpiredTime": "2026-11-27T16:11:33.3793004+08:00",
+    "fileID": 74927,
+    "createTime": "2026-11-27T16:11:33.4499771+08:00",
+    "physicalPath": "/home/storagetemp/iForm/2026/11/27/d512c018-1660-4e25-bc0b-e9ed3bb5c8f9.jpg"
+   },
+   {
+    "objectKey": "iForm/2026/11/27/40e65a0f-f9e4-4d13-b06d-ddc659b9ace4.jpg",
+    "filePath": "iForm/2026/11/27/40e65a0f-f9e4-4d13-b06d-ddc659b9ace4.jpg",
+    "displayName": "20.19.0_crc04_picker_after_continue.jpg",
+    "forcedDownload": false,
+    "contentType": "",
+    "contentDisposition": "",
+    "expires": 0,
+    "fileLocation": "/home/storagetemp",
+    "creator": "WILLY_WU",
+    "apiMsg": "",
+    "fileURL": "https://ecl.cyberlink.com/IF3/Data/Download?o=iForm/2026/11/27/40e65a0f-f9e4-4d13-b06d-ddc659b9ace4.jpg",
+    "presignedURL": "",
+    "urlExpiredTime": "2026-11-27T16:11:33.3915289+08:00",
+    "fileID": 74928,
+    "createTime": "2026-11-27T16:11:33.5203103+08:00",
+    "physicalPath": "/home/storagetemp/iForm/2026/11/27/40e65a0f-f9e4-4d13-b06d-ddc659b9ace4.jpg"
+   },
+   {
+    "objectKey": "iForm/2026/11/27/56d825fe-a080-43ec-8472-78c749a14ac8.jpg",
+    "filePath": "iForm/2026/11/27/56d825fe-a080-43ec-8472-78c749a14ac8.jpg",
+    "displayName": "20.19.0_crc04_saved_photo_not_selected.jpg",
+    "forcedDownload": false,
+    "contentType": "",
+    "contentDisposition": "",
+    "expires": 0,
+    "fileLocation": "/home/storagetemp",
+    "creator": "WILLY_WU",
+    "apiMsg": "",
+    "fileURL": "https://ecl.cyberlink.com/IF3/Data/Download?o=iForm/2026/11/27/56d825fe-a080-43ec-8472-78c749a14ac8.jpg",
+    "presignedURL": "",
+    "urlExpiredTime": "2026-11-27T16:11:33.4035776+08:00",
+    "fileID": 74929,
+    "createTime": "2026-11-27T16:11:33.5233284+08:00",
+    "physicalPath": "/home/storagetemp/iForm/2026/11/27/56d825fe-a080-43ec-8472-78c749a14ac8.jpg"
+   },
+   {
+    "objectKey": "iForm/2026/11/27/025b8d1a-8323-4827-a0c7-9d5cd0fc067a.jpg",
+    "filePath": "iForm/2026/11/27/025b8d1a-8323-4827-a0c7-9d5cd0fc067a.jpg",
+    "displayName": "20.19.0_crc04_picker_no_photo.jpg",
+    "forcedDownload": false,
+    "contentType": "",
+    "contentDisposition": "",
+    "expires": 0,
+    "fileLocation": "/home/storagetemp",
+    "creator": "WILLY_WU",
+    "apiMsg": "",
+    "fileURL": "https://ecl.cyberlink.com/IF3/Data/Download?o=iForm/2026/11/27/025b8d1a-8323-4827-a0c7-9d5cd0fc067a.jpg",
+    "presignedURL": "",
+    "urlExpiredTime": "2026-11-27T16:11:33.4077021+08:00",
+    "fileID": 74930,
+    "createTime": "2026-11-27T16:11:33.5203103+08:00",
+    "physicalPath": "/home/storagetemp/iForm/2026/11/27/025b8d1a-8323-4827-a0c7-9d5cd0fc067a.jpg"
+   }
+  ]
+ },
+ "PHA262026P0171": {
+  "HQQAAssignee": "",
+  "ProductID": 216,
+  "ProductName": "PhotoDirector Mobile for Android",
+  "ProductCode": "PHA",
+  "IF3TemplateID": 23298,
+  "TemplateID": 23298,
+  "TemplateName": "PHD_Android_Generic 20.19",
+  "Creator": "WILLY_WU",
+  "CreatorID": 3259,
+  "Version": "20.19.0",
+  "BuildNo": "202611241937",
+  "BuildNoPrefix": "2026",
+  "BugSource": "QA",
+  "ParentTRCode": "TR261124-0075",
+  "ParentSRCode": "",
+  "BugBelong": "RD",
+  "ReproduceOut": 3,
+  "ReproduceTimes": 3,
+  "IsHappened": "Unknown",
+  "IssueType": "",
+  "CustomerIssueID": "",
+  "DueDate": "",
+  "ShortDescription": "PHD-A 20.19.0 - [UX]Swipe_Collage: The [X/V] buttons are showing in Color Picker page",
+  "IssueReproducer": "QA",
+  "IsOEM": false,
+  "AssignedBugHandler": "ARCHER_CHEN",
+  "NextRunHandler": "",
+  "CloseToBuild": "20.20.0.v202612161943",
+  "NeedMoreInfoAssignee": "",
+  "NeedCodeReview": true,
+  "CodeReviewer": "CHUAN_HSU",
+  "CodeReviewerID": 3149,
+  "ModuleOwner": "NoNeed",
+  "ModuleOwnerID": -1,
+  "NewProfileName": "",
+  "ProfileName": "And 20.19.0",
+  "ProfilePage": "EbugCreate",
+  "ProfileData": "{\"HQQAAssignee\":\"\",\"ProductID\":216,\"ProductName\":\"PhotoDirector Mobile for Android\",\"ProductCode\":\"PHA\",\"IF3TemplateID\":23298,\"TemplateID\":23298,\"TemplateName\":\"PHD_Android_Generic 20.19\",\"Creator\":\"WILLY_WU\",\"CreatorID\":3259,\"Version\":\"20.19.0\",\"BuildNo\":\"202611132003\",\"BuildNoPrefix\":\"\",\"BugSource\":\"QA\",\"ParentTRCode\":\"TR261113-0038\",\"ParentSRCode\":\"\",\"BugBelong\":\"RD\",\"ReproduceOut\":3,\"ReproduceTimes\":3,\"IsHappened\":\"Unknown\",\"IssueType\":\"\",\"CustomerIssueID\":\"\",\"DueDate\":\"\",\"ShortDescription\":\"PHD-A 20.19.0 -\",\"IssueReproducer\":\"QA\",\"IsOEM\":false,\"AssignedBugHandler\":\"\",\"NextRunHandler\":\"\",\"CloseToBuild\":\"\",\"NeedMoreInfoAssignee\":\"\",\"NeedCodeReview\":true,\"CodeReviewer\":\"\",\"CodeReviewerID\":-1,\"ModuleOwner\":\"NoNeed\",\"ModuleOwnerID\":-1,\"MoveToProductID\":\"\",\"MoveToTemplateID\":\"\",\"BugBelongLog\":[],\"EditBugBelongLog\":[],\"BugAssignees\":[],\"HQQAAssignees\":[],\"ResolveComment\":[],\"ModuleOwners\":[],\"CodeReviewers\":[],\"NextRunHandlers\":[],\"BuildResolveInfos\":[],\"NABReasons\":[],\"PEIInfos\":[],\"DescribeIssue\":\"Repro Steps:\\n1. Install and Launch APP\\n2. Enter\\n\\nResult:\\n\\n\\nExpect Result:\\n\\n\\nNote:\\nDevice = Samsung S23 (16.0)\",\"Severity\":2,\"Priority\":5}",
+  "MoveToProductID": "",
+  "MoveToTemplateID": "",
+  "BugBelongLog": [
+   "RD"
+  ],
+  "EditBugBelongLog": [],
+  "BugAssignees": [
+   "RD@ARCHER_CHEN"
+  ],
+  "HQQAAssignees": [],
+  "ResolveComment": [
+   {
+    "RootCause": "The text panel's ✕/✓ showed next to the picker's own buttons, and dragging in the picker added the preview color to the custom swatch even if the user then tapped Cancel.",
+    "Solution": "Hide the text panel's ✕/✓ while the picker is open. While it is open, the swatch row only highlights the current color; the custom swatch is added only when the user taps Done.\n\n",
+    "Function": "only affect swipe collage Color Picker page",
+    "Changeset": "https://github.com/CyberLink-Team/photodirector-android-app/commit/cccd334acf93180bf7b6a82a6dabe609dcda1e22\ncccd334acf93180bf7b6a82a6dabe609dcda1e22 "
+   }
+  ],
+  "ModuleOwners": [
+   ""
+  ],
+  "CodeReviewers": [
+   "CHUAN_HSU"
+  ],
+  "NextRunHandlers": [
+   ""
+  ],
+  "BuildResolveInfos": [
+   "20.20.0.v202612161943"
+  ],
+  "NABReasons": [],
+  "PEIInfos": [],
+  "Priority": 2,
+  "DescribeIssue": "Repro Steps:\n1. Launch the APP\n2. Tap Collage on the Launcher\n3. Tap the 「Try Swipe Collage!」 banner\n4. Tap the Year-end Recap 「4 photos · 3 pages」 card\n5. Tap Use Template\n6. Tap the round 「+」\n7. Tap Text\n8. Tap ✓\n9. Tap STYLE\n10. Tap the color wheel in Color\n11. Check the [X/V] buttons\n\nResult:\nThe [X/V] buttons are showing in Color Picker page\n\nExpect Result:\nShould not show the buttons\n\nNote:\nDevice = Samsung S23 (16.0)",
+  "Severity": 2,
+  "UploadFiles": []
+ },
+ "PHA262026P0172": {
+  "HQQAAssignee": "",
+  "ProductID": 216,
+  "ProductName": "PhotoDirector Mobile for Android",
+  "ProductCode": "PHA",
+  "IF3TemplateID": 23298,
+  "TemplateID": 23298,
+  "TemplateName": "PHD_Android_Generic 20.19",
+  "Creator": "WILLY_WU",
+  "CreatorID": 3259,
+  "Version": "20.19.0",
+  "BuildNo": "202611241937",
+  "BuildNoPrefix": "2026",
+  "BugSource": "QA",
+  "ParentTRCode": "TR261124-0075",
+  "ParentSRCode": "",
+  "BugBelong": "RD",
+  "ReproduceOut": 3,
+  "ReproduceTimes": 3,
+  "IsHappened": "Unknown",
+  "IssueType": "",
+  "CustomerIssueID": "",
+  "DueDate": "",
+  "ShortDescription": "PHD-A 20.19.0 - [UX]Swipe_Collage: The categories in Text page are not sync to the spec",
+  "IssueReproducer": "QA",
+  "IsOEM": false,
+  "AssignedBugHandler": "ARCHER_CHEN",
+  "NextRunHandler": "",
+  "CloseToBuild": "20.20.0.v202612161943",
+  "NeedMoreInfoAssignee": "",
+  "NeedCodeReview": true,
+  "CodeReviewer": "CHUAN_HSU",
+  "CodeReviewerID": 3149,
+  "ModuleOwner": "NoNeed",
+  "ModuleOwnerID": -1,
+  "NewProfileName": "",
+  "ProfileName": "And 20.19.0",
+  "ProfilePage": "EbugCreate",
+  "ProfileData": "{\"HQQAAssignee\":\"\",\"ProductID\":216,\"ProductName\":\"PhotoDirector Mobile for Android\",\"ProductCode\":\"PHA\",\"IF3TemplateID\":23298,\"TemplateID\":23298,\"TemplateName\":\"PHD_Android_Generic 20.19\",\"Creator\":\"WILLY_WU\",\"CreatorID\":3259,\"Version\":\"20.19.0\",\"BuildNo\":\"202611241937\",\"BuildNoPrefix\":\"\",\"BugSource\":\"QA\",\"ParentTRCode\":\"TR261124-0075\",\"ParentSRCode\":\"\",\"BugBelong\":\"RD\",\"ReproduceOut\":3,\"ReproduceTimes\":3,\"IsHappened\":\"Unknown\",\"IssueType\":\"\",\"CustomerIssueID\":\"\",\"DueDate\":\"\",\"ShortDescription\":\"PHD-A 20.19.0 -\",\"IssueReproducer\":\"QA\",\"IsOEM\":false,\"AssignedBugHandler\":\"\",\"NextRunHandler\":\"\",\"CloseToBuild\":\"\",\"NeedMoreInfoAssignee\":\"\",\"NeedCodeReview\":true,\"CodeReviewer\":\"\",\"CodeReviewerID\":-1,\"ModuleOwner\":\"NoNeed\",\"ModuleOwnerID\":-1,\"MoveToProductID\":\"\",\"MoveToTemplateID\":\"\",\"BugBelongLog\":[],\"EditBugBelongLog\":[],\"BugAssignees\":[],\"HQQAAssignees\":[],\"ResolveComment\":[],\"ModuleOwners\":[],\"CodeReviewers\":[],\"NextRunHandlers\":[],\"BuildResolveInfos\":[],\"NABReasons\":[],\"PEIInfos\":[],\"DescribeIssue\":\"Repro Steps:\\n1. Install and Launch APP\\n2. Enter\\n\\nResult:\\n\\n\\nExpect Result:\\n\\n\\nNote:\\nDevice = Samsung S23 (16.0)\",\"Severity\":2,\"Priority\":5}",
+  "MoveToProductID": "",
+  "MoveToTemplateID": "",
+  "BugBelongLog": [
+   "RD"
+  ],
+  "EditBugBelongLog": [],
+  "BugAssignees": [
+   "RD@ARCHER_CHEN"
+  ],
+  "HQQAAssignees": [],
+  "ResolveComment": [
+   {
+    "RootCause": "The text Style and Preset category tabs should use the capsule tab design. AddPhoto text presets have favorites and a No effect item, but Swipe Collage had neither.",
+    "Solution": "- Change both TabLayouts to a rounded capsule indicator with matching colors, text, height and padding, and remove the divider line under them. The four Style tabs split the row equally with a capsule that fits the text; the Preset category tabs scroll with extra space between capsules.",
+    "Function": "only affect swipe collage text panel",
+    "Changeset": "http://github.com/CyberLink-Team/photodirector-android-app/commit/8ef7294cc6b26ab06b74dfb75c4c1b20595003f6\n8ef7294cc6b26ab06b74dfb75c4c1b20595003f6"
+   }
+  ],
+  "ModuleOwners": [
+   ""
+  ],
+  "CodeReviewers": [
+   "CHUAN_HSU"
+  ],
+  "NextRunHandlers": [
+   ""
+  ],
+  "BuildResolveInfos": [
+   "20.20.0.v202612161943"
+  ],
+  "NABReasons": [],
+  "PEIInfos": [],
+  "Priority": 2,
+  "DescribeIssue": "Repro Steps:\n1. Launch the APP\n2. Tap Collage on the Launcher\n3. Tap the 「Try Swipe Collage!」 banner\n4. Tap the Year-end Recap 「4 photos · 3 pages」 card\n5. Tap Use Template\n6. Tap the round 「+」\n7. Tap Text\n8. Check the categories in Text page\n\nResult:\nThe categories in Text page are not sync to the spec\n\nExpect Result:\nShould change the design\n\nNote:\nDevice = Samsung S23 (16.0)",
+  "Severity": 2,
+  "UploadFiles": []
+ },
+ "PHA262026P0184": {
+  "HQQAAssignee": "",
+  "ProductID": 216,
+  "ProductName": "PhotoDirector Mobile for Android",
+  "ProductCode": "PHA",
+  "IF3TemplateID": 23298,
+  "TemplateID": 23298,
+  "TemplateName": "PHD_Android_Generic 20.19",
+  "Creator": "WILLY_WU",
+  "CreatorID": 3259,
+  "Version": "20.19.5",
+  "BuildNo": "202611301952",
+  "BuildNoPrefix": "2026",
+  "BugSource": "QA",
+  "ParentTRCode": "TR261130-0103",
+  "ParentSRCode": "",
+  "BugBelong": "RD",
+  "ReproduceOut": 7,
+  "ReproduceTimes": 7,
+  "IsHappened": "Unknown",
+  "IssueType": "",
+  "CustomerIssueID": "",
+  "DueDate": "2026-12-08",
+  "ShortDescription": "PHD-A 20.19.5 - [AIAgent] Camera: Live makeup shown in the preview is missing from the saved photo",
+  "IssueReproducer": "QA",
+  "IsOEM": false,
+  "AssignedBugHandler": "ARCHER_CHEN",
+  "NextRunHandler": "",
+  "CloseToBuild": "20.20.0.v202612161943",
+  "NeedMoreInfoAssignee": "",
+  "NeedCodeReview": true,
+  "CodeReviewer": "CHUAN_HSU",
+  "CodeReviewerID": 3149,
+  "ModuleOwner": "NoNeed",
+  "ModuleOwnerID": -1,
+  "NewProfileName": "",
+  "ProfileName": "",
+  "ProfilePage": "EbugCreate",
+  "ProfileData": "",
+  "MoveToProductID": "",
+  "MoveToTemplateID": "",
+  "BugBelongLog": [],
+  "EditBugBelongLog": [],
+  "BugAssignees": [
+   "RD@ARCHER_CHEN"
+  ],
+  "HQQAAssignees": [],
+  "ResolveComment": [
+   {
+    "RootCause": "When a photo is saved, the makeup export looked for the face with the live Clair tracker\n(clairForLive). That tracker is shared with the preview, set up from the first preview frame\nand only reset afterwards, so on the captured photo it found no face (face_num: 0). With no\nlandmarks, Muse drew nothing and the photo was saved without makeup. The still-image detector\nfinds the face in the same photo.",
+    "Solution": "- LiveMakeupFilter.drawExportProcess() calls the new doStillClairFaceDetection() instead of\n  doLiveClairFaceDetection().\n- doStillClairFaceDetection() keeps yuv2bgra for the BGRA buffer Muse uses, then runs\n  ClairFaceDetectHelper.doClairFaceDetectionNow() on that same buffer, so the landmarks match\n  the frame sent to Muse. The preview flow is unchanged.",
+    "Function": "only affect camera.\n按下拍照後離開鏡頭，看看有沒有辦法覆現\n問題是出在輸出的畫面跟preview的畫面不同張(相機是一個連續的流)，在 preview 的時候有臉，但是擷取的當下那個 frame 人臉消失了",
+    "Changeset": "https://github.com/CyberLink-Team/photodirector-android-app/commit/f9c27b32baad274ea6b42639b5d6043b0168cd47\nf9c27b32baad274ea6b42639b5d6043b0168cd47"
+   }
+  ],
+  "ModuleOwners": [
+   ""
+  ],
+  "CodeReviewers": [
+   "CHUAN_HSU"
+  ],
+  "NextRunHandlers": [
+   ""
+  ],
+  "BuildResolveInfos": [
+   "20.20.0.v202612161943"
+  ],
+  "NABReasons": [],
+  "PEIInfos": [],
+  "Priority": 2,
+  "Severity": 2,
+  "DescribeIssue": "Repro Steps:\n1. Launch the APP\n2. Tap Camera on the Launcher\n3. Point the camera at a face\n4. Tap Makeup\n5. Tap Classic Red 04 in Lipstick\n6. Tap Eyeshadow\n7. Tap Lavender\n8. Tap the shutter button\n9. Open the saved photo in the gallery\n10. Check the result\n\nResult:\nThe preview shows the lipstick and eyeshadow, but the saved photo has no makeup (7 of 7 photos).\n摘要：預覽有口紅和眼影，但存下的照片沒有任何妝容（7 張全部）。\n{20.19.5_ct01_preview_makeup.jpg}\n{20.19.5_ct01_saved_no_makeup.jpg}\n{20.19.5_ct01_capture_log.txt}\n\nExpect Result:\nThe saved photo has the same makeup as the preview.\n摘要：存下的照片應有與預覽相同的妝容。\n\nNote:\nDevice: Samsung Galaxy S23 (SM-S9110) / Android 16, Test Server\nSpec Link: none (regression after the Clair 3.0 / TensorFlow Lite 2.18.0 eModule update; no camera spec on file)\n<Claude Reviewed>",
+  "UploadFiles": [
+   {
+    "fileID": 76835,
+    "displayName": "20.19.5_ct01_preview_makeup.jpg",
+    "objectKey": "iForm/2026/12/01/b63e2f72-d57d-4938-9fc1-ca8e80ef15de.jpg",
+    "fileURL": "https://ecl.cyberlink.com/IF3/Data/Download?o=iForm/2026/12/01/b63e2f72-d57d-4938-9fc1-ca8e80ef15de.jpg",
+    "creator": "WILLY_WU",
+    "serviceCode": "ebug",
+    "createTime": "2026-12-01T11:22:22"
+   },
+   {
+    "fileID": 76836,
+    "displayName": "20.19.5_ct01_saved_no_makeup.jpg",
+    "objectKey": "iForm/2026/12/01/2947cd96-4269-4638-964c-9370b80c5817.jpg",
+    "fileURL": "https://ecl.cyberlink.com/IF3/Data/Download?o=iForm/2026/12/01/2947cd96-4269-4638-964c-9370b80c5817.jpg",
+    "creator": "WILLY_WU",
+    "serviceCode": "ebug",
+    "createTime": "2026-12-01T11:22:23"
+   },
+   {
+    "fileID": 76837,
+    "displayName": "20.19.5_ct01_capture_log.txt",
+    "objectKey": "iForm/2026/12/01/c9bbabaa-aebc-4e30-8ef7-bf94a6ec2f1c.txt",
+    "fileURL": "https://ecl.cyberlink.com/IF3/Data/Download?o=iForm/2026/12/01/c9bbabaa-aebc-4e30-8ef7-bf94a6ec2f1c.txt",
+    "creator": "WILLY_WU",
+    "serviceCode": "ebug",
+    "createTime": "2026-12-01T11:22:24"
+   }
+  ]
+ }
+}

@@ -1,0 +1,225 @@
+﻿ID,Phase,Segment,Needs,Section,Action,Expected Result,Result,Disposition,Actual,Evidence,Carried,Recorded At
+TC-001,R1,R1-a,,Batch Edit Room,Look at the Batch Edit Room main screen without editing,"Top bar: Home and photo-library icons at the left, feedback, download and settings icons at the right
+Undo and Redo sit at the bottom left of the canvas, the compare button at its bottom right
+The thumbnail strip sits under the canvas with the current (first) photo outlined
+Tool bar: 「Crop & Rotate」 「Adjustment」 「AI Enhance」 「Filter」 「Text」 「Sticker」, scrolling for more",Pass,,"Batch Edit Room with 5 photos (Edit › Batch; tiles: man, man turned, woman rotated, woman portrait, red ladder graphic). Top bar: Home (topToolBarHomeBtn) and photo-library (photoPickerBtn) at the left; feedback (reportBtn), download (topToolBarExportBtn), settings (topToolBarSettingBtn) at the right. Undo / Redo at the canvas's bottom left, compare at its bottom right (all disabled before any edit). Strip (batchStripPhotos) under the canvas, 「Photo 1 of 5」 selected with an outline. Tool bar: 「Crop & Rotate」 「Adjustments」 「AI Enhance」 「Filter」 「Text」 「Sticker」 and 「Background」 cut at the edge (scrolls). The tool reads 「Adjustments」 (plural), not 「Adjustment」 as the row writes it (O-1).",screenshots/TC-001-room.png,,2026-12-22T03:08:15.790Z
+TC-002,R1,R1-a,,Batch Edit Room,"1. Tap the 「Batch」 tab
+2. Select 20 photos
+3. Tap 「Next」","Batch Edit Room opens
+The thumbnail strip holds 20 photos",Pass,,"Picker 「Batch」 tab, 20 photos selected (counter 「(20/20)」, 12 tiles on the first screen and 8 after scrolling), 「Next」: Batch Edit Room opened (3 s) with 「Photo 1 of 20」 current; the strip scrolls to 「Photo 20 of 20」, 20 thumbnails.",screenshots/TC-002-picked.png screenshots/TC-002-room.png screenshots/TC-002-strip-end.png,,2026-12-22T03:20:01.207Z
+TC-003,R1,R1-a,,Delete mode,Long press the 3rd thumbnail of the strip,"Delete mode opens
+Every thumbnail shows a × at its top right
+A small oval 「Done」 sits at the front of the strip",Pass,,"Long press on the 3rd thumbnail (「Photo 3 of 5」) opened delete mode: every one of the 5 thumbnails shows a × (iv_delete, 「Remove photo」) at its top right, and an oval 「Done」 (batchStripDone) sits at the front (left) of the strip; the strip shifted right to make room.",screenshots/TC-003-deletemode.png,,2026-12-22T03:08:39.409Z
+TC-004,R1,R1-a,,Delete mode,"1. Look at the screen
+2. Tap the 「Adjustment」 tool
+3. Tap Undo
+4. Tap the compare button
+5. Tap Home","Step 1: the top-bar icons, Undo / Redo, the compare button and the tool bar are dimmed
+Steps 2–5: nothing opens or changes, the strip stays in delete mode",Fail,defect,"A tap on any dimmed control in delete mode closes delete mode (as 「Done」 would) instead of leaving the strip in delete mode; the control's own action does not run. Step 1 (look): top-bar icons, Undo / Redo, compare and the tool bar are dimmed; pass. Step 2 (tap 「Adjustments」): the room does not open, but the × marks and 「Done」 go away and the controls are bright again; defect. Step 3 (Undo) and Step 4 (compare), tapped first from a fresh delete mode: nothing undone or compared, but delete mode closes on the tap; defect. Step 5 (Home): in the first pass delete mode had already closed at step 2, so Home left for the Launcher; retried from a fresh delete mode, Home did not leave the room but closed delete mode; defect. Undo / Redo / compare were disabled before any edit, so steps 3–4 could not show an undo even with delete mode off. Log (R1-a pull): no error or crash in the case window.",screenshots/TC-004-step1.png screenshots/TC-004-step2.png screenshots/TC-004-step5.png screenshots/TC-004-b-undo.png screenshots/TC-004-c-mode.png screenshots/TC-004-c-home.png,,2026-12-22T03:29:55.608Z
+TC-049,R1,R1-a,,System Back,Press Android system Back,"Delete mode closes as with 「Done」
+All photos stay",Pass,,"Delete mode open (5 ×, 「Done」); system Back closed delete mode as 「Done」 does: no ×, no 「Done」, controls bright again, still in Batch Edit Room with all 5 photos (「Photo 1 of 5」…「Photo 5 of 5」), photo 1 current.",screenshots/TC-049-mode.png screenshots/TC-049-back.png,,2026-12-22T03:10:34.664Z
+TC-005,R1,R1-a,,Delete Confirm Dialog,Tap × on the 3rd thumbnail,"The Delete Confirm Dialog opens
+Title 「Remove this photo?」
+Body 「This photo will be removed from this batch, and its edits can't be recovered.」
+Buttons 「Remove」 and 「Cancel」
+Checkbox 「Don't show again today」, unticked",Pass,,"Delete mode, × on the 3rd thumbnail: the Delete Confirm Dialog opened. Title 「Remove this photo?」; body 「This photo will be removed from this batch, and its edits can't be recovered.」; buttons 「Remove」 (left, outlined) and 「Cancel」 (right, filled); checkbox 「Don't show again today」 unticked.",screenshots/TC-005-dialog.png,,2026-12-22T03:10:50.616Z
+TC-006,R1,R1-a,,Delete Confirm Dialog,Tap 「Cancel」,"The dialog closes
+The strip is still in delete mode (× and 「Done」 shown)
+All 5 photos are still in the strip",Pass,,"Delete Confirm Dialog for the 3rd photo, 「Cancel」: the dialog closed; strip still in delete mode (5 ×, 「Done」 at its front); all 5 photos (「Photo 1 of 5」…「Photo 5 of 5」) still in the strip.",screenshots/TC-005-dialog.png screenshots/TC-006-cancel.png,,2026-12-22T03:11:00.258Z
+TC-050,R1,R1-a,,System Back,Press Android system Back,"The dialog closes as with 「Cancel」
+The photo stays and the strip is in delete mode",Pass,,"Rechecked at the phase wrap-up (R1-c, 12:04, clock moved to Dec 23 so the Delete Confirm Dialog shows again; automatic time restored after): Batch Edit Room with 5 photos (recipes/batch5.steps), long press › × on the 3rd thumbnail → 「Remove this photo?」; system Back closed the dialog as 「Cancel」 does: all 5 photos stay, the strip stays in delete mode (5 × and 「Done」), and the top-bar icons, Undo / Redo, compare and the tool bar stay dimmed. The enabled / disabled flags of the page after Back and after 「Cancel」 (pressed next from the same state) are identical. R1-a recorded this row Fail (controls no longer dimmed after Back), but its own screenshot TC-050-back shows them dimmed too; the R1-a reading was wrong. A later tap on 「Adjustments」 closing delete mode is TC-004's defect, not this row's.",screenshots/TC-050-r-dialog.png screenshots/TC-050-r-back.png screenshots/TC-050-r-back2.png screenshots/TC-050-r-cancel.png screenshots/TC-050-back.png,,2026-12-22T04:05:55.395Z
+TC-007,R1,R1-a,,Delete Confirm Dialog,"1. Tap 「Remove」
+2. Tap 「Done」","Step 1: the 3rd photo leaves the strip (4 left) and the strip stays in delete mode
+Step 2: delete mode closes, no × is shown and 4 photos remain",Pass,,"Step 1 (「Remove」 in the dialog for the 3rd photo, woman rotated): the 3rd photo left the strip, 4 left (「Photo 1 of 4」…「Photo 4 of 4」), strip still in delete mode (4 ×, 「Done」); pass. Step 2 (「Done」): delete mode closed, no ×, 4 photos remain, photo 1 current; pass.",screenshots/TC-007-dialog.png screenshots/TC-007-step1.png screenshots/TC-007-step2.png,,2026-12-22T03:12:03.195Z
+TC-008,R1,R1-a,,Delete mode,"1. Tap × on the 3rd thumbnail
+2. Tap 「Remove」",The photo that was 4th becomes current: the canvas shows it and its thumbnail is outlined,Pass,,"Photo 3 (woman rotated) made current, delete mode, × on the 3rd thumbnail › 「Remove」: the canvas switched to the photo that was 4th (woman portrait, now 「Photo 3 of 4」). In delete mode no thumbnail carries the outline (as for every delete mode this run); after 「Done」 「Photo 3 of 4」 is the selected, outlined thumbnail.",screenshots/TC-008-current3.png screenshots/TC-008-after.png screenshots/TC-008-done.png,,2026-12-22T03:12:53.706Z
+TC-009,R1,R1-a,,Delete mode,"1. Tap × on the 5th thumbnail
+2. Tap 「Remove」",The photo that was 4th becomes current: the canvas shows it and its thumbnail is outlined,Pass,,"Photo 5 (red ladder graphic) current, delete mode, × on the 5th thumbnail › 「Remove」: the canvas switched to the photo that was 4th (woman portrait, 「Photo 4 of 4」). No outline in delete mode; after 「Done」 「Photo 4 of 4」 is selected and outlined.",screenshots/TC-009-current5.png screenshots/TC-009-after.png screenshots/TC-009-done.png,,2026-12-22T03:13:37.100Z
+TC-010,R1,R1-a,,Delete mode,"1. Long press a thumbnail
+2. Remove the 3rd photo (× › 「Remove」)
+3. Tap 「Done」
+4. Tap Undo
+5. Tap Redo","Step 4: the Exposure change on photo 1 is undone
+Step 4: the removed photo does not come back (4 photos)
+Step 5: the Exposure change returns and the removed photo stays gone",Pass,,"Photo 1 (man) changed in 「Adjustments」 › Exposure and ✓ (the slider reads EV, not ±100: a tap at +30 % of the half range gave 「1.07」; this stands in for 「+30」). Step 1–3: long press, × on the 3rd › 「Remove」, 「Done」: 4 photos, Undo enabled, Redo disabled. Step 4 (Undo): photo 1 is darker again (Exposure undone), Redo enabled, Undo disabled; the removed photo did not come back (「Photo 1 of 4」…「Photo 4 of 4」); pass. Step 5 (Redo): photo 1 bright again (Exposure back), Redo disabled, still 4 photos; pass.",screenshots/TC-010-exposure.png screenshots/TC-010-pre.png screenshots/TC-010-step3.png screenshots/TC-010-step4.png screenshots/TC-010-step5.png,,2026-12-22T03:14:55.948Z
+TC-015,R1,R1-a,,Save and credits,"1. Tap download (save)
+2. Wait for Batch Save to finish
+3. Open the phone gallery","Step 2: the Batch Save page counts 3 photos
+Step 3: 3 new edited files exist
+Step 3: no file is saved for the removed photos",Pass,,"Every photo given Exposure 1.07 in 「Adjustments」 with 「All」 and ✓ (all 5 thumbnails brightened); photos 3 (woman rotated) and 4 (woman portrait) removed by × › 「Remove」, 「Done」, 3 left (man, man turned, red ladder). Step 1–2 (download): the Batch Save page opened at once with 「Saved 3 photos」 and the 3 thumbnails, 「Edit Next Batch」; pass. Step 3 (Google Photos): 3 new files at the top, DCIM/PhotoDirector/2026-12-22-11-16-55-401/-666/-850.jpg (ladder, man, man turned; brighter than the originals below them); no file for either woman photo; pass. (Google Photos' first-run face-grouping prompt answered 「Don't allow」.)",screenshots/TC-015-pre.png screenshots/TC-015-save1.png screenshots/TC-015-gallery.png,,2026-12-22T03:17:43.867Z
+TC-016,R1,R1-a,,Save and credits,"1. Remove 2 photos
+2. Save the batch
+3. Open Mine",The credit balance is the same as before,Pass,,"Mine before: 772 credits, 「Hello VIP!」 (11:18). Batch Edit Room with 5 photos (the picker's newest 5 tiles, which now begin with TC-015's saved outputs), 2 removed (× › 「Remove」 twice), 「Done」, download: 「Saved 3 photos」 (ladder, man, white star graphic). Mine after: 772 credits, unchanged.",screenshots/TC-016-before.png screenshots/TC-016-saved.png screenshots/TC-016-after.png,,2026-12-22T03:18:52.508Z
+TC-043,R1,R1-a,,Batch Edit Room,"1. Open 「Background Art」
+2. Pick a background with 「All」 on
+3. Tap ✓","Batch Edit Room shows the toast 「2 photos skipped: no subject detected」
+Thumbnails 2 and 4 are darkened with a ! badge",Fail,defect,"After ✓ in Background Art with 「All」, the two no-subject photos are skipped silently: no toast 「2 photos skipped: no subject detected」 and thumbnails 2 and 4 are neither darkened nor badged with !. Fixture: the gallery has no landscape without a subject (the Casebook seascape / pano are grid test charts and the 1_Scene photos are landmarks, cars, boats: the detector found subjects in all of them, so they were not skipped), so photos 2 and 4 are two plain gradient landscapes (sky, dusk; 1920×1080, made for this row, /sdcard/Pictures/TC043/). Photos 1, 3, 5 portraits (hc_portrait_4x5, tr261218_0027_female, tr261218_0027_male copies). Steps 1–2: 「Background」 detected subjects (「Detecting subjects n / 5」), background 1 of Trending picked, 「All」 tapped: photos 1, 3, 5 got the background, 2 and 4 stayed unchanged. Step 3 (✓): 「Applying n / 5」, then Batch Edit Room: no toast (waitfor polled 6 s for 「skipped|subject」), no darkening, no ! on 2 and 4; defect. Retried after Undo with a screen recording (recordings/TC-043-apply.mp4): again no toast or badge, and this time photos 2 and 4 got the background over the whole frame (O-2). Log (R1-a pull, 11:29): no toast line in the case window (log-slice Toasts 0); only System.err FileNotFoundException for SceneReplacement asset files, nothing about skipped photos.",screenshots/TC-043-picked3.png screenshots/TC-043-all3.png screenshots/TC-043-toast.png screenshots/TC-043-after3.png screenshots/TC-043-p2b.png screenshots/TC-043-p4b.png,,2026-12-22T03:29:55.328Z
+TC-017,R1,R1-b,,Delete in feature rooms,"1. Long press the 3rd thumbnail of the room's strip
+2. Tap × on it
+3. Tap 「Cancel」
+4. Tap × on it again
+5. Tap 「Remove」
+6. Tap 「Done」","Step 1: delete mode in the room: × on every thumbnail, 「Done」 at the front
+Step 2: the Delete Confirm Dialog opens with the same copy as in Batch Edit Room
+Step 3: back in the room's delete mode with 5 photos
+Step 5: the photo leaves the strip and the room stays in delete mode
+Step 6: delete mode closes, the room shows 4 photos",Pass,,"Batch of 5 (recipes/batch5.steps: newest 「All」 tiles = red ladder graphic, man portrait, white image, red ladder graphic, woman portrait) › Adjustments room. Step 1 (long press 3rd thumbnail of the room strip): delete mode, × (「Remove photo」) on all 5 thumbnails, 「Done」 at the strip's front, pass. Step 2 (× on photo 3): Delete Confirm Dialog 「Remove this photo?」 / 「This photo will be removed from this batch, and its edits can't be recovered.」 / 「Don't show again today」 / 「Remove」 「Cancel」, same copy as Batch Edit Room in R1-a, pass. Step 3 (Cancel): back in delete mode, 5 photos with ×, pass. Step 5 (× again › Remove): strip shows Photo 1-4 of 4, × and Done still shown, pass. Step 6 (Done): delete mode closes, strip 4 photos, Photo 1 selected, room still Adjustments, pass.",screenshots/TC-017-1-deletemode.png screenshots/TC-017-2-dialog.png screenshots/TC-017-3-cancel.png screenshots/TC-017-5-removed.png screenshots/TC-017-6-done.png,,2026-12-22T03:32:30.959Z
+TC-024,R1,R1-b,,Delete in feature rooms,"1. Remove the 3rd photo (long press › × › 「Remove」 › 「Done」)
+2. Tap the room's Undo
+3. Tap the room's Redo","Step 2: the Exposure change is undone
+Step 2: the removed photo does not come back
+Step 3: the Exposure change returns",Pass,,"Batch of 5 › Adjustments, Exposure set by a tap on the slider to 1.07 (the Exposure slider reads in EV-like units, max not +100, so +30 is stood in by +1.07) on Photo 1. Step 1: 3rd photo removed (long press › × › Remove › Done), strip 「Photo 1-4 of 4」, Exposure still 1.07, Undo enabled. Step 2 (Undo): toast 「Undo: Exposure」, slider 0, canvas back to the original red, Redo enabled, Undo disabled, pass; the removed photo did not come back (still 4 of 4), pass. Step 3 (Redo): toast 「Redo: Exposure」, slider 1.07, canvas brighter again, still 4 photos, pass.",screenshots/TC-024-0-exposure.png screenshots/TC-024-1-removed.png screenshots/TC-024-2-undo.png screenshots/TC-024-3-redo.png,,2026-12-22T03:33:44.334Z
+TC-025,R1,R1-b,,Feature-room Discard Dialog,"1. Drag 「Exposure」 to +30
+2. Remove the 3rd photo (long press › × › 「Remove」 › 「Done」)
+3. Tap ✕
+4. Tap 「Discard」","Step 3: the Discard Dialog opens: 「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」
+Step 4: Batch Edit Room opens without the Exposure change
+Step 4: the removed photo is still gone (4 photos)",Pass,,"Batch of 5 › Adjustments. Step 1: Exposure 1.07 (tap on the slider; stands in for +30). Step 2: 3rd photo removed (long press › × › Remove › Done) → 4 photos (same session as TC-024/026/051). Step 3 (✕): Discard Dialog 「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」, pass. Step 4 (Discard): Batch Edit Room opens, canvas back to the original darker red (no Exposure change), strip Photo 1-4 of 4, the removed photo still gone, pass.",screenshots/TC-025-3-dialog.png screenshots/TC-025-4-discard.png,,2026-12-22T03:34:36.929Z
+TC-026,R1,R1-b,,Feature-room Discard Dialog,"1. Tap ✕
+2. Tap 「Keep Editing」","The dialog closes
+The Adjustment room stays open with Exposure +30 and 4 photos",Pass,,"Continued from TC-024's state (batch of 5, 3rd photo removed → 4, Adjustments Exposure 1.07 standing in for +30). Step 1 (✕): Discard Dialog 「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 「Keep Editing」. Step 2 (Keep Editing): the dialog closes, Adjustments room stays open with Exposure 1.07 (canvas brighter) and 4 photos (Photo 1-4 of 4), pass.",screenshots/TC-026-1-dialog.png screenshots/TC-026-2-keep.png,,2026-12-22T03:34:02.013Z
+TC-027,R1,R1-b,,Feature-room Discard Dialog,"1. Remove the 3rd photo (long press › × › 「Remove」 › 「Done」)
+2. Tap ✕","No Discard Dialog opens
+Batch Edit Room opens with 4 photos",Pass,,"Batch of 5 › Adjustments, no edit. Step 1: 3rd photo removed (long press › × › Remove › Done) → strip 4 photos, Exposure 0, Undo disabled. Step 2 (✕): no Discard Dialog; Batch Edit Room opens with Photo 1-4 of 4.",screenshots/TC-027-1-removed.png screenshots/TC-027-2-close.png,,2026-12-22T03:36:30.812Z
+TC-028,R1,R1-b,,Feature-room Discard Dialog,Tap ✕,"No Discard Dialog opens
+Batch Edit Room opens",Pass,,"Batch from TC-054 (opened with 5, 4 left after TC-054's removal; the count does not bear on this row) › Adjustments, no edit › ✕: no Discard Dialog, Batch Edit Room opens at once.",screenshots/TC-028-0-room.png screenshots/TC-028-1-close.png,,2026-12-22T03:35:30.154Z
+TC-051,R1,R1-b,,System Back,Press Android system Back,"The dialog closes as with 「Keep Editing」
+The room keeps Exposure +30",Pass,,"Same state as TC-026 (4 photos, Adjustments Exposure 1.07 standing in for +30). ✕ opened the Discard Dialog; system Back closed it as 「Keep Editing」 does: the room stays open, Exposure 1.07, canvas brighter, 4 photos.",screenshots/TC-051-1-dialog.png screenshots/TC-051-2-back.png,,2026-12-22T03:34:16.885Z
+TC-053,R1,R1-b,,System Back,"1. Drag 「Exposure」 to +30
+2. Press Android system Back",Step 2: the Discard Dialog opens as with ✕,Pass,,"Batch (opened with 5, 4 after TC-054) › Adjustments. Step 1: Exposure 1.07 by a tap on the slider (stands in for +30; the slider is not in ±100 units). Step 2 (system Back): the Discard Dialog opens as with ✕: 「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」, pass.",screenshots/TC-053-1-exposure.png screenshots/TC-053-2-back.png,,2026-12-22T03:35:48.794Z
+TC-054,R1,R1-b,,System Back,"1. Remove a photo (long press › × › 「Remove」 › 「Done」)
+2. Press Android system Back","No Discard Dialog opens
+Batch Edit Room opens with 4 photos",Pass,,"Batch of 5 › Adjustments, no edit. Step 1: 3rd photo removed (long press › × › Remove › Done), strip 4 photos, Exposure 0. Step 2 (system Back): no Discard Dialog; Batch Edit Room opens with Photo 1-4 of 4.",screenshots/TC-054-1-removed.png screenshots/TC-054-2-back.png,,2026-12-22T03:35:14.791Z
+TC-018,R1,R1-b,,Delete in feature rooms,"1. Long press a thumbnail of the room's strip
+2. Tap × on it
+3. Tap 「Remove」
+4. Tap 「Done」","Step 1: delete mode: × on every thumbnail, 「Done」 at the front
+Step 2: the Delete Confirm Dialog opens
+Step 3: the photo leaves the strip, delete mode stays
+Step 4: delete mode closes",Pass,,"Batch opened with 5 (4 left after TC-027) › Crop & Rotate. Step 1 (long press 2nd thumbnail): delete mode, × on all 4 thumbnails, 「Done」 at the front, pass. Step 2 (× on photo 2, the man portrait): Delete Confirm Dialog 「Remove this photo?」 with the Batch Edit Room copy, pass. Step 3 (Remove): photo leaves the strip (Photo 1-3 of 3), × and Done still shown, pass. Step 4 (Done): delete mode closes, 3 photos, Photo 1 selected, still in Crop & Rotate, pass.",screenshots/TC-018-1-deletemode.png screenshots/TC-018-2-dialog.png screenshots/TC-018-3-removed.png screenshots/TC-018-4-done.png,,2026-12-22T03:37:07.699Z
+TC-029,R1,R1-b,,Feature-room Discard Dialog,"1. Tap 「Rotate」 once
+2. Tap ✕
+3. Tap 「Discard」","Step 2: the Discard Dialog opens: 「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」
+Step 3: Batch Edit Room opens without the room's change",Pass,,"Batch opened with 5 (3 left after TC-027/TC-018) › Crop & Rotate. Step 1 (Rotate once): canvas turns to 1920 x 1080 landscape. Step 2 (✕): Discard Dialog 「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」, pass. Step 3 (Discard): Batch Edit Room opens with Photo 1 upright (portrait, not rotated), pass.",screenshots/TC-029-1-rotate.png screenshots/TC-029-2-dialog.png screenshots/TC-029-3-discard.png,,2026-12-22T03:37:27.240Z
+TC-019,R1,R1-b,,Delete in feature rooms,"1. Long press a thumbnail of the room's strip
+2. Tap × on it
+3. Tap 「Remove」
+4. Tap 「Done」","Step 1: delete mode: × on every thumbnail, 「Done」 at the front
+Step 2: the Delete Confirm Dialog opens
+Step 3: the photo leaves the strip, delete mode stays
+Step 4: delete mode closes",Pass,,"Batch of 5 › AI Enhance room. Step 1 (long press 2nd thumbnail): delete mode, × on all 5 thumbnails, 「Done」 at the front (Enhance button dimmed meanwhile), pass. Step 2 (× on photo 3, white image): Delete Confirm Dialog 「Remove this photo?」 / Remove / Cancel, pass. Step 3 (Remove): strip Photo 1-4 of 4, delete mode stays, pass. Step 4 (Done): delete mode closes, 4 photos, Enhance active again, pass.",screenshots/TC-019-1-deletemode.png screenshots/TC-019-2-dialog.png screenshots/TC-019-3-removed.png screenshots/TC-019-4-done.png,,2026-12-22T03:38:21.731Z
+TC-030,R1,R1-b,,Feature-room Discard Dialog,"1. Apply an enhancement
+2. Tap ✕
+3. Tap 「Discard」","Step 2: the Discard Dialog opens: 「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」
+Step 3: Batch Edit Room opens without the room's change",Pass,,"Batch of 5 (4 after TC-019) › AI Enhance. Step 1: 「Enhance」 › dialog 「Enhance 4 photos?」 / 「Processing takes a moment and cannot be canceled once started.」 / Cancel / Start › Start (11:38:43): 「Creating Your AI Image」, 「Enhancing 0 / 4」, finished in 29 s (button 「Enhanced」), all 4 photos enhanced, waited in place. Step 2 (✕): Discard Dialog 「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」, pass. Step 3 (Discard): Batch Edit Room opens; reopening AI Enhance shows 「Enhance」 again (not 「Enhanced」), so the room's change was dropped, pass. Credits on Mine 772 before the segment (R1-a checkpoint 11:19) and 772 after (11:48, Premium): the batch enhance charged nothing.",screenshots/TC-030-0-enhancing.png screenshots/TC-030-1-progress.png screenshots/TC-030-1-result.png screenshots/TC-030-2-dialog.png screenshots/TC-030-3-discard.png screenshots/TC-030-4-reopen.png screenshots/R1-b-credits.png,,2026-12-22T03:48:17.125Z
+TC-020,R1,R1-b,,Delete in feature rooms,"1. Long press a thumbnail of the room's strip
+2. Tap × on it
+3. Tap 「Remove」
+4. Tap 「Done」","Step 1: delete mode: × on every thumbnail, 「Done」 at the front
+Step 2: the Delete Confirm Dialog opens
+Step 3: the photo leaves the strip, delete mode stays
+Step 4: delete mode closes",Pass,,"Batch of 5 (4 after TC-019) › Filter. Step 1 (long press 2nd thumbnail): delete mode, × on all 4 thumbnails, 「Done」 at the front, filter list dimmed, pass. Step 2 (× on photo 3, red ladder graphic): Delete Confirm Dialog 「Remove this photo?」 / Remove / Cancel, pass. Step 3 (Remove): Photo 1-3 of 3, delete mode stays, pass. Step 4 (Done): delete mode closes, 3 photos, filter list active, pass.",screenshots/TC-020-1-deletemode.png screenshots/TC-020-2-dialog.png screenshots/TC-020-3-removed.png screenshots/TC-020-4-done.png,,2026-12-22T03:41:48.729Z
+TC-031,R1,R1-b,,Feature-room Discard Dialog,"1. Tap the 「Lomo」 filter
+2. Tap ✕
+3. Tap 「Discard」","Step 2: the Discard Dialog opens: 「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」
+Step 3: Batch Edit Room opens without the room's change",Pass,,"Batch of 5 (4 after TC-019) › Filter. Step 1: the room has no 「Lomo」 filter on this build (categories Trending, Pure, Basic, Warm, Life, Vintage, Urban, Retro, Season, Lights, Nature, Scenery, Food, Festival, Geometric, Travel; see TC-046), so the 「HDR 07」 filter (Trending) stood in: canvas redder, strength slider 70. Step 2 (✕): Discard Dialog 「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」, pass. Step 3 (Discard): Batch Edit Room opens with Photo 1 in its original colours (no filter), pass.",screenshots/TC-031-1-filter.png screenshots/TC-031-2-dialog.png screenshots/TC-031-3-discard.png,,2026-12-22T03:41:12.777Z
+TC-046,R1,R1-b,,Feature room layout,Look at the room,"ⓘ at the top left, 「All」 at the top right
+The thumbnail strip under the canvas
+An intensity slider with its value over the category chips
+Filters 「Custom」 「Lomo」 「Artistic」 「B&W」
+Bottom bar ✕ / Undo / Redo / ⊕ / ✓",Fail,defect,"The Filter room has no ⓘ at the top left, no 「Lomo」 「Artistic」 「B&W」 filters and no ⊕ in the bottom bar, against Design 297:8787. Details: top bar shows only 「All」 (Apply to all) at the top right, the top left is empty (the Adjustments room has ⓘ there); thumbnail strip under the canvas, pass; the intensity slider with its value (「70」) shows over the category chips only once a filter is picked (none before), pass for the picked state; filter list = a 「Custom Filter」 tile, then category chips Trending, Pure, Basic, Warm, Life, Vintage, Urban, Retro, Season, Lights, Nature, Scenery, Food, Festival, Geometric, Travel with filters such as Vlogger 05, HDR 07, HDR 05 (no 「Custom」/「Lomo」/「Artistic」/「B&W」); bottom bar ✕ / Reset ⟳ / Undo / Redo / ✓, no ⊕.",screenshots/TC-046-room.png screenshots/TC-046-categories.png screenshots/TC-031-1-filter.png,,2026-12-22T03:41:12.943Z
+TC-021,R1,R1-b,,Delete in feature rooms,"1. Long press a thumbnail of the room's strip
+2. Tap × on it
+3. Tap 「Remove」
+4. Tap 「Done」","Step 1: delete mode: × on every thumbnail, 「Done」 at the front
+Step 2: the Delete Confirm Dialog opens
+Step 3: the photo leaves the strip, delete mode stays
+Step 4: delete mode closes",Pass,,"Batch of 5 › Text › 「Text」. Step 1 (long press 2nd thumbnail): delete mode, × on all 5 thumbnails, 「Done」 at the front, pass. Step 2 (× on photo 3, white image): Delete Confirm Dialog 「Remove this photo?」 / Remove / Cancel, pass. Step 3 (Remove): Photo 1-4 of 4, delete mode stays, pass. Step 4 (Done): delete mode closes, 4 photos, room controls active again, pass.",screenshots/TC-021-1-deletemode.png screenshots/TC-021-2-dialog.png screenshots/TC-021-3-removed.png screenshots/TC-021-4-done.png,,2026-12-22T03:43:47.655Z
+TC-032,R1,R1-b,,Feature-room Discard Dialog,"1. Add a text preset to the photo
+2. Tap ✕
+3. Tap 「Discard」","Step 2: the Discard Dialog opens: 「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」
+Step 3: Batch Edit Room opens without the room's change",Pass,,"Batch of 5 › Text › 「Text」 (the room adds a 「Text here」 box on entry). Step 1: preset 「Blueberry」 applied to the box. Step 2 (✕): Discard Dialog 「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」, pass. Step 3 (Discard): Batch Edit Room opens, Photo 1 has no text, strip thumbnails without text, pass.",screenshots/TC-032-1-preset.png screenshots/TC-032-2-dialog.png screenshots/TC-032-3-discard.png,,2026-12-22T03:43:13.956Z
+TC-044,R1,R1-b,,Feature room layout,Look at the room,"ⓘ at the top left, 「All」 with a check icon at the top right
+The compare button at the canvas bottom right, the thumbnail strip under the canvas
+Tabs 「Preset」 「Font」 「Style」 over the chips 「Favorites」 「Trending」 「Back to school」 「Teens」 「Photos」
+Bottom bar ✕ / Undo / Redo / ⊕ / ✓",Fail,defect,"The Text room has no ⓘ at the top left and no compare button at the canvas bottom right, and its preset chips differ from Design 302:9605. Details: Batch of 5 › Text › 「Text」 (the Text tool first opens a 「Text」 / 「Text Bubble」 menu); the room adds a 「Text here」 box at once. Top bar: only 「All」 with a check icon at the top right (pass), top left empty. Canvas: a pencil at its bottom left and a layers button at its bottom right, no compare button; thumbnail strip under the canvas (pass). Tabs 「Preset」 「Font」 「Style」 (pass) over the chips 「Favorites」 「Trending」 「Background」 「Colorful」 「Simple」 「Basic」 (no 「Back to school」 「Teens」 「Photos」). Bottom bar ✕ / Undo / Redo / ⊕ / ✓, pass.",screenshots/TC-044-0-submenu.png screenshots/TC-044-room.png screenshots/TC-044-chips.png,,2026-12-22T03:42:49.083Z
+TC-048,R1,R1-b,,Feature room layout,Tap ⓘ at the top left,"A dialog explaining the room opens
+Record its text and how it closes",Fail,defect,"The Text room has no ⓘ button, so no dialog explaining the room can be opened. Batch of 5 › Text › 「Text」: the top bar holds only 「All」 at the top right; the page source has no info/help element (the Adjustments room's ⓘ is batchInfoBtn, 「Help」, which this room lacks). Same finding as TC-044.",screenshots/TC-044-room.png,,2026-12-22T03:42:49.349Z
+TC-022,R1,R1-b,,Delete in feature rooms,"1. Long press a thumbnail of the room's strip
+2. Tap × on it
+3. Tap 「Remove」
+4. Tap 「Done」","Step 1: delete mode: × on every thumbnail, 「Done」 at the front
+Step 2: the Delete Confirm Dialog opens
+Step 3: the photo leaves the strip, delete mode stays
+Step 4: delete mode closes",Pass,,"Batch of 5 (4 after TC-021) › Sticker. Step 1 (long press 2nd thumbnail): delete mode, × on all 4 thumbnails, 「Done」 at the front, sticker grid dimmed, pass. Step 2 (× on photo 3, red ladder graphic): Delete Confirm Dialog 「Remove this photo?」 / Remove / Cancel, pass. Step 3 (Remove): Photo 1-3 of 3, delete mode stays, pass. Step 4 (Done): delete mode closes, 3 photos, grid active, pass.",screenshots/TC-022-1-deletemode.png screenshots/TC-022-2-dialog.png screenshots/TC-022-3-removed.png screenshots/TC-022-4-done.png,,2026-12-22T03:45:41.039Z
+TC-033,R1,R1-b,,Feature-room Discard Dialog,"1. Add a sticker to the photo
+2. Tap ✕
+3. Tap 「Discard」","Step 2: the Discard Dialog opens: 「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」
+Step 3: Batch Edit Room opens without the room's change",Pass,,"Batch of 5 (4 after TC-021) › Sticker. Step 1: a black star sticker (Trending) added to Photo 1 (a first tap on the grid right after the room opened added nothing and ✕ then closed with no dialog, as for no edit; the second try added it). Step 2 (✕): Discard Dialog 「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」, pass. Step 3 (Discard): Batch Edit Room opens, Photo 1 and its thumbnail without the sticker, pass.",screenshots/TC-033-1-sticker.png screenshots/TC-033-2-dialog.png screenshots/TC-033-3-discard.png,,2026-12-22T03:45:05.964Z
+TC-045,R1,R1-b,,Feature room layout,Look at the room,"ⓘ at the top left, 「All」 at the top right
+The thumbnail strip under the canvas
+Category chips over the sticker grid
+Bottom bar ✕ / Undo / Redo / ⊕ / ✓",Fail,defect,"The Sticker room has no ⓘ at the top left (Design 297:9224 draws one); the rest of the layout matches. Batch of 5 (4 after TC-021) › Sticker: top bar holds only 「All」 (Apply to all, check icon) at the top right, top left empty, no info/help element in the page source; thumbnail strip under the canvas, pass; category chips 「Favorites」 「Trending」 「Christmas」 「Seasons」… over the sticker grid, pass; bottom bar ✕ / Undo / Redo / ⊕ / ✓, pass.",screenshots/TC-045-room.png,,2026-12-22T03:44:10.391Z
+TC-023,R1,R1-b,,Delete in feature rooms,"1. Long press a thumbnail of the room's strip
+2. Tap × on it
+3. Tap 「Remove」
+4. Tap 「Done」","Step 1: delete mode: × on every thumbnail, 「Done」 at the front
+Step 2: the Delete Confirm Dialog opens
+Step 3: the photo leaves the strip, delete mode stays
+Step 4: delete mode closes",Pass,,"Batch of 5 › Background (subjects detected 5 / 5). Step 1 (long press 2nd thumbnail): delete mode, × on all 5 thumbnails, 「Done」 at the front, panel dimmed, pass. Step 2 (× on photo 3, white image): Delete Confirm Dialog 「Remove this photo?」 / Remove / Cancel, pass. Step 3 (Remove): Photo 1-4 of 4, delete mode stays, pass. Step 4 (Done): delete mode closes, 4 photos, panel active, pass.",screenshots/TC-023-1-deletemode.png screenshots/TC-023-2-dialog.png screenshots/TC-023-3-removed.png screenshots/TC-023-4-done.png,,2026-12-22T03:47:55.120Z
+TC-034,R1,R1-b,,Feature-room Discard Dialog,"1. Pick a background in the 「Background」 tab
+2. Tap ✕
+3. Tap 「Discard」","Step 2: the Discard Dialog opens: 「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」
+Step 3: Batch Edit Room opens without the room's change",Pass,,"Batch of 5 › Background. Step 1: the first background of 「Background」 › Trending (room with a plant on a wooden floor) picked: Photo 1's subject cut out onto it, strength 50. Step 2 (✕): Discard Dialog 「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」, pass. Step 3 (Discard): Batch Edit Room opens with Photo 1 in its original red background, pass.",screenshots/TC-034-1-bg.png screenshots/TC-034-2-dialog.png screenshots/TC-034-3-discard.png,,2026-12-22T03:46:50.461Z
+TC-047,R1,R1-b,,Feature room layout,Look at the room,"ⓘ at the top left, 「All」 at the top right
+A pencil at the canvas bottom left, the thumbnail strip under the canvas
+Tabs 「Background」 「Template」 over the chips, an add-image tile at the front of the row
+Bottom bar ✕ / Undo / Redo / ⊕ / ✓",Fail,defect,"The Background Art room has no ⓘ at the top left and no ⊕ in the bottom bar (Design 297:3734 draws both). Batch of 5 › Background (「Detecting subjects n / 5」 first): top bar holds only 「All」 (Apply to all) at the top right, no info/help element in the page source; a pencil at the canvas bottom left (and a compare button at its bottom right), thumbnail strip under the canvas, pass; tabs 「Background」 「Template」 over the chips 「Trending」 「Christmas」 「Holidays」 「Winter」 「Winter Skiing」…, an add-image tile at the front of the row, pass; bottom bar ✕ / Undo / Redo / ✓ only.",screenshots/TC-047-room.png,,2026-12-22T03:46:22.733Z
+TC-035,R1,R1-c,,Last photo,"1. Tap × on the 2nd thumbnail
+2. Tap 「Remove」","Step 1: the Delete Confirm Dialog opens
+Step 2: the Last Photo Dialog opens: 「Only 1 photo left」
+Body 「Continue editing this photo in Single Photo mode to access more tools? Your current edits will be applied to the photo.」
+Buttons 「Continue in Single Edit」 above 「Stay in Batch Edit」",Pass,,"Batch Edit Room with 2 photos (red ladder graphic, man portrait; recipes/batch2.steps). Step 1 (× on 2nd thumbnail in delete mode): Delete Confirm Dialog 「Remove this photo?」 opened, pass. Step 2 (「Remove」): Last Photo Dialog opened with title 「Only 1 photo left」, body 「Continue editing this photo in Single Photo mode to access more tools? Your current edits will be applied to the photo.」, buttons 「Continue in Single Edit」 above 「Stay in Batch Edit」, pass.",screenshots/TC-035-2.png screenshots/TC-035-3.png screenshots/TC-035-4.png,,2026-12-22T03:50:27.000Z
+TC-036,R1,R1-c,,Last photo,Tap 「Cancel」,"The dialog closes
+The strip is in delete mode with 2 photos",Pass,,"2-photo batch (red ladder graphic, man portrait). Delete Confirm Dialog open for the 2nd photo; 「Cancel」 closed it; the strip stayed in delete mode (× on both thumbnails, 「Done」 shown) with 2 photos (「Photo 1 of 2」, 「Photo 2 of 2」).",screenshots/TC-036-1.png screenshots/TC-036-2.png,,2026-12-22T03:51:10.301Z
+TC-052,R1,R1-c,,System Back,Press Android system Back,"The dialog closes as with 「Stay in Batch Edit」
+Batch Edit Room stays open with 1 photo",Pass,,"From TC-035's Last Photo Dialog (2-photo batch, photo 2 removed): system Back closed the dialog as 「Stay in Batch Edit」 would; Batch Edit Room stayed open with 1 photo in the strip (「Photo 1 of 1」, red ladder graphic), no delete mode.",screenshots/TC-035-4.png screenshots/TC-052-1.png,,2026-12-22T03:50:38.459Z
+TC-037,R1,R1-c,,Last photo,"1. Tap 「Continue in Single Edit」
+2. Tap Undo in Edit Room","Step 1: the single-photo Edit Room opens on photo 1 (「Quick Action」 「Edit」 「Enhance」 「Portrait」 「Effects」)
+Step 1: photo 1 shows its Exposure change
+Step 2: the Exposure change is not undone (the batch edits are applied)",Pass,,"2-photo batch (red ladder graphic, man portrait). Photo 1 changed in 「Adjustments」 › Exposure and ✓ (the slider reads EV: 「1.07」 at +30 % of its half range stands in for +30, as in TC-024). Photo 2 removed (long press › × › 「Remove」) → Last Photo Dialog. Step 1 (「Continue in Single Edit」): the single-photo Edit Room opened on photo 1 with tabs 「Quick Actions」 「Edit」 「Enhance」 「Portrait」 「Effects」 (Edit selected) and the photo shows the brighter Exposure; pass. Step 2 (Undo): Undo and Redo are disabled in the Edit Room (EditViewUndoBtn disabled); the tap changed nothing and the Exposure change stays (batch edits applied); pass.",screenshots/TC-037-1.png screenshots/TC-037-2.png screenshots/TC-037-3.png screenshots/TC-037-4.png screenshots/TC-037-5.png,,2026-12-22T03:52:05.478Z
+TC-038,R1,R1-c,,Last photo,"1. Tap 「Stay in Batch Edit」
+2. Tap Undo","Step 1: Batch Edit Room stays open with 1 photo in the strip
+Step 2: the Adjustment change on photo 1 is undone (not flattened)",Pass,,"2-photo batch (red ladder graphic, man portrait). Photo 1 changed in 「Adjustments」 › Exposure 「1.07」 (stands in for +30) and ✓; photo 2 removed → Last Photo Dialog. Step 1 (「Stay in Batch Edit」): Batch Edit Room stays open with 1 photo in the strip (「Photo 1 of 1」), photo still brighter, Undo enabled; pass. Step 2 (Undo): photo 1 returns to its original colours (the Adjustment change is undone, not flattened), Undo turns disabled and Redo enabled; the removed photo stays removed (strip still 1 photo); pass.",screenshots/TC-038-1.png screenshots/TC-038-2.png screenshots/TC-038-3.png,,2026-12-22T03:53:13.807Z
+TC-039,R1,R1-c,,Last photo,"1. Long press the last thumbnail
+2. Tap × if one shows","No delete mode opens: no × and no 「Done」 on the strip
+The photo stays in the strip",Pass,,"After TC-038 (「Stay in Batch Edit」, 1 photo left). Step 1 (long press the last thumbnail): no delete mode opens, no × and no 「Done」 on the strip (page source shows only card_thumbnail 「Photo 1 of 1」). Step 2: no × shows; a tap where × would be (150,1867) changed nothing; the photo stays in the strip.",screenshots/TC-039-1.png screenshots/TC-039-2.png,,2026-12-22T03:53:31.620Z
+TC-041,R1,R1-c,,Last photo,"1. Drag 「Exposure」 to +30 on photo 1
+2. Remove photo 2 (long press › × › 「Remove」)
+3. Tap 「Continue in Single Edit」","Step 3: the room is confirmed (no Discard Dialog) and the single-photo Edit Room opens
+Step 3: photo 1 shows Exposure +30",Pass,,"2-photo batch (red ladder graphic, man portrait), 「Adjustments」 room open. Step 1: Exposure dragged on photo 1 (fingerdrag) to 「1.07」 (EV; stands in for +30). Step 2: photo 2 removed in the room's strip (long press › × › 「Remove」) → Last Photo Dialog over the room. Step 3 (「Continue in Single Edit」): no Discard Dialog; the room was confirmed and the single-photo Edit Room opened (「Quick Actions」 「Edit」 「Enhance」 「Portrait」 「Effects」) with photo 1 showing the brighter Exposure; pass.",screenshots/TC-041-1.png screenshots/TC-041-2.png screenshots/TC-041-3.png screenshots/TC-041-4.png,,2026-12-22T03:54:35.962Z
+TC-042,R1,R1-c,,Last photo,"1. Remove photo 2 (long press › × › 「Remove」)
+2. Tap 「Stay in Batch Edit」","The Adjustment room stays open
+The strip shows the 1 photo left",Pass,,"2-photo batch (red ladder graphic, man portrait), 「Adjustments」 room open (Exposure tool, 0). Step 1: photo 2 removed in the room's strip (long press › × › 「Remove」) → Last Photo Dialog over the room. Step 2 (「Stay in Batch Edit」): the Adjustments room stays open (Light / Color / Details tabs, Exposure tool, slider 0) and its strip shows the 1 photo left (「Photo 1 of 1」).",screenshots/TC-042-1.png screenshots/TC-042-2.png,,2026-12-22T03:55:16.312Z
+TC-011,R1,R1-c,,Delete Confirm Dialog,"1. Tap × on the 2nd thumbnail
+2. Tick 「Don't show again today」
+3. Tap 「Remove」
+4. Tap × on another thumbnail","Step 3: the photo is removed
+Step 4: no dialog opens and the photo is removed at once",Pass,,"Batch Edit Room with 5 photos (recipes/batch5.steps: red ladder graphic, man portrait, white image with star, red ladder graphic, woman), delete mode open, 「Don't show again today」 never ticked before. Step 1 (× on 2nd thumbnail): Delete Confirm Dialog. Step 2: 「Don't show again today」 ticked (extra_checkbox checked). Step 3 (「Remove」): the photo is removed (4 photos, strip stays in delete mode); pass. Step 4 (× on the 4th thumbnail): no dialog opened and the photo was removed at once (3 photos left); pass. Ticked 2026-12-22 ~11:56 phone time.",screenshots/TC-011-1.png screenshots/TC-011-2.png screenshots/TC-011-3.png screenshots/TC-011-4.png,,2026-12-22T03:56:04.659Z
+TC-012,R1,R1-c,,Delete Confirm Dialog,"1. Open 「Adjustment」
+2. Long press a thumbnail in the room's strip
+3. Tap × on a thumbnail",Step 3: no Delete Confirm Dialog opens and the photo is removed at once,Pass,,"Batch Edit Room with 5 photos (recipes/batch5.steps), 「Don't show again today」 ticked in Batch Edit Room today (TC-011). Step 1: 「Adjustments」 opened. Step 2: long press on the 2nd thumbnail of the room's strip opened delete mode (× on every thumbnail, 「Done」). Step 3 (× on the 3rd thumbnail, white image with star): no Delete Confirm Dialog opened and the photo was removed at once (strip 「Photo 1 of 4」…「Photo 4 of 4」, still in delete mode).",screenshots/TC-012-1.png screenshots/TC-012-2.png,,2026-12-22T03:56:43.875Z
+TC-040,R1,R1-c,,Last photo,Tap × on the 2nd thumbnail,"No Delete Confirm Dialog opens
+The Last Photo Dialog opens",Pass,,"2-photo batch (red ladder graphic, man portrait), 「Don't show again today」 ticked today (TC-011), delete mode open. × on the 2nd thumbnail: no Delete Confirm Dialog opened; photo 2 was removed and the Last Photo Dialog 「Only 1 photo left」 opened (「Continue in Single Edit」 / 「Stay in Batch Edit」).",screenshots/TC-040-1.png screenshots/TC-040-2.png,,2026-12-22T03:57:23.132Z
+TC-013,R1,R1-c,system-setting,Delete Confirm Dialog,"1. Open 「Adjustment」
+2. Long press a thumbnail
+3. Tap × on a thumbnail
+4. Tick 「Don't show again today」 and tap 「Remove」
+5. Tap ✓
+6. Long press a thumbnail in Batch Edit Room
+7. Tap × on a thumbnail","Step 3: the Delete Confirm Dialog opens in the room
+Step 7: no dialog opens and the photo is removed at once",Pass,,"Reset: automatic date and time off (settings global auto_time 0) and the phone clock moved one day ahead by adb (cmd alarm set-time, KP-143) to Wed Dec 23 11:57; app relaunched. Batch Edit Room with 5 photos (recipes/batch5.steps). Step 1–2: 「Adjustments」 opened, long press on a thumbnail of the room's strip → delete mode. Step 3 (× on the 2nd thumbnail): the Delete Confirm Dialog opened in the room with 「Don't show again today」 unticked (the tick from TC-011 on Dec 22 no longer applies); pass. Step 4: ticked and 「Remove」: removed (4 photos). Step 5: ✓ was disabled after the removal alone (no adjustment made), so Exposure was tapped to 「1.07」 to enable it, then ✓: the room closed to Batch Edit Room with 4 photos. Step 6–7: long press in Batch Edit Room, × on the 2nd thumbnail: no dialog opened and the photo was removed at once (3 photos); pass. Restored right after: automatic date and time on (auto_time 1), phone clock read back Tue Dec 22 11:58:47, matching the computer.",screenshots/TC-013-0.png screenshots/TC-013-1.png screenshots/TC-013-2.png screenshots/TC-013-3.png screenshots/TC-013-4.png screenshots/TC-013-5.png screenshots/TC-013-6.png,,2026-12-22T03:58:52.582Z
+TC-014,R1,R1-c,system-setting,Delete Confirm Dialog,"1. Set the phone time to 23:59 of the same day
+2. Wait until it passes 00:00
+3. Long press a thumbnail
+4. Tap × on a thumbnail",Step 4: the Delete Confirm Dialog opens again,Pass,,"Precondition: after TC-013 (tick made on the moved date Dec 23) and the clock restored to Dec 22, the Delete Confirm Dialog showed again on Dec 22 (TC-014-0, see observation), so 「Don't show again today」 was ticked again on Dec 22 12:00 and a further × removed at once (ticked today confirmed). Fresh Batch Edit Room with 5 photos (recipes/batch5.steps). Step 1: automatic date and time off, clock set by adb to Tue Dec 22 23:59:00 (KP-143), app left open in Batch Edit Room. Step 2: waited 70 s, phone read Wed Dec 23 00:00:11. Step 3: long press a thumbnail → delete mode. Step 4 (× on the 2nd thumbnail): the Delete Confirm Dialog opened again with 「Don't show again today」 unticked; pass (no relaunch needed). 「Cancel」 tapped. Restored right after: automatic date and time on, phone read back Tue Dec 22 12:01:17, matching the computer.",screenshots/TC-014-0.png screenshots/TC-014-1.png screenshots/TC-014-2.png screenshots/TC-014-3.png,,2026-12-22T04:01:27.250Z

@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "creator": "WILLY_WU",
+    "creators_read_back": [
+      "WILLY_WU"
+    ],
+    "token_owner": "",
+    "method": "api",
+    "tr": "TR261216-0065",
+    "server": "",
+    "version": "20.20.0",
+    "build": "202612161943",
+    "filed_on": "2026-12-22"
+  },
+  "bugs": [
+    {
+      "bugcode": "PHA262026P0314",
+      "short": "PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Filter, Text, Sticker and Background Art rooms have no ⓘ",
+      "status": "NewCreated",
+      "severity": 3,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "created": "2026-12-22T14:38:48",
+      "build": "202612161943",
+      "tr": "TR261216-0065",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.20",
+      "assignee": null,
+      "handler": "JANE_LAI",
+      "version": "20.20.0",
+      "bug_source": "QA",
+      "reproduce": "4/4",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap 「Edit」 on the Launcher\n3. Tap 「Batch」\n4. Select 5 photos\n5. Tap 「Next」\n6. Tap 「Filter」\n7. Check the top left of the room\n\nResult:\nThe Filter room has no ⓘ at the top left. Text, Sticker and Background Art are the same; only Adjustments has ⓘ.\n摘要：Filter、Text、Sticker、Background Art 左上角沒有 ⓘ，只有 Adjustments 有。\n{20.20.0_bux02_filter_no_info.png} {20.20.0_bux02_text_no_info.png} {20.20.0_bux02_sticker_no_info.png} {20.20.0_bux02_background_no_info.png}\n\nExpect Result:\nFilter, Text, Sticker and Background Art show ⓘ at the top left; a tap opens a dialog explaining the room.\n摘要：各功能房間左上角都有 ⓘ，點擊開啟說明該功能的對話框。\n\nNote:\nDevice: Google Pixel 8a / Android 16\nSpec Link: Batch Edit Design Figma (page 296:13405 「20261207」, section 318:5887 spec), ux-ds-spec board (297:8787 Filter room: ⓘ at the top left) -\nhttps://www.figma.com/design/qZXJfrM5gb5g4tFoCIS1YU/Batch-Edit?node-id=297-8787\nSpec Link: Batch Edit Design Figma (page 296:13405 「20261207」, section 318:5887 spec), ux-ds-spec board (302:9605 Text room: ⓘ at the top left; Q-5 answer: it opens a dialog explaining the room) -\nhttps://www.figma.com/design/qZXJfrM5gb5g4tFoCIS1YU/Batch-Edit?node-id=302-9605\nSpec Link: Batch Edit Design Figma (page 296:13405 「20261207」, section 318:5887 spec), ux-ds-spec board (297:9224 Sticker room) -\nhttps://www.figma.com/design/qZXJfrM5gb5g4tFoCIS1YU/Batch-Edit?node-id=297-9224\nSpec Link: Batch Edit Design Figma (page 296:13405 「20261207」, section 318:5887 spec), ux-ds-spec board (297:3734 Background Art room) -\nhttps://www.figma.com/design/qZXJfrM5gb5g4tFoCIS1YU/Batch-Edit?node-id=297-3734\n<Claude Reviewed>",
+      "attachments": [
+        "20.20.0_bux02_filter_no_info.png",
+        "20.20.0_bux02_text_no_info.png",
+        "20.20.0_bux02_sticker_no_info.png",
+        "20.20.0_bux02_background_no_info.png"
+      ],
+      "key": "Batch-Editing-UX-Refinement-R1-02",
+      "iss": "ISS-BUX-02",
+      "feature": "Batch-Editing-UX-Refinement-R1",
+      "problem_type": "UX"
+    },
+    {
+      "bugcode": "PHA262026P0315",
+      "short": "PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Filter room has no ⊕ and no 「Lomo」 「Artistic」 「B&W」 filters",
+      "status": "NewCreated",
+      "severity": 4,
+      "priority": 5,
+      "belong": "PM",
+      "creator": "WILLY_WU",
+      "created": "2026-12-22T14:38:52",
+      "build": "202612161943",
+      "tr": "TR261216-0065",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.20",
+      "assignee": null,
+      "handler": "MEG_CHEN",
+      "version": "20.20.0",
+      "bug_source": "QA",
+      "reproduce": "1/1",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap 「Edit」 on the Launcher\n3. Tap 「Batch」\n4. Select 5 photos\n5. Tap 「Next」\n6. Tap 「Filter」\n7. Check the bottom bar and the filter categories\n\nResult:\nThe Filter room has no ⊕ in its bottom bar, and its categories have no 「Lomo」 「Artistic」 「B&W」.\n摘要：Filter 房間底列沒有 ⊕，分類也沒有 Lomo、Artistic、B&W。\n{20.20.0_bux03_filter_bar_no_plus.png} {20.20.0_bux03_filter_categories.png}\n\nExpect Result:\nProposal: ⊕ in the bottom bar and 「Lomo」 「Artistic」 「B&W」 as in Design 297:8787 (PM to confirm).\n摘要：建議：依 Design 297:8787 提供 ⊕ 與 Lomo / Artistic / B&W（請 PM 確認）。\n\nNote:\nDevice: Google Pixel 8a / Android 16\nSpec Link: Batch Edit Design Figma (page 296:13405 「20261207」, section 318:5887 spec), ux-ds-spec board (297:8787 Filter room: intensity slider, 「Custom」 「Lomo」 「Artistic」 「B&W」, bottom bar ✕ / Undo / Redo / ⊕ / ✓) -\nhttps://www.figma.com/design/qZXJfrM5gb5g4tFoCIS1YU/Batch-Edit?node-id=297-8787\n<Claude Reviewed>",
+      "attachments": [
+        "20.20.0_bux03_filter_bar_no_plus.png",
+        "20.20.0_bux03_filter_categories.png"
+      ],
+      "key": "Batch-Editing-UX-Refinement-R1-03",
+      "iss": "ISS-BUX-03",
+      "feature": "Batch-Editing-UX-Refinement-R1",
+      "problem_type": "UX"
+    },
+    {
+      "bugcode": "PHA262026P0316",
+      "short": "PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Text room has no compare button",
+      "status": "NewCreated",
+      "severity": 4,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "created": "2026-12-22T14:38:56",
+      "build": "202612161943",
+      "tr": "TR261216-0065",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.20",
+      "assignee": null,
+      "handler": "JANE_LAI",
+      "version": "20.20.0",
+      "bug_source": "QA",
+      "reproduce": "1/1",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap 「Edit」 on the Launcher\n3. Tap 「Batch」\n4. Select 5 photos\n5. Tap 「Next」\n6. Tap 「Text」\n7. Tap 「Text」 in the menu\n8. Check the canvas bottom right\n\nResult:\nThe Text room shows a layers button at the canvas bottom right and no compare button.\n摘要：Text 房間畫面右下角只有圖層按鈕，沒有比較（compare）按鈕。\n{20.20.0_bux04_text_no_compare.png}\n\nExpect Result:\nThe Text room has the compare button at the canvas bottom right, as in the other feature rooms.\n摘要：Text 房間畫面右下角應有比較按鈕，與其他功能房間一致。\n\nNote:\nDevice: Google Pixel 8a / Android 16\nSpec Link: Batch Edit Design Figma (page 296:13405 「20261207」, section 318:5887 spec), ux-ds-spec board (302:9605 Text room: compare button at the canvas bottom right) -\nhttps://www.figma.com/design/qZXJfrM5gb5g4tFoCIS1YU/Batch-Edit?node-id=302-9605\n<Claude Reviewed>",
+      "attachments": [
+        "20.20.0_bux04_text_no_compare.png"
+      ],
+      "key": "Batch-Editing-UX-Refinement-R1-04",
+      "iss": "ISS-BUX-04",
+      "feature": "Batch-Editing-UX-Refinement-R1",
+      "problem_type": "UX"
+    }
+  ],
+  "dispositions": {}
+}

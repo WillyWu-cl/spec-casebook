@@ -79,6 +79,7 @@
 // The build comes from the run's run-state.md (or --build).
 // settle: the same verdict on both passes stands; any disagreement, or an item one pass skipped, becomes `question`;
 // a user decision already in findings.json is kept.
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { spawnSync } from 'node:child_process';
 import { PYTHON } from './lib/python.ts';
 import { createHash } from 'node:crypto';

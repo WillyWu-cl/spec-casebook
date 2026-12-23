@@ -20,6 +20,7 @@
 //   { "run": false (no run tally / Blocked rows), "tr": "TR261118-0074", "build": "2611181", "trNote": "…", "lede": "extra sentence(s)",
 //     "why": { "ISS-…": "one line on the card" }, "related": { "ISS-…": "context line" } }
 // Without it, the TR and build come from the drafts (the **Recheck…** line, else the H1 and **Source:** line).
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { execFileSync, spawnSync } from 'node:child_process';
 import { PYTHON } from './lib/python.ts';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';

@@ -1,4 +1,22 @@
 {
+  "Q-1": {
+    "question": "The alpha dialog mockup draws its two buttons without words; the flow arrows name them 「Cancel」 and 「Continue」 and the text says they are confirmed by PM. Assumption: grey left 「Cancel」, peach right 「Continue」. (R-051; TC-090)",
+    "answer": "同假設",
+    "by": "",
+    "at": "2026-12-22T01:36:42.399Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-007: R-051 states the button order and colours; TC-090 modified (Android draft 20261222-093738)."
+  },
+  "Q-2": {
+    "question": "If the user ticks 「Don't show again today」 and then taps 「Cancel」, does the tick count for the rest of the day? Assumption: none; the row records what the app does and the outcome goes to PM. (R-052, R-053; TC-097)",
+    "answer": "算已勾選",
+    "by": "",
+    "at": "2026-12-22T01:36:42.399Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-007: R-052 changed (tick with Cancel counts); TC-097 modified and moved after TC-096 on the moved date, TC-096 note (Android draft 20261222-093738)."
+  },
   "Q-3": {
     "question": "Is 「Don't show again today」 one flag for Removal and Enhance together, or one per tool? Assumption: one flag for both. (R-052; TC-095)",
     "answer": "分開",

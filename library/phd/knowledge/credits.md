@@ -77,6 +77,7 @@ Premium (ObjectRemovalV2); nothing for Standard Enhance or a Removal with PRO (G
 ## KP-162 AI Edit Agent chats and costs on Android
 - kind: fact · platform: android · use: analysis, run · tags: credits, price, agent, chats, premium
 - source: KP-150's sources (tr-verify run 2026-11-25, inbox I-013); event-tracking run 2026-12-14-r1 R1-c O-7, R1-e, R1-f, R1-g (S23; inbox I-034, I-041, I-045); supersedes KP-150 · verified: 20.19.5 (2026-12-15)
+- status: superseded by KP-192
 
 A Free user has 3 Edit Agent chats in all; once used, Send opens the limit dialog whatever the credit balance. A
 Premium user's text-only requests cost nothing, up to a daily limit (30 on the Test server 2026-12-14; KP-021: do not
@@ -85,11 +86,12 @@ assert a number), then 「Today's AI Chats Are Used Up」. An image request char
 
 ## KP-163 Cutting the network after Generate does not cancel an AI job
 - kind: fact · platform: android · use: analysis, run · tags: credits, network, refund, generate
-- source: event-tracking run 2026-12-14-r1 R1-b O-6 (S23, AI Creative Studio; inbox I-026) · verified: 20.19.5 (2026-12-14)
+- source: event-tracking run 2026-12-14-r1 R1-b O-6 (S23, AI Creative Studio; inbox I-026); artwork-recent-task-status run prep 2026-12-22 (Pixel 8a, AI Headshot; inbox I-095) · verified: 20.20.0 (90202000) (2026-12-22)
 
 Airplane mode on before Generate: 「Network Error」, no charge, no job. On once the request is sent: still charged,
 the server finishes the job, and the result reaches My AI Artwork when the network is back; no failure, no refund.
-Seen on AI Creative Studio only; a forced failure needs another way.
+AI Headshot: Wi-Fi cut 0.3–4.8 s after Generate still gave 「Network Error」 (no task); cut at 6 s the task finished.
+Seen on AI Creative Studio and AI Headshot; a forced failure needs another way (KP-187).
 
 ## KP-164 Credit-center tasks pay when the share sheet opens; the daily bonus is claimed only there
 - kind: fact · platform: android · use: analysis, run, ebug · tags: credits, task-center, daily-bonus, share
@@ -120,3 +122,23 @@ Spend the balance down to reach them.
 
 After Settings › User Sign in the balance is the account's (1740 on the Test server), not the device's anonymous one
 (2): a signed-in phone no longer has a low balance. Plan low-credit rows before a sign-in.
+
+## KP-192 AI Edit Agent chats, limits and costs on Android
+- kind: fact · platform: android · use: analysis, run · tags: credits, price, agent, chats, premium, limit
+- source: KP-162's sources; ai-edit-agent-feature-rooms run 2026-12-22-r1-s23 O-9, O-12, O-17, R1-c (S23, Test server; inbox I-091, I-094); supersedes KP-162 · verified: 20.20.0 (90202000) (2026-12-22)
+
+A Free user has 3 Edit Agent chats in all, each image request charged 7 (S23: 402 → 395 → 388 → 381); the 4th Send
+opens 「Free Chat Limit Reached」 whatever the balance. A Premium user's requests, image requests included, count toward
+a daily limit (30 on the Test server, 2026-12-14 and 2026-12-22; KP-021: do not assert a number), then 「Today's AI
+Chats Are Used Up」 「They'll refresh tomorrow…」 (OK; event AIEditAgent_Dialog_Appear trigger_source
+pro_plus_user_free_chats_exhausted); the refused request charges nothing. An image request is charged at once with no
+cost dialog: 7 on 20.20.0 (6 on 2026-11-25); a video shows a cost dialog, 4 credits per second. Lifting the limit: KP-193.
+
+## KP-194 A test credit pack may not be credited at once
+- kind: quirk · platform: android · use: run · tags: credits, iap, purchase, license-tester, mine
+- source: ai-edit-agent-feature-rooms run 2026-12-22-r1-s23 O-1, R1-a checkpoints (S23, Test server, device UUID) · verified: 20.20.0 (90202000) (2026-12-22)
+
+A 200-credit pack (phd_200_credit_paiduser) bought on the test card logged 「handlePurchaseResponse success」 and
+「doVerifyPurchase … status:OK」 (10:06), yet the balance stayed 0 and Credits Details empty after 3+ min and a
+relaunch, and still by 11:01; a 2000 pack bought later that morning showed (「Credit Pack +2000」). Four later 500 packs
+(fake UUIDs) were credited at once. Read Mine's balance after every purchase before going on.

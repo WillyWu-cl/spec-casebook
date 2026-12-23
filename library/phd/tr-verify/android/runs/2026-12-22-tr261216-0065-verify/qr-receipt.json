@@ -1,0 +1,24 @@
+{
+ "qr": "QR261222-0012",
+ "url": "https://ecl.cyberlink.com/IF3/qr/BPM/FormView/QR261222-0012",
+ "tr": "TR261216-0065",
+ "template": "Standard Report (QRTemplateID=14830), PHD-A text only",
+ "createdAt": "2026-12-22 10:30 (Asia/Taipei)",
+ "tester": "WILLY_WU",
+ "testResult": "PHD-A - Bug verification [OK=8, Fail=0]",
+ "testingDate": "2026-12-22",
+ "counts": { "OK": 8, "Fail": 0, "leftNotYetVerified": 0 },
+ "rows": [
+  { "bug": "PHA262026-0063", "state": "OK", "note": "OK per PM's decision (tester's ruling): no source-photo NSFW check on Android" },
+  { "bug": "PHA262026-0064", "state": "OK", "note": "OK per PM's decision (tester's ruling)" },
+  { "bug": "PHA262026-0065", "state": "OK", "note": "OK per PM's decision (tester's ruling); the result is not checked either" },
+  { "bug": "PHA262026-0067", "state": "OK", "note": "OK per PM's decision (tester's ruling)" },
+  { "bug": "PHA262026P0157", "state": "OK" },
+  { "bug": "PHA262026P0171", "state": "OK" },
+  { "bug": "PHA262026P0172", "state": "OK" },
+  { "bug": "PHA262026P0184", "state": "OK" }
+ ],
+ "files": "none (text-only QR, nothing uploaded)",
+ "readBack": "every field, State and Reason equal to qa-report.ts text; no mismatch; one QR on the TR",
+ "bugStatusAfterSave": "all 8 Close, verify list 'verified' (checked 10:31)"
+}

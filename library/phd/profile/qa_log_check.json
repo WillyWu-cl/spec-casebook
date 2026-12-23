@@ -1,11 +1,18 @@
 {
   "event_name_re": "^(_?[A-Z][a-zA-Z0-9]+){3}$",
+  "value_case_insensitive": true,
   "platforms": {
     "android": {
       "primary": "uma",
       "sinks": [
-        { "name": "uma", "tag": "[PHD-A][UMA]" },
-        { "name": "mixpanel", "tag": "[PHD-A][Mixpanel]" }
+        {
+          "name": "uma",
+          "tag": "[PHD-A][UMA]"
+        },
+        {
+          "name": "mixpanel",
+          "tag": "[PHD-A][Mixpanel]"
+        }
       ]
     },
     "ios": {

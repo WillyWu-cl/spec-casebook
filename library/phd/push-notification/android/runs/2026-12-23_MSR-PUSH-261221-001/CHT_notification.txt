@@ -1,0 +1,49 @@
+pkg=com.cyberlink.photodirector user=UserHandle{0} id=2 tag=null importance=4 key=0|com.cyberlink.photodirector|2|null|10816: Notification(channel=default channel shortcut=null contentView=null vibrate=null sound=null tick defaults=0 flags=AUTO_CANCEL color=0xffffbe98 vis=PRIVATE))
+      uid=10816 userId=0
+      opPkg=com.cyberlink.photodirector
+      icon=Icon(typ=RESOURCE pkg=com.cyberlink.photodirector id=0x7f080855)
+      flags=AUTO_CANCEL
+      originalFlags=AUTO_CANCEL
+      pri=0
+      key=0|com.cyberlink.photodirector|2|null|10816
+      seen=true
+      groupKey=0|com.cyberlink.photodirector|2|null|10816
+      notification=
+            fullscreenIntent=null
+            contentIntent=PendingIntent{fd5f85b: PendingIntentRecord{f3a3ddd com.cyberlink.photodirector startActivity (allowlist: 2fc1e6f:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+            deleteIntent=null
+            number=0
+            groupAlertBehavior=0
+            when=1798006445029/1798006445029
+            tickerText=聖誕老人約你一起狂歡 🎅
+            vis=0
+            contentView=null
+            bigContentView=null
+            headsUpContentView=null
+            color=0xffffbe98
+            timeout=PT72H
+            extras={
+                android.title=String (聖誕老人約你一起狂歡 🎅)
+                android.reduced.images=Boolean (true)
+                android.subText=null
+                android.template=String (android.app.Notification$BigTextStyle)
+                android.showChronometer=Boolean (false)
+                android.text=String (讓照片變身聖誕影片，搭上聖誕老人的雪橇，或加入熱鬧聖誕派對，瞬間照片動起來！)
+                android.progress=Integer (0)
+                androidx.core.app.extra.COMPAT_TEMPLATE=String (androidx.core.app.NotificationCompat$BigTextStyle)
+                android.progressMax=Integer (0)
+                android.appInfo=ApplicationInfo (ApplicationInfo{128a8f8 com.cyberlink.photodirector})
+                android.showWhen=Boolean (true)
+                android.largeIcon=Icon (Icon(typ=BITMAP size=126x126))
+                android.bigText=String (讓照片變身聖誕影片，搭上聖誕老人的雪橇，或加入熱鬧聖誕派對，瞬間照片動起來！)
+                android.infoText=null
+                android.progressIndeterminate=Boolean (false)
+                android.remoteInputHistory=null
+                android.shortCriticalText=null
+            }
+      publicNotification=
+            None
+      stats=SingleNotificationStats{posttimeElapsedMs=2516645003, posttimeToFirstClickMs=-1, posttimeToDismissMs=-1, airtimeCount=1, airtimeMs=5685, currentAirtimeStartElapsedMs=-1, airtimeExpandedMs=5676, posttimeToFirstVisibleExpansionMs=640, currentAirtimeExpandedStartElapsedMs=-1, requestedImportance=3, naturalImportance=4, isNoisy=true}
+      mContactAffinity=0.0
+      mPackagePriority=0
+      

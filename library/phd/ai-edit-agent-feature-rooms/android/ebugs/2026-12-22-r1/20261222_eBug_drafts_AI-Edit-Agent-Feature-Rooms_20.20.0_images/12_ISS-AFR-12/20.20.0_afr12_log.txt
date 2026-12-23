@@ -1,0 +1,25 @@
+# logcat excerpt, run 2026-12-22-r1-s23, TC-042/TC-043 room trip (PhotoDirector 20.20.0, Galaxy S23).
+# Chip 「Soften under-eye shadows」 tapped 10:55:54, Smooth applied, room ✓ 10:56:04, 「AI Edit Agent」 back to the chat: every [PHD-A][UMA] line.
+# No AIEditAgent_* event and no field naming the Agent as the source of the room.
+2026-12-22 10:55:54.866 12663 12663 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"paid","tab":"Quick Action"}
+2026-12-22 10:55:54.867 12663 12663 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"paid","tab":"Edit"}
+2026-12-22 10:55:54.867 12663 12663 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"paid","tab":"Enhance"}
+2026-12-22 10:55:54.867 12663 12663 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"paid","tab":"Portrait"}
+2026-12-22 10:55:54.868 12663 12663 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"paid","tab":"Effect"}
+2026-12-22 10:55:54.969 12663 12663 I [PHD-A][UMA]: Photo_Feature_Appear:{"subscription_plan":"paid","feature":"portrait_tool"}
+2026-12-22 10:55:58.348 12663 12663 I [PHD-A][UMA]: Photo_Feature_Appear:{"subscription_plan":"paid","feature":"smooth"}
+2026-12-22 10:56:01.947 12663 12663 I [PHD-A][UMA]: Photo_Feature_Apply:{"subscription_plan":"paid","feature":"skin_smoothen"}
+2026-12-22 10:56:04.721 12663 12663 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"paid","tab":"Quick Action"}
+2026-12-22 10:56:04.721 12663 12663 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"paid","tab":"Edit"}
+2026-12-22 10:56:04.722 12663 12663 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"paid","tab":"Enhance"}
+2026-12-22 10:56:04.722 12663 12663 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"paid","tab":"Portrait"}
+2026-12-22 10:56:04.722 12663 12663 I [PHD-A][UMA]: Photo_Tab_Appear:{"subscription_plan":"paid","tab":"Effect"}
+2026-12-22 10:56:18.542 12663 12663 I [PHD-A][UMA]: Launcher_Shortcut_Appear:{"subscription_plan":"paid","shortcut":"PHDM_Launcher_Shortcut_Camera"}
+2026-12-22 10:56:18.542 12663 12663 I [PHD-A][UMA]: Launcher_Shortcut_Appear:{"subscription_plan":"paid","shortcut":"PHDM_Launcher_Shortcut_AI_Edit_Agent"}
+2026-12-22 10:56:18.542 12663 12663 I [PHD-A][UMA]: Launcher_Shortcut_Appear:{"subscription_plan":"paid","shortcut":"PHDM_Launcher_Shortcut_Image_to_Video"}
+2026-12-22 10:56:18.543 12663 12663 I [PHD-A][UMA]: Launcher_Shortcut_Appear:{"subscription_plan":"paid","shortcut":"PHDM_Launcher_Shortcut_AI_Creative_Studio"}
+2026-12-22 10:56:18.543 12663 12663 I [PHD-A][UMA]: Launcher_Shortcut_Appear:{"subscription_plan":"paid","shortcut":"PHDM_Launcher_Shortcut_Batch_Editing"}
+2026-12-22 10:56:18.543 12663 12663 I [PHD-A][UMA]: Launcher_Shortcut_Appear:{"subscription_plan":"paid","shortcut":"PHDM_Launcher_Shortcut_AI_Removal"}
+2026-12-22 10:56:18.543 12663 12663 I [PHD-A][UMA]: Launcher_Shortcut_Appear:{"subscription_plan":"paid","shortcut":"PHDM_Launcher_Shortcut_Swipe_Collage"}
+2026-12-22 10:56:18.543 12663 12663 I [PHD-A][UMA]: Launcher_Shortcut_Appear:{"subscription_plan":"paid","shortcut":"PHDM_Launcher_Shortcut_Cinematic_Reel_Creator"}
+2026-12-22 10:56:19.506 12663 12663 I [PHD-A][UMA]: Launcher_Wall_Appear:{"subscription_plan":"paid"}

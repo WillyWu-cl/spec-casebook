@@ -1,0 +1,11 @@
+{
+ "tr": "TR261216-0065",
+ "build": "202612161943",
+ "lede": "Run R1 on the Pixel 8a (20.20.0, versionCode 90202000): 47 Pass, 7 Fail, 0 Blocked. 3 entries to RD (dimmed controls not disabled in delete mode, missing ⓘ, missing compare in Text) and 1 to PM with a proposal (Filter room ⊕ and filter list). TC-043 and TC-047's ⊕ are existing tickets (dedupe.txt).",
+ "why": {
+  "ISS-BUX-01": "Design 352:2555 + Q-2: dimmed means disabled, a tap does nothing. A tap closes delete mode instead.",
+  "ISS-BUX-02": "Design 297:8787 / 302:9605 / 297:9224 / 297:3734 draw ⓘ at the top left; Q-5: it opens a dialog. Only Adjustments has it.",
+  "ISS-BUX-03": "Design 297:8787 draws ⊕ and 「Lomo」 「Artistic」 「B&W」; the list may be server content, so PM decides.",
+  "ISS-BUX-04": "Design 302:9605 draws the compare button at the canvas bottom right of the Text room; the app shows layers only."
+ }
+}

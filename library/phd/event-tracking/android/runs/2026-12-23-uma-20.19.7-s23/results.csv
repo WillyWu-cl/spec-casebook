@@ -1,0 +1,181 @@
+﻿ID,Phase,Segment,Needs,Section,Action,Expected Result,Result,Disposition,Actual,Evidence,Carried,Recorded At
+TC-002,U1S,U1S-a,,Capture and sinks,"1. With 「Set to subscriber」 OFF, open the Launcher
+2. Turn 「Set to subscriber」 ON, relaunch and open the Launcher","Step 1: every event carries subscription_plan=""free""
+Step 2: every event carries subscription_plan=""paid""",Pass,,"Step 1 (Set to subscriber OFF, launch 10:40): every [PHD-A][UMA] event 10:40–10:41 (52 lines: Firebase_RemoteConfig_Fetch, Push_View_Click, Launcher_*_Appear, Monetize_Subscription_*) carries subscription_plan=""free"" — pass. Step 2 (Set to subscriber ON in the debug dialog 11:01, relaunch 11:01:51, Launcher opened): all 30 UMA events (Firebase_RemoteConfig_Fetch, Push_View_Click, Launcher_TopBanner/Shortcut/SeasonalBanner/Trendy/Wall_Appear) carry subscription_plan=""paid""; UMA Launch_PHDA recordEvent purchasedMode='Subscribing', mixpanel_device_id afd6db6c-… (same id). UMA server url igleanervademo, isTestServer=true at both launches. Set to subscriber turned OFF again after.",screenshots/l1.png screenshots/TC-002-2.png screenshots/TC-002-3.png,,2026-12-23T03:02:22.134Z
+TC-003,U1S,U1S-a,,Capture and sinks,"1. Set Settings › Appearance to 「Light」
+2. Set it to 「Dark」
+3. Turn notifications off for the app in Android settings
+4. Reopen the app","appearance_mode = light / dark and push_authorized = false appear where the log shows user properties
+subscription_paid_plan = free",Fail,question,"User properties are sent only as Mixpanel lines and under other names than the sheet: themeMode (not appearance_mode) and subscription_plan (not subscription_paid_plan); no UMA user-property line exists. Step 1 (Appearance › Light Mode, relaunch 10:52:13): 'MixpanelAgentHelper: setUserProperties, theme mode is changed.' then [PHD-A][Mixpanel] setUserProperties: themeMode - light, push_authorized - true, subscription_plan - free, image_quality - 2560, official_app - true, current_chats - 0. Steps 2–4 (Dark Mode, notifications off by tools phone-settings, which kills the app; reopened 10:52:51): 'push_authorized is changed', 'theme mode is changed', setUserProperties: push_authorized - false, themeMode - dark, subscription_plan - free. Values right, names per Q-14. Restored: notifications on (read back granted, app-op allow), Appearance back to System Default (as found).",screenshots/TC-003-0.png screenshots/TC-003-1.png screenshots/TC-003-2.png screenshots/TC-003-4.png,,2026-12-23T02:53:57.660Z
+TC-010,U1S,U1S-a,,Launcher,"1. Relaunch the app
+2. Close any dialog
+3. Scroll the Launcher to the bottom","「Launcher_Wall_Appear」 once
+「Launcher_TopBanner_Appear」 banner = [$banner_id]
+「Launcher_Shortcut_Appear」 shortcut = each shortcut shown
+「Launcher_SeasonalBanner_Appear」 style = each card shown
+「Launcher_Content_Appear」, 「Launcher_Trendy_Appear」, 「Launcher_AITool_Appear」 and 「Launcher_Banner_Appear」 for the blocks shown",Pass,,"Launch at 10:40 + popup closed + Launcher scrolled to the bottom (ID Photo, Christmas Collages). UMA: Launcher_Wall_Appear once (10:41:04 {subscription_plan:free}); Launcher_TopBanner_Appear banner=PHDM_Launcher_Xmas_Looks; Launcher_Shortcut_Appear for each of the 12 shortcuts (Camera, AI_Edit_Agent, AI_Group_Shot, Image_to_Video, Character_Motion_Swap, AI_Creative_Studio, AI_Removal, Pet_Try-on, Batch_Editing, Swipe_Collage, Cinematic_Reel_Creator…; 23 lines, 1–3 per shortcut over the page shows/swipes, not doubled per show as in R0); Launcher_SeasonalBanner_Appear style per card (Seasonal_banner_40..44_*, 18 lines); Launcher_Trendy_Appear launcher_banner_feature_IDphoto / launcher_banner_collage_christmas_202512. No Content/AITool/Banner block on this Launcher, so none sent. UMA lines match Mixpanel lines one to one.",screenshots/l1.png screenshots/TC-010-2.png,,2026-12-23T02:41:37.997Z
+TC-011,U1S,U1S-a,,Launcher,Tap the 「AI Removal」 shortcut,"「Launcher_Shortcut_Tap」 shortcut = PHDM_Launcher_Shortcut_AI_Removal
+The room's next event with a from param has from = Launcher_Shortcut",Fail,question,"Step 1 (tap AI Removal shortcut): Launcher_Shortcut_Tap carries shortcut=""object_removal"", not PHDM_Launcher_Shortcut_AI_Removal (the Appear events of the same shortcut use PHDM_Launcher_Shortcut_AI_Removal). UMA 10:41:50.332 Launcher_Shortcut_Tap:{""subscription_plan"":""free"",""shortcut"":""object_removal""}. Step 2: the room's next event with a from param, 10:43:21 Monetize_Subscription_Appear {feature:object_removal_ai_magic_thumbnail, iap_trigger_by:'Paid style applied', room:photo, from:'Launcher_Shortcut'} — pass (Photo_Tab_Appear / Photo_Feature_Appear ai_removal before it carry no from). Q-7.",screenshots/TC-011-1.png screenshots/TC-011-3.png screenshots/TC-011-6.png,,2026-12-23T02:43:32.302Z
+TC-012,U1S,U1S-a,,Launcher,Tap the top banner,"「Launcher_TopBanner_Tap」 banner = [$banner_id] of the banner shown
+The page it opens reports from = Launcher_TopBanner",Pass,,"Tapped the top banner 'Christmas Looks'. UMA 10:44:29.003 Launcher_TopBanner_Tap:{subscription_plan:free, banner:'PHDM_Launcher_Xmas_Looks'} (same id as its Appear). It opened AI Try-On (intro › Try now); with balance 0 Generate opened 'Get Credit Refilled!' › 'Upgrade for 1200 free credits' → 10:45:37 Monetize_Subscription_Appear {feature:ai_try_on, is_no_credit:true, iap_trigger_by:'Credit dialog', room:launcher, from:'Launcher_TopBanner'}. AI Try-On page itself sent no event before Generate.",screenshots/TC-012-1.png screenshots/TC-012-5.png screenshots/TC-012-6.png,,2026-12-23T02:45:47.697Z
+TC-013,U1S,U1S-a,,Launcher,Tap a seasonal banner card,"「Launcher_SeasonalBanner_Tap」 style = the card's $style_id
+The feature opened reports from = Launcher_SeasonalBanner",Pass,,"Tapped the first Christmas Collection card. UMA 10:46:01.832 Launcher_SeasonalBanner_Tap:{subscription_plan:free, style:'Seasonal_banner_43_Winter-Knit'} (the card's id, same as its Appear). It opened AI Creative Studio with the template; photo uploaded, Generate with balance 0 → 'Get Credit Refilled!' › 'Upgrade for 1200 free credits' → 10:46:45 Monetize_Subscription_Appear {feature:ai_creative_studio, is_no_credit:true, room:launcher, from:'Launcher_SeasonalBanner'}.",screenshots/TC-013-1.png screenshots/TC-013-3.png,,2026-12-23T02:46:54.371Z
+TC-014,U1S,U1S-a,,Launcher,"1. Tap 「View all」 on the seasonal section
+2. Tap a template on that page","Step 1: 「Launcher_SeasonalBanner_Appear」 category_view_all = $category_id
+Step 1: 「Launcher_TrendingContentPage_Appear」 style = $style_id
+Step 2: 「Launcher_TrendingContentPage_Tap」 style = the template's $style_id
+Step 2: the feature opened reports from = seasonal_banner_view_all",Fail,defect,"Step 1: category_view_all is sent on Launcher_SeasonalBanner_Tap, not on Launcher_SeasonalBanner_Appear as the sheet has it — UMA 10:47:34.031 Launcher_SeasonalBanner_Tap:{subscription_plan:free, category_view_all:'3129'}; Launcher_TrendingContentPage_Appear style=each card (Seasonal_banner_43_Winter-Knit, _Pink-Satin-Holiday, _Crimson-Frost, … 10:47:34.124) pass. Step 2: Launcher_TrendingContentPage_Tap style='Seasonal_banner_43_Pink-Satin-Holiday' (10:47:55) pass; the feature opened (AI Creative Studio) reports from='seasonal_banner_view_more', not seasonal_banner_view_all — defect: 10:48:18 Monetize_Subscription_Appear {feature:ai_creative_studio, is_no_credit:true, room:launcher, from:'seasonal_banner_view_more'} (reached via Generate with balance 0 › Upgrade for 1200 free credits).",screenshots/TC-014-1.png screenshots/TC-014-2.png screenshots/TC-014-3.png,,2026-12-23T02:48:29.739Z
+TC-015,U1S,U1S-a,,Launcher,Tap a Trendy item,"「Launcher_Trendy_Tap」 style = $style_id
+The feature opened reports from = Launcher_Trendy",Fail,defect,"Step 1 (tap a Trendy item): no Launcher_Trendy_Tap is sent in UMA (nor Mixpanel/Analytics). Tapped 'ID Photo' (10:48:50, Trendy_Appear style=launcher_banner_feature_IDphoto earlier): camera/location permission prompts, then the ID Photo camera, no PHD-A tap line. Tapped the first 'Christmas Collages' card (10:50:16, Appear style=launcher_banner_collage_christmas_202512): opened Collage, only 10:50:17 Photo_Feature_Appear {feature:collage}, no Launcher_Trendy_Tap and no from=Launcher_Trendy. Same row as the earlier ISS-EVT-03 recheck.",screenshots/n8.png screenshots/TC-015-3.png screenshots/TC-015-4.png,,2026-12-23T02:50:35.259Z
+TC-016,U1S,U1S-a,,Launcher,Tap an AI tool item,"「Launcher_AITool_Tap」 style = $style_id
+The feature opened reports from = Launcher_SmartAITool",Blocked,test-data,"The Launcher on the stage server (10:40 and 10:48 launches, scrolled to the bottom) has no AI tool (Launcher_AITool_Appear) block: blocks shown are the top banner Christmas Looks, 2 pages of shortcuts, Seasonal sections (Christmas Collection, Year-end Glam, Winter Looks…), Trendy (ID Photo, Christmas Collages); UMA sent no such Appear, so there is nothing to tap.",screenshots/n7.png screenshots/n8.png,,2026-12-23T02:50:49.987Z
+TC-017,U1S,U1S-a,,Launcher,Tap a Launcher content item (feature tryout / AI magic card),「Launcher_Content_Tap」 content = the item's $feature_name or $content_id,Blocked,test-data,"The Launcher on the stage server (10:40 and 10:48 launches, scrolled to the bottom) has no content item (feature tryout / AI magic card, Launcher_Content_Appear) block: blocks shown are the top banner Christmas Looks, 2 pages of shortcuts, Seasonal sections (Christmas Collection, Year-end Glam, Winter Looks…), Trendy (ID Photo, Christmas Collages); UMA sent no such Appear, so there is nothing to tap.",screenshots/n7.png screenshots/n8.png,,2026-12-23T02:50:50.281Z
+TC-018,U1S,U1S-a,,Launcher,Tap a Launcher banner,「Launcher_Banner_Tap」 banner = [$banner_id],Blocked,test-data,"The Launcher on the stage server (10:40 and 10:48 launches, scrolled to the bottom) has no banner (Launcher_Banner_Appear) block: blocks shown are the top banner Christmas Looks, 2 pages of shortcuts, Seasonal sections (Christmas Collection, Year-end Glam, Winter Looks…), Trendy (ID Photo, Christmas Collages); UMA sent no such Appear, so there is nothing to tap.",screenshots/n7.png screenshots/n8.png,,2026-12-23T02:50:50.525Z
+TC-019,U1S,U1S-a,,Launcher,"1. Relaunch the app
+2. Tap 「Try」 on one item
+3. Relaunch until the dialog shows again
+4. Tap the main CTA","Step 1: 「Launcher_ContentDialog_Appear」 style = $style_id
+Step 2: 「Launcher_ContentDialog_Try」 style = the item's $style_id
+Step 4: 「Launcher_ContentDialog_CTAtap」 style = $style_id
+Step 4: 「Launcher_EventPage_Appear」 from = Launcher_ContentDialog when an event page opens
+The feature opened reports from = Launcher_ContentDialog",Blocked,test-data,"Feature removed (user, 2026-12-23): the Launcher New Content dialog has been taken out of the app, so this row can no longer run; retire it in the table (REQ-010). Seen on this run: no Launcher_ContentDialog_Appear on 6 launches (10:40–11:03).",,,2026-12-23T03:25:33.150Z
+TC-020,U1S,U1S-a,,Launcher,Tap the sale promo popup's CTA,「Launcher_EventPage_Appear」 from = sale_promo_popup,Fail,question,"Step 1 (tap the sale promo popup's CTA): no Launcher_EventPage_Appear from=sale_promo_popup was sent; the live 'Merry Christmas SAVE 67%' sale popup's CTA 'Subscribe for NT$650/year' opens the Google Play sheet directly, no event page. UMA: 10:40:06 Monetize_Subscription_Appear {feature:sale_promo_popup, sku:annual_subscription_20261106_100credits, room:launcher}; 10:40:38 Monetize_Subscription_Buy {feature:sale_promo_popup, trial:0}; sheet cancelled (Back) → 10:40:51 Monetize_Subscription_Pay {status:failed, error:1}. All with subscription_plan=free. Whether this popup is the sheet's 'sale promo popup' with an event page is for PM.",screenshots/TC-020-1.png screenshots/TC-020-2.png screenshots/TC-020-3.png,,2026-12-23T02:41:02.350Z
+TC-021,U1S,U1S-a,,Launcher,"1. Tap the Launcher floating button
+2. Tap a feature on the collection page","Step 1: 「Launcher_FloatingButton_Tap」 once
+Step 1: 「Launcher_CollectionPage_Appear」 from = Launcher_FloatingButton
+Step 2: 「Launcher_CollectionPage_Tap」 feature = $feature_name
+Step 2: the feature opened reports from = Launcher_CollectionPage",Blocked,test-data,"No Launcher floating button on this build/server: the Launcher (top and scrolled to the bottom, 10:41–10:50) shows none and its element list has no floating/collection control; no Launcher_FloatingButton/CollectionPage event was sent.",screenshots/n7.png screenshots/n8.png,,2026-12-23T02:51:23.503Z
+TC-022,U1S,U1S-a,,Launcher,Drag the floating button to another place,"「Launcher_FloatingButton_Drag」 once per drag, no params",Blocked,test-data,No Launcher floating button to drag (see TC-021).,screenshots/n7.png screenshots/n8.png,,2026-12-23T02:51:23.708Z
+TC-023,U1S,U1S-a,,Launcher,"1. Open the bingo page from the collection page
+2. Complete one line
+3. Complete a move that finishes two lines at once","Step 1: 「Launcher_BingoPage_Appear」 from = Launcher_CollectionPage
+Step 2: 「Launcher_BingoPage_Bingo」 once
+Step 3: 「Launcher_BingoPage_Bingo」 twice",Blocked,test-data,"No collection page (no floating button, TC-021), so no bingo page to open; also balance 0 on the stage server for the bingo generations.",screenshots/n7.png screenshots/n8.png,,2026-12-23T02:51:23.913Z
+TC-024,U1S,U1S-a,,Launcher,"1. Open My AI Artwork
+2. Open the bingo page from there",「Launcher_BingoPage_Appear」 from = Artwork,Blocked,test-data,"My AI Artwork (Mine › My Artwork, 10:51) is empty ('Nothing yet.') and has no bingo entry; no Launcher_BingoPage_Appear can be produced.",screenshots/TC-024-1.png,,2026-12-23T02:51:24.122Z
+TC-025,U1S,U1S-a,,Launcher,Tap the notification,"「Push_View_Click」 push_type = local_notificaiton, push_source = app_local
+「Launcher_CollectionPage_Appear」 from = PushNotification when it opens the collection page",Blocked,test-data,"No local notification from the app was posted during the segment (notification shade checked only by the app's launches; none to tap), so Push_View_Click push_type=local_notificaiton cannot be produced. As in R0, every plain launch sends UMA Push_View_Click with only subscription_plan (10:40:04, 11:01:5x, 11:03 {subscription_plan:free}).",screenshots/TC-019-1.png,,2026-12-23T03:03:07.760Z
+TC-027,U1S,U1S-a,,Launcher,Find and tap the promotion of another CyberLink app,"「Promote_App_Appear」 app = VividAI / VividCut / Promeo
+「Promote_App_Tap」 app = the same app",Blocked,test-data,"No promotion of another CyberLink app found: Launcher (top to bottom), Mine tab and Settings (General / Personal / Help Center sections, scrolled) show no VividAI / VividCut / Promeo item; no Promote_App_Appear was sent 10:40–10:52.",screenshots/n8.png screenshots/TC-027-1.png screenshots/TC-027-2.png,,2026-12-23T02:51:56.369Z
+TC-030,U1S,U1S-a,,AI Videos and AI Photos tabs,Open the 「AI Videos」 tab,"「AIVideos_Wall_Appear」 once
+「AIVideos_Content_Appear」 feature = image_to_video / ai_anime_video / my_artwork, style = $style_id
+「AIVideo_Feature_Appear」 feature = $feature_name / my_artwork",Pass,,"Opened 'AI Videos' (10:54:12). UMA: AIVideos_Wall_Appear {subscription_plan:free} once; AIVideo_Feature_Appear feature=my_artwork, image_to_video, cinematic_reel_creator, character_motion_swap, ai_video_try_on, ai_videoanime (one per tile shown + My Artwork). The tab shows only feature tiles, no content items, so no AIVideos_Content_Appear (none to show).",screenshots/TC-030-1.png,,2026-12-23T02:54:29.855Z
+TC-031,U1S,U1S-a,,AI Videos and AI Photos tabs,"1. Tap a content item on 「AI Videos」
+2. Go back
+3. Tap a feature on 「AI Videos」","Step 1: 「AIVideos_Content_Tap」 feature = the item's feature
+Step 3: 「AIVideo_Feature_Tap」 feature = the feature tapped
+The feature opened reports from = AIVideo",Blocked,test-data,"Step 1: the AI Videos tab has no content items (only feature tiles, TC-030), so no AIVideos_Content_Tap can be produced. Step 3: tapped 'Character Motion Swap' → UMA 10:54:41 AIVideo_Feature_Tap {subscription_plan:free, feature:'character_motion_swap'} — pass. 'from = AIVideo' could not be seen: balance 0 on the stage server; credit (+) sent Monetize_Credit_Appear {from:'character_motion_swap'} (the credit page's own from), and Generate (photo + 6 s video, 24 credits) opened 'Upgrade to Premium!' whose UPGRADE sent no event; no GenAI_Feature_Generate without credits.",screenshots/TC-030-1.png screenshots/TC-031-3.png screenshots/TC-031-9.png,,2026-12-23T02:56:59.277Z
+TC-032,U1S,U1S-a,,AI Videos and AI Photos tabs,"1. Open the 「AI Photos」 tab
+2. Tap a feature
+3. Go back and tap 「My Artwork」","Step 1: 「AIMagicStudio_Feature_Appear」 feature = each feature shown
+Step 2: 「AIMagicStudio_Feature_Tap」 feature = the feature tapped, then from = AIPhoto in the feature
+Step 3: 「AIMagicStudio_Feature_Tap」 feature = my_artwork",Fail,defect,"Step 1: AIMagicStudio_Feature_Appear is missing for three tiles shown on 'AI Photos': AI Group Shot, AI Try-On and AI Hair Color (in UMA and Mixpanel alike). Opened 10:57 and scrolled to the bottom: UMA sent feature=ai_magic_studio_tab, my_artwork, ai_creative_studio, ai_headshot, ai_hairstyle, artistic_avatar, glow_up, hair_volume, ai_scene, ai_background, ai_expand, ai_replace, image_fusion (once each). Step 2: tapped 'AI Creative Studio' → 10:58 AIMagicStudio_Feature_Tap {feature:'ai_creative_studio'}; template + photo, Generate with balance 0 › Upgrade for 1200 free credits → Monetize_Subscription_Appear {feature:ai_creative_studio, from:'AIPhoto'} pass. Step 3: My Artwork → AIMagicStudio_Feature_Tap {feature:'my_artwork'} pass.",screenshots/TC-032-1.png screenshots/TC-032-4.png screenshots/TC-032-5.png,,2026-12-23T02:58:39.207Z
+TC-035,U1S,U1S-a,,UGC,"1. Open the UGC (Discover) tab
+2. Tap a content item
+3. Tap 「Use」 on its preview","Step 1: 「UGC_Content_Appear」 feature, style = each item shown
+Step 2: 「UGC_Content_Tap」 feature, style of the item
+Step 3: 「UGC_Content_Use」 feature, style of the item",Pass,,"Force show UGC tab ON (debug dialog, relaunch 10:59). Step 1: Discover tab → UGC_Content_Appear feature+style per item (image_to_video 260819_My-Tiny-Friend, ai_creative_studio 260511_user_21, image_to_video 260730_Honey_Spin_Pop, 260923_Calorie-Quest, ai_creative_studio 260325_Flash_Selfie_Cool, image_to_video 260902_Cheat-Day-Busted …). Step 2: UGC_Content_Tap {feature:image_to_video, style:260819_My-Tiny-Friend}; Step 3: 'Use This Template' → UGC_Content_Use same feature/style. Repeated with ai_creative_studio 260511_user_21: Tap and Use with the same values. Only image_to_video and ai_creative_studio items were in the shown list (no ai_try_on / character_motion_swap item reached in the time box). Preview pressed by adb input tap (KP-158).",screenshots/TC-035-1.png screenshots/TC-035-2.png screenshots/TC-035-3.png screenshots/TC-035-4.png screenshots/TC-035-5.png,,2026-12-23T03:00:37.919Z
+TC-036,U1S,U1S-a,,UGC,"1. Use a UGC style and generate without changing the prompt
+2. Use another and generate after editing the prompt","Step 1: 「UGC_Content_Generate」 feature, style, prompt = <empty string>
+Step 2: 「UGC_Content_Generate」 prompt = the edited text
+mode / upload_apparel_photo_quantity / video_length as the feature uses them",Blocked,test-data,"Generating from a UGC style needs credits: the stage-server balance on the S23 is 0 (Mine 'My Credits 0', 10:50) and no purchase this round; Generate on AI Creative Studio / Character Motion Swap opens 'Get Credit Refilled!' / 'Upgrade to Premium!' instead, so no UGC_Content_Generate can be sent.",screenshots/TC-027-1.png screenshots/TC-031-9.png,,2026-12-23T03:01:04.258Z
+TC-037,U1S,U1S-a,,UGC,Tap the creator link (blue check) on a UGC preview,"「UGC_Hyperlink_Tap」 feature, style, user = $user_id",Pass,,"On the UGC preview of mugimeshi323's item, tapped the link icon right of the blue check (adb input tap 585,273, KP-158) → UMA 11:00 UGC_Hyperlink_Tap {subscription_plan:free, feature:'image_to_video', style:'260819_My-Tiny-Friend', user:'mugimeshi323'}; Instagram opened the creator's profile.",screenshots/TC-035-2.png screenshots/TC-037-1.png,,2026-12-23T03:01:04.073Z
+TC-040,U1S,U1S-a,,GenAI features,"1. Open AI Creative Studio from its Launcher shortcut
+2. Pick a template and upload one photo
+3. Tap 「Generate」
+4. Save the result","Step 3: 「GenAI_Feature_Generate」 feature = ai_creative_studio, style = the template's $style_id, is_customize = false, from = Launcher_Shortcut, free_quantity = true / false
+Step 3: 「AICreativeStudio_Generate_Status」 generate_status = succeed, style
+Step 4: 「GenAI_Result_Save」 feature = ai_creative_studio, style",Blocked,test-data,"Needs a generation with credits: the S23's stage-server (demo) balance is 0 (Mine 'My Credits 0' 10:50; every Generate tried in this segment opened 'Get Credit Refilled!' / 'Upgrade to Premium!' — TC-012/013/014/031/032), and no purchase this round, so the row's GenAI events cannot be produced.",screenshots/TC-027-1.png screenshots/TC-012-5.png,,2026-12-23T03:01:14.166Z
+TC-041,U1S,U1S-a,,GenAI features,"1. Open AI Creative Studio 「Custom」
+2. Generate with GPT Image 2 and a typed prompt
+3. Generate with Nano Banana and a typed prompt","Step 2: style = Style_002_Custom_ChatGPT, prompt = the text typed
+Step 3: style = Style_001_Custom_Gemini, prompt = the text typed
+is_customize = true and customize_config = $json_string when the custom options are changed",Blocked,test-data,"Needs a generation with credits: the S23's stage-server (demo) balance is 0 (Mine 'My Credits 0' 10:50; every Generate tried in this segment opened 'Get Credit Refilled!' / 'Upgrade to Premium!' — TC-012/013/014/031/032), and no purchase this round, so the row's GenAI events cannot be produced.",screenshots/TC-027-1.png screenshots/TC-012-5.png,,2026-12-23T03:01:14.383Z
+TC-042,U1S,U1S-a,,GenAI features,"1. Generate AI Try-On with a Female style
+2. Generate with a Male style
+3. Generate with a Pet & Doll style
+4. Generate with Custom and 2 uploaded apparel photos
+5. Save one result","「GenAI_Feature_Generate」 feature = ai_try_on, category = female / male / pet&doll
+「AITryOn_Generate_Status」 category, style, generate_status = succeed
+Step 4: upload_apparel_photo_quantity = 2
+Step 5: 「GenAI_Result_Save」 feature = ai_try_on, model",Blocked,test-data,"Needs a generation with credits: the S23's stage-server (demo) balance is 0 (Mine 'My Credits 0' 10:50; every Generate tried in this segment opened 'Get Credit Refilled!' / 'Upgrade to Premium!' — TC-012/013/014/031/032), and no purchase this round, so the row's GenAI events cannot be produced.",screenshots/TC-027-1.png screenshots/TC-012-5.png,,2026-12-23T03:01:14.595Z
+TC-043,U1S,U1S-a,,GenAI features,"1. Generate AI Hairstyle with a Female style
+2. Generate with a Male style
+3. Generate Hair Volume","feature = ai_hairstyle, then hair_volume
+「AIHairStyle_Generate_Status」 category = female / male, style, generate_status = succeed",Blocked,test-data,"Needs a generation with credits: the S23's stage-server (demo) balance is 0 (Mine 'My Credits 0' 10:50; every Generate tried in this segment opened 'Get Credit Refilled!' / 'Upgrade to Premium!' — TC-012/013/014/031/032), and no purchase this round, so the row's GenAI events cannot be produced.",screenshots/TC-027-1.png screenshots/TC-012-5.png,,2026-12-23T03:01:14.772Z
+TC-044,U1S,U1S-a,,GenAI features,"1. Open AI Hair Color
+2. Generate one colour
+3. Save the result","「GenAI_Feature_Generate」 feature = ai_hair_color, style = intense_cool / intense_warm / natural_cool / natural_warm
+「GenAI_Result_Save」 feature = ai_hair_color",Blocked,test-data,"Needs a generation with credits: the S23's stage-server (demo) balance is 0 (Mine 'My Credits 0' 10:50; every Generate tried in this segment opened 'Get Credit Refilled!' / 'Upgrade to Premium!' — TC-012/013/014/031/032), and no purchase this round, so the row's GenAI events cannot be produced.",screenshots/TC-027-1.png screenshots/TC-012-5.png,,2026-12-23T03:01:14.971Z
+TC-045,U1S,U1S-a,,GenAI features,"1. Generate Character Motion Swap with a sample video
+2. Generate AI Video Try-On keeping the video background
+3. Save both results","feature = character_motion_swap with sample_video, video_length
+feature = ai_video_try_on with mode = keep_the_video_background
+「GenAI_Result_Save」 feature, style, model for each",Blocked,test-data,"Needs a generation with credits: the S23's stage-server (demo) balance is 0 (Mine 'My Credits 0' 10:50; every Generate tried in this segment opened 'Get Credit Refilled!' / 'Upgrade to Premium!' — TC-012/013/014/031/032), and no purchase this round, so the row's GenAI events cannot be produced.",screenshots/TC-027-1.png screenshots/TC-012-5.png,,2026-12-23T03:01:15.147Z
+TC-046,U1S,U1S-a,,GenAI features,"1. Generate AI Glow Up
+2. Generate AI Face Swap (GenAI)
+3. Generate AI Group Shot and save it","「GenAI_Feature_Generate」 feature = ai_glow_up, ai_face_swap, ai_group_shot, each with style
+「GenAI_Result_Save」 feature = ai_group_shot",Blocked,test-data,"Needs a generation with credits: the S23's stage-server (demo) balance is 0 (Mine 'My Credits 0' 10:50; every Generate tried in this segment opened 'Get Credit Refilled!' / 'Upgrade to Premium!' — TC-012/013/014/031/032), and no purchase this round, so the row's GenAI events cannot be produced.",screenshots/TC-027-1.png screenshots/TC-012-5.png,,2026-12-23T03:01:15.342Z
+TC-047,U1S,U1S-a,,GenAI features,"1. Generate AI Background
+2. Generate AI Expand
+3. Generate Image Fusion
+4. Generate AI Replace with a prompt
+5. Generate AI Replace with a reference image","feature = ai_background, ai_expand (expand_ratio), image_fusion (custom_add_image), ai_replace
+Step 4: replace_mode = prompt
+Step 5: replace_mode = ref_image",Blocked,test-data,"Needs a generation with credits: the S23's stage-server (demo) balance is 0 (Mine 'My Credits 0' 10:50; every Generate tried in this segment opened 'Get Credit Refilled!' / 'Upgrade to Premium!' — TC-012/013/014/031/032), and no purchase this round, so the row's GenAI events cannot be produced.",screenshots/TC-027-1.png screenshots/TC-012-5.png,,2026-12-23T03:01:15.513Z
+TC-048,U1S,U1S-a,,GenAI features,"1. Generate AI Sketch (Realistic and Artistic)
+2. Generate AI Cartoon
+3. Generate AI Scene
+4. Generate AI Anime","feature = ai_sketch (style = [$ai_sketch_realistic_id]), ai_cartoon, ai_scene, ai_anime, each with style and from",Blocked,test-data,"Feature changed (user, 2026-12-23): AI Sketch / AI Cartoon / AI Anime are merged into AI Art, so they have no entries of their own; rewrite the row for AI Art (REQ-010, values to confirm with PM). AI Scene part not run (balance 0 during U1S).",,,2026-12-23T03:25:33.412Z
+TC-049,U1S,U1S-a,,GenAI features,"1. Run AI Enhance Advanced on a photo
+2. Save the result","「GenAI_Feature_Generate」 feature = ai_enhance_advanced
+「AIEnhanceAdvanced_Generate_Status」 generate_status = succeed
+「GenAI_Result_Save」 feature = ai_enhance_advanced",Blocked,test-data,"Needs a generation with credits: the S23's stage-server (demo) balance is 0 (Mine 'My Credits 0' 10:50; every Generate tried in this segment opened 'Get Credit Refilled!' / 'Upgrade to Premium!' — TC-012/013/014/031/032), and no purchase this round, so the row's GenAI events cannot be produced.",screenshots/TC-027-1.png screenshots/TC-012-5.png,,2026-12-23T03:01:15.708Z
+TC-050,U1S,U1S-a,,GenAI features,"1. Open Cinematic Reel Creator from Swipe Collage
+2. Generate with the previous images applied
+3. Generate again without them
+4. Save the reel","「GenAI_Feature_Generate」 feature = cinematic_reel_creator, from = swipe_collage
+Step 2: is_previous_images_applied = true
+Step 3: is_previous_images_applied = false
+Step 4: 「GenAI_Result_Save」 feature = cinematic_reel_creator",Blocked,test-data,"Needs a generation with credits: the S23's stage-server (demo) balance is 0 (Mine 'My Credits 0' 10:50; every Generate tried in this segment opened 'Get Credit Refilled!' / 'Upgrade to Premium!' — TC-012/013/014/031/032), and no purchase this round, so the row's GenAI events cannot be produced.",screenshots/TC-027-1.png screenshots/TC-012-5.png,,2026-12-23T03:01:15.896Z
+TC-051,U1S,U1S-a,,GenAI features,"1. Open AI Replace from the Launcher shortcut and go back
+2. Open it again from the 「AI Photos」 tab
+3. Generate",「GenAI_Feature_Generate」 from = AIPhoto (the last entry wins),Blocked,test-data,"Needs a generation with credits: the S23's stage-server (demo) balance is 0 (Mine 'My Credits 0' 10:50; every Generate tried in this segment opened 'Get Credit Refilled!' / 'Upgrade to Premium!' — TC-012/013/014/031/032), and no purchase this round, so the row's GenAI events cannot be produced.",screenshots/TC-027-1.png screenshots/TC-012-5.png,,2026-12-23T03:01:16.087Z
+TC-052,U1S,U1S-a,,GenAI features,"1. Start an AI Creative Studio generation
+2. Turn on airplane mode before the result arrives","「AICreativeStudio_Generate_Status」 generate_status = general_failed
+The credit is refunded as the app shows",Blocked,test-data,"Needs a generation with credits: the S23's stage-server (demo) balance is 0 (Mine 'My Credits 0' 10:50; every Generate tried in this segment opened 'Get Credit Refilled!' / 'Upgrade to Premium!' — TC-012/013/014/031/032), and no purchase this round, so the row's GenAI events cannot be produced.",screenshots/TC-027-1.png screenshots/TC-012-5.png,,2026-12-23T03:01:16.268Z
+TC-053,U1S,U1S-a,,GenAI features,"1. Tap 「Replace More」 on the result page and generate
+2. Tap 「Generate More」 on the result page
+3. Tap 「Replace More」 on the result in My Artwork and generate
+4. Do step 3 on a result made with a reference image","Step 1: 「Replace_More_Generate」 replace_mode = prompt_resultpage
+Step 2: 「Replace_GenerateMore_Generate」 replace_mode = prompt
+Step 3: 「Replace_More_Generate」 replace_mode = prompt_artwork
+Step 4: 「Replace_More_Generate」 replace_mode = ref_image_artwork",Blocked,test-data,"Needs a generation with credits: the S23's stage-server (demo) balance is 0 (Mine 'My Credits 0' 10:50; every Generate tried in this segment opened 'Get Credit Refilled!' / 'Upgrade to Premium!' — TC-012/013/014/031/032), and no purchase this round, so the row's GenAI events cannot be produced.",screenshots/TC-027-1.png screenshots/TC-012-5.png,,2026-12-23T03:01:16.499Z
+TC-054,U1S,U1S-a,,GenAI features,"1. Generate AI Art with the one-time free try
+2. Generate again with credits
+3. Save a result","「ArtisticAvatar_Result_Generate」 used_styles, category, from
+Step 1: free_quantity = true
+Step 2: free_quantity = false
+「ArtisticAvatar_Generate_Status」 category, style, generate_status = succeed
+Step 3: 「ArtisticAvatar_Result_Save」 used_styles, category",Blocked,test-data,"No one-time free try is offered: AI Art (from AI Photos 11:03, AIMagicStudio_Feature_Tap artistic_avatar) shows Generate with cost 2 for 'Cine Anime' on a photo, and with balance 0 Generate opens 'Get Credit Refilled!'; no ArtisticAvatar_Result_Generate was sent. Free try already used on this device/UUID and no credits (no purchase this round).",screenshots/TC-054-2.png screenshots/TC-054-3.png,,2026-12-23T03:04:09.140Z
+TC-055,U1S,U1S-a,,GenAI features,"1. Generate Face Swap with 1 face
+2. Generate Face Swap with 2 faces
+3. Save a result
+4. Tap the button to Image to Video on the result page","「FaceSwap_Result_Generate」 used_styles, face = 1 / 2, free_quantity, from
+「FaceSwap_Result_Save」 used_styles, face
+Step 4: 「Photo_Feature_Click」 feature = face_swap_2video",Blocked,test-data,"Feature removed (user, 2026-12-23): AI Face Swap has been taken out of the app (no entry on AI Photos, 10:57), so this row can no longer run; retire it in the table (REQ-010).",,,2026-12-23T03:25:33.650Z
+TC-060,U1S,U1S-a,,Image to Video and video packs,"1. Open Image to Video from its Launcher shortcut
+2. Generate one solo photo, standard quality, with a style
+3. Save the video","「ImageToVideo_Result_Generate」 duration, quality = standard, used_styles = [$style_id], mode = 1_solo_photo, from = Launcher_Shortcut
+「ImageToVideo_Result_Save」 the same values plus model = [model guid], bgm = on / off, input_mode = single",Blocked,test-data,"Needs a generation with credits: the S23's stage-server (demo) balance is 0 (Mine 'My Credits 0' 10:50; every Generate tried in this segment opened 'Get Credit Refilled!' / 'Upgrade to Premium!' — TC-012/013/014/031/032), and no purchase this round, so the row's GenAI events cannot be produced.",screenshots/TC-027-1.png screenshots/TC-012-5.png,,2026-12-23T03:01:16.700Z
+TC-061,U1S,U1S-a,,Image to Video and video packs,"1. Generate with start and end photos, pro quality, a custom prompt
+2. Generate with one duo photo and BGM off
+3. Save each","Step 1: input_mode = start_end, quality = pro, used_styles = custom, prompt = the text, mode = 2_solo_photos
+Step 2: mode = 1_duo_photo, bgm = off
+duration is one of 4 / 5 / 6 / 8 / 10 / 12 / 15",Blocked,test-data,"Needs a generation with credits: the S23's stage-server (demo) balance is 0 (Mine 'My Credits 0' 10:50; every Generate tried in this segment opened 'Get Credit Refilled!' / 'Upgrade to Premium!' — TC-012/013/014/031/032), and no purchase this round, so the row's GenAI events cannot be produced.",screenshots/TC-027-1.png screenshots/TC-012-5.png,,2026-12-23T03:01:16.892Z
+TC-062,U1S,U1S-a,,Image to Video and video packs,"1. Generate a Headshot pack
+2. Save a headshot","「Headshot_Pack_Generate」 plan = $number_of_images, used_styles
+「Headshot_Result_Save」 used_styles",Blocked,test-data,"Needs a generation with credits: the S23's stage-server (demo) balance is 0 (Mine 'My Credits 0' 10:50; every Generate tried in this segment opened 'Get Credit Refilled!' / 'Upgrade to Premium!' — TC-012/013/014/031/032), and no purchase this round, so the row's GenAI events cannot be produced.",screenshots/TC-027-1.png screenshots/TC-012-5.png,,2026-12-23T03:01:17.066Z
+TC-063,U1S,U1S-a,,Image to Video and video packs,"1. Generate an AI Anime Video pack
+2. Save the video","「AnimeVideo_Pack_Generate」 plan = $number_of_sec, used_styles, from
+「AnimeVideo_Result_Save」 used_styles",Blocked,test-data,"Needs a generation with credits: the S23's stage-server (demo) balance is 0 (Mine 'My Credits 0' 10:50; every Generate tried in this segment opened 'Get Credit Refilled!' / 'Upgrade to Premium!' — TC-012/013/014/031/032), and no purchase this round, so the row's GenAI events cannot be produced.",screenshots/TC-027-1.png screenshots/TC-012-5.png,,2026-12-23T03:01:17.238Z

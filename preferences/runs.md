@@ -114,3 +114,6 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
 - **Who is running it (2026-12-16).** A table's owner on To do is whoever filed its eBugs; before the first segment
   of a run on a table with no owner on record, ask the user once for the name and save it, never guess
   (`run.md` › *Before a run*).
+- **Event-tracking scope (user, 2026-12-23).** Before testing a tracking sheet, ask the tester by menu: (1) only rows RD
+  ticked and QA has not (no RD tick, no test; 2026-12-23), ticking each passing row's QA cell after the run, or (2) everything, ticks untouched
+  (`qa_log_check/SKILL.md` step 0 and step 7).

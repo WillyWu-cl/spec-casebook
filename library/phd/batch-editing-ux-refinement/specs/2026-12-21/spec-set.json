@@ -1,0 +1,23 @@
+{
+  "feature": "phd/batch-editing-ux-refinement",
+  "folder": "2026-12-21",
+  "received_at": "2026-12-21T06:50:35.701Z",
+  "spec_set_sha256": "36f566526cf208cc55372e8956b96f43b34bcba218e3ad1b0311cd5dc4dccb70",
+  "files": [
+    {
+      "name": "Batch editing UX Refinement - PM and Design Figma.md",
+      "sha256": "b44bf3c3071b9a115652b261528597d2bde76e67bbe068d953c5df80f4f15b26",
+      "bytes": 21663
+    }
+  ],
+  "source_priority": [
+    "design",
+    "pm"
+  ],
+  "figma": {
+    "pm": "https://www.figma.com/design/iWlQTjlmfykHfmlNvg9J4p/Batch-Edit?node-id=703-4438",
+    "design": "https://www.figma.com/design/qZXJfrM5gb5g4tFoCIS1YU/Batch-Edit?node-id=318-5887"
+  },
+  "figma_only": true,
+  "note": "Figma-only spec set (user, 2026-12-21, REQ-001): Batch editing UX Refinement. PM page 584:2617 left half 「UI/UX Optimization」 (703:4438; sections 703:4440 Spec - Flow, 703:9077 Spec - UI, incl. the 740:* frames: two left, Last Photo Dialog, one left). Design page 296:13405 「20261207」: section 318:5887 「spec」 and the delete-flow frames of section 302:10597. Phase 2 (phd/batch-editing-phase2) keeps its own rows of the earlier delete sections; the user chose a new table and to leave phase 2 as it is."
+}

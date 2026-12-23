@@ -1,0 +1,1399 @@
+{
+ "spec_folder": "specs/2026-12-21",
+ "platform": "android",
+ "inventory": "specs/2026-12-21/extracted/inventory.json",
+ "entries": [
+  {
+   "group": "K-9ee1b6",
+   "kind": "button",
+   "board": "ux-ds-delete",
+   "boards": [
+    "ux-ds-delete"
+   ],
+   "name": "⊕ button",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Feature room · delete_mode（以 Text Room 示",
+    "Feature room Discard Dialog · default (N"
+   ],
+   "controls": [
+    "K-fc4028"
+   ],
+   "app": [],
+   "press": "n/a: other feature: phase 2 room content (phd/batch-editing-phase2); this table checks only the room's layout (TC-044 – TC-047)",
+   "how": "manual"
+  },
+  {
+   "group": "K-37adaa",
+   "kind": "button",
+   "board": "ux-ds-delete",
+   "boards": [
+    "ux-ds-delete"
+   ],
+   "name": "✓ button",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Feature room · delete_mode（以 Text Room 示",
+    "Feature room Discard Dialog · default (N"
+   ],
+   "controls": [
+    "K-f98aea"
+   ],
+   "app": [],
+   "press": "TC-013",
+   "how": "manual"
+  },
+  {
+   "group": "K-a6e8d9",
+   "kind": "button",
+   "board": "ux-ds-delete",
+   "boards": [
+    "ux-ds-delete"
+   ],
+   "name": "✕ button",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Feature room · delete_mode（以 Text Room 示",
+    "Feature room Discard Dialog · default (N"
+   ],
+   "controls": [
+    "K-90a383"
+   ],
+   "app": [],
+   "press": "TC-032",
+   "how": "manual"
+  },
+  {
+   "group": "K-d3a1e0",
+   "kind": "button",
+   "board": "ux-ds-delete",
+   "boards": [
+    "ux-ds-delete",
+    "ux-ds-spec"
+   ],
+   "name": "Adjustment button",
+   "label": "Adjustment",
+   "set": false,
+   "instances": 5,
+   "screens": [
+    "Batch Edit Room · delete_mode (NEW)",
+    "Delete Confirm Dialog · default (NEW)",
+    "canvas_img_focus"
+   ],
+   "controls": [
+    "K-9e85ea",
+    "K-33d2ea"
+   ],
+   "app": [],
+   "press": "TC-004, TC-012",
+   "how": "manual"
+  },
+  {
+   "group": "K-1ddcdf",
+   "kind": "button",
+   "board": "ux-ds-delete",
+   "boards": [
+    "ux-ds-delete",
+    "ux-ds-spec"
+   ],
+   "name": "AI Enhance button",
+   "label": "AI Enhance",
+   "set": false,
+   "instances": 5,
+   "screens": [
+    "Batch Edit Room · delete_mode (NEW)",
+    "Delete Confirm Dialog · default (NEW)",
+    "canvas_img_focus"
+   ],
+   "controls": [
+    "K-2b96ca",
+    "K-fe8e08"
+   ],
+   "app": [],
+   "press": "TC-019",
+   "how": "manual"
+  },
+  {
+   "group": "K-126938",
+   "kind": "button",
+   "board": "ux-ds-delete",
+   "boards": [
+    "ux-ds-delete"
+   ],
+   "name": "btn_top_home_n",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Batch Edit Room · delete_mode (NEW)",
+    "Delete Confirm Dialog · default (NEW)"
+   ],
+   "controls": [
+    "K-f58e6b"
+   ],
+   "app": [],
+   "press": "TC-004",
+   "how": "manual"
+  },
+  {
+   "group": "K-1a8e8b",
+   "kind": "button",
+   "board": "ux-ds-delete",
+   "boards": [
+    "ux-ds-delete"
+   ],
+   "name": "editing_area/btn_BA_n",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Batch Edit Room · delete_mode (NEW)",
+    "Delete Confirm Dialog · default (NEW)"
+   ],
+   "controls": [
+    "K-938866"
+   ],
+   "app": [],
+   "press": "TC-004",
+   "how": "manual"
+  },
+  {
+   "group": "K-dc6091",
+   "kind": "button",
+   "board": "ux-ds-delete",
+   "boards": [
+    "ux-ds-delete"
+   ],
+   "name": "editing_area/btn_redo_n",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Batch Edit Room · delete_mode (NEW)",
+    "Delete Confirm Dialog · default (NEW)"
+   ],
+   "controls": [
+    "K-1a2efa"
+   ],
+   "app": [],
+   "press": "TC-010",
+   "how": "manual"
+  },
+  {
+   "group": "K-72d6dc",
+   "kind": "button",
+   "board": "ux-ds-delete",
+   "boards": [
+    "ux-ds-delete"
+   ],
+   "name": "editing_area/btn_undo_n",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Batch Edit Room · delete_mode (NEW)",
+    "Delete Confirm Dialog · default (NEW)"
+   ],
+   "controls": [
+    "K-07a7c2"
+   ],
+   "app": [],
+   "press": "TC-010",
+   "how": "manual"
+  },
+  {
+   "group": "K-8180ca",
+   "kind": "button",
+   "board": "ux-ds-delete",
+   "boards": [
+    "ux-ds-delete",
+    "ux-ds-spec"
+   ],
+   "name": "Filter button",
+   "label": "Filter",
+   "set": false,
+   "instances": 5,
+   "screens": [
+    "Batch Edit Room · delete_mode (NEW)",
+    "Delete Confirm Dialog · default (NEW)",
+    "canvas_img_focus"
+   ],
+   "controls": [
+    "K-16ab57",
+    "K-f20c83"
+   ],
+   "app": [],
+   "press": "TC-020",
+   "how": "manual"
+  },
+  {
+   "group": "K-731914",
+   "kind": "button",
+   "board": "ux-ds-delete",
+   "boards": [
+    "ux-ds-delete",
+    "ux-ds-spec"
+   ],
+   "name": "ic_gradient_mask_n",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Feature room · delete_mode（以 Text Room 示",
+    "Feature room Discard Dialog · default (N",
+    "adjust"
+   ],
+   "controls": [
+    "K-9d1dc3",
+    "K-c13549"
+   ],
+   "app": [],
+   "press": "n/a: 11/E room control, not changed by this spec (phd/batch-editing)",
+   "how": "manual"
+  },
+  {
+   "group": "K-c9bd26",
+   "kind": "button",
+   "board": "ux-ds-delete",
+   "boards": [
+    "ux-ds-delete",
+    "ux-ds-spec"
+   ],
+   "name": "round/ic_crop",
+   "label": "",
+   "set": false,
+   "instances": 5,
+   "screens": [
+    "Batch Edit Room · delete_mode (NEW)",
+    "Delete Confirm Dialog · default (NEW)",
+    "canvas_img_focus"
+   ],
+   "controls": [
+    "K-a36dc8",
+    "K-7e12cc"
+   ],
+   "app": [],
+   "press": "TC-018",
+   "how": "manual"
+  },
+  {
+   "group": "K-c0f9e9",
+   "kind": "button",
+   "board": "ux-ds-delete",
+   "boards": [
+    "ux-ds-delete",
+    "ux-ds-spec"
+   ],
+   "name": "Sticker button",
+   "label": "Sticker",
+   "set": false,
+   "instances": 5,
+   "screens": [
+    "Batch Edit Room · delete_mode (NEW)",
+    "Delete Confirm Dialog · default (NEW)",
+    "canvas_img_focus"
+   ],
+   "controls": [
+    "K-b74221",
+    "K-6f6447"
+   ],
+   "app": [],
+   "press": "TC-022",
+   "how": "manual"
+  },
+  {
+   "group": "K-b5b1f1",
+   "kind": "button",
+   "board": "ux-ds-delete",
+   "boards": [
+    "ux-ds-delete",
+    "ux-ds-spec"
+   ],
+   "name": "Text button",
+   "label": "Text",
+   "set": false,
+   "instances": 5,
+   "screens": [
+    "Batch Edit Room · delete_mode (NEW)",
+    "Delete Confirm Dialog · default (NEW)",
+    "canvas_img_focus"
+   ],
+   "controls": [
+    "K-33b089",
+    "K-ad1ce4"
+   ],
+   "app": [],
+   "press": "TC-021",
+   "how": "manual"
+  },
+  {
+   "group": "K-471aa6",
+   "kind": "button",
+   "board": "ux-ds-spec",
+   "boards": [
+    "ux-ds-spec"
+   ],
+   "name": "btn",
+   "label": "All",
+   "set": false,
+   "instances": 5,
+   "screens": [
+    "adjust"
+   ],
+   "controls": [
+    "K-70f40b"
+   ],
+   "app": [],
+   "press": "TC-043",
+   "how": "manual"
+  },
+  {
+   "group": "C-7b866d",
+   "kind": "button",
+   "board": "ux-ds-spec",
+   "boards": [
+    "ux-ds-spec"
+   ],
+   "name": "btn_FontDelete_n_50",
+   "label": "choice of 5",
+   "set": true,
+   "instances": 5,
+   "screens": [
+    "canvas_img_focus"
+   ],
+   "controls": [
+    "K-d03827",
+    "K-e0eb31",
+    "K-afc148",
+    "K-7a2125",
+    "K-a68162"
+   ],
+   "app": [],
+   "press": "TC-005",
+   "how": "manual"
+  },
+  {
+   "group": "K-767df6",
+   "kind": "button",
+   "board": "ux-ds-spec",
+   "boards": [
+    "ux-ds-spec"
+   ],
+   "name": "DownSheet_caption/btn_cancel_n",
+   "label": "",
+   "set": false,
+   "instances": 5,
+   "screens": [
+    "adjust"
+   ],
+   "controls": [
+    "K-68ec25"
+   ],
+   "app": [],
+   "press": "TC-031",
+   "how": "manual"
+  },
+  {
+   "group": "K-42ab79",
+   "kind": "button",
+   "board": "ux-ds-spec",
+   "boards": [
+    "ux-ds-spec"
+   ],
+   "name": "DownSheet_caption/btn_ok_n",
+   "label": "",
+   "set": false,
+   "instances": 5,
+   "screens": [
+    "adjust"
+   ],
+   "controls": [
+    "K-1aa229"
+   ],
+   "app": [],
+   "press": "TC-043",
+   "how": "manual"
+  },
+  {
+   "group": "K-f7e382",
+   "kind": "button",
+   "board": "ux-ds-spec",
+   "boards": [
+    "ux-ds-spec"
+   ],
+   "name": "ic_edit_pen",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "adjust"
+   ],
+   "controls": [
+    "K-9117d7"
+   ],
+   "app": [],
+   "press": "n/a: other feature: phase 2 room content (phd/batch-editing-phase2); this table checks only the room's layout (TC-044 – TC-047)",
+   "how": "manual"
+  },
+  {
+   "group": "K-febf30",
+   "kind": "button",
+   "board": "ux-ds-spec",
+   "boards": [
+    "ux-ds-spec"
+   ],
+   "name": "ic_none",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "adjust"
+   ],
+   "controls": [
+    "K-e0eaf9"
+   ],
+   "app": [],
+   "press": "n/a: other feature: phase 2 room content (phd/batch-editing-phase2); this table checks only the room's layout (TC-044 – TC-047)",
+   "how": "manual"
+  },
+  {
+   "group": "K-0dafc6",
+   "kind": "button",
+   "board": "ux-ds-spec",
+   "boards": [
+    "ux-ds-spec"
+   ],
+   "name": "ic_redo",
+   "label": "",
+   "set": false,
+   "instances": 5,
+   "screens": [
+    "adjust"
+   ],
+   "controls": [
+    "K-153ff5"
+   ],
+   "app": [],
+   "press": "TC-024",
+   "how": "manual"
+  },
+  {
+   "group": "K-f474c6",
+   "kind": "button",
+   "board": "ux-ds-spec",
+   "boards": [
+    "ux-ds-spec"
+   ],
+   "name": "ic_undo",
+   "label": "",
+   "set": false,
+   "instances": 5,
+   "screens": [
+    "adjust"
+   ],
+   "controls": [
+    "K-f4eb0b"
+   ],
+   "app": [],
+   "press": "TC-024",
+   "how": "manual"
+  },
+  {
+   "group": "K-26c093",
+   "kind": "button",
+   "board": "ux-ds-spec",
+   "boards": [
+    "ux-ds-spec"
+   ],
+   "name": "main/btn_addimg_n",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "adjust"
+   ],
+   "controls": [
+    "K-8e8c8e"
+   ],
+   "app": [],
+   "press": "n/a: other feature: phase 2 room content (phd/batch-editing-phase2); this table checks only the room's layout (TC-044 – TC-047)",
+   "how": "manual"
+  },
+  {
+   "group": "K-eb0a10",
+   "kind": "button",
+   "board": "ux-ds-spec",
+   "boards": [
+    "ux-ds-spec"
+   ],
+   "name": "round/ic_circle_add",
+   "label": "",
+   "set": false,
+   "instances": 5,
+   "screens": [
+    "adjust"
+   ],
+   "controls": [
+    "K-b8e6a9"
+   ],
+   "app": [],
+   "press": "n/a: other feature: phase 2 room content (phd/batch-editing-phase2); this table checks only the room's layout (TC-044 – TC-047)",
+   "how": "manual"
+  },
+  {
+   "group": "K-ce56cc",
+   "kind": "button",
+   "board": "ux-ds-spec",
+   "boards": [
+    "ux-ds-spec"
+   ],
+   "name": "round/ic_circle_exclamation",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "canvas_img_focus"
+   ],
+   "controls": [
+    "K-4f928b"
+   ],
+   "app": [],
+   "press": "n/a: a status badge on the thumbnail, not a button (TC-043 checks it)",
+   "how": "manual"
+  },
+  {
+   "group": "K-3978a7",
+   "kind": "button",
+   "board": "ux-ds-spec",
+   "boards": [
+    "ux-ds-spec"
+   ],
+   "name": "round/ic_feedback",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "canvas_img_focus"
+   ],
+   "controls": [
+    "K-9729ea"
+   ],
+   "app": [],
+   "press": "n/a: 11/E top-bar icon, not changed by this spec (TC-001 checks it is there)",
+   "how": "manual"
+  },
+  {
+   "group": "K-14ddab",
+   "kind": "button",
+   "board": "ux-ds-spec",
+   "boards": [
+    "ux-ds-spec"
+   ],
+   "name": "slider_center",
+   "label": "33",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "adjust"
+   ],
+   "controls": [
+    "K-ebda0c"
+   ],
+   "app": [],
+   "press": "n/a: other feature: phase 2 room content (phd/batch-editing-phase2); this table checks only the room's layout (TC-044 – TC-047)",
+   "how": "manual"
+  },
+  {
+   "group": "C-2fecda",
+   "kind": "tab",
+   "board": "ux-ds-spec",
+   "boards": [
+    "ux-ds-spec"
+   ],
+   "name": "tab-03",
+   "label": "choice of 5: 「Favorites」 「Trending」 「Back to school」 「Teens」 …",
+   "set": true,
+   "instances": 25,
+   "screens": [
+    "adjust"
+   ],
+   "controls": [
+    "K-32cdfc",
+    "K-f6d5cd",
+    "K-671b9a",
+    "K-e35d25",
+    "K-1d3c1b",
+    "K-30cdf9",
+    "K-f8d5d1",
+    "K-691b9d",
+    "K-e55d28",
+    "K-1b3c18",
+    "K-2fcdf7",
+    "K-f9d5d2",
+    "K-6a1b9f",
+    "K-e45d26",
+    "K-1a3c16",
+    "K-2ecdf6",
+    "K-f2d5c7",
+    "K-6b1ba0",
+    "K-df5d1f",
+    "K-193c15"
+   ],
+   "app": [],
+   "press": "n/a: other feature: phase 2 room content (phd/batch-editing-phase2); this table checks only the room's layout (TC-044 – TC-047)",
+   "how": "manual"
+  },
+  {
+   "group": "C-9e1fe2",
+   "kind": "item",
+   "board": "ux-ds-spec",
+   "boards": [
+    "ux-ds-spec"
+   ],
+   "name": "thumb_1v1",
+   "label": "choice of 3: 「Lomo」 「Artistic」 「B&W」",
+   "set": true,
+   "instances": 3,
+   "screens": [
+    "adjust"
+   ],
+   "controls": [
+    "K-e169cf",
+    "K-5d80ea",
+    "K-9c4796"
+   ],
+   "app": [],
+   "press": "TC-031",
+   "how": "manual"
+  },
+  {
+   "group": "K-5cd0cf",
+   "kind": "item",
+   "board": "ux-ds-spec",
+   "boards": [
+    "ux-ds-spec"
+   ],
+   "name": "thumb1v1_n",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "adjust"
+   ],
+   "controls": [
+    "K-d5f0ff"
+   ],
+   "app": [],
+   "press": "TC-017",
+   "how": "manual"
+  },
+  {
+   "group": "C-db2401",
+   "kind": "item",
+   "board": "ux-ds-spec",
+   "boards": [
+    "ux-ds-spec"
+   ],
+   "name": "thumb1v1_s",
+   "label": "choice of 4",
+   "set": true,
+   "instances": 8,
+   "screens": [
+    "adjust"
+   ],
+   "controls": [
+    "K-2e2c98",
+    "K-e75ec9",
+    "K-46d04b",
+    "K-bb4922"
+   ],
+   "app": [],
+   "press": "TC-017",
+   "how": "manual"
+  },
+  {
+   "group": "K-407daa",
+   "kind": "button",
+   "board": "ux-ds-spec",
+   "boards": [
+    "ux-ds-spec"
+   ],
+   "name": "top/ic_download",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "canvas_img_focus"
+   ],
+   "controls": [
+    "K-c99440"
+   ],
+   "app": [],
+   "press": "TC-015",
+   "how": "manual"
+  },
+  {
+   "group": "K-fddfa3",
+   "kind": "button",
+   "board": "ux-ds-spec",
+   "boards": [
+    "ux-ds-spec"
+   ],
+   "name": "top/ic_home",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "canvas_img_focus"
+   ],
+   "controls": [
+    "K-9cbb88"
+   ],
+   "app": [],
+   "press": "TC-004",
+   "how": "manual"
+  },
+  {
+   "group": "K-90a9b5",
+   "kind": "button",
+   "board": "ux-ds-spec",
+   "boards": [
+    "ux-ds-spec"
+   ],
+   "name": "top/ic_info",
+   "label": "",
+   "set": false,
+   "instances": 5,
+   "screens": [
+    "adjust"
+   ],
+   "controls": [
+    "K-4f026d"
+   ],
+   "app": [],
+   "press": "TC-048",
+   "how": "manual"
+  },
+  {
+   "group": "K-9b8db7",
+   "kind": "button",
+   "board": "ux-ds-spec",
+   "boards": [
+    "ux-ds-spec"
+   ],
+   "name": "top/ic_photo_lib",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "canvas_img_focus"
+   ],
+   "controls": [
+    "K-5e9352"
+   ],
+   "app": [],
+   "press": "n/a: 11/E top-bar icon, not changed by this spec (TC-001 checks it is there)",
+   "how": "manual"
+  },
+  {
+   "group": "K-55d5ba",
+   "kind": "button",
+   "board": "ux-ds-spec",
+   "boards": [
+    "ux-ds-spec"
+   ],
+   "name": "top/ic_settings",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "canvas_img_focus"
+   ],
+   "controls": [
+    "K-2a2003"
+   ],
+   "app": [],
+   "press": "n/a: 11/E top-bar icon, not changed by this spec (TC-001 checks it is there)",
+   "how": "manual"
+  },
+  {
+   "group": "C-edc00a",
+   "kind": "button",
+   "board": "ux-flow",
+   "boards": [
+    "ux-flow",
+    "ux-ui"
+   ],
+   "name": "AI Anime_Tab",
+   "label": "choice of 3: 「Light」 「Color」 「Details」",
+   "set": true,
+   "instances": 27,
+   "screens": [
+    "Batch Edit Room · Adjustment · default（同",
+    "Batch Edit Room · Adjustment · delete_mo",
+    "Delete Confirm Dialog · default（Adjustme",
+    "Batch Edit Room · Adjustment · deleted_d",
+    "Batch Edit Room · Adjustment · deleted (",
+    "Feature room Discard Dialog · default (N"
+   ],
+   "controls": [
+    "K-b8c057",
+    "K-9743c1",
+    "K-0b696f",
+    "K-e2f423",
+    "K-107d96",
+    "K-d107a0"
+   ],
+   "app": [],
+   "press": "n/a: 11/E room control, not changed by this spec (phd/batch-editing)",
+   "how": "manual"
+  },
+  {
+   "group": "C-03890c",
+   "kind": "button",
+   "board": "ux-flow",
+   "boards": [
+    "ux-flow"
+   ],
+   "name": "AI Anime_Tab",
+   "label": "choice of 5: 「Quick Action」 「Edit」 「Enhance」 「Portrait」 …",
+   "set": true,
+   "instances": 5,
+   "screens": [
+    "Edit Room（同 Edit Room）"
+   ],
+   "controls": [
+    "K-965909",
+    "K-79fd32",
+    "K-3a7126",
+    "K-349b3d",
+    "K-cee89a"
+   ],
+   "app": [],
+   "press": "n/a: today's single-photo Edit Room, not part of this spec (TC-037 only lands there)",
+   "how": "manual"
+  },
+  {
+   "group": "K-1599a8",
+   "kind": "button",
+   "board": "ux-flow",
+   "boards": [
+    "ux-flow",
+    "ux-ui"
+   ],
+   "name": "btn_top_home_n",
+   "label": "",
+   "set": false,
+   "instances": 18,
+   "screens": [
+    "Batch Edit Room · default（同 Batch Edit）",
+    "Batch Edit Room · delete_mode (NEW)",
+    "Delete Confirm Dialog · default (NEW)",
+    "Batch Edit Room · deleted_delete_mode (N",
+    "Batch Edit Room · deleted (NEW)",
+    "Batch Edit Room · two_left_delete_mode ("
+   ],
+   "controls": [
+    "K-0927eb",
+    "K-f4f29f"
+   ],
+   "app": [],
+   "press": "TC-004",
+   "how": "manual"
+  },
+  {
+   "group": "K-6b58e4",
+   "kind": "button",
+   "board": "ux-flow",
+   "boards": [
+    "ux-flow",
+    "ux-ui"
+   ],
+   "name": "DownSheet_caption/btn_cancel_n",
+   "label": "",
+   "set": false,
+   "instances": 9,
+   "screens": [
+    "Batch Edit Room · Adjustment · default（同",
+    "Batch Edit Room · Adjustment · delete_mo",
+    "Delete Confirm Dialog · default（Adjustme",
+    "Batch Edit Room · Adjustment · deleted_d",
+    "Batch Edit Room · Adjustment · deleted (",
+    "Feature room Discard Dialog · default (N"
+   ],
+   "controls": [
+    "K-dcbe5c",
+    "K-31d761"
+   ],
+   "app": [],
+   "press": "TC-025",
+   "how": "manual"
+  },
+  {
+   "group": "K-db6d33",
+   "kind": "button",
+   "board": "ux-flow",
+   "boards": [
+    "ux-flow",
+    "ux-ui"
+   ],
+   "name": "DownSheet_caption/btn_ok_n",
+   "label": "",
+   "set": false,
+   "instances": 9,
+   "screens": [
+    "Batch Edit Room · Adjustment · default（同",
+    "Batch Edit Room · Adjustment · delete_mo",
+    "Delete Confirm Dialog · default（Adjustme",
+    "Batch Edit Room · Adjustment · deleted_d",
+    "Batch Edit Room · Adjustment · deleted (",
+    "Feature room Discard Dialog · default (N"
+   ],
+   "controls": [
+    "K-1d76cd",
+    "K-67e805"
+   ],
+   "app": [],
+   "press": "TC-013",
+   "how": "manual"
+  },
+  {
+   "group": "K-e61079",
+   "kind": "button",
+   "board": "ux-flow",
+   "boards": [
+    "ux-flow",
+    "ux-ui"
+   ],
+   "name": "editing_area/btn_BA_n",
+   "label": "",
+   "set": false,
+   "instances": 18,
+   "screens": [
+    "Batch Edit Room · default（同 Batch Edit）",
+    "Batch Edit Room · delete_mode (NEW)",
+    "Delete Confirm Dialog · default (NEW)",
+    "Batch Edit Room · deleted_delete_mode (N",
+    "Batch Edit Room · deleted (NEW)",
+    "Batch Edit Room · two_left_delete_mode ("
+   ],
+   "controls": [
+    "K-950da6",
+    "K-900d9e",
+    "K-3afdb4"
+   ],
+   "app": [],
+   "press": "TC-004",
+   "how": "manual"
+  },
+  {
+   "group": "K-5062a6",
+   "kind": "button",
+   "board": "ux-flow",
+   "boards": [
+    "ux-flow",
+    "ux-ui"
+   ],
+   "name": "editing_area/btn_redo_n",
+   "label": "",
+   "set": false,
+   "instances": 18,
+   "screens": [
+    "Batch Edit Room · default（同 Batch Edit）",
+    "Batch Edit Room · delete_mode (NEW)",
+    "Delete Confirm Dialog · default (NEW)",
+    "Batch Edit Room · deleted_delete_mode (N",
+    "Batch Edit Room · deleted (NEW)",
+    "Batch Edit Room · two_left_delete_mode ("
+   ],
+   "controls": [
+    "K-baf415",
+    "K-aff404",
+    "K-f62d6d"
+   ],
+   "app": [],
+   "press": "TC-010",
+   "how": "manual"
+  },
+  {
+   "group": "K-6ffd14",
+   "kind": "button",
+   "board": "ux-flow",
+   "boards": [
+    "ux-flow",
+    "ux-ui"
+   ],
+   "name": "editing_area/btn_undo_n",
+   "label": "",
+   "set": false,
+   "instances": 18,
+   "screens": [
+    "Batch Edit Room · default（同 Batch Edit）",
+    "Batch Edit Room · delete_mode (NEW)",
+    "Delete Confirm Dialog · default (NEW)",
+    "Batch Edit Room · deleted_delete_mode (N",
+    "Batch Edit Room · deleted (NEW)",
+    "Batch Edit Room · two_left_delete_mode ("
+   ],
+   "controls": [
+    "K-6f0c31",
+    "K-6a0c2a",
+    "K-72ad42"
+   ],
+   "app": [],
+   "press": "TC-004, TC-010",
+   "how": "manual"
+  },
+  {
+   "group": "K-f1cf6b",
+   "kind": "button",
+   "board": "ux-flow",
+   "boards": [
+    "ux-flow"
+   ],
+   "name": "ic_cutout",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Edit Room（同 Edit Room）"
+   ],
+   "controls": [
+    "K-d6a089"
+   ],
+   "app": [],
+   "press": "n/a: today's single-photo Edit Room, not part of this spec (TC-037 only lands there)",
+   "how": "manual"
+  },
+  {
+   "group": "K-380963",
+   "kind": "button",
+   "board": "ux-flow",
+   "boards": [
+    "ux-flow",
+    "ux-ui"
+   ],
+   "name": "ic_gradient_mask_n",
+   "label": "",
+   "set": false,
+   "instances": 18,
+   "screens": [
+    "Batch Edit Room · Adjustment · default（同",
+    "Batch Edit Room · Adjustment · delete_mo",
+    "Delete Confirm Dialog · default（Adjustme",
+    "Batch Edit Room · Adjustment · deleted_d",
+    "Batch Edit Room · Adjustment · deleted (",
+    "Feature room Discard Dialog · default (N"
+   ],
+   "controls": [
+    "K-bb6006",
+    "K-b96003",
+    "K-31b22f",
+    "K-33b232"
+   ],
+   "app": [],
+   "press": "n/a: 11/E room control, not changed by this spec (phd/batch-editing)",
+   "how": "manual"
+  },
+  {
+   "group": "K-c03eda",
+   "kind": "button",
+   "board": "ux-flow",
+   "boards": [
+    "ux-flow"
+   ],
+   "name": "ic_mosaic",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Edit Room（同 Edit Room）"
+   ],
+   "controls": [
+    "K-737fb7"
+   ],
+   "app": [],
+   "press": "n/a: today's single-photo Edit Room, not part of this spec (TC-037 only lands there)",
+   "how": "manual"
+  },
+  {
+   "group": "K-f0dffe",
+   "kind": "button",
+   "board": "ux-flow",
+   "boards": [
+    "ux-flow",
+    "ux-ui"
+   ],
+   "name": "ic_redo",
+   "label": "",
+   "set": false,
+   "instances": 9,
+   "screens": [
+    "Batch Edit Room · Adjustment · default（同",
+    "Batch Edit Room · Adjustment · delete_mo",
+    "Delete Confirm Dialog · default（Adjustme",
+    "Batch Edit Room · Adjustment · deleted_d",
+    "Batch Edit Room · Adjustment · deleted (",
+    "Feature room Discard Dialog · default (N"
+   ],
+   "controls": [
+    "K-2521c5",
+    "K-215f98"
+   ],
+   "app": [],
+   "press": "TC-024",
+   "how": "manual"
+  },
+  {
+   "group": "K-9d1050",
+   "kind": "button",
+   "board": "ux-flow",
+   "boards": [
+    "ux-flow"
+   ],
+   "name": "ic_removal",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Edit Room（同 Edit Room）"
+   ],
+   "controls": [
+    "K-cc097a"
+   ],
+   "app": [],
+   "press": "n/a: today's single-photo Edit Room, not part of this spec (TC-037 only lands there)",
+   "how": "manual"
+  },
+  {
+   "group": "K-dfcc50",
+   "kind": "button",
+   "board": "ux-flow",
+   "boards": [
+    "ux-flow",
+    "ux-ui"
+   ],
+   "name": "ic_restart",
+   "label": "",
+   "set": false,
+   "instances": 9,
+   "screens": [
+    "Batch Edit Room · Adjustment · default（同",
+    "Batch Edit Room · Adjustment · delete_mo",
+    "Delete Confirm Dialog · default（Adjustme",
+    "Batch Edit Room · Adjustment · deleted_d",
+    "Batch Edit Room · Adjustment · deleted (",
+    "Feature room Discard Dialog · default (N"
+   ],
+   "controls": [
+    "K-0f36ca",
+    "K-801b18"
+   ],
+   "app": [],
+   "press": "n/a: 11/E room control, not changed by this spec (phd/batch-editing)",
+   "how": "manual"
+  },
+  {
+   "group": "K-9e4152",
+   "kind": "button",
+   "board": "ux-flow",
+   "boards": [
+    "ux-flow",
+    "ux-ui"
+   ],
+   "name": "ic_undo",
+   "label": "",
+   "set": false,
+   "instances": 9,
+   "screens": [
+    "Batch Edit Room · Adjustment · default（同",
+    "Batch Edit Room · Adjustment · delete_mo",
+    "Delete Confirm Dialog · default（Adjustme",
+    "Batch Edit Room · Adjustment · deleted_d",
+    "Batch Edit Room · Adjustment · deleted (",
+    "Feature room Discard Dialog · default (N"
+   ],
+   "controls": [
+    "K-7d828e",
+    "K-ac8b0c"
+   ],
+   "app": [],
+   "press": "TC-024",
+   "how": "manual"
+  },
+  {
+   "group": "C-b76885",
+   "kind": "button",
+   "board": "ux-flow",
+   "boards": [
+    "ux-flow",
+    "ux-ui"
+   ],
+   "name": "round/ic_brightness",
+   "label": "choice of 6",
+   "set": true,
+   "instances": 27,
+   "screens": [
+    "Batch Edit Room · Adjustment · default（同",
+    "Batch Edit Room · Adjustment · delete_mo",
+    "Delete Confirm Dialog · default（Adjustme",
+    "Batch Edit Room · Adjustment · deleted_d",
+    "Batch Edit Room · Adjustment · deleted (",
+    "Feature room Discard Dialog · default (N"
+   ],
+   "controls": [
+    "K-8f4912",
+    "K-bb6eb8",
+    "K-f42aa8",
+    "K-993228",
+    "K-2a9f95",
+    "K-7fc734"
+   ],
+   "app": [],
+   "press": "n/a: 11/E room control, not changed by this spec (phd/batch-editing)",
+   "how": "manual"
+  },
+  {
+   "group": "K-57b6f8",
+   "kind": "button",
+   "board": "ux-flow",
+   "boards": [
+    "ux-flow",
+    "ux-ui"
+   ],
+   "name": "round/ic_contrast",
+   "label": "",
+   "set": false,
+   "instances": 9,
+   "screens": [
+    "Batch Edit Room · Adjustment · default（同",
+    "Batch Edit Room · Adjustment · delete_mo",
+    "Delete Confirm Dialog · default（Adjustme",
+    "Batch Edit Room · Adjustment · deleted_d",
+    "Batch Edit Room · Adjustment · deleted (",
+    "Feature room Discard Dialog · default (N"
+   ],
+   "controls": [
+    "K-961785",
+    "K-ec254f"
+   ],
+   "app": [],
+   "press": "n/a: 11/E room control, not changed by this spec (phd/batch-editing)",
+   "how": "manual"
+  },
+  {
+   "group": "K-efb427",
+   "kind": "button",
+   "board": "ux-flow",
+   "boards": [
+    "ux-flow",
+    "ux-ui"
+   ],
+   "name": "round/ic_crop",
+   "label": "",
+   "set": false,
+   "instances": 18,
+   "screens": [
+    "Batch Edit Room · default（同 Batch Edit）",
+    "Batch Edit Room · delete_mode (NEW)",
+    "Delete Confirm Dialog · default (NEW)",
+    "Batch Edit Room · deleted_delete_mode (N",
+    "Batch Edit Room · deleted (NEW)",
+    "Batch Edit Room · two_left_delete_mode ("
+   ],
+   "controls": [
+    "K-18adb2",
+    "K-42c7b5",
+    "K-10fdb8"
+   ],
+   "app": [],
+   "press": "TC-018",
+   "how": "manual"
+  },
+  {
+   "group": "K-93d18f",
+   "kind": "button",
+   "board": "ux-flow",
+   "boards": [
+    "ux-flow",
+    "ux-ui"
+   ],
+   "name": "slider_continous",
+   "label": "33",
+   "set": false,
+   "instances": 9,
+   "screens": [
+    "Batch Edit Room · Adjustment · default（同",
+    "Batch Edit Room · Adjustment · delete_mo",
+    "Delete Confirm Dialog · default（Adjustme",
+    "Batch Edit Room · Adjustment · deleted_d",
+    "Batch Edit Room · Adjustment · deleted (",
+    "Feature room Discard Dialog · default (N"
+   ],
+   "controls": [
+    "K-79141e",
+    "K-39ba3f"
+   ],
+   "app": [],
+   "press": "TC-025",
+   "how": "manual"
+  },
+  {
+   "group": "C-449b8b",
+   "kind": "tab",
+   "board": "ux-flow",
+   "boards": [
+    "ux-flow",
+    "ux-ui"
+   ],
+   "name": "tab",
+   "label": "choice of 2: 「Auto」 「Exposure」",
+   "set": true,
+   "instances": 18,
+   "screens": [
+    "Batch Edit Room · Adjustment · default（同",
+    "Batch Edit Room · Adjustment · delete_mo",
+    "Delete Confirm Dialog · default（Adjustme",
+    "Batch Edit Room · Adjustment · deleted_d",
+    "Batch Edit Room · Adjustment · deleted (",
+    "Feature room Discard Dialog · default (N"
+   ],
+   "controls": [
+    "K-7c0984",
+    "K-e63d45",
+    "K-f71cf6",
+    "K-6bf28c"
+   ],
+   "app": [],
+   "press": "TC-025",
+   "how": "manual"
+  },
+  {
+   "group": "K-674a1e",
+   "kind": "tab",
+   "board": "ux-flow",
+   "boards": [
+    "ux-flow"
+   ],
+   "name": "tab",
+   "label": "Background",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Edit Room（同 Edit Room）"
+   ],
+   "controls": [
+    "K-66127c"
+   ],
+   "app": [],
+   "press": "n/a: today's single-photo Edit Room, not part of this spec (TC-037 only lands there)",
+   "how": "manual"
+  }
+ ]
+}

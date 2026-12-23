@@ -1,0 +1,10 @@
+AI Edit Agent Phase 3 feature rooms Android R1 (20.20.0 / 90202000, Galaxy S23) — dedupe per OS, 2026-12-22
+Pool: PhotoDirector Mobile for Android; ecl_query dedupe on upload/bodies.json (dedupe-raw.txt: 21 AI_Edit_Agent / AI Edit Agent candidates per entry, both spellings matched), plus bugs --text 「Agent」 (pool-agent.txt, 100 newest). Open on 20.20.0: P0211, P0212, P0217, P0264 – P0267; each read against every entry. One same-OS duplicate: PHA262026-0422 (ISS-AFR-13 withdrawn).
+PHA262026-0422	Network Error dialog after sending the APP to the background while the Agent is thinking (open, Assigned, 20.17.0; same OS): the failure of TC-044. Its missing refund stays a card (ISS-AFR-14)	TC-044
+# PHA262026P0217	Not a duplicate (open, foldable inner landscape): returning from AI Edit Agent resets the Editor tool tab to Edit; ISS-AFR-10 is a room chip that never opens its room	TC-047
+# PHA262026P0264	Not a duplicate (open): tracking of the edit room entry from My AI Artwork; ISS-AFR-12 is the missing chip / room-trip tracking (Q-7)	TC-043
+# PHA262026P0265 / P0266 / P0267	Not duplicates (open): other AIEditAgent tracking params	-
+# PHA262026P0211 / P0212	Not duplicates (open, foldable): new-feature pop-up cut off; hardware Enter key	-
+# PHA262026P0108	Not a duplicate (open, 20.19.0): first suggestion button text 「Import…」; ISS-AFR-07 is the Quick Actions tab's first button	TC-009
+# PHA262026P0045	Not a duplicate (closed, verified OK 2026-11-25): Artwork button tab after a video result	-
+# PHA262026-0343	Not a duplicate (closed, 20.15.0): Agent response filling the whole chat room	-

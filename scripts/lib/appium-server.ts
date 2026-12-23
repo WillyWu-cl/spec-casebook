@@ -7,6 +7,7 @@
 //      ~/.spec-agent-v2/appium-<port>.pid and its log in the given file.
 // Never start Appium by hand in a run: a hand-started server dies with the agent shell that started it, or binds the
 // same port on another address (0.0.0.0 beside 127.0.0.1) and runs next to the first one.
+import './hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { STATE_HOME } from './legacy-names.ts';
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { execFileSync, spawn } from 'node:child_process';

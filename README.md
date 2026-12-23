@@ -461,6 +461,7 @@ of the repo.
 | Convert a table to AT | "Convert Video Enhance Android to AT, P1" |
 | Run the MUI test | "Run the MUI phase for …" (only on request, never part of a full run) |
 | Test event tracking (Mixpanel, UMA) | "Test the Mixpanel / UMA events in <sheet link>" (`qa_log_check`: the sheet becomes expectations, the app's log is scored against them) |
+| Test a push notification campaign | "Test the push in <MSR or TR link> on Android" (`push-notification`: each language sent from the MSR's QA Test Push, text and deep link checked on the phone, then the QR) |
 | Check the app against the Design | "Does the app match the Design for …?" |
 | Teach it a fact | "Remember that …" or hand over notes (domain knowledge) |
 | See what it knows and is told | "Show me the knowledge page" (Settings › Rules and knowledge), or "What do you know about … on PowerDirector?" |
@@ -867,6 +868,7 @@ current list.
 | `whats-next` | Refreshes the Dashboard's 「To do」 summary after every test on a device (run, recheck, MUI, design check, verification), Save, filing or AT conversion |
 | `crash-rate` | The Dashboard's 「Crashes & known bugs」 tab: crash rates per version read from iDelphiva (the connector must be connected in the session) and saved; the product's open eBugs read from eCL |
 | `qa_log_check` | Event tracking (Mixpanel, UMA…) against the product's tracking sheet: parse every tab, list what each platform has to verify, journeys and account states, log capture, and the log scored event by event (wrong values, missing params, events missing from one sink) |
+| `push-notification` | Push campaign from its eCL MSR: read the localized content, get the phone's push token, send each language from 「QA Test Push」, check title, message, Action Name, image and deep link on the phone, then the TR's QA Report |
 | `capabilities` | `/capabilities`: everything the repo can do (the workflows, and also knowledge, rules, page servers, settings, roadmap, upkeep, where things are), what each needs, whether this computer is ready, and for each a guide: when to pick it, how to set it up, how to use it (`references/guides.md`, one more per phone platform) |
 
 Each skill's `SKILL.md` holds its workflow; details sit in `references/` and are read only when a task needs them,

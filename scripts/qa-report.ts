@@ -17,6 +17,7 @@
 // and its Reason names them like a description (`{file.png}`); no ZIP goes on the QR. `"attachToBugs": false` keeps
 // the old ZIP format for drafts filed before (QR261103-0042, QR261105-0035). Uploads cannot be removed,
 // so names must be the build's and the bug's (`<version.build>_<BugCode>_…`) and the review page shows them first.
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join, basename, resolve } from 'node:path';

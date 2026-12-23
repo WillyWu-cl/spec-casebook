@@ -1,0 +1,8 @@
+{
+  "Q-1": { "state": "determined", "by": "R1 (2026-12-22-r1-pixel8a, 20.20.0)", "at": "2026-12-22", "note": "On every entry the control is on (failed tasks shown), as the note says (TC-001, TC-014 – TC-016). The control itself is a 「Failed」 switch, not the drawn check box: ISS-ART-03." },
+  "Q-2": { "state": "determined", "by": "R1 (2026-12-22-r1-pixel8a, 20.20.0)", "at": "2026-12-22", "note": "Opening a work and closing the viewer (TC-012) and Home then the app switcher (TC-013) keep the state off: same visit, as assumed." },
+  "Q-3": { "state": "determined", "by": "R1 (2026-12-22-r1-pixel8a, 20.20.0)", "at": "2026-12-22", "note": "TC-023: the failed tile (「View Detail」) and the processing tile (「Processing…」) look and respond the same in Recent and on their tabs; a failed tile or its 「View Detail」 opens 「An Error Has Occurred」, a processing tile opens nothing." },
+  "Q-4": { "state": "determined", "by": "R1 (2026-12-22-r1-pixel8a, 20.20.0)", "at": "2026-12-22", "note": "TC-005: Image to Video processing and failed tasks are listed under 「Video」 only; photo tasks under 「Photo」." },
+  "Q-5": { "state": "determined", "by": "R1 (2026-12-22-r1-pixel8a, 20.20.0)", "at": "2026-12-22", "note": "TC-006: the Image to Video tab lists its processing and failed tasks, as assumed; it has no failed-task control (ISS-ART-01)." },
+  "Q-6": { "state": "not-reached", "by": "R1 (2026-12-22-r1-pixel8a, 20.20.0)", "at": "2026-12-22", "note": "TC-019 Blocked: no feature tab has the control (ISS-ART-01) and no tab holds only failed tasks." }
+}

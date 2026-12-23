@@ -25,6 +25,7 @@
 //   --prune [--dry-run]       deletes screenshots in extracted/figma/ that shots.json does not list (or every one when
 //                     the set is SUPERSEDED), so a re-captured board leaves one file, never an old copy beside it
 // Every run first takes the hashes of group files read after the baseline (a re-read clears its boards' change).
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync, mkdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { PYTHON } from './lib/python.ts';

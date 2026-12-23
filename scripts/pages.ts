@@ -25,6 +25,7 @@
 // and this one forwards to it, adding the tab bar. --lan binds this server to 0.0.0.0, the children stay on 127.0.0.1;
 // other computers enter the passcode first (lib/passcode.ts: printed at start, or --passcode). Review Save is only
 // accepted from this computer.
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { spawn, type ChildProcess } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, realpathSync, statSync, watch } from 'node:fs';

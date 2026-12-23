@@ -8,6 +8,7 @@
 //                    solid fill (box, colour, corner radius), with the display's density and font scale. A view that
 //                    is GONE or INVISIBLE, or whose alpha (with its ancestors') is under 0.01, is left out with its
 //                    subtree.
+import './hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { STATE_HOME } from './legacy-names.ts';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -23,7 +24,7 @@ const SOURCES = ['agent.c', 'ViewDumper.java'];
 export const sourceDigest = () => createHash('sha256').update(SOURCES.map(f => `${f}:${sha256(Buffer.from(readFileSync(join(VIEWDUMP_SRC, f), 'utf8').replace(/\r\n/g, '\n')))}\n`).join('')).digest('hex');
 
 type Adb = { serial: string; pkg: string };
-const adbRun = (a: Adb, args: string[]) => { const r = spawnSync('adb', ['-s', a.serial, ...args], { encoding: 'buffer', maxBuffer: 1 << 30 });
+const adbRun = (a: Adb, args: string[]) => { const r = spawnSync('adb', ['-s', a.serial, ...args], { windowsHide: true, encoding: 'buffer', maxBuffer: 1 << 30 });
   return { status: r.status ?? 1, out: (r.stdout ?? Buffer.alloc(0)).toString().trim(), buf: r.stdout ?? Buffer.alloc(0), err: (r.stderr ?? Buffer.alloc(0)).toString().trim() }; };
 const sh = (a: Adb, c: string) => adbRun(a, ['shell', c]);
 const runAs = (a: Adb, c: string) => sh(a, `run-as ${a.pkg} ${c}`);

@@ -1,0 +1,100 @@
+{
+  "draft": "20261223-112730",
+  "current": [
+    "RCS",
+    "RCP"
+  ],
+  "needs": {},
+  "unavailable": {},
+  "notes": {},
+  "phases": [
+    {
+      "id": "RCS",
+      "name": "S23 (real Premium subscriber): Launcher, GenAI, edit room fails",
+      "round": true,
+      "note": "Recheck of every row that failed on 20.19.7.v202612221721 (TR261223-0003) on TR261223-0016 (20.19.7.v202612231145).",
+      "origin": {
+        "TC-003": "RCS",
+        "TC-011": "RCS",
+        "TC-014": "RCS",
+        "TC-015": "RCS",
+        "TC-032": "RCS",
+        "TC-040": "RCS",
+        "TC-041": "RCS",
+        "TC-042": "RCS",
+        "TC-044": "RCS",
+        "TC-046": "RCS",
+        "TC-047": "RCS",
+        "TC-090": "RCS",
+        "TC-091": "RCS",
+        "TC-092": "RCS",
+        "TC-093": "RCS",
+        "TC-096": "RCS"
+      },
+      "segments": [
+        {
+          "id": "RCS-a",
+          "name": "S23 (real Premium subscriber): Launcher, GenAI, edit room fails",
+          "cases": [
+            "TC-003",
+            "TC-011",
+            "TC-014",
+            "TC-015",
+            "TC-032",
+            "TC-040",
+            "TC-041",
+            "TC-042",
+            "TC-044",
+            "TC-046",
+            "TC-047",
+            "TC-090",
+            "TC-091",
+            "TC-092",
+            "TC-093",
+            "TC-096"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RCP",
+      "name": "Pixel 8a (Free): paywall, credits, Edit Agent, collage, video fails",
+      "round": true,
+      "note": "Recheck of every row that failed on 20.19.7.v202612221721 (TR261223-0003) on TR261223-0016 (20.19.7.v202612231145).",
+      "origin": {
+        "TC-020": "RCP",
+        "TC-072": "RCP",
+        "TC-077": "RCP",
+        "TC-078": "RCP",
+        "TC-102": "RCP",
+        "TC-103": "RCP",
+        "TC-111": "RCP",
+        "TC-130": "RCP",
+        "TC-131": "RCP",
+        "TC-135": "RCP",
+        "TC-141": "RCP",
+        "TC-143": "RCP"
+      },
+      "segments": [
+        {
+          "id": "RCP-a",
+          "name": "Pixel 8a (Free): paywall, credits, Edit Agent, collage, video fails",
+          "cases": [
+            "TC-020",
+            "TC-072",
+            "TC-077",
+            "TC-078",
+            "TC-102",
+            "TC-103",
+            "TC-111",
+            "TC-130",
+            "TC-131",
+            "TC-135",
+            "TC-141",
+            "TC-143"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+ "tr": "TR261216-0065",
+ "build": "202612161943",
+ "lede": "Run R1 on the Galaxy S23 (20.20.0, versionCode 90202000): 25 Pass, 16 Fail, 3 Blocked, 8 Inconclusive. The main defect is the way back: ✕ and system Back in a room opened from the Agent go to the Edit Room, against PM's #30b8d970b911 answer. Eight room rows stay Inconclusive because the AI rarely offers room chips (Q-9, ISS-AFR-15).",
+ "why": {
+  "ISS-AFR-01": "R-052 / R-019 and PM answer #30b8d970b911: ✕ and Back return to the chat. They open the Edit Room.",
+  "ISS-AFR-02": "R-019 (Q-4 answer): with a change, ask to discard first. No dialog, change dropped.",
+  "ISS-AFR-03": "Flow arrow 3422:627 draws ‹ back to the chat; the room has none. PM to confirm ✕ is the way back.",
+  "ISS-AFR-04": "R-003 / R-005 / R-011: fixed section titles. AI-written titles, Chinese in English UI; Q-13 named.",
+  "ISS-AFR-05": "D2-12: chips differ only by section title. A room chip sat inside the GAI section (O-13).",
+  "ISS-AFR-06": "Chips and titles in Chinese (Traditional / Simplified) in the English UI (O-7).",
+  "ISS-AFR-07": "R-024 (D1-05): every Edit Room tab starts with Agent. Quick Actions does not.",
+  "ISS-AFR-08": "R-025 (Q-6 answer 不會): the edited image is not added. It lands in the composer.",
+  "ISS-AFR-09": "R-025 (D1-05): Agent returns to the original chat. A new chat opened after another room (O-15).",
+  "ISS-AFR-10": "R-016 (flow ②): a chip opens its room. From the Edit Room entry it shows the Edit tab.",
+  "ISS-AFR-11": "Q-14 open: Edit Room discard goes to the chat; table assumed the Launcher. PM decides.",
+  "ISS-AFR-12": "R-045 / Q-7: tracking to watch conversion; no events named and none sent. PM names them.",
+  "ISS-AFR-14": "Refund rule: a failed request costs nothing. 7 charged twice, no refund; the failure itself is PHA262026-0422 (re-check of the ledger not possible now).",
+  "ISS-AFR-15": "Q-9: room chips on about 1 result in 5; 8 rooms never offered. PM to say how QA forces them.",
+  "ISS-AFR-16": "O-8: a newly attached photo was ignored; the previous result was edited.",
+  "ISS-AFR-17": "O-16: turn complete in the log, chat stuck on Thinking... for 10+ min."
+ }
+}

@@ -1,0 +1,79 @@
+{
+  "draft": "20261221-143625",
+  "current": [
+    "R1"
+  ],
+  "needs": {},
+  "unavailable": {},
+  "notes": {
+    "phone": "R1 runs on the Google Pixel 8a (adb 42201JEKB02229, Android 16, 1080x2400), build 20.20.0 (90202000) already on the phone (user, 2026-12-22, REQ-003). The Samsung S23 (RFCW2198L7B) may be attached and in use by another run: never drive it.",
+    "premium": "Premium (VIP) by the Settings › About backdoor 「Set to subscriber」 ON (KP-131), turned on 2026-12-22 15:03 during preparation; the phone was Free before: turn it OFF at the end of the run.",
+    "failed_task": "No failed task (F-2, F-2v, F-3) exists on the account and none could be made without content-moderation input (prep 2026-12-22: no-face photo blocked client-side, black photo generated a face in AI Glow Up, tiny / extreme-aspect images blocked by the picker, Wi-Fi cut 0.3–4.8 s after Generate gives Network Error and no task, cut at 6 s the task completes). User (2026-12-22): run anyway. Judge every step that does not need a failed task; a row is Fail when such a step fails, Blocked test-data (「no failed task on the account」) when every checkable step passed but a line needs F-2, Pass only when no line needs F-2.",
+    "processing": "Processing tasks (F-1, F-1v) are made by the run: start an AI Headshot (8 credits, about 40-60 s) or another photo generation right before the row that needs one; Image to Video (Kling 3.0, 30 credits, several minutes) for the processing video task. Credits: whatever a row needs (762 at the start).",
+    "ui": "Seen in preparation: Recent shows a 「Failed」 toggle switch at the left under Photo / Video, not a 「Show Failed Tasks」 check box at the right; a feature tab with works (AI Headshot) showed no Photo / Video / Failed row. Judge each against the row (Q-1 assumption), record what shows."
+  },
+  "phases": [
+    {
+      "id": "R1",
+      "name": "Round 1: full run of v1 on the Pixel 8a (first run of the table)",
+      "round": true,
+      "note": "Build 20.20.0 (90202000). Premium. No failed task on the account (notes.failed_task).",
+      "origin": {
+        "TC-001": "R1",
+        "TC-002": "R1",
+        "TC-003": "R1",
+        "TC-004": "R1",
+        "TC-005": "R1",
+        "TC-006": "R1",
+        "TC-007": "R1",
+        "TC-008": "R1",
+        "TC-009": "R1",
+        "TC-010": "R1",
+        "TC-011": "R1",
+        "TC-012": "R1",
+        "TC-013": "R1",
+        "TC-014": "R1",
+        "TC-015": "R1",
+        "TC-016": "R1",
+        "TC-017": "R1",
+        "TC-018": "R1",
+        "TC-019": "R1",
+        "TC-020": "R1",
+        "TC-021": "R1",
+        "TC-022": "R1",
+        "TC-023": "R1"
+      },
+      "segments": [
+        {
+          "id": "R1-a",
+          "name": "Recent and feature tabs with processing tasks, Show Failed Tasks state, select mode; then the phase wrap-up",
+          "cases": [
+            "TC-001",
+            "TC-002",
+            "TC-003",
+            "TC-004",
+            "TC-005",
+            "TC-006",
+            "TC-007",
+            "TC-008",
+            "TC-009",
+            "TC-010",
+            "TC-011",
+            "TC-012",
+            "TC-013",
+            "TC-014",
+            "TC-015",
+            "TC-016",
+            "TC-017",
+            "TC-018",
+            "TC-019",
+            "TC-020",
+            "TC-021",
+            "TC-022",
+            "TC-023"
+          ]
+        }
+      ]
+    }
+  ]
+}

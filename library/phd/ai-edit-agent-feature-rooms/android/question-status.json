@@ -1,0 +1,32 @@
+{
+  "Q-7": {
+    "state": "filed",
+    "by": "R1 (2026-12-22-r1-s23, 20.20.0)",
+    "at": "2026-12-22",
+    "note": "No event names the chip tap or the room trip and the Edit Room events carry no Agent source (TC-043). Filed to PM with a proposal: ISS-AFR-12 (ebugs/2026-12-22-r1, not yet filed on eCL)."
+  },
+  "Q-9": {
+    "state": "filed",
+    "by": "R1 (2026-12-22-r1-s23, 20.20.0)",
+    "at": "2026-12-22",
+    "note": "No debug switch or fixed prompt forces a state or a room; room chips came on about 1 result in 5 and Denoise, Enhance, Body Tuner, Cutout, Background, Text, Sticker and Mosaic were never offered in 3 requests each, over the run and one rerun (user's choice). TC-028, TC-029, TC-033 – TC-038 stay Inconclusive. Filed to PM: ISS-AFR-15."
+  },
+  "Q-12": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-s23, 20.20.0)",
+    "at": "2026-12-22",
+    "note": "After the room's ✓ the Edit Room opens on the room's own tab: Beautify on 「Portrait」 (TC-008, TC-039, TC-041), Filter on 「Enhance」 (TC-045). TC-008's note can name it at the next draft (KF-005)."
+  },
+  "Q-13": {
+    "state": "filed",
+    "by": "R1 (2026-12-22-r1-s23, 20.20.0)",
+    "at": "2026-12-22",
+    "note": "The two section titles are not app strings on 20.20.0: the AI writes them per reply, in English or Chinese whatever the UI language (TC-001, TC-003, TC-018, TC-019; O-4). Filed in ISS-AFR-04, whose Note names Q-13: the fix needs the spec's two strings in every UI language."
+  },
+  "Q-14": {
+    "state": "filed",
+    "by": "R1 (2026-12-22-r1-s23, 20.20.0)",
+    "at": "2026-12-22",
+    "note": "Edit Room's 「Discard」 after Agent › room › ✓ returns to the original chat, not the Launcher (TC-050). Filed to PM with the proposal 「the Launcher, as the chat's ‹」: ISS-AFR-11."
+  }
+}

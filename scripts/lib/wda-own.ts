@@ -8,6 +8,7 @@
 // one on the phone, never uninstalls, never signs), forwards a local port to it over USB (scripts/wda-forward.ts), and
 // hands Appium only `appium:webDriverAgentUrl`: Appium then never builds, signs, installs or uninstalls WDA, and a
 // failed launch leaves the phone as it was.
+import './hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { spawn, execFileSync } from 'node:child_process';
 import { closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';

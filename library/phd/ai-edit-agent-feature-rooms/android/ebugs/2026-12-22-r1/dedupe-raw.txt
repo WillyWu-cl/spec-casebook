@@ -1,0 +1,104 @@
+
+9 of 17 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[AI-Edit-Agent-Feature-Rooms-01] PHD-A 20.20.0 - [AIAgent] AI_Edit_Agent: Room opened from a suggestion chip: ✕ and Back go to the Edit Room, not back to the chat
+      feature='AI_Edit_Agent'  terms=['AI_Edit_Agent']  searched 21 candidate(s)
+    ! 29%  OPEN      PHA262026P0264  PHD-A 20.20.0 - [AIAgent] AI Edit Agent: Tracking: edit room entry reports from AIPhoto,
+              shares phrase "edit room"
+
+[AI-Edit-Agent-Feature-Rooms-02] PHD-A 20.20.0 - [AIAgent] AI_Edit_Agent: Room opened from a suggestion chip: ✕ and Back drop a change without the discard dialog
+      feature='AI_Edit_Agent'  terms=['AI_Edit_Agent']  searched 21 candidate(s)
+      no likely duplicate
+
+[AI-Edit-Agent-Feature-Rooms-03] PHD-A 20.20.0 - [AIAgent][UX] AI_Edit_Agent: Room opened from a suggestion chip has no 「‹」 although the flow draws ‹ back to the chat
+      feature='AI_Edit_Agent'  terms=['AI_Edit_Agent']  searched 21 candidate(s)
+      no likely duplicate
+
+[AI-Edit-Agent-Feature-Rooms-04] PHD-A 20.20.0 - [AIAgent][UX] AI_Edit_Agent: Suggestion section titles are AI-written, not the spec titles; Chinese in the English UI
+      feature='AI_Edit_Agent'  terms=['AI_Edit_Agent']  searched 21 candidate(s)
+      no likely duplicate
+
+[AI-Edit-Agent-Feature-Rooms-05] PHD-A 20.20.0 - [AIAgent][UX] AI_Edit_Agent: A room chip shows inside the GAI section with no 「Continue editing in other rooms」 title
+      feature='AI_Edit_Agent'  terms=['AI_Edit_Agent']  searched 21 candidate(s)
+      no likely duplicate
+
+[AI-Edit-Agent-Feature-Rooms-06] PHD-A 20.20.0 - [AIAgent][UX] AI_Edit_Agent: Suggestion chips come in Chinese (Traditional or Simplified) in the English UI
+      feature='AI_Edit_Agent'  terms=['AI_Edit_Agent']  searched 21 candidate(s)
+      no likely duplicate
+
+[AI-Edit-Agent-Feature-Rooms-07] PHD-A 20.20.0 - [AIAgent] AI_Edit_Agent: Edit Room 「Quick Actions」 tab has no 「AI Edit Agent」 first button
+      feature='AI_Edit_Agent'  terms=['AI_Edit_Agent']  searched 21 candidate(s)
+    ! 25%  OPEN      PHA262026P0264  PHD-A 20.20.0 - [AIAgent] AI Edit Agent: Tracking: edit room entry reports from AIPhoto,
+              shares phrase "edit room"
+    ! 25%  OPEN      PHA262026P0108  PHD-A 20.19.0 - AI_Edit_Agent: The text in the first [Suggestion] button is still "Impor
+              shares phrase "first button"
+      50%  closed    PHA262026P0045  PHD-A 20.18.0 - [UX]AI_edit_agent: UI always focus on photo tab of AI edit agent categor
+              why Close: no reason recognised  (1 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-25 WILLY_WU: Verified OK with 202611241937 build. After a video result, the Artwork button now opens the Video tab of the AI Edit Agent category (Photo tab after an image result). Risk test: n…
+      38%  OPEN      PHA262026P0217  PHD-A 20.20.0 - [AIFound][Foldable][Tier3][Inner-Landscape] Editor: Returning from AI Ed
+
+[AI-Edit-Agent-Feature-Rooms-08] PHD-A 20.20.0 - [AIAgent] AI_Edit_Agent: Returning from the Edit Room puts the edited image into the chat input as an attachment
+      feature='AI_Edit_Agent'  terms=['AI_Edit_Agent']  searched 21 candidate(s)
+    ! 20%  OPEN      PHA262026P0264  PHD-A 20.20.0 - [AIAgent] AI Edit Agent: Tracking: edit room entry reports from AIPhoto,
+              shares phrase "edit room"
+
+[AI-Edit-Agent-Feature-Rooms-09] PHD-A 20.20.0 - [AIAgent] AI_Edit_Agent: Edit Room 「AI Edit Agent」 opens a new chat after another room was opened there
+      feature='AI_Edit_Agent'  terms=['AI_Edit_Agent']  searched 21 candidate(s)
+    ! 25%  OPEN      PHA262026P0264  PHD-A 20.20.0 - [AIAgent] AI Edit Agent: Tracking: edit room entry reports from AIPhoto,
+              shares phrase "edit room"
+      38%  closed    PHA262026-0343  PHD-A 20.15.0 - AI_Edit_Agent: The response of AI Agent is filling the whole chat room
+              why Close: old ASP ticket, no comment API — `bug PHA262026-0343 --log`
+
+[AI-Edit-Agent-Feature-Rooms-10] PHD-A 20.20.0 - [AIAgent] AI_Edit_Agent: Agent opened from the Edit Room: a room chip shows the 「Edit」 tab, not its room
+      feature='AI_Edit_Agent'  terms=['AI_Edit_Agent']  searched 21 candidate(s)
+    ! 29%  OPEN      PHA262026P0264  PHD-A 20.20.0 - [AIAgent] AI Edit Agent: Tracking: edit room entry reports from AIPhoto,
+              shares phrase "edit room"
+      43%  OPEN      PHA262026P0217  PHD-A 20.20.0 - [AIFound][Foldable][Tier3][Inner-Landscape] Editor: Returning from AI Ed
+      43%  closed    PHA262026P0045  PHD-A 20.18.0 - [UX]AI_edit_agent: UI always focus on photo tab of AI edit agent categor
+              why Close: no reason recognised  (1 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-25 WILLY_WU: Verified OK with 202611241937 build. After a video result, the Artwork button now opens the Video tab of the AI Edit Agent category (Photo tab after an image result). Risk test: n…
+
+[AI-Edit-Agent-Feature-Rooms-11] PHD-A 20.20.0 - [AIAgent][UX] AI_Edit_Agent: Discard in the Edit Room after an Agent room returns to the chat, not the Launcher
+      feature='AI_Edit_Agent'  terms=['AI_Edit_Agent']  searched 21 candidate(s)
+    ! 29%  OPEN      PHA262026P0264  PHD-A 20.20.0 - [AIAgent] AI Edit Agent: Tracking: edit room entry reports from AIPhoto,
+              shares phrase "edit room"
+      43%  closed    PHA262026-0343  PHD-A 20.15.0 - AI_Edit_Agent: The response of AI Agent is filling the whole chat room
+              why Close: old ASP ticket, no comment API — `bug PHA262026-0343 --log`
+
+[AI-Edit-Agent-Feature-Rooms-12] PHD-A 20.20.0 - [AIAgent] AI_Edit_Agent: Tracking: no event for a room chip tap or the room trip; Edit Room events carry no Agent source
+      feature='AI_Edit_Agent'  terms=['AI_Edit_Agent']  searched 21 candidate(s)
+    ! 27%  OPEN      PHA262026P0264  PHD-A 20.20.0 - [AIAgent] AI Edit Agent: Tracking: edit room entry reports from AIPhoto,
+              shares phrase "edit room"
+
+[AI-Edit-Agent-Feature-Rooms-13] PHD-A 20.20.0 - [AIAgent] AI_Edit_Agent: Leaving the app while 「Thinking...」 fails the request with 「Network Error」 and no result
+      feature='AI_Edit_Agent'  terms=['AI_Edit_Agent']  searched 21 candidate(s)
+    ! 56%  OPEN      PHA262026-0422  PHD-A 20.17.0 - AI_Edit_Agent: The "network error" dialog pops up after sending the APP 
+              shares label "network error"
+
+[AI-Edit-Agent-Feature-Rooms-14] PHD-A 20.20.0 - [AIAgent] AI_Edit_Agent: Credits charged for a request that failed with 「Network Error」 are not refunded
+      feature='AI_Edit_Agent'  terms=['AI_Edit_Agent']  searched 21 candidate(s)
+    ! 29%  OPEN      PHA262026-0422  PHD-A 20.17.0 - AI_Edit_Agent: The "network error" dialog pops up after sending the APP 
+              shares label "network error"
+
+[AI-Edit-Agent-Feature-Rooms-15] PHD-A 20.20.0 - [AIAgent] AI_Edit_Agent: Room suggestions are rare; 8 of the 14 rooms are never offered
+      feature='AI_Edit_Agent'  terms=['AI_Edit_Agent']  searched 21 candidate(s)
+      no likely duplicate
+
+[AI-Edit-Agent-Feature-Rooms-16] PHD-A 20.20.0 - [AIAgent] AI_Edit_Agent: A new photo attached in an ongoing chat is ignored; the Agent edits the previous result
+      feature='AI_Edit_Agent'  terms=['AI_Edit_Agent']  searched 21 candidate(s)
+      no likely duplicate
+
+[AI-Edit-Agent-Feature-Rooms-17] PHD-A 20.20.0 - [AIAgent] AI_Edit_Agent: Chat stays on 「Thinking...」 for 10+ minutes after the reply arrived
+      feature='AI_Edit_Agent'  terms=['AI_Edit_Agent']  searched 21 candidate(s)
+      no likely duplicate
+
+== Open in the pool on 20.20.0: 7 ticket(s) of 21 searched. Judge every entry against each one; the ranking above misses rewordings.
+      PHA262026P0211  NeedCodeRevi RD   202612040909  PHD-A 20.20.0 - [AIFound][Foldable][Tier2][Inner-Landscape][UI] AI Edit Agent: The new-feature pop-up is cut off and 「Try Now!」 is 15dp high
+      PHA262026P0212  Assigned     RD   202612040909  PHD-A 20.20.0 - [AIFound][Foldable][Tier2][Inner-Landscape] AI Edit Agent: Enter on a hardware keyboard adds a line instead of sending
+      PHA262026P0217  Assigned     RD   202612040909  PHD-A 20.20.0 - [AIFound][Foldable][Tier3][Inner-Landscape] Editor: Returning from AI Edit Agent resets the tool tab to Edit
+      PHA262026P0264  NewCreated   RD   202612161943  PHD-A 20.20.0 - [AIAgent] AI Edit Agent: Tracking: edit room entry reports from AIPhoto, not EditRoom, after My AI Artwork › Edit
+      PHA262026P0265  NewCreated   RD   202612161943  PHD-A 20.20.0 - [AIAgent] AI Edit Agent: Tracking: AIEditAgent_Request_Sent image_tag_used "false" for a message with @image1
+      PHA262026P0266  NewCreated   RD   202612161943  PHD-A 20.20.0 - [AIAgent] AI Edit Agent: Tracking: welcome suggestion sends its hidden prompt as request_text, not its title
+      PHA262026P0267  NewCreated   RD   202612161943  PHD-A 20.20.0 - [AIAgent] AI Edit Agent: Tracking: 「Upgrade to Premium」 on Free Chat Limit dialog sends no AIEditAgent_Dialog_Click

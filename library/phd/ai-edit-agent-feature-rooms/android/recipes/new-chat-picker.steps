@@ -1,0 +1,11 @@
+# Starts in an AI Edit Agent chat opened from the Launcher shortcut (or on the Launcher Home).
+# Leaves it with system Back, closes the Edit Room's "continue editing?" dialog if it shows, opens a new
+# chat from the Launcher 「AI Edit Agent」 shortcut and opens the photo picker. Ends in the picker.
+?back
+?tapif Cancel
+lbl AI Edit Agent
+?tapif close_btn
+waitfor "Tell AI Edit Agent your requirements" --timeout 15
+id expand_upload_btn
+waitfor "Next|Stock" --timeout 10
+?tapif Allow

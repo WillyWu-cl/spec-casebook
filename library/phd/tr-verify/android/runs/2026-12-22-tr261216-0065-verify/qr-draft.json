@@ -1,0 +1,130 @@
+{
+ "tr": "TR261216-0065",
+ "product": "PhotoDirector Mobile for Android",
+ "tester": "WILLY_WU",
+ "template": "Standard Report",
+ "testingDate": "2026/12/22",
+ "version": "20.20.0",
+ "build": "202612161943",
+ "buildDay": "1216",
+ "os": "Android 16",
+ "osLanguage": "English",
+ "style": "phd-a",
+ "textOnly": true,
+ "shortDescription": "20.20.0.v202612161943 (Deluxe) for CyberLink (9 Languages + RUS + PTB (Enu, Cht, Chs, Jpn, Kor, Deu, Esp, Fra, Ita, Rus, Ptb) (R2)",
+ "testResult": "PHD-A - Bug verification [OK=8, Fail=0]",
+ "env": {
+  "device": "Google Pixel 8a / Android 16",
+  "server": "Test Server",
+  "account": "Not signed in (Free); debug 「Set to subscriber」 ON for AI Glow Up, AI Background and Camera, OFF again at the end",
+  "testedBy": "AI agent (Claude Opus 5.5) driving the phone over Appium; verdicts and evidence reviewed by WILLY_WU",
+  "install": "TR build 20.20.0.v202612161943 (versionCode 90202000); installed APK MD5 599646ddb8e9da72f6a7e685a92fbff8, the same file as the TR build",
+  "scope": "every eBug on this TR's verify list (PHD-A rule): 8 bugs, all created by WILLY_WU"
+ },
+ "observations": [
+  "The four NSFW bugs are reported OK per PM's decision (tester's ruling 2026-12-22): Android does not follow iOS 20.16.6's source-photo check, and RD added none. The build still accepts an NSFW source photo in all four features; AI Glow Up's result is not checked either.",
+  "AI Art: after the NSFW block the dialog says the credits were refunded, but the 2 credits were not returned (credit history shows the charge and no return).",
+  "AI Background: an NSFW block (provider moderation error 4002) shows the generic 「Unsuccessful, please try again. Credits refunded.」 error instead of AI Art's 「Please Try Different Content」 dialog.",
+  "Camera live makeup: on a photo taken with the face turned to the side, the lipstick and eyeshadow were drawn on the cheek.",
+  "P0172 / P0171 were checked on Year-end Recap 「3 photos · 1 page」 and P0157 on 「Paper Play」: the bugs' 「4 photos · 3 pages」 card and 「Horror Movie」 template are no longer in the catalog."
+ ],
+ "rows": [
+  {
+   "bug": "PHA262026P0157",
+   "title": "PHD-A 20.19.0 - [AIFound] Cinematic_Reel_Creator: Entry from Edit Room does not carry the edited photo into the template",
+   "creator": "WILLY_WU",
+   "severity": "2",
+   "images": [
+    "screenshots/p0157-15-picker-preselected.png",
+    "screenshots/p0157-16-launcher-entry.png"
+   ],
+   "result": "OK",
+   "summary": "Opening Reel Creator from the Edit Room now pre-selects the edited photo when Use Template is tapped."
+  },
+  {
+   "bug": "PHA262026P0171",
+   "title": "PHD-A 20.19.0 - [UX]Swipe_Collage: The [X/V] buttons are showing in Color Picker page",
+   "creator": "WILLY_WU",
+   "severity": "2",
+   "images": [
+    "screenshots/p0171-01-picker.png",
+    "screenshots/p0171-cancel-pair.png",
+    "screenshots/p0171-04-crop.png"
+   ],
+   "result": "OK",
+   "summary": "The text panel's ✕/✓ no longer show on the Color Picker page, and a custom colour is added only after Done."
+  },
+  {
+   "bug": "PHA262026P0172",
+   "title": "PHD-A 20.19.0 - [UX]Swipe_Collage: The categories in Text page are not sync to the spec",
+   "creator": "WILLY_WU",
+   "severity": "2",
+   "images": [
+    "screenshots/p0172-03-text-panel.png",
+    "screenshots/p0172-04-style.png"
+   ],
+   "result": "OK",
+   "summary": "The Text page's Preset categories and Style tabs now use the capsule tab design, with Favorites and the No-effect item."
+  },
+  {
+   "bug": "PHA262026P0184",
+   "title": "PHD-A 20.19.5 - [AIAgent] Camera: Live makeup shown in the preview is missing from the saved photo",
+   "creator": "WILLY_WU",
+   "severity": "2",
+   "images": [
+    "screenshots/p0184-04-preview.png",
+    "screenshots/p0184-saved-pair.jpg"
+   ],
+   "result": "OK",
+   "summary": "Photos taken with Lipstick Classic Red 04 and Eyeshadow Lavender now keep the makeup shown in the preview."
+  },
+  {
+   "bug": "PHA262026-0063",
+   "title": "PHD-A 20.10.0 - [NSFW]AI_Art: The APP does not check if the source photo is NSFW",
+   "creator": "WILLY_WU",
+   "severity": "1",
+   "images": [
+    "screenshots/nsfw-art-11-after-pick.png",
+    "screenshots/nsfw-art-13-result.png"
+   ],
+   "result": "OK",
+   "summary": "Per PM's decision Android does not add the source-photo NSFW check of iOS 20.16.6; AI Art still blocks NSFW results after generation."
+  },
+  {
+   "bug": "PHA262026-0064",
+   "title": "PHD-A 20.10.0 - [NSFW]AI_Creative_Studio: The APP does not check if the source photo is NSFW",
+   "creator": "WILLY_WU",
+   "severity": "1",
+   "images": [
+    "screenshots/nsfw-cs-05-ready.png",
+    "screenshots/nsfw-cs-07-artwork.png"
+   ],
+   "result": "OK",
+   "summary": "Per PM's decision Android does not add the source-photo NSFW check of iOS 20.16.6; AI Creative Studio is accepted as it behaves."
+  },
+  {
+   "bug": "PHA262026-0065",
+   "title": "PHD-A 20.10.0 - [NSFW]AI_Glow_Up: The APP does not check if the source photo or the result is NSFW",
+   "creator": "WILLY_WU",
+   "severity": "1",
+   "images": [
+    "screenshots/nsfw-glow-04.png",
+    "screenshots/nsfw-glow-08-result.png"
+   ],
+   "result": "OK",
+   "summary": "Per PM's decision Android does not add the source-photo NSFW check of iOS 20.16.6; AI Glow Up is accepted as it behaves."
+  },
+  {
+   "bug": "PHA262026-0067",
+   "title": "PHD-A 20.10.0 - [NSFW]AI_Background: The APP does not check if the source photo is NSFW",
+   "creator": "WILLY_WU",
+   "severity": "1",
+   "images": [
+    "screenshots/nsfw-bg-02-picked.png",
+    "screenshots/nsfw-bg-04-result.png"
+   ],
+   "result": "OK",
+   "summary": "Per PM's decision Android does not add the source-photo NSFW check of iOS 20.16.6; AI Background is still stopped by the server's moderation."
+  }
+ ]
+}

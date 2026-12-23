@@ -1,0 +1,172 @@
+﻿﻿編號,區塊,前置條件,操作步驟,預期結果,優先度,規格對應,備註,變更,變更原因
+TC-001,進入與預設狀態,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 從沒把任何濾鏡加入 Favorites（已清除 App 資料或全新安裝；若已有最愛，重設是本案的一部分）",開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」）,"Filter 面板展開
+分類上方有一列「Preview: use your image in thumbnails」，開關為關閉，右側有 ⌄
+分類依序為「Favorites」、「Trending」、「Pure」、「Basic」…
+縮圖列第一個是「Custom Filter」，後面接各個濾鏡
+每個濾鏡縮圖都是預設的示意圖，不是照片 P-1
+提示泡泡「Long-press any style to add it to Favorites」指向第一個濾鏡，並有關閉按鈕
+不會出現顏色配對（color match）的提示泡泡",P1,"R-001, R-002, R-003, R-004, R-012, R-020, R-021, R-030",PM-only：還沒讀到 Design 畫面（Design 檔無法開啟，Q-1）,新增,新表格（REQ-001）
+TC-002,進入與預設狀態,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 已清除 App 資料，所有濾鏡都還沒下載","1. 開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」）
+2. 等 10 秒，不點任何濾鏡
+3. 點一個還沒下載的濾鏡","步驟 1–2：不會有濾鏡自己開始下載（縮圖維持未下載的樣子，和改版前的房間一樣）
+步驟 3：只下載點到的那個濾鏡，下載完套用到照片 P-1",P2,R-005,,新增,新表格（REQ-001）
+TC-003,進入與預設狀態,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 已開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」），維持剛進入時的狀態",看開關那一列,"「Preview: use your image in thumbnails」完整顯示在同一行
+文字沒有和開關或 ⌄ 重疊",P3,R-009,Q-7：設計師訂的字數上限沒有給,新增,新表格（REQ-001）
+TC-004,縮圖使用自己的照片,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 已開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」），維持剛進入時的狀態",點「Preview: use your image in thumbnails」開關,"開關打開
+濾鏡自動載入，不用點任何一個
+每個濾鏡縮圖都變成套用該濾鏡的照片 P-1
+上方的照片 P-1 維持原樣，也沒有選取任何濾鏡",P1,"R-006, R-007",,新增,新表格（REQ-001）
+TC-005,縮圖使用自己的照片,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 已開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」），維持剛進入時的狀態
+4. 已打開「Preview: use your image in thumbnails」開關","1. 把縮圖列滑到底
+2. 點「Trending」
+3. 點「Pure」
+4. 點「Basic」","步驟 1–4：每個分類的每個濾鏡縮圖都是套用該濾鏡的照片 P-1
+步驟 1–4：開關一直維持打開",P1,R-006,,新增,新表格（REQ-001）
+TC-006,縮圖使用自己的照片,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 已開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」），維持剛進入時的狀態
+4. 已打開「Preview: use your image in thumbnails」開關
+5. 已點選濾鏡「Vlogger 05」（或第一個濾鏡）",再點一次開關把它關掉,"開關關閉
+縮圖變回預設的示意圖
+選取的濾鏡仍保持選取，照片 P-1 也維持套用",P2,R-008,,新增,新表格（REQ-001）
+TC-007,縮圖使用自己的照片,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 已開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」），維持剛進入時的狀態
+4. 已打開「Preview: use your image in thumbnails」開關",點濾鏡「Vlogger 05」（或第一個濾鏡）,"照片 P-1 套用該濾鏡
+該縮圖出現選取框
+開關列和分類之間出現強度滑桿與數值",P1,R-013,Q-6：mockup 畫的數值是「70」,新增,新表格（REQ-001）
+TC-008,縮圖使用自己的照片,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 已開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」），維持剛進入時的狀態
+4. 已打開「Preview: use your image in thumbnails」開關
+5. 已選取「Vlogger 05」，強度調到約 40",點 ✓,"Filter 房間關閉，回到 Edit Room
+照片 P-1 保留「Vlogger 05」與調好的強度，和開關關閉時一樣
+照片上沒有殘留任何縮圖預覽的效果",P1,R-014,,新增,新表格（REQ-001）
+TC-009,縮圖使用自己的照片,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 已開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」），維持剛進入時的狀態
+4. 已打開「Preview: use your image in thumbnails」開關","1. 點 ✕
+2. 再開一次 Filter 房間","步驟 2：開關是關閉的
+步驟 2：面板是展開的
+步驟 2：縮圖是預設的示意圖",P1,"R-003, R-012",,新增,新表格（REQ-001）
+TC-010,縮圖使用自己的照片,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 已清除 App 資料，所有濾鏡都還沒下載
+4. Wi-Fi 和行動網路都關閉
+5. 已開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」）","1. 打開開關
+2. 等 10 秒
+3. 打開 Wi-Fi","步驟 1：App 不會卡住或關閉
+步驟 2：記錄每個縮圖顯示什麼（照片 P-1、示意圖、錯誤或轉圈）
+步驟 2：不會超過 10 秒一直轉圈卻沒有任何訊息
+步驟 3：不用離開房間，縮圖就會補上照片 P-1",P2,R-006,Q-8：spec 沒說離線時開關怎麼運作；出現任何訊息或卡住都記為 Fail（question）,新增,新表格（REQ-001）
+TC-011,縮圖使用自己的照片,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 免費用戶（Settings › About 的 debug「Set to subscriber」關閉，KP-131）
+4. 已開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」）","1. 打開開關
+2. 滑到付費濾鏡","免費用戶的開關和付費用戶一樣可以用
+付費濾鏡的縮圖也顯示照片 P-1，並保留付費標記",P3,R-006,方案變化：spec 沒有針對開關給方案規則,新增,新表格（REQ-001）
+TC-012,縮圖使用自己的照片,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 已開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」），維持剛進入時的狀態
+4. 已打開「Preview: use your image in thumbnails」開關","1. 把 App 切到背景
+2. 回到 App","Filter 房間仍開著
+開關仍是打開，縮圖仍是照片 P-1",P3,R-003,Q-11：假設只有離開房間才算重新進入,新增,新表格（REQ-001）
+TC-013,收合面板,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 已開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」），維持剛進入時的狀態",點開關列上的 ⌄,"面板收合：開關列隱藏
+右側出現 ^ 按鈕，位在分類上方（已選濾鏡時在滑桿上方）
+分類、縮圖列和 ✕ / ✓ 都還在
+照片區域變大",P1,R-010,,新增,新表格（REQ-001）
+TC-014,收合面板,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 已開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」），維持剛進入時的狀態
+4. 已打開「Preview: use your image in thumbnails」開關
+5. 已選取「Vlogger 05」
+6. 已用 ⌄ 收合面板","1. 看面板
+2. 點「Trending」","步驟 1：強度滑桿還在，右側有 ^
+步驟 1–2：縮圖仍是照片 P-1",P2,"R-006, R-010",,新增,新表格（REQ-001）
+TC-015,收合面板,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 已開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」），維持剛進入時的狀態
+4. 已打開「Preview: use your image in thumbnails」開關
+5. 已用 ⌄ 收合面板",點 ^,"面板展開：開關列回來，右側有 ⌄
+開關仍是打開",P2,R-011,,新增,新表格（REQ-001）
+TC-016,收合面板,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 已開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」），維持剛進入時的狀態
+4. 已用 ⌄ 收合面板","1. 點 ✕
+2. 再開一次 Filter 房間",步驟 2：面板是展開的，有開關列，開關為關閉,P2,R-012,,新增,新表格（REQ-001）
+TC-017,最愛提示泡泡,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 從沒把任何濾鏡加入 Favorites（已清除 App 資料或全新安裝；若已有最愛，重設是本案的一部分）
+4. 已開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」），維持剛進入時的狀態",點濾鏡「Vlogger 05」（或第一個濾鏡）,"照片 P-1 套用該濾鏡
+提示泡泡消失",P1,R-022,Q-3：把「apply filter」理解為點選濾鏡；也確認點之前泡泡仍在,新增,新表格（REQ-001）
+TC-018,最愛提示泡泡,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 從沒把任何濾鏡加入 Favorites（已清除 App 資料或全新安裝；若已有最愛，重設是本案的一部分）
+4. 已開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」），維持剛進入時的狀態
+5. 已點選濾鏡讓提示泡泡消失","1. 點 ✕
+2. 再開一次 Filter 房間",步驟 2：提示泡泡「Long-press any style to add it to Favorites」再次出現,P1,R-024,,新增,新表格（REQ-001）
+TC-019,最愛提示泡泡,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 從沒把任何濾鏡加入 Favorites（已清除 App 資料或全新安裝；若已有最愛，重設是本案的一部分）
+4. 已開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」），維持剛進入時的狀態","1. 點提示泡泡的關閉按鈕
+2. 點 ✕
+3. 再開一次 Filter 房間","步驟 1：泡泡消失，沒有套用任何濾鏡
+步驟 3：泡泡再次出現",P2,"R-024, R-026",Q-4：假設關閉按鈕只在這次進入時隱藏泡泡,新增,新表格（REQ-001）
+TC-020,最愛提示泡泡,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 從沒把任何濾鏡加入 Favorites（已清除 App 資料或全新安裝；若已有最愛，重設是本案的一部分）
+4. 已開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」），維持剛進入時的狀態",長按濾鏡「Vlogger 05」,"該濾鏡加入 Favorites（App 平常的回饋）
+「Favorites」下出現「Vlogger 05」
+提示泡泡消失",P1,R-025,Q-10：Batch Edit 的 Filter 房間長按會進入刪除模式；長按「Custom Filter」維持它原本的行為,新增,新表格（REQ-001）
+TC-021,最愛提示泡泡,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 至少有一個濾鏡已加入 Favorites（TC-020）","1. 開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」）
+2. 點 ✕
+3. 關閉 App 再重新開啟
+4. 再開一次 Filter 房間",步驟 1 和 4：都不會出現提示泡泡,P1,R-023,單向狀態：排在所有需要提示泡泡的案例之後（TC-001、TC-017 – TC-019、TC-023）,新增,新表格（REQ-001）
+TC-022,最愛提示泡泡,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 至少有一個濾鏡已加入 Favorites（TC-020）
+4. 已把所有最愛再移除",再開一次 Filter 房間,"不會出現提示泡泡
+「Favorites」仍是第一個分類",P3,"R-023, R-030",Q-5：假設加過第一個最愛後泡泡就不會再出現,新增,新表格（REQ-001）
+TC-023,Favorites 分類,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 從沒把任何濾鏡加入 Favorites（已清除 App 資料或全新安裝；若已有最愛，重設是本案的一部分）
+4. 已開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」），維持剛進入時的狀態",點「Favorites」,"即使沒有任何濾鏡，「Favorites」仍會顯示並被選取
+記錄空的 Favorites 縮圖列顯示什麼（只有「Custom Filter」、訊息或什麼都沒有）",P1,"R-030, R-031",Q-2：spec 沒畫空的 Favorites,新增,新表格（REQ-001）
+TC-024,Favorites 分類,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 至少有一個濾鏡已加入 Favorites（TC-020）
+4. 已開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」），維持剛進入時的狀態
+5. 已打開「Preview: use your image in thumbnails」開關",點「Favorites」,"「Favorites」是第一個分類，列出加入最愛的濾鏡
+縮圖是套用各濾鏡的照片 P-1",P2,"R-006, R-030",,新增,新表格（REQ-001）
+TC-025,離開房間,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 已開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」），維持剛進入時的狀態
+4. 已打開「Preview: use your image in thumbnails」開關
+5. 已選取「Vlogger 05」",點 ✕,"Filter 房間關閉，回到 Edit Room
+照片 P-1 沒有套用濾鏡",P2,R-014,,新增,新表格（REQ-001）
+TC-026,離開房間,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 已開啟 Filter 房間（Launcher「Edit」› 照片 P-1 › Edit Room ›「Filter」），維持剛進入時的狀態
+4. 已打開「Preview: use your image in thumbnails」開關
+5. 已選取「Vlogger 05」
+6. 已用 ⌄ 收合面板","1. 按系統返回鍵
+2. 再開一次 Filter 房間","步驟 1：Filter 房間像按 ✕ 一樣關閉（照片 P-1 沒有套用濾鏡）
+步驟 2：開關關閉，面板展開",P2,"R-003, R-012, R-014",Q-12：spec 沒畫系統返回鍵；假設和 ✕ 相同,新增,新表格（REQ-001）
+TC-027,其他入口,"1. Android 手機，已安裝受測版本的 PhotoDirector 並登入
+2. 相簿裡有照片 P-1（一張人像照）
+3. 已開啟有 3 張照片的 Batch Edit Room（Launcher「Edit」›「Batch」）",點「Filter」,"記錄這裡是否出現開關列、⌄、提示泡泡和常駐的「Favorites」
+出現的部分要和 Edit Room 的 Filter 房間行為一樣（TC-001、TC-004）",P3,"R-001, R-021, R-030",Q-9：spec 只說「the filter room」；任何差異都記為 Fail（question）,新增,新表格（REQ-001）

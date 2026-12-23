@@ -1,0 +1,132 @@
+﻿﻿編號,區塊,前置條件,操作步驟,預期結果,優先度,規格對應,備註,變更,變更原因
+TC-001,Recent 顯示各種狀態的任務,"1. Android 手機，PhotoDirector（受測版本）已登入
+2. My AI Artwork 內有至少兩個功能的已完成照片作品、一個處理中的任務（F-1）和一個失敗的照片任務（F-2）",開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角））,"頁面停在「Recent」
+「Photo」／「Video」那一列右側有勾選框「Show Failed Tasks」，且為勾選
+Recent 列出已完成作品、處理中的任務（F-1）和失敗的任務（F-2），由新到舊",P1,"R-001, R-002, R-010, R-011",Q-1：mockup 畫的是未勾選，需求文字寫進入時預設勾選,新增,新表格（REQ-001）
+TC-002,Recent 顯示各種狀態的任務,"1. Android 手機，PhotoDirector（受測版本）已登入
+2. My AI Artwork 內有至少兩個功能的已完成照片作品、一個處理中的任務（F-1）和一個失敗的照片任務（F-2）
+3. 已開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角）），停在「Recent」、選「Photo」，「Show Failed Tasks」為勾選（進入時的狀態）","1. 查看 Recent 中處理中的任務（F-1）
+2. 停在 Recent 直到任務完成","執行中時，任務以處理中狀態列在 Recent（和它在功能分頁上一樣）
+完成後，不用離開頁面，同一筆就變成 Recent 裡的已完成作品
+這個任務沒有重複出現",P1,"R-001, R-004",,新增,新表格（REQ-001）
+TC-003,Recent 顯示各種狀態的任務,"1. Android 手機，PhotoDirector（受測版本）已登入
+2. My AI Artwork 內有至少兩個功能的已完成照片作品、一個處理中的任務（F-1）和一個失敗的照片任務（F-2）
+3. 已開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角）），停在「Recent」、選「Photo」，「Show Failed Tasks」為勾選（進入時的狀態）",點「Show Failed Tasks」取消勾選,"勾選框變成未勾選
+失敗的任務（F-2）從 Recent 消失
+處理中的任務（F-1）和已完成作品仍然列出",P1,"R-003, R-012",,新增,新表格（REQ-001）
+TC-004,Recent 顯示各種狀態的任務,"1. Android 手機，PhotoDirector（受測版本）已登入
+2. My AI Artwork 內有至少兩個功能的已完成照片作品、一個處理中的任務（F-1）和一個失敗的照片任務（F-2）
+3. 已開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角）），停在「Recent」、選「Photo」
+4. 已點「Show Failed Tasks」取消勾選",再點一次「Show Failed Tasks」重新勾選,"勾選框變成勾選
+失敗的任務（F-2）重新出現在 Recent，依日期排在原本的位置",P2,R-012,,新增,新表格（REQ-001）
+TC-005,Recent 顯示各種狀態的任務,"1. Android 手機，PhotoDirector（受測版本）已登入
+2. My AI Artwork 內有至少兩個功能的已完成照片作品、一個處理中的任務（F-1）和一個失敗的照片任務（F-2）
+3. 已開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角）），停在「Recent」、選「Photo」，「Show Failed Tasks」為勾選（進入時的狀態）
+4. 有一個處理中的影片任務（Image to Video，F-1v）和一個失敗的影片任務（F-2v）","1. 點「Video」
+2. 點「Show Failed Tasks」取消勾選","步驟 1：處理中和失敗的影片任務都列在「Video」下
+步驟 1：照片任務不會出現在「Video」下
+步驟 2：失敗的影片任務消失
+步驟 2：處理中的影片任務仍然保留",P2,"R-001, R-002, R-003, R-012",Q-4：任務依產出類型歸在「Photo」或「Video」,新增,新表格（REQ-001）
+TC-006,每個分類都有勾選框,"1. Android 手機，PhotoDirector（受測版本）已登入
+2. My AI Artwork 內有至少兩個功能的已完成照片作品、一個處理中的任務（F-1）和一個失敗的照片任務（F-2）
+3. 已開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角）），停在「Recent」、選「Photo」，「Show Failed Tasks」為勾選（進入時的狀態）",點失敗任務（F-2）所屬功能的分頁,"該分頁也有「Show Failed Tasks」，為勾選，位置和 Recent 相同
+失敗的任務（F-2）有列在這個分頁",P1,"R-010, R-013, R-017",Q-5：功能分頁目前本來就會列出處理中和失敗的任務,新增,新表格（REQ-001）
+TC-007,每個分類都有勾選框,"1. Android 手機，PhotoDirector（受測版本）已登入
+2. My AI Artwork 內有至少兩個功能的已完成照片作品、一個處理中的任務（F-1）和一個失敗的照片任務（F-2）
+3. 已開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角）），停在「Recent」、選「Photo」，「Show Failed Tasks」為勾選（進入時的狀態）",滑動分頁列，逐一點每個分頁，包含最後一個,每個分頁都有「Show Failed Tasks」且為勾選，沒有作品的分頁也一樣,P2,R-010,,新增,新表格（REQ-001）
+TC-008,同一次瀏覽內共用狀態,"1. Android 手機，PhotoDirector（受測版本）已登入
+2. My AI Artwork 內有至少兩個功能的已完成照片作品、一個處理中的任務（F-1）和一個失敗的照片任務（F-2）
+3. 已開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角）），停在「Recent」、選「Photo」
+4. 已點「Show Failed Tasks」取消勾選","1. 點失敗任務（F-2）所屬功能的分頁
+2. 點「Recent」","步驟 1：功能分頁上的勾選框是未勾選，F-2 沒有列出
+步驟 2：回到 Recent 勾選框仍未勾選，F-2 仍然隱藏",P1,"R-013, R-017",,新增,新表格（REQ-001）
+TC-009,同一次瀏覽內共用狀態,"1. Android 手機，PhotoDirector（受測版本）已登入
+2. My AI Artwork 內有至少兩個功能的已完成照片作品、一個處理中的任務（F-1）和一個失敗的照片任務（F-2）
+3. 已開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角）），停在「Recent」、選「Photo」，「Show Failed Tasks」為勾選（進入時的狀態）","1. 點失敗任務（F-2）所屬功能的分頁
+2. 點「Show Failed Tasks」取消勾選
+3. 點「Recent」","步驟 2：F-2 從功能分頁消失
+步驟 2：處理中的任務仍然保留
+步驟 3：Recent 上的勾選框也是未勾選，F-2 在這裡同樣隱藏",P1,"R-012, R-013, R-017",,新增,新表格（REQ-001）
+TC-010,同一次瀏覽內共用狀態,"1. Android 手機，PhotoDirector（受測版本）已登入
+2. My AI Artwork 內有至少兩個功能的已完成照片作品、一個處理中的任務（F-1）和一個失敗的照片任務（F-2）
+3. 已開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角）），停在「Recent」、選「Photo」
+4. 已點「Show Failed Tasks」取消勾選","1. 點分頁列右側的 ☰
+2. 在「All categories」選 F-2 所屬的功能",開啟該功能分頁，「Show Failed Tasks」為未勾選，F-2 沒有列出,P2,R-013,變化：從 All categories 選單切換分頁,新增,新表格（REQ-001）
+TC-011,同一次瀏覽內共用狀態,"1. Android 手機，PhotoDirector（受測版本）已登入
+2. My AI Artwork 內有至少兩個功能的已完成照片作品、一個處理中的任務（F-1）和一個失敗的照片任務（F-2）
+3. 已開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角）），停在「Recent」、選「Photo」
+4. 已點「Show Failed Tasks」取消勾選","1. 點「Video」
+2. 點「Photo」","每次點完勾選框都維持未勾選
+失敗的任務一直保持隱藏",P2,R-013,,新增,新表格（REQ-001）
+TC-012,同一次瀏覽內共用狀態,"1. Android 手機，PhotoDirector（受測版本）已登入
+2. My AI Artwork 內有至少兩個功能的已完成照片作品、一個處理中的任務（F-1）和一個失敗的照片任務（F-2）
+3. 已開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角）），停在「Recent」、選「Photo」
+4. 已點「Show Failed Tasks」取消勾選","1. 在 Recent 開啟一個已完成作品
+2. 關閉檢視畫面回到 My AI Artwork",回到 My AI Artwork 時勾選框仍未勾選，F-2 仍隱藏（記錄實際畫面：Q-2）,P2,"R-013, R-014",Q-2：假設開啟作品檢視仍算同一次瀏覽,新增,新表格（REQ-001）
+TC-013,同一次瀏覽內共用狀態,"1. Android 手機，PhotoDirector（受測版本）已登入
+2. My AI Artwork 內有至少兩個功能的已完成照片作品、一個處理中的任務（F-1）和一個失敗的照片任務（F-2）
+3. 已開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角）），停在「Recent」、選「Photo」
+4. 已點「Show Failed Tasks」取消勾選","1. 將 PhotoDirector 切到背景（按 Home 鍵）
+2. 再次開啟 PhotoDirector",重新顯示 My AI Artwork，勾選框仍未勾選，F-2 仍隱藏（記錄實際畫面：Q-2）,P3,"R-013, R-014",Q-2：假設切到背景再回來仍算同一次瀏覽,新增,新表格（REQ-001）
+TC-014,每次重新進入都恢復勾選,"1. Android 手機，PhotoDirector（受測版本）已登入
+2. My AI Artwork 內有至少兩個功能的已完成照片作品、一個處理中的任務（F-1）和一個失敗的照片任務（F-2）
+3. 已開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角）），停在「Recent」、選「Photo」
+4. 已點「Show Failed Tasks」取消勾選","1. 點左上角 ‹ 離開 My AI Artwork
+2. 再次開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角））","勾選框恢復勾選
+失敗的任務（F-2）重新列在 Recent",P1,"R-011, R-014",,新增,新表格（REQ-001）
+TC-015,每次重新進入都恢復勾選,"1. Android 手機，PhotoDirector（受測版本）已登入
+2. My AI Artwork 內有至少兩個功能的已完成照片作品、一個處理中的任務（F-1）和一個失敗的照片任務（F-2）
+3. 已開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角）），停在「Recent」、選「Photo」
+4. 已點「Show Failed Tasks」取消勾選","1. 按系統返回鍵離開 My AI Artwork
+2. 再次開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角））",勾選框恢復勾選，F-2 列在 Recent,P2,"R-011, R-014",變化：用系統返回鍵離開,新增,新表格（REQ-001）
+TC-016,每次重新進入都恢復勾選,"1. Android 手機，PhotoDirector（受測版本）已登入
+2. My AI Artwork 內有至少兩個功能的已完成照片作品、一個處理中的任務（F-1）和一個失敗的照片任務（F-2）
+3. 已開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角）），停在「Recent」、選「Photo」
+4. 已點「Show Failed Tasks」取消勾選","1. 從多工畫面關閉 PhotoDirector
+2. 啟動 PhotoDirector 並開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角））",勾選框為勾選，F-2 列在 Recent,P2,R-011,,新增,新表格（REQ-001）
+TC-017,每次重新進入都恢復勾選,"1. Android 手機，PhotoDirector（受測版本）已登入
+2. My AI Artwork 內有至少兩個功能的已完成照片作品、一個處理中的任務（F-1）和一個失敗的照片任務（F-2）
+3. 已開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角）），停在「Recent」、選「Photo」
+4. 已點「Show Failed Tasks」取消勾選
+5. 有一個帶 History 按鈕的功能（會開啟 My AI Artwork 並停在它自己的分頁，KP-026），且它的分頁內有失敗的任務","1. 點左上角 ‹ 離開 My AI Artwork
+2. 開啟該功能並點它的 History 按鈕",My AI Artwork 開在該功能的分頁，勾選框為勾選，它的失敗任務有列出,P2,"R-011, R-014",變化：從功能的 History 按鈕進入,新增,新表格（REQ-001）
+TC-018,Recent 補足清單,"1. Android 手機，PhotoDirector（受測版本）已登入
+2. My AI Artwork 內有至少兩個功能的已完成照片作品、一個處理中的任務（F-1）和一個失敗的照片任務（F-2）
+3. Recent 的作品多於一個畫面，而且第一個畫面裡有失敗的任務（F-3）
+4. 已開啟 My AI Artwork，停在「Recent」、選「Photo」，勾選框為勾選
+5. 已記下第一個畫面的筆數","1. 點「Show Failed Tasks」取消勾選
+2. 將 Recent 捲到最底","步驟 1：失敗的任務消失，後面的作品往上補，第一個畫面和之前一樣滿（沒有空格、沒有空白縮圖）
+步驟 2：所有已完成作品和處理中的任務都看得到，依日期排列、每筆只出現一次，沒有失敗的任務，也不會一直轉圈載入",P1,R-015,Fixture F-3：需要多個失敗的任務；一頁從伺服器載入幾筆可問 RD,新增,新表格（REQ-001）
+TC-019,Recent 補足清單,"1. Android 手機，PhotoDirector（受測版本）已登入
+2. My AI Artwork 內有至少兩個功能的已完成照片作品、一個處理中的任務（F-1）和一個失敗的照片任務（F-2）
+3. 有一個功能的分頁裡只有失敗的任務（F-2）
+4. 已開啟 My AI Artwork 並停在該功能分頁，勾選框為勾選",點「Show Failed Tasks」取消勾選,"失敗的任務消失，分頁顯示空狀態「Nothing yet.」（記錄實際畫面：Q-6）
+勾選框仍然顯示，可以再勾回來",P2,R-012,Q-6：假設空狀態和一般空分頁相同（KP-028）,新增,新表格（REQ-001）
+TC-020,Select 模式,"1. Android 手機，PhotoDirector（受測版本）已登入
+2. My AI Artwork 內有至少兩個功能的已完成照片作品、一個處理中的任務（F-1）和一個失敗的照片任務（F-2）
+3. 已開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角）），停在「Recent」、選「Photo」，「Show Failed Tasks」為勾選（進入時的狀態）","1. 點「Select」
+2. 點「Show Failed Tasks」
+3. 點「Cancel」","步驟 1：勾選框變成停用（灰色），且維持勾選
+步驟 2：沒有任何變化：仍是勾選、F-2 仍列出、選取狀態不變
+步驟 3：勾選框恢復可用，可以取消勾選",P1,R-016,,新增,新表格（REQ-001）
+TC-021,Select 模式,"1. Android 手機，PhotoDirector（受測版本）已登入
+2. My AI Artwork 內有至少兩個功能的已完成照片作品、一個處理中的任務（F-1）和一個失敗的照片任務（F-2）
+3. 已開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角）），停在「Recent」、選「Photo」
+4. 已點「Show Failed Tasks」取消勾選","1. 點「Select」
+2. 點「Show Failed Tasks」
+3. 點「Cancel」","步驟 1：勾選框變成停用，且維持未勾選
+步驟 1：F-2 仍然隱藏
+步驟 2：沒有任何變化
+步驟 3：勾選框恢復可用，仍是未勾選",P2,R-016,,新增,新表格（REQ-001）
+TC-022,Select 模式,"1. Android 手機，PhotoDirector（受測版本）已登入
+2. My AI Artwork 內有至少兩個功能的已完成照片作品、一個處理中的任務（F-1）和一個失敗的照片任務（F-2）
+3. 已開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角）），停在「Recent」、選「Photo」，「Show Failed Tasks」為勾選（進入時的狀態）
+4. 已切到 F-2 所屬功能的分頁","1. 點「Select」
+2. 點「Show Failed Tasks」","功能分頁上的勾選框同樣停用
+點了沒有任何變化",P2,R-016,變化：功能分頁,新增,新表格（REQ-001）
+TC-023,Recent 與功能分頁規則一致,"1. Android 手機，PhotoDirector（受測版本）已登入
+2. My AI Artwork 內有至少兩個功能的已完成照片作品、一個處理中的任務（F-1）和一個失敗的照片任務（F-2）
+3. 已開啟 My AI Artwork（Launcher › AI Photos › My Artwork（右上角）），停在「Recent」、選「Photo」，「Show Failed Tasks」為勾選（進入時的狀態）","1. 在 Recent 點失敗的任務（F-2）
+2. 返回後在 Recent 點處理中的任務（F-1）
+3. 在它們各自的功能分頁上做一樣的操作","每個任務在 Recent 的樣子和反應都和在自己的功能分頁上相同（同樣的縮圖、狀態文字和可做的操作）
+記錄每次點擊開啟了什麼（Q-3）",P2,"R-002, R-017",Q-3：spec 沒有畫失敗或處理中任務的樣子,新增,新表格（REQ-001）

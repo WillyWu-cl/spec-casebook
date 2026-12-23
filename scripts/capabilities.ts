@@ -7,6 +7,7 @@
 //   node scripts/capabilities.ts --json        the same as JSON (for the skill)
 // What each capability needs from the person (files, decisions, sign-ins) is in .claude/skills/capabilities/SKILL.md;
 // this script only answers "is this computer ready".
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { STATE_HOME } from './lib/legacy-names.ts';
 import { hubAddress, hubFolder, hubSetting, hubSsh } from './lib/hub.ts';
 import { spawnSync } from 'node:child_process';
@@ -70,6 +71,7 @@ const CAPS: { id: string; name: string; need: string[]; optional?: string[] }[] 
   { id: 'figma-data', name: 'Full Design Figma data (figma, source)', need: ['node', 'figmaMcp'], optional: ['figmaToken'] },
   { id: 'mui', name: 'MUI (translation and truncation) phase', need: ['node', 'deps', 'adb', 'appium'], optional: ['ecl'] },
   { id: 'tracking', name: 'Event tracking (Mixpanel, UMA) against the tracking sheet (qa_log_check, log-check.ts)', need: ['node', 'deps'], optional: ['adb'] },
+  { id: 'push', name: 'Push notification campaign from an MSR\'s QA Test Push (push-notification)', need: ['node'], optional: ['adb', 'appium'] },
   { id: 'knowledge', name: 'Domain knowledge: add to it, read a brief, check it (domain-knowledge, knowledge.ts)', need: ['node'] },
   { id: 'at', name: 'Convert a table to AT checklist and code; read an AT repo into the AT reference (at-conversion)', need: ['node', 'deps', 'python'], optional: ['atCreds'] },
   { id: 'whats-next', name: 'Refresh the Dashboard\'s To do summary (whats-next)', need: ['node'] },

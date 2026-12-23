@@ -1,0 +1,74 @@
+{
+  "Q-1": {
+    "question": "What makes Batch Edit Room show 「N photos skipped: no subject detected」 and the ! badge? The Design draws it on the main screen with no note; phase 2 ties it to Background Art 「All」 on photos with no subject. Assumption: Background Art applied to all photos, where some have no subject, shows it. TC-043. (R-011)",
+    "answer": "同假設",
+    "by": "",
+    "at": "2026-12-22T02:35:28.735Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-003, draft 20261222-104159: R-011 ruling; TC-043 Notes."
+  },
+  "Q-2": {
+    "question": "In delete mode, are the top bar, Undo / Redo, compare and the tool bar disabled, or only drawn dimmed? Only the Design (352:2555) draws them dimmed; PM says nothing. Assumption: dimmed and a tap does nothing. TC-004. (R-012)",
+    "answer": "變暗就是停用",
+    "by": "",
+    "at": "2026-12-22T02:35:28.735Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-003, draft 20261222-104159: R-012 ruling; TC-004 Notes."
+  },
+  "Q-3": {
+    "question": "With 1 photo left after 「Stay in Batch Edit」, can that photo still be removed (long press → ×)? Spec silent. TC-039 records what the app does; any outcome is recorded for PM. (R-063)",
+    "answer": "剩下一張會回到正常的Edit Room",
+    "by": "",
+    "at": "2026-12-22T02:35:28.735Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-003, draft 20261222-104159: Clarified in chat as 只剩 1 張不能刪. R-063 ruling; TC-039 Expected Result (no delete mode, the photo stays)."
+  },
+  "Q-4": {
+    "question": "Design 297:4764 names the Text Room tabs 「Present」 「Font」 「Style」 while 302:9605 and 302:12475 draw 「Preset」. Assumption: 「Preset」 (typo in one copy). TC-044. (R-070)",
+    "answer": "是Preset",
+    "by": "",
+    "at": "2026-12-22T02:35:28.735Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-003, draft 20261222-104159: R-070; TC-044 Notes; annotation block traced to R-070."
+  },
+  "Q-5": {
+    "question": "What does ⓘ at the top left of the feature rooms open? Not drawn. TC-048 records it; any outcome is recorded for PM. (R-071)",
+    "answer": "會跳一個dialog說明",
+    "by": "",
+    "at": "2026-12-22T02:35:28.735Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-003, draft 20261222-104159: R-071 rewritten; TC-048 Expected Result (explanation dialog opens)."
+  },
+  "Q-6": {
+    "question": "In a feature room, removing down to 1 photo and choosing 「Stay in Batch Edit」: does the app stay in that room or return to Batch Edit Room? PM states only the Continue branch for rooms (D1-16). Assumption: it stays in the room with the 1 photo. TC-042. (R-043, R-063)",
+    "answer": "留在該 room，只剩 1 張",
+    "by": "",
+    "at": "2026-12-22T02:35:28.735Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-003, draft 20261222-104159: R-043 ruling; TC-042 Expected Result (stays in the room with 1 photo)."
+  },
+  "Q-7": {
+    "question": "What does Android system Back do in delete mode? Spec silent. Assumption: the same as 「Done」. TC-049. (R-021)",
+    "answer": "跟按 「Done」 一樣",
+    "by": "",
+    "at": "2026-12-22T02:35:28.735Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-003, draft 20261222-104159: R-021 ruling; TC-049 Notes."
+  },
+  "Q-8": {
+    "question": "What does Android system Back do on the Last Photo Dialog (it has no Cancel)? Spec silent. Assumption: the same as 「Stay in Batch Edit」. TC-052. (R-061, R-063)",
+    "answer": "跟按 「Stay in Batch Edit」 一樣",
+    "by": "",
+    "at": "2026-12-22T02:35:28.735Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-003, draft 20261222-104159: R-063 ruling; TC-052 Expected Result."
+  }
+}

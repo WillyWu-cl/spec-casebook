@@ -57,16 +57,6 @@ TC-017,Launcher,"1. Free user (「Set to subscriber」 OFF)
 2. 「Test server」 ON, log capture running",Tap a Launcher content item (feature tryout / AI magic card),「Launcher_Content_Tap」 content = the item's $feature_name or $content_id,P2,R-140,Q-7
 TC-018,Launcher,"1. Free user (「Set to subscriber」 OFF)
 2. 「Test server」 ON, log capture running",Tap a Launcher banner,「Launcher_Banner_Tap」 banner = [$banner_id],P2,R-157,
-TC-019,Launcher,"1. Free user
-2. 「Test server」 ON, log capture running
-3. A 「New Content」 dialog is due on launch","1. Relaunch the app
-2. Tap 「Try」 on one item
-3. Relaunch until the dialog shows again
-4. Tap the main CTA","Step 1: 「Launcher_ContentDialog_Appear」 style = $style_id
-Step 2: 「Launcher_ContentDialog_Try」 style = the item's $style_id
-Step 4: 「Launcher_ContentDialog_CTAtap」 style = $style_id
-Step 4: 「Launcher_EventPage_Appear」 from = Launcher_ContentDialog when an event page opens
-The feature opened reports from = Launcher_ContentDialog",P1,"R-149, R-150, R-151, R-152","R0: GenAI_Feature_Generate after the CTA had from="""" (finding)."
 TC-020,Launcher,"1. Free user
 2. A sale promo popup is live",Tap the sale promo popup's CTA,「Launcher_EventPage_Appear」 from = sale_promo_popup,P3,R-152,Not reached when no promo is live.
 TC-021,Launcher,"1. Free user (「Set to subscriber」 OFF)
@@ -167,8 +157,7 @@ feature = ai_video_try_on with mode = keep_the_video_background
 「GenAI_Result_Save」 feature, style, model for each",P2,"R-173, R-174",
 TC-046,GenAI features,"1. Free user with credits
 2. 「Test server」 ON, log capture running","1. Generate AI Glow Up
-2. Generate AI Face Swap (GenAI)
-3. Generate AI Group Shot and save it","「GenAI_Feature_Generate」 feature = ai_glow_up, ai_face_swap, ai_group_shot, each with style
+2. Generate AI Group Shot and save it","「GenAI_Feature_Generate」 feature = ai_glow_up, ai_group_shot, each with style
 「GenAI_Result_Save」 feature = ai_group_shot",P2,R-173,
 TC-047,GenAI features,"1. Free user with credits
 2. 「Test server」 ON, log capture running","1. Generate AI Background
@@ -179,10 +168,11 @@ TC-047,GenAI features,"1. Free user with credits
 Step 4: replace_mode = prompt
 Step 5: replace_mode = ref_image",P2,R-173,
 TC-048,GenAI features,"1. Free user with credits
-2. 「Test server」 ON, log capture running","1. Generate AI Sketch (Realistic and Artistic)
-2. Generate AI Cartoon
+2. 「Test server」 ON, log capture running","1. Open AI Art and generate with a style that replaced AI Sketch (Realistic or Artistic)
+2. Generate with a style that replaced AI Cartoon
 3. Generate AI Scene
-4. Generate AI Anime","feature = ai_sketch (style = [$ai_sketch_realistic_id]), ai_cartoon, ai_scene, ai_anime, each with style and from",P2,R-173,
+4. Generate with a style that replaced AI Anime","Steps 1, 2 and 4: 「GenAI_Feature_Generate」 with the feature value AI Art sends (Q-15: ai_sketch / ai_cartoon / ai_anime, or one AI Art value), each with style and from
+Step 3: feature = ai_scene, with style and from",P2,"R-173, REQ-010",
 TC-049,GenAI features,"1. Free user with credits
 2. 「Test server」 ON, log capture running","1. Run AI Enhance Advanced on a photo
 2. Save the result","「GenAI_Feature_Generate」 feature = ai_enhance_advanced
@@ -220,13 +210,6 @@ Step 1: free_quantity = true
 Step 2: free_quantity = false
 「ArtisticAvatar_Generate_Status」 category, style, generate_status = succeed
 Step 3: 「ArtisticAvatar_Result_Save」 used_styles, category",P2,"R-208, R-215, R-209",
-TC-055,GenAI features,"1. Free user with credits
-2. 「Test server」 ON, log capture running","1. Generate Face Swap with 1 face
-2. Generate Face Swap with 2 faces
-3. Save a result
-4. Tap the button to Image to Video on the result page","「FaceSwap_Result_Generate」 used_styles, face = 1 / 2, free_quantity, from
-「FaceSwap_Result_Save」 used_styles, face
-Step 4: 「Photo_Feature_Click」 feature = face_swap_2video",P2,"R-210, R-211",
 TC-060,Image to Video and video packs,"1. Free user with credits
 2. 「Test server」 ON, log capture running","1. Open Image to Video from its Launcher shortcut
 2. Generate one solo photo, standard quality, with a style
@@ -333,8 +316,7 @@ TC-100,"Swipe Collage, Collage and Batch Edit","1. Free user (「Set to subscrib
 2. 「Test server」 ON, log capture running","1. Open Swipe Collage from its Launcher shortcut
 2. From the top banner
 3. From a seasonal banner card and from 「View all」
-4. From the content dialog
-5. From the collage room","「SwipeCollage_Room_Appear」 from = Launcher_Shortcut, Launcher_TopBanner, Launcher_SeasonalBanner, seasonal_banner_view_all, Launcher_ContentDialog, collage_room",P1,R-175,Q-6
+4. From the collage room","「SwipeCollage_Room_Appear」 from = Launcher_Shortcut, Launcher_TopBanner, Launcher_SeasonalBanner, seasonal_banner_view_all, collage_room",P1,R-175,Q-6
 TC-101,"Swipe Collage, Collage and Batch Edit","1. Free user (「Set to subscriber」 OFF)
 2. 「Test server」 ON, log capture running","1. In Swipe Collage use stickers, frame, text, filter, a background, AI Enhance, AI Removal and add an image
 2. Save","「SwipeCollage_Result_Save」 used_feature = each used, used_background = texture_background / solid_background, used_filter = [$filter_id], used_fonts, used_text_backgrounds",P1,R-176,
@@ -401,15 +383,6 @@ TC-136,Subscription (Free user),"1. Free user signed in to the Google Play test 
 2. Tap a plan
 3. Complete the purchase on the Google Play sheet","「Monetize_Subscription_Pay」 with room, from, feature = ai_hair_color, sku
 「Monetize_Trial_Pay」 is not sent during the run",P1,"R-103, R-104",REQ-003: real subscription on Android only; tell the user the SKU and price and wait for their yes before the final tap. One-way state: run after every Free row. Q-10
-TC-137,Subscription (Free user),"1. Free user (「Set to subscriber」 OFF)
-2. 「Test server」 ON, log capture running","1. Open the Premium page
-2. Close it without buying","「Monetize_DontLeave_Appear」 sku = $sku_id
-「Monetize_IAPDialog_Appear」 dialog_layout = wait_dont_leave_202605 (or another layout the sheet lists)",P1,"R-110, R-108",
-TC-138,Subscription (Free user),"1. Free user
-2. The 「Wait, don't leave」 dialog is open","1. Tap 「Subscribe」
-2. Cancel the Google Play sheet
-3. Reopen the dialog and tap each other button (AI Removal, Image to Video, Continue, Claim)","「Monetize_DontLeave_Click」 sku, click = [subscribe]
-「Monetize_IAPDialog_Click」 dialog_layout, button = ai_removal / image_to_video / continue / claim",P2,"R-111, R-109",
 TC-140,IAP packs and credits,"1. Free user with credits
 2. 「Test server」 ON, log capture running","1. Open a one-time pack page (e.g. Image to Video pack)
 2. Tap buy

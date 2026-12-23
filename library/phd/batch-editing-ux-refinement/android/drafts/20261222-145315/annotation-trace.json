@@ -1,0 +1,650 @@
+{
+ "spec_folder": "specs/2026-12-21",
+ "skip": [],
+ "skip_reason": "",
+ "grouping": {
+  "x_tolerance": 120,
+  "y_gap": 140
+ },
+ "blocks": [
+  {
+   "id": "ux-ds-delete@490,172",
+   "board": "ux-ds-delete",
+   "x": 490,
+   "y": 172,
+   "low": false,
+   "text": "•  長按縮圖列小縮圖 → 進入刪除模式，縮圖右上出現 delete btn（×） [刪除 D1-01] / •  縮圖列最前端一顆橢圓小 Done btn，點了離開刪除模式 [刪除 D1-11]",
+   "trace": "R-020, R-021"
+  },
+  {
+   "id": "ux-ds-delete@1950,172",
+   "board": "ux-ds-delete",
+   "x": 1950,
+   "y": 172,
+   "low": false,
+   "text": "•  點 × 跳出，說明照片會從這批移除、編輯無法復原 [刪除 D1-09] / •  Don't show again today checkbox：Batch Edit Room 與 feature room 共用，任一處勾選當天兩邊都不再跳 [刪除 D1-10] / •  文案：Remove this photo? ／ This photo will be removed from this batch, and its edits can't be recovered. ／ Remove、Cancel [刪除 D1-18]",
+   "trace": "R-030, R-032"
+  },
+  {
+   "id": "ux-ds-delete@60,1200",
+   "board": "ux-ds-delete",
+   "x": 60,
+   "y": 1200,
+   "low": false,
+   "text": "Feature room（以 Text Room 示意）",
+   "trace": "label: screen name"
+  },
+  {
+   "id": "ux-ds-delete@490,1356",
+   "board": "ux-ds-delete",
+   "x": 490,
+   "y": 1356,
+   "low": false,
+   "text": "•  所有 feature room 的縮圖列同 Batch Edit Room 刪除模式（× ＋ Done） [刪除 D1-02]",
+   "trace": "R-040"
+  },
+  {
+   "id": "ux-ds-delete@1950,1356",
+   "board": "ux-ds-delete",
+   "x": 1950,
+   "y": 1356,
+   "low": false,
+   "text": "•  所有 feature room（Crop & Rotate / Adjustment / AI Enhance / Filter / Text / Sticker / Background Art）有編輯時按左下 ✕ 跳出 [刪除 D1-07] / •  樣式同 Batch Edit Room Discard Dialog；文案：Discard changes? ／ Changes made in this tool will be lost. ／ Discard、Keep Editing [刪除 D1-08][刪除 D1-15]",
+   "trace": "R-050"
+  },
+  {
+   "id": "ux-ds-spec@125,115",
+   "board": "ux-ds-spec",
+   "x": 125,
+   "y": 115,
+   "low": false,
+   "text": "9:41\t[phone]",
+   "trace": "ui: status bar"
+  },
+  {
+   "id": "ux-ds-spec@172,668",
+   "board": "ux-ds-spec",
+   "x": 172,
+   "y": 668,
+   "low": false,
+   "text": "2 photos skipped: no subject detected\t[phone]",
+   "trace": "R-011"
+  },
+  {
+   "id": "ux-ds-spec@311,843",
+   "board": "ux-ds-spec",
+   "x": 311,
+   "y": 843,
+   "low": false,
+   "text": "Filter\t[phone]",
+   "trace": "R-010"
+  },
+  {
+   "id": "ux-ds-spec@439,843",
+   "board": "ux-ds-spec",
+   "x": 439,
+   "y": 843,
+   "low": false,
+   "text": "Sticker\t[phone] / Text\t[phone]",
+   "trace": "R-010"
+  },
+  {
+   "id": "ux-ds-spec@180,846",
+   "board": "ux-ds-spec",
+   "x": 180,
+   "y": 846,
+   "low": false,
+   "text": "Adjustment\t[phone] / AI Enhance\t[phone] / Crop & Rotate\t[phone]",
+   "trace": "R-010"
+  },
+  {
+   "id": "ux-ds-spec@132,1074",
+   "board": "ux-ds-spec",
+   "x": 132,
+   "y": 1074,
+   "low": false,
+   "text": "9:41\t[phone]",
+   "trace": "ui: status bar"
+  },
+  {
+   "id": "ux-ds-spec@115,1691",
+   "board": "ux-ds-spec",
+   "x": 115,
+   "y": 1691,
+   "low": false,
+   "text": "Done\t[phone] / Adjustment\t[phone] / Crop & Rotate\t[phone]",
+   "trace": "R-012, R-021"
+  },
+  {
+   "id": "ux-ds-spec@318,1802",
+   "board": "ux-ds-spec",
+   "x": 318,
+   "y": 1802,
+   "low": false,
+   "text": "Filter\t[phone] / AI Enhance\t[phone]",
+   "trace": "R-012"
+  },
+  {
+   "id": "ux-ds-spec@446,1802",
+   "board": "ux-ds-spec",
+   "x": 446,
+   "y": 1802,
+   "low": false,
+   "text": "Sticker\t[phone] / Text\t[phone]",
+   "trace": "R-012"
+  },
+  {
+   "id": "ux-ds-spec@125,2033",
+   "board": "ux-ds-spec",
+   "x": 125,
+   "y": 2033,
+   "low": false,
+   "text": "9:41\t[phone]",
+   "trace": "ui: status bar"
+  },
+  {
+   "id": "ux-ds-spec@311,2761",
+   "board": "ux-ds-spec",
+   "x": 311,
+   "y": 2761,
+   "low": false,
+   "text": "Filter\t[phone]",
+   "trace": "R-010"
+  },
+  {
+   "id": "ux-ds-spec@439,2761",
+   "board": "ux-ds-spec",
+   "x": 439,
+   "y": 2761,
+   "low": false,
+   "text": "Sticker\t[phone] / Text\t[phone]",
+   "trace": "R-010"
+  },
+  {
+   "id": "ux-ds-spec@180,2764",
+   "board": "ux-ds-spec",
+   "x": 180,
+   "y": 2764,
+   "low": false,
+   "text": "Adjustment\t[phone] / AI Enhance\t[phone] / Crop & Rotate\t[phone]",
+   "trace": "R-010"
+  },
+  {
+   "id": "ux-ds-spec@125,3007",
+   "board": "ux-ds-spec",
+   "x": 125,
+   "y": 3007,
+   "low": false,
+   "text": "9:41\t[phone]",
+   "trace": "ui: status bar"
+  },
+  {
+   "id": "ux-ds-spec@433,3053",
+   "board": "ux-ds-spec",
+   "x": 433,
+   "y": 3053,
+   "low": false,
+   "text": "All\t[phone]",
+   "trace": "R-070"
+  },
+  {
+   "id": "ux-ds-spec@202,3504",
+   "board": "ux-ds-spec",
+   "x": 202,
+   "y": 3504,
+   "low": false,
+   "text": "Preset\t[phone] / Font\t[phone] / Favorites\t[phone] / Trending\t[phone]",
+   "trace": "R-070"
+  },
+  {
+   "id": "ux-ds-spec@338,3504",
+   "board": "ux-ds-spec",
+   "x": 338,
+   "y": 3504,
+   "low": false,
+   "text": "Style\t[phone] / Back to school\t[phone] / Teens\t[phone] / Photos\t[phone]",
+   "trace": "R-070"
+  },
+  {
+   "id": "ux-ds-spec@125,3971",
+   "board": "ux-ds-spec",
+   "x": 125,
+   "y": 3971,
+   "low": false,
+   "text": "9:41\t[phone]",
+   "trace": "ui: status bar"
+  },
+  {
+   "id": "ux-ds-spec@433,4017",
+   "board": "ux-ds-spec",
+   "x": 433,
+   "y": 4017,
+   "low": false,
+   "text": "All\t[phone]",
+   "trace": "R-070"
+  },
+  {
+   "id": "ux-ds-spec@124,4527",
+   "board": "ux-ds-spec",
+   "x": 124,
+   "y": 4527,
+   "low": false,
+   "text": "Favorites\t[phone] / Trending\t[phone]",
+   "trace": "R-070"
+  },
+  {
+   "id": "ux-ds-spec@280,4527",
+   "board": "ux-ds-spec",
+   "x": 280,
+   "y": 4527,
+   "low": false,
+   "text": "Back to school\t[phone] / Teens\t[phone]",
+   "trace": "R-070"
+  },
+  {
+   "id": "ux-ds-spec@452,4527",
+   "board": "ux-ds-spec",
+   "x": 452,
+   "y": 4527,
+   "low": false,
+   "text": "Photos\t[phone]",
+   "trace": "R-070"
+  },
+  {
+   "id": "ux-ds-spec@125,4952",
+   "board": "ux-ds-spec",
+   "x": 125,
+   "y": 4952,
+   "low": false,
+   "text": "9:41\t[phone]",
+   "trace": "ui: status bar"
+  },
+  {
+   "id": "ux-ds-spec@433,4998",
+   "board": "ux-ds-spec",
+   "x": 433,
+   "y": 4998,
+   "low": false,
+   "text": "All\t[phone]",
+   "trace": "R-070"
+  },
+  {
+   "id": "ux-ds-spec@427,5498",
+   "board": "ux-ds-spec",
+   "x": 427,
+   "y": 5498,
+   "low": false,
+   "text": "33\t[phone] / Photos\t[phone]",
+   "trace": "R-070"
+  },
+  {
+   "id": "ux-ds-spec@124,5542",
+   "board": "ux-ds-spec",
+   "x": 124,
+   "y": 5542,
+   "low": false,
+   "text": "Favorites\t[phone] / Trending\t[phone] / Custom\t[phone]",
+   "trace": "R-070"
+  },
+  {
+   "id": "ux-ds-spec@280,5542",
+   "board": "ux-ds-spec",
+   "x": 280,
+   "y": 5542,
+   "low": false,
+   "text": "Back to school\t[phone] / Teens\t[phone] / Lomo\t[phone] / Artistic\t[phone] / B&W\t[phone]",
+   "trace": "R-070"
+  },
+  {
+   "id": "ux-ds-spec@125,5900",
+   "board": "ux-ds-spec",
+   "x": 125,
+   "y": 5900,
+   "low": false,
+   "text": "9:41\t[phone]",
+   "trace": "ui: status bar"
+  },
+  {
+   "id": "ux-ds-spec@433,5946",
+   "board": "ux-ds-spec",
+   "x": 433,
+   "y": 5946,
+   "low": false,
+   "text": "All\t[phone]",
+   "trace": "R-070"
+  },
+  {
+   "id": "ux-ds-spec@202,6493",
+   "board": "ux-ds-spec",
+   "x": 202,
+   "y": 6493,
+   "low": false,
+   "text": "Background\t[phone] / Template\t[phone] / Favorites\t[phone] / Trending\t[phone] / Back to school\t[phone]",
+   "trace": "R-070"
+  },
+  {
+   "id": "ux-ds-spec@389,6532",
+   "board": "ux-ds-spec",
+   "x": 389,
+   "y": 6532,
+   "low": false,
+   "text": "Teens\t[phone] / Photos\t[phone]",
+   "trace": "R-070"
+  },
+  {
+   "id": "ux-ds-spec@125,6842",
+   "board": "ux-ds-spec",
+   "x": 125,
+   "y": 6842,
+   "low": false,
+   "text": "9:41\t[phone]",
+   "trace": "ui: status bar"
+  },
+  {
+   "id": "ux-ds-spec@433,6888",
+   "board": "ux-ds-spec",
+   "x": 433,
+   "y": 6888,
+   "low": false,
+   "text": "All\t[phone]",
+   "trace": "R-070"
+  },
+  {
+   "id": "ux-ds-spec@197,7435",
+   "board": "ux-ds-spec",
+   "x": 197,
+   "y": 7435,
+   "low": false,
+   "text": "Present\t[phone] / Font\t[phone] / Favorites\t[phone] / Trending\t[phone]",
+   "trace": "R-070"
+  },
+  {
+   "id": "ux-ds-spec@343,7435",
+   "board": "ux-ds-spec",
+   "x": 343,
+   "y": 7435,
+   "low": false,
+   "text": "Style\t[phone] / Back to school\t[phone] / Teens\t[phone] / Photos\t[phone]",
+   "trace": "R-070"
+  },
+  {
+   "id": "ux-flow@60,95",
+   "board": "ux-flow",
+   "x": 60,
+   "y": 95,
+   "low": false,
+   "text": "・Batch Edit Room 與各 feature room：長按縮圖 → 進入刪除模式（每張右上 ×、縮圖列最前端橢圓 Done）  [D1-01][D1-02][D1-11] ・點 × → Delete Confirm Dialog 告知照片會從這批移除、編輯無法復原；Don't show again today 以天計、00:00 刷新，Batch Edit Room 與 feature room 共用  [D1-09][D1-10] ・刪除不在 Undo / Redo 內，刪了叫不回；feature room 按 Discard 也不會還原  [D1-03][D1-04][D1-12] ・刪到剩 1 張 → 跳 dialog 讓用戶選：壓平轉單張 Edit Room（不能再 Undo / Redo），或留在 Batch Edit Room  [D1-05][D1-16] ・所有 feature room 有編輯時按 × 跳 Discard dialog（Batch Edit Room 外層的 Discard dialog 已支援，不在本頁）  [D1-07] ・輸入（Photo Picker 批次 Tab，最多 20 張）與輸出（Batch Save Page）同 26'11/E Batch Edit；點數不受影響  [D2-01][D2-02][D3-01]",
+   "trace": "R-020, R-021, R-040, R-030, R-032, R-024, R-025, R-042, R-060, R-062, R-063, R-050, R-002, R-003, R-004"
+  },
+  {
+   "id": "ux-flow@60,460",
+   "board": "ux-flow",
+   "x": 60,
+   "y": 460,
+   "low": false,
+   "text": "Entry: Batch Edit Room 長按縮圖刪除單張 / 長按縮圖  [D1-01]",
+   "trace": "R-020"
+  },
+  {
+   "id": "ux-flow@550,549",
+   "board": "ux-flow",
+   "x": 550,
+   "y": 549,
+   "low": false,
+   "text": "進入刪除模式：每張右上 ×、最前端 Done  [D1-01][D1-11]",
+   "trace": "R-020, R-021"
+  },
+  {
+   "id": "ux-flow@1040,549",
+   "board": "ux-flow",
+   "x": 1040,
+   "y": 549,
+   "low": false,
+   "text": "告知從這批移除、編輯無法復原；可勾 Don't show again today  [D1-09][D1-10]",
+   "trace": "R-030, R-032"
+  },
+  {
+   "id": "ux-flow@2020,549",
+   "board": "ux-flow",
+   "x": 2020,
+   "y": 549,
+   "low": false,
+   "text": "點 Done 離開；刪除不進 Undo / Redo  [D1-11][D1-04]",
+   "trace": "R-021, R-025"
+  },
+  {
+   "id": "ux-flow@1530,556",
+   "board": "ux-flow",
+   "x": 1530,
+   "y": 556,
+   "low": false,
+   "text": "刪除後仍在刪除模式  [D1-19]",
+   "trace": "R-022"
+  },
+  {
+   "id": "ux-flow@60,1880",
+   "board": "ux-flow",
+   "x": 60,
+   "y": 1880,
+   "low": false,
+   "text": "Entry: Feature room 長按縮圖刪除單張 → × 離開（以 Adjustment 示意） / feature room 縮圖列同樣可長按  [D1-02]",
+   "trace": "R-040"
+  },
+  {
+   "id": "ux-flow@550,1976",
+   "board": "ux-flow",
+   "x": 550,
+   "y": 1976,
+   "low": false,
+   "text": "刪除模式同 Batch Edit Room  [D1-02]",
+   "trace": "R-040"
+  },
+  {
+   "id": "ux-flow@1040,1976",
+   "board": "ux-flow",
+   "x": 1040,
+   "y": 1976,
+   "low": false,
+   "text": "同 Delete Confirm Dialog  [D1-09]",
+   "trace": "R-030, R-040"
+  },
+  {
+   "id": "ux-flow@1530,1976",
+   "board": "ux-flow",
+   "x": 1530,
+   "y": 1976,
+   "low": false,
+   "text": "刪除後仍在刪除模式  [D1-19]",
+   "trace": "R-022, R-040"
+  },
+  {
+   "id": "ux-flow@2020,1976",
+   "board": "ux-flow",
+   "x": 2020,
+   "y": 1976,
+   "low": false,
+   "text": "這次 room 有編輯 → 按 ×  [D1-07]",
+   "trace": "R-050"
+  },
+  {
+   "id": "ux-flow@2510,1976",
+   "board": "ux-flow",
+   "x": 2510,
+   "y": 1976,
+   "low": false,
+   "text": "Discard 不會還原已刪照片  [D1-08][D1-12]",
+   "trace": "R-051, R-042"
+  },
+  {
+   "id": "ux-flow@3000,1976",
+   "board": "ux-flow",
+   "x": 3000,
+   "y": 1976,
+   "low": false,
+   "text": "Discard 後回 Batch Edit Room  [D1-08]",
+   "trace": "R-051"
+  },
+  {
+   "id": "ux-flow@60,3300",
+   "board": "ux-flow",
+   "x": 60,
+   "y": 3300,
+   "low": false,
+   "text": "Entry: 刪到剩 1 張 → Dialog：壓平轉單張 Edit Room／留在 Batch Edit Room / 剩 2 張時刪 1 張  [D1-05]",
+   "trace": "R-060"
+  },
+  {
+   "id": "ux-flow@1530,3374",
+   "board": "ux-flow",
+   "x": 1530,
+   "y": 3374,
+   "low": false,
+   "text": "壓平 → 單張 Edit Room，不能再 Undo / Redo  [D1-16]",
+   "trace": "R-062"
+  },
+  {
+   "id": "ux-flow@550,3404",
+   "board": "ux-flow",
+   "x": 550,
+   "y": 3404,
+   "low": false,
+   "text": "同 Delete Confirm Dialog  [D1-18]",
+   "trace": "R-030"
+  },
+  {
+   "id": "ux-flow@1040,3404",
+   "board": "ux-flow",
+   "x": 1040,
+   "y": 3404,
+   "low": false,
+   "text": "剩 1 張 → 讓用戶選  [D1-05][D1-21]",
+   "trace": "R-060, R-061"
+  },
+  {
+   "id": "ux-flow@2020,3404",
+   "board": "ux-flow",
+   "x": 2020,
+   "y": 3404,
+   "low": false,
+   "text": "不壓平 → 留在 Batch Edit Room  [D1-05]",
+   "trace": "R-063"
+  },
+  {
+   "id": "ux-flow@60,4554",
+   "board": "ux-flow",
+   "x": 60,
+   "y": 4554,
+   "low": false,
+   "text": "— 藍線＝去程（點擊觸發）　— 紅線＝回程（Cancel / Discard / Keep Editing 返回）",
+   "trace": "label: arrow legend (blue forward, red return)"
+  },
+  {
+   "id": "ux-ui@58,54",
+   "board": "ux-ui",
+   "x": 58,
+   "y": 54,
+   "low": false,
+   "text": "Batch Edit Room · 刪除模式",
+   "trace": "label: section title"
+  },
+  {
+   "id": "ux-ui@1018,144",
+   "board": "ux-ui",
+   "x": 1018,
+   "y": 144,
+   "low": false,
+   "text": "【Requirement 】 ・長按縮圖列任一張小縮圖 → 進入刪除模式  [D1-01] ・所有縮圖右上都出現 delete btn（×）  [D1-20] ・縮圖列最前端一顆橢圓小 Done btn，點了離開刪除模式  [D1-11]",
+   "trace": "R-020, R-021"
+  },
+  {
+   "id": "ux-ui@2478,144",
+   "board": "ux-ui",
+   "x": 2478,
+   "y": 144,
+   "low": false,
+   "text": "【Requirement 】 ・刪除為永久：沒有垃圾桶，Undo / Redo 也叫不回  [D1-03] ・刪完留在刪除模式，直到按 Done  [D1-19] ・刪掉目前這張 → 切到右邊下一張；刪的是最後一張則切到左邊  [D1-13]",
+   "trace": "R-024, R-022, R-023"
+  },
+  {
+   "id": "ux-ui@3938,144",
+   "board": "ux-ui",
+   "x": 3938,
+   "y": 144,
+   "low": false,
+   "text": "【Requirement 】 ・點 Done 回一般狀態  [D1-11] ・刪除不算 Undo / Redo 步驟；其他編輯的 Undo / Redo 照舊  [D1-04] ・取代舊頁「照片不能移除」  [D0-02]",
+   "trace": "R-021, R-025, R-020"
+  },
+  {
+   "id": "ux-ui@5398,144",
+   "board": "ux-ui",
+   "x": 5398,
+   "y": 144,
+   "low": false,
+   "text": "【Requirement 】 ・剩 2 張時再刪 1 張 → 跳 Last Photo Dialog 讓用戶選  [D1-05]",
+   "trace": "R-060"
+  },
+  {
+   "id": "ux-ui@1018,1244",
+   "board": "ux-ui",
+   "x": 1018,
+   "y": 1244,
+   "low": false,
+   "text": "【Requirement 】 ・點 × 跳此 Dialog，告知照片會從這批移除、編輯無法復原（暗示不在 Undo / Redo 內）  [D1-09] ・Don't show again today checkbox 以「天」計：勾了當天不再跳，每天 00:00 刷新後會再跳；Batch Edit Room 與 feature room 共用（任一處勾選，當天兩邊都不再跳）  [D1-10] ・Batch Edit Room 與 feature room 共用  [D1-02] ・文案：Remove this photo? ／ This photo will be removed from this batch, and its edits can't be recovered. ／ Remove、Cancel  [D1-18]",
+   "trace": "R-030, R-032, R-040"
+  },
+  {
+   "id": "ux-ui@58,2254",
+   "board": "ux-ui",
+   "x": 58,
+   "y": 2254,
+   "low": false,
+   "text": "Feature room · 刪除模式（以 Adjustment 示意）",
+   "trace": "label: section title"
+  },
+  {
+   "id": "ux-ui@1018,2344",
+   "board": "ux-ui",
+   "x": 1018,
+   "y": 2344,
+   "low": false,
+   "text": "【Requirement 】 ・同 Batch Edit Room 刪除模式  [D1-02] ・Crop & Rotate、AI Enhance 的縮圖列同 Adjustment  [D1-02]",
+   "trace": "R-040"
+  },
+  {
+   "id": "ux-ui@2478,2344",
+   "board": "ux-ui",
+   "x": 2478,
+   "y": 2344,
+   "low": false,
+   "text": "【Requirement 】 ・刪除永久生效，room 內 Undo / Redo 叫不回  [D1-03][D1-04] ・之後按 × → Discard 也不會還原已刪的照片  [D1-12] ・在 room 內刪到剩 1 張 → 先自動 ✓ 再轉單張 Edit Room  [D1-16]",
+   "trace": "R-041, R-042, R-043"
+  },
+  {
+   "id": "ux-ui@1018,3444",
+   "board": "ux-ui",
+   "x": 1018,
+   "y": 3444,
+   "low": false,
+   "text": "【Requirement 】 ・所有 feature room 都要：這次進 room 有任何編輯 → 按左下 × 跳此 Dialog；沒編輯 → 直接回 Batch Edit Room  [D1-07] ・取代舊頁「× 直接丟掉修改」  [D0-02] ・Discard → 丟掉這次 room 的修改、回 Batch Edit Room（已刪照片不會回來）；Keep Editing → 留在 room  [D1-08][D1-12] ・只刪照片、沒做其他編輯不算「有編輯」，按 × 直接回 Batch Edit Room  [D1-14] ・文案：Discard changes? ／ Changes made in this tool will be lost. ／ Discard、Keep Editing  [D1-15]",
+   "trace": "R-050, R-051, R-052"
+  },
+  {
+   "id": "ux-ui@1018,4701",
+   "board": "ux-ui",
+   "x": 1018,
+   "y": 4701,
+   "low": false,
+   "text": "【Requirement 】 ・刪到剩 1 張時跳出，讓用戶選壓平或不壓平  [D1-05] ・Continue in Single Edit：編輯壓平、轉單張 Edit Room，可用更多功能，但不能再 Undo / Redo  [D1-16] ・Stay in Batch Edit：不壓平，留在 Batch Edit Room  [D1-05] ・在 feature room 內刪到剩 1 張選壓平 → 先自動 ✓ 再轉  [D1-16] ・原因：batch 與單張 Edit Room 是分開實作，無法無縫轉換  [D1-22] ・文案：Only 1 photo left ／ Continue editing this photo in Single Photo mode to access more tools? Your current edits will be applied to the photo. ／ Continue in Single Edit、Stay in Batch Edit  [D1-21]",
+   "trace": "R-060, R-061, R-062, R-063, R-043, R-064"
+  },
+  {
+   "id": "ux-ui@2478,4701",
+   "board": "ux-ui",
+   "x": 2478,
+   "y": 4701,
+   "low": false,
+   "text": "【Requirement 】 ・選 Stay in Batch Edit → 留在 Batch Edit Room，縮圖列只剩 1 張  [D1-05]",
+   "trace": "R-063"
+  }
+ ]
+}

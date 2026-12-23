@@ -1,0 +1,10 @@
+{
+ "Q-1": "Batch Edit Room 什麼情況下會跳出 「N photos skipped: no subject detected」 並在縮圖上顯示 ! 標示？Design 只在主畫面畫出來、沒有說明；Phase 2 把它連到在沒有主體的照片上用 Background Art 「All」。假設：對全部照片套用 Background Art、其中有幾張偵測不到主體時會出現。TC-043（R-011）",
+ "Q-2": "刪除模式下，上方列、Undo / Redo、比較鈕和工具列是真的停用，還是只畫成變暗？只有 Design（352:2555）畫成變暗，PM 沒寫。假設：變暗而且點了沒反應。TC-004（R-012）",
+ "Q-3": "選 「Stay in Batch Edit」 只剩 1 張後，這張還能刪嗎（長按 → ×）？Spec 沒寫。假設：無；TC-039 記錄 app 的實際行為，結果一律交給 PM。（R-063）",
+ "Q-4": "Design 297:4764 的 Text Room 分頁寫 「Present」 「Font」 「Style」，但 302:9605 和 302:12475 畫的是 「Preset」。假設：應為 「Preset」（其中一處打錯）。TC-044（R-070）",
+ "Q-5": "Feature room 左上角的 ⓘ 會開啟什麼？Design 沒畫。假設：無；TC-048 記錄實際結果，交給 PM。（R-071）",
+ "Q-6": "在 feature room 裡刪到只剩 1 張、選 「Stay in Batch Edit」 後，是留在該 room 還是回到 Batch Edit Room？PM 只寫了 room 裡選 Continue 的分支（D1-16）。假設：留在該 room，只剩 1 張。TC-042（R-043、R-063）",
+ "Q-7": "刪除模式下按 Android 系統返回鍵會怎樣？Spec 沒寫。假設：跟按 「Done」 一樣。TC-049（R-021）",
+ "Q-8": "Last Photo Dialog 沒有 Cancel，按 Android 系統返回鍵會怎樣？Spec 沒寫。假設：跟按 「Stay in Batch Edit」 一樣。TC-052（R-061、R-063）"
+}

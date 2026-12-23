@@ -27,8 +27,12 @@ PhotoDirector's own rules for the `qa_log_check` skill (user, 2026-12-14). Setti
   (`Monetize_Credit_*`) and one-time IAP packs (`Monetize_IAP_*`) may be bought on both. Item and price are told to
   the user before every final tap.
 - **Tabs with no RD / QA ticks** (Image to Video, Photo, AI Replace, AI Art, Face Swap, Generate Status, Animate,
-  Cutout, Collage, Camera, Other(PM)) are tested like pending. 「Grouping event」 is not events: it maps each feature
+  Cutout, Collage, Camera, Other(PM)) are tested like pending under scope 2 only; scope 1 (user, 2026-12-23) tests
+  only rows RD ticked, so it skips them. 「Grouping event」 is not events: it maps each feature
   to its Edit room tab, used to check `Photo_Tab_*` and `used_features`.
 - **Seen on 20.19.5 Android (2026-12-07 / 12-10 logs):** `Photo_Tab_Appear tab=Quick Action` (not in the sheet's
   list), `GenAI_Feature_Generate is_customize="FALSE"` (upper case, the sheet says `False`), and
   `Firebase_RemoteConfig_Fetch` (not in the sheet). Ask before filing.
+- **Letter case of a value does not matter (user, 2026-12-23).** A param value that differs from the sheet only in
+  upper / lower case (`is_customize="FALSE"`, `apply_to_all="TRUE"`, `from="Artwork"` for `artwork`) is not a finding
+  (`value_case_insensitive` in the JSON). Event and param names are still checked as before.

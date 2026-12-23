@@ -1,0 +1,343 @@
+﻿﻿編號,區塊,前置條件,操作步驟,預期結果,優先度,規格對應,備註,變更,變更原因
+TC-001,Batch Edit Room 主畫面,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room",不做任何編輯，直接看 Batch Edit Room 主畫面,"上方列：左邊是 Home 和相簿圖示，右邊是意見回饋、下載和設定圖示
+Undo 和 Redo 在畫布左下角，比較鈕在畫布右下角
+縮圖列在畫布下方，目前這張（第一張）有外框標示
+工具列依序是「Crop & Rotate」 「Adjustment」 「AI Enhance」 「Filter」 「Text」 「Sticker」，可往右滑看更多",P3,R-010,Design 318:5887 畫面 296:15291,未變更,新表格（REQ-001）
+TC-002,Batch Edit Room 主畫面,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 已開啟 Launcher 「Edit」 › Photo Picker
+3. 相簿裡至少有 20 張照片","1. 點「Batch」分頁
+2. 選 20 張照片
+3. 點「Next」","進入 Batch Edit Room
+縮圖列有 20 張照片",P2,R-002,輸入方式跟 26'11/E 一樣（Picker 完整的 case 在 phd/batch-editing）,未變更,新表格（REQ-001）
+TC-003,刪除模式,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room",長按縮圖列的第 3 張縮圖,"進入刪除模式
+每張縮圖右上角都出現 ×
+縮圖列最前面出現一顆橢圓形的小「Done」",P1,"R-020, R-021, R-080",,未變更,新表格（REQ-001）
+TC-004,刪除模式,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已進入刪除模式（長按任一張縮圖）","1. 看一下畫面
+2. 點「Adjustment」工具
+3. 點 Undo
+4. 點比較鈕
+5. 點 Home","步驟 1：上方列圖示、Undo / Redo、比較鈕和工具列都變暗
+步驟 2–5：都不會開啟或改變任何東西，縮圖列仍在刪除模式",P3,R-012,只有 Design 有畫（352:2555）；依 Q-2 回答，變暗就是停用（REQ-003）,修改,Q-2 已回答（REQ-003）：變暗就是停用（Notes）
+TC-005,Delete Confirm Dialog,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已進入刪除模式
+4. 今天還沒勾過「Don't show again today」",點第 3 張縮圖上的 ×,"跳出 Delete Confirm Dialog
+標題「Remove this photo?」
+內文「This photo will be removed from this batch, and its edits can't be recovered.」
+按鈕「Remove」和「Cancel」
+勾選框「Don't show again today」，預設未勾",P1,"R-030, R-081",,未變更,新表格（REQ-001）
+TC-006,Delete Confirm Dialog,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 第 3 張照片的 Delete Confirm Dialog 已開啟",點「Cancel」,"對話框關閉
+縮圖列仍在刪除模式（看得到 × 和「Done」）
+5 張照片都還在縮圖列",P1,"R-031, R-022, R-084",,未變更,新表格（REQ-001）
+TC-007,Delete Confirm Dialog,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 第 3 張照片的 Delete Confirm Dialog 已開啟","1. 點「Remove」
+2. 點「Done」","步驟 1：第 3 張從縮圖列消失（剩 4 張），縮圖列仍在刪除模式
+步驟 2：離開刪除模式，不再顯示 ×，剩 4 張",P1,"R-031, R-022, R-021, R-082, R-083",,未變更,新表格（REQ-001）
+TC-008,刪除模式,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 目前這張是第 3 張（點它的縮圖）
+4. 已進入刪除模式","1. 點第 3 張縮圖上的 ×
+2. 點「Remove」",原本第 4 張變成目前這張：畫布顯示它，縮圖也有外框,P2,R-023,,未變更,新表格（REQ-001）
+TC-009,刪除模式,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 目前這張是第 5 張（最後一張）
+4. 已進入刪除模式","1. 點第 5 張縮圖上的 ×
+2. 點「Remove」",原本第 4 張變成目前這張：畫布顯示它，縮圖也有外框,P2,R-023,,未變更,新表格（REQ-001）
+TC-010,刪除模式,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 第 1 張已在「Adjustment」調整（Exposure +30）並按 ✓","1. 長按任一張縮圖
+2. 刪掉第 3 張（× › 「Remove」）
+3. 點「Done」
+4. 點 Undo
+5. 點 Redo","步驟 4：第 1 張的 Exposure 調整被復原
+步驟 4：刪掉的照片沒有回來（仍是 4 張）
+步驟 5：Exposure 調整回來了，刪掉的照片仍不見",P1,"R-024, R-025",,未變更,新表格（REQ-001）
+TC-011,Delete Confirm Dialog,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已進入刪除模式
+4. 今天還沒勾過「Don't show again today」","1. 點第 2 張縮圖上的 ×
+2. 勾選「Don't show again today」
+3. 點「Remove」
+4. 點另一張縮圖上的 ×","步驟 3：照片被刪除
+步驟 4：不跳對話框，照片直接被刪除",P2,R-032,這會留下當天有效的狀態：要排在所有需要對話框的 case（TC-005 – TC-010、TC-017 – TC-023、TC-035、TC-036、TC-050）之後,未變更,新表格（REQ-001）
+TC-012,Delete Confirm Dialog,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 今天已在 Batch Edit Room 勾過「Don't show again today」（TC-011）","1. 打開「Adjustment」
+2. 在 room 的縮圖列長按一張縮圖
+3. 點某張縮圖上的 ×",步驟 3：不跳 Delete Confirm Dialog，照片直接被刪除,P2,R-032,,未變更,新表格（REQ-001）
+TC-013,Delete Confirm Dialog,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. Reset（本 case 的一部分）：把手機日期調到隔天，讓「Don't show again today」失效
+3. Batch Edit Room 有 5 張照片","1. 打開「Adjustment」
+2. 長按一張縮圖
+3. 點某張縮圖上的 ×
+4. 勾選「Don't show again today」後點「Remove」
+5. 點 ✓
+6. 在 Batch Edit Room 長按一張縮圖
+7. 點某張縮圖上的 ×","步驟 3：在 room 裡跳出 Delete Confirm Dialog
+步驟 7：不跳對話框，照片直接被刪除",P2,R-032,做完後把手機日期改回來,未變更,新表格（REQ-001）
+TC-014,Delete Confirm Dialog,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 今天已勾過「Don't show again today」
+3. Batch Edit Room 有 5 張照片","1. 把手機時間調到同一天的 23:59
+2. 等時間過了 00:00
+3. 長按一張縮圖
+4. 點某張縮圖上的 ×",步驟 4：Delete Confirm Dialog 又會跳出來,P2,R-032,做完後把日期與時間改回自動設定,未變更,新表格（REQ-001）
+TC-015,儲存與點數,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 每張照片都已在「Adjustment」用「All」調整並按 ✓
+4. 已刪掉 2 張（TC-007 的方式），剩 3 張","1. 點下載（儲存）
+2. 等 Batch Save 完成
+3. 打開手機相簿","步驟 2：Batch Save 頁面顯示 3 張
+步驟 3：相簿多了 3 個編輯後的新檔案
+步驟 3：被刪掉的照片沒有存出任何檔案",P1,"R-003, R-033",,未變更,新表格（REQ-001）
+TC-016,儲存與點數,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 先在 Mine 記下點數餘額","1. 刪掉 2 張照片
+2. 儲存這批照片
+3. 打開 Mine",點數餘額跟之前一樣,P3,R-004,,未變更,新表格（REQ-001）
+TC-017,Feature room 刪除,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 Adjustment room","1. 長按 room 縮圖列的第 3 張
+2. 點它上面的 ×
+3. 點「Cancel」
+4. 再點一次它上面的 ×
+5. 點「Remove」
+6. 點「Done」","步驟 1：room 進入刪除模式：每張縮圖都有 ×，最前面有「Done」
+步驟 2：跳出 Delete Confirm Dialog，文案跟 Batch Edit Room 的一樣
+步驟 3：回到 room 的刪除模式，仍是 5 張
+步驟 5：照片從縮圖列消失，room 仍在刪除模式
+步驟 6：離開刪除模式，room 剩 4 張",P1,"R-040, R-085, R-086, R-087, R-088, R-090",,未變更,新表格（REQ-001）
+TC-018,Feature room 刪除,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 Crop & Rotate room","1. 長按 room 縮圖列的一張縮圖
+2. 點它上面的 ×
+3. 點「Remove」
+4. 點「Done」","步驟 1：進入刪除模式：每張縮圖都有 ×，最前面有「Done」
+步驟 2：跳出 Delete Confirm Dialog
+步驟 3：照片從縮圖列消失，仍在刪除模式
+步驟 4：離開刪除模式",P2,R-040,PM 有點名這個 room（D1-02）,未變更,新表格（REQ-001）
+TC-019,Feature room 刪除,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 AI Enhance room","1. 長按 room 縮圖列的一張縮圖
+2. 點它上面的 ×
+3. 點「Remove」
+4. 點「Done」","步驟 1：進入刪除模式：每張縮圖都有 ×，最前面有「Done」
+步驟 2：跳出 Delete Confirm Dialog
+步驟 3：照片從縮圖列消失，仍在刪除模式
+步驟 4：離開刪除模式",P2,R-040,PM 有點名這個 room（D1-02）,未變更,新表格（REQ-001）
+TC-020,Feature room 刪除,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 Filter room","1. 長按 room 縮圖列的一張縮圖
+2. 點它上面的 ×
+3. 點「Remove」
+4. 點「Done」","步驟 1：進入刪除模式：每張縮圖都有 ×，最前面有「Done」
+步驟 2：跳出 Delete Confirm Dialog
+步驟 3：照片從縮圖列消失，仍在刪除模式
+步驟 4：離開刪除模式",P2,R-040,,未變更,新表格（REQ-001）
+TC-021,Feature room 刪除,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 Text room","1. 長按 room 縮圖列的一張縮圖
+2. 點它上面的 ×
+3. 點「Remove」
+4. 點「Done」","步驟 1：進入刪除模式：每張縮圖都有 ×，最前面有「Done」
+步驟 2：跳出 Delete Confirm Dialog
+步驟 3：照片從縮圖列消失，仍在刪除模式
+步驟 4：離開刪除模式",P2,R-040,Design 302:12475 有畫這個 room,未變更,新表格（REQ-001）
+TC-022,Feature room 刪除,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 Sticker room","1. 長按 room 縮圖列的一張縮圖
+2. 點它上面的 ×
+3. 點「Remove」
+4. 點「Done」","步驟 1：進入刪除模式：每張縮圖都有 ×，最前面有「Done」
+步驟 2：跳出 Delete Confirm Dialog
+步驟 3：照片從縮圖列消失，仍在刪除模式
+步驟 4：離開刪除模式",P2,R-040,,未變更,新表格（REQ-001）
+TC-023,Feature room 刪除,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 Background Art room","1. 長按 room 縮圖列的一張縮圖
+2. 點它上面的 ×
+3. 點「Remove」
+4. 點「Done」","步驟 1：進入刪除模式：每張縮圖都有 ×，最前面有「Done」
+步驟 2：跳出 Delete Confirm Dialog
+步驟 3：照片從縮圖列消失，仍在刪除模式
+步驟 4：離開刪除模式",P2,R-040,,未變更,新表格（REQ-001）
+TC-024,Feature room 刪除,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 Adjustment room
+4. 目前這張已調 Exposure +30","1. 刪掉第 3 張（長按 › × › 「Remove」 › 「Done」）
+2. 點 room 的 Undo
+3. 點 room 的 Redo","步驟 2：Exposure 調整被復原
+步驟 2：刪掉的照片沒有回來
+步驟 3：Exposure 調整回來了",P1,R-041,,未變更,新表格（REQ-001）
+TC-025,Feature room Discard Dialog,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 Adjustment room","1. 把「Exposure」拉到 +30
+2. 刪掉第 3 張（長按 › × › 「Remove」 › 「Done」）
+3. 點 ✕
+4. 點「Discard」","步驟 3：跳出 Discard Dialog：「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」
+步驟 4：回到 Batch Edit Room，Exposure 調整沒有保留
+步驟 4：刪掉的照片仍不見（剩 4 張）",P1,"R-050, R-051, R-042, R-089, R-091",,未變更,新表格（REQ-001）
+TC-026,Feature room Discard Dialog,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 Adjustment room
+4. 已調 Exposure +30 並刪掉第 3 張","1. 點 ✕
+2. 點「Keep Editing」","對話框關閉
+仍停在 Adjustment room，Exposure +30 還在，剩 4 張",P1,"R-051, R-092",,未變更,新表格（REQ-001）
+TC-027,Feature room Discard Dialog,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 Adjustment room，沒做任何編輯","1. 刪掉第 3 張（長按 › × › 「Remove」 › 「Done」）
+2. 點 ✕","不跳 Discard Dialog
+回到 Batch Edit Room，剩 4 張",P1,R-052,,未變更,新表格（REQ-001）
+TC-028,Feature room Discard Dialog,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 Adjustment room，沒做任何編輯",點 ✕,"不跳 Discard Dialog
+回到 Batch Edit Room",P2,R-050,,未變更,新表格（REQ-001）
+TC-029,Feature room Discard Dialog,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 Crop & Rotate room","1. 點一次「Rotate」
+2. 點 ✕
+3. 點「Discard」","步驟 2：跳出 Discard Dialog：「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」
+步驟 3：回到 Batch Edit Room，room 裡的修改沒有保留",P2,"R-050, R-051",,未變更,新表格（REQ-001）
+TC-030,Feature room Discard Dialog,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 AI Enhance room","1. 套用一個強化效果
+2. 點 ✕
+3. 點「Discard」","步驟 2：跳出 Discard Dialog：「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」
+步驟 3：回到 Batch Edit Room，room 裡的修改沒有保留",P2,"R-050, R-051",,未變更,新表格（REQ-001）
+TC-031,Feature room Discard Dialog,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 Filter room","1. 點「Lomo」濾鏡
+2. 點 ✕
+3. 點「Discard」","步驟 2：跳出 Discard Dialog：「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」
+步驟 3：回到 Batch Edit Room，room 裡的修改沒有保留",P2,"R-050, R-051",,未變更,新表格（REQ-001）
+TC-032,Feature room Discard Dialog,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 Text room","1. 在照片上加一個文字樣式
+2. 點 ✕
+3. 點「Discard」","步驟 2：跳出 Discard Dialog：「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」
+步驟 3：回到 Batch Edit Room，room 裡的修改沒有保留",P2,"R-050, R-051",Design 302:12583 有畫這個 room,未變更,新表格（REQ-001）
+TC-033,Feature room Discard Dialog,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 Sticker room","1. 在照片上加一張貼圖
+2. 點 ✕
+3. 點「Discard」","步驟 2：跳出 Discard Dialog：「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」
+步驟 3：回到 Batch Edit Room，room 裡的修改沒有保留",P2,"R-050, R-051",,未變更,新表格（REQ-001）
+TC-034,Feature room Discard Dialog,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 Background Art room","1. 在「Background」分頁選一個背景
+2. 點 ✕
+3. 點「Discard」","步驟 2：跳出 Discard Dialog：「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」
+步驟 3：回到 Batch Edit Room，room 裡的修改沒有保留",P2,"R-050, R-051",,未變更,新表格（REQ-001）
+TC-035,只剩 1 張,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 2 張照片，進入 Batch Edit Room
+3. 已進入刪除模式
+4. 今天沒勾過「Don't show again today」","1. 點第 2 張縮圖上的 ×
+2. 點「Remove」","步驟 1：跳出 Delete Confirm Dialog
+步驟 2：跳出 Last Photo Dialog：「Only 1 photo left」
+內文「Continue editing this photo in Single Photo mode to access more tools? Your current edits will be applied to the photo.」
+按鈕「Continue in Single Edit」在上、「Stay in Batch Edit」在下",P1,"R-060, R-061, R-093, R-094",,未變更,新表格（REQ-001）
+TC-036,只剩 1 張,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 2 張照片，進入 Batch Edit Room
+3. 第 2 張照片的 Delete Confirm Dialog 已開啟",點「Cancel」,"對話框關閉
+縮圖列仍在刪除模式，有 2 張",P2,"R-031, R-097",,未變更,新表格（REQ-001）
+TC-037,只剩 1 張,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 2 張照片，進入 Batch Edit Room
+3. 第 1 張已在「Adjustment」調整（Exposure +30）並按 ✓
+4. 刪掉第 2 張後 Last Photo Dialog 已開啟","1. 點「Continue in Single Edit」
+2. 在 Edit Room 點 Undo","步驟 1：開啟第 1 張的單張 Edit Room（「Quick Action」 「Edit」 「Enhance」 「Portrait」 「Effects」）
+步驟 1：第 1 張保有 Exposure 調整
+步驟 2：Exposure 調整不會被復原（batch 的編輯已套用到照片上）",P1,"R-062, R-095",,未變更,新表格（REQ-001）
+TC-038,只剩 1 張,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 2 張照片，進入 Batch Edit Room
+3. 第 1 張已在「Adjustment」調整並按 ✓
+4. 刪掉第 2 張後 Last Photo Dialog 已開啟","1. 點「Stay in Batch Edit」
+2. 點 Undo","步驟 1：停在 Batch Edit Room，縮圖列只剩 1 張
+步驟 2：第 1 張的 Adjustment 調整被復原（沒有壓平）",P1,"R-063, R-096",,未變更,新表格（REQ-001）
+TC-039,只剩 1 張,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 2 張照片，進入 Batch Edit Room
+3. 已選「Stay in Batch Edit」，剩 1 張","1. 長按最後這張縮圖
+2. 如果有 × 就點它","不會進入刪除模式：縮圖列沒有 ×，也沒有「Done」
+照片仍在縮圖列",P3,R-063,Q-3 回答（REQ-003）,修改,Q-3 已回答（REQ-003）：只剩 1 張時不能刪
+TC-040,只剩 1 張,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 2 張照片，進入 Batch Edit Room
+3. 今天已勾過「Don't show again today」（TC-011）
+4. 已進入刪除模式",點第 2 張縮圖上的 ×,"不跳 Delete Confirm Dialog
+直接跳出 Last Photo Dialog",P2,"R-060, R-032",排在 TC-011 之後,未變更,新表格（REQ-001）
+TC-041,只剩 1 張,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 2 張照片，進入 Batch Edit Room
+3. 已打開 Adjustment room","1. 把第 1 張的「Exposure」拉到 +30
+2. 刪掉第 2 張（長按 › × › 「Remove」）
+3. 點「Continue in Single Edit」","步驟 3：room 自動確認（不跳 Discard Dialog），接著開啟單張 Edit Room
+步驟 3：第 1 張保有 Exposure +30",P1,R-043,,未變更,新表格（REQ-001）
+TC-042,只剩 1 張,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 2 張照片，進入 Batch Edit Room
+3. 已打開 Adjustment room","1. 刪掉第 2 張（長按 › × › 「Remove」）
+2. 點「Stay in Batch Edit」","仍停在 Adjustment room
+縮圖列剩 1 張",P2,"R-043, R-063",Q-6 回答（REQ-003）,修改,Q-6 已回答（REQ-003）：留在該 room，只剩 1 張
+TC-043,Batch Edit Room 主畫面,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 第 2、4 張是沒有人物或主體的風景照（偵測不到主體）","1. 打開「Background Art」
+2. 開著「All」選一個背景
+3. 點 ✓","Batch Edit Room 跳出 toast 「2 photos skipped: no subject detected」
+第 2、4 張縮圖變暗並出現 ! 標示",P2,R-011,Design 302:10176；觸發條件已由 Q-1 回答確認（REQ-003）,修改,Q-1 已回答（REQ-003）：觸發條件同假設（Notes）
+TC-044,Feature room 版面,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 Text room",看一下 room 的畫面,"左上角是 ⓘ，右上角是帶勾選圖示的「All」
+比較鈕在畫布右下角，縮圖列在畫布下方
+分頁「Preset」 「Font」 「Style」在分類「Favorites」 「Trending」 「Back to school」 「Teens」 「Photos」上方
+底部列 ✕ / Undo / Redo / ⊕ / ✓",P3,R-070,Design 302:9605；297:4764 的「Present」是打錯（Q-4 回答，REQ-003）,修改,Q-4 已回答（REQ-003）：是「Preset」（Notes）
+TC-045,Feature room 版面,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 Sticker room",看一下 room 的畫面,"左上角是 ⓘ，右上角是「All」
+縮圖列在畫布下方
+分類標籤在貼圖格狀列表上方
+底部列 ✕ / Undo / Redo / ⊕ / ✓",P3,R-070,Design 297:9224,未變更,新表格（REQ-001）
+TC-046,Feature room 版面,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 Filter room",看一下 room 的畫面,"左上角是 ⓘ，右上角是「All」
+縮圖列在畫布下方
+強度滑桿和數值在分類標籤上方
+濾鏡有「Custom」 「Lomo」 「Artistic」 「B&W」
+底部列 ✕ / Undo / Redo / ⊕ / ✓",P3,R-070,Design 297:8787,未變更,新表格（REQ-001）
+TC-047,Feature room 版面,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 Background Art room",看一下 room 的畫面,"左上角是 ⓘ，右上角是「All」
+畫布左下角有鉛筆，縮圖列在畫布下方
+分頁「Background」 「Template」在分類標籤上方，列表最前面有新增圖片的格子
+底部列 ✕ / Undo / Redo / ⊕ / ✓",P3,R-070,Design 297:3734,未變更,新表格（REQ-001）
+TC-048,Feature room 版面,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 Text room",點左上角的 ⓘ,"跳出說明這個 room 的對話框
+記錄對話框的文字和關閉方式",P3,R-071,Q-5 回答（REQ-003）,修改,Q-5 已回答（REQ-003）：ⓘ 會跳出說明對話框
+TC-049,System Back,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已進入刪除模式",按 Android 系統返回鍵,"跟按「Done」一樣離開刪除模式
+照片都還在",P2,R-021,Q-7 回答（REQ-003）,修改,Q-7 已回答（REQ-003）：返回鍵跟按「Done」一樣（Notes）
+TC-050,System Back,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. Delete Confirm Dialog 已開啟",按 Android 系統返回鍵,"跟按「Cancel」一樣關閉對話框
+照片還在，縮圖列仍在刪除模式",P2,R-031,,未變更,新表格（REQ-001）
+TC-051,System Back,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. Adjustment room 已調 Exposure +30
+4. Discard Dialog 已開啟（點了 ✕）",按 Android 系統返回鍵,"跟按「Keep Editing」一樣關閉對話框
+room 仍保有 Exposure +30",P2,R-051,,未變更,新表格（REQ-001）
+TC-052,System Back,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 2 張照片，進入 Batch Edit Room
+3. Last Photo Dialog 已開啟",按 Android 系統返回鍵,"跟按「Stay in Batch Edit」一樣關閉對話框
+Batch Edit Room 仍開著，只剩 1 張",P2,R-063,Q-8 回答（REQ-003）,修改,Q-8 已回答（REQ-003）：返回鍵跟按「Stay in Batch Edit」一樣
+TC-053,System Back,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 Adjustment room","1. 把「Exposure」拉到 +30
+2. 按 Android 系統返回鍵",步驟 2：跟按 ✕ 一樣跳出 Discard Dialog,P2,R-050,,未變更,新表格（REQ-001）
+TC-054,System Back,"1. PhotoDirector Android 20.20.0（1/M）版本
+2. 從 Launcher 「Edit」 › Photo Picker 「Batch」分頁選 5 張照片，進入 Batch Edit Room
+3. 已打開 Adjustment room，沒做任何編輯","1. 刪掉一張照片（長按 › × › 「Remove」 › 「Done」）
+2. 按 Android 系統返回鍵","不跳 Discard Dialog
+回到 Batch Edit Room，剩 4 張",P2,R-052,,未變更,新表格（REQ-001）

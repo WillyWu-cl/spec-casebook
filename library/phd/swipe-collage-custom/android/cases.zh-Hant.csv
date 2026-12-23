@@ -1,6 +1,6 @@
 ﻿﻿編號,區塊,前置條件,操作步驟,預期結果,優先度,規格對應,備註,變更,變更原因
 TC-001,自訂畫布入口,已開啟版型頁（Collage 編輯室 › 「Scrollable Collage」橫幅），停在第一個分類頁籤,看縮圖清單的最上方,"第一排縮圖上方有一條滿版寬度的橫條「＋ Custom my canvas」
-橫條上沒有「NEW」標籤",P1,R-001,文字出自 PM 的 mockup（Q-11）。PM 看板在 2026-12-02 拿掉了「NEW」標籤（REQ-003）。,修改,REQ-003：PM 看板上的 Custom my canvas 橫條不再畫「NEW」標籤（2026-12-02 重讀 Figma）
+橫條上沒有「NEW」標籤",P1,R-001,文字出自 PM 的 mockup（Q-11）。PM 看板在 2026-12-02 拿掉了「NEW」標籤（REQ-003）。,未變更,REQ-003：PM 看板上的 Custom my canvas 橫條不再畫「NEW」標籤（2026-12-02 重讀 Figma）
 TC-002,自訂畫布入口,已開啟版型頁,"1. 依序點每一個分類頁籤（頁面上有的頁籤都要點）
 2. 在每個頁籤看清單的最上方",每個分類頁籤的第一排縮圖上方，都有「Custom my canvas」橫條,P2,R-002,記錄檢查過的頁籤名稱。,未變更,依 PM Figma 頁面 2864:2（2026-12-02）新建的表格
 TC-003,自訂畫布入口,已開啟版型頁（Collage 編輯室 › 「Scrollable Collage」橫幅），停在第一個分類頁籤,"1. 縮圖清單往下捲兩個畫面
@@ -210,7 +210,7 @@ TC-090,透明圖片警告（Removal / Enhance）,"1. Premium（VIP）帳號，KP
 4. 今天尚未勾選「Don't show again today」",點「Removal」,"跳出標題為「Transparent area detected」的視窗
 文字為「This image contains transparent areas. Transparent parts may turn black or white in the result.」
 有核取方塊「Don't show again today」，未勾選
-有「Cancel」和「Continue」兩個按鈕",P1,"R-049, R-051, R-057, R-059",Q-1：mockup 的兩個按鈕沒有文字，流程中稱為 Cancel / Continue。,未變更,依 PM Figma 頁面 2864:2（2026-12-02）新建的表格
+有「Cancel」（左邊灰色）和「Continue」（右邊橘色）兩個按鈕",P1,"R-049, R-051, R-057, R-059",裁定 REQ-007（Q-1）：左邊灰色是「Cancel」、右邊橘色是「Continue」，與流程箭頭的命名一致。,修改,R-051：Q-1 已回答（REQ-007），確認按鈕位置與顏色。
 TC-091,透明圖片警告（Removal / Enhance）,"1. Premium（VIP）帳號，KP-012
 2. 從「Custom my canvas」開啟的畫布（TC-004），其中有一個已用「Cutout」› ✓ 去背的自由圖片圖層（TC-048）
 3. 已選取該去背圖層
@@ -257,15 +257,16 @@ TC-095,透明圖片警告（Removal / Enhance）,"1. Premium（VIP）帳號，KP
 TC-096,透明圖片警告（Removal / Enhance）,"1. Premium（VIP）帳號，KP-012
 2. 從「Custom my canvas」開啟的畫布（TC-004），其中有一個已用「Cutout」› ✓ 去背的自由圖片圖層（TC-048）
 3. 已選取該去背圖層
-4. 昨天已勾選「Don't show again today」（TC-094 之後把手機日期往後調一天）",點「Removal」,再次跳出透明區域提示視窗,P3,R-052,隱藏條款「today」：把手機日期往後調一天（或隔天再跑），測完要把日期改回來。,未變更,依 PM Figma 頁面 2864:2（2026-12-02）新建的表格
+4. 昨天已勾選「Don't show again today」（TC-094 之後把手機日期往後調一天）",點「Removal」,再次跳出透明區域提示視窗,P3,R-052,隱藏條款「today」：把手機日期往後調一天（或隔天再跑）；接著在同一個調過的日期跑 TC-097，跑完 TC-097 再把日期改回來。,修改,執行順序：TC-097 現在會留下 Removal 的勾選（REQ-007），所以改在這列之後、同一個調過的日期執行。
 TC-097,透明圖片警告（Removal / Enhance）,"1. Premium（VIP）帳號，KP-012
 2. 從「Custom my canvas」開啟的畫布（TC-004），其中有一個已用「Cutout」› ✓ 去背的自由圖片圖層（TC-048）
 3. 已選取該去背圖層
-4. 今天尚未勾選「Don't show again today」","1. 點「Removal」
+4. 今天尚未勾選 Removal 的「Don't show again today」（手機日期已由 TC-096 往後調一天）","1. 點「Removal」
 2. 勾選「Don't show again today」
 3. 點「Cancel」
-4. 再點一次「Removal」","步驟 3：停留在畫布
-步驟 4：記錄是否跳出視窗（Q-2）",P2,"R-052, R-053",Q-2：規格沒說勾選後按 Cancel 是否算數。在 PM 回覆前，步驟 4 不論結果都記為 Fail（問題）。要在 TC-094 之前、當天尚未勾選時執行（單向狀態）。,未變更,依 PM Figma 頁面 2864:2（2026-12-02）新建的表格
+4. 再點一次「Removal」","步驟 3：視窗關閉，停留在畫布
+步驟 4：不會跳出視窗
+步驟 4：直接進入 Removal 編輯室",P2,"R-052, R-053",裁定 REQ-007（Q-2）：勾選後按「Cancel」關閉，當天剩下的時間仍算已勾選。單向狀態：緊接在 TC-096 之後、同一個調過的日期執行，跑完再把日期改回自動設定。,修改,R-052：Q-2 已回答（REQ-007），勾選後就算按「Cancel」關閉也算數。
 TC-098,透明圖片警告（Removal / Enhance）,"1. Premium (VIP) 帳號，KP-012
 2. 手機相簿中有一張含透明區域的 PNG（fixtures.md）
 3. 該 PNG 已放進版型的某個相框，並處於照片選取狀態（image focus）

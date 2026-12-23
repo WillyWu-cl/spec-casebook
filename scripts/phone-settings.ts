@@ -23,6 +23,7 @@
 // [package] may be left out with --feature <product>/<feature> (android.package in library/<product>/product.json) or
 // SPEC_AGENT_V2_ANDROID_PACKAGE. Restore what a row changed right after the row (run.md step 4).
 // Exit codes: 0 done, 1 did not take, 2 usage, 75 phone not reachable over adb.
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { OLD_NAME } from './lib/legacy-names.ts';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -54,7 +55,7 @@ const fail = (msg: string): never => { console.error(`phone-settings: ${msg}`); 
 if (!cmd || !serial) usage();
 
 function adb(args: string[], timeout = 60_000): string {
-  return execFileSync(ADB, ['-s', serial, ...args], { encoding: 'utf8', timeout, maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
+  return execFileSync(ADB, ['-s', serial, ...args], { windowsHide: true, encoding: 'utf8', timeout, maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
 }
 const sh = (line: string, timeout?: number) => adb(['shell', line], timeout);
 // Like sh, but returns stdout+stderr and never throws (pm prints refusals on stderr with exit 255).
@@ -62,12 +63,12 @@ function shTry(line: string): { ok: boolean; out: string } {
   try { return { ok: true, out: sh(`${line} 2>&1`) }; } catch (e: any) { return { ok: false, out: `${e.stdout ?? ''}${e.stderr ?? ''}` || String(e.message) }; }
 }
 const q = (s: string) => `'${s.replace(/'/g, `'\\''`)}'`;
-const pause = (sec: number) => execFileSync('sleep', [String(sec)]);
+const pause = (sec: number) => execFileSync('sleep', [String(sec)], { windowsHide: true });
 
 // The phone is there and authorized, or exit 75.
 {
   let line = '';
-  try { line = execFileSync(ADB, ['devices'], { encoding: 'utf8' }).split(/\r?\n/).find(l => l.startsWith(`${serial}\t`)) ?? ''; } catch {}
+  try { line = execFileSync(ADB, ['devices'], { windowsHide: true, encoding: 'utf8' }).split(/\r?\n/).find(l => l.startsWith(`${serial}\t`)) ?? ''; } catch {}
   if (!/\tdevice$/.test(line.trim() ? line : '')) {
     console.error(`BLOCKER (device): adb does not see ${serial} as an authorized device (${line.trim() || 'absent'}). Plug it in by USB, unlock it and allow USB debugging.`);
     process.exit(BLOCKER);

@@ -11,6 +11,7 @@
 // request, RD build note, other) and is written to <draft>/spec-agent-v1-gaps.json with an empty `decision` for the
 // report's reason (covered TC-… · older spec · stated differently · not from the spec · not covered). Decisions already
 // in the draft's file are kept; others are carried over from the newest earlier draft.
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';

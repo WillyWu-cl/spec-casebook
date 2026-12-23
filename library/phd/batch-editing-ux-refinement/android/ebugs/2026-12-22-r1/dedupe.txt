@@ -1,0 +1,8 @@
+Batch editing UX Refinement Android R1 (20.20.0 / 90202000, Pixel 8a) — dedupe per OS, 2026-12-22
+Pool: PhotoDirector Mobile for Android; ecl_query dedupe on upload/bodies.json (dedupe-raw.txt: 27 Batch_Editing candidates per entry), plus bugs --text 「Batch_Editing」, 「Batch Edit」, 「Batch」 (32 tickets, every open one read against every entry).
+PHA262026P0292	Background Art 「All」 does not skip photos with no subject (Propose Won't Fix: RD note 2026-12-22, the mask comes from the server, the ! shows only for a transparent mask; PM: expected result)	TC-043
+PHA262026P0307	Background Art Room has no ⊕ (and no 「Favorites」 category)	TC-047
+# PHA262026P0298	Not a duplicate (open, PM): Filter room Reset reach after 「All」; ISS-BUX-03 is the Filter room's ⊕ and filter list	TC-046
+# PHA262026P0303 / P0301	Not duplicates (open, PM): ✕ in an untouched Text Room, Back with the Text menu open; ISS-BUX-04 is the missing compare button	TC-044
+# PHA262026P0290	Not a duplicate (cancelled): 「Only 1 photo left」 dialog and the switch toast; this table follows the 740:* frames (Last Photo Dialog), TC-035 – TC-042 pass	TC-035
+# PHA262026P0057 – P0061, P0120 – P0125, P0224, P0255, P0272, P0294, P0296, P0305, P0308 – P0311	Not duplicates: other Batch Editing findings ranked by shared words only	-

@@ -29,6 +29,7 @@
 //        node scripts/at.ts <product>/<feature> export <AT checkout> [--overwrite]
 //            recorder: the files get the suite's next five-digit sequence numbers (test_00229_…); never replaces a file
 // What a run recorded: Android actions.jsonl (device-android.ts); iOS taps.jsonl + activity.log (device.ts).
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';

@@ -29,6 +29,7 @@
 //                                 via..., pull them with device.ts logs, close the share sheet, return to the Launcher.
 //                                 Then slice them per case: node scripts/log-slice.ts <run dir> <pull dir>
 // Every command prints what it saw; screenshots go to <run dir>/screenshots/setup-*.png.
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import './lib/legacy-names.ts';
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

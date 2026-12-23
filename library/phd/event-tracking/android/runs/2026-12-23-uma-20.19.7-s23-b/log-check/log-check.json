@@ -1,0 +1,669 @@
+{
+  "platform": "android",
+  "sheet": "【2026 NEW】PHDM Event (https://docs.google.com/spreadsheets/d/1TPeEqa-hh0j2VKUukcVUcm72M08xOdZwJ7m5QZnXh1w)",
+  "logs": [
+    "library\\phd\\event-tracking\\android\\runs\\2026-12-23-uma-20.19.7-s23-b\\logs\\U2S-a-20261223-120545\\by-case\\TC-040.txt",
+    "library\\phd\\event-tracking\\android\\runs\\2026-12-23-uma-20.19.7-s23-b\\logs\\U2S-a-20261223-120545\\by-case\\TC-041.txt",
+    "library\\phd\\event-tracking\\android\\runs\\2026-12-23-uma-20.19.7-s23-b\\logs\\U2S-a-20261223-120545\\by-case\\TC-042.txt",
+    "library\\phd\\event-tracking\\android\\runs\\2026-12-23-uma-20.19.7-s23-b\\logs\\U2S-a-20261223-120545\\by-case\\TC-043.txt",
+    "library\\phd\\event-tracking\\android\\runs\\2026-12-23-uma-20.19.7-s23-b\\logs\\U2S-a-20261223-120545\\by-case\\TC-044.txt",
+    "library\\phd\\event-tracking\\android\\runs\\2026-12-23-uma-20.19.7-s23-b\\logs\\U2S-a-20261223-120545\\by-case\\TC-046.txt",
+    "library\\phd\\event-tracking\\android\\runs\\2026-12-23-uma-20.19.7-s23-b\\logs\\U2S-a-20261223-120545\\by-case\\TC-047.txt",
+    "library\\phd\\event-tracking\\android\\runs\\2026-12-23-uma-20.19.7-s23-b\\logs\\U2S-a-20261223-120545\\by-case\\TC-049.txt",
+    "library\\phd\\event-tracking\\android\\runs\\2026-12-23-uma-20.19.7-s23-b\\logs\\U2S-a-20261223-120545\\by-case\\TC-051.txt",
+    "library\\phd\\event-tracking\\android\\runs\\2026-12-23-uma-20.19.7-s23-b\\logs\\U2S-a-20261223-120545\\by-case\\TC-054.txt",
+    "library\\phd\\event-tracking\\android\\runs\\2026-12-23-uma-20.19.7-s23-b\\logs\\U2S-a-20261223-120545\\by-case\\TC-136.txt",
+    "library\\phd\\event-tracking\\android\\runs\\2026-12-23-uma-20.19.7-s23-b\\logs\\U2S-a-20261223-120545\\by-case\\TC-140.txt",
+    "library\\phd\\event-tracking\\android\\runs\\2026-12-23-uma-20.19.7-s23-b\\logs\\U2S-a-20261223-120545\\by-case\\TC-141.txt",
+    "library\\phd\\event-tracking\\android\\runs\\2026-12-23-uma-20.19.7-s23-b\\logs\\U2S-a-20261223-120545\\logcat-buffer.txt",
+    "library\\phd\\event-tracking\\android\\runs\\2026-12-23-uma-20.19.7-s23-b\\logs\\U2S-a-20261223-120545\\logcat-live.txt"
+  ],
+  "sinks": [
+    {
+      "name": "uma",
+      "tag": "[PHD-A][UMA]"
+    },
+    {
+      "name": "mixpanel",
+      "tag": "[PHD-A][Mixpanel]"
+    }
+  ],
+  "primary": "uma",
+  "fired": 837,
+  "findings": [
+    {
+      "kind": "extra-param",
+      "event": "ArtisticAvatar_Result_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:1576 2026-12-23 11:32:11.271",
+      "detail": "Param 「image_number」=\"1\" is not in the sheet for this event"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:5789 2026-12-23 11:32:28.669",
+      "detail": "feature: 「artistic_avatar」 is not in the sheet's list (ai_creative_studio, character_motion_swap, ai_try_on, ai_glow_up, ai_face_swap, ai_hairstyle, hair_volume, ai_background, …)"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:5789 2026-12-23 11:32:28.669",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "extra-param",
+      "event": "ArtisticAvatar_Generate_Status",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:5793 2026-12-23 11:32:28.671",
+      "detail": "Param 「free_quantity」=\"false\" is not in the sheet for this event"
+    },
+    {
+      "kind": "value",
+      "event": "Photo_Tab_Appear",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:9441 2026-12-23 11:35:08.744",
+      "detail": "tab: 「Quick Action」 is not in the sheet's list (Edit, Enhance, Portrait, Effect)"
+    },
+    {
+      "kind": "value",
+      "event": "Photo_Tab_Appear",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:9487 2026-12-23 11:35:08.772",
+      "detail": "tab: 「Quick Action」 is not in the sheet's list (Edit, Enhance, Portrait, Effect)"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:9682 2026-12-23 11:35:20.305",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:11404 2026-12-23 11:37:52.283",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:11739 2026-12-23 11:38:38.888",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:12028 2026-12-23 11:39:27.316",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:12028 2026-12-23 11:39:27.316",
+      "detail": "category: 「pet」 is not in the sheet's list (female, male, pet&doll)"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:12695 2026-12-23 11:40:55.711",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Result_Save",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:12861 2026-12-23 11:41:49.965",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:14997 2026-12-23 11:44:27.907",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "not-in-sheet",
+      "event": "Firebase_RemoteConfig_Fetch",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:15885 2026-12-23 11:45:45.326",
+      "detail": "Event is not in the sheet"
+    },
+    {
+      "kind": "value",
+      "event": "Photo_Tab_Appear",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:18639 2026-12-23 11:46:15.772",
+      "detail": "tab: 「Quick Action」 is not in the sheet's list (Edit, Enhance, Portrait, Effect)"
+    },
+    {
+      "kind": "value",
+      "event": "Photo_Tab_Appear",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:18754 2026-12-23 11:46:15.924",
+      "detail": "tab: 「Quick Action」 is not in the sheet's list (Edit, Enhance, Portrait, Effect)"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:19675 2026-12-23 11:49:31.580",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "Photo_Tab_Appear",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:19750 2026-12-23 11:49:44.114",
+      "detail": "tab: 「Quick Action」 is not in the sheet's list (Edit, Enhance, Portrait, Effect)"
+    },
+    {
+      "kind": "extra-param",
+      "event": "Photo_User_Import",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:20113 2026-12-23 11:49:48.426",
+      "detail": "Param 「used_features」=[\"ai_enhance\"] is not in the sheet for this event"
+    },
+    {
+      "kind": "extra-param",
+      "event": "Photo_User_Import",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:20113 2026-12-23 11:49:48.426",
+      "detail": "Param 「used_enhance」=[\"advanced_general\"] is not in the sheet for this event"
+    },
+    {
+      "kind": "extra-param",
+      "event": "Photo_User_Import",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:20113 2026-12-23 11:49:48.426",
+      "detail": "Param 「user_photo_background」=[\"outdoor\"] is not in the sheet for this event"
+    },
+    {
+      "kind": "extra-param",
+      "event": "Photo_User_Import",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:20113 2026-12-23 11:49:48.426",
+      "detail": "Param 「user_photo_portrait」=[\"others\"] is not in the sheet for this event"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Result_Save",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:20738 2026-12-23 11:51:07.837",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Result_Save",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:20813 2026-12-23 11:51:30.026",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:21740 2026-12-23 11:52:40.155",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "Photo_Tab_Appear",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:21950 2026-12-23 11:53:12.053",
+      "detail": "tab: 「Quick Action」 is not in the sheet's list (Edit, Enhance, Portrait, Effect)"
+    },
+    {
+      "kind": "value",
+      "event": "Photo_Tab_Appear",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:22415 2026-12-23 11:53:24.590",
+      "detail": "tab: 「Quick Action」 is not in the sheet's list (Edit, Enhance, Portrait, Effect)"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:23819 2026-12-23 11:55:02.881",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Result_Save",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:24011 2026-12-23 11:56:14.159",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "Photo_Tab_Appear",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:25063 2026-12-23 11:57:06.280",
+      "detail": "tab: 「Quick Action」 is not in the sheet's list (Edit, Enhance, Portrait, Effect)"
+    },
+    {
+      "kind": "value",
+      "event": "Photo_Tab_Appear",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:25192 2026-12-23 11:57:06.372",
+      "detail": "tab: 「Quick Action」 is not in the sheet's list (Edit, Enhance, Portrait, Effect)"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:25429 2026-12-23 11:57:18.417",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:25429 2026-12-23 11:57:18.417",
+      "detail": "expand_ratio: 「[\"1_1\"]」 is not in the sheet's list (size)"
+    },
+    {
+      "kind": "value",
+      "event": "Photo_Tab_Appear",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:26231 2026-12-23 11:58:17.494",
+      "detail": "tab: 「Quick Action」 is not in the sheet's list (Edit, Enhance, Portrait, Effect)"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:27635 2026-12-23 11:58:35.076",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "Photo_Tab_Appear",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:27823 2026-12-23 11:59:21.610",
+      "detail": "tab: 「Quick Action」 is not in the sheet's list (Edit, Enhance, Portrait, Effect)"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:40834 2026-12-23 12:01:43.792",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:42011 2026-12-23 12:03:18.655",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:43272 2026-12-23 12:05:08.090",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-live.txt:1506 2026-12-23 11:14:59.517",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-live.txt:2452 2026-12-23 11:19:29.499",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-live.txt:2823 2026-12-23 11:20:17.095",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-live.txt:3201 2026-12-23 11:20:55.438",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-live.txt:4792 2026-12-23 11:21:54.824",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "Photo_Tab_Appear",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-live.txt:7106 2026-12-23 11:23:06.008",
+      "detail": "tab: 「Quick Action」 is not in the sheet's list (Edit, Enhance, Portrait, Effect)"
+    },
+    {
+      "kind": "value",
+      "event": "Photo_Tab_Appear",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-live.txt:7252 2026-12-23 11:23:06.120",
+      "detail": "tab: 「Quick Action」 is not in the sheet's list (Edit, Enhance, Portrait, Effect)"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-live.txt:7559 2026-12-23 11:23:19.343",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "not-in-sheet",
+      "event": "AIHairColor_Generate_Status",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-live.txt:7569 2026-12-23 11:23:48.034",
+      "detail": "Event is not in the sheet"
+    },
+    {
+      "kind": "extra-param",
+      "event": "Photo_User_Import",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-live.txt:8046 2026-12-23 11:24:30.027",
+      "detail": "Param 「user_photo_background」=[\"outdoor\"] is not in the sheet for this event"
+    },
+    {
+      "kind": "extra-param",
+      "event": "Photo_User_Import",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-live.txt:8046 2026-12-23 11:24:30.027",
+      "detail": "Param 「user_photo_portrait」=[\"others\"] is not in the sheet for this event"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-live.txt:9880 2026-12-23 11:27:00.091",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-live.txt:10258 2026-12-23 11:27:55.687",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-live.txt:10662 2026-12-23 11:28:56.706",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "value",
+      "event": "Photo_Tab_Appear",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-live.txt:11604 2026-12-23 11:30:05.555",
+      "detail": "tab: 「Quick Action」 is not in the sheet's list (Edit, Enhance, Portrait, Effect)"
+    },
+    {
+      "kind": "value",
+      "event": "Photo_Tab_Appear",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-live.txt:11730 2026-12-23 11:30:05.627",
+      "detail": "tab: 「Quick Action」 is not in the sheet's list (Edit, Enhance, Portrait, Effect)"
+    },
+    {
+      "kind": "value",
+      "event": "GenAI_Feature_Generate",
+      "sink": "uma",
+      "where": "U2S-a-20261223-120545/logcat-live.txt:12050 2026-12-23 11:30:33.234",
+      "detail": "is_customize: 「FALSE」 differs from the sheet's 「false」 only in case"
+    },
+    {
+      "kind": "sink-extra",
+      "event": "Photo_Feature_Appear",
+      "sink": "mixpanel",
+      "where": "U2S-a-20261223-120545/logcat-buffer.txt:27500",
+      "detail": "1 of 2 「mixpanel」 record(s) have no identical 「uma」 record"
+    }
+  ],
+  "fired_events": {
+    "AITryOn_Generate_Status": 4,
+    "Credit_View_Appear": 1,
+    "Monetize_Subscription_Appear": 2,
+    "Monetize_Subscription_Buy": 1,
+    "Monetize_Subscription_Pay": 1,
+    "AIMagicStudio_Feature_Appear": 61,
+    "Launcher_Wall_Appear": 20,
+    "AIMagicStudio_Feature_Tap": 12,
+    "ArtisticAvatar_Result_Generate": 1,
+    "GenAI_Feature_Generate": 25,
+    "ArtisticAvatar_Generate_Status": 1,
+    "ArtisticAvatar_Result_Save": 1,
+    "Launcher_Shortcut_Appear": 146,
+    "Photo_Tab_Appear": 75,
+    "Photo_Feature_Appear": 12,
+    "Launcher_Shortcut_Tap": 3,
+    "Artwork_Result_Save": 5,
+    "GenAI_Result_Save": 5,
+    "Firebase_RemoteConfig_Fetch": 1,
+    "Push_View_Click": 2,
+    "Launcher_TopBanner_Appear": 1,
+    "Launcher_Trendy_Appear": 2,
+    "Launcher_SeasonalBanner_Appear": 6,
+    "Photo_Tab_Click": 1,
+    "AIEnhanceAdvanced_Generate_Status": 1,
+    "Photo_Feature_Apply": 2,
+    "Photo_Result_Save": 2,
+    "SavePage_Media_Appear": 12,
+    "RatingDialog_Appear": 1,
+    "Photo_User_Import": 2,
+    "RatingDialog_Tap": 1,
+    "AICreativeStudio_Generate_Status": 4,
+    "AIHairColor_Generate_Status": 1,
+    "AIHairStyle_Generate_Status": 3
+  },
+  "first_line": {
+    "AITryOn_Generate_Status": "by-case/TC-042.txt:31 2026-12-23 11:38:14.461",
+    "Credit_View_Appear": "by-case/TC-042.txt:173 2026-12-23 11:42:08.430",
+    "Monetize_Subscription_Appear": "by-case/TC-136.txt:213 2026-12-23 11:46:28.643",
+    "Monetize_Subscription_Buy": "by-case/TC-136.txt:228 2026-12-23 11:46:54.835",
+    "Monetize_Subscription_Pay": "by-case/TC-136.txt:248 2026-12-23 11:47:17.806",
+    "AIMagicStudio_Feature_Appear": "U2S-a-20261223-120545/logcat-buffer.txt:447 2026-12-23 11:31:22.877",
+    "Launcher_Wall_Appear": "U2S-a-20261223-120545/logcat-buffer.txt:522 2026-12-23 11:31:23.875",
+    "AIMagicStudio_Feature_Tap": "U2S-a-20261223-120545/logcat-buffer.txt:743 2026-12-23 11:31:35.456",
+    "ArtisticAvatar_Result_Generate": "U2S-a-20261223-120545/logcat-buffer.txt:1576 2026-12-23 11:32:11.271",
+    "GenAI_Feature_Generate": "U2S-a-20261223-120545/logcat-buffer.txt:5789 2026-12-23 11:32:28.669",
+    "ArtisticAvatar_Generate_Status": "U2S-a-20261223-120545/logcat-buffer.txt:5793 2026-12-23 11:32:28.671",
+    "ArtisticAvatar_Result_Save": "U2S-a-20261223-120545/logcat-buffer.txt:5891 2026-12-23 11:33:52.729",
+    "Launcher_Shortcut_Appear": "U2S-a-20261223-120545/logcat-buffer.txt:9025 2026-12-23 11:34:53.889",
+    "Photo_Tab_Appear": "U2S-a-20261223-120545/logcat-buffer.txt:9441 2026-12-23 11:35:08.744",
+    "Photo_Feature_Appear": "U2S-a-20261223-120545/logcat-buffer.txt:9570 2026-12-23 11:35:08.836",
+    "Launcher_Shortcut_Tap": "U2S-a-20261223-120545/logcat-buffer.txt:10135 2026-12-23 11:36:39.079",
+    "Artwork_Result_Save": "U2S-a-20261223-120545/logcat-buffer.txt:12857 2026-12-23 11:41:49.962",
+    "GenAI_Result_Save": "U2S-a-20261223-120545/logcat-buffer.txt:12861 2026-12-23 11:41:49.965",
+    "Firebase_RemoteConfig_Fetch": "U2S-a-20261223-120545/logcat-buffer.txt:15885 2026-12-23 11:45:45.326",
+    "Push_View_Click": "U2S-a-20261223-120545/logcat-buffer.txt:16072 2026-12-23 11:45:46.823",
+    "Launcher_TopBanner_Appear": "U2S-a-20261223-120545/logcat-buffer.txt:16136 2026-12-23 11:45:46.913",
+    "Launcher_Trendy_Appear": "U2S-a-20261223-120545/logcat-buffer.txt:16514 2026-12-23 11:45:47.116",
+    "Launcher_SeasonalBanner_Appear": "U2S-a-20261223-120545/logcat-buffer.txt:16566 2026-12-23 11:45:47.211",
+    "Photo_Tab_Click": "U2S-a-20261223-120545/logcat-buffer.txt:19477 2026-12-23 11:48:15.259",
+    "AIEnhanceAdvanced_Generate_Status": "U2S-a-20261223-120545/logcat-buffer.txt:19679 2026-12-23 11:49:31.580",
+    "Photo_Feature_Apply": "U2S-a-20261223-120545/logcat-buffer.txt:19730 2026-12-23 11:49:44.108",
+    "Photo_Result_Save": "U2S-a-20261223-120545/logcat-buffer.txt:19858 2026-12-23 11:49:47.908",
+    "SavePage_Media_Appear": "U2S-a-20261223-120545/logcat-buffer.txt:19863 2026-12-23 11:49:47.910",
+    "RatingDialog_Appear": "U2S-a-20261223-120545/logcat-buffer.txt:19989 2026-12-23 11:49:48.122",
+    "Photo_User_Import": "U2S-a-20261223-120545/logcat-buffer.txt:20113 2026-12-23 11:49:48.426",
+    "RatingDialog_Tap": "U2S-a-20261223-120545/logcat-buffer.txt:20139 2026-12-23 11:50:12.475",
+    "AICreativeStudio_Generate_Status": "U2S-a-20261223-120545/logcat-live.txt:1628 2026-12-23 11:15:37.352",
+    "AIHairColor_Generate_Status": "U2S-a-20261223-120545/logcat-live.txt:7569 2026-12-23 11:23:48.034",
+    "AIHairStyle_Generate_Status": "U2S-a-20261223-120545/logcat-live.txt:10020 2026-12-23 11:27:23.520"
+  },
+  "seen_values": [
+    "AICreativeStudio_Generate_Status|generate_status|succeed",
+    "AICreativeStudio_Generate_Status|prompt|$prompt",
+    "AICreativeStudio_Generate_Status|style|$style_id",
+    "AICreativeStudio_Generate_Status|subscription_plan|free",
+    "AIEnhanceAdvanced_Generate_Status|generate_status|succeed",
+    "AIEnhanceAdvanced_Generate_Status|subscription_plan|paid",
+    "AIHairStyle_Generate_Status|category|female",
+    "AIHairStyle_Generate_Status|category|male",
+    "AIHairStyle_Generate_Status|generate_status|succeed",
+    "AIHairStyle_Generate_Status|style|$style_id",
+    "AIHairStyle_Generate_Status|subscription_plan|free",
+    "AIMagicStudio_Feature_Appear|feature|$feature_name",
+    "AIMagicStudio_Feature_Appear|feature|my_artwork",
+    "AIMagicStudio_Feature_Appear|subscription_plan|free",
+    "AIMagicStudio_Feature_Appear|subscription_plan|paid",
+    "AIMagicStudio_Feature_Tap|feature|$feature_name",
+    "AIMagicStudio_Feature_Tap|feature|my_artwork",
+    "AIMagicStudio_Feature_Tap|subscription_plan|free",
+    "AIMagicStudio_Feature_Tap|subscription_plan|paid",
+    "AITryOn_Generate_Status|category|female",
+    "AITryOn_Generate_Status|category|male",
+    "AITryOn_Generate_Status|category|pet & doll",
+    "AITryOn_Generate_Status|generate_status|nsfw_failed",
+    "AITryOn_Generate_Status|generate_status|succeed",
+    "AITryOn_Generate_Status|style|$style_id",
+    "AITryOn_Generate_Status|subscription_plan|free",
+    "AITryOn_Generate_Status|upload_apparel_photo_quantity|[number]",
+    "ArtisticAvatar_Generate_Status|category|female",
+    "ArtisticAvatar_Generate_Status|generate_status|succeed",
+    "ArtisticAvatar_Generate_Status|style|$style_id",
+    "ArtisticAvatar_Generate_Status|subscription_plan|free",
+    "ArtisticAvatar_Result_Generate|category|Female",
+    "ArtisticAvatar_Result_Generate|from|AIPhoto",
+    "ArtisticAvatar_Result_Generate|subscription_plan|free",
+    "ArtisticAvatar_Result_Generate|used_styles|[$style_id]",
+    "ArtisticAvatar_Result_Save|category|Female",
+    "ArtisticAvatar_Result_Save|subscription_plan|free",
+    "ArtisticAvatar_Result_Save|used_styles|[$style_id]",
+    "Artwork_Result_Save|subscription_plan|free",
+    "Artwork_Result_Save|subscription_plan|paid",
+    "Artwork_Result_Save|tab|$feature_name",
+    "Credit_View_Appear|from|tabBar_mine_credit",
+    "Credit_View_Appear|subscription_plan|free",
+    "GenAI_Feature_Generate|category|female",
+    "GenAI_Feature_Generate|category|male",
+    "GenAI_Feature_Generate|custom_add_image|[number]",
+    "GenAI_Feature_Generate|feature|ai_background",
+    "GenAI_Feature_Generate|feature|ai_creative_studio",
+    "GenAI_Feature_Generate|feature|ai_enhance_advanced",
+    "GenAI_Feature_Generate|feature|ai_expand",
+    "GenAI_Feature_Generate|feature|ai_glow_up",
+    "GenAI_Feature_Generate|feature|ai_group_shot",
+    "GenAI_Feature_Generate|feature|ai_hair_color",
+    "GenAI_Feature_Generate|feature|ai_hairstyle",
+    "GenAI_Feature_Generate|feature|ai_replace",
+    "GenAI_Feature_Generate|feature|ai_scene",
+    "GenAI_Feature_Generate|feature|ai_try_on",
+    "GenAI_Feature_Generate|feature|hair_volume",
+    "GenAI_Feature_Generate|feature|image_fusion",
+    "GenAI_Feature_Generate|free_quantity|false",
+    "GenAI_Feature_Generate|from|AIPhoto",
+    "GenAI_Feature_Generate|from|Launcher_Shortcut",
+    "GenAI_Feature_Generate|prompt|$prompt",
+    "GenAI_Feature_Generate|replace_mode|prompt",
+    "GenAI_Feature_Generate|replace_mode|ref_image",
+    "GenAI_Feature_Generate|style|$style_id",
+    "GenAI_Feature_Generate|style|[$ai_sketch_realistic_id]",
+    "GenAI_Feature_Generate|subscription_plan|free",
+    "GenAI_Feature_Generate|subscription_plan|paid",
+    "GenAI_Feature_Generate|upload_apparel_photo_quantity|[number]",
+    "GenAI_Result_Save|feature|ai_creative_studio",
+    "GenAI_Result_Save|feature|ai_enhance_advanced",
+    "GenAI_Result_Save|feature|ai_group_shot",
+    "GenAI_Result_Save|feature|ai_try_on",
+    "GenAI_Result_Save|model|image",
+    "GenAI_Result_Save|style|$style_id",
+    "GenAI_Result_Save|subscription_plan|free",
+    "GenAI_Result_Save|subscription_plan|paid",
+    "GenAI_Result_Save|use_case|I2I",
+    "Launcher_SeasonalBanner_Appear|style|$style_id",
+    "Launcher_SeasonalBanner_Appear|subscription_plan|free",
+    "Launcher_Shortcut_Appear|shortcut|$feature_name",
+    "Launcher_Shortcut_Appear|subscription_plan|free",
+    "Launcher_Shortcut_Appear|subscription_plan|paid",
+    "Launcher_Shortcut_Tap|subscription_plan|free",
+    "Launcher_TopBanner_Appear|banner|[$banner_id]",
+    "Launcher_TopBanner_Appear|subscription_plan|free",
+    "Launcher_Trendy_Appear|style|$style_id",
+    "Launcher_Trendy_Appear|subscription_plan|free",
+    "Launcher_Wall_Appear|subscription_plan|free",
+    "Launcher_Wall_Appear|subscription_plan|paid",
+    "Monetize_Subscription_Appear|feature|$feature_name",
+    "Monetize_Subscription_Appear|feature|ai_hair_color",
+    "Monetize_Subscription_Appear|from|AIPhoto",
+    "Monetize_Subscription_Appear|iap_trigger_by|Paid style applied",
+    "Monetize_Subscription_Appear|is_no_credit|$false",
+    "Monetize_Subscription_Appear|room|photo",
+    "Monetize_Subscription_Appear|subscription_plan|free",
+    "Monetize_Subscription_Appear|used_hair_color|$guid",
+    "Monetize_Subscription_Buy|feature|$feature_name",
+    "Monetize_Subscription_Buy|feature|ai_hair_color",
+    "Monetize_Subscription_Buy|from|AIPhoto",
+    "Monetize_Subscription_Buy|iap_trigger_by|Paid style applied",
+    "Monetize_Subscription_Buy|is_no_credit|$false",
+    "Monetize_Subscription_Buy|room|photo",
+    "Monetize_Subscription_Buy|sku|$sku_id",
+    "Monetize_Subscription_Buy|subscription_plan|free",
+    "Monetize_Subscription_Buy|trial|$false",
+    "Monetize_Subscription_Buy|used_hair_color|$guid",
+    "Monetize_Subscription_Pay|feature|$feature_name",
+    "Monetize_Subscription_Pay|feature|ai_hair_color",
+    "Monetize_Subscription_Pay|from|AIPhoto",
+    "Monetize_Subscription_Pay|iap_trigger_by|Paid style applied",
+    "Monetize_Subscription_Pay|is_no_credit|$false",
+    "Monetize_Subscription_Pay|room|photo",
+    "Monetize_Subscription_Pay|sku|$sku_id",
+    "Monetize_Subscription_Pay|status|succeed",
+    "Monetize_Subscription_Pay|subscription_plan|paid",
+    "Monetize_Subscription_Pay|trial|$false",
+    "Monetize_Subscription_Pay|used_hair_color|$guid",
+    "Photo_Feature_Appear|feature|[$feature_name]",
+    "Photo_Feature_Appear|feature|ai_enhance",
+    "Photo_Feature_Appear|subscription_plan|free",
+    "Photo_Feature_Appear|subscription_plan|paid",
+    "Photo_Feature_Apply|feature|[$feature_name]",
+    "Photo_Feature_Apply|feature|advanced_general",
+    "Photo_Feature_Apply|feature|ai_enhance",
+    "Photo_Feature_Apply|subscription_plan|paid",
+    "Photo_Result_Save|subscription_plan|free",
+    "Photo_Result_Save|subscription_plan|paid",
+    "Photo_Result_Save|used_enhance|advanced_general",
+    "Photo_Result_Save|used_features|[$feature_name]",
+    "Photo_Tab_Appear|subscription_plan|free",
+    "Photo_Tab_Appear|subscription_plan|paid",
+    "Photo_Tab_Appear|tab|Edit",
+    "Photo_Tab_Appear|tab|Effect",
+    "Photo_Tab_Appear|tab|Enhance",
+    "Photo_Tab_Appear|tab|Portrait",
+    "Photo_Tab_Click|subscription_plan|paid",
+    "Photo_Tab_Click|tab|Enhance",
+    "Photo_User_Import|subscription_plan|free",
+    "Photo_User_Import|subscription_plan|paid",
+    "Push_View_Click|subscription_plan|free",
+    "RatingDialog_Appear|subscription_plan|paid",
+    "RatingDialog_Tap|star|$star amount",
+    "RatingDialog_Tap|subscription_plan|paid",
+    "SavePage_Media_Appear|social_media|facebook",
+    "SavePage_Media_Appear|social_media|instagram",
+    "SavePage_Media_Appear|social_media|more",
+    "SavePage_Media_Appear|social_media|pinterest",
+    "SavePage_Media_Appear|social_media|snapchat",
+    "SavePage_Media_Appear|social_media|tiktok",
+    "SavePage_Media_Appear|subscription_plan|free",
+    "SavePage_Media_Appear|subscription_plan|paid"
+  ]
+}

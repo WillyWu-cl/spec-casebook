@@ -1,0 +1,45 @@
+PHA262026P0260    NewCreated      3    RD         202612161  WILLY_WU        PHD-A 20.20.0 - [AIAgent] AI Group Shot: Tracking: GenAI_Feature_Generate is sent without style
+PHA262026P0259    NewCreated      3    RD         202612161  WILLY_WU        PHD-A 20.20.0 - [AIAgent] AI Try-On: Tracking: Pet & Doll style sends GenAI_Feature_Generate category "pet", not "pet&doll"
+PHA262026P0258    NewCreated      3    RD         202612161  WILLY_WU        PHD-A 20.20.0 - [AIAgent] AI Photos: Tracking: AIMagicStudio_Feature_Appear never sent for AI Group Shot, AI Try-On, AI Hair Color tiles
+PHA262026P0257    NewCreated      3    RD         202612161  WILLY_WU        PHD-A 20.20.0 - [AIAgent] Launcher: Tracking: tapping a Trendy item sends no Launcher_Trendy_Tap
+PHA262026P0256    NewCreated      3    RD         202612161  WILLY_WU        PHD-A 20.20.0 - [AIAgent] Launcher: Tracking: Seasonal banner View all sends from seasonal_banner_view_more, not seasonal_banner_view_all
+PHA262026P0255    NewCreated      3    RD         202612161  WILLY_WU        PHD-A 20.20.0 - [AIAgent] Launcher: Tracking: Launcher_Shortcut_Appear on launch lists hidden shortcuts, misses Batch_Editing
+PHA262026P0254    RDResolved      3    RD         202612081  WILLY_WU        PHD-A 20.19.5 - [AIAgent] My_AI_Artwork: After [Select All] and one unselect, back from Edit or Collage reselects all
+PHA262026P0253    RDResolved      3    RD         202612081  WILLY_WU        PHD-A 20.19.5 - [AIAgent] My_AI_Artwork: [Select All] stays checked after unselecting artworks one by one
+PHA262026P0252    RDResolved      3    RD         202612081  WILLY_WU        PHD-A 20.19.5 - [AIAgent] My_AI_Artwork: The selection is cleared after going back from Edit or Collage in select mode
+PHA262026P0251    NewCreated      3    RD         202612081  WILLY_WU        PHD-A 20.19.5 - [AIAgent][UI] Text: Some font names in the Font list are hard to read in light and dark mode
+PHA262026P0217    Assigned        3    RD         202612040  ALLENCW_CHEN    PHD-A 20.20.0 - [AIFound][Foldable][Tier3][Inner-Landscape] Editor: Returning from AI Edit Agent resets the tool tab to Edit
+PHA262026P0212    Assigned        3    RD         202612040  ALLENCW_CHEN    PHD-A 20.20.0 - [AIFound][Foldable][Tier2][Inner-Landscape] AI Edit Agent: Enter on a hardware keyboard adds a line instead of sending
+PHA262026P0211    NeedCodeReview  2    RD         202612040  ALLENCW_CHEN    PHD-A 20.20.0 - [AIFound][Foldable][Tier2][Inner-Landscape][UI] AI Edit Agent: The new-feature pop-up is cut off and 「Try Now!」 is 15dp high
+PHA262026P0191    NewCreated      3    RD         202612040  WILLY_WU        PHD-A 20.19.5 - [AIAgent] Edit_Room: People Background and Body Reshape keep native memory after leaving the Editor
+PHA262026P0190    NeedCodeReview  3    RD         202612040  WILLY_WU        PHD-A 20.19.5 - [AIAgent] Cutout: Each use keeps about 90 MB of graphics memory, not freed after leaving the Editor
+PHA26V202P0009    NewCreated      3    RD         v20261202  WILLY_WU        PHD-A 20.19.5 - [AIAgent] AI_Edit_Agent: Chip stays Import a photo after a photo is imported from the Launcher entry
+PHA26V202P0008    NewCreated      3    RD         v20261202  WILLY_WU        PHD-A 20.19.5 - [AIAgent] AI_Edit_Agent: Prompt is not prefilled with Suggest me what to edit after Import a photo chip
+PHA26V202P0007    NewCreated      3    PM         v20261202  WILLY_WU        PHD-A 20.19.5 - [AIAgent][UX] GenAI_AutoSave_Dialog: AI Headshot and AI Try-On never show the dialog, no Home on result
+PHA26V202P0006    Close           2    RD         v20261202  WILLY_WU        PHD-A 20.19.5 - [AIAgent] AI Exposure: Saved AI result has no C2PA Content Credentials (no manifest)
+PHA26V202P0005    RDResolved      2    RD         v20261202  WILLY_WU        PHD-A 20.19.5 - [AIAgent] AI Enhance: Saved AI result has no C2PA Content Credentials (no manifest)
+PHA26V202P0004    Close           2    RD         v20261202  WILLY_WU        PHD-A 20.19.5 - [AIAgent] AI Scene: Saved AI result has no C2PA Content Credentials (no manifest)
+PHA26V202P0003    Close           2    RD         v20261202  WILLY_WU        PHD-A 20.19.5 - [AIAgent] AI Background: Saved AI result has no C2PA Content Credentials (no manifest)
+PHA26V202P0002    Close           2    RD         v20261202  WILLY_WU        PHD-A 20.19.5 - [AIAgent] AI Glow Up: Saved AI result has no C2PA Content Credentials (no manifest)
+PHA26V202P0001    Close           2    RD         v20261202  WILLY_WU        PHD-A 20.19.5 - [AIAgent] AI Removal: Saved AI result has no C2PA Content Credentials (no manifest)
+PHA262026P0187    RDResolved      3    RD         202612022  WILLY_WU        PHD-A 20.19.5 - [AIAgent][UI] Swipe_Collage: Template Preview of a PRO template shows no 「PRO」 icon
+PHA262026P0186    Close           3    RD         202611301  WILLY_WU        PHD-A 20.19.5 - [AIAgent] Edit_Room: Native memory grows with each Deblur or Filter use and is not freed after leaving
+PHA262026P0185    RDResolved      3    RD         202611301  WILLY_WU        PHD-A 20.19.5 - [AIAgent] AI_Denoise: Processing gets slower with each run (7.5 s to 12 s) until the APP restarts
+PHA262026P0184    Close           2    RD         202611301  WILLY_WU        PHD-A 20.19.5 - [AIAgent] Camera: Live makeup shown in the preview is missing from the saved photo
+PHA262026P0182    Close           2    RD         202611241  WILLY_WU        PHD-A 20.19.0 - [AIAgent] AI_Removal: The APP crashes after switching tabs and pressing Back while removal is processing
+PHA262026P0176    NewCreated      3    PM         202611241  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UX] Reel_Creator: Ordinary face photos rejected as CELEBRITY, with no reason on 「!」 or Next
+PHA262026P0175    NewCreated      3    PM         202611241  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UX] Reel_Creator: Back after Generate reopens the filled confirm page, risking a 2nd charge
+PHA262026P0169    Assigned        2    RD         202611241  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Mosaic: The APP crashes after entering and leaving Mosaic about 100 times in one session
+PHA262026P0168    NewCreated      3    PM         202611241  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UX] Swipe_Collage: Black frames are almost invisible on the Frame panel's dark tiles
+PHA262026P0167    Cancelled       4    PM         202611232  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UX] Swipe_Collage: Frame selection box far exceeds the frame; its menu covers nearby text
+PHA262026P0166    NewCreated      3    PM         202611241  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UX] Swipe_Collage: At 10 pages the strip's move and ••• buttons shrink to about 12 dp
+PHA262026P0165    NewCreated      3    PM         202611241  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UX] Swipe_Collage: Cross-page frame hangs past the last page after a page move or page removal
+PHA262026P0164    RDResolved      3    RD         202611241  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Pages ✓ returns the Canvas to page 3, not the selected new page 4
+PHA262026P0163    NeedCodeReview  4    RD         202611231  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UI] Swipe_Collage: A tap outside the page selects a template sticker
+PHA262026P0162    Close           3    RD         202611231  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Removal room shows the photo without its Adjustments
+PHA262026P0161    RDResolved      3    RD         202611231  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Year-end Recap 3-photo template text falls off the page and is cut on save
+PHA262026P0160    Close           3    RD         202611231  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Frame 「+」 needs two taps; the first selects the layer over it
+PHA262026P0159    Cancelled       1    RD         202611231  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: App still crashes on every open after a force stop with a canvas being edited
+PHA262026P0158    NewCreated      2    PM         202611231  WILLY_WU        PHD-A 20.19.0 - [AIAgent] AI_Video_Try_On: Free video needs a clip of 2 s or less, but the trimmer stops at 3 s
+
+100 bug(s)

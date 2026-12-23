@@ -24,10 +24,20 @@ journey table and runs. Each platform is its own feature, as everywhere in this 
 
 ## Steps
 
+0. **Ask the scope first (user, 2026-12-23).** Before any planning or capture, ask the tester with the client's
+   question menu (not a line of text), once per platform, and write the answer in the feature's `requests.md` and the
+   run's notes:
+   1. **Only what RD ticked and QA has not, and tick it when it passes** (`--scope unticked`): only pending rows are
+      tested; rows QA already ticked and rows with no RD tick (a tab without the columns included) are out of scope. After the run, every row that passed gets its QA cell ticked in
+      the sheet (step 7). Choosing this is the tester's approval for those ticks, for this run only.
+   2. **Everything, ticks untouched** (`--scope all`): pending, regression and no-tick rows are tested; the sheet is
+      not changed.
+
+   Not-implemented (RD not ticked) and other-platform-only rows are skipped in both. A run with no one to ask uses scope 2.
 1. **Get the sheet.** A Google Sheet is exported whole as `.xlsx` with the Google Drive connector
    (`download_file_content`, export type
    `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`): every tab, hidden ones included. Keep the
-   file in `specs/<date>/` (git-ignored) and note the sheet's link and title in `spec-set.json`. Never edit the sheet.
+   file in `specs/<date>/` (git-ignored) and note the sheet's link and title in `spec-set.json`. Never edit the sheet, except the ticks of step 7 under scope 1.
 2. **Parse it.** `node scripts/log-check.ts parse <sheet.xlsx> --out specs/<date>/extracted/events.json --product
    <product> --source "<sheet title>"`. Every tab is read by its header row (Event, ParamName, ParamValue, Date,
    Description, Note, and the iOS RD / iOS QA / And RD / And QA ticks where a tab has them). Merged cells, 「same as
@@ -36,11 +46,12 @@ journey table and runs. Each platform is its own feature, as everywhere in this 
    to any event. The command prints the sheet's own **issues**: names that break the product's naming rule, a param
    listed twice, a value with no ParamName, a reference to itself or to nothing. These go to the PM as questions
    before the run, not as app bugs.
-3. **What to verify, per platform.** `node scripts/log-check.ts plan <events.json> --platform <platform> --md
-   <platform>/drafts/<id>/plan.md` sorts every event and value:
+3. **What to verify, per platform.** `node scripts/log-check.ts plan <events.json> --platform <platform> --scope
+   <unticked|all> --md <platform>/drafts/<id>/plan.md` sorts every event and value (scope from step 0):
    - **Pending QA** (RD ticked, QA not): new work, tested first.
-   - **Regression** (both ticked): tested after, by the journeys that pass through them anyway.
-   - **No ticks** (a tab without the columns): tested like pending.
+   - **Regression** (both ticked): scope 2 only, tested after, by the journeys that pass through them anyway; under
+     scope 1 listed as out of scope.
+   - **No ticks** (a tab without the columns): scope 2 only, tested like pending; out of scope under scope 1.
    - **Not implemented** (RD not ticked) and **other platform only** (a Note of 「only iOS」, 「Android」…): not
      tested; listed in the report as such, never as a failure.
 4. **Journeys and states.** Group the events into user journeys, not one row per value: one flow fires many events
@@ -69,7 +80,17 @@ journey table and runs. Each platform is its own feature, as everywhere in this 
    A row's verdict in `results.csv` comes from this file and the log line, never from memory.
 7. **Report and wrap up.** Per platform: what was verified (pending and regression), what failed, what was not
    implemented or other-platform only, what could not be reached and why, and the sheet issues. Failures go through
-   `ebug-draft-generator` and `ebug-tr-filer` as usual (the log line is the evidence). Park what the run taught
+   `ebug-draft-generator` and `ebug-tr-filer` as usual (the log line is the evidence).
+   **Scope 1: tick what passed.** `node scripts/log-check.ts ticks <events.json> <run>/log-check --platform <platform>`
+   writes `ticks.md` / `ticks.csv`: the platform's QA cells (`<tab>!<cell>`) whose rows all passed. A row passes when
+   its event fired in the verdict sink with no finding (anything but 「not in the sheet」) and every value on that row
+   was seen; a merged QA cell needs every row it covers to pass; a pending value never seen, an event with any finding,
+   and a row with no QA column are not ticked (`ticks.md` lists them and why). Tick exactly the listed cells, without
+   asking again: with a connector that writes Google Sheet cells, or else in the sheet in the browser (go to each
+   cell by the Name box, `'<tab>'!<cell>`, check it reads empty / FALSE, press Space, check it reads TRUE). Never
+   untick a cell, never touch another column or a cell not listed. Then read back: export the sheet again, parse it,
+   and confirm each listed cell is TRUE and no other QA tick changed. Report the cells ticked, those held and why.
+   Under scope 2 the report lists what QA could tick, and the team ticks it. Park what the run taught
    (a log format, a debug switch, a state that needs a purchase) in the knowledge inbox the same turn.
 
 ## Rules
@@ -80,6 +101,7 @@ journey table and runs. Each platform is its own feature, as everywhere in this 
   (the one that stays). Compare the others with it until they are switched off; after that, an event still sent to a
   removed sink is a finding.
 - **Global params** (user properties) may ride on any event; their values are still checked against the sheet.
-- **Never change the sheet**, and never tick its QA columns: the report lists what QA can tick, and the team ticks it.
+- **Never change the sheet** but for the scope-1 ticks: only the platform's QA column, only cells `ticks` listed from
+  this run's log, only empty / FALSE to TRUE, read back after. Under scope 2 no tick is made.
 - **No real money without the product's rule.** Debug switches before purchases; a purchase only where the product's
   profile allows it, item and price confirmed with the user before the final tap.

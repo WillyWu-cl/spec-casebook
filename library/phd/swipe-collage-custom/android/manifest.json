@@ -2,9 +2,9 @@
   "feature": "phd/swipe-collage-custom",
   "platform": "android",
   "title": "Swipe Collage Custom",
-  "version": 3,
-  "approved_at": "2026-12-02T08:16:13.533Z",
-  "draft": "20261202-160121",
+  "version": 4,
+  "approved_at": "2026-12-22T01:47:32.401Z",
+  "draft": "20261222-093738",
   "spec_folder": "specs/2026-12-02",
   "spec_files": [
     {
@@ -39,6 +39,15 @@
       "approved_at": "2026-12-02T08:16:13.533Z",
       "spec_set_sha256": "f5a0aca5fc1348c667dd1645f53202e0be911518ce7bc65cc38425751538f205",
       "draft": "20261202-160121",
+      "cases": 79,
+      "csv": "history/v3.csv",
+      "requirements": "history/v3-requirements.md"
+    },
+    {
+      "version": 4,
+      "approved_at": "2026-12-22T01:47:32.401Z",
+      "spec_set_sha256": "f5a0aca5fc1348c667dd1645f53202e0be911518ce7bc65cc38425751538f205",
+      "draft": "20261222-093738",
       "cases": 79,
       "csv": "cases.csv",
       "requirements": "requirements.md"

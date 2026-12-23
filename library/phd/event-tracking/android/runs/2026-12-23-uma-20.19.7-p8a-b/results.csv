@@ -1,0 +1,61 @@
+﻿ID,Phase,Segment,Needs,Section,Action,Expected Result,Result,Disposition,Actual,Evidence,Carried,Recorded At
+TC-075,U2P,U2P-a,,AI Edit Agent,"1. Ask the agent for a video
+2. Like the video reply
+3. Save the video","「AIEditAgent_Response_Received」 response_type = video
+「AIEditAgent_ResponseFeedback_Click」 response_type = video
+「AIEditAgent_Result_Save」 result_type = video",Pass,,"Premium via 「Set to subscriber」 ON (Free chats used up; Mine 「Hello VIP!」), balance 563. AI Edit Agent › chip 「Fly Through the City」 + one photo › Send › 「Ready to Create Your Video?」 「This generation will use 4 credits per second.」 › Generate (12:20:57); video reply 「Your superhero flight video is ready…」 at 12:22:17, balance 543 (20 = 5 s × 4). UMA: 12:22:17.190 [PHD-A][UMA] AIEditAgent_Response_Received {response_type:""video"", response_status:""succeed"", result_image_count:""1"", trigger_source:""welcome_suggestion_pool""}; like › 12:24:23.628 AIEditAgent_ResponseFeedback_Click {response_type:""video"", feedback_type:""like""}; download › 12:24:26.875 AIEditAgent_Result_Save {result_type:""video"", from:""agent_feature_room""}. Server line: UMAAgentHelper UMA server url = https://igleanervademo.cyberlink.com (isTestServer=true). No UMAAgentHelper recordEvent line for these three events (recordEvent only for Launch_PHDA / landing_view); not failed per the 11:16 user ruling. [PHD-A][Mixpanel] lines still present.",screenshots/TC-075-mine-vip.png screenshots/TC-075-sent.png screenshots/TC-075-reply.png screenshots/TC-075-saved.png,,2026-12-23T04:24:43.988Z
+TC-093,U2P,U2P-a,,Edit room,"1. Apply quick actions (Auto, Subject, Retouch, Sky, Background, Presets, Wire) and AI Exposure
+2. Save the photo","「Photo_Result_Save」 used_features = [the features used] incl. quick_action_* and ai_exposure, with used_quick_action_* ids",Fail,defect,"Photo_Result_Save has no used_quick_action_presets (expected [$presets_id]) and sends used_quick_action_image_detection instead (ISS-EVT-17, still reproduces on 20.19.7). Premium via 「Set to subscriber」 ON for this row: as Free, ✓ on a Quick Action (Auto 「Basic」 has a crown) opens the 「PhotoDirector Premium」 page, so the save could not be reached Free. Step 1 (apply): Edit › photo › Quick Actions offered Auto, Subject, Background, Presets only (no Retouch, Sky, Wire on this indoor portrait). Auto 「Basic」 12:27:58 Photo_Feature_Apply quick_action_auto; Subject 「Pop」 12:28:25 quick_action_subject; Background 「Blur」 12:28:41 quick_action_background; Presets Indoor 「Indoor 01」 12:28:56 quick_action_presets; Enhance › Adjustments › 「AI Exposure」 › Try it › Generate (8 credits, 543 → 535, 38 s) 12:32:46.771 GenAI_Feature_Generate {feature:""ai_exposure"", is_customize:""FALSE"", from:""EditRoom""}; ✓ ✓ 12:33:07 Photo_Feature_Apply adjustment. pass. Step 2 (save): defect: 12:33:11.534 [PHD-A][UMA] Photo_Result_Save {used_quick_action_auto:[""basic""], used_features:[""quick_action_auto"",""quick_action_subject"",""quick_action_background"",""quick_action_presets"",""adjustment"",""ai_exposure""], used_quick_action_image_detection:[""QuickActionPresetEffectClip""], used_quick_action_background:[""blur""], used_quick_action_subject:[""pop""]}: used_features and the auto/subject/background ids are right; no used_quick_action_presets. No recordEvent line (not failed, 11:16 ruling).",screenshots/TC-093-paywall.png screenshots/TC-093-a1.png screenshots/TC-093-p.png screenshots/TC-093-aie5.png screenshots/TC-093-save.png,,2026-12-23T04:33:48.795Z
+TC-031,U2P,U2P-a,,AI Videos and AI Photos tabs,"1. Tap a content item on 「AI Videos」
+2. Go back
+3. Tap a feature on 「AI Videos」","Step 1: 「AIVideos_Content_Tap」 feature = the item's feature
+Step 3: 「AIVideo_Feature_Tap」 feature = the feature tapped
+The feature opened reports from = AIVideo",Not run,,,,,
+TC-036,U2P,U2P-a,,UGC,"1. Use a UGC style and generate without changing the prompt
+2. Use another and generate after editing the prompt","Step 1: 「UGC_Content_Generate」 feature, style, prompt = <empty string>
+Step 2: 「UGC_Content_Generate」 prompt = the edited text
+mode / upload_apparel_photo_quantity / video_length as the feature uses them",Not run,,,,,
+TC-045,U2P,U2P-a,,GenAI features,"1. Generate Character Motion Swap with a sample video
+2. Generate AI Video Try-On keeping the video background
+3. Save both results","feature = character_motion_swap with sample_video, video_length
+feature = ai_video_try_on with mode = keep_the_video_background
+「GenAI_Result_Save」 feature, style, model for each",Not run,,,,,
+TC-050,U2P,U2P-a,,GenAI features,"1. Open Cinematic Reel Creator from Swipe Collage
+2. Generate with the previous images applied
+3. Generate again without them
+4. Save the reel","「GenAI_Feature_Generate」 feature = cinematic_reel_creator, from = swipe_collage
+Step 2: is_previous_images_applied = true
+Step 3: is_previous_images_applied = false
+Step 4: 「GenAI_Result_Save」 feature = cinematic_reel_creator",Not run,,,,,
+TC-052,U2P,U2P-a,,GenAI features,"1. Start an AI Creative Studio generation
+2. Turn on airplane mode before the result arrives","「AICreativeStudio_Generate_Status」 generate_status = general_failed
+The credit is refunded as the app shows",Not run,,,,,
+TC-053,U2P,U2P-a,,GenAI features,"1. Tap 「Replace More」 on the result page and generate
+2. Tap 「Generate More」 on the result page
+3. Tap 「Replace More」 on the result in My Artwork and generate
+4. Do step 3 on a result made with a reference image","Step 1: 「Replace_More_Generate」 replace_mode = prompt_resultpage
+Step 2: 「Replace_GenerateMore_Generate」 replace_mode = prompt
+Step 3: 「Replace_More_Generate」 replace_mode = prompt_artwork
+Step 4: 「Replace_More_Generate」 replace_mode = ref_image_artwork",Not run,,,,,
+TC-054,U2P,U2P-a,,GenAI features,"1. Generate AI Art with the one-time free try
+2. Generate again with credits
+3. Save a result","「ArtisticAvatar_Result_Generate」 used_styles, category, from
+Step 1: free_quantity = true
+Step 2: free_quantity = false
+「ArtisticAvatar_Generate_Status」 category, style, generate_status = succeed
+Step 3: 「ArtisticAvatar_Result_Save」 used_styles, category",Not run,,,,,
+TC-060,U2P,U2P-a,,Image to Video and video packs,"1. Open Image to Video from its Launcher shortcut
+2. Generate one solo photo, standard quality, with a style
+3. Save the video","「ImageToVideo_Result_Generate」 duration, quality = standard, used_styles = [$style_id], mode = 1_solo_photo, from = Launcher_Shortcut
+「ImageToVideo_Result_Save」 the same values plus model = [model guid], bgm = on / off, input_mode = single",Not run,,,,,
+TC-061,U2P,U2P-a,,Image to Video and video packs,"1. Generate with start and end photos, pro quality, a custom prompt
+2. Generate with one duo photo and BGM off
+3. Save each","Step 1: input_mode = start_end, quality = pro, used_styles = custom, prompt = the text, mode = 2_solo_photos
+Step 2: mode = 1_duo_photo, bgm = off
+duration is one of 4 / 5 / 6 / 8 / 10 / 12 / 15",Not run,,,,,
+TC-062,U2P,U2P-a,,Image to Video and video packs,"1. Generate a Headshot pack
+2. Save a headshot","「Headshot_Pack_Generate」 plan = $number_of_images, used_styles
+「Headshot_Result_Save」 used_styles",Not run,,,,,
+TC-063,U2P,U2P-a,,Image to Video and video packs,"1. Generate an AI Anime Video pack
+2. Save the video","「AnimeVideo_Pack_Generate」 plan = $number_of_sec, used_styles, from
+「AnimeVideo_Result_Save」 used_styles",Not run,,,,,

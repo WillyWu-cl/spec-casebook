@@ -8,6 +8,7 @@
 //      naming scripts/ or .git/, or a link that points out of the folder, changes nothing.
 // A hub that is not a Mac has rule 1 only (said by `hub.ts key`).
 // Run by sshd as:  <node> <hub folder>/scripts/hub-gate.ts     (never typed by anyone)
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, realpathSync } from 'node:fs';
 import { homedir } from 'node:os';

@@ -20,6 +20,7 @@
 //     hub's code on origin/main (pullOnce below) and rsync owns the data. The hub's pages server runs from that
 //     folder (`hub.ts serve`): network sharing with the kept passcode, on the address's port, and it saves nothing.
 // SPEC_AGENT_V2_HUB_FILE overrides hub.json's path (tests); the setting follows SPEC_AGENT_V2_SETTINGS.
+import './hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { STATE_HOME } from './legacy-names.ts';
 import { ROOT } from './library.ts';
 import { makePasscode } from './passcode.ts';
@@ -542,7 +543,7 @@ export function kickPush(opt: { scope?: string; run?: string; tier?: Tier; gapMs
   all[key] = Date.now();
   try { mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, JSON.stringify(all)); } catch {}
   const args = [join(ROOT, 'scripts', 'hub.ts'), 'push', ...(run ? ['--run', run] : opt.scope ? [opt.scope] : []), ...(tier === 'light' ? ['--light'] : []), '--quiet'];
-  try { spawn(process.execPath, args, { cwd: ROOT, detached: true, stdio: 'ignore' }).unref(); return true; } catch { return false; }
+  try { spawn(process.execPath, args, { cwd: ROOT, detached: true, windowsHide: true, stdio: 'ignore' }).unref(); return true; } catch { return false; }
 }
 /** The feature (`<product>/<feature>`) a run folder belongs to, or undefined. */
 export const featureOf = (runDir: string): string | undefined => relative(ROOT, resolve(runDir)).split(sep).join('/').match(/^library\/([a-z0-9-]+\/[a-z0-9-]+)\//)?.[1];

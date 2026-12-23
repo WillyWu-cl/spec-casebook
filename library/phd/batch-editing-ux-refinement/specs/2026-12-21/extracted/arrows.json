@@ -1,0 +1,166 @@
+{
+  "arrows": [
+    {
+      "arrow": "703-9000",
+      "node": "703-9000",
+      "edge": "thumb 3 (long press) → Batch Edit Room · delete_mode",
+      "expected": "delete mode: × on every thumbnail, 「Done」 at the front (R-020, R-021)",
+      "source": "frame name",
+      "flow": true,
+      "checked": "2026-12-21: PM draws its arrows as groups named 「<from> --> <to>」 (no vector caps); listed by hand from the group names and the legend (blue = forward, red = return)"
+    },
+    {
+      "arrow": "703-9004",
+      "node": "703-9004",
+      "edge": "delete × (thumb 3) → Delete Confirm Dialog",
+      "expected": "「Remove this photo?」 dialog (R-030)",
+      "source": "frame name",
+      "flow": true,
+      "checked": "2026-12-21: PM draws its arrows as groups named 「<from> --> <to>」 (no vector caps); listed by hand from the group names and the legend (blue = forward, red = return)"
+    },
+    {
+      "arrow": "703-9008",
+      "node": "703-9008",
+      "edge": "Remove → Batch Edit Room · deleted_delete_mode",
+      "expected": "photo gone, strip still in delete mode (R-031, R-023)",
+      "source": "frame name",
+      "flow": true,
+      "checked": "2026-12-21: PM draws its arrows as groups named 「<from> --> <to>」 (no vector caps); listed by hand from the group names and the legend (blue = forward, red = return)"
+    },
+    {
+      "arrow": "703-9012",
+      "node": "703-9012",
+      "edge": "Done → Batch Edit Room · deleted",
+      "expected": "normal state, the photo stays removed (R-021)",
+      "source": "frame name",
+      "flow": true,
+      "checked": "2026-12-21: PM draws its arrows as groups named 「<from> --> <to>」 (no vector caps); listed by hand from the group names and the legend (blue = forward, red = return)"
+    },
+    {
+      "arrow": "703-9016",
+      "node": "703-9016",
+      "edge": "Cancel → Batch Edit Room · delete_mode",
+      "expected": "back in delete mode, photo kept (R-031, R-023)",
+      "source": "frame name",
+      "flow": true,
+      "checked": "2026-12-21: PM draws its arrows as groups named 「<from> --> <to>」 (no vector caps); listed by hand from the group names and the legend (blue = forward, red = return)"
+    },
+    {
+      "arrow": "703-9020",
+      "node": "703-9020",
+      "edge": "Adjustment batch thumb 3 (long press) → Adjustment · delete_mode",
+      "expected": "feature-room delete mode (R-040)",
+      "source": "frame name",
+      "flow": true,
+      "checked": "2026-12-21: PM draws its arrows as groups named 「<from> --> <to>」 (no vector caps); listed by hand from the group names and the legend (blue = forward, red = return)"
+    },
+    {
+      "arrow": "703-9024",
+      "node": "703-9024",
+      "edge": "delete × (Adjustment) → Delete Confirm Dialog",
+      "expected": "the same dialog (R-030, R-040)",
+      "source": "frame name",
+      "flow": true,
+      "checked": "2026-12-21: PM draws its arrows as groups named 「<from> --> <to>」 (no vector caps); listed by hand from the group names and the legend (blue = forward, red = return)"
+    },
+    {
+      "arrow": "703-9028",
+      "node": "703-9028",
+      "edge": "Remove → Adjustment · deleted_delete_mode",
+      "expected": "photo gone, room still in delete mode (R-040, R-023)",
+      "source": "frame name",
+      "flow": true,
+      "checked": "2026-12-21: PM draws its arrows as groups named 「<from> --> <to>」 (no vector caps); listed by hand from the group names and the legend (blue = forward, red = return)"
+    },
+    {
+      "arrow": "703-9032",
+      "node": "703-9032",
+      "edge": "Done → Adjustment · deleted",
+      "expected": "room in normal state (R-040)",
+      "source": "frame name",
+      "flow": true,
+      "checked": "2026-12-21: PM draws its arrows as groups named 「<from> --> <to>」 (no vector caps); listed by hand from the group names and the legend (blue = forward, red = return)"
+    },
+    {
+      "arrow": "703-9036",
+      "node": "703-9036",
+      "edge": "✕ (Adjustment, edited) → Feature room Discard Dialog",
+      "expected": "「Discard changes?」 (R-050)",
+      "source": "frame name",
+      "flow": true,
+      "checked": "2026-12-21: PM draws its arrows as groups named 「<from> --> <to>」 (no vector caps); listed by hand from the group names and the legend (blue = forward, red = return)"
+    },
+    {
+      "arrow": "703-9040",
+      "node": "703-9040",
+      "edge": "Cancel → Adjustment · delete_mode",
+      "expected": "back in the room's delete mode (R-040)",
+      "source": "frame name",
+      "flow": true,
+      "checked": "2026-12-21: PM draws its arrows as groups named 「<from> --> <to>」 (no vector caps); listed by hand from the group names and the legend (blue = forward, red = return)"
+    },
+    {
+      "arrow": "703-9044",
+      "node": "703-9044",
+      "edge": "Discard → Batch Edit Room · default",
+      "expected": "room edits dropped, removed photo stays removed (R-051, R-042)",
+      "source": "frame name",
+      "flow": true,
+      "checked": "2026-12-21: PM draws its arrows as groups named 「<from> --> <to>」 (no vector caps); listed by hand from the group names and the legend (blue = forward, red = return)"
+    },
+    {
+      "arrow": "703-9048",
+      "node": "703-9048",
+      "edge": "Keep Editing → Adjustment · deleted",
+      "expected": "stays in the room with its edits (R-051)",
+      "source": "frame name",
+      "flow": true,
+      "checked": "2026-12-21: PM draws its arrows as groups named 「<from> --> <to>」 (no vector caps); listed by hand from the group names and the legend (blue = forward, red = return)"
+    },
+    {
+      "arrow": "740-7421",
+      "node": "740-7421",
+      "edge": "delete × (thumb 2, two left) → Delete Confirm Dialog",
+      "expected": "the same dialog with 2 photos left (R-060)",
+      "source": "frame name",
+      "flow": true,
+      "checked": "2026-12-21: PM draws its arrows as groups named 「<from> --> <to>」 (no vector caps); listed by hand from the group names and the legend (blue = forward, red = return)"
+    },
+    {
+      "arrow": "740-7511",
+      "node": "740-7511",
+      "edge": "Remove (two left) → Last Photo Dialog",
+      "expected": "「Only 1 photo left」 (R-060, R-061)",
+      "source": "frame name",
+      "flow": true,
+      "checked": "2026-12-21: PM draws its arrows as groups named 「<from> --> <to>」 (no vector caps); listed by hand from the group names and the legend (blue = forward, red = return)"
+    },
+    {
+      "arrow": "740-7600",
+      "node": "740-7600",
+      "edge": "Continue in Single Edit → Edit Room",
+      "expected": "single-photo Edit Room with the edits applied (R-062)",
+      "source": "frame name",
+      "flow": true,
+      "checked": "2026-12-21: PM draws its arrows as groups named 「<from> --> <to>」 (no vector caps); listed by hand from the group names and the legend (blue = forward, red = return)"
+    },
+    {
+      "arrow": "740-7604",
+      "node": "740-7604",
+      "edge": "Stay in Batch Edit → Batch Edit Room · one_left",
+      "expected": "Batch Edit Room with 1 thumbnail (R-063)",
+      "source": "frame name",
+      "flow": true,
+      "checked": "2026-12-21: PM draws its arrows as groups named 「<from> --> <to>」 (no vector caps); listed by hand from the group names and the legend (blue = forward, red = return)"
+    },
+    {
+      "arrow": "740-7608",
+      "node": "740-7608",
+      "edge": "Cancel (two left) → Batch Edit Room · two_left_delete_mode",
+      "expected": "back in delete mode with 2 photos (R-031)",
+      "source": "frame name",
+      "flow": true,
+      "checked": "2026-12-21: PM draws its arrows as groups named 「<from> --> <to>」 (no vector caps); listed by hand from the group names and the legend (blue = forward, red = return)"
+    }
+  ]
+}

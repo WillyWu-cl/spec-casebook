@@ -5,6 +5,7 @@
 // The PNGs stay the evidence; the look copy is only for reading.
 //
 // Needs ffmpeg (already needed for drag recordings); with one name and no ffmpeg it falls back to macOS sips.
+import './hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { execFileSync } from 'node:child_process';
 import { closeSync, existsSync, mkdirSync, openSync, readSync } from 'node:fs';
 import { join } from 'node:path';

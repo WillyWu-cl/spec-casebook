@@ -1,0 +1,343 @@
+﻿ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes
+TC-001,Batch Edit Room,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos",Look at the Batch Edit Room main screen without editing,"Top bar: Home and photo-library icons at the left, feedback, download and settings icons at the right
+Undo and Redo sit at the bottom left of the canvas, the compare button at its bottom right
+The thumbnail strip sits under the canvas with the current (first) photo outlined
+Tool bar: 「Crop & Rotate」 「Adjustment」 「AI Enhance」 「Filter」 「Text」 「Sticker」, scrolling for more",P3,R-010,Design 318:5887 frame 296:15291
+TC-002,Batch Edit Room,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Launcher 「Edit」 › Photo Picker open
+3. At least 20 photos in the gallery","1. Tap the 「Batch」 tab
+2. Select 20 photos
+3. Tap 「Next」","Batch Edit Room opens
+The thumbnail strip holds 20 photos",P2,R-002,Input unchanged from 26'11/E (phd/batch-editing holds the full Picker rows)
+TC-003,Delete mode,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos",Long press the 3rd thumbnail of the strip,"Delete mode opens
+Every thumbnail shows a × at its top right
+A small oval 「Done」 sits at the front of the strip",P1,"R-020, R-021, R-080",
+TC-004,Delete mode,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Delete mode open (long press a thumbnail)","1. Look at the screen
+2. Tap the 「Adjustment」 tool
+3. Tap Undo
+4. Tap the compare button
+5. Tap Home","Step 1: the top-bar icons, Undo / Redo, the compare button and the tool bar are dimmed
+Steps 2–5: nothing opens or changes, the strip stays in delete mode",P3,R-012,Design-only (352:2555); disabled per the Q-2 answer (REQ-003)
+TC-005,Delete Confirm Dialog,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Delete mode open
+4. 「Don't show again today」 never ticked (fresh day)",Tap × on the 3rd thumbnail,"The Delete Confirm Dialog opens
+Title 「Remove this photo?」
+Body 「This photo will be removed from this batch, and its edits can't be recovered.」
+Buttons 「Remove」 and 「Cancel」
+Checkbox 「Don't show again today」, unticked",P1,"R-030, R-081",
+TC-006,Delete Confirm Dialog,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Delete Confirm Dialog open for the 3rd photo",Tap 「Cancel」,"The dialog closes
+The strip is still in delete mode (× and 「Done」 shown)
+All 5 photos are still in the strip",P1,"R-031, R-022, R-084",
+TC-007,Delete Confirm Dialog,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Delete Confirm Dialog open for the 3rd photo","1. Tap 「Remove」
+2. Tap 「Done」","Step 1: the 3rd photo leaves the strip (4 left) and the strip stays in delete mode
+Step 2: delete mode closes, no × is shown and 4 photos remain",P1,"R-031, R-022, R-021, R-082, R-083",
+TC-008,Delete mode,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. The 3rd photo is current (tap its thumbnail)
+4. Delete mode open","1. Tap × on the 3rd thumbnail
+2. Tap 「Remove」",The photo that was 4th becomes current: the canvas shows it and its thumbnail is outlined,P2,R-023,
+TC-009,Delete mode,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. The 5th (last) photo is current
+4. Delete mode open","1. Tap × on the 5th thumbnail
+2. Tap 「Remove」",The photo that was 4th becomes current: the canvas shows it and its thumbnail is outlined,P2,R-023,
+TC-010,Delete mode,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Photo 1 changed in 「Adjustment」 (Exposure +30) and confirmed with ✓","1. Long press a thumbnail
+2. Remove the 3rd photo (× › 「Remove」)
+3. Tap 「Done」
+4. Tap Undo
+5. Tap Redo","Step 4: the Exposure change on photo 1 is undone
+Step 4: the removed photo does not come back (4 photos)
+Step 5: the Exposure change returns and the removed photo stays gone",P1,"R-024, R-025",
+TC-011,Delete Confirm Dialog,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Delete mode open
+4. 「Don't show again today」 never ticked today","1. Tap × on the 2nd thumbnail
+2. Tick 「Don't show again today」
+3. Tap 「Remove」
+4. Tap × on another thumbnail","Step 3: the photo is removed
+Step 4: no dialog opens and the photo is removed at once",P2,R-032,"Sets a kept state for the day: run after every row that needs the dialog (TC-005 – TC-010, TC-017 – TC-023, TC-035, TC-036, TC-050)"
+TC-012,Delete Confirm Dialog,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. 「Don't show again today」 ticked in Batch Edit Room today (TC-011)","1. Open 「Adjustment」
+2. Long press a thumbnail in the room's strip
+3. Tap × on a thumbnail",Step 3: no Delete Confirm Dialog opens and the photo is removed at once,P2,R-032,
+TC-013,Delete Confirm Dialog,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Reset (part of this case): set the phone date to the next day so 「Don't show again today」 is cleared
+3. Batch Edit Room with 5 photos","1. Open 「Adjustment」
+2. Long press a thumbnail
+3. Tap × on a thumbnail
+4. Tick 「Don't show again today」 and tap 「Remove」
+5. Tap ✓
+6. Long press a thumbnail in Batch Edit Room
+7. Tap × on a thumbnail","Step 3: the Delete Confirm Dialog opens in the room
+Step 7: no dialog opens and the photo is removed at once",P2,R-032,Restore the phone date afterwards
+TC-014,Delete Confirm Dialog,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. 「Don't show again today」 ticked today
+3. Batch Edit Room with 5 photos","1. Set the phone time to 23:59 of the same day
+2. Wait until it passes 00:00
+3. Long press a thumbnail
+4. Tap × on a thumbnail",Step 4: the Delete Confirm Dialog opens again,P2,R-032,Restore automatic date and time afterwards
+TC-015,Save and credits,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Every photo changed in 「Adjustment」 with 「All」 and ✓
+4. 2 photos removed (TC-007 route), 3 left","1. Tap download (save)
+2. Wait for Batch Save to finish
+3. Open the phone gallery","Step 2: the Batch Save page counts 3 photos
+Step 3: 3 new edited files exist
+Step 3: no file is saved for the removed photos",P1,"R-003, R-033",
+TC-016,Save and credits,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Note the credit balance on Mine","1. Remove 2 photos
+2. Save the batch
+3. Open Mine",The credit balance is the same as before,P3,R-004,
+TC-017,Delete in feature rooms,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Adjustment room open","1. Long press the 3rd thumbnail of the room's strip
+2. Tap × on it
+3. Tap 「Cancel」
+4. Tap × on it again
+5. Tap 「Remove」
+6. Tap 「Done」","Step 1: delete mode in the room: × on every thumbnail, 「Done」 at the front
+Step 2: the Delete Confirm Dialog opens with the same copy as in Batch Edit Room
+Step 3: back in the room's delete mode with 5 photos
+Step 5: the photo leaves the strip and the room stays in delete mode
+Step 6: delete mode closes, the room shows 4 photos",P1,"R-040, R-085, R-086, R-087, R-088, R-090",
+TC-018,Delete in feature rooms,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Crop & Rotate room open","1. Long press a thumbnail of the room's strip
+2. Tap × on it
+3. Tap 「Remove」
+4. Tap 「Done」","Step 1: delete mode: × on every thumbnail, 「Done」 at the front
+Step 2: the Delete Confirm Dialog opens
+Step 3: the photo leaves the strip, delete mode stays
+Step 4: delete mode closes",P2,R-040,PM names this room (D1-02)
+TC-019,Delete in feature rooms,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. AI Enhance room open","1. Long press a thumbnail of the room's strip
+2. Tap × on it
+3. Tap 「Remove」
+4. Tap 「Done」","Step 1: delete mode: × on every thumbnail, 「Done」 at the front
+Step 2: the Delete Confirm Dialog opens
+Step 3: the photo leaves the strip, delete mode stays
+Step 4: delete mode closes",P2,R-040,PM names this room (D1-02)
+TC-020,Delete in feature rooms,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Filter room open","1. Long press a thumbnail of the room's strip
+2. Tap × on it
+3. Tap 「Remove」
+4. Tap 「Done」","Step 1: delete mode: × on every thumbnail, 「Done」 at the front
+Step 2: the Delete Confirm Dialog opens
+Step 3: the photo leaves the strip, delete mode stays
+Step 4: delete mode closes",P2,R-040,
+TC-021,Delete in feature rooms,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Text room open","1. Long press a thumbnail of the room's strip
+2. Tap × on it
+3. Tap 「Remove」
+4. Tap 「Done」","Step 1: delete mode: × on every thumbnail, 「Done」 at the front
+Step 2: the Delete Confirm Dialog opens
+Step 3: the photo leaves the strip, delete mode stays
+Step 4: delete mode closes",P2,R-040,Design 302:12475 draws this room
+TC-022,Delete in feature rooms,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Sticker room open","1. Long press a thumbnail of the room's strip
+2. Tap × on it
+3. Tap 「Remove」
+4. Tap 「Done」","Step 1: delete mode: × on every thumbnail, 「Done」 at the front
+Step 2: the Delete Confirm Dialog opens
+Step 3: the photo leaves the strip, delete mode stays
+Step 4: delete mode closes",P2,R-040,
+TC-023,Delete in feature rooms,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Background Art room open","1. Long press a thumbnail of the room's strip
+2. Tap × on it
+3. Tap 「Remove」
+4. Tap 「Done」","Step 1: delete mode: × on every thumbnail, 「Done」 at the front
+Step 2: the Delete Confirm Dialog opens
+Step 3: the photo leaves the strip, delete mode stays
+Step 4: delete mode closes",P2,R-040,
+TC-024,Delete in feature rooms,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Adjustment room open
+4. Exposure +30 on the current photo","1. Remove the 3rd photo (long press › × › 「Remove」 › 「Done」)
+2. Tap the room's Undo
+3. Tap the room's Redo","Step 2: the Exposure change is undone
+Step 2: the removed photo does not come back
+Step 3: the Exposure change returns",P1,R-041,
+TC-025,Feature-room Discard Dialog,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Adjustment room open","1. Drag 「Exposure」 to +30
+2. Remove the 3rd photo (long press › × › 「Remove」 › 「Done」)
+3. Tap ✕
+4. Tap 「Discard」","Step 3: the Discard Dialog opens: 「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」
+Step 4: Batch Edit Room opens without the Exposure change
+Step 4: the removed photo is still gone (4 photos)",P1,"R-050, R-051, R-042, R-089, R-091",
+TC-026,Feature-room Discard Dialog,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Adjustment room open
+4. Exposure +30 and the 3rd photo removed","1. Tap ✕
+2. Tap 「Keep Editing」","The dialog closes
+The Adjustment room stays open with Exposure +30 and 4 photos",P1,"R-051, R-092",
+TC-027,Feature-room Discard Dialog,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Adjustment room open, no edit","1. Remove the 3rd photo (long press › × › 「Remove」 › 「Done」)
+2. Tap ✕","No Discard Dialog opens
+Batch Edit Room opens with 4 photos",P1,R-052,
+TC-028,Feature-room Discard Dialog,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Adjustment room open, no edit",Tap ✕,"No Discard Dialog opens
+Batch Edit Room opens",P2,R-050,
+TC-029,Feature-room Discard Dialog,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Crop & Rotate room open","1. Tap 「Rotate」 once
+2. Tap ✕
+3. Tap 「Discard」","Step 2: the Discard Dialog opens: 「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」
+Step 3: Batch Edit Room opens without the room's change",P2,"R-050, R-051",
+TC-030,Feature-room Discard Dialog,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. AI Enhance room open","1. Apply an enhancement
+2. Tap ✕
+3. Tap 「Discard」","Step 2: the Discard Dialog opens: 「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」
+Step 3: Batch Edit Room opens without the room's change",P2,"R-050, R-051",
+TC-031,Feature-room Discard Dialog,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Filter room open","1. Tap the 「Lomo」 filter
+2. Tap ✕
+3. Tap 「Discard」","Step 2: the Discard Dialog opens: 「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」
+Step 3: Batch Edit Room opens without the room's change",P2,"R-050, R-051",
+TC-032,Feature-room Discard Dialog,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Text room open","1. Add a text preset to the photo
+2. Tap ✕
+3. Tap 「Discard」","Step 2: the Discard Dialog opens: 「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」
+Step 3: Batch Edit Room opens without the room's change",P2,"R-050, R-051",Design 302:12583 draws this room
+TC-033,Feature-room Discard Dialog,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Sticker room open","1. Add a sticker to the photo
+2. Tap ✕
+3. Tap 「Discard」","Step 2: the Discard Dialog opens: 「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」
+Step 3: Batch Edit Room opens without the room's change",P2,"R-050, R-051",
+TC-034,Feature-room Discard Dialog,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Background Art room open","1. Pick a background in the 「Background」 tab
+2. Tap ✕
+3. Tap 「Discard」","Step 2: the Discard Dialog opens: 「Discard changes?」 / 「Changes made in this tool will be lost.」 / 「Discard」 / 「Keep Editing」
+Step 3: Batch Edit Room opens without the room's change",P2,"R-050, R-051",
+TC-035,Last photo,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 2 photos
+3. Delete mode open
+4. 「Don't show again today」 not ticked today","1. Tap × on the 2nd thumbnail
+2. Tap 「Remove」","Step 1: the Delete Confirm Dialog opens
+Step 2: the Last Photo Dialog opens: 「Only 1 photo left」
+Body 「Continue editing this photo in Single Photo mode to access more tools? Your current edits will be applied to the photo.」
+Buttons 「Continue in Single Edit」 above 「Stay in Batch Edit」",P1,"R-060, R-061, R-093, R-094",
+TC-036,Last photo,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 2 photos
+3. Delete Confirm Dialog open for the 2nd photo",Tap 「Cancel」,"The dialog closes
+The strip is in delete mode with 2 photos",P2,"R-031, R-097",
+TC-037,Last photo,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 2 photos
+3. Photo 1 changed in 「Adjustment」 (Exposure +30) with ✓
+4. Last Photo Dialog open after removing photo 2","1. Tap 「Continue in Single Edit」
+2. Tap Undo in Edit Room","Step 1: the single-photo Edit Room opens on photo 1 (「Quick Action」 「Edit」 「Enhance」 「Portrait」 「Effects」)
+Step 1: photo 1 shows its Exposure change
+Step 2: the Exposure change is not undone (the batch edits are applied)",P1,"R-062, R-095",
+TC-038,Last photo,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 2 photos
+3. Photo 1 changed in 「Adjustment」 with ✓
+4. Last Photo Dialog open after removing photo 2","1. Tap 「Stay in Batch Edit」
+2. Tap Undo","Step 1: Batch Edit Room stays open with 1 photo in the strip
+Step 2: the Adjustment change on photo 1 is undone (not flattened)",P1,"R-063, R-096",
+TC-039,Last photo,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 2 photos
+3. 「Stay in Batch Edit」 chosen, 1 photo left","1. Long press the last thumbnail
+2. Tap × if one shows","No delete mode opens: no × and no 「Done」 on the strip
+The photo stays in the strip",P3,R-063,Q-3 answer (REQ-003)
+TC-040,Last photo,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 2 photos
+3. 「Don't show again today」 ticked today (TC-011)
+4. Delete mode open",Tap × on the 2nd thumbnail,"No Delete Confirm Dialog opens
+The Last Photo Dialog opens",P2,"R-060, R-032",After TC-011
+TC-041,Last photo,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 2 photos
+3. Adjustment room open","1. Drag 「Exposure」 to +30 on photo 1
+2. Remove photo 2 (long press › × › 「Remove」)
+3. Tap 「Continue in Single Edit」","Step 3: the room is confirmed (no Discard Dialog) and the single-photo Edit Room opens
+Step 3: photo 1 shows Exposure +30",P1,R-043,
+TC-042,Last photo,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 2 photos
+3. Adjustment room open","1. Remove photo 2 (long press › × › 「Remove」)
+2. Tap 「Stay in Batch Edit」","The Adjustment room stays open
+The strip shows the 1 photo left",P2,"R-043, R-063",Q-6 answer (REQ-003)
+TC-043,Batch Edit Room,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Photos 2 and 4 are landscapes with no person or object (no subject)","1. Open 「Background Art」
+2. Pick a background with 「All」 on
+3. Tap ✓","Batch Edit Room shows the toast 「2 photos skipped: no subject detected」
+Thumbnails 2 and 4 are darkened with a ! badge",P2,R-011,Design 302:10176; trigger confirmed by the Q-1 answer (REQ-003)
+TC-044,Feature room layout,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Text room open",Look at the room,"ⓘ at the top left, 「All」 with a check icon at the top right
+The compare button at the canvas bottom right, the thumbnail strip under the canvas
+Tabs 「Preset」 「Font」 「Style」 over the chips 「Favorites」 「Trending」 「Back to school」 「Teens」 「Photos」
+Bottom bar ✕ / Undo / Redo / ⊕ / ✓",P3,R-070,"Design 302:9605; 297:4764 「Present」 is a typo (Q-4 answer, REQ-003)"
+TC-045,Feature room layout,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Sticker room open",Look at the room,"ⓘ at the top left, 「All」 at the top right
+The thumbnail strip under the canvas
+Category chips over the sticker grid
+Bottom bar ✕ / Undo / Redo / ⊕ / ✓",P3,R-070,Design 297:9224
+TC-046,Feature room layout,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Filter room open",Look at the room,"ⓘ at the top left, 「All」 at the top right
+The thumbnail strip under the canvas
+An intensity slider with its value over the category chips
+Filters 「Custom」 「Lomo」 「Artistic」 「B&W」
+Bottom bar ✕ / Undo / Redo / ⊕ / ✓",P3,R-070,Design 297:8787
+TC-047,Feature room layout,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Background Art room open",Look at the room,"ⓘ at the top left, 「All」 at the top right
+A pencil at the canvas bottom left, the thumbnail strip under the canvas
+Tabs 「Background」 「Template」 over the chips, an add-image tile at the front of the row
+Bottom bar ✕ / Undo / Redo / ⊕ / ✓",P3,R-070,Design 297:3734
+TC-048,Feature room layout,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Text room open",Tap ⓘ at the top left,"A dialog explaining the room opens
+Record its text and how it closes",P3,R-071,Q-5 answer (REQ-003)
+TC-049,System Back,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Delete mode open",Press Android system Back,"Delete mode closes as with 「Done」
+All photos stay",P2,R-021,Q-7 answer (REQ-003)
+TC-050,System Back,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Delete Confirm Dialog open",Press Android system Back,"The dialog closes as with 「Cancel」
+The photo stays and the strip is in delete mode",P2,R-031,
+TC-051,System Back,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Adjustment room with Exposure +30
+4. Discard Dialog open (✕)",Press Android system Back,"The dialog closes as with 「Keep Editing」
+The room keeps Exposure +30",P2,R-051,
+TC-052,System Back,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 2 photos
+3. Last Photo Dialog open",Press Android system Back,"The dialog closes as with 「Stay in Batch Edit」
+Batch Edit Room stays open with 1 photo",P2,R-063,Q-8 answer (REQ-003)
+TC-053,System Back,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Adjustment room open","1. Drag 「Exposure」 to +30
+2. Press Android system Back",Step 2: the Discard Dialog opens as with ✕,P2,R-050,
+TC-054,System Back,"1. PhotoDirector Android 20.20.0 (1/M) build
+2. Batch Edit Room opened from Launcher 「Edit」 › Photo Picker 「Batch」 tab with 5 photos
+3. Adjustment room open, no edit","1. Remove a photo (long press › × › 「Remove」 › 「Done」)
+2. Press Android system Back","No Discard Dialog opens
+Batch Edit Room opens with 4 photos",P2,R-052,

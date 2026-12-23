@@ -1,0 +1,38 @@
+{
+  "feature": "phd/ai-edit-agent-feature-rooms",
+  "platform": "android",
+  "title": "AI Edit Agent Phase 3: Guide users to feature rooms",
+  "version": 2,
+  "approved_at": "2026-12-22T01:57:51.617Z",
+  "draft": "20261222-094730",
+  "spec_folder": "specs/2026-12-21",
+  "spec_files": [
+    {
+      "name": "AI Edit Agent Phase 3 - PM Figma 3419-161.md",
+      "sha256": "7b5c0163cfd117acde8dd16e63c8d40baa6dda78a3cc27b1adb81ad98ddfea51",
+      "bytes": 11558
+    }
+  ],
+  "spec_set_sha256": "09a37231d29bd406710207f38b390be698041afb01f6854dceaa6f5948e9d015",
+  "cases": 52,
+  "history": [
+    {
+      "version": 1,
+      "approved_at": "2026-12-21T07:08:20.800Z",
+      "spec_set_sha256": "09a37231d29bd406710207f38b390be698041afb01f6854dceaa6f5948e9d015",
+      "draft": "20261221-143927",
+      "cases": 51,
+      "csv": "history/v1.csv",
+      "requirements": "history/v1-requirements.md"
+    },
+    {
+      "version": 2,
+      "approved_at": "2026-12-22T01:57:51.617Z",
+      "spec_set_sha256": "09a37231d29bd406710207f38b390be698041afb01f6854dceaa6f5948e9d015",
+      "draft": "20261222-094730",
+      "cases": 52,
+      "csv": "cases.csv",
+      "requirements": "requirements.md"
+    }
+  ]
+}

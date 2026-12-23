@@ -6,6 +6,7 @@
 //   extracted/boards/<id>/tiles/   rendered tiles + ocr.json (local only, git-ignored)
 //   extracted/boards/<id>.md       merged OCR text in reading order with canvas coordinates (tracked)
 // Steps that already have output are skipped, so the command can be re-run after an interruption.
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

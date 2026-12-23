@@ -1,0 +1,96 @@
+# ui — Figma text layer (PM page 3419:161, 3423:510/ui)
+
+Written from the figma-pm inventory read of 2026-12-21 (no OCR); y / x relative to the board top-left.
+
+60	60	Agent chat · I2I result (NEW)
+120	60	state: default(單張結果,2 + 2)
+120	915	state: shortfall_1(non-GAI 只有 1 顆)
+120	1770	state: shortfall_0(沒有 non-GAI)
+120	2625	state: multi_result(多張結果)
+170	455	【Requirement 】
+170	1310	【Requirement 】
+170	2165	【Requirement 】
+170	3020	【Requirement 】
+185	85	9:41	[phone]
+185	940	9:41	[phone]
+185	1795	9:41	[phone]
+185	2650	9:41	[phone]
+211	455	• 單張 I2I 回應下出現 4 顆建議,分兩區  [D1-01]
+279	455	• 「Want to try something more creative?」GAI 2 顆,偏創意;點擊沿用現行,在 chat 內送出生成  [D1-02] [D2-06]
+347	455	• 「Continue editing in other rooms」non-GAI 2 顆,偏實用;點擊開啟對應房間  [D1-03]
+415	455	• 兩區 case 不重複;兩種按鈕長相相同,僅靠區塊標題區分  [D2-04] [D2-12]
+211	1310	• iris 只有 1 個可導流的 non-GAI 想法 → non-GAI 區 1 顆,GAI 區補到 3 顆,仍共 4 顆  [D2-04]
+286	1310	• iris 輸出的房間不在白名單 → 丟棄該顆,以 GAI 補位  [D2-08]
+211	2165	• 沒有 non-GAI 想法 → 4 顆全為 GAI,畫面不顯示「Continue editing in other rooms」  [D2-04]
+211	3020	• 一則回應為多張圖 → 不推 non-GAI,4 顆全為 GAI  [D2-02]
+256	3020	• 4 顆建議放在同一區塊  [D2-02]
+230	276	100	[phone]
+230	1131	100	[phone]
+230	1986	100	[phone]
+230	2841	100	[phone]
+365	108	AI Edit Agent	[phone]
+365	963	AI Edit Agent	[phone]
+365	1818	AI Edit Agent	[phone]
+365	2673	AI Edit Agent	[phone]
+562	82	The portrait now has a warm, soft watercolor feel.	[phone]
+562	937	The portrait now has a warm, soft watercolor feel.	[phone]
+562	1792	The portrait now has a warm, soft watercolor feel.	[phone]
+562	2647	Both portraits now have a soft watercolor feel.	[phone]
+626	80	Want to try something more creative?	[phone]
+626	935	Want to try something more creative?	[phone]
+626	1790	Want to try something more creative?	[phone]
+626	2645	Want to try something more creative?	[phone]
+660	96	Make a storybook scene	[phone]
+660	951	Make a storybook scene	[phone]
+660	1806	Make a storybook scene	[phone]
+660	2661	Make a storybook scene	[phone]
+702	96	Try vintage poster art	[phone]
+702	951	Try vintage poster art	[phone]
+702	1806	Try vintage poster art	[phone]
+702	2661	Try vintage poster art	[phone]
+744	80	Continue editing in other rooms	[phone]
+744	951	Turn it into an anime poster	[phone]
+744	1806	Turn it into an anime poster	[phone]
+744	2661	Turn it into an anime poster	[phone]
+778	96	Soften the yellow wash	[phone]
+786	935	Continue editing in other rooms	[phone]
+786	1806	Add a dreamy sunset sky	[phone]
+786	2661	Add a dreamy sunset sky	[phone]
+820	96	Reduce noise	[phone]
+820	951	Soften the yellow wash	[phone]
+893	140	Tell AI Edit Agent your requirements	[phone]
+893	995	Tell AI Edit Agent your requirements	[phone]
+893	1850	Tell AI Edit Agent your requirements	[phone]
+893	2705	Tell AI Edit Agent your requirements	[phone]
+1040	60	Feature room → Edit Room(示意畫面)
+1120	60	state: default(從 Agent 導流進房間)
+1120	915	state: default(Apply 後)
+1170	455	【 From Edit Room 】
+1170	1321	【 From Edit Room 】
+1185	85	9:41	[phone]
+1185	942	9:41	[phone]
+1211	455	• 房間內畫面與操作沿用 Edit Room 規則;右下 ✓ Apply 離開房間到 Edit Room  [D1-04] [D1-06]
+1286	455	• 輸入圖 = 該建議所屬回應的結果圖  [D2-03]
+1361	455	• 房間內的 PRO / 每日次數 / 鎖定沿用房間現有規則,不依方案過濾白名單  [D3-01] [D3-02]
+1436	455	• 導流粒度僅到房間層級,不預選工具或 tab  [D2-10]
+1211	1334	• Edit Room 所有 tab 第一顆為 Agent  [D1-05]
+1271	1334	• 點 Agent 回到原本的 chat,保留歷史;不額外消耗聊天額度  [D1-05] [D3-01]
+1331	1334	• 只有 Agent → feature room → Edit Room → Agent 這條路徑才回原 chat;其他進 Agent 的路徑維持現行  [D1-05]
+1224	76	‹	[phone]
+1230	210	Adjustment	[phone]
+1674	84	Brightness	[phone]
+1722	84	Contrast	[phone]
+1770	84	Saturation	[phone]
+1818	84	Warmth	[phone]
+1922	379	✓	[phone]
+1928	84	✕	[phone]
+1952	921	AI Edit Agent	[phone]
+1952	997	AI Removal	[phone]
+1952	1080	Mosaic	[phone]
+1952	1156	Crop	[phone]
+1952	1211	Background	[phone]
+1985	938	Quick Action	[phone]
+1985	1055	Edit	[phone]
+1985	1116	Enhance	[phone]
+1985	1201	Portrait	[phone]
+1985	1280	Effects	[phone]

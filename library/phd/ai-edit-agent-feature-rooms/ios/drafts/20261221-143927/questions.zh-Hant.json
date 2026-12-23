@@ -1,0 +1,15 @@
+{
+  "Q-1": "Wire Removal 要開哪個分類？房間清單寫「導去 Wire Removal 所在的 AI Removal 分類」，清單下方的備註卻寫「Wire Removal 導去 Quick Actions 分類」[D2-08, D2-11]，而 Quick Actions (Auto) 又列在不導流清單裡。假設：以清單那列為準，開在 AI Removal 分類。R-032；TC-030。",
+  "Q-2": "房間清單有「iOS deeplink」和「Android deeplink」兩欄，但都是空的。每個房間用哪個 deeplink？假設：房間的開法和從 Edit Room 該 tab 進去時一樣；各列記錄房間標題。R-016；TC-004、TC-025 – TC-038。",
+  "Q-3": "一則回應有多張圖時，4 顆 GAI 建議「放在同一區塊」[D2-02]，這個區塊的標題是什麼？假設：和 mockup 一樣是「Want to try something more creative?」。R-011；TC-019。",
+  "Q-4": "Flow 箭頭畫的是房間的「‹」直接回 chat，但備註寫「‹ / ✕ 與離開提示沿用 Edit Room 規則」。在房間裡改過東西後按「‹」，會先跳詢問嗎？跳哪個視窗？假設：跳 Edit Room 的離開確認視窗，確認後回 chat。R-019；TC-006。",
+  "Q-5": "從 Agent 導流進來的房間，按「✕」會到哪裡：Edit Room（跟從 Edit Room 開的房間一樣）還是回 chat？不做假設，由 TC-007 記錄。",
+  "Q-6": "在 Edit Room 按「AI Edit Agent」回到原 chat 後，房間裡編輯過的圖會被加進 chat 嗎？D2-16 說進房間後的編輯不歸 Agent 管。假設：不會，chat 維持原樣。R-025；TC-010。",
+  "Q-7": "「加 tracking 觀察轉換」[D3-02] 要送哪些 event 和 param？目前沒有列可以驗證，TC-043 只記錄實際送出的內容。R-045。",
+  "Q-8": "走完一圈回到原 chat 後，chat 的「‹」會回到哪裡：Edit Room，還是 chat 最初開啟的地方（Launcher）？離開 Edit Room 又會到哪？不做假設，由 TC-016 記錄。",
+  "Q-9": "2 + 2、3 + 1、4 + 0 的分配、被丟掉的房間、以及每顆建議導去哪個房間都是 AI 決定的。QA 要怎麼觸發每種狀態和每個房間（debug 開關、固定的測試 prompt 或照片）？假設：沒有；各列記錄自然出現的結果，沒看到該狀態就記 Inconclusive。R-008、R-009、R-010、R-027 – R-040；TC-017、TC-018、TC-021、TC-025 – TC-038。",
+  "Q-10": "「僅新版 App 套用」[D2-14]：從哪個 App 版本開始？舊版 App（同一台 server）真的會維持 4 顆 GAI 建議嗎？假設：27 1M 之前的 build 維持舊的建議。R-013；TC-023。",
+  "Q-11": "房間清單寫的是「Body Tuner」，[FYI] 類別對照表寫的是「Body Reshape」。假設：是同一個房間，App 上顯示 Body Tuner。R-035；TC-033。",
+  "Q-12": "房間清單有標每個房間的「Edit Room tab」。按「✓」後 Edit Room 會停在那個 tab，還是預設 tab？假設：spec 沒說，TC-008 記錄實際的 tab。R-020。",
+  "Q-13": "多語系：兩個新的區塊標題是新字串，要出哪些語言（沒有翻譯表）？在有答案之前不寫 MUI 列。R-003、R-005。No row：語言清單未知。"
+}

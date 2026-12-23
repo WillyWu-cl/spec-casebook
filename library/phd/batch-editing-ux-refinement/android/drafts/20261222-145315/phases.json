@@ -1,0 +1,67 @@
+{
+  "draft": "20261222-104159",
+  "current": [
+    "R1"
+  ],
+  "needs": {
+    "TC-013": [
+      "system-setting"
+    ],
+    "TC-014": [
+      "system-setting"
+    ]
+  },
+  "unavailable": {},
+  "notes": {
+    "phone": "R1 runs on the Pixel 8a (adb 42201JEKB02229, Android 16, 1080x2400), build 20.20.0.v202612161943 (90202000), TR261216-0065 (user, 2026-12-22: 「請用pixel 8a跑Batch editing UX Refinement的測試」, REQ-004). The S23 runs another feature at the same time: never drive it.",
+    "premium": "Premium (VIP) by the Settings › About backdoor 「Set to subscriber」 ON (KP-131); never a sign-in",
+    "dialog-order": "「Don't show again today」 hides the Delete Confirm Dialog for the rest of the day: every row that expects the dialog runs before TC-011 (R1-c's end); TC-013 and TC-014 change the phone date and time and restore automatic date and time after the row",
+    "waits": "No generation of 90 s or more that may be left: no while_waiting or wait_plan"
+  },
+  "phases": [
+    {
+      "id": "R1",
+      "name": "Round 1: full run of v2 on the Pixel 8a (first run of the table)",
+      "round": true,
+      "note": "Build 20.20.0.v202612161943 (TR261216-0065). Premium throughout. Rows that tick 「Don't show again today」 run last.",
+      "origin": {
+        "TC-001": "R1", "TC-002": "R1", "TC-003": "R1", "TC-004": "R1", "TC-005": "R1", "TC-006": "R1",
+        "TC-007": "R1", "TC-008": "R1", "TC-009": "R1", "TC-010": "R1", "TC-011": "R1", "TC-012": "R1",
+        "TC-013": "R1", "TC-014": "R1", "TC-015": "R1", "TC-016": "R1", "TC-017": "R1", "TC-018": "R1",
+        "TC-019": "R1", "TC-020": "R1", "TC-021": "R1", "TC-022": "R1", "TC-023": "R1", "TC-024": "R1",
+        "TC-025": "R1", "TC-026": "R1", "TC-027": "R1", "TC-028": "R1", "TC-029": "R1", "TC-030": "R1",
+        "TC-031": "R1", "TC-032": "R1", "TC-033": "R1", "TC-034": "R1", "TC-035": "R1", "TC-036": "R1",
+        "TC-037": "R1", "TC-038": "R1", "TC-039": "R1", "TC-040": "R1", "TC-041": "R1", "TC-042": "R1",
+        "TC-043": "R1", "TC-044": "R1", "TC-045": "R1", "TC-046": "R1", "TC-047": "R1", "TC-048": "R1",
+        "TC-049": "R1", "TC-050": "R1", "TC-051": "R1", "TC-052": "R1", "TC-053": "R1", "TC-054": "R1"
+      },
+      "segments": [
+        {
+          "id": "R1-a",
+          "name": "Batch Edit Room (5 and 20 photos): layout, delete mode, Delete Confirm Dialog, Back, save and credits, skipped photos",
+          "cases": [
+            "TC-001", "TC-002", "TC-003", "TC-004", "TC-049", "TC-005", "TC-006", "TC-050", "TC-007",
+            "TC-008", "TC-009", "TC-010", "TC-015", "TC-016", "TC-043"
+          ]
+        },
+        {
+          "id": "R1-b",
+          "name": "Feature rooms: delete in each room, Undo / Redo, Discard Dialog, layout and ⓘ, system Back",
+          "cases": [
+            "TC-017", "TC-024", "TC-025", "TC-026", "TC-027", "TC-028", "TC-051", "TC-053", "TC-054",
+            "TC-018", "TC-029", "TC-019", "TC-030", "TC-020", "TC-031", "TC-046", "TC-021", "TC-032",
+            "TC-044", "TC-048", "TC-022", "TC-033", "TC-045", "TC-023", "TC-034", "TC-047"
+          ]
+        },
+        {
+          "id": "R1-c",
+          "name": "Last photo (2 photos), then 「Don't show again today」 and its reset; then the phase wrap-up",
+          "cases": [
+            "TC-035", "TC-036", "TC-052", "TC-037", "TC-038", "TC-039", "TC-041", "TC-042", "TC-011",
+            "TC-012", "TC-040", "TC-013", "TC-014"
+          ]
+        }
+      ]
+    }
+  ]
+}

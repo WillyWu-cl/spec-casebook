@@ -33,6 +33,7 @@
 // Folder: specs/<set>/extracted/figma-source/<role>/ — responses/, hashes.json and scope.json are committed (no one
 // reads an unchanged board again), with the board images in extracted/figma/; calls/ and out/ are local and rebuilt
 // from them by merge and crop (design.ts does that by itself after a pull).
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { PYTHON } from './lib/python.ts';

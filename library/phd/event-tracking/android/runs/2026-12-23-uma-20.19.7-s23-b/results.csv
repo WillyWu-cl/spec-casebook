@@ -1,0 +1,115 @@
+﻿ID,Phase,Segment,Needs,Section,Action,Expected Result,Result,Disposition,Actual,Evidence,Carried,Recorded At
+TC-141,U2S,U2S-a,,IAP packs and credits,"1. From a GenAI feature, open the credit purchase page
+2. Tap a credit pack
+3. Buy it","「Monetize_Credit_Appear」 from = $feature_name, sku = $sku_id
+「Monetize_Credit_Buy」 from, sku
+「Monetize_Credit_Pay」 from, sku, status = succeed",Fail,defect,"Bought 200 Credits NT$1,070.00 (sku phd_200_credit_freeuser) on the Google Play test card ('Test card, always approves', 'This is a test order, you will not be charged') from AI Creative Studio › credit button; Play upsell '1000 Credits (50% off)' declined with Not now; balance 0 → 200. UMA 11:10:48.261 Monetize_Credit_Appear {subscription_plan:free, from:ai_creative_studio} — no sku (sheet lists sku on Appear; known PHA262026P0281 still reproduces on 20.19.7); 11:11:15.249 Monetize_Credit_Buy {from:ai_creative_studio, sku:phd_200_credit_freeuser} pass; 11:12:01.593 Monetize_Credit_Pay {from:ai_creative_studio, sku:phd_200_credit_freeuser, status:succeed} pass.",library/phd/event-tracking/android/runs/2026-12-23-uma-20.19.7-s23-b/excerpts/TC-141.txt,,2026-12-23T03:12:38.695Z
+TC-040,U2S,U2S-a,,GenAI features,"1. Open AI Creative Studio from its Launcher shortcut
+2. Pick a template and upload one photo
+3. Tap 「Generate」
+4. Save the result","Step 3: 「GenAI_Feature_Generate」 feature = ai_creative_studio, style = the template's $style_id, is_customize = false, from = Launcher_Shortcut, free_quantity = true / false
+Step 3: 「AICreativeStudio_Generate_Status」 generate_status = succeed, style
+Step 4: 「GenAI_Result_Save」 feature = ai_creative_studio, style",Fail,question,"is_customize is sent as upper-case ""FALSE"" where the sheet says false (Q-8); everything else matches. Step 1: Launcher 'AI Creative Studio' shortcut (intro 'Try now'), UMA 11:13:33.884 Launcher_Shortcut_Tap {shortcut:ai_creative_studio} pass. Step 2: Christmas template (ornament 'Portrait-Bauble-Kiss'), one face photo uploaded pass. Step 3 (Generate, 8 credits, 200 shown): UMA 11:14:59.517 GenAI_Feature_Generate {feature:ai_creative_studio, is_customize:""FALSE"", from:Launcher_Shortcut, style:Style_40276_Portrait-Bauble-Kiss_Gemini, free_quantity:""false""} — question on is_customize case only; 11:15:37.352 AICreativeStudio_Generate_Status {generate_status:succeed, style:Style_40276_Portrait-Bauble-Kiss_Gemini} pass; result landed in My AI Artwork (~1 min). Step 4 (download in My AI Artwork viewer): 11:17:53.252 GenAI_Result_Save {feature:ai_creative_studio, style:Style_40276_Portrait-Bauble-Kiss_Gemini} pass (+ Artwork_Result_Save tab 'AI Creative Studio'). No recordEvent line for sheet events (only Launch_PHDA/landing_view carry one; per run plan not failed). [PHD-A][Mixpanel] lines still present (expected until 2027-01-01).",screenshots/tc040-3.png screenshots/tc040-8.png screenshots/tc040-10.png,,2026-12-23T03:18:31.488Z
+TC-041,U2S,U2S-a,,GenAI features,"1. Open AI Creative Studio 「Custom」
+2. Generate with GPT Image 2 and a typed prompt
+3. Generate with Nano Banana and a typed prompt","Step 2: style = Style_002_Custom_ChatGPT, prompt = the text typed
+Step 3: style = Style_001_Custom_Gemini, prompt = the text typed
+is_customize = true and customize_config = $json_string when the custom options are changed",Fail,question,"The style ids follow the server's current model list, not the sheet's examples: Nano Banana 2 sends Style_002_Custom_Gemini (sheet: Style_001_Custom_Gemini), and is_customize is upper-case ""FALSE"" (Q-8); prompts are sent correctly. Step 2 (Custom, model 'GPT-Image-2', 1 image, prompt 'a red apple on a wooden table'): UMA 11:20:55.438 GenAI_Feature_Generate {feature:ai_creative_studio, is_customize:""FALSE"", from:Launcher_Shortcut, style:Style_002_Custom_ChatGPT, prompt:'a red apple on a wooden table', custom_add_image:'1', free_quantity:'false'} pass; status 11:22:01.805 AICreativeStudio_Generate_Status succeed style Style_002_Custom_ChatGPT. The default model 'GPT-Image-2.6 Sunburst' (generated twice by mis-tap, 11:19:29 / 11:20:17) sends Style_005_Custom_ChatGPT. Step 3 (model 'Nano Banana 2 (Gemini 3.1)'; no plain 'Nano Banana' in the list, others: Nano Banana 2 Lite, Nano Banana Pro): 11:21:54.824 style:Style_002_Custom_Gemini, prompt as typed — differs from the sheet's Style_001_Custom_Gemini. Custom options: the Custom page shows no option to change besides model/images/prompt, so is_customize=true + customize_config could not be produced. Generate_Status lines arrive one job late (KF-002). Cost 6 credits each (200→174 after 4 jobs incl. TC-040).",screenshots/tc041-5.png screenshots/tc041-7.png screenshots/tc041-8.png,,2026-12-23T03:22:25.359Z
+TC-042,U2S,U2S-a,,GenAI features,"1. Generate AI Try-On with a Female style
+2. Generate with a Male style
+3. Generate with a Pet & Doll style
+4. Generate with Custom and 2 uploaded apparel photos
+5. Save one result","「GenAI_Feature_Generate」 feature = ai_try_on, category = female / male / pet&doll
+「AITryOn_Generate_Status」 category, style, generate_status = succeed
+Step 4: upload_apparel_photo_quantity = 2
+Step 5: 「GenAI_Result_Save」 feature = ai_try_on, model",Fail,defect,"Step 3: for a Pet & Doll style GenAI_Feature_Generate sends category ""pet"", not the sheet's ""pet&doll"" (its AITryOn_Generate_Status sends ""pet & doll"") — same as R1. AI Photos › AI Try-On, photo = man in shirt, 8 credits each. Step 1 Female 'Studded Onyx': UMA 11:37:52.283 GenAI_Feature_Generate {feature:ai_try_on, is_customize:""FALSE"", from:AIPhoto, style:Style_20603_Female-Studded-Onyx_OutfitGemini, category:female, free_quantity:'false'} pass; 11:38:14.461 AITryOn_Generate_Status {generate_status:nsfw_failed, same style, category:female} — the server's moderation refused this outfit on this photo (Error tile in My AI Artwork); refund: 139 before, 131 right after, Mine 'My Credits 115' at 11:42 after three more 8-credit jobs = 139−24, so the failed job was refunded (the app has no credit history page on Mine; only the credits instructions sheet). Step 2 Male 'New Year Gala': 11:38:38.888 category:male, style:Style_3077_Male-The-Great-Gatsby-Cosplay-02_OutfitGemini; 11:38:52.863 Status succeed category male pass. Step 3 Pet & Doll first style: 11:39:27.316 GenAI_Feature_Generate category:'pet' (defect), style:Style_3214_Pet-Soft-Towel_OutfitGemini; 11:39:57.968 Status succeed category 'pet & doll'. Step 4 Custom › Upload apparel photo, 2 photos: 11:40:55.711 GenAI_Feature_Generate {upload_apparel_photo_quantity:'2', style:Style_3000_Ref-Custom-Image-Pro_OutfitGemini, category:female}; 11:41:26.600 Status succeed upload_apparel_photo_quantity '2' pass. Step 5 (male result › download in My AI Artwork): 11:41:49.965 GenAI_Result_Save {style:Style_3077_…, feature:ai_try_on, is_customize:""FALSE""} — no model param though the row expects model; 11:41:49.962 Artwork_Result_Save tab 'AI Try-On'. No recordEvent line for sheet events (not failed per plan).",screenshots/tc042-2.png screenshots/tc042-4.png screenshots/tc042-6.png screenshots/tc042-10.png screenshots/tc042-11.png,,2026-12-23T03:42:41.507Z
+TC-043,U2S,U2S-a,,GenAI features,"1. Generate AI Hairstyle with a Female style
+2. Generate with a Male style
+3. Generate Hair Volume","feature = ai_hairstyle, then hair_volume
+「AIHairStyle_Generate_Status」 category = female / male, style, generate_status = succeed",Pass,,"Step 1 (AI Photos › AI Hairstyle, Female 'Loose Waves', 6 credits 162→156): UMA 11:27:00.091 GenAI_Feature_Generate {feature:ai_hairstyle, is_customize:""FALSE"", style:Style_8008_Female-Loose-Wave_Gemini, from:AIPhoto, category:female, free_quantity:'false'}; 11:27:23.520 AIHairStyle_Generate_Status {generate_status:succeed, style:Style_8008_Female-Loose-Wave_Gemini, category:female} pass (a second Female job ran by a mis-tap at 11:27:55, same values). Step 2 (Male tab 'Buzz Cut'): 11:28:56.706 GenAI_Feature_Generate {feature:ai_hairstyle, style:Style_8048_Male-Buzz-Cut_Gemini, category:male, from:AIPhoto}; 11:29:13.033 AIHairStyle_Generate_Status {generate_status:succeed, style:Style_8048_Male-Buzz-Cut_Gemini, category:male} pass. Step 3 (AI Photos › Hair Volume 'Natural', 2 credits): 11:30:05.723 Photo_Feature_Appear {feature:hair_volume}; 11:30:33.234 GenAI_Feature_Generate {feature:hair_volume, is_customize:""FALSE"", from:AIPhoto, style:Natural, free_quantity:'false'} pass. Results land in My AI Artwork. is_customize upper case = Q-8 (recorded on TC-040). No recordEvent line for sheet events (not failed per plan); [PHD-A][Mixpanel] lines still present (expected until 2027-01-01).",screenshots/tc043-2.png screenshots/tc043-5.png screenshots/tc043-6.png,,2026-12-23T03:31:02.915Z
+TC-044,U2S,U2S-a,,GenAI features,"1. Open AI Hair Color
+2. Generate one colour
+3. Save the result","「GenAI_Feature_Generate」 feature = ai_hair_color, style = intense_cool / intense_warm / natural_cool / natural_warm
+「GenAI_Result_Save」 feature = ai_hair_color",Fail,question,"Saving the Hair Color result sends no GenAI_Result_Save (only Photo_Result_Save from the Edit Room) and the style is a CMS id, not intense_*/natural_* — same as R1, where the row's expectation was judged wrong against the sheet (question). Step 1: AI Photos › AI Hair Color (intro 'Try now'), photo = saved ornament result. Step 2: Solid 'Soft Black', 6 credits (168 → 162): UMA 11:23:19.343 GenAI_Feature_Generate {feature:ai_hair_color, is_customize:""FALSE"", style:Style_6001_Solid-Soft-Black_ChatGPT, from:AIPhoto, free_quantity:'false'} (feature pass); 11:23:48.034 AIHairColor_Generate_Status {generate_status:succeed, style: same}. Step 3: ✓ opens the Edit Room; Save (download) 11:24:29.376 Photo_Result_Save {subscription_plan:free} + SavePage_Media_Appear; then the Premium page opened (11:24:29.789 Monetize_Subscription_Appear {feature:result_page, room:photo, from:AIPhoto}). No GenAI_Result_Save. No recordEvent line for sheet events (not failed per plan).",screenshots/tc044-3.png screenshots/tc044-5.png screenshots/tc044-6.png,,2026-12-23T03:24:59.345Z
+TC-045,U2S,U2S-a,,GenAI features,"1. Generate Character Motion Swap with a sample video
+2. Generate AI Video Try-On keeping the video background
+3. Save both results","feature = character_motion_swap with sample_video, video_length
+feature = ai_video_try_on with mode = keep_the_video_background
+「GenAI_Result_Save」 feature, style, model for each",Not run,,,,,
+TC-046,U2S,U2S-a,,GenAI features,"1. Generate AI Glow Up
+2. Generate AI Face Swap (GenAI)
+3. Generate AI Group Shot and save it","「GenAI_Feature_Generate」 feature = ai_glow_up, ai_face_swap, ai_group_shot, each with style
+「GenAI_Result_Save」 feature = ai_group_shot",Fail,defect,"GenAI_Feature_Generate for ai_glow_up and ai_group_shot carries no style param, though the row expects each with style. Run as Premium (after TC-136; subscription_plan='paid'). Step 1 (AI Photos › AI Glow Up, tuxedo photo, 2 credits): UMA 11:52:40.155 GenAI_Feature_Generate {feature:ai_glow_up, is_customize:""FALSE"", from:AIPhoto, free_quantity:'false'} — no style (the page offers no style choice). Step 2 AI Face Swap: not run — the user ruled 2026-12-23 that Face Swap is removed from the app. Step 3 (AI Group Shot, template 'Satin-Flash-Royalty' (Halloween), 2 photos, Generate Image 6 credits): 11:55:02.881 GenAI_Feature_Generate {feature:ai_group_shot, is_customize:""FALSE"", from:AIPhoto} — no style; save from My AI Artwork 11:56:14.159 GenAI_Result_Save {use_case:I2I, style:Style_2051_Groupshot_Halloween_Satin-Flash-Royalty_Gemini, model:image, feature:ai_group_shot, is_customize:""FALSE""} pass. No recordEvent line for sheet events (not failed per plan).",screenshots/tc046-1.png screenshots/tc046-5.png screenshots/tc046-6.png screenshots/tc046-8.png,,2026-12-23T03:56:26.747Z
+TC-047,U2S,U2S-a,,GenAI features,"1. Generate AI Background
+2. Generate AI Expand
+3. Generate Image Fusion
+4. Generate AI Replace with a prompt
+5. Generate AI Replace with a reference image","feature = ai_background, ai_expand (expand_ratio), image_fusion (custom_add_image), ai_replace
+Step 4: replace_mode = prompt
+Step 5: replace_mode = ref_image",Fail,defect,"Image Fusion with an imported style reference sends style 'custom' but no custom_add_image param, which the row expects; the other steps pass. Run as Premium (after TC-136; subscription_plan='paid'). Step 1 AI Background 'Courtyard' (9 credits): UMA 11:58:35.076 GenAI_Feature_Generate {feature:ai_background, is_customize:""FALSE"", from:AIPhoto, style:Style_7033_Courtyard_PeopleBackground, free_quantity:'false'} pass. Step 2 AI Expand 'Square': 11:57:18.417 {feature:ai_expand, expand_ratio:'[""1_1""]', from:AIPhoto} pass. Step 3 Image Fusion = AI Photos 'Style Transfer': preset reference 12:01:43.792 {feature:image_fusion, style:Style_072_072}; imported reference 12:05:08.090 {feature:image_fusion, is_customize:""FALSE"", from:AIPhoto, style:'custom', free_quantity:'false'} — no custom_add_image (defect unless the sheet drops it for image_fusion). Step 4 AI Replace prompt (TC-051, 11:44:27.907): replace_mode:prompt pass. Step 5 AI Replace › 'Upload a reference image': 12:03:18.655 {feature:ai_replace, replace_mode:ref_image, from:AIPhoto, prompt:''} pass. No recordEvent line for sheet events (not failed per plan).",screenshots/tc047-1.png screenshots/tc047-3.png screenshots/tc047-8.png screenshots/tc047-11.png,,2026-12-23T04:05:41.956Z
+TC-049,U2S,U2S-a,,GenAI features,"1. Run AI Enhance Advanced on a photo
+2. Save the result","「GenAI_Feature_Generate」 feature = ai_enhance_advanced
+「AIEnhanceAdvanced_Generate_Status」 generate_status = succeed
+「GenAI_Result_Save」 feature = ai_enhance_advanced",Pass,,"Run as Premium (after TC-136's real test subscription; the row's 'Free user' precondition cannot be met any more, and AI Enhance Advanced is VIP-locked for Free, KP-160), so subscription_plan='paid'. Step 1: Edit Room › Enhance › AI Enhance ('Got it') › Advanced › General › Enhance (6 credits): UMA 11:49:31.580 GenAI_Feature_Generate {subscription_plan:paid, feature:ai_enhance_advanced, is_customize:""FALSE"", from:AIPhoto}; 11:49:31.580 AIEnhanceAdvanced_Generate_Status {generate_status:succeed} (same ms, KF-002) pass. Step 2: ✓ + Edit Room save sent only Photo_Feature_Apply (ai_enhance / advanced_general) and Photo_Result_Save (11:49:47.908) and a RatingDialog_Appear (Not Now); saving the work from My AI Artwork (Recent › 'AI Enhance' › download) sent 11:51:07.837 GenAI_Result_Save {feature:ai_enhance_advanced, is_customize:""FALSE""} pass (+ Artwork_Result_Save tab Recent). No recordEvent line for sheet events (not failed per plan).",screenshots/tc049-4.png screenshots/tc049-5.png screenshots/tc049-11.png,,2026-12-23T03:51:30.681Z
+TC-050,U2S,U2S-a,,GenAI features,"1. Open Cinematic Reel Creator from Swipe Collage
+2. Generate with the previous images applied
+3. Generate again without them
+4. Save the reel","「GenAI_Feature_Generate」 feature = cinematic_reel_creator, from = swipe_collage
+Step 2: is_previous_images_applied = true
+Step 3: is_previous_images_applied = false
+Step 4: 「GenAI_Result_Save」 feature = cinematic_reel_creator",Not run,,,,,
+TC-051,U2S,U2S-a,,GenAI features,"1. Open AI Replace from the Launcher shortcut and go back
+2. Open it again from the 「AI Photos」 tab
+3. Generate",「GenAI_Feature_Generate」 from = AIPhoto (the last entry wins),Pass,,"Step 1: Launcher shortcut page 2 › 'AI Replace' opened its Recommendation sheet/picker, then Back to the Launcher. Step 2: AI Photos tab › AI Replace (11:43:09.410 [setCurFrom] from = AIPhoto; 11:43:18.118 AIMagicStudio_Feature_Tap {feature:ai_replace}), intro 'Try now', ornament photo, brushed the sweater, 'Describe with text' 'a gold scarf'. Step 3 Replace (6 credits): UMA 11:44:27.907 GenAI_Feature_Generate {feature:ai_replace, is_customize:""FALSE"", replace_mode:prompt, from:AIPhoto, prompt:'a gold scarf', free_quantity:'false'} — from = AIPhoto, the last entry wins, pass. No recordEvent line for sheet events (not failed per plan).",screenshots/tc051-1.png screenshots/tc051-3.png screenshots/tc051-5.png,,2026-12-23T03:44:47.462Z
+TC-052,U2S,U2S-a,,GenAI features,"1. Start an AI Creative Studio generation
+2. Turn on airplane mode before the result arrives","「AICreativeStudio_Generate_Status」 generate_status = general_failed
+The credit is refunded as the app shows",Not run,,,,,
+TC-053,U2S,U2S-a,,GenAI features,"1. Tap 「Replace More」 on the result page and generate
+2. Tap 「Generate More」 on the result page
+3. Tap 「Replace More」 on the result in My Artwork and generate
+4. Do step 3 on a result made with a reference image","Step 1: 「Replace_More_Generate」 replace_mode = prompt_resultpage
+Step 2: 「Replace_GenerateMore_Generate」 replace_mode = prompt
+Step 3: 「Replace_More_Generate」 replace_mode = prompt_artwork
+Step 4: 「Replace_More_Generate」 replace_mode = ref_image_artwork",Not run,,,,,
+TC-060,U2S,U2S-a,,Image to Video and video packs,"1. Open Image to Video from its Launcher shortcut
+2. Generate one solo photo, standard quality, with a style
+3. Save the video","「ImageToVideo_Result_Generate」 duration, quality = standard, used_styles = [$style_id], mode = 1_solo_photo, from = Launcher_Shortcut
+「ImageToVideo_Result_Save」 the same values plus model = [model guid], bgm = on / off, input_mode = single",Not run,,,,,
+TC-061,U2S,U2S-a,,Image to Video and video packs,"1. Generate with start and end photos, pro quality, a custom prompt
+2. Generate with one duo photo and BGM off
+3. Save each","Step 1: input_mode = start_end, quality = pro, used_styles = custom, prompt = the text, mode = 2_solo_photos
+Step 2: mode = 1_duo_photo, bgm = off
+duration is one of 4 / 5 / 6 / 8 / 10 / 12 / 15",Not run,,,,,
+TC-062,U2S,U2S-a,,Image to Video and video packs,"1. Generate a Headshot pack
+2. Save a headshot","「Headshot_Pack_Generate」 plan = $number_of_images, used_styles
+「Headshot_Result_Save」 used_styles",Not run,,,,,
+TC-063,U2S,U2S-a,,Image to Video and video packs,"1. Generate an AI Anime Video pack
+2. Save the video","「AnimeVideo_Pack_Generate」 plan = $number_of_sec, used_styles, from
+「AnimeVideo_Result_Save」 used_styles",Not run,,,,,
+TC-031,U2S,U2S-a,,AI Videos and AI Photos tabs,"1. Tap a content item on 「AI Videos」
+2. Go back
+3. Tap a feature on 「AI Videos」","Step 1: 「AIVideos_Content_Tap」 feature = the item's feature
+Step 3: 「AIVideo_Feature_Tap」 feature = the feature tapped
+The feature opened reports from = AIVideo",Not run,,,,,
+TC-036,U2S,U2S-a,,UGC,"1. Use a UGC style and generate without changing the prompt
+2. Use another and generate after editing the prompt","Step 1: 「UGC_Content_Generate」 feature, style, prompt = <empty string>
+Step 2: 「UGC_Content_Generate」 prompt = the edited text
+mode / upload_apparel_photo_quantity / video_length as the feature uses them",Not run,,,,,
+TC-054,U2S,U2S-a,,GenAI features,"1. Generate AI Art with the one-time free try
+2. Generate again with credits
+3. Save a result","「ArtisticAvatar_Result_Generate」 used_styles, category, from
+Step 1: free_quantity = true
+Step 2: free_quantity = false
+「ArtisticAvatar_Generate_Status」 category, style, generate_status = succeed
+Step 3: 「ArtisticAvatar_Result_Save」 used_styles, category",Blocked,test-data,"Step 1 cannot be produced: AI Art shows no one-time free try on this device (Generate shows 2 credits straight away; the free try was used in an earlier run on this S23/server), so free_quantity=true could not be checked; steps 2–3 pass. Step 2 (AI Photos › AI Art, Female 'Clean', 2 credits 142→140): UMA 11:32:11.271 ArtisticAvatar_Result_Generate {image_number:'1', used_styles:Style_1024_Clean_Flux, category:Female, from:AIPhoto}; 11:32:28.669 GenAI_Feature_Generate {feature:artistic_avatar, is_customize:""FALSE"", from:AIPhoto, style:Style_1024_Clean_Flux}; 11:32:28.671 ArtisticAvatar_Generate_Status {generate_status:succeed, style:Style_1024_Clean_Flux, category:female, free_quantity:'false'} (free_quantity=false pass; it rides on Generate_Status, not Result_Generate). Step 3 (download_btn on the result): 11:33:52.729 ArtisticAvatar_Result_Save {used_styles:Style_1024_Clean_Flux, category:Female} pass. Category case differs between events (Female vs female). No recordEvent line for sheet events (not failed per plan).",screenshots/tc054-2.png screenshots/tc054-3.png screenshots/tc054-4.png,,2026-12-23T03:34:08.704Z
+TC-140,U2S,U2S-a,,IAP packs and credits,"1. Open a one-time pack page (e.g. Image to Video pack)
+2. Tap buy
+3. Cancel the Google Play sheet
+4. Buy it","Step 1: 「Monetize_IAP_Appear」 from = $feature_name / image_to_video
+Step 2: 「Monetize_IAP_Buy」 from
+Step 3: 「Monetize_IAP_Pay」 status = failed
+Step 4: 「Monetize_IAP_Pay」 status = succeed",Blocked,test-data,"No one-time pack page (Monetize_IAP_*) is reachable for a Free user on 20.19.7: Image to Video (Launcher › Image to Video › Steps › Continue) opens Custom/Templates with model Kling 3.0 and a 30-credit Generate, no pack or one-time offer; the only purchase pages a Free user meets are the credit-pack page (TC-141, bought) and the Premium subscription page (KF-011: no Monetize_IAP_* page found for Free in R1 either). Nothing was bought for this row.",screenshots/tc140-1.png screenshots/tc140-2.png,,2026-12-23T03:37:07.523Z
+TC-136,U2S,U2S-a,,Subscription (Free user),"1. Open the Premium page from AI Hair Color
+2. Tap a plan
+3. Complete the purchase on the Google Play sheet","「Monetize_Subscription_Pay」 with room, from, feature = ai_hair_color, sku
+「Monetize_Trial_Pay」 is not sent during the run",Pass,,"Subscribed 'Annual Subscription' NT$650.00/30 min (test subscription; Google Play 'Test card, always approves', 'This is a test subscription… You will not be charged.'; sku annual_subscription_20261106_100credits, no trial) via AI Photos › AI Hair Color › premium colour 'Cocoa' (crowned, 'UNLOCK TO VIP') › Generate › PhotoDirector Premium › Yearly › Continue › Subscribe (adb tap). Step 1: UMA 11:46:28.643 Monetize_Subscription_Appear {is_no_credit:false, feature:ai_hair_color, iap_trigger_by:'Paid style applied', used_hair_color:Style_6002_Solid-Cocoa_ChatGPT, room:photo, from:AIPhoto}. Step 2: 11:46:54.835 Monetize_Subscription_Buy {feature:ai_hair_color, sku:annual_subscription_20261106_100credits, trial:false, room:photo, from:AIPhoto}. Step 3: 11:47:17.806 Monetize_Subscription_Pay {subscription_plan:paid, feature:ai_hair_color, sku:annual_subscription_20261106_100credits, trial:false, status:succeed, room:photo, from:AIPhoto} pass; 'Thanks for Upgrading' › OK. Monetize_Trial_Pay: 0 lines in the capture, pass. Balance 109 → 209 right after (bonus credited at once). After a relaunch at 11:45:45 UMAAgentHelper logged 'UMA server url = https://igleanervademo.cyberlink.com (… isTestServer=true)' and recordEvent Launch_PHDA / landing_view with mixpanel_device_id afd6db6c-f2c3-4de7-9747-dfd5fec6a5d0 (same id as U1S). The phone is now Premium for real (test subscription renews every 5 min).",screenshots/tc136-1.png screenshots/tc136-2.png screenshots/tc136-3.png screenshots/tc136-4.png,,2026-12-23T03:47:38.245Z

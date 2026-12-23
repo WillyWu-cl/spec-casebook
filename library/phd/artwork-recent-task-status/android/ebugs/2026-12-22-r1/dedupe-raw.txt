@@ -1,0 +1,27 @@
+
+3 of 4 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[Artwork-Recent-Task-Status-R1-01] PHD-A 20.20.0 - [AIAgent] My_AI_Artwork: Feature tabs have no 「Show Failed Tasks」 control
+      feature='My_AI_Artwork'  terms=['My_AI_Artwork']  searched 61 candidate(s)
+      no likely duplicate
+
+[Artwork-Recent-Task-Status-R1-02] PHD-A 20.20.0 - [AIAgent] My_AI_Artwork: Coming back to Recent from a feature tab turns 「Failed」 back on
+      feature='My_AI_Artwork'  terms=['My_AI_Artwork']  searched 61 candidate(s)
+    ! 43%  closed    PHA262026-0401  PHD-A 20.17.0 - [AIFound][ATFound]My_AI_Artwork-AI_Group_Shot: The APP is going back to 
+              shares label "recent"
+              why Close: old ASP ticket, no comment API — `bug PHA262026-0401 --log`
+
+[Artwork-Recent-Task-Status-R1-03] PHD-A 20.20.0 - [AIAgent][UX] My_AI_Artwork: Recent shows a 「Failed」 switch instead of the 「Show Failed Tasks」 check box
+      feature='My_AI_Artwork'  terms=['My_AI_Artwork']  searched 61 candidate(s)
+    ! 11%  closed    PHA262026-0401  PHD-A 20.17.0 - [AIFound][ATFound]My_AI_Artwork-AI_Group_Shot: The APP is going back to 
+              shares label "recent"
+              why Close: old ASP ticket, no comment API — `bug PHA262026-0401 --log`
+
+[Artwork-Recent-Task-Status-R1-04] PHD-A 20.20.0 - [AIAgent] My_AI_Artwork: Image to Video tile stays 「Processing…」 after 「Image To Video Ready!」
+      feature='My_AI_Artwork'  terms=['My_AI_Artwork']  searched 61 candidate(s)
+    ! 33%  closed    PHA252025-0566  PHD-A 20.5.0 - [UX]My_AI_Artwork: Category "Image to Video" is selected after entering M
+              shares label "image to video"
+              why Close: old ASP ticket, no comment API — `bug PHA252025-0566 --log`
+
+== Open in the pool on 20.20.0: 1 ticket(s) of 61 searched. Judge every entry against each one; the ranking above misses rewordings.
+      PHA262026P0264  NewCreated   RD   202612161943  PHD-A 20.20.0 - [AIAgent] AI Edit Agent: Tracking: edit room entry reports from AIPhoto, not EditRoom, after My AI Artwork › Edit

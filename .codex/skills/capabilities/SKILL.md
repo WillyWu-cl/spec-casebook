@@ -49,6 +49,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 | Runs on a phone | Recheck the open questions a run left not reached (only their rows; a Figma reading question is read in Figma) | `spec-agent-v2` (run) | `run-android` / `run-ios` |
 | Runs on a phone | MUI phase: translations and truncation per language | `spec-agent-v2` (MUI) | `mui` |
 | Runs on a phone | Event tracking (Mixpanel, UMA…): check the events the app sends against the product's tracking sheet | `qa_log_check` | `tracking` |
+| Runs on a phone | Push notification campaign: send each language from the MSR's 「QA Test Push」 to the phone and check text and deep link | `push-notification` | `push` |
 | Bugs, verifies and reports | Draft eBugs from a run's failures and show them on a review page | `ebug-draft-generator` | `ebugs` |
 | Bugs, verifies and reports | Dedupe, format-check and file the reviewed eBugs on a TR | `ebug-tr-filer` | `ebugs` |
 | Bugs, verifies and reports | Verify a TR's bugs on its build and file the QA Report | `qa-report` | `qr` |
@@ -148,6 +149,15 @@ When a goal could belong to two capabilities, this is how they divide. The full 
 - Makes: `library/<product>/<feature>/specs/<date>/extracted/events.json`, the platform's plan and journey table,
   and per run `log-check/summary.md` and `coverage.csv`.
 - Say: "Test the Mixpanel / UMA events in <sheet link> on Android."
+
+**Push notification test** (`push-notification`)
+- Bring: the campaign's MSR link, or the platform's TR (its 「Issues」 names the MSR); a new one for every campaign.
+- Access: eCL signed in, in the browser (the MSR page and its 「QA Test Push」 panel); the phone on USB, with the app
+  installed (Android: the Registration ID file; iOS: the debug dialog's device token, APNs environment as the profile says).
+- Stays yours: the QA Report's text before it is filed, and any eBug.
+- Makes: `library/<product>/push-notification/<platform>/runs/<date>_<MSR id>/` with `msr.json`, `sends.csv`,
+  `results.csv` and the screenshots per language.
+- Say: "Test the push in <MSR or TR link> on Android."
 
 **eBug drafts and filing** (`ebug-draft-generator`, then `ebug-tr-filer`)
 - Bring: the run (or findings) to draft from; the TR to file on and its build.

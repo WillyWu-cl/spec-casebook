@@ -12,5 +12,6 @@
   "Q-11": "pm clear 之後 app 回到 Production，log 完全沒有 [PHD-A] 的紀錄，所以第一次啟動的 event（Launcher_Opening_End、新用戶介紹的付費頁）在第一次啟動時讀不到。有沒有辦法在第一次啟動前就打開測試伺服器或 log？假設：再清一次資料並先打開 debug log 時觀察，做不到就回報未觸及。",
   "Q-12": "Promote_App_Appear / _Tap（VividAI、VividCut、Promeo）和評分視窗會出現在哪裡、什麼情況下觸發？假設：測試列在 Launcher 和存檔後去找，沒出現就回報未觸及。",
   "Q-13": "app 也會送 Firebase_RemoteConfig_Fetch（force = false），試算表裡沒有。要加進試算表嗎？假設：只當資訊回報。",
-  "Q-14": "subscription_plan 以外的用戶屬性（appearance_mode、push_authorized…）在 20.19.5 的 event 裡都沒看到。Android 上它們是怎麼記錄的？假設：它們是用戶屬性，在 log 有出現的地方讀；一直沒出現就回報未觸及。"
+  "Q-14": "subscription_plan 以外的用戶屬性（appearance_mode、push_authorized…）在 20.19.5 的 event 裡都沒看到。Android 上它們是怎麼記錄的？假設：它們是用戶屬性，在 log 有出現的地方讀；一直沒出現就回報未觸及。",
+  "Q-15": "Android 上 AI Sketch、AI Cartoon、AI Anime 已合併到 AI Art（使用者，2026-12-23）。用原本那些風格在 AI Art 生成時，GenAI_Feature_Generate 的 feature 會送什麼值：依風格送 ai_sketch / ai_cartoon / ai_anime，還是統一送一個 AI Art 的值（sheet 上沒有這個值）？假設：依選的風格送原本的值。"
 }

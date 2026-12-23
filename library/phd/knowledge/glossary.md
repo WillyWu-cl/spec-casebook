@@ -74,3 +74,10 @@ Many icons, banners, templates and tags exist both in the app and on CMS; either
 
 「Don't keep activities」: the Android developer option that reproduces Activity / ViewModel re-creation. Predictive
 Back: the Android SDK 36 default that changed system Back handling.
+
+## KP-198 Body Tuner (was Body Reshape)
+- kind: term · platform: android · use: analysis, run, ebug · tags: portrait, body, edit-room, rooms
+- source: user, Cases page answer to Q-11 for ai-edit-agent-feature-rooms, 2026-12-22 (REQ-004; inbox I-080)
+
+The Edit Room's Portrait › Body Reshape room is now named 「Body Tuner」: the same room. Older entries and specs (KP-126,
+KP-128, iOS 20.15) say Body Reshape.

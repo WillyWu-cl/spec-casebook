@@ -29,6 +29,7 @@
 // --files (what --serve uses) links them as files/<path under the repo>, which the server sends.
 // Spec regions (boards.json) of a PDF the Figma inventory does not cover (PM, MX) are boards too, image only (rendered
 // by --render, capped at 3000 px), so a case whose requirement comes from the PM or MX spec still shows its board.
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { networkInterfaces, tmpdir } from 'node:os';

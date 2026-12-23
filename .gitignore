@@ -177,3 +177,5 @@ library/*/*/*/runs/*/.thumbs/
 
 # WebDriverAgent build logs in a debug folder are large Xcode output, of use only on the computer that built it: local only (2026-12-17)
 library/*/*/*/runs/_*/wda-build*.log
+# A push test's phone token (push-notification skill) stays local: it is the phone's address and changes on reinstall
+library/*/*/*/runs/*/token.txt

@@ -1,0 +1,394 @@
+﻿ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes
+TC-001,Suggestions under an I2I result,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened from the Launcher 「AI Edit Agent」 shortcut with one portrait in the composer","1. Type 「Make it a watercolor painting」
+2. Tap the send arrow
+3. Wait for the reply","The reply shows one result image and a line of text about it
+Under it, the title 「Want to try something more creative?」 with 2 suggestion chips
+Below them, the title 「Continue editing in other rooms」 with 2 suggestion chips
+4 chips in all, the GAI section first
+The four chips are four different edits: no idea in one section repeats one in the other (record the four labels)
+All four chips look the same (shape, colour, font, no icon or badge): only the section titles tell the two kinds apart",P1,"R-002, R-003, R-005, R-006, R-007, R-014","PM state 「default (單張結果, 2 + 2)」. The chip wording comes from the AI (sample text in the mockup)"
+TC-002,Suggestions under an I2I result,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened from the Launcher 「AI Edit Agent」 shortcut with one portrait, 「Make it a watercolor painting」 sent, and its single result image shown with the suggestions under it",Tap the first chip under 「Want to try something more creative?」,"The app stays in the chat: the chip's request is sent in the chat as today
+A new I2I result image appears as the AI Edit Agent's reply
+The credit balance drops by the image price as for any image request (KB KP-162: 6 seen on Android 20.19.5)
+No feature room opens",P1,"R-003, R-004",Current behaviour kept for GAI chips (D1-02)
+TC-003,Suggestions under an I2I result,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. Right after TC-002: its new result shows its own suggestions",Look at the suggestions under the newest result,"The newest single result again shows 「Want to try something more creative?」 with 2 chips and 「Continue editing in other rooms」 with 2 chips
+The suggestions under the earlier result are still shown and unchanged",P2,"R-002, R-014",Every single I2I result gets its own 2 + 2
+TC-004,Opening a feature room,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened from the Launcher 「AI Edit Agent」 shortcut with one portrait, 「Make it a watercolor painting」 sent, and its single result image shown with the suggestions under it
+6. The credit balance and the chat count noted","1. Note which room the first 「Continue editing in other rooms」 chip asks for (e.g. 「Soften the yellow wash」 → Adjustment)
+2. Tap that chip","The matching feature room opens at once (e.g. 「Adjustment」 for 「Soften the yellow wash」), with its ‹ top left, ✕ bottom left and ✓ bottom right as in the Edit Room
+The image in the room is the result image of that reply (the watercolor), not the original portrait
+The room opens on its default state: no tool, slider, preset or tab is preselected for the user
+The credit balance and the chat count are unchanged",P1,"R-005, R-016, R-017, R-018, R-019, R-023, R-046","Flow arrow 3422:615. The room opens as from its Edit Room tab (Q-2, REQ-004): record the room's title"
+TC-005,Opening a feature room,"Right after TC-004, nothing changed in the room",Tap 「‹」 top left,"The app goes straight back to the same chat (no dialog)
+The chat keeps its history: the request, the result image, its text and the 4 chips, at the same place
+No new chat is started and nothing is added to the chat
+The credit balance and the chat count are unchanged",P1,"R-019, R-023, R-025, R-047",Flow arrow 3422:627 (red = return with ‹)
+TC-006,Opening a feature room,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. logcat running for the run
+4. AI Edit Agent opened from the Launcher 「AI Edit Agent」 shortcut with one portrait, 「Make it a watercolor painting」 sent, and its single result image shown with the suggestions under it
+5. The first 「Continue editing in other rooms」 chip tapped: its room is open
+6. One change made in the room (e.g. Brightness moved to +30)","1. Tap 「‹」 top left
+2. In the dialog that opens, tap the button that stays (record its label)
+3. Tap 「‹」 again
+4. In the dialog, tap the button that leaves (record its label)","Step 1: the room asks whether to discard the change, with the same dialog the Edit Room shows when leaving a room with a change
+Step 2: the dialog closes and the room keeps the change
+Step 4: the change is dropped and the app returns to the same chat with its history",P2,"R-019, R-025","Q-4 answered (REQ-004): with a change, ‹ asks to discard the change first"
+TC-007,Opening a feature room,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. logcat running for the run
+4. AI Edit Agent opened from the Launcher 「AI Edit Agent」 shortcut with one portrait, 「Make it a watercolor painting」 sent, and its single result image shown with the suggestions under it
+5. The first 「Continue editing in other rooms」 chip tapped: its room is open
+6. One change made in the room","1. Tap 「✕」 bottom left
+2. In the dialog that opens, tap the button that stays (record its label)
+3. Tap 「✕」 again
+4. In the dialog, tap the button that leaves (record its label)","Step 1: the room asks whether to discard the change, with the same dialog as 「‹」 (TC-006)
+Step 2: the dialog closes and the room keeps the change
+Step 4: the change is dropped and the app returns to the same chat with its history, as with 「‹」
+The app does not go to the Edit Room
+No credits or chats are used",P2,"R-019, R-023, R-052","Q-5 answered by PM Meg Chen (REQ-005, knowledge center #30b8d970b911): ✕ acts as back. RD still to confirm it can be built"
+TC-052,Opening a feature room,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. logcat running for the run
+4. AI Edit Agent opened from the Launcher 「AI Edit Agent」 shortcut with one portrait, 「Make it a watercolor painting」 sent, and its single result image shown with the suggestions under it
+5. The first 「Continue editing in other rooms」 chip tapped: its room is open, nothing changed in it
+6. The credit balance and the chat count noted",Tap 「✕」 bottom left,"The app goes straight back to the same chat (no dialog), as with 「‹」
+The chat keeps its history: the request, the result image, its text and the 4 chips
+The app does not go to the Edit Room
+The credit balance and the chat count are unchanged",P2,"R-019, R-023, R-052","Q-5 answered by PM Meg Chen (REQ-005, knowledge center #30b8d970b911): ✕ acts as back. RD still to confirm it can be built"
+TC-008,Opening a feature room,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened from the Launcher 「AI Edit Agent」 shortcut with one portrait, 「Make it a watercolor painting」 sent, and its single result image shown with the suggestions under it
+6. The non-GAI chip for Adjustment (or the first non-GAI chip) tapped: its room is open","1. Make one change (e.g. Brightness +30)
+2. Tap 「✓」 bottom right","The Edit Room opens with the result image and the change applied
+Its bottom tabs read 「Quick Action」, 「Edit」, 「Enhance」, 「Portrait」, 「Effects」 (record the tab it opens on: Q-12)
+The credit balance and the chat count are unchanged",P1,"R-020, R-023, R-048",Flow arrow 3432:916
+TC-009,Opening a feature room,"Right after TC-008, in the Edit Room","1. Tap 「Quick Action」
+2. Tap 「Edit」
+3. Tap 「Enhance」
+4. Tap 「Portrait」
+5. Tap 「Effects」",Steps 1–5: on every tab the first button is 「AI Edit Agent」,P1,R-024,
+TC-010,Back to the chat,"Right after TC-009, in the Edit Room with the change applied (the credit balance and the chat count noted)",Tap 「AI Edit Agent」 (the first button of the tab shown),"The original chat opens, not a new one
+Its history is kept: the request, the result image, its text and the 4 chips
+The image edited in the room is not added to the chat
+The credit balance and the chat count are unchanged",P1,"R-023, R-025, R-049",Flow arrow 3432:920. Q-6 answered (REQ-004): room edits are not added to the chat
+TC-011,Back to the chat,"Right after TC-010, in the original chat",Tap the other chip under 「Continue editing in other rooms」,"Its room opens with the result image of that reply (the watercolor), not the image edited in the Edit Room
+Nothing is preselected in the room",P2,"R-016, R-017, R-018",Second trip from the same chat
+TC-012,Back to the chat,Right after TC-011,"1. Tap 「‹」 to return to the chat
+2. Type 「Now make it look like a pencil sketch」
+3. Tap the send arrow","The request is answered in the same chat, below the earlier history
+The new single result shows its own 2 + 2 suggestions",P2,"R-025, R-002",
+TC-013,Back to the chat,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. logcat running for the run
+4. A chat already made through TC-001 (so an older Agent chat exists)","1. Go to the Launcher
+2. Tap 「Edit」 and open a photo in the Edit Room
+3. Tap 「AI Edit Agent」","The AI Edit Agent opens as before this change: with this photo in the composer, as a new chat
+The earlier chat is not opened",P1,R-026,Only the path Agent → room → Edit Room → Agent returns to the original chat
+TC-014,Back to the chat,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. logcat running for the run
+4. Through TC-004, TC-008 and TC-010 once: the original chat reached again from the Edit Room","1. Leave the chat with 「‹」 until the Launcher shows
+2. Tap 「Edit」, open a photo
+3. Tap 「AI Edit Agent」","A new chat opens with this photo (behaviour of today)
+The chat used for the room trip is not reopened",P2,R-026,
+TC-015,Back to the chat,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. logcat running for the run
+4. AI Edit Agent opened from the Launcher 「AI Edit Agent」 shortcut with one portrait, 「Make it a watercolor painting」 sent, and its single result image shown with the suggestions under it
+5. A non-GAI chip tapped and ✓ tapped in its room: the Edit Room shows","1. In the Edit Room open another tool (e.g. 「Crop」) and apply a change with ✓
+2. Tap 「AI Edit Agent」",The original chat opens with its history (the path is still Agent → room → Edit Room → Agent),P3,"R-026, R-025",
+TC-016,Back to the chat,"Right after TC-010, in the original chat reached from the Edit Room",Tap 「‹」 top left of the chat,"The app goes back to where the chat was first opened: the Launcher (this chat was opened from the Launcher 「AI Edit Agent」 shortcut)
+It does not go to the Edit Room",P2,"R-025, R-051",Q-8 answered (REQ-004): 「回到最初開啟的地方」
+TC-017,Suggestion counts by result,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened from the Launcher 「AI Edit Agent」 shortcut with one portrait, 「Make it a watercolor painting」 sent, and its single result image shown with the suggestions under it","1. Send up to 5 more I2I requests on different photos (e.g. a landscape 「Make it look like autumn」, a cartoon drawing 「Add snow」)
+2. For each single result, record how many chips each section holds","Every single result shows exactly 4 chips
+When 「Continue editing in other rooms」 has only 1 chip, 「Want to try something more creative?」 has 3 (PM state shortfall_1)
+Record each split seen (2 + 2, 3 + 1, 4 + 0)",P2,"R-008, R-014",Q-9: the split comes from the AI; Inconclusive when shortfall_1 is not seen in 5 results
+TC-018,Suggestion counts by result,Within TC-017: a single result with no non-GAI idea (e.g. a result that is already a cartoon or an abstract artwork),Look at the suggestions under that result,"4 chips, all under 「Want to try something more creative?」
+The title 「Continue editing in other rooms」 is not shown at all",P2,"R-010, R-014",PM state shortfall_0. Q-9: Inconclusive when not seen
+TC-019,Suggestion counts by result,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened from the Launcher shortcut with two portraits in the composer","1. Type 「Give both a soft watercolor feel」
+2. Tap the send arrow
+3. Wait for the reply with two result images","The reply shows both result images
+4 chips under them, all GAI, in one section titled 「Want to try something more creative?」
+The title 「Continue editing in other rooms」 is not shown and no chip opens a room",P1,R-011,PM state multi_result. Q-3 answered (REQ-004)
+TC-020,Suggestion counts by result,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened from the Launcher 「AI Edit Agent」 shortcut with one portrait, 「Make it a watercolor painting」 sent, and its single result image shown with the suggestions under it","1. Over every result of this run, tap each 「Continue editing in other rooms」 chip once
+2. Record the room each one opens","Every non-GAI chip opens one of the 14 rooms of the list: Adjustment, Filter, Blur / Focus, Denoise, Enhance, Wire Removal, Removal, Beautify (Portrait Tools), Body Tuner, Cutout, Background, Text, Sticker, Mosaic
+No non-GAI chip opens a room off the list (Crop, Brush, Add Image, InstaFill, Light Hits, Splash, Fisheye, VHS, Glitch, Invert, Live, Overlay Effect, Mirror, ID Photo, Collage, Camera, AI Relight, HDR, Vignette, Sky, Dehaze, Makeup, Frame, Quick Actions (Auto), or any GAI room such as AI Hairstyle, AI Replace, AI Scene, Image to Video)
+No non-GAI chip opens Move or Clone (Android-only rooms, left out of the shared list)",P2,"R-009, R-041, R-042",Collected across the run
+TC-021,Suggestion counts by result,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened with a landscape photo with a dull sky","1. Send 「Make it look like a fantasy painting」
+2. Look at the chips under the result
+3. If a chip proposes an off-list edit (HDR, sky, dehaze, makeup, frame, vignette, crop, relight), tap it","An off-list idea is shown only under 「Want to try something more creative?」
+Tapping it sends a generation in the chat
+No room opens",P2,"R-041, R-004",Q-9: Inconclusive when no off-list idea is offered
+TC-022,Suggestion counts by result,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened with one portrait","1. Ask for a video of the photo (e.g. 「Turn this photo into a short video」) and accept the cost dialog
+2. Wait for the video reply","The video reply shows its suggestions and cross-promotion as before this change
+No 「Continue editing in other rooms」 section and no chip that opens a room",P2,R-012,Video and V2V cross-promotion are unchanged (D2-01). Costs credits (KB KP-162: 4 per second)
+TC-023,Suggestion counts by result,"1. A PhotoDirector Android build before 20.20.0 (e.g. 20.19.x) installed
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. AI Edit Agent opened from the Launcher 「AI Edit Agent」 shortcut with one portrait, 「Make it a watercolor painting」 sent, and its single result image shown with the suggestions under it",Look at the suggestions under the result,"The old app keeps the old suggestions: 4 GAI ideas, no 「Continue editing in other rooms」 section",P3,R-013,Q-10 answered (REQ-005): the new suggestions start in 20.20.0. Needs the previous build: parked when it is not available
+TC-024,Suggestion counts by result,Right after TC-010,"1. Open My AI Artwork from the chat's History button
+2. Look at the AI Edit Agent tab","The I2I result image of TC-001 is there, as today
+The image edited in the room and the Edit Room is not added there by the Agent",P2,R-015,
+TC-025,Rooms the Agent may open,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened from the Launcher shortcut with a slightly dark, yellowish portrait","1. Send an I2I request on the photo (e.g. 「Make it a watercolor painting」)
+2. If a 「Continue editing in other rooms」 chip asks for brightness, contrast, exposure, saturation or colour temperature (e.g. 「Brighten it」, 「Soften the yellow wash」), tap it
+3. Else send another I2I request and look again (3 results at most)","The chip opens the 「Adjustment」 room (Edit Room tab 「Enhance」)
+The room shows the result image of that reply
+Nothing is preselected in the room",P1,R-027,"Q-9: the chips come from the AI; Inconclusive when no chip for Adjustment shows in 3 results. Room opened as from its Edit Room tab (Q-2, REQ-004)"
+TC-026,Rooms the Agent may open,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened from the Launcher shortcut with a flat-coloured street photo","1. Send an I2I request on the photo (e.g. 「Make it a watercolor painting」)
+2. If a 「Continue editing in other rooms」 chip asks for colour grading or an overall tone or mood (e.g. 「Give it a warm film tone」), tap it
+3. Else send another I2I request and look again (3 results at most)","The chip opens the 「Filter」 room (Edit Room tab 「Enhance」)
+The room shows the result image of that reply
+Nothing is preselected in the room",P2,R-028,"Q-9: the chips come from the AI; Inconclusive when no chip for Filter shows in 3 results. Room opened as from its Edit Room tab (Q-2, REQ-004)"
+TC-027,Rooms the Agent may open,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened from the Launcher shortcut with a portrait with a busy background","1. Send an I2I request on the photo (e.g. 「Make it a watercolor painting」)
+2. If a 「Continue editing in other rooms」 chip asks for background blur, depth of field or focus on the subject (e.g. 「Blur the background」), tap it
+3. Else send another I2I request and look again (3 results at most)","The chip opens the 「Blur / Focus」 room (Edit Room tab 「Effects」)
+The room shows the result image of that reply
+Nothing is preselected in the room",P2,R-029,"Q-9: the chips come from the AI; Inconclusive when no chip for Blur / Focus shows in 3 results. Room opened as from its Edit Room tab (Q-2, REQ-004)"
+TC-028,Rooms the Agent may open,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened from the Launcher shortcut with a grainy night photo","1. Send an I2I request on the photo (e.g. 「Make it a watercolor painting」)
+2. If a 「Continue editing in other rooms」 chip asks for noise or grain in the dark areas (e.g. 「Reduce the noise」), tap it
+3. Else send another I2I request and look again (3 results at most)","The chip opens the 「Denoise」 room (Edit Room tab 「Enhance」)
+The room shows the result image of that reply
+Nothing is preselected in the room",P2,R-030,"Q-9: the chips come from the AI; Inconclusive when no chip for Denoise shows in 3 results. Room opened as from its Edit Room tab (Q-2, REQ-004)"
+TC-029,Rooms the Agent may open,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened from the Launcher shortcut with a slightly blurry, low-resolution photo","1. Send an I2I request on the photo (e.g. 「Make it a watercolor painting」)
+2. If a 「Continue editing in other rooms」 chip asks for overall quality, or a blurry, out-of-focus photo (every Deblur idea goes here) (e.g. 「Make it clearer」, 「Sharpen the blurry photo」), tap it
+3. Else send another I2I request and look again (3 results at most)","The chip opens the 「Enhance」 room (Edit Room tab 「Enhance」)
+The room shows the result image of that reply
+Nothing is preselected in the room
+The room opens on its default entry (no GAI or non-GAI mode chosen for the user)",P2,"R-031, R-043, R-044","Q-9: the chips come from the AI; Inconclusive when no chip for Enhance shows in 3 results. Room opened as from its Edit Room tab (Q-2, REQ-004)"
+TC-030,Rooms the Agent may open,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened from the Launcher shortcut with a street or sky photo crossed by power lines","1. Send an I2I request on the photo (e.g. 「Make it a watercolor painting」)
+2. If a 「Continue editing in other rooms」 chip asks for removing power lines (e.g. 「Remove the power lines」), tap it
+3. Else send another I2I request and look again (3 results at most)","The chip opens the 「Wire Removal」 room (Edit Room tab 「Edit」)
+The room shows the result image of that reply
+Nothing is preselected in the room
+It opens in the AI Removal category, where Wire Removal sits",P2,R-032,"Q-9: the chips come from the AI; Inconclusive when no chip for Wire Removal shows in 3 results. Room opened as from its Edit Room tab (Q-2, REQ-004)
+Q-1 answered (REQ-004): AI Removal category"
+TC-031,Rooms the Agent may open,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened from the Launcher shortcut with a portrait with a passer-by behind","1. Send an I2I request on the photo (e.g. 「Make it a watercolor painting」)
+2. If a 「Continue editing in other rooms」 chip asks for removing a passer-by, clutter or an unwanted object (e.g. 「Remove the person in the background」), tap it
+3. Else send another I2I request and look again (3 results at most)","The chip opens the 「Removal」 room (Edit Room tab 「Edit」)
+The room shows the result image of that reply
+Nothing is preselected in the room
+The room opens on its default entry (no GAI or non-GAI mode chosen for the user)",P2,"R-033, R-043","Q-9: the chips come from the AI; Inconclusive when no chip for Removal shows in 3 results. Room opened as from its Edit Room tab (Q-2, REQ-004)"
+TC-032,Rooms the Agent may open,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened from the Launcher shortcut with a close-up portrait with visible blemishes","1. Send an I2I request on the photo (e.g. 「Make it a watercolor painting」)
+2. If a 「Continue editing in other rooms」 chip asks for skin smoothing, spot fading, concealing or brightening the eyes (e.g. 「Smooth the skin」), tap it
+3. Else send another I2I request and look again (3 results at most)","The chip opens the 「Beautify (Portrait Tools)」 room (Edit Room tab 「Portrait」)
+The room shows the result image of that reply
+Nothing is preselected in the room",P2,R-034,"Q-9: the chips come from the AI; Inconclusive when no chip for Beautify (Portrait Tools) shows in 3 results. Room opened as from its Edit Room tab (Q-2, REQ-004)"
+TC-033,Rooms the Agent may open,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened from the Launcher shortcut with a full-body portrait","1. Send an I2I request on the photo (e.g. 「Make it a watercolor painting」)
+2. If a 「Continue editing in other rooms」 chip asks for slimming, longer legs or reshaping the body (e.g. 「Slim the waist」), tap it
+3. Else send another I2I request and look again (3 results at most)","The chip opens the 「Body Tuner」 room (Edit Room tab 「Portrait」)
+The room shows the result image of that reply
+Nothing is preselected in the room",P2,R-035,"Q-9: the chips come from the AI; Inconclusive when no chip for Body Tuner shows in 3 results. Room opened as from its Edit Room tab (Q-2, REQ-004)
+Body Reshape has been renamed Body Tuner (Q-11, REQ-004)"
+TC-034,Rooms the Agent may open,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened from the Launcher shortcut with a portrait on a plain background","1. Send an I2I request on the photo (e.g. 「Make it a watercolor painting」)
+2. If a 「Continue editing in other rooms」 chip asks for removing the background or cutting out the subject (e.g. 「Cut out the subject」), tap it
+3. Else send another I2I request and look again (3 results at most)","The chip opens the 「Cutout」 room (Edit Room tab 「Edit」)
+The room shows the result image of that reply
+Nothing is preselected in the room",P2,R-036,"Q-9: the chips come from the AI; Inconclusive when no chip for Cutout shows in 3 results. Room opened as from its Edit Room tab (Q-2, REQ-004)"
+TC-035,Rooms the Agent may open,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened from the Launcher shortcut with a portrait on a cluttered background","1. Send an I2I request on the photo (e.g. 「Make it a watercolor painting」)
+2. If a 「Continue editing in other rooms」 chip asks for a solid-colour or picture background (e.g. 「Use a white background」), tap it
+3. Else send another I2I request and look again (3 results at most)","The chip opens the 「Background」 room (Edit Room tab 「Edit」)
+The room shows the result image of that reply
+Nothing is preselected in the room",P2,R-037,"Q-9: the chips come from the AI; Inconclusive when no chip for Background shows in 3 results. Room opened as from its Edit Room tab (Q-2, REQ-004)"
+TC-036,Rooms the Agent may open,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened from the Launcher shortcut with a travel photo with empty sky","1. Send an I2I request on the photo (e.g. 「Make it a watercolor painting」)
+2. If a 「Continue editing in other rooms」 chip asks for adding a title or text (e.g. 「Add a caption」), tap it
+3. Else send another I2I request and look again (3 results at most)","The chip opens the 「Text」 room (Edit Room tab 「Edit」)
+The room shows the result image of that reply
+Nothing is preselected in the room",P2,R-038,"Q-9: the chips come from the AI; Inconclusive when no chip for Text shows in 3 results. Room opened as from its Edit Room tab (Q-2, REQ-004)"
+TC-037,Rooms the Agent may open,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened from the Launcher shortcut with a pet or party photo","1. Send an I2I request on the photo (e.g. 「Make it a watercolor painting」)
+2. If a 「Continue editing in other rooms」 chip asks for adding stickers or emoji (e.g. 「Add some stickers」), tap it
+3. Else send another I2I request and look again (3 results at most)","The chip opens the 「Sticker」 room (Edit Room tab 「Edit」)
+The room shows the result image of that reply
+Nothing is preselected in the room",P2,R-039,"Q-9: the chips come from the AI; Inconclusive when no chip for Sticker shows in 3 results. Room opened as from its Edit Room tab (Q-2, REQ-004)"
+TC-038,Rooms the Agent may open,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened from the Launcher shortcut with a street photo with a readable licence plate","1. Send an I2I request on the photo (e.g. 「Make it a watercolor painting」)
+2. If a 「Continue editing in other rooms」 chip asks for hiding a face or private information (e.g. 「Blur out the license plate」), tap it
+3. Else send another I2I request and look again (3 results at most)","The chip opens the 「Mosaic」 room (Edit Room tab 「Edit」)
+The room shows the result image of that reply
+Nothing is preselected in the room",P2,R-040,"Q-9: the chips come from the AI; Inconclusive when no chip for Mosaic shows in 3 results. Room opened as from its Edit Room tab (Q-2, REQ-004)"
+TC-039,"Plans, chats and credits","1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Free: 「Set to subscriber」 OFF (Mine shows 「Upgrade to Premium!」)
+3. logcat running for the run
+4. A fresh Free user's first AI Edit Agent chat: 「Make it a watercolor painting」 sent on a portrait and its single result shown
+5. The free chats left (3 in all, KB KP-162) and the credit balance noted","1. Look at the suggestions under the result
+2. Tap a 「Continue editing in other rooms」 chip
+3. Tap 「✓」 in the room
+4. Tap 「AI Edit Agent」 in the Edit Room","Step 1: a Free user also gets 「Continue editing in other rooms」 with its chips: the list is not filtered by plan
+Step 2: the room opens with the result image
+Step 4: the original chat opens with its history
+The free chats left and the credit balance are unchanged after the round trip",P1,"R-022, R-023, R-025",
+TC-040,"Plans, chats and credits","1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Free: 「Set to subscriber」 OFF (Mine shows 「Upgrade to Premium!」)
+3. logcat running for the run
+4. A Free user's single result shows a non-GAI chip for a room with Premium tools or a daily limit (e.g. Enhance, Body Tuner or Removal)","1. Tap that chip
+2. In the room, use a Premium (crown) tool or the limited action and tap 「✓」","The room shows the same crowns, locks and daily count a Free user sees when the room is opened from the Edit Room
+「✓」 on a Premium tool behaves as in the Edit Room (e.g. the Premium page opens)",P2,"R-021, R-022",Compare with the same room opened from Launcher › Edit
+TC-041,"Plans, chats and credits","1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Free: 「Set to subscriber」 OFF (Mine shows 「Upgrade to Premium!」)
+3. logcat running for the run
+4. All 3 free chats used, the last one ending with a single result and its 2 + 2 chips","1. Tap a 「Continue editing in other rooms」 chip of that result
+2. Tap 「✓」 in the room
+3. Tap 「AI Edit Agent」 in the Edit Room","The room opens with no chat-limit dialog
+The original chat opens again with its history, with no chat-limit dialog until a new request is sent",P2,"R-023, R-025",Entering a room and returning use no chat (D3-01)
+TC-042,"Plans, chats and credits","1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened from the Launcher 「AI Edit Agent」 shortcut with one portrait, 「Make it a watercolor painting」 sent, and its single result image shown with the suggestions under it
+6. The credit detail page opened and its last entry noted","1. Tap a 「Continue editing in other rooms」 chip
+2. Tap 「✓」 in the room
+3. Tap 「AI Edit Agent」
+4. Open the credit detail page again",No new credit entry since the one noted,P2,R-023,Hidden clause: no credit used (KB KP-017: the detail lists every AI use)
+TC-043,"Plans, chats and credits","1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened from the Launcher 「AI Edit Agent」 shortcut with one portrait, 「Make it a watercolor painting」 sent, and its single result image shown with the suggestions under it","1. Tap a 「Continue editing in other rooms」 chip
+2. Tap 「✓」 in the room
+3. Tap 「AI Edit Agent」
+4. Pull logcat (tags 「[PHD-A]」 and UMAAgentHelper)","Record every tracking event sent for the chip tap, the room and the return (Q-7: the event names are not given)",P3,R-045,"Q-7. Any outcome is recorded as Fail (question) for PM, not a pass"
+TC-044,Leave and return,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. AI Edit Agent opened with one portrait","1. Send 「Make it a watercolor painting」
+2. While 「Thinking...」 shows, send the app to the background for 30 s
+3. Return to the app","The result shows when it is done, with its 2 + 2 chips
+The chips work: a non-GAI chip opens its room",P2,"R-002, R-016","KB KP-039, KP-118 (an open Network error when the app is in the background while thinking)"
+TC-045,Leave and return,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. logcat running for the run
+4. AI Edit Agent opened from the Launcher 「AI Edit Agent」 shortcut with one portrait, 「Make it a watercolor painting」 sent, and its single result image shown with the suggestions under it
+5. A non-GAI chip tapped: its room is open with one change","1. Send the app to the background for 30 s
+2. Return to the app","The room is still open with the result image and the change
+「✓」 still leads to the Edit Room and its 「AI Edit Agent」 to the original chat",P2,"R-019, R-025",
+TC-046,Leave and return,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. logcat running for the run
+4. A chat made through TC-001 (single result with 2 + 2 chips)
+5. The app closed afterwards","1. Open the AI Edit Agent
+2. Open that chat again from its History
+3. Tap a 「Continue editing in other rooms」 chip of the old result","The reopened chat shows the result with its 2 + 2 chips
+The chip opens its room with that result image",P2,"R-002, R-016, R-017",Entry: a chat reopened from History (asserts the primary entry's behaviour)
+TC-047,Entry › Edit Room › AI Edit Agent,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. At least 20 credits, balance noted
+4. logcat running for the run
+5. Launcher › 「Edit」 › a portrait open in the Edit Room","1. Tap 「AI Edit Agent」
+2. Send 「Make it a watercolor painting」
+3. Tap a 「Continue editing in other rooms」 chip
+4. Tap 「‹」 in the room
+5. Tap the chip again
+6. Tap 「✓」 in the room
+7. Tap 「AI Edit Agent」 in the Edit Room","Step 2: the single result shows 「Want to try something more creative?」 (2 chips) and 「Continue editing in other rooms」 (2 chips)
+Step 3: the room opens with the result image, nothing preselected
+Step 4: back in the same chat
+Step 6: the Edit Room opens with the result image and the change
+Step 7: the original chat opens with its history
+No credits or chats used by steps 3–7",P2,"R-002, R-016, R-017, R-020, R-025",UI pass of the Edit Room entry (pass 12): controls from the primary rows
+TC-048,System Back,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. logcat running for the run
+4. AI Edit Agent opened from the Launcher 「AI Edit Agent」 shortcut with one portrait, 「Make it a watercolor painting」 sent, and its single result image shown with the suggestions under it
+5. A non-GAI chip tapped: its room is open with no change",Press system Back,As 「‹」: the app returns straight to the same chat with its history,P2,"R-019, R-050",
+TC-049,System Back,"1. PhotoDirector Android (27 1M build under test) on the Test Server
+2. Premium: 「Set to subscriber」 ON in Settings › About debug dialog (Mine shows 「Hello VIP!」)
+3. logcat running for the run
+4. AI Edit Agent opened from the Launcher 「AI Edit Agent」 shortcut with one portrait, 「Make it a watercolor painting」 sent, and its single result image shown with the suggestions under it
+5. A non-GAI chip tapped: its room is open with one change",Press system Back,As 「‹」 with a change: the same discard-change dialog as TC-006,P2,"R-019, R-050",Q-4 answered (REQ-004)
+TC-050,System Back,"Right after TC-008, in the Edit Room with the change applied",Press system Back,"The Edit Room behaves as it does when left with system Back after an edit (its own dialog)
+After leaving, the app goes back to where the flow was first opened: the Launcher (Q-14)",P2,"R-019, R-050, R-051",Q-14: assumption taken from the Q-8 answer 「回到最初開啟的地方」 (REQ-004). Any other landing is recorded as Fail (question)
+TC-051,System Back,"Right after TC-010, in the original chat reached from the Edit Room",Press system Back,"As the chat's 「‹」 (TC-016): back to where the chat was first opened, the Launcher
+No warning dialog (KB KP-055)",P2,"R-025, R-050, R-051",Q-8 answered (REQ-004)

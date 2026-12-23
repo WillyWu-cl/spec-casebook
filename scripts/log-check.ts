@@ -3,15 +3,23 @@
 // platform has to verify, and scores captured app logs against it. Each analytics destination the app logs to (a
 // "sink", e.g. two vendors during a migration) is read separately and compared with the others.
 // The product's settings (log tags per platform, the event-name rule, the sink the verdict is based on) are in
-// library/<product>/profile/qa_log_check.json.
+// library/<product>/profile/qa_log_check.json; `value_case_insensitive: true` there accepts a value that differs from the
+// sheet only in letter case (e.g. "FALSE" for false).
 // Usage:
 //   node scripts/log-check.ts parse <sheet.xlsx> --out <events.json> [--product <p>]
 //        every tab → events, params, allowed values, per-platform status; plus the sheet's own issues
-//   node scripts/log-check.ts plan <events.json> --platform ios|android [--md <out.md>]
-//        what this platform has to verify: pending QA (RD done, QA not) first, then regression, then the rest
+//   node scripts/log-check.ts plan <events.json> --platform ios|android [--scope unticked|all] [--md <out.md>]
+//        what this platform has to verify: pending QA (RD done, QA not) first, then regression, then the rest.
+//        --scope unticked (the tester's choice 1): only rows RD ticked and QA did not; regression and rows with no
+//        RD tick (a tab without the columns included) are listed as out of scope.
+//        --scope all (choice 2, the default): everything implemented, ticks left as they are.
 //   node scripts/log-check.ts check <events.json> <log file or folder>... --platform ios|android --product <p>
 //        [--out <dir>] [--since "YYYY-MM-DD HH:MM:SS"]
 //        → <dir>/log-check.json, summary.md, coverage.csv (default dir: log-check/ beside the first log)
+//   node scripts/log-check.ts ticks <events.json> <log-check dir> --platform ios|android
+//        scope 「unticked」 only (user, 2026-12-23): the platform's QA cells to tick in the sheet, one per sheet row
+//        (or merged cell) whose every value passed → <dir>/ticks.csv, ticks.md. Needs events.json parsed after
+//        2026-12-23 (it records each row's QA cell).
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import ExcelJS from 'exceljs';
@@ -24,9 +32,10 @@ type Param = { name: string; values: Value[]; sameAs?: string; row: number };
 type Event = { name: string; tab: string; section?: string; row: number; params: Param[]; sameAs?: string; desc?: string; date?: string; flags: Flags };
 type Issue = { tab: string; row: number; event?: string; issue: string };
 // globals: params with no event of their own (a 「User Properties」 tab): the app may add them to any event.
-type Sheet = { source: string; parsed_at: string; events: Event[]; globals: Param[]; issues: Issue[] };
+// qaCells: 「<tab>|<row>」 → the address of that row's QA tick cell per platform (the merge's top-left cell when merged).
+type Sheet = { source: string; parsed_at: string; events: Event[]; globals: Param[]; issues: Issue[]; qaCells?: Record<string, Partial<Record<Platform, string>>> };
 type Sink = { name: string; tag?: string; re?: string };
-type Config = { event_name_re?: string; platforms?: Partial<Record<Platform, { sinks: Sink[]; primary?: string }>> };
+type Config = { event_name_re?: string; value_case_insensitive?: boolean; platforms?: Partial<Record<Platform, { sinks: Sink[]; primary?: string }>> };
 
 const argv = process.argv.slice(2);
 const opt = (k: string) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; };
@@ -77,6 +86,7 @@ async function parse(file: string): Promise<Sheet> {
   const wb = new ExcelJS.Workbook();
   await wb.xlsx.readFile(file);
   const events: Event[] = [], issues: Issue[] = [], globals: Param[] = [];
+  const qaCells: Record<string, Partial<Record<Platform, string>>> = {};
   for (const ws of wb.worksheets) {
     const tab = ws.name;
     let header: Record<string, number> | null = null;
@@ -98,6 +108,9 @@ async function parse(file: string): Promise<Sheet> {
       const e = c(H.event), pn = c(H.paramname), pv = c(H.paramvalue);
       const flag = (k: string) => { const t = c(H[k]); return t ? bool(t) : undefined; };
       const note = c(H.note);
+      const qaCell = (k: string) => { if (!H[k]) return undefined; const cell = r.getCell(H[k]); return cell.isMerged ? cell.master.address : cell.address; };
+      const qi = qaCell('ios qa'), qa = qaCell('and qa');
+      if (qi || qa) qaCells[`${tab}|${rowNo}`] = { ...(qi ? { ios: qi } : {}), ...(qa ? { android: qa } : {}) };
       const flags: Flags = { iosRd: flag('ios rd'), iosQa: flag('ios qa'), andRd: flag('and rd'), andQa: flag('and qa'), only: onlyFrom(note) };
       const meta = { tab, row: rowNo, date: c(H.date) || undefined, desc: c(H.description) || undefined, note: note || undefined };
       if (e) {
@@ -144,7 +157,7 @@ async function parse(file: string): Promise<Sheet> {
       else if (target === ev) issues.push({ tab: ev.tab, row: ev.row, event: ev.name, issue: `「same as [${ref}]」 points at the event itself` });
     }
   }
-  return { source: file, parsed_at: new Date().toISOString(), events, globals, issues };
+  return { source: file, parsed_at: new Date().toISOString(), events, globals, issues, qaCells };
 }
 
 function resolveRef(events: Event[], from: Event, ref: string): Event | undefined {
@@ -192,7 +205,8 @@ const STATUS_TEXT: Record<Status, string> = {
   'not-implemented': 'Not implemented (RD not ticked): skip, record as not implemented', 'other-platform': 'Other platform only: skip',
 };
 
-function plan(sheet: Sheet, p: Platform) {
+type Scope = 'unticked' | 'all';
+function plan(sheet: Sheet, p: Platform, scope: Scope) {
   const groups: Record<Status, string[]> = { pending: [], regression: [], unflagged: [], 'not-implemented': [], 'other-platform': [] };
   for (const ev of sheet.events) {
     const params = expanded(sheet, ev);
@@ -206,9 +220,13 @@ function plan(sheet: Sheet, p: Platform) {
       groups[s].push(`- ${ev.name} (${ev.tab}): ${[...byParam].map(([k, vs]) => `${k} = ${[...new Set(vs)].join(' | ')}`).join('; ')}`);
     }
   }
-  const out = [`# Tracking events to verify on ${p === 'ios' ? 'iOS' : 'Android'}`, '', `Sheet: ${sheet.source} (parsed ${sheet.parsed_at.slice(0, 10)}), ${sheet.events.length} events.`, ''];
-  for (const s of ['pending', 'regression', 'unflagged', 'not-implemented', 'other-platform'] as Status[])
-    out.push(`## ${STATUS_TEXT[s]} — ${groups[s].length}`, '', ...groups[s], '');
+  const out = [`# Tracking events to verify on ${p === 'ios' ? 'iOS' : 'Android'}`, '', `Sheet: ${sheet.source} (parsed ${sheet.parsed_at.slice(0, 10)}), ${sheet.events.length} events.`, '',
+    scope === 'unticked'
+      ? 'Scope: **only what RD ticked and QA has not** (tester\'s choice 1). Each row that passes gets its QA cell ticked in the sheet after the run (`log-check.ts ticks`). Rows with no RD tick, tabs without the columns included, are not tested.'
+      : 'Scope: **everything implemented** (tester\'s choice 2). The sheet\'s ticks are left as they are.', ''];
+  const order: Status[] = scope === 'unticked' ? ['pending', 'regression', 'unflagged', 'not-implemented', 'other-platform'] : ['pending', 'regression', 'unflagged', 'not-implemented', 'other-platform'];
+  for (const s of order)
+    out.push(`## ${scope === 'unticked' && s === 'regression' ? 'Out of scope: QA already ticked' : scope === 'unticked' && s === 'unflagged' ? 'Out of scope: no RD / QA ticks in the sheet' : STATUS_TEXT[s]} — ${groups[s].length}`, '', ...groups[s], '');
   if (sheet.issues.length) out.push(`## Sheet issues to ask about — ${sheet.issues.length}`, '', ...sheet.issues.map(i => `- ${i.tab} row ${i.row}${i.event ? ` (${i.event})` : ''}: ${i.issue}`), '');
   return out.join('\n');
 }
@@ -255,7 +273,7 @@ function readFired(files: string[], sinks: Sink[], since?: string): Fired[] {
   return fired.filter(f => { const k = `${f.sink}|${f.ts ?? ''}|${f.event}|${JSON.stringify(f.params)}`; if (f.ts && seen.has(k)) return false; seen.add(k); return true; });
 }
 
-function valueOk(v: unknown, allowed: Value[]): { ok: boolean; why?: string } {
+function valueOk(v: unknown, allowed: Value[], caseless = false): { ok: boolean; why?: string } {
   const real = allowed.filter(a => a.kind !== 'note');
   if (!real.length || real.some(a => a.kind === 'any')) return { ok: true };
   const items = Array.isArray(v) ? v : [v];
@@ -267,6 +285,7 @@ function valueOk(v: unknown, allowed: Value[]): { ok: boolean; why?: string } {
     if (lits.some(l => !isNaN(+l) && !isNaN(+s) && s !== '' && +l === +s)) continue;
     if (wantsNumber && s !== '' && !isNaN(+s)) continue;
     const ci = lits.find(l => l.toLowerCase() === s.toLowerCase());
+    if (ci && caseless) continue; // the product says letter case of a value does not matter (value_case_insensitive)
     return { ok: false, why: ci ? `「${s}」 differs from the sheet's 「${ci}」 only in case` : `「${s}」 is not in the sheet's list (${lits.slice(0, 8).join(', ')}${lits.length > 8 ? ', …' : ''})` };
   }
   return { ok: true };
@@ -289,9 +308,11 @@ function check(sheet: Sheet, files: string[], p: Platform, cfg: Config, outDir: 
   const findings: { kind: string; event: string; sink: string; where: string; detail: string }[] = [];
   const seenValue = new Set<string>();                 // event|param|raw
   const seenEvents = new Map<string, number>();
+  const firstLine: Record<string, string> = {};
   for (const f of fired.filter(x => x.sink === primary)) {
     const where = `${f.file.split(/[\\/]/).slice(-2).join('/')}:${f.line}${f.ts ? ` ${f.ts}` : ''}`;
     seenEvents.set(f.event, (seenEvents.get(f.event) ?? 0) + 1);
+    firstLine[f.event] ??= where;
     if (nameRe && !nameRe.test(f.event)) findings.push({ kind: 'name-rule', event: f.event, sink: f.sink, where, detail: `Event name breaks the naming rule ${cfg.event_name_re}` });
     let ev = byName.get(f.event);
     if (!ev) {
@@ -304,7 +325,7 @@ function check(sheet: Sheet, files: string[], p: Platform, cfg: Config, outDir: 
       if (k === '__unparsed__') { findings.push({ kind: 'bad-json', event: f.event, sink: f.sink, where, detail: `Params are not valid JSON: ${String(v).slice(0, 80)}` }); continue; }
       const par = params.find(x => x.name === k) ?? params.find(x => x.name.toLowerCase() === k.toLowerCase()) ?? (sheet.globals ?? []).find(x => x.name === k);
       if (!par) { findings.push({ kind: 'extra-param', event: f.event, sink: f.sink, where, detail: `Param 「${k}」=${JSON.stringify(v)} is not in the sheet for this event` }); continue; }
-      const r = valueOk(v, par.values);
+      const r = valueOk(v, par.values, !!cfg.value_case_insensitive);
       if (!r.ok) findings.push({ kind: 'value', event: f.event, sink: f.sink, where, detail: `${k}: ${r.why}` });
       for (const val of par.values) {
         const items = Array.isArray(v) ? v.map(String) : [String(v)];
@@ -334,7 +355,8 @@ function check(sheet: Sheet, files: string[], p: Platform, cfg: Config, outDir: 
   const csv = (rows: string[][]) => rows.map(r => r.map(c => /[",\n]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c).join(',')).join('\n') + '\n';
   writeFileSync(join(outDir, 'coverage.csv'), '\uFEFF' + csv(cov));
   const fails = findings.filter(f => !['not-in-sheet'].includes(f.kind));
-  writeFileSync(join(outDir, 'log-check.json'), JSON.stringify({ platform: p, sheet: sheet.source, logs: files, since, sinks: pc.sinks, primary, fired: fired.length, findings }, null, 2) + '\n');
+  writeFileSync(join(outDir, 'log-check.json'), JSON.stringify({ platform: p, sheet: sheet.source, logs: files, since, sinks: pc.sinks, primary, fired: fired.length, findings,
+    fired_events: Object.fromEntries(seenEvents), first_line: firstLine, seen_values: [...seenValue].sort() }, null, 2) + '\n');
   const pendingRows = cov.slice(1).filter(r => r[4] === 'pending');
   const md = [
     `# Log check — ${p === 'ios' ? 'iOS' : 'Android'}`, '',
@@ -354,6 +376,67 @@ function check(sheet: Sheet, files: string[], p: Platform, cfg: Config, outDir: 
   writeFileSync(join(outDir, 'summary.md'), md);
   console.log(md.split('\n').slice(0, 6).join('\n'));
   console.log(`→ ${join(outDir, 'summary.md')}, log-check.json, coverage.csv`);
+}
+
+// ---------- ticks ----------
+// A sheet row passes when its event fired in the verdict sink with no finding of any kind but 「not in the sheet」, and
+// every value written on that row was seen. A merged QA cell is ticked only when every row it covers passes.
+function ticks(sheet: Sheet, dir: string, p: Platform) {
+  if (!sheet.qaCells) fail('events.json has no QA cell addresses: parse the sheet again with this version of log-check.ts.');
+  const lc = join(dir, 'log-check.json');
+  if (!existsSync(lc)) fail(`No ${lc}: run 「log-check.ts check」 first.`);
+  const res = JSON.parse(readFileSync(lc, 'utf8')) as { platform: string; findings: { kind: string; event: string; detail: string }[]; fired_events?: Record<string, number>; first_line?: Record<string, string>; seen_values?: string[] };
+  if (res.platform !== p) fail(`${lc} is for ${res.platform}, not ${p}.`);
+  if (!res.seen_values) fail(`${lc} was written before 2026-12-23: run 「log-check.ts check」 again.`);
+  const seen = new Set(res.seen_values), fired = res.fired_events ?? {};
+  const bad = new Map<string, string>();
+  for (const f of res.findings) if (f.kind !== 'not-in-sheet' && !bad.has(f.event)) bad.set(f.event, `${f.kind}: ${f.detail}`);
+  type Unit = { tab: string; row: number; event: string; items: string[]; ok: boolean; why?: string };
+  const units = new Map<string, Unit>();
+  const unit = (tab: string, row: number, ev: Event) => { const k = `${tab}|${row}`; let u = units.get(k); if (!u) { u = { tab, row, event: ev.name, items: [], ok: true }; units.set(k, u); } return u; };
+  const no = (u: Unit, why: string) => { if (u.ok) { u.ok = false; u.why = why; } };
+  for (const ev of sheet.events) {
+    const evNo = !fired[ev.name] ? 'event never fired' : bad.get(ev.name);
+    const pend = (f: Flags) => status(f, ev.flags, p) === 'pending';
+    if (pend(ev.flags) || status(ev.flags, {}, p) === 'pending') { const u = unit(ev.tab, ev.row, ev); u.items.push('(event)'); if (evNo) no(u, evNo); }
+    const params = expanded(sheet, ev);
+    for (const own of ev.params) {
+      const vals = own.sameAs ? (params.find(x => x.name === own.name)?.values ?? []).map(v => ({ ...v, tab: ev.tab, row: own.row, flags: { ...v.flags, ...ev.flags } })) : own.values;
+      for (const v of vals.filter(v => v.kind !== 'note')) {
+        if (!pend(v.flags)) continue;
+        const u = unit(v.tab, v.row, ev);
+        u.items.push(`${own.name}=${v.raw}`);
+        if (evNo) no(u, evNo);
+        else if (!seen.has(`${ev.name}|${own.name}|${v.raw}`)) no(u, `${own.name}=${v.raw} not seen`);
+      }
+    }
+  }
+  // Group by the QA cell (a merged cell covers several rows).
+  const cells = new Map<string, Unit[]>(), noColumn: Unit[] = [];
+  for (const u of units.values()) {
+    const addr = sheet.qaCells![`${u.tab}|${u.row}`]?.[p];
+    if (!addr) { noColumn.push(u); continue; }
+    const k = `${u.tab}|${addr}`; cells.set(k, [...(cells.get(k) ?? []), u]);
+  }
+  const tick: string[][] = [['tab', 'cell', 'event', 'rows', 'values', 'evidence']], held: string[] = [];
+  for (const [k, us] of cells) {
+    const [tab, addr] = k.split('|');
+    const fail1 = us.find(u => !u.ok);
+    const rows = us.map(u => u.row).sort((a, b) => a - b).join(' ');
+    const evs = [...new Set(us.map(u => u.event))];
+    if (fail1) { held.push(`- ${tab}!${addr} (row ${rows}, ${evs.join(', ')}): ${fail1.why}`); continue; }
+    tick.push([tab, addr, evs.join(' '), rows, us.flatMap(u => u.items).join('; '), evs.map(e => res.first_line?.[e] ?? '').join(' ')]);
+  }
+  const csv = (rows: string[][]) => rows.map(r => r.map(c => /[",\n]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c).join(',')).join('\n') + '\n';
+  writeFileSync(join(dir, 'ticks.csv'), '\uFEFF' + csv(tick));
+  const passedNoCol = noColumn.filter(u => u.ok);
+  const md = [`# QA cells to tick — ${p === 'ios' ? 'iOS' : 'Android'}`, '',
+    `Scope 「unticked」: tick each cell below from empty / FALSE to TRUE, and nothing else. Read back after.`, '',
+    `## To tick — ${tick.length - 1}`, '', ...tick.slice(1).map(r => `- ${r[0]}!${r[1]} — ${r[2]} (row ${r[3]}): ${r[4]}`), '',
+    `## Not ticked (did not pass or not reached) — ${held.length}`, '', ...held, '',
+    `## Passed, but the tab has no QA column — ${passedNoCol.length}`, '', ...passedNoCol.map(u => `- ${u.tab} row ${u.row} ${u.event}: ${u.items.join('; ')}`), ''].join('\n');
+  writeFileSync(join(dir, 'ticks.md'), md);
+  console.log(`${tick.length - 1} cell(s) to tick, ${held.length} held, ${passedNoCol.length} passed with no QA column → ${join(dir, 'ticks.md')}, ticks.csv`);
 }
 
 function config(product?: string): Config {
@@ -380,7 +463,9 @@ if (cmd === 'parse') {
 } else if (cmd === 'plan') {
   if (platform !== 'ios' && platform !== 'android') fail('--platform ios|android');
   const sheet: Sheet = JSON.parse(readFileSync(rest[0] ?? fail('plan <events.json> --platform …'), 'utf8'));
-  const md = plan(sheet, platform);
+  const sc = opt('--scope') ?? 'all';
+  if (sc !== 'unticked' && sc !== 'all') fail('--scope unticked|all');
+  const md = plan(sheet, platform, sc as Scope);
   const out = opt('--md');
   if (out) { writeFileSync(out, md); console.log(`→ ${out}`); } else console.log(md);
 } else if (cmd === 'check') {
@@ -390,6 +475,10 @@ if (cmd === 'parse') {
   if (!files.length) fail('No .txt / .log files given.');
   const firstDir = statSync(rest[1]).isDirectory() ? rest[1] : dirname(rest[1]);
   check(sheet, files, platform, config(opt('--product')), opt('--out') ?? join(firstDir, 'log-check'), opt('--since'));
+} else if (cmd === 'ticks') {
+  if (platform !== 'ios' && platform !== 'android') fail('--platform ios|android');
+  const sheet: Sheet = JSON.parse(readFileSync(rest[0] ?? fail('ticks <events.json> <log-check dir> --platform …'), 'utf8'));
+  ticks(sheet, rest[1] ?? fail('ticks <events.json> <log-check dir> --platform …'), platform);
 } else {
   console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter(l => l.startsWith('//')).map(l => l.slice(3)).join('\n'));
 }

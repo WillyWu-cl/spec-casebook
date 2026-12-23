@@ -12,6 +12,7 @@
 //   {0}, <n>, line breaks).
 // Writes <out>/mui-strings.json (every string × language) and <out>/mui-strings.md (the flags per language, then each
 // flagged string). Judging the wording (doubts) is the run's job: read the JSON per language against the English.
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';

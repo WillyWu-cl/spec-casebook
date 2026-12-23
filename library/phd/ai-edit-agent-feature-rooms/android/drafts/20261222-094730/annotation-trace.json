@@ -1,0 +1,272 @@
+{
+  "spec_folder": "specs/2026-12-21",
+  "skip": [],
+  "skip_reason": "",
+  "grouping": {
+    "x_tolerance": 120,
+    "y_gap": 140
+  },
+  "blocks": [
+    {
+      "id": "competitor@60,120",
+      "board": "competitor",
+      "x": 60,
+      "y": 120,
+      "low": false,
+      "text": "• 競品:不見得有 app 在 chat 內支援 native tool  [D5] / • 部分 agent 會導引用戶到 feature room,作為協助找房間的輔助  [D5] / • 立場:Agent 不取代房間,仍回應每個需求,並導用戶到合適房間精修  [D5]",
+      "trace": "label: competitor reference and the product stance (PPT p.15), no app behaviour of its own; the stance that the Agent still answers every request is today's behaviour (R-004)"
+    },
+    {
+      "id": "credit@60,60",
+      "board": "credit",
+      "x": 60,
+      "y": 60,
+      "low": false,
+      "text": "Credit & 方案 / • 導流進房間、返回原 chat 皆不額外消耗聊天額度或 credit  [D3-01] / • 房間內的 PRO / 每日次數 / 鎖定沿用房間現有規則  [D3-01] / • 不依用戶方案過濾白名單房間;加 tracking 觀察轉換  [D3-02]",
+      "trace": "R-023, R-021, R-022, R-045"
+    },
+    {
+      "id": "flow@60,108",
+      "board": "flow",
+      "x": 60,
+      "y": 108,
+      "low": false,
+      "text": "• 基本編輯類的 further edit 不再全部送 GAI,改導去 feature room  [D1-03] / • 只改 I2I 回應;video 與 V2V xpromo 不動  [D2-01] / • iris 先發想一批 further edit,再分 GAI / non-GAI;目標 GAI 2 + non-GAI 2,non-GAI 不足以 GAI 補滿 4 顆  [D2-04] [D2-05] / • 導流白名單與 deeplink 對照表見 Spec - UI  [D2-08] / • 僅新版 App 套用  [D2-14] / • Agent 產出的 I2I 結果圖會存在 My AI Artwork(沿用現行);進房間後的編輯離開 Agent,不歸 Agent 管  [D2-16] / ① I2I 單張結果下出現 2 + 2 建議  [D1-01]",
+      "trace": "R-016, R-012, R-014, R-008, R-041, R-013, R-015"
+    },
+    {
+      "id": "flow@595,388",
+      "board": "flow",
+      "x": 595,
+      "y": 388,
+      "low": false,
+      "text": "② 點 non-GAI 建議 → 開啟對應房間(房間層級 deeplink)  [D1-03] [D2-10]",
+      "trace": "R-016, R-018, R-046"
+    },
+    {
+      "id": "flow@1130,388",
+      "board": "flow",
+      "x": 1130,
+      "y": 388,
+      "low": false,
+      "text": "③ 房間右下 ✓ Apply → 進 Edit Room  [D1-04]",
+      "trace": "R-020, R-048"
+    },
+    {
+      "id": "flow@1665,388",
+      "board": "flow",
+      "x": 1665,
+      "y": 388,
+      "low": false,
+      "text": "④ Edit Room 第一顆 Agent → 回原 chat、保留歷史  [D1-05]",
+      "trace": "R-024, R-025, R-049"
+    },
+    {
+      "id": "flow@60,1290",
+      "board": "flow",
+      "x": 60,
+      "y": 1290,
+      "low": false,
+      "text": "—  藍線＝去程(點擊觸發)　—  紅線＝回程(‹ 返回) / 其他路徑 / • 點 GAI 區建議 → 沿用現行,在 chat 內送出生成  [D1-02] / • 一則回應為多張圖 → 不推 non-GAI,4 顆全為 GAI  [D2-02] / • 房間內 ‹ / ✕ 與離開提示 → 沿用 Edit Room 規則  [D1-06] / • 只有 Agent → feature room → Edit Room → Agent 這條路徑才回原 chat(會改掉 Edit Room 進 Agent 的現行行為)  [D1-05]",
+      "trace": "R-047, R-004, R-011, R-019, R-026"
+    },
+    {
+      "id": "header@0,230",
+      "board": "header",
+      "x": 0,
+      "y": 230,
+      "low": false,
+      "text": "與現行 Agent 的差異:I2I 回應下的 4 顆 further edit 建議,從「全部 GAI」改為 2 GAI + 2 non-GAI 兩區;non-GAI 建議導去 feature room。Video / V2V xpromo 不動。  [D0]",
+      "trace": "R-001, R-002, R-003, R-005, R-012"
+    },
+    {
+      "id": "room-list@60,60",
+      "board": "room-list",
+      "x": 60,
+      "y": 60,
+      "low": false,
+      "text": "導流房間清單(Agent 只能從此清單導流)",
+      "trace": "R-041"
+    },
+    {
+      "id": "room-list@2380,60",
+      "board": "room-list",
+      "x": 2380,
+      "y": 60,
+      "low": false,
+      "text": "[FYI] Further edit 類別對應 (PPT p.6–7)",
+      "trace": "label: heading of the [FYI] category table (PPT p.6–7)"
+    },
+    {
+      "id": "room-list@732,150",
+      "board": "room-list",
+      "x": 732,
+      "y": 150,
+      "low": false,
+      "text": "對應的 further edit 情境(例) / 亮度、對比、曝光、飽和、色溫(例:Brighten it、Soften the yellow wash) / 調色、換整體色調氛圍(例:Give it a warm film tone) / 背景虛化、景深、聚焦主體(例:Blur the background) / 暗部雜訊、顆粒(例:Reduce the noise) / 整體畫質提升、照片模糊對焦不準(例:Make it clearer、Sharpen the blurry photo);Deblur 類情境一律導 Enhance / 移除電線(例:Remove the power lines);導去 Wire Removal 所在的 AI Removal 分類 / 移除路人、雜物、不想要的物件(例:Remove the person in the background) / 磨皮、淡斑、遮瑕、亮眼(例:Smooth the skin) / 瘦身、拉長腿、調整身形(例:Slim the waist) / 去背、摳出主體(例:Cut out the subject) / 換成純色或圖片背景(例:Use a white background) / 加標題、文字(例:Add a caption) / 加貼紙、表情(例:Add some stickers) / 遮蔽臉部或隱私資訊(例:Blur out the license plate)",
+      "trace": "R-027, R-028, R-029, R-030, R-031, R-032, R-033, R-034, R-035, R-036, R-037, R-038, R-039, R-040, Q-1"
+    },
+    {
+      "id": "room-list@2792,150",
+      "board": "room-list",
+      "x": 2792,
+      "y": 150,
+      "low": false,
+      "text": "non-GAI 導流房間 / Beautify、Body Reshape(僅限修飾) / Enhance(含 Deblur 情境)、Denoise / Sticker、Text(僅限加貼紙、加文字)",
+      "trace": "R-034, R-035, R-031, R-030, R-038, R-039, Q-11"
+    },
+    {
+      "id": "room-list@2792,542",
+      "board": "room-list",
+      "x": 2792,
+      "y": 542,
+      "low": false,
+      "text": "Filter(僅限調色類)",
+      "trace": "R-028"
+    },
+    {
+      "id": "room-list@2380,668",
+      "board": "room-list",
+      "x": 2380,
+      "y": 668,
+      "low": false,
+      "text": "• 清單未涵蓋的需求(例如換裝、換姿勢、換髮型、風格轉換、換場景)留在 chat,由 Agent(GAI)處理  [D2-06] / • 兩區的建議 case 不重複  [D2-04]",
+      "trace": "R-041, R-006"
+    },
+    {
+      "id": "room-list@60,1004",
+      "board": "room-list",
+      "x": 60,
+      "y": 1004,
+      "low": false,
+      "text": "• 清單以外的房間不導流;不在清單內的想法一律走 GAI 區  [D2-08] / • 兩平台取交集,共用同一份清單  [D2-13] / • Removal / Enhance 導去房間預設入口,不另處理 GAI / non-GAI 模式  [D2-11] / • 導流粒度僅到房間層級,不預選工具或 tab  [D2-10] / • Deblur 類情境導 Enhance;Wire Removal 導去 Quick Actions 分類  [D2-08] [D2-11] / 不導流的房間",
+      "trace": "R-041, R-042, R-043, R-018, R-044, Q-1"
+    },
+    {
+      "id": "room-list@1072,1312",
+      "board": "room-list",
+      "x": 1072,
+      "y": 1312,
+      "low": false,
+      "text": "基本功能,不主推 / 偏手繪或合成創作,沒有對應的 further edit 情境 / 偏創意特效;創意類建議走 GAI 區 / 只有 Android 有,兩平台取交集 / 只有 iOS 有,兩平台取交集 / 不是單張結果 further edit 的房間 / 屬 AI 房間;光線調整改導 Adjustment / Agent 與這些房間同屬 GAI,不需離開 chat / 本次未納入白名單;相關想法改走 GAI 區",
+      "trace": "R-041, R-042"
+    },
+    {
+      "id": "room-list@72,1704",
+      "board": "room-list",
+      "x": 72,
+      "y": 1704,
+      "low": false,
+      "text": "所有 GAI 房間(AI Hairstyle、Hair Volume、AI Glow Up、AI Replace、AI Expand、AI Scene、People Background、AI Face Swap、AI Try-On、AI Art、Style Transfer、AI Headshot、AI Outfit、Image to Video 等)",
+      "trace": "R-041"
+    },
+    {
+      "id": "ui@60,120",
+      "board": "ui",
+      "x": 60,
+      "y": 120,
+      "low": false,
+      "text": "state: default(單張結果,2 + 2)",
+      "trace": "R-002"
+    },
+    {
+      "id": "ui@915,120",
+      "board": "ui",
+      "x": 915,
+      "y": 120,
+      "low": false,
+      "text": "state: shortfall_1(non-GAI 只有 1 顆)",
+      "trace": "R-008"
+    },
+    {
+      "id": "ui@1770,120",
+      "board": "ui",
+      "x": 1770,
+      "y": 120,
+      "low": false,
+      "text": "state: shortfall_0(沒有 non-GAI)",
+      "trace": "R-010"
+    },
+    {
+      "id": "ui@2625,120",
+      "board": "ui",
+      "x": 2625,
+      "y": 120,
+      "low": false,
+      "text": "state: multi_result(多張結果)",
+      "trace": "R-011"
+    },
+    {
+      "id": "ui@455,211",
+      "board": "ui",
+      "x": 455,
+      "y": 211,
+      "low": false,
+      "text": "• 單張 I2I 回應下出現 4 顆建議,分兩區  [D1-01] / • 「Want to try something more creative?」GAI 2 顆,偏創意;點擊沿用現行,在 chat 內送出生成  [D1-02] [D2-06] / • 「Continue editing in other rooms」non-GAI 2 顆,偏實用;點擊開啟對應房間  [D1-03] / • 兩區 case 不重複;兩種按鈕長相相同,僅靠區塊標題區分  [D2-04] [D2-12]",
+      "trace": "R-002, R-003, R-004, R-005, R-006, R-007"
+    },
+    {
+      "id": "ui@1310,211",
+      "board": "ui",
+      "x": 1310,
+      "y": 211,
+      "low": false,
+      "text": "• iris 只有 1 個可導流的 non-GAI 想法 → non-GAI 區 1 顆,GAI 區補到 3 顆,仍共 4 顆  [D2-04] / • iris 輸出的房間不在白名單 → 丟棄該顆,以 GAI 補位  [D2-08]",
+      "trace": "R-008, R-009"
+    },
+    {
+      "id": "ui@2165,211",
+      "board": "ui",
+      "x": 2165,
+      "y": 211,
+      "low": false,
+      "text": "• 沒有 non-GAI 想法 → 4 顆全為 GAI,畫面不顯示「Continue editing in other rooms」  [D2-04]",
+      "trace": "R-010"
+    },
+    {
+      "id": "ui@3020,211",
+      "board": "ui",
+      "x": 3020,
+      "y": 211,
+      "low": false,
+      "text": "• 一則回應為多張圖 → 不推 non-GAI,4 顆全為 GAI  [D2-02] / • 4 顆建議放在同一區塊  [D2-02]",
+      "trace": "R-011, Q-3"
+    },
+    {
+      "id": "ui@60,1040",
+      "board": "ui",
+      "x": 60,
+      "y": 1040,
+      "low": false,
+      "text": "Feature room → Edit Room(示意畫面) / state: default(從 Agent 導流進房間)",
+      "trace": "R-016"
+    },
+    {
+      "id": "ui@915,1120",
+      "board": "ui",
+      "x": 915,
+      "y": 1120,
+      "low": false,
+      "text": "state: default(Apply 後)",
+      "trace": "R-020"
+    },
+    {
+      "id": "ui@455,1211",
+      "board": "ui",
+      "x": 455,
+      "y": 1211,
+      "low": false,
+      "text": "• 房間內畫面與操作沿用 Edit Room 規則;右下 ✓ Apply 離開房間到 Edit Room  [D1-04] [D1-06] / • 輸入圖 = 該建議所屬回應的結果圖  [D2-03] / • 房間內的 PRO / 每日次數 / 鎖定沿用房間現有規則,不依方案過濾白名單  [D3-01] [D3-02] / • 導流粒度僅到房間層級,不預選工具或 tab  [D2-10]",
+      "trace": "R-019, R-020, R-017, R-021, R-022, R-018"
+    },
+    {
+      "id": "ui@1334,1211",
+      "board": "ui",
+      "x": 1334,
+      "y": 1211,
+      "low": false,
+      "text": "• Edit Room 所有 tab 第一顆為 Agent  [D1-05] / • 點 Agent 回到原本的 chat,保留歷史;不額外消耗聊天額度  [D1-05] [D3-01] / • 只有 Agent → feature room → Edit Room → Agent 這條路徑才回原 chat;其他進 Agent 的路徑維持現行  [D1-05]",
+      "trace": "R-024, R-025, R-023, R-026"
+    }
+  ]
+}

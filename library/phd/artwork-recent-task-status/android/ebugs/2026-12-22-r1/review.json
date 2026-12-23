@@ -1,0 +1,11 @@
+{
+ "tr": "TR261216-0065",
+ "build": "202612161943",
+ "lede": "Run R1 on the Pixel 8a (20.20.0, versionCode 90202000, the TR261216-0065 build): 13 Pass, 7 Fail, 3 Blocked. 4 entries to RD: feature tabs have no failed-task control, the switch turns back on when Recent is left for a tab, Recent shows a 「Failed」 switch instead of the 「Show Failed Tasks」 check box, and an Image to Video tile stays Processing after the ready push (closed PHA262026-0090 back). The account had no failed photo task: a failed Image to Video task stood in.",
+ "why": {
+  "ISS-ART-01": "PM note 14898:161: every category gets the check box and shares its state. No feature tab (21 swept) has any control.",
+  "ISS-ART-02": "PM note 14898:161: 「一次 artwork session, check box 狀態跨 category 共用」. Recent → tab → Recent turns it back on.",
+  "ISS-ART-03": "Mockup 14898:2675: a 「Show Failed Tasks」 check box right of Photo / Video. The app has a 「Failed」 switch on the next row; its behaviour on Recent passes.",
+  "ISS-ART-04": "FCM 「Image To Video Ready!」 at 16:02, tile Processing until 16:12. PHA262026-0090 (closed, fixed by syncing on the push) is back."
+ }
+}

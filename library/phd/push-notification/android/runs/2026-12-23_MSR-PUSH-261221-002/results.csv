@@ -1,0 +1,157 @@
+language,check,verdict,evidence,note
+ENG,arrives,Pass,ENG_notification.txt; screenshots/ENG_shade.png,
+ENG,title,Pass,ENG_notification.txt,
+ENG,message,Pass,ENG_notification.txt,
+ENG,action name button,Not reached,ENG_notification.txt,payload buttonlist []; no action shown (MSR Action Name: Try Now)
+ENG,app icon and name,Pass,screenshots/ENG_shade.png,
+ENG,tap opens deep link page,Pass,ENG_opened_activity.txt; screenshots/ENG_opened.png,.pages.swipeCollage.SwipeCollageActivity
+CHT,arrives,Pass,CHT_notification.txt; screenshots/CHT_shade.png,
+CHT,title,Pass,CHT_notification.txt,
+CHT,message,Pass,CHT_notification.txt,
+CHT,action name button,Not reached,CHT_notification.txt,payload buttonlist []; no action shown (MSR Action Name: 立即試用)
+CHT,app icon and name,Pass,screenshots/CHT_shade.png,
+CHT,tap opens deep link page,Pass,CHT_opened_activity.txt; screenshots/CHT_opened.png,.pages.swipeCollage.SwipeCollageActivity
+CHS,arrives,Pass,CHS_notification.txt; screenshots/CHS_shade.png,
+CHS,title,Pass,CHS_notification.txt,
+CHS,message,Pass,CHS_notification.txt,
+CHS,action name button,Not reached,CHS_notification.txt,payload buttonlist []; no action shown (MSR Action Name: 立即试用)
+CHS,app icon and name,Pass,screenshots/CHS_shade.png,
+CHS,tap opens deep link page,Pass,CHS_opened_activity.txt; screenshots/CHS_opened.png,.pages.swipeCollage.SwipeCollageActivity
+JPN,arrives,Pass,JPN_notification.txt; screenshots/JPN_shade.png,
+JPN,title,Pass,JPN_notification.txt,
+JPN,message,Pass,JPN_notification.txt,
+JPN,action name button,Not reached,JPN_notification.txt,payload buttonlist []; no action shown (MSR Action Name: 試してみる)
+JPN,app icon and name,Pass,screenshots/JPN_shade.png,
+JPN,tap opens deep link page,Pass,JPN_opened_activity.txt; screenshots/JPN_opened.png,.pages.swipeCollage.SwipeCollageActivity
+ESP,arrives,Pass,ESP_notification.txt; screenshots/ESP_shade.png,
+ESP,title,Pass,ESP_notification.txt,
+ESP,message,Pass,ESP_notification.txt,
+ESP,action name button,Not reached,ESP_notification.txt,payload buttonlist []; no action shown (MSR Action Name: Prueba Ahora)
+ESP,app icon and name,Pass,screenshots/ESP_shade.png,
+ESP,tap opens deep link page,Pass,ESP_opened_activity.txt; screenshots/ESP_opened.png,.pages.swipeCollage.SwipeCollageActivity
+KOR,arrives,Pass,KOR_notification.txt; screenshots/KOR_shade.png,
+KOR,title,Pass,KOR_notification.txt,
+KOR,message,Pass,KOR_notification.txt,
+KOR,action name button,Not reached,KOR_notification.txt,payload buttonlist []; no action shown (MSR Action Name: 지금 시도하기)
+KOR,app icon and name,Pass,screenshots/KOR_shade.png,
+KOR,tap opens deep link page,Pass,KOR_opened_activity.txt; screenshots/KOR_opened.png,.pages.swipeCollage.SwipeCollageActivity
+DEU,arrives,Pass,DEU_notification.txt; screenshots/DEU_shade.png,
+DEU,title,Pass,DEU_notification.txt,
+DEU,message,Pass,DEU_notification.txt,
+DEU,action name button,Not reached,DEU_notification.txt,payload buttonlist []; no action shown (MSR Action Name: Jetzt Ausprobieren)
+DEU,app icon and name,Pass,screenshots/DEU_shade.png,
+DEU,tap opens deep link page,Pass,DEU_opened_activity.txt; screenshots/DEU_opened.png,.pages.swipeCollage.SwipeCollageActivity
+FRA,arrives,Pass,FRA_notification.txt; screenshots/FRA_shade.png,
+FRA,title,Pass,FRA_notification.txt,
+FRA,message,Pass,FRA_notification.txt,
+FRA,action name button,Not reached,FRA_notification.txt,payload buttonlist []; no action shown (MSR Action Name: Essayez Maintenant)
+FRA,app icon and name,Pass,screenshots/FRA_shade.png,
+FRA,tap opens deep link page,Pass,FRA_opened_activity.txt; screenshots/FRA_opened.png,.pages.swipeCollage.SwipeCollageActivity
+ITA,arrives,Pass,ITA_notification.txt; screenshots/ITA_shade.png,
+ITA,title,Pass,ITA_notification.txt,
+ITA,message,Pass,ITA_notification.txt,
+ITA,action name button,Not reached,ITA_notification.txt,payload buttonlist []; no action shown (MSR Action Name: Prova Ora)
+ITA,app icon and name,Pass,screenshots/ITA_shade.png,
+ITA,tap opens deep link page,Pass,ITA_opened_activity.txt; screenshots/ITA_opened.png,.pages.swipeCollage.SwipeCollageActivity
+RUS,arrives,Pass,RUS_notification.txt; screenshots/RUS_shade.png,
+RUS,title,Pass,RUS_notification.txt,
+RUS,message,Pass,RUS_notification.txt,
+RUS,action name button,Not reached,RUS_notification.txt,payload buttonlist []; no action shown (MSR Action Name: Попробовать сейчас)
+RUS,app icon and name,Pass,screenshots/RUS_shade.png,
+RUS,tap opens deep link page,Pass,RUS_opened_activity.txt; screenshots/RUS_opened.png,.pages.swipeCollage.SwipeCollageActivity
+NLD,arrives,Pass,NLD_notification.txt; screenshots/NLD_shade.png,
+NLD,title,Pass,NLD_notification.txt,
+NLD,message,Pass,NLD_notification.txt,
+NLD,action name button,Not reached,NLD_notification.txt,payload buttonlist []; no action shown (MSR Action Name: Probeer Nu)
+NLD,app icon and name,Pass,screenshots/NLD_shade.png,
+NLD,tap opens deep link page,Pass,NLD_opened_activity.txt; screenshots/NLD_opened.png,.pages.swipeCollage.SwipeCollageActivity
+PTG,arrives,Pass,PTG_notification.txt; screenshots/PTG_shade.png,
+PTG,title,Pass,PTG_notification.txt,
+PTG,message,Pass,PTG_notification.txt,
+PTG,action name button,Not reached,PTG_notification.txt,payload buttonlist []; no action shown (MSR Action Name: Experimente Agora)
+PTG,app icon and name,Pass,screenshots/PTG_shade.png,
+PTG,tap opens deep link page,Pass,PTG_opened_activity.txt; screenshots/PTG_opened.png,.pages.swipeCollage.SwipeCollageActivity
+TRK,arrives,Pass,TRK_notification.txt; screenshots/TRK_shade.png,
+TRK,title,Pass,TRK_notification.txt,
+TRK,message,Pass,TRK_notification.txt,
+TRK,action name button,Not reached,TRK_notification.txt,payload buttonlist []; no action shown (MSR Action Name: Şimdi Deneyin)
+TRK,app icon and name,Pass,screenshots/TRK_shade.png,
+TRK,tap opens deep link page,Pass,TRK_opened_activity.txt; screenshots/TRK_opened.png,.pages.swipeCollage.SwipeCollageActivity
+IND,arrives,Pass,IND_notification.txt; screenshots/IND_shade.png,
+IND,title,Pass,IND_notification.txt,
+IND,message,Pass,IND_notification.txt,
+IND,action name button,Not reached,IND_notification.txt,payload buttonlist []; no action shown (MSR Action Name: Coba Sekarang)
+IND,app icon and name,Pass,screenshots/IND_shade.png,
+IND,tap opens deep link page,Pass,IND_opened_activity.txt; screenshots/IND_opened.png,.pages.swipeCollage.SwipeCollageActivity
+THA,arrives,Pass,THA_notification.txt; screenshots/THA_shade.png,
+THA,title,Pass,THA_notification.txt,
+THA,message,Pass,THA_notification.txt,
+THA,action name button,Not reached,THA_notification.txt,payload buttonlist []; no action shown (MSR Action Name: ลองเลย)
+THA,app icon and name,Pass,screenshots/THA_shade.png,
+THA,tap opens deep link page,Pass,THA_opened_activity.txt; screenshots/THA_opened.png,.pages.swipeCollage.SwipeCollageActivity
+MSA,arrives,Pass,MSA_notification.txt; screenshots/MSA_shade.png,
+MSA,title,Pass,MSA_notification.txt,
+MSA,message,Pass,MSA_notification.txt,
+MSA,action name button,Not reached,MSA_notification.txt,payload buttonlist []; no action shown (MSR Action Name: Cuba Sekarang)
+MSA,app icon and name,Pass,screenshots/MSA_shade.png,
+MSA,tap opens deep link page,Pass,MSA_opened_activity.txt; screenshots/MSA_opened.png,.pages.swipeCollage.SwipeCollageActivity
+VIE,arrives,Pass,VIE_notification.txt; screenshots/VIE_shade.png,
+VIE,title,Pass,VIE_notification.txt,
+VIE,message,Pass,VIE_notification.txt,
+VIE,action name button,Not reached,VIE_notification.txt,payload buttonlist []; no action shown (MSR Action Name: Thử Ngay)
+VIE,app icon and name,Pass,screenshots/VIE_shade.png,
+VIE,tap opens deep link page,Pass,VIE_opened_activity.txt; screenshots/VIE_opened.png,.pages.swipeCollage.SwipeCollageActivity
+ARA,arrives,Pass,ARA_notification.txt; screenshots/ARA_shade.png,
+ARA,title,Pass,ARA_notification.txt,
+ARA,message,Pass,ARA_notification.txt,
+ARA,action name button,Not reached,ARA_notification.txt,payload buttonlist []; no action shown (MSR Action Name: جرب الآن)
+ARA,app icon and name,Pass,screenshots/ARA_shade.png,
+ARA,tap opens deep link page,Pass,ARA_opened_activity.txt; screenshots/ARA_opened.png,.pages.swipeCollage.SwipeCollageActivity
+HIN,arrives,Pass,HIN_notification.txt; screenshots/HIN_shade.png,
+HIN,title,Pass,HIN_notification.txt,
+HIN,message,Pass,HIN_notification.txt,
+HIN,action name button,Not reached,HIN_notification.txt,payload buttonlist []; no action shown (MSR Action Name: अभी आजमाएं)
+HIN,app icon and name,Pass,screenshots/HIN_shade.png,
+HIN,tap opens deep link page,Pass,HIN_opened_activity.txt; screenshots/HIN_opened.png,.pages.swipeCollage.SwipeCollageActivity
+PLK,arrives,Pass,PLK_notification.txt; screenshots/PLK_shade.png,
+PLK,title,Pass,PLK_notification.txt,
+PLK,message,Pass,PLK_notification.txt,
+PLK,action name button,Not reached,PLK_notification.txt,payload buttonlist []; no action shown (MSR Action Name: Wypróbuj teraz)
+PLK,app icon and name,Pass,screenshots/PLK_shade.png,
+PLK,tap opens deep link page,Pass,PLK_opened_activity.txt; screenshots/PLK_opened.png,.pages.swipeCollage.SwipeCollageActivity
+FAR,arrives,Pass,FAR_notification.txt; screenshots/FAR_shade.png,
+FAR,title,Pass,FAR_notification.txt,
+FAR,message,Pass,FAR_notification.txt,
+FAR,action name button,Not reached,FAR_notification.txt,payload buttonlist []; no action shown (MSR Action Name: همین حالا امتحان کنید)
+FAR,app icon and name,Pass,screenshots/FAR_shade.png,
+FAR,tap opens deep link page,Pass,FAR_opened_activity.txt; screenshots/FAR_opened.png,.pages.swipeCollage.SwipeCollageActivity
+HEB,arrives,Pass,HEB_notification.txt; screenshots/HEB_shade.png,
+HEB,title,Pass,HEB_notification.txt,
+HEB,message,Pass,HEB_notification.txt,
+HEB,action name button,Not reached,HEB_notification.txt,payload buttonlist []; no action shown (MSR Action Name: נסה עכשיו)
+HEB,app icon and name,Pass,screenshots/HEB_shade.png,
+HEB,tap opens deep link page,Pass,HEB_opened_activity.txt; screenshots/HEB_opened.png,.pages.swipeCollage.SwipeCollageActivity
+SVE,arrives,Pass,SVE_notification.txt; screenshots/SVE_shade.png,
+SVE,title,Pass,SVE_notification.txt,
+SVE,message,Pass,SVE_notification.txt,
+SVE,action name button,Not reached,SVE_notification.txt,payload buttonlist []; no action shown (MSR Action Name: Prova Nu)
+SVE,app icon and name,Pass,screenshots/SVE_shade.png,
+SVE,tap opens deep link page,Pass,SVE_opened_activity.txt; screenshots/SVE_opened.png,.pages.swipeCollage.SwipeCollageActivity
+DAN,arrives,Pass,DAN_notification.txt; screenshots/DAN_shade.png,
+DAN,title,Pass,DAN_notification.txt,
+DAN,message,Pass,DAN_notification.txt,
+DAN,action name button,Not reached,DAN_notification.txt,payload buttonlist []; no action shown (MSR Action Name: Prøv nu)
+DAN,app icon and name,Pass,screenshots/DAN_shade.png,
+DAN,tap opens deep link page,Pass,DAN_opened_activity.txt; screenshots/DAN_opened.png,.pages.swipeCollage.SwipeCollageActivity
+NOR,arrives,Pass,NOR_notification.txt; screenshots/NOR_shade.png,
+NOR,title,Pass,NOR_notification.txt,
+NOR,message,Pass,NOR_notification.txt,
+NOR,action name button,Not reached,NOR_notification.txt,payload buttonlist []; no action shown (MSR Action Name: Prøv nå)
+NOR,app icon and name,Pass,screenshots/NOR_shade.png,
+NOR,tap opens deep link page,Pass,NOR_opened_activity.txt; screenshots/NOR_opened.png,.pages.swipeCollage.SwipeCollageActivity
+UKR,arrives,Pass,UKR_notification.txt; screenshots/UKR_shade.png,
+UKR,title,Pass,UKR_notification.txt,
+UKR,message,Pass,UKR_notification.txt,
+UKR,action name button,Not reached,UKR_notification.txt,payload buttonlist []; no action shown (MSR Action Name: Спробуйте зараз)
+UKR,app icon and name,Pass,screenshots/UKR_shade.png,
+UKR,tap opens deep link page,Pass,UKR_opened_activity.txt; screenshots/UKR_opened.png,.pages.swipeCollage.SwipeCollageActivity

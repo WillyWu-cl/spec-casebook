@@ -1,0 +1,375 @@
+﻿﻿編號,區塊,前置條件,操作步驟,預期結果,優先度,規格對應,備註,變更,變更原因
+TC-001,I2I 結果下方的建議,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點 credits，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 的「AI Edit Agent」捷徑開啟 AI Edit Agent，輸入框放入一張人像","1. 輸入「Make it a watercolor painting」
+2. 點選傳送箭頭
+3. 等待回覆","回覆顯示一張結果圖和一段說明文字
+結果下方有標題「Want to try something more creative?」，底下有 2 個建議按鈕（chip）
+再往下有標題「Continue editing in other rooms」，底下有 2 個建議按鈕
+共 4 個 chip，GAI 區塊在前
+4 個 chip 是四種不同的編輯：兩個區塊之間沒有重複的點子（記下 4 個標籤文字）
+4 個 chip 外觀一致（形狀、顏色、字型，沒有圖示或標記）：只靠區塊標題區分兩種類型",P1,"R-002, R-003, R-005, R-006, R-007, R-014","PM 狀態「default (單張結果, 2 + 2)」。chip 的文字由 AI 產生（mockup 上的是範例文字）",新增,新表格（REQ-001）
+TC-002,I2I 結果下方的建議,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點 credits，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 的「AI Edit Agent」捷徑開啟 AI Edit Agent，放入一張人像並送出「Make it a watercolor painting」，畫面顯示單張結果圖及其下方的建議",點選「Want to try something more creative?」下的第一個 chip,"App 留在聊天室：chip 的內容照現行方式當成一則請求送出
+AI Edit Agent 回覆一張新的 I2I 結果圖
+credit 餘額跟一般圖片請求一樣，扣掉一張圖的點數
+不會開啟任何功能 room",P1,"R-003, R-004",GAI chip 維持現行行為（D1-02）,新增,新表格（REQ-001）
+TC-003,I2I 結果下方的建議,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點 credits，並記下餘額
+4. 測試期間持續擷取 App log
+5. 緊接在 TC-002 之後：新的結果圖下方有它自己的建議",查看最新一張結果圖下方的建議,"最新的單張結果圖同樣顯示「Want to try something more creative?」（2 個 chip）和「Continue editing in other rooms」（2 個 chip）
+較早那張結果圖下方的建議仍然顯示，內容沒有變",P2,"R-002, R-014",每一張單張 I2I 結果都有自己的 2 + 2,新增,新表格（REQ-001）
+TC-004,開啟功能 room,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點 credits，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 的「AI Edit Agent」捷徑開啟 AI Edit Agent，放入一張人像並送出「Make it a watercolor painting」，畫面顯示單張結果圖及其下方的建議
+6. 記下 credit 餘額和聊天次數","1. 記下「Continue editing in other rooms」的第一個 chip 要開哪個 room（例如「Soften the yellow wash」→ Adjustment）
+2. 點選該 chip","立刻開啟對應的功能 room（例如「Soften the yellow wash」開啟「Adjustment」），左上角是 ‹，左下角是 ✕，右下角是 ✓，和 Edit Room 一樣
+Room 裡的圖是該則回覆的結果圖（水彩畫），不是原本的人像
+Room 開在預設狀態：沒有替使用者預先選好任何工具、滑桿、預設集或分頁
+Credit 餘額和聊天次數都沒變",P1,"R-005, R-016, R-017, R-018, R-019, R-023, R-046",流程箭頭 3422:615。Q-2（沒有提供 deeplink）：記下 room 的標題,新增,新表格（REQ-001）
+TC-005,開啟功能 room,緊接在 TC-004 之後，room 裡沒有做任何變更,點選左上角的「‹」,"App 直接回到原本的聊天室（沒有跳出對話框）
+聊天室保留歷史紀錄：請求、結果圖、說明文字和 4 個 chip 都在原位
+沒有開新的聊天，聊天室裡也沒有新增內容
+Credit 餘額和聊天次數都沒變",P1,"R-019, R-023, R-025, R-047",流程箭頭 3422:627（紅色 = 用 ‹ 返回）,新增,新表格（REQ-001）
+TC-006,開啟功能 room,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 測試期間持續擷取 App log
+4. 從 Launcher 的「AI Edit Agent」捷徑開啟 AI Edit Agent，放入一張人像並送出「Make it a watercolor painting」，畫面顯示單張結果圖及其下方的建議
+5. 已點選「Continue editing in other rooms」的第一個 chip，對應的 room 已開啟
+6. 在 room 裡做了一項變更（例如把 Brightness 調到 +30）","1. 點選左上角的「‹」
+2. 在跳出的對話框中，點選「留在 room」的按鈕（記下按鈕文字）
+3. 再點一次「‹」
+4. 在對話框中，點選「離開」的按鈕（記下按鈕文字）","步驟 1：room 在離開前會先詢問，對話框和 Edit Room 在有變更時離開所跳出的相同
+步驟 2：對話框關閉，room 仍保留剛才的變更
+步驟 4：變更被捨棄，App 回到原本的聊天室，歷史紀錄都在",P2,"R-019, R-025",Q-4：流程箭頭是讓 ‹ 直接回到聊天室，備註則說離開提示照 Edit Room 的規則,新增,新表格（REQ-001）
+TC-007,開啟功能 room,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 測試期間持續擷取 App log
+4. 從 Launcher 的「AI Edit Agent」捷徑開啟 AI Edit Agent，放入一張人像並送出「Make it a watercolor painting」，畫面顯示單張結果圖及其下方的建議
+5. 已點選「Continue editing in other rooms」的第一個 chip，對應的 room 已開啟
+6. 在 room 裡做了一項變更",點選左下角的「✕」,"變更被捨棄，行為和 Edit Room 一樣
+記下 App 回到哪個畫面（帶著結果圖的 Edit Room，或聊天室）：Q-5
+不會扣 credits，也不會消耗聊天次數",P2,"R-019, R-023",Q-5：畫面上有 ✕，但 Spec 只說照 Edit Room 的規則。不論結果為何，都記為 Fail（question）交給 PM，不算通過,新增,新表格（REQ-001）
+TC-008,開啟功能 room,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點 credits，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 的「AI Edit Agent」捷徑開啟 AI Edit Agent，放入一張人像並送出「Make it a watercolor painting」，畫面顯示單張結果圖及其下方的建議
+6. 已點選 Adjustment 的非 GAI chip（或第一個非 GAI chip），對應的 room 已開啟","1. 做一項變更（例如 Brightness +30）
+2. 點選右下角的「✓」","開啟 Edit Room，顯示結果圖，且已套用剛才的變更
+底部分頁為「Quick Action」、「Edit」、「Enhance」、「Portrait」、「Effects」（記下開啟時停在哪個分頁：Q-12）
+Credit 餘額和聊天次數都沒變",P1,"R-020, R-023, R-048",流程箭頭 3432:916,新增,新表格（REQ-001）
+TC-009,開啟功能 room,緊接在 TC-008 之後，停留在 Edit Room,"1. 點選「Quick Action」
+2. 點選「Edit」
+3. 點選「Enhance」
+4. 點選「Portrait」
+5. 點選「Effects」",步驟 1–5：每個分頁的第一個按鈕都是「AI Edit Agent」,P1,R-024,,新增,新表格（REQ-001）
+TC-010,回到聊天室,緊接在 TC-009 之後，停留在已套用變更的 Edit Room（已記下 credit 餘額和聊天次數）,點選「AI Edit Agent」（目前分頁的第一個按鈕）,"開啟原本的聊天室，不是新的聊天
+歷史紀錄保留：請求、結果圖、說明文字和 4 個 chip 都在
+在 room 和 Edit Room 裡編輯過的圖不會加進聊天室（Q-6）
+Credit 餘額和聊天次數都沒變",P1,"R-023, R-025, R-049",流程箭頭 3432:920。Q-6,新增,新表格（REQ-001）
+TC-011,回到聊天室,緊接在 TC-010 之後，停留在原本的聊天室,點選「Continue editing in other rooms」下的另一個 chip,"開啟對應的 room，顯示該則回覆的結果圖（水彩畫），不是在 Edit Room 編輯過的圖
+Room 裡沒有預先選好任何項目",P2,"R-016, R-017, R-018",同一個聊天室第二次出發,新增,新表格（REQ-001）
+TC-012,回到聊天室,緊接在 TC-011 之後,"1. 點選「‹」回到聊天室
+2. 輸入「Now make it look like a pencil sketch」
+3. 點選傳送箭頭","請求在同一個聊天室中得到回覆，位置在先前的歷史紀錄下方
+新的單張結果圖有它自己的 2 + 2 建議",P2,"R-025, R-002",,新增,新表格（REQ-001）
+TC-013,回到聊天室,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 測試期間持續擷取 App log
+4. 已經用 TC-001 建立過一個聊天室（所以有一個較舊的 Agent 聊天室）","1. 回到 Launcher
+2. 點選「Edit」，在 Edit Room 開啟一張相片
+3. 點選「AI Edit Agent」","AI Edit Agent 的開啟方式和這次修改之前一樣：輸入框放入這張相片，是一個新的聊天室
+不會開啟先前的聊天室",P1,R-026,只有 Agent → room → Edit Room → Agent 這條路徑才會回到原本的聊天室,新增,新表格（REQ-001）
+TC-014,回到聊天室,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 測試期間持續擷取 App log
+4. 已依序做過 TC-004、TC-008 和 TC-010 一次：已從 Edit Room 再次回到原本的聊天室","1. 用「‹」離開聊天室，直到出現 Launcher
+2. 點選「Edit」，開啟一張相片
+3. 點選「AI Edit Agent」","開啟一個帶著這張相片的新聊天室（維持現行行為）
+剛才用來往返 room 的聊天室不會被重新開啟",P2,R-026,,新增,新表格（REQ-001）
+TC-015,回到聊天室,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 測試期間持續擷取 App log
+4. 從 Launcher 的「AI Edit Agent」捷徑開啟 AI Edit Agent，放入一張人像並送出「Make it a watercolor painting」，畫面顯示單張結果圖及其下方的建議
+5. 已點選一個非 GAI chip，並在它的 room 裡點了 ✓：目前畫面是 Edit Room","1. 在 Edit Room 開啟另一個工具（例如「Crop」），用 ✓ 套用一項變更
+2. 點選「AI Edit Agent」",開啟原本的聊天室，歷史紀錄都在（路徑仍是 Agent → room → Edit Room → Agent）,P3,"R-026, R-025",,新增,新表格（REQ-001）
+TC-016,回到聊天室,緊接在 TC-010 之後，停留在從 Edit Room 回來的原本聊天室,點選聊天室左上角的「‹」,記下 App 回到哪個畫面（已套用變更的 Edit Room，或 Launcher）：Q-8,P2,R-025,Q-8：Spec 沒有說明往返一趟之後，聊天室的 ‹ 要回到哪裡。不論結果為何，都記為 Fail（question）交給 PM，不算通過,新增,新表格（REQ-001）
+TC-017,各種結果的建議數量,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點 credits，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 的「AI Edit Agent」捷徑開啟 AI Edit Agent，放入一張人像並送出「Make it a watercolor painting」，畫面顯示單張結果圖及其下方的建議","1. 再用不同的相片送出最多 5 個 I2I 請求（例如風景照送「Make it look like autumn」，卡通圖送「Add snow」）
+2. 針對每一張單張結果圖，記下兩個區塊各有幾個 chip","每一張單張結果圖都剛好顯示 4 個 chip
+當「Continue editing in other rooms」只有 1 個 chip 時，「Want to try something more creative?」有 3 個（PM 狀態 shortfall_1）
+記下看到的每一種分配（2 + 2、3 + 1、4 + 0）",P2,"R-008, R-014",Q-9：分配方式由 AI 決定；5 張結果內沒看到 shortfall_1 時記為 Inconclusive,新增,新表格（REQ-001）
+TC-018,各種結果的建議數量,在 TC-017 的過程中：遇到一張沒有任何非 GAI 點子的單張結果圖（例如結果本身已經是卡通或抽象藝術圖）,查看該結果圖下方的建議,"4 個 chip，全都在「Want to try something more creative?」底下
+完全不顯示「Continue editing in other rooms」這個標題",P2,"R-010, R-014",PM 狀態 shortfall_0。Q-9：沒遇到時記為 Inconclusive,新增,新表格（REQ-001）
+TC-019,各種結果的建議數量,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點 credits，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 的捷徑開啟 AI Edit Agent，輸入框放入兩張人像","1. 輸入「Give both a soft watercolor feel」
+2. 點選傳送箭頭
+3. 等待回覆出現兩張結果圖","回覆顯示兩張結果圖
+圖片下方有 4 個 chip，全是 GAI，都在同一個區塊（Q-3：記下該區塊的標題；mockup 上是「Want to try something more creative?」）
+不顯示「Continue editing in other rooms」標題，也沒有任何 chip 會開啟 room",P1,R-011,PM 狀態 multi_result。Q-3,新增,新表格（REQ-001）
+TC-020,各種結果的建議數量,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點 credits，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 的「AI Edit Agent」捷徑開啟 AI Edit Agent，放入一張人像並送出「Make it a watercolor painting」，畫面顯示單張結果圖及其下方的建議","1. 針對這次測試中出現的每一張結果圖，把每個「Continue editing in other rooms」chip 各點一次
+2. 記下每個 chip 開啟的 room","每個非 GAI chip 開啟的都是清單中 14 個 room 的其中之一：Adjustment、Filter、Blur / Focus、Denoise、Enhance、Wire Removal、Removal、Beautify (Portrait Tools)、Body Tuner、Cutout、Background、Text、Sticker、Mosaic
+沒有任何非 GAI chip 開啟清單以外的 room（Crop、Brush、Add Image、InstaFill、Light Hits、Splash、Fisheye、VHS、Glitch、Invert、Live、Overlay Effect、Mirror、ID Photo、Collage、Camera、AI Relight、HDR、Vignette、Sky、Dehaze、Makeup、Frame、Quick Actions (Auto)，或任何 GAI room，如 AI Hairstyle、AI Replace、AI Scene、Image to Video）
+沒有任何非 GAI chip 開啟 AI Color（僅 iOS 有的 room，不在共用清單內）",P2,"R-009, R-041, R-042",整個測試期間累積蒐集,新增,新表格（REQ-001）
+TC-021,各種結果的建議數量,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點 credits，並記下餘額
+4. 測試期間持續擷取 App log
+5. 開啟 AI Edit Agent，放入一張天空偏灰暗的風景照","1. 送出「Make it look like a fantasy painting」
+2. 查看結果圖下方的 chip
+3. 如果有 chip 建議清單以外的編輯（HDR、sky、dehaze、makeup、frame、vignette、crop、relight），就點選它","清單以外的點子只會出現在「Want to try something more creative?」底下
+點選後會在聊天室中送出一次生成請求
+不會開啟任何 room",P2,"R-041, R-004",Q-9：AI 沒有提出清單以外的點子時記為 Inconclusive,新增,新表格（REQ-001）
+TC-022,各種結果的建議數量,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點 credits，並記下餘額
+4. 測試期間持續擷取 App log
+5. 開啟 AI Edit Agent，放入一張人像","1. 要求把這張相片做成影片（例如「Turn this photo into a short video」），並在費用對話框按同意
+2. 等待影片回覆","影片回覆的建議和交叉推廣和這次修改之前一樣
+沒有「Continue editing in other rooms」區塊，也沒有會開啟 room 的 chip",P2,R-012,影片回覆與 V2V 交叉推廣維持不變（D2-01）。會扣 credits,新增,新表格（REQ-001）
+TC-023,各種結果的建議數量,"1. 已安裝 27 1M 之前的 PhotoDirector iOS build
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 從 Launcher 的「AI Edit Agent」捷徑開啟 AI Edit Agent，放入一張人像並送出「Make it a watercolor painting」，畫面顯示單張結果圖及其下方的建議",查看結果圖下方的建議,舊版 App 維持舊的建議：4 個 GAI 點子，沒有「Continue editing in other rooms」區塊,P3,R-013,Q-10。需要舊版 build：取得不到時先擱置,新增,新表格（REQ-001）
+TC-024,各種結果的建議數量,緊接在 TC-010 之後,"1. 從聊天室的 History 按鈕開啟 My AI Artwork
+2. 查看 AI Edit Agent 分頁","TC-001 的 I2I 結果圖在裡面，和現行一樣
+在 room 和 Edit Room 裡編輯過的圖不會被 Agent 加到這裡",P2,R-015,,新增,新表格（REQ-001）
+TC-025,Agent 可以開啟的 room,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點 credits，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 的捷徑開啟 AI Edit Agent，放入一張偏暗、偏黃的人像","1. 對這張相片送出一個 I2I 請求（例如「Make it a watercolor painting」）
+2. 如果「Continue editing in other rooms」有 chip 要調整亮度、對比、曝光、飽和度或色溫（例如「Brighten it」、「Soften the yellow wash」），就點選它
+3. 沒有的話，再送一個 I2I 請求後重新查看（最多 3 張結果）","該 chip 開啟「Adjustment」room（Edit Room 分頁「Enhance」）
+Room 顯示該則回覆的結果圖
+Room 裡沒有預先選好任何項目",P1,R-027,Q-9：chip 由 AI 產生；3 張結果內都沒出現 Adjustment 的 chip 時記為 Inconclusive。Q-2：沒有提供 deeplink,新增,新表格（REQ-001）
+TC-026,Agent 可以開啟的 room,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點 credits，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 的捷徑開啟 AI Edit Agent，放入一張色彩平淡的街景照","1. 對這張相片送出一個 I2I 請求（例如「Make it a watercolor painting」）
+2. 如果「Continue editing in other rooms」有 chip 要調色，或調整整體色調、氛圍（例如「Give it a warm film tone」），就點選它
+3. 沒有的話，再送一個 I2I 請求後重新查看（最多 3 張結果）","該 chip 開啟「Filter」room（Edit Room 分頁「Enhance」）
+Room 顯示該則回覆的結果圖
+Room 裡沒有預先選好任何項目",P2,R-028,Q-9：chip 由 AI 產生；3 張結果內都沒出現 Filter 的 chip 時記為 Inconclusive。Q-2：沒有提供 deeplink,新增,新表格（REQ-001）
+TC-027,Agent 可以開啟的 room,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點 credits，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 的捷徑開啟 AI Edit Agent，放入一張背景雜亂的人像","1. 對這張相片送出一個 I2I 請求（例如「Make it a watercolor painting」）
+2. 如果「Continue editing in other rooms」有 chip 要模糊背景、調整景深或聚焦主體（例如「Blur the background」），就點選它
+3. 沒有的話，再送一個 I2I 請求後重新查看（最多 3 張結果）","該 chip 開啟「Blur / Focus」room（Edit Room 分頁「Effects」）
+Room 顯示該則回覆的結果圖
+Room 裡沒有預先選好任何項目",P2,R-029,Q-9：chip 由 AI 產生；3 張結果內都沒出現 Blur / Focus 的 chip 時記為 Inconclusive。Q-2：沒有提供 deeplink,新增,新表格（REQ-001）
+TC-028,Agent 可以開啟的 room,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點 credits，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 的捷徑開啟 AI Edit Agent，放入一張顆粒很多的夜景照","1. 對這張相片送出一個 I2I 請求（例如「Make it a watercolor painting」）
+2. 如果「Continue editing in other rooms」有 chip 要處理暗部的雜訊或顆粒（例如「Reduce the noise」），就點選它
+3. 沒有的話，再送一個 I2I 請求後重新查看（最多 3 張結果）","該 chip 開啟「Denoise」room（Edit Room 分頁「Enhance」）
+Room 顯示該則回覆的結果圖
+Room 裡沒有預先選好任何項目",P2,R-030,Q-9：chip 由 AI 產生；3 張結果內都沒出現 Denoise 的 chip 時記為 Inconclusive。Q-2：沒有提供 deeplink,新增,新表格（REQ-001）
+TC-029,Agent 可以開啟的 room,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點 credits，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 的捷徑開啟 AI Edit Agent，放入一張有點模糊、解析度偏低的相片","1. 對這張相片送出一個 I2I 請求（例如「Make it a watercolor painting」）
+2. 如果「Continue editing in other rooms」有 chip 要提升整體畫質，或處理模糊、失焦的相片（所有 Deblur 的點子都歸在這裡）（例如「Make it clearer」、「Sharpen the blurry photo」），就點選它
+3. 沒有的話，再送一個 I2I 請求後重新查看（最多 3 張結果）","該 chip 開啟「Enhance」room（Edit Room 分頁「Enhance」）
+Room 顯示該則回覆的結果圖
+Room 裡沒有預先選好任何項目
+Room 開在預設入口（沒有替使用者選好 GAI 或非 GAI 模式）",P2,"R-031, R-043, R-044",Q-9：chip 由 AI 產生；3 張結果內都沒出現 Enhance 的 chip 時記為 Inconclusive。Q-2：沒有提供 deeplink,新增,新表格（REQ-001）
+TC-030,Agent 可以開啟的 room,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點 credits，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 的捷徑開啟 AI Edit Agent，放入一張有電線橫過的街景或天空照","1. 對這張相片送出一個 I2I 請求（例如「Make it a watercolor painting」）
+2. 如果「Continue editing in other rooms」有 chip 要移除電線（例如「Remove the power lines」），就點選它
+3. 沒有的話，再送一個 I2I 請求後重新查看（最多 3 張結果）","該 chip 開啟「Wire Removal」room（Edit Room 分頁「Edit」）
+Room 顯示該則回覆的結果圖
+Room 裡沒有預先選好任何項目
+開在 AI Removal 分類，Wire Removal 就在這個分類裡（Q-1：清單下方的備註寫的是 Quick Actions 分類）",P2,R-032,"Q-9：chip 由 AI 產生；3 張結果內都沒出現 Wire Removal 的 chip 時記為 Inconclusive。Q-2：沒有提供 deeplink
+Q-1",新增,新表格（REQ-001）
+TC-031,Agent 可以開啟的 room,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點 credits，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 的捷徑開啟 AI Edit Agent，放入一張背後有路人的人像","1. 對這張相片送出一個 I2I 請求（例如「Make it a watercolor painting」）
+2. 如果「Continue editing in other rooms」有 chip 要移除路人、雜物或不想要的物件（例如「Remove the person in the background」），就點選它
+3. 沒有的話，再送一個 I2I 請求後重新查看（最多 3 張結果）","該 chip 開啟「Removal」room（Edit Room 分頁「Edit」）
+Room 顯示該則回覆的結果圖
+Room 裡沒有預先選好任何項目
+Room 開在預設入口（沒有替使用者選好 GAI 或非 GAI 模式）",P2,"R-033, R-043",Q-9：chip 由 AI 產生；3 張結果內都沒出現 Removal 的 chip 時記為 Inconclusive。Q-2：沒有提供 deeplink,新增,新表格（REQ-001）
+TC-032,Agent 可以開啟的 room,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點 credits，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 的捷徑開啟 AI Edit Agent，放入一張臉上有明顯瑕疵的特寫人像","1. 對這張相片送出一個 I2I 請求（例如「Make it a watercolor painting」）
+2. 如果「Continue editing in other rooms」有 chip 要磨皮、淡斑、遮瑕或提亮眼睛（例如「Smooth the skin」），就點選它
+3. 沒有的話，再送一個 I2I 請求後重新查看（最多 3 張結果）","該 chip 開啟「Beautify (Portrait Tools)」room（Edit Room 分頁「Portrait」）
+Room 顯示該則回覆的結果圖
+Room 裡沒有預先選好任何項目",P2,R-034,Q-9：chip 由 AI 產生；3 張結果內都沒出現 Beautify (Portrait Tools) 的 chip 時記為 Inconclusive。Q-2：沒有提供 deeplink,新增,新表格（REQ-001）
+TC-033,Agent 可以開啟的 room,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點 credits，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 的捷徑開啟 AI Edit Agent，放入一張全身人像","1. 對這張相片送出一個 I2I 請求（例如「Make it a watercolor painting」）
+2. 如果「Continue editing in other rooms」有 chip 要瘦身、拉長腿或調整身形（例如「Slim the waist」），就點選它
+3. 沒有的話，再送一個 I2I 請求後重新查看（最多 3 張結果）","該 chip 開啟「Body Tuner」room（Edit Room 分頁「Portrait」）
+Room 顯示該則回覆的結果圖
+Room 裡沒有預先選好任何項目",P2,R-035,Q-9：chip 由 AI 產生；3 張結果內都沒出現 Body Tuner 的 chip 時記為 Inconclusive。Q-2：沒有提供 deeplink,新增,新表格（REQ-001）
+TC-034,Agent 可以開啟的 room,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點 credits，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 的捷徑開啟 AI Edit Agent，放入一張純色背景的人像","1. 對這張相片送出一個 I2I 請求（例如「Make it a watercolor painting」）
+2. 如果「Continue editing in other rooms」有 chip 要去背或把主體摳出來（例如「Cut out the subject」），就點選它
+3. 沒有的話，再送一個 I2I 請求後重新查看（最多 3 張結果）","該 chip 開啟「Cutout」room（Edit Room 分頁「Edit」）
+Room 顯示該則回覆的結果圖
+Room 裡沒有預先選好任何項目",P2,R-036,Q-9：chip 由 AI 產生；3 張結果內都沒出現 Cutout 的 chip 時記為 Inconclusive。Q-2：沒有提供 deeplink,新增,新表格（REQ-001）
+TC-035,Agent 可以開啟的 room,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點 credits，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 的捷徑開啟 AI Edit Agent，放入一張背景雜亂的人像","1. 對這張相片送出一個 I2I 請求（例如「Make it a watercolor painting」）
+2. 如果「Continue editing in other rooms」有 chip 要換成純色或圖片背景（例如「Use a white background」），就點選它
+3. 沒有的話，再送一個 I2I 請求後重新查看（最多 3 張結果）","該 chip 開啟「Background」room（Edit Room 分頁「Edit」）
+Room 顯示該則回覆的結果圖
+Room 裡沒有預先選好任何項目",P2,R-037,Q-9：chip 由 AI 產生；3 張結果內都沒出現 Background 的 chip 時記為 Inconclusive。Q-2：沒有提供 deeplink,新增,新表格（REQ-001）
+TC-036,Agent 可以開啟的 room,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 捷徑開啟 AI Edit Agent，並選一張有大片空白天空的旅遊照片","1. 對這張照片送出 I2I 請求（例如「Make it a watercolor painting」）
+2. 若「Continue editing in other rooms」出現要求加標題或文字的 chip（例如「Add a caption」），點選該 chip
+3. 若沒有，再送一次 I2I 請求並重新查看（最多看 3 次結果）","點選 chip 後開啟「Text」room（Edit Room 分頁為「Edit」）
+room 內顯示該則回覆的結果圖片
+room 內沒有預先選取任何項目",P2,R-038,Q-9：chip 由 AI 產生；3 次結果內都沒出現 Text 的 chip 時，判定為 Inconclusive。Q-2：未提供 deeplink,新增,新表格（REQ-001）
+TC-037,Agent 可以開啟的 room,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 捷徑開啟 AI Edit Agent，並選一張寵物或派對照片","1. 對這張照片送出 I2I 請求（例如「Make it a watercolor painting」）
+2. 若「Continue editing in other rooms」出現要求加貼圖或 emoji 的 chip（例如「Add some stickers」），點選該 chip
+3. 若沒有，再送一次 I2I 請求並重新查看（最多看 3 次結果）","點選 chip 後開啟「Sticker」room（Edit Room 分頁為「Edit」）
+room 內顯示該則回覆的結果圖片
+room 內沒有預先選取任何項目",P2,R-039,Q-9：chip 由 AI 產生；3 次結果內都沒出現 Sticker 的 chip 時，判定為 Inconclusive。Q-2：未提供 deeplink,新增,新表格（REQ-001）
+TC-038,Agent 可以開啟的 room,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 捷徑開啟 AI Edit Agent，並選一張車牌清晰可讀的街景照片","1. 對這張照片送出 I2I 請求（例如「Make it a watercolor painting」）
+2. 若「Continue editing in other rooms」出現要求遮住臉部或隱私資訊的 chip（例如「Blur out the license plate」），點選該 chip
+3. 若沒有，再送一次 I2I 請求並重新查看（最多看 3 次結果）","點選 chip 後開啟「Mosaic」room（Edit Room 分頁為「Edit」）
+room 內顯示該則回覆的結果圖片
+room 內沒有預先選取任何項目",P2,R-040,Q-9：chip 由 AI 產生；3 次結果內都沒出現 Mosaic 的 chip 時，判定為 Inconclusive。Q-2：未提供 deeplink,新增,新表格（REQ-001）
+TC-039,方案、聊天次數與點數,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Free：debug 訂閱開關關閉
+3. 測試期間持續擷取 App log
+4. 全新 Free 使用者的第一次 AI Edit Agent 聊天：對人像照片送出「Make it a watercolor painting」，並已顯示唯一一張結果
+5. 記下剩餘免費聊天次數與 credit 餘額","1. 查看結果下方的建議
+2. 點選一個「Continue editing in other rooms」chip
+3. 在 room 內點「✓」
+4. 在 Edit Room 點「AI Edit Agent」","步驟 1：Free 使用者同樣會看到「Continue editing in other rooms」及其 chip，清單不會依方案過濾
+步驟 2：room 開啟並顯示結果圖片
+步驟 4：開啟原本的聊天，歷史紀錄都在
+來回一趟之後，剩餘免費聊天次數與點數餘額都沒有變",P1,"R-022, R-023, R-025",,新增,新表格（REQ-001）
+TC-040,方案、聊天次數與點數,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Free：debug 訂閱開關關閉
+3. 測試期間持續擷取 App log
+4. Free 使用者的單張結果出現非 GAI 的 chip，對應的 room 有 Premium 工具或每日次數限制（例如 Enhance、Body Tuner 或 Removal）","1. 點選該 chip
+2. 在 room 內使用 Premium（皇冠）工具或有次數限制的功能，然後點「✓」","room 顯示的皇冠、鎖頭與每日次數，與 Free 使用者從 Edit Room 開啟同一個 room 時看到的相同
+在 Premium 工具上點「✓」的行為與 Edit Room 相同（例如開啟 Premium 頁）",P2,"R-021, R-022",與從 Launcher › Edit 開啟的同一個 room 比對,新增,新表格（REQ-001）
+TC-041,方案、聊天次數與點數,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Free：debug 訂閱開關關閉
+3. 測試期間持續擷取 App log
+4. 3 次免費聊天都已用完，最後一次的結果為單張結果，並帶有 2 + 2 個 chip","1. 點選該結果的「Continue editing in other rooms」chip
+2. 在 room 內點「✓」
+3. 在 Edit Room 點「AI Edit Agent」","room 開啟，沒有跳出聊天次數上限的對話框
+再次開啟原本的聊天，歷史紀錄都在；在送出新請求之前，都不會跳出聊天次數上限的對話框",P2,"R-023, R-025",進入 room 再返回不會消耗聊天次數（D3-01）,新增,新表格（REQ-001）
+TC-042,方案、聊天次數與點數,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 的「AI Edit Agent」捷徑開啟 AI Edit Agent，選一張人像並送出「Make it a watercolor painting」，已顯示單張結果圖片，下方有建議
+6. 開啟點數明細頁，並記下最後一筆紀錄","1. 點選一個「Continue editing in other rooms」chip
+2. 在 room 內點「✓」
+3. 點「AI Edit Agent」
+4. 再次開啟點數明細頁",沒有比先前記下的那筆更新的點數紀錄,P2,R-023,隱藏條款：完全不扣 credit,新增,新表格（REQ-001）
+TC-043,方案、聊天次數與點數,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 的「AI Edit Agent」捷徑開啟 AI Edit Agent，選一張人像並送出「Make it a watercolor painting」，已顯示單張結果圖片，下方有建議","1. 點選一個「Continue editing in other rooms」chip
+2. 在 room 內點「✓」
+3. 點「AI Edit Agent」
+4. 匯出 App log",記錄點 chip、進入 room 與返回這段過程送出的每一個追蹤事件（Q-7：事件名稱未提供）,P3,R-045,Q-7。不論結果為何，都記為 Fail (question) 交給 PM，不算通過,新增,新表格（REQ-001）
+TC-044,離開與返回,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點，並記下餘額
+4. 測試期間持續擷取 App log
+5. 開啟 AI Edit Agent 並選一張人像","1. 送出「Make it a watercolor painting」
+2. 畫面顯示「Thinking...」時，把 app 切到背景 30 秒
+3. 回到 app","處理完成後顯示結果，並帶有 2 + 2 個 chip
+chip 可以正常使用：點非 GAI 的 chip 會開啟對應的 room",P2,"R-002, R-016",,新增,新表格（REQ-001）
+TC-045,離開與返回,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 測試期間持續擷取 App log
+4. 從 Launcher 的「AI Edit Agent」捷徑開啟 AI Edit Agent，選一張人像並送出「Make it a watercolor painting」，已顯示單張結果圖片，下方有建議
+5. 已點選一個非 GAI 的 chip：對應的 room 已開啟，並做了一個修改","1. 把 app 切到背景 30 秒
+2. 回到 app","room 仍然開著，結果圖片與修改都還在
+「✓」仍會回到 Edit Room，Edit Room 的「AI Edit Agent」仍會回到原本的聊天",P2,"R-019, R-025",,新增,新表格（REQ-001）
+TC-046,離開與返回,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 測試期間持續擷取 App log
+4. 依 TC-001 做出的一則聊天（單張結果，帶有 2 + 2 個 chip）
+5. 之後已關閉 app","1. 開啟 AI Edit Agent
+2. 從 History 再次開啟該則聊天
+3. 點選舊結果上的「Continue editing in other rooms」chip","重新開啟的聊天顯示該結果，並帶有 2 + 2 個 chip
+chip 會開啟對應的 room，並顯示該結果圖片",P2,"R-002, R-016, R-017",入口：從 History 重新開啟的聊天（驗證主要入口的行為）,新增,新表格（REQ-001）
+TC-047,入口 › Edit Room › AI Edit Agent,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro：debug 訂閱開關設為 Pro（Mine 顯示 Pro 狀態）
+3. 至少有 20 點，並記下餘額
+4. 測試期間持續擷取 App log
+5. Launcher › 「Edit」 › 在 Edit Room 開啟一張人像","1. 點「AI Edit Agent」
+2. 送出「Make it a watercolor painting」
+3. 點選一個「Continue editing in other rooms」chip
+4. 在 room 內點「‹」
+5. 再點一次該 chip
+6. 在 room 內點「✓」
+7. 在 Edit Room 點「AI Edit Agent」","步驟 2：單張結果顯示「Want to try something more creative?」（2 個 chip）與「Continue editing in other rooms」（2 個 chip）
+步驟 3：room 開啟並顯示結果圖片，沒有預先選取任何項目
+步驟 4：回到同一則聊天
+步驟 6：開啟 Edit Room，顯示結果圖片與修改
+步驟 7：開啟原本的聊天，歷史紀錄都在
+步驟 3–7 沒有消耗點數或聊天次數",P2,"R-002, R-016, R-017, R-020, R-025",Edit Room 入口的 UI 檢查（第 12 輪）：控制項取自主要列,新增,新表格（REQ-001）
+TC-048,Pro 與 Pro+,"1. PhotoDirector iOS（待測版本 27 1M build），連到 Test Server
+2. Pro+：debug 訂閱開關設為 Pro+（Mine 顯示 Pro+ 狀態）
+3. 至少有 20 點 credits，並記下餘額
+4. 測試期間持續擷取 App log
+5. 從 Launcher 的「AI Edit Agent」捷徑開啟 AI Edit Agent，放入一張人像並送出「Make it a watercolor painting」，畫面顯示單張結果圖及其下方的建議","1. 查看結果下方的建議
+2. 點選一個「Continue editing in other rooms」chip
+3. 在 room 內點「✓」
+4. 在 Edit Room 點「AI Edit Agent」","步驟 1：和 Pro 一樣有兩個區塊：2 個 GAI chip、2 個非 GAI chip（清單不依方案過濾）
+步驟 2：room 開啟並顯示結果圖，沒有預選任何項目
+步驟 4：開啟原本的聊天，歷史紀錄都在
+credit 餘額與聊天次數都沒變",P2,"R-022, R-023, R-025",KB KP-013：iOS 有 Pro 與 Pro+ 兩種付費方案,新增,新表格（REQ-001）

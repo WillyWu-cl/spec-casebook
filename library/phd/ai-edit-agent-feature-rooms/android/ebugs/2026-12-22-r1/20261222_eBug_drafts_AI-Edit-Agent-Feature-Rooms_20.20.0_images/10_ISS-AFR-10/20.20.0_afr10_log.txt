@@ -1,0 +1,6 @@
+# logcat excerpt, run 2026-12-22-r1-s23, TC-047 (PhotoDirector 20.20.0, Galaxy S23).
+# Agent opened from the Edit Room; the reply carries room chips (open-edit-room); each chip tap logs IllegalStateException and the Edit Room shows its Edit tab.
+2026-12-22 15:03:53.300 18841 26072 D AIEditChatNativeBridge: [onEvent] eventJson: {"result":{"buttons":{"items":[{"label":"柔化眼下陰影","value":"iris-action://open-edit-room?tool=beautify"},{"label":"調成復古繪本色","value":"iris-action://open-edit-room?tool=filter"},{"label":"設計繪本封面","value":"把這張肖像設計成兒童繪本封面，加入簡潔的手繪花邊和適合放置書名的留白，不要添加文字。"},{"label":"加入小小精靈","value":"在拱廊與花草間加入幾隻細小、溫柔的童話精靈，保持人物清晰且不遮擋她的臉。"},{"label":"改成剪紙插畫","value" …
+2026-12-22 15:04:03.472 18841 18841 E ntd     : java.lang.IllegalStateException: Can not perform this action after onSaveInstanceState
+2026-12-22 15:04:46.562 18841 18841 E ntd     : java.lang.IllegalStateException: Can not perform this action after onSaveInstanceState
+2026-12-22 15:05:32.931 18841 18841 E ntd     : java.lang.IllegalStateException: Can not perform this action after onSaveInstanceState

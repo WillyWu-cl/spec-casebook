@@ -1,0 +1,55 @@
+=== Template
+Standard Report
+
+=== Short Description
+20.20.0.v202612161943 (Deluxe) for CyberLink (9 Languages + RUS + PTB (Enu, Cht, Chs, Jpn, Kor, Deu, Esp, Fra, Ita, Rus, Ptb) (R2)
+
+=== Test Result
+PHD-A - Bug verification [OK=8, Fail=0]
+
+=== Testing Date
+2026/12/22
+
+=== Test Result Details
+PHD-A - Bug verification [OK=8, Fail=0]
+
+=== PHA262026P0157  [OK]
+Verified OK with 202612161943 build.
+Opening Reel Creator from the Edit Room now pre-selects the edited photo when Use Template is tapped.
+Risk test: n/a
+
+=== PHA262026P0171  [OK]
+Verified OK with 202612161943 build.
+The text panel's ✕/✓ no longer show on the Color Picker page, and a custom colour is added only after Done.
+Risk test: n/a
+
+=== PHA262026P0172  [OK]
+Verified OK with 202612161943 build.
+The Text page's Preset categories and Style tabs now use the capsule tab design, with Favorites and the No-effect item.
+Risk test: n/a
+
+=== PHA262026P0184  [OK]
+Verified OK with 202612161943 build.
+Photos taken with Lipstick Classic Red 04 and Eyeshadow Lavender now keep the makeup shown in the preview.
+Risk test: n/a
+
+=== PHA262026-0063  [OK]
+Verified OK with 202612161943 build.
+Per PM's decision Android does not add the source-photo NSFW check of iOS 20.16.6; AI Art still blocks NSFW results after generation.
+Risk test: n/a
+
+=== PHA262026-0064  [OK]
+Verified OK with 202612161943 build.
+Per PM's decision Android does not add the source-photo NSFW check of iOS 20.16.6; AI Creative Studio is accepted as it behaves.
+Risk test: n/a
+
+=== PHA262026-0065  [OK]
+Verified OK with 202612161943 build.
+Per PM's decision Android does not add the source-photo NSFW check of iOS 20.16.6; AI Glow Up is accepted as it behaves.
+Risk test: n/a
+
+=== PHA262026-0067  [OK]
+Verified OK with 202612161943 build.
+Per PM's decision Android does not add the source-photo NSFW check of iOS 20.16.6; AI Background is still stopped by the server's moderation.
+Risk test: n/a
+

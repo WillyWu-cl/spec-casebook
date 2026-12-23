@@ -20,6 +20,7 @@
 //   node scripts/at-reference.ts <product> <platform> locator <text>          where a locator value is used
 // The layout read is the recorder suite's (one flat test function per file under pytest/tests/, `with step(...)` blocks,
 // `actions.<helper>(AppiumBy.X, 'value', …)` calls); a product's layout is named in product.json › at.<platform>[].framework.
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';

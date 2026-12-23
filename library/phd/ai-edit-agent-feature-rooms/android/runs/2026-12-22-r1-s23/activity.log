@@ -1,0 +1,3907 @@
+2026-12-22T02:04:36.718Z restart RFCW2198L7B
+2026-12-22T02:04:46.690Z logcat start
+2026-12-22T02:04:47.701Z build 
+2026-12-22T02:04:48.270Z shot start-1
+2026-12-22T02:04:49.365Z look start-1
+2026-12-22T02:04:54.773Z lbl Mine
+2026-12-22T02:04:57.791Z texts 
+2026-12-22T02:05:03.125Z shot mine-free
+2026-12-22T02:05:03.793Z lbl Home
+2026-12-22T02:05:05.427Z id topToolBarSettingBtn
+2026-12-22T02:05:08.090Z texts 
+2026-12-22T02:05:10.680Z els 
+2026-12-22T02:05:13.332Z id btnSetting
+2026-12-22T02:05:15.987Z lbl About
+2026-12-22T02:05:18.735Z els 
+2026-12-22T02:05:21.234Z burst 61 289 10
+2026-12-22T02:05:24.995Z texts 
+2026-12-22T02:05:27.648Z els 
+2026-12-22T02:05:27.916Z shot debug-before
+2026-12-22T02:05:30.916Z tap 918 1000
+2026-12-22T02:05:32.383Z els 
+2026-12-22T02:05:32.699Z shot debug-sub-on
+2026-12-22T02:05:33.222Z lbl OK
+2026-12-22T02:05:36.632Z launch 
+2026-12-22T02:05:41.664Z tapif Not now
+2026-12-22T02:05:42.394Z lbl Mine
+2026-12-22T02:05:45.278Z texts 
+2026-12-22T02:05:48.741Z shot mine-vip
+2026-12-22T02:05:52.223Z lbl Buy Now
+2026-12-22T02:05:55.921Z texts 
+2026-12-22T02:05:59.325Z shot buy-1
+2026-12-22T02:05:59.988Z look buy-1
+2026-12-22T02:06:10.500Z tap 852 1190
+2026-12-22T02:06:12.563Z texts 
+2026-12-22T02:06:13.129Z shot buy-2
+2026-12-22T02:06:13.799Z look buy-2
+2026-12-22T02:06:18.367Z lbl Get 200 Credits for NT$540
+2026-12-22T02:06:25.262Z shot buy-sheet
+2026-12-22T02:06:25.830Z look buy-sheet
+2026-12-22T02:06:47.671Z tapif Not now
+2026-12-22T02:06:50.121Z shot buy-done
+2026-12-22T02:06:50.806Z look buy-done
+2026-12-22T02:07:03.516Z texts 
+2026-12-22T02:07:05.927Z texts 
+2026-12-22T02:07:19.459Z lbl Buy Now
+2026-12-22T02:07:24.193Z texts 
+2026-12-22T02:07:24.829Z lbl Detail
+2026-12-22T02:07:29.140Z texts 
+2026-12-22T02:08:10.832Z launch 
+2026-12-22T02:08:15.991Z lbl Mine
+2026-12-22T02:08:19.939Z texts 
+2026-12-22T02:10:00.758Z lbl Buy Now
+2026-12-22T02:10:05.591Z texts 
+2026-12-22T02:10:06.486Z lbl Detail
+2026-12-22T02:10:11.932Z shot credit-detail-empty
+2026-12-22T02:10:12.460Z texts 
+2026-12-22T02:10:24.667Z back 
+2026-12-22T02:10:25.468Z back 
+2026-12-22T02:10:26.545Z lbl Home
+2026-12-22T02:10:28.493Z case TC-001
+2026-12-22T02:10:28.661Z lbl AI Edit Agent
+2026-12-22T02:10:32.610Z shot TC-001-open
+2026-12-22T02:10:33.265Z look TC-001-open
+2026-12-22T02:10:37.808Z els 
+2026-12-22T02:10:40.463Z id close_btn
+2026-12-22T02:10:42.026Z els 
+2026-12-22T02:10:44.721Z id expand_upload_btn
+2026-12-22T02:10:48.408Z tapif Allow
+2026-12-22T02:10:48.836Z shot TC-001-picker
+2026-12-22T02:10:49.415Z look TC-001-picker
+2026-12-22T02:10:53.488Z id expand_upload_btn
+2026-12-22T02:10:57.697Z texts 
+2026-12-22T02:11:00.254Z shot picker2
+2026-12-22T02:11:01.167Z look picker2
+2026-12-22T02:11:06.317Z tap 860 1220
+2026-12-22T02:11:09.896Z shot TC-001-composer
+2026-12-22T02:11:10.812Z look TC-001-composer
+2026-12-22T02:11:15.562Z lbl Next
+2026-12-22T02:11:19.327Z lbl Tell AI Edit Agent your requirements
+2026-12-22T02:11:19.661Z type Make it a watercolor painting
+2026-12-22T02:11:21.043Z hidekb 
+2026-12-22T02:11:21.964Z shot TC-001-typed
+2026-12-22T02:11:22.528Z look TC-001-typed
+2026-12-22T02:11:27.741Z id chat_edit_text
+2026-12-22T02:11:29.463Z type Make it a watercolor painting
+2026-12-22T02:11:31.873Z els 
+2026-12-22T02:11:34.507Z hidekb 
+2026-12-22T02:11:35.069Z els 
+2026-12-22T02:11:38.165Z id edit_text_enter_btn
+2026-12-22T02:11:43.051Z shot TC-001-sent
+2026-12-22T02:11:43.628Z look TC-001-sent
+2026-12-22T02:11:43.900Z texts 
+2026-12-22T02:11:47.934Z waitfor Continue editing in other rooms|Want to try something more creative|Not enough|I
+2026-12-22T02:15:50.219Z texts 
+2026-12-22T02:17:26.564Z shot TC-001-nocredit
+2026-12-22T02:17:27.162Z look TC-001-nocredit
+2026-12-22T02:17:27.451Z texts 
+2026-12-22T02:17:37.761Z tap 918 720
+2026-12-22T02:17:39.126Z shot TC-001-reply
+2026-12-22T02:17:39.695Z run-log set TC-001 Blocked
+2026-12-22T02:04:47.512Z file logs\.live
+2026-12-22T02:04:49.160Z file screenshots\start-1.png
+2026-12-22T02:04:50.138Z file screenshots\look\start-1.jpg
+2026-12-22T02:05:03.601Z file screenshots\mine-free.png
+2026-12-22T02:05:28.253Z file screenshots\debug-before.png
+2026-12-22T02:05:33.047Z file screenshots\debug-sub-on.png
+2026-12-22T02:05:49.497Z file screenshots\mine-vip.png
+2026-12-22T02:05:59.811Z file screenshots\buy-1.png
+2026-12-22T02:06:00.071Z file screenshots\look\buy-1.jpg
+2026-12-22T02:06:13.637Z file screenshots\buy-2.png
+2026-12-22T02:06:13.899Z file screenshots\look\buy-2.jpg
+2026-12-22T02:06:25.659Z file screenshots\buy-sheet.png
+2026-12-22T02:06:25.914Z file screenshots\look\buy-sheet.jpg
+2026-12-22T02:06:50.608Z file screenshots\buy-done.png
+2026-12-22T02:06:50.906Z file screenshots\look\buy-done.jpg
+2026-12-22T02:10:12.257Z file screenshots\credit-detail-empty.png
+2026-12-22T02:10:33.073Z file screenshots\TC-001-open.png
+2026-12-22T02:10:33.348Z file screenshots\look\TC-001-open.jpg
+2026-12-22T02:10:49.200Z file screenshots\TC-001-picker.png
+2026-12-22T02:10:49.501Z file screenshots\look\TC-001-picker.jpg
+2026-12-22T02:11:00.964Z file screenshots\picker2.png
+2026-12-22T02:11:01.270Z file screenshots\look\picker2.jpg
+2026-12-22T02:11:10.590Z file screenshots\TC-001-composer.png
+2026-12-22T02:11:10.930Z file screenshots\look\TC-001-composer.jpg
+2026-12-22T02:11:22.339Z file screenshots\TC-001-typed.png
+2026-12-22T02:11:22.608Z file screenshots\look\TC-001-typed.jpg
+2026-12-22T02:11:43.455Z file screenshots\TC-001-sent.png
+2026-12-22T02:11:43.705Z file screenshots\look\TC-001-sent.jpg
+2026-12-22T02:15:50.045Z file screenshots\waitfor-timeout-20261222-101549.png
+2026-12-22T02:17:27.003Z file screenshots\TC-001-nocredit.png
+2026-12-22T02:17:27.251Z file screenshots\look\TC-001-nocredit.jpg
+2026-12-22T02:17:39.529Z file screenshots\TC-001-reply.png
+2026-12-22T02:17:44.286Z pull-logs R1-a
+2026-12-22T02:17:54.132Z file logs\R1-a-20261222-101744
+2026-12-22T02:18:04.264Z run-log set TC-001 Blocked
+2026-12-22T02:32:57.128Z run-log set TC-001 Not run
+2026-12-22T02:33:18.335Z restart RFCW2198L7B
+2026-12-22T02:33:25.991Z logcat start
+2026-12-22T02:33:27.622Z build 
+2026-12-22T02:33:30.560Z shot a-start
+2026-12-22T02:33:31.597Z texts 
+2026-12-22T02:33:41.647Z case TC-001
+2026-12-22T02:33:41.828Z lbl Home
+2026-12-22T02:33:43.601Z lbl AI Edit Agent
+2026-12-22T02:33:47.543Z tapif close_btn
+2026-12-22T02:33:48.338Z shot TC-001-open
+2026-12-22T02:33:48.889Z texts 
+2026-12-22T02:33:52.460Z id expand_upload_btn
+2026-12-22T02:33:55.463Z tapif Allow
+2026-12-22T02:33:55.966Z shot TC-001-picker
+2026-12-22T02:33:56.871Z look TC-001-open TC-001-picker
+2026-12-22T02:34:03.344Z tap 860 1220
+2026-12-22T02:34:04.788Z lbl Next
+2026-12-22T02:34:08.616Z tapif close_btn
+2026-12-22T02:34:09.292Z id chat_edit_text
+2026-12-22T02:34:09.959Z type Make it a watercolor painting
+2026-12-22T02:34:11.341Z hidekb 
+2026-12-22T02:34:12.147Z shot TC-001-typed
+2026-12-22T02:34:12.704Z look TC-001-typed
+2026-12-22T02:34:18.159Z id edit_text_enter_btn
+2026-12-22T02:34:19.100Z run-log wait TC-001 start
+2026-12-22T02:34:19.287Z waitfor Continue editing in other rooms|No credits|failed|Failed|went wrong|Try again --
+2026-12-22T02:33:31.388Z file screenshots\a-start.png
+2026-12-22T02:33:57.018Z file screenshots\look\TC-001-open+TC-001-picker.jpg
+2026-12-22T02:39:20.897Z run-log wait TC-001 end
+2026-12-22T02:40:06.195Z bottom 
+2026-12-22T02:40:06.631Z texts 
+2026-12-22T02:40:07.052Z shot TC-001-reply
+2026-12-22T02:40:11.180Z look TC-001-reply waitfor-timeout-20261222-103919
+2026-12-22T02:40:11.488Z els chip
+2026-12-22T02:40:11.954Z els 
+2026-12-22T02:40:32.588Z run-log set TC-001 Fail
+2026-12-22T02:39:20.700Z file screenshots\waitfor-timeout-20261222-103919.png
+2026-12-22T02:40:11.314Z file screenshots\look\TC-001-reply+waitfor-timeout-20261222-103919.jpg
+2026-12-22T02:40:35.942Z case TC-002
+2026-12-22T02:40:36.201Z lbl Soft pastel illustration
+2026-12-22T02:40:37.480Z run-log wait TC-002 start
+2026-12-22T02:40:42.763Z shot TC-002-sent
+2026-12-22T02:40:43.549Z waitfor Result 2 --bottom --timeout 240
+2026-12-22T02:43:46.871Z look TC-002-sent
+2026-12-22T02:43:53.366Z id edit_text_enter_btn
+2026-12-22T02:44:02.569Z shot TC-002-sending
+2026-12-22T02:44:03.264Z waitfor Result 2|Explore|Continue editing in other rooms --bottom --timeout 170
+2026-12-22T02:44:52.222Z bottom 
+2026-12-22T02:44:52.679Z shot TC-002-reply
+2026-12-22T02:44:53.537Z look TC-002-reply
+2026-12-22T02:45:09.204Z case TC-003
+2026-12-22T02:45:09.364Z drag 540 700 540 1500
+2026-12-22T02:45:11.268Z shot TC-003-earlier
+2026-12-22T02:45:12.266Z texts 
+2026-12-22T02:45:23.414Z run-log set TC-002 Pass
+2026-12-22T02:45:23.617Z run-log set TC-003 Fail
+2026-12-22T02:40:43.364Z file screenshots\TC-002-sent.png
+2026-12-22T02:43:46.957Z file screenshots\look\TC-002-sent.jpg
+2026-12-22T02:44:03.102Z file screenshots\TC-002-sending.png
+2026-12-22T02:44:53.363Z file screenshots\TC-002-reply.png
+2026-12-22T02:44:53.620Z file screenshots\look\TC-002-reply.jpg
+2026-12-22T02:45:12.077Z file screenshots\TC-003-earlier.png
+2026-12-22T02:45:26.861Z case TC-004
+2026-12-22T02:45:27.027Z bottom 
+2026-12-22T02:45:28.612Z shot TC-004-before
+2026-12-22T02:45:29.618Z lbl Soften under-eye shadows
+2026-12-22T02:45:33.361Z shot TC-004-room
+2026-12-22T02:45:35.125Z texts 
+2026-12-22T02:45:35.447Z look TC-004-room
+2026-12-22T02:45:41.178Z els 
+2026-12-22T02:45:47.514Z case TC-052
+2026-12-22T02:45:47.670Z id closeBtn
+2026-12-22T02:45:50.387Z shot TC-052-after
+2026-12-22T02:45:51.942Z texts 
+2026-12-22T02:45:52.249Z look TC-004-before TC-052-after
+2026-12-22T02:45:59.290Z lbl Beautify
+2026-12-22T02:46:02.061Z shot TC-052-editroom-beautify
+2026-12-22T02:46:03.514Z els 
+2026-12-22T02:46:10.244Z id closeBtn
+2026-12-22T02:46:11.911Z lbl AI Edit Agent
+2026-12-22T02:46:15.653Z shot TC-052-agent
+2026-12-22T02:46:16.309Z texts 
+2026-12-22T02:46:23.152Z case TC-048
+2026-12-22T02:46:23.305Z lbl Try a pastel palette
+2026-12-22T02:46:27.328Z shot TC-048-room
+2026-12-22T02:46:28.001Z els 
+2026-12-22T02:46:28.443Z look TC-048-room
+2026-12-22T02:46:38.407Z texts 
+2026-12-22T02:46:42.473Z els 
+2026-12-22T02:46:45.935Z id cancel_btn
+2026-12-22T02:46:47.046Z hidekb 
+2026-12-22T02:46:47.449Z bottom 
+2026-12-22T02:46:47.825Z lbl Soften under-eye shadows
+2026-12-22T02:46:51.646Z shot TC-048-room2
+2026-12-22T02:46:53.153Z back 
+2026-12-22T02:46:55.655Z shot TC-048-after
+2026-12-22T02:46:57.156Z texts 
+2026-12-22T02:46:59.901Z look TC-048-room2 TC-048-after --h 500
+2026-12-22T02:47:14.583Z run-log set TC-004 Fail
+2026-12-22T02:47:14.827Z run-log set TC-005 Blocked
+2026-12-22T02:47:15.017Z run-log set TC-052 Fail
+2026-12-22T02:47:15.251Z run-log set TC-048 Fail
+2026-12-22T02:47:19.031Z lbl AI Edit Agent
+2026-12-22T02:47:22.713Z case TC-049
+2026-12-22T02:47:22.866Z bottom 
+2026-12-22T02:47:23.260Z lbl Soften under-eye shadows
+2026-12-22T02:47:27.116Z lbl Smooth
+2026-12-22T02:47:30.050Z shot TC-049-smooth
+2026-12-22T02:47:30.715Z els 
+2026-12-22T02:47:34.684Z look TC-049-smooth --h 600
+2026-12-22T02:47:42.537Z look TC-052-agent --crop 1500-2340 --h 400
+2026-12-22T02:47:49.670Z id cancel_btn
+2026-12-22T02:47:50.705Z hidekb 
+2026-12-22T02:47:52.106Z els tv_chip
+2026-12-22T02:47:52.446Z els chat_edit_text
+2026-12-22T02:47:55.525Z shot TC-049-chat
+2026-12-22T02:47:56.189Z lbl Soften under-eye shadows
+2026-12-22T02:48:00.100Z lbl Smooth
+2026-12-22T02:45:29.440Z file screenshots\TC-004-before.png
+2026-12-22T02:45:34.933Z file screenshots\TC-004-room.png
+2026-12-22T02:45:35.568Z file screenshots\look\TC-004-room.jpg
+2026-12-22T02:45:51.746Z file screenshots\TC-052-after.png
+2026-12-22T02:45:52.427Z file screenshots\look\TC-004-before+TC-052-after.jpg
+2026-12-22T02:46:03.316Z file screenshots\TC-052-editroom-beautify.png
+2026-12-22T02:46:16.140Z file screenshots\TC-052-agent.png
+2026-12-22T02:46:27.816Z file screenshots\TC-048-room.png
+2026-12-22T02:46:28.525Z file screenshots\look\TC-048-room.jpg
+2026-12-22T02:46:52.942Z file screenshots\TC-048-room2.png
+2026-12-22T02:46:56.938Z file screenshots\TC-048-after.png
+2026-12-22T02:47:00.108Z file screenshots\look\TC-048-room2+TC-048-after.jpg
+2026-12-22T02:47:30.541Z file screenshots\TC-049-smooth.png
+2026-12-22T02:47:34.767Z file screenshots\look\TC-049-smooth.jpg
+2026-12-22T02:47:42.618Z file screenshots\look\TC-052-agent_1500-2340.jpg
+2026-12-22T02:47:56.026Z file screenshots\TC-049-chat.png
+2026-12-22T02:48:02.857Z shot TC-049-smooth
+2026-12-22T02:48:04.277Z els 
+2026-12-22T02:48:08.272Z drag 400 1000 700 1050
+2026-12-22T02:48:11.185Z els 
+2026-12-22T02:48:15.499Z shot TC-049-changed
+2026-12-22T02:48:16.888Z back 
+2026-12-22T02:48:19.375Z shot TC-049-back
+2026-12-22T02:48:20.719Z texts 
+2026-12-22T02:48:24.720Z els 
+2026-12-22T02:48:25.029Z look TC-049-changed TC-049-back --h 500
+2026-12-22T02:48:29.501Z lbl Smooth
+2026-12-22T02:48:32.205Z drag 400 1000 700 1050
+2026-12-22T02:48:34.129Z id applyBtn
+2026-12-22T02:48:36.805Z shot TC-049-committed
+2026-12-22T02:48:38.124Z els 
+2026-12-22T02:48:41.177Z back 
+2026-12-22T02:48:43.675Z shot TC-049-dialog
+2026-12-22T02:48:44.959Z texts 
+2026-12-22T02:48:48.913Z els 
+2026-12-22T02:48:49.295Z look TC-049-committed TC-049-dialog --h 500
+2026-12-22T02:48:54.772Z lbl Beautify
+2026-12-22T02:48:57.509Z lbl Smooth
+2026-12-22T02:49:00.249Z drag 400 1000 700 1050
+2026-12-22T02:49:01.124Z id applyBtn
+2026-12-22T02:49:03.564Z back 
+2026-12-22T02:49:06.089Z shot TC-049-editroom-ref
+2026-12-22T02:49:07.377Z texts 
+2026-12-22T02:49:07.661Z els 
+2026-12-22T02:49:17.023Z run-log set TC-049 Fail
+2026-12-22T02:49:17.311Z run-log set TC-006 Blocked
+2026-12-22T02:48:16.664Z file screenshots\TC-049-changed.png
+2026-12-22T02:48:20.509Z file screenshots\TC-049-back.png
+2026-12-22T02:48:25.228Z file screenshots\look\TC-049-changed+TC-049-back.jpg
+2026-12-22T02:48:37.873Z file screenshots\TC-049-committed.png
+2026-12-22T02:48:44.742Z file screenshots\TC-049-dialog.png
+2026-12-22T02:48:49.490Z file screenshots\look\TC-049-committed+TC-049-dialog.jpg
+2026-12-22T02:49:07.153Z file screenshots\TC-049-editroom-ref.png
+2026-12-22T02:49:22.195Z lbl AI Edit Agent
+2026-12-22T02:49:25.960Z tapif cancel_btn
+2026-12-22T02:49:26.712Z hidekb 
+2026-12-22T02:49:27.097Z case TC-007
+2026-12-22T02:49:27.282Z bottom 
+2026-12-22T02:49:27.617Z shot TC-007-chat
+2026-12-22T02:49:28.285Z lbl Soften under-eye shadows
+2026-12-22T02:49:31.927Z lbl Smooth
+2026-12-22T02:49:34.628Z drag 400 1000 700 1050
+2026-12-22T02:49:35.511Z id applyBtn
+2026-12-22T02:49:37.952Z shot TC-007-changed
+2026-12-22T02:49:39.209Z els 
+2026-12-22T02:49:39.527Z id closeBtn
+2026-12-22T02:49:42.165Z shot TC-007-x1
+2026-12-22T02:49:43.455Z texts 
+2026-12-22T02:49:47.364Z els 
+2026-12-22T02:49:47.728Z look TC-007-chat TC-007-changed TC-007-x1 --h 500
+2026-12-22T02:49:52.407Z run-log set TC-007 Fail
+2026-12-22T02:49:58.526Z lbl AI Edit Agent
+2026-12-22T02:50:02.263Z tapif cancel_btn
+2026-12-22T02:50:02.811Z hidekb 
+2026-12-22T02:50:03.148Z case TC-008
+2026-12-22T02:50:03.319Z bottom 
+2026-12-22T02:50:03.691Z lbl Soften under-eye shadows
+2026-12-22T02:50:07.267Z lbl Smooth
+2026-12-22T02:50:09.927Z drag 400 1000 700 1050
+2026-12-22T02:50:10.829Z id applyBtn
+2026-12-22T02:50:13.235Z shot TC-008-changed
+2026-12-22T02:50:14.496Z id applyBtn
+2026-12-22T02:50:18.116Z shot TC-008-editroom
+2026-12-22T02:50:19.394Z els 
+2026-12-22T02:50:19.743Z look TC-008-changed TC-008-editroom --h 500
+2026-12-22T02:50:26.412Z case TC-009
+2026-12-22T02:50:26.567Z lbl Quick Actions
+2026-12-22T02:50:28.871Z shot TC-009-QuickActions
+2026-12-22T02:50:29.809Z els toolbar_tool_name
+2026-12-22T02:50:30.072Z lbl Edit
+2026-12-22T02:50:32.224Z shot TC-009-Edit
+2026-12-22T02:50:33.224Z els toolbar_tool_name
+2026-12-22T02:50:33.488Z lbl Enhance
+2026-12-22T02:50:35.637Z shot TC-009-Enhance
+2026-12-22T02:50:36.621Z els toolbar_tool_name
+2026-12-22T02:50:36.879Z lbl Portrait
+2026-12-22T02:50:38.857Z shot TC-009-Portrait
+2026-12-22T02:50:39.859Z els toolbar_tool_name
+2026-12-22T02:50:40.138Z lbl Effects
+2026-12-22T02:50:42.202Z shot TC-009-Effects
+2026-12-22T02:50:43.269Z els toolbar_tool_name
+2026-12-22T02:50:46.554Z els 
+2026-12-22T02:50:49.672Z els 
+2026-12-22T02:50:49.924Z shot TC-009-intro
+2026-12-22T02:50:53.434Z id button_close
+2026-12-22T02:50:55.022Z els featureCategoryName
+2026-12-22T02:50:55.362Z els toolbar_tool_name
+2026-12-22T02:50:55.750Z els EditViewUndo
+2026-12-22T02:51:00.595Z shot TC-009-QuickActions
+2026-12-22T02:51:01.838Z lbl Edit
+2026-12-22T02:51:04.000Z tapif button_close
+2026-12-22T02:51:04.502Z shot TC-009-Edit
+2026-12-22T02:51:05.773Z els toolbar_tool_name
+2026-12-22T02:51:06.091Z els featureCategoryName
+2026-12-22T02:51:06.385Z lbl Enhance
+2026-12-22T02:51:08.545Z tapif button_close
+2026-12-22T02:51:09.114Z shot TC-009-Enhance
+2026-12-22T02:51:10.357Z els toolbar_tool_name
+2026-12-22T02:51:10.730Z els featureCategoryName
+2026-12-22T02:51:11.084Z lbl Portrait
+2026-12-22T02:51:13.322Z tapif button_close
+2026-12-22T02:51:13.894Z shot TC-009-Portrait
+2026-12-22T02:51:15.179Z els toolbar_tool_name
+2026-12-22T02:51:15.482Z els featureCategoryName
+2026-12-22T02:51:15.862Z lbl Effects
+2026-12-22T02:51:18.001Z tapif button_close
+2026-12-22T02:51:18.587Z shot TC-009-Effects
+2026-12-22T02:51:19.868Z els toolbar_tool_name
+2026-12-22T02:51:20.275Z els featureCategoryName
+2026-12-22T02:51:20.614Z look TC-009-QuickActions TC-009-Edit TC-009-Enhance TC-009-Portrait TC-009-Effects --
+2026-12-22T02:51:33.122Z run-log set TC-008 Pass
+2026-12-22T02:51:33.330Z run-log set TC-009 Fail
+2026-12-22T02:49:28.103Z file screenshots\TC-007-chat.png
+2026-12-22T02:49:39.012Z file screenshots\TC-007-changed.png
+2026-12-22T02:49:43.240Z file screenshots\TC-007-x1.png
+2026-12-22T02:49:47.970Z file screenshots\look\TC-007-chat+TC-007-changed+TC-007-x1.jpg
+2026-12-22T02:50:14.298Z file screenshots\TC-008-changed.png
+2026-12-22T02:50:19.179Z file screenshots\TC-008-editroom.png
+2026-12-22T02:50:19.945Z file screenshots\look\TC-008-changed+TC-008-editroom.jpg
+2026-12-22T02:50:50.654Z file screenshots\TC-009-intro.png
+2026-12-22T02:51:01.659Z file screenshots\TC-009-QuickActions.png
+2026-12-22T02:51:05.554Z file screenshots\TC-009-Edit.png
+2026-12-22T02:51:10.154Z file screenshots\TC-009-Enhance.png
+2026-12-22T02:51:14.965Z file screenshots\TC-009-Portrait.png
+2026-12-22T02:51:19.664Z file screenshots\TC-009-Effects.png
+2026-12-22T02:51:21.021Z file screenshots\look\TC-009-QuickActions+TC-009-Edit+TC-009-Enhance+TC-009-Portrait+TC-009-Effects_1600-2200.jpg
+2026-12-22T02:51:33.819Z case TC-010
+2026-12-22T02:51:33.992Z lbl AI Edit Agent
+2026-12-22T02:51:37.688Z shot TC-010-chat
+2026-12-22T02:51:38.322Z texts 
+2026-12-22T02:51:38.836Z drag 540 700 540 1500
+2026-12-22T02:51:40.722Z shot TC-010-history
+2026-12-22T02:51:41.324Z look TC-010-chat TC-010-history
+2026-12-22T02:51:53.161Z run-log set TC-010 Fail
+2026-12-22T02:51:53.507Z case TC-024
+2026-12-22T02:51:53.666Z id go_artwork_btn
+2026-12-22T02:51:57.831Z shot TC-024-artwork
+2026-12-22T02:51:58.573Z texts 
+2026-12-22T02:51:58.875Z look TC-024-artwork
+2026-12-22T02:52:05.452Z run-log set TC-024 Pass
+2026-12-22T02:52:05.652Z back 
+2026-12-22T02:52:08.583Z texts 
+2026-12-22T02:52:09.017Z tapif cancel_btn
+2026-12-22T02:52:09.830Z hidekb 
+2026-12-22T02:52:10.545Z bottom 
+2026-12-22T02:52:10.857Z els tv_chip
+2026-12-22T02:52:15.209Z case TC-011
+2026-12-22T02:52:15.371Z lbl Try a pastel palette
+2026-12-22T02:52:19.317Z shot TC-011-room
+2026-12-22T02:52:20.708Z texts 
+2026-12-22T02:52:21.053Z els 
+2026-12-22T02:52:21.392Z look TC-011-room
+2026-12-22T02:52:31.581Z run-log set TC-011 Pass
+2026-12-22T02:52:31.756Z case TC-012
+2026-12-22T02:52:31.914Z id closeBtn
+2026-12-22T02:52:34.581Z texts 
+2026-12-22T02:52:34.962Z lbl AI Edit Agent
+2026-12-22T02:52:38.636Z tapif cancel_btn
+2026-12-22T02:52:39.357Z shot TC-012-back
+2026-12-22T02:52:39.991Z id chat_edit_text
+2026-12-22T02:52:40.661Z type Now make it look like a pencil sketch
+2026-12-22T02:52:42.062Z hidekb 
+2026-12-22T02:52:42.447Z shot TC-012-typed
+2026-12-22T02:52:43.093Z id edit_text_enter_btn
+2026-12-22T02:52:43.853Z run-log wait TC-012 start
+2026-12-22T02:53:59.527Z run-log wait TC-012 end
+2026-12-22T02:54:05.042Z bottom 
+2026-12-22T02:54:05.542Z shot TC-012-reply
+2026-12-22T02:54:06.362Z texts 
+2026-12-22T02:54:06.793Z look TC-012-reply
+2026-12-22T02:54:18.808Z run-log set TC-012 Fail
+2026-12-22T02:54:19.256Z case TC-016
+2026-12-22T02:54:19.490Z id top_back_btn
+2026-12-22T02:51:38.144Z file screenshots\TC-010-chat.png
+2026-12-22T02:51:41.145Z file screenshots\TC-010-history.png
+2026-12-22T02:51:41.453Z file screenshots\look\TC-010-chat+TC-010-history.jpg
+2026-12-22T02:51:58.372Z file screenshots\TC-024-artwork.png
+2026-12-22T02:51:58.965Z file screenshots\look\TC-024-artwork.jpg
+2026-12-22T02:52:20.516Z file screenshots\TC-011-room.png
+2026-12-22T02:52:21.521Z file screenshots\look\TC-011-room.jpg
+2026-12-22T02:52:39.811Z file screenshots\TC-012-back.png
+2026-12-22T02:52:42.939Z file screenshots\TC-012-typed.png
+2026-12-22T02:54:06.185Z file screenshots\TC-012-reply.png
+2026-12-22T02:54:06.877Z file screenshots\look\TC-012-reply.jpg
+2026-12-22T02:54:22.392Z tapif Leave
+2026-12-22T02:54:22.742Z shot TC-016-after
+2026-12-22T02:54:24.059Z texts 
+2026-12-22T02:54:27.719Z look TC-016-after
+2026-12-22T02:54:42.470Z run-log set TC-016 Pass
+2026-12-22T02:54:42.897Z lbl Cancel
+2026-12-22T02:54:44.392Z shot TC-016-cancel
+2026-12-22T02:54:45.477Z texts 
+2026-12-22T02:54:50.193Z case TC-042
+2026-12-22T02:54:50.349Z lbl Mine
+2026-12-22T02:54:53.121Z lbl My Credits
+2026-12-22T02:54:56.800Z texts 
+2026-12-22T02:55:00.452Z lbl 1979
+2026-12-22T02:55:04.108Z texts 
+2026-12-22T02:55:07.416Z lbl Buy Now
+2026-12-22T02:55:11.054Z lbl Detail
+2026-12-22T02:55:15.026Z shot TC-042-detail-before
+2026-12-22T02:55:15.550Z texts 
+2026-12-22T02:55:20.002Z look TC-042-detail-before --h 600
+2026-12-22T02:55:23.895Z back 
+2026-12-22T02:55:25.844Z back 
+2026-12-22T02:55:27.981Z lbl Home
+2026-12-22T02:55:29.769Z lbl AI Edit Agent
+2026-12-22T02:55:33.444Z tapif close_btn
+2026-12-22T02:55:34.065Z id toggle_sidebar_btn
+2026-12-22T02:55:36.647Z texts 
+2026-12-22T02:55:40.166Z lbl Watercolor portrait
+2026-12-22T02:55:44.180Z bottom 
+2026-12-22T02:55:44.597Z scrollto Soften under-eye shadows
+2026-12-22T02:55:48.313Z els tv_chip
+2026-12-22T02:55:48.683Z els chat_edit_text
+2026-12-22T02:55:53.803Z lbl Soften under-eye shadows
+2026-12-22T02:55:57.920Z lbl Smooth
+2026-12-22T02:56:00.629Z drag 400 1000 700 1050
+2026-12-22T02:56:01.653Z id applyBtn
+2026-12-22T02:56:04.244Z id applyBtn
+2026-12-22T02:56:07.926Z shot TC-042-editroom
+2026-12-22T02:56:09.429Z lbl AI Edit Agent
+2026-12-22T02:56:13.023Z shot TC-042-chat
+2026-12-22T02:56:13.714Z texts 
+2026-12-22T02:56:18.048Z case TC-051
+2026-12-22T02:56:18.222Z back 
+2026-12-22T02:56:21.362Z shot TC-051-after
+2026-12-22T02:56:22.472Z texts 
+2026-12-22T02:56:22.867Z look TC-042-editroom TC-042-chat TC-051-after --h 500
+2026-12-22T02:56:29.226Z run-log set TC-051 Pass
+2026-12-22T02:56:29.454Z case TC-042
+2026-12-22T02:56:29.664Z lbl Mine
+2026-12-22T02:54:23.832Z file screenshots\TC-016-after.png
+2026-12-22T02:54:27.866Z file screenshots\look\TC-016-after.jpg
+2026-12-22T02:54:45.266Z file screenshots\TC-016-cancel.png
+2026-12-22T02:55:15.390Z file screenshots\TC-042-detail-before.png
+2026-12-22T02:55:20.073Z file screenshots\look\TC-042-detail-before.jpg
+2026-12-22T02:56:09.233Z file screenshots\TC-042-editroom.png
+2026-12-22T02:56:13.527Z file screenshots\TC-042-chat.png
+2026-12-22T02:56:22.248Z file screenshots\TC-051-after.png
+2026-12-22T02:56:23.115Z file screenshots\look\TC-042-editroom+TC-042-chat+TC-051-after.jpg
+2026-12-22T02:56:32.476Z lbl Buy Now
+2026-12-22T02:56:36.087Z lbl Detail
+2026-12-22T02:56:40.193Z shot TC-042-detail-after
+2026-12-22T02:56:40.759Z texts 
+2026-12-22T02:56:41.872Z back 
+2026-12-22T02:56:43.084Z back 
+2026-12-22T02:56:46.753Z look TC-042-detail-after --h 600
+2026-12-22T02:56:52.490Z run-log set TC-042 Pass
+2026-12-22T02:57:01.236Z run-log set TC-043 Fail
+2026-12-22T02:57:07.728Z case TC-015
+2026-12-22T02:57:07.882Z lbl Home
+2026-12-22T02:57:09.568Z lbl AI Edit Agent
+2026-12-22T02:57:13.239Z tapif close_btn
+2026-12-22T02:57:13.938Z id toggle_sidebar_btn
+2026-12-22T02:57:16.419Z lbl Watercolor portrait
+2026-12-22T02:57:20.136Z tapif cancel_btn
+2026-12-22T02:57:20.783Z hidekb 
+2026-12-22T02:57:21.151Z scrollto Soften under-eye shadows
+2026-12-22T02:57:24.836Z lbl Soften under-eye shadows
+2026-12-22T02:57:28.484Z lbl Smooth
+2026-12-22T02:57:31.133Z drag 400 1000 700 1050
+2026-12-22T02:57:32.013Z id applyBtn
+2026-12-22T02:57:34.424Z id applyBtn
+2026-12-22T02:57:38.076Z lbl Edit
+2026-12-22T02:57:39.787Z tapif button_close
+2026-12-22T02:57:40.504Z lbl Crop
+2026-12-22T02:57:44.448Z shot TC-015-crop
+2026-12-22T02:57:45.119Z texts 
+2026-12-22T02:57:54.705Z tapif cancel_btn
+2026-12-22T02:57:55.490Z hidekb 
+2026-12-22T02:57:55.842Z scrollto Soften under-eye shadows
+2026-12-22T02:57:59.449Z lbl Soften under-eye shadows
+2026-12-22T02:56:40.576Z file screenshots\TC-042-detail-after.png
+2026-12-22T02:56:46.824Z file screenshots\look\TC-042-detail-after.jpg
+2026-12-22T02:57:44.941Z file screenshots\TC-015-crop.png
+2026-12-22T02:58:03.371Z lbl Smooth
+2026-12-22T02:58:06.135Z drag 400 1000 700 1050
+2026-12-22T02:58:07.014Z id applyBtn
+2026-12-22T02:58:09.436Z id applyBtn
+2026-12-22T02:58:13.139Z tap 392 2137
+2026-12-22T02:58:14.699Z tapif button_close
+2026-12-22T02:58:15.268Z lbl Crop
+2026-12-22T02:58:18.933Z shot TC-015-crop
+2026-12-22T02:58:20.033Z texts 
+2026-12-22T02:58:25.294Z lbl Flip Horizontally
+2026-12-22T02:58:26.883Z id applyBtn
+2026-12-22T02:58:30.497Z shot TC-015-cropped
+2026-12-22T02:58:31.902Z els 
+2026-12-22T02:58:32.256Z lbl AI Edit Agent
+2026-12-22T02:58:35.995Z shot TC-015-chat
+2026-12-22T02:58:36.685Z texts 
+2026-12-22T02:58:37.165Z look TC-015-crop TC-015-cropped TC-015-chat --h 500
+2026-12-22T02:58:48.200Z run-log set TC-015 Pass
+2026-12-22T02:58:48.417Z case TC-050
+2026-12-22T02:58:48.642Z tapif cancel_btn
+2026-12-22T02:58:31.660Z file screenshots\TC-015-cropped.png
+2026-12-22T02:58:36.495Z file screenshots\TC-015-chat.png
+2026-12-22T02:58:37.415Z file screenshots\look\TC-015-crop+TC-015-cropped+TC-015-chat.jpg
+2026-12-22T02:58:49.437Z hidekb 
+2026-12-22T02:58:50.113Z scrollto Soften under-eye shadows
+2026-12-22T02:58:53.747Z lbl Soften under-eye shadows
+2026-12-22T02:58:57.458Z lbl Smooth
+2026-12-22T02:59:00.106Z drag 400 1000 700 1050
+2026-12-22T02:59:01.000Z id applyBtn
+2026-12-22T02:59:03.416Z id applyBtn
+2026-12-22T02:59:07.141Z shot TC-050-editroom
+2026-12-22T02:59:08.856Z els EditViewUndo
+2026-12-22T02:59:09.236Z back 
+2026-12-22T02:59:11.805Z shot TC-050-back
+2026-12-22T02:59:13.103Z texts 
+2026-12-22T02:59:17.197Z lbl Discard
+2026-12-22T02:59:20.724Z shot TC-050-after
+2026-12-22T02:59:21.965Z texts 
+2026-12-22T02:59:22.234Z look TC-050-back TC-050-after --h 500
+2026-12-22T02:59:25.408Z els Discard
+2026-12-22T02:59:29.215Z id right_button
+2026-12-22T02:59:32.714Z shot TC-050-after
+2026-12-22T02:59:33.398Z texts 
+2026-12-22T02:59:33.876Z look TC-050-after --h 500
+2026-12-22T02:59:42.794Z run-log set TC-050 Fail
+2026-12-22T02:59:43.016Z case TC-014
+2026-12-22T02:59:43.183Z id top_back_btn
+2026-12-22T02:59:46.057Z tapif right_button
+2026-12-22T02:59:46.620Z shot TC-014-launcher
+2026-12-22T02:59:47.692Z texts 
+2026-12-22T02:59:50.529Z els 
+2026-12-22T02:59:54.442Z id launcherMainFunctionBtnContainer1
+2026-12-22T02:59:58.148Z tapif Allow
+2026-12-22T02:59:58.610Z shot TC-014-picker
+2026-12-22T02:59:59.632Z look TC-014-picker --h 500
+2026-12-22T03:00:06.284Z tap 538 1380
+2026-12-22T03:00:10.748Z tapif button_close
+2026-12-22T03:00:11.305Z shot TC-014-editroom
+2026-12-22T03:00:12.281Z lbl AI Edit Agent
+2026-12-22T03:00:16.970Z tapif close_btn
+2026-12-22T03:00:17.585Z shot TC-014-agent
+2026-12-22T03:00:18.153Z texts 
+2026-12-22T03:00:18.464Z look TC-014-editroom TC-014-agent --h 500
+2026-12-22T03:00:24.212Z run-log set TC-014 Pass
+2026-12-22T03:00:24.412Z case TC-013
+2026-12-22T03:00:24.593Z id top_back_btn
+2026-12-22T03:00:27.492Z texts 
+2026-12-22T03:00:33.081Z back 
+2026-12-22T03:00:36.232Z tapif right_button
+2026-12-22T03:00:36.746Z texts 
+2026-12-22T03:00:37.125Z shot TC-013-launcher
+2026-12-22T03:00:38.218Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:00:41.805Z tap 860 1380
+2026-12-22T03:00:46.386Z tapif button_close
+2026-12-22T03:00:46.927Z shot TC-013-editroom
+2026-12-22T03:00:47.805Z lbl AI Edit Agent
+2026-12-22T03:00:52.416Z tapif close_btn
+2026-12-22T03:00:53.018Z shot TC-013-agent
+2026-12-22T03:00:53.565Z texts 
+2026-12-22T03:00:53.880Z look TC-013-launcher TC-013-editroom TC-013-agent --h 500
+2026-12-22T03:01:01.096Z run-log set TC-013 Pass
+2026-12-22T02:59:08.659Z file screenshots\TC-050-editroom.png
+2026-12-22T02:59:12.883Z file screenshots\TC-050-back.png
+2026-12-22T02:59:22.393Z file screenshots\look\TC-050-back+TC-050-after.jpg
+2026-12-22T02:59:33.218Z file screenshots\TC-050-after.png
+2026-12-22T02:59:33.967Z file screenshots\look\TC-050-after.jpg
+2026-12-22T02:59:47.449Z file screenshots\TC-014-launcher.png
+2026-12-22T02:59:59.411Z file screenshots\TC-014-picker.png
+2026-12-22T02:59:59.752Z file screenshots\look\TC-014-picker.jpg
+2026-12-22T03:00:12.040Z file screenshots\TC-014-editroom.png
+2026-12-22T03:00:17.974Z file screenshots\TC-014-agent.png
+2026-12-22T03:00:18.604Z file screenshots\look\TC-014-editroom+TC-014-agent.jpg
+2026-12-22T03:00:37.929Z file screenshots\TC-013-launcher.png
+2026-12-22T03:00:47.599Z file screenshots\TC-013-editroom.png
+2026-12-22T03:00:53.411Z file screenshots\TC-013-agent.png
+2026-12-22T03:00:54.062Z file screenshots\look\TC-013-launcher+TC-013-editroom+TC-013-agent.jpg
+2026-12-22T03:01:12.277Z pull-logs R1-a
+2026-12-22T03:01:20.066Z file logs\R1-a-20261222-110112
+2026-12-22T03:04:09.150Z restart RFCW2198L7B
+2026-12-22T03:04:17.480Z logcat start
+2026-12-22T03:04:22.500Z build 
+2026-12-22T03:04:22.819Z shot b-start
+2026-12-22T03:04:24.261Z look b-start
+2026-12-22T03:04:34.371Z case TC-019
+2026-12-22T03:04:34.540Z lbl Mine
+2026-12-22T03:04:37.375Z texts 
+2026-12-22T03:04:41.190Z shot TC-019-mine
+2026-12-22T03:04:42.326Z do lbl Home ;; lbl AI Edit Agent
+2026-12-22T03:04:42.327Z lbl Home
+2026-12-22T03:04:42.928Z lbl AI Edit Agent
+2026-12-22T03:04:46.601Z tapif close_btn
+2026-12-22T03:04:47.243Z id expand_upload_btn
+2026-12-22T03:04:49.974Z tapif Allow
+2026-12-22T03:04:50.442Z shot picker
+2026-12-22T03:04:51.427Z look picker
+2026-12-22T03:04:55.814Z lbl Cutout
+2026-12-22T03:04:58.450Z texts 
+2026-12-22T03:05:01.233Z shot alb
+2026-12-22T03:05:01.907Z look alb
+2026-12-22T03:05:02.171Z els 
+2026-12-22T03:05:04.872Z id btnCollapse
+2026-12-22T03:05:07.563Z texts 
+2026-12-22T03:05:10.805Z shot alb2
+2026-12-22T03:05:11.689Z look alb2
+2026-12-22T03:05:22.102Z shot alb3
+2026-12-22T03:05:22.712Z look alb3
+2026-12-22T03:05:25.963Z scrollto 00PHDa_Testing_Material
+2026-12-22T03:05:33.090Z shot alb4
+2026-12-22T03:05:33.695Z look alb4
+2026-12-22T03:05:37.979Z fingerdrag 540 600 540 2000 8
+2026-12-22T03:05:38.802Z fingerdrag 540 600 540 2000 8
+2026-12-22T03:05:39.552Z fingerdrag 540 600 540 2000 8
+2026-12-22T03:05:40.225Z shot alb5
+2026-12-22T03:05:40.868Z look alb5
+2026-12-22T03:05:44.927Z fingerdrag 540 600 540 2000 8
+2026-12-22T03:05:45.719Z shot alb6
+2026-12-22T03:05:46.302Z look alb6
+2026-12-22T03:05:50.288Z tap 500 1420
+2026-12-22T03:05:52.841Z shot alb7
+2026-12-22T03:05:54.115Z look alb7 --h 1100
+2026-12-22T03:05:59.764Z tap 540 570
+2026-12-22T03:06:01.316Z tap 885 570
+2026-12-22T03:06:02.860Z shot TC-019-pick
+2026-12-22T03:06:03.986Z look TC-019-pick
+2026-12-22T03:06:07.987Z lbl Next
+2026-12-22T03:06:10.747Z tapif close_btn
+2026-12-22T03:06:11.408Z id chat_edit_text
+2026-12-22T03:06:12.067Z type Give both a soft watercolor feel
+2026-12-22T03:06:13.441Z hidekb 
+2026-12-22T03:06:13.786Z shot TC-019-composer
+2026-12-22T03:06:14.334Z look TC-019-composer
+2026-12-22T03:06:19.212Z id edit_text_enter_btn
+2026-12-22T03:06:20.197Z run-log wait TC-019 start
+2026-12-22T03:06:20.357Z waitfor Want to try something more creative?|Continue editing in other rooms|Network Err
+2026-12-22T03:04:24.045Z file screenshots\b-start.png
+2026-12-22T03:04:24.418Z file screenshots\look\b-start.jpg
+2026-12-22T03:04:42.135Z file screenshots\TC-019-mine.png
+2026-12-22T03:04:51.246Z file screenshots\picker.png
+2026-12-22T03:04:51.543Z file screenshots\look\picker.jpg
+2026-12-22T03:05:01.754Z file screenshots\alb.png
+2026-12-22T03:05:02.009Z file screenshots\look\alb.jpg
+2026-12-22T03:05:11.504Z file screenshots\alb2.png
+2026-12-22T03:05:11.800Z file screenshots\look\alb2.jpg
+2026-12-22T03:05:22.554Z file screenshots\alb3.png
+2026-12-22T03:05:22.817Z file screenshots\look\alb3.jpg
+2026-12-22T03:05:33.538Z file screenshots\alb4.png
+2026-12-22T03:05:33.796Z file screenshots\look\alb4.jpg
+2026-12-22T03:05:40.690Z file screenshots\alb5.png
+2026-12-22T03:05:40.971Z file screenshots\look\alb5.jpg
+2026-12-22T03:05:46.140Z file screenshots\alb6.png
+2026-12-22T03:05:46.408Z file screenshots\look\alb6.jpg
+2026-12-22T03:05:53.928Z file screenshots\alb7.png
+2026-12-22T03:05:54.257Z file screenshots\look\alb7.jpg
+2026-12-22T03:06:03.803Z file screenshots\TC-019-pick.png
+2026-12-22T03:06:04.116Z file screenshots\look\TC-019-pick.jpg
+2026-12-22T03:06:14.172Z file screenshots\TC-019-composer.png
+2026-12-22T03:06:14.423Z file screenshots\look\TC-019-composer.jpg
+2026-12-22T03:11:12.765Z bottom 
+2026-12-22T03:11:13.196Z shot TC-019-a
+2026-12-22T03:11:13.965Z look TC-019-a
+2026-12-22T03:11:14.251Z texts 
+2026-12-22T03:11:21.119Z wait 
+2026-12-22T03:11:26.347Z run-log wait TC-019 end
+2026-12-22T03:11:35.548Z shot TC-019-try1
+2026-12-22T03:11:40.699Z id expand_upload_btn
+2026-12-22T03:11:43.763Z shot p2
+2026-12-22T03:11:45.672Z look p2
+2026-12-22T03:11:50.083Z tap 885 570
+2026-12-22T03:11:51.562Z tap 885 1945
+2026-12-22T03:11:53.106Z lbl Next
+2026-12-22T03:11:55.914Z id chat_edit_text
+2026-12-22T03:11:56.883Z type Give both a soft watercolor feel
+2026-12-22T03:11:58.314Z hidekb 
+2026-12-22T03:11:58.720Z shot TC-019-composer2
+2026-12-22T03:11:59.497Z look TC-019-composer2 --crop 1500-2200
+2026-12-22T03:12:06.930Z id expand_upload_btn
+2026-12-22T03:12:09.968Z tap 885 1945
+2026-12-22T03:12:11.506Z shot p3
+2026-12-22T03:12:12.973Z look p3
+2026-12-22T03:12:17.393Z fingerdrag 540 1500 540 900 6
+2026-12-22T03:12:19.100Z shot p4
+2026-12-22T03:12:20.552Z look p4
+2026-12-22T03:12:24.571Z tap 860 1441
+2026-12-22T03:12:26.061Z lbl Next
+2026-12-22T03:12:28.852Z shot TC-019-composer3
+2026-12-22T03:12:29.497Z look TC-019-composer3 --crop 1500-2200
+2026-12-22T03:12:32.577Z hidekb 
+2026-12-22T03:12:32.970Z id edit_text_enter_btn
+2026-12-22T03:12:33.953Z run-log wait TC-019 start
+2026-12-22T03:12:34.108Z waitfor Result 2|Network Error|went wrong --bottom --timeout 170
+2026-12-22T03:15:29.670Z waitfor Explore another style|Want to try something more creative?|Network Error|went wr
+2026-12-22T03:10:23.174Z file screenshots\waitfor-timeout-20261222-111022.png
+2026-12-22T03:11:13.784Z file screenshots\TC-019-a.png
+2026-12-22T03:11:14.068Z file screenshots\look\TC-019-a.jpg
+2026-12-22T03:11:36.289Z file screenshots\TC-019-try1.png
+2026-12-22T03:11:45.476Z file screenshots\p2.png
+2026-12-22T03:11:45.825Z file screenshots\look\p2.jpg
+2026-12-22T03:11:59.329Z file screenshots\TC-019-composer2.png
+2026-12-22T03:11:59.586Z file screenshots\look\TC-019-composer2_1500-2200.jpg
+2026-12-22T03:12:12.789Z file screenshots\p3.png
+2026-12-22T03:12:13.102Z file screenshots\look\p3.jpg
+2026-12-22T03:12:20.362Z file screenshots\p4.png
+2026-12-22T03:12:20.681Z file screenshots\look\p4.jpg
+2026-12-22T03:12:29.332Z file screenshots\TC-019-composer3.png
+2026-12-22T03:12:29.590Z file screenshots\look\TC-019-composer3_1500-2200.jpg
+2026-12-22T03:15:26.491Z file screenshots\waitfor-timeout-20261222-111525.png
+2026-12-22T03:18:23.774Z look waitfor-timeout-20261222-111819
+2026-12-22T03:18:24.073Z texts 
+2026-12-22T03:18:28.560Z run-log wait TC-019 end
+2026-12-22T03:18:43.691Z run-log set TC-019 Fail
+2026-12-22T03:18:20.520Z file screenshots\waitfor-timeout-20261222-111819.png
+2026-12-22T03:18:23.894Z file screenshots\look\waitfor-timeout-20261222-111819.jpg
+2026-12-22T03:18:43.538Z file screenshots\TC-019-result.png
+2026-12-22T03:18:50.525Z case TC-022
+2026-12-22T03:18:50.696Z back 
+2026-12-22T03:18:53.781Z tapif Cancel
+2026-12-22T03:18:54.381Z lbl AI Edit Agent
+2026-12-22T03:18:58.140Z tapif close_btn
+2026-12-22T03:18:58.773Z id expand_upload_btn
+2026-12-22T03:19:01.501Z tap 885 570
+2026-12-22T03:19:02.972Z lbl Next
+2026-12-22T03:19:05.752Z id chat_edit_text
+2026-12-22T03:19:06.656Z type Turn this photo into a short video
+2026-12-22T03:19:08.110Z hidekb 
+2026-12-22T03:19:09.024Z shot TC-022-composer
+2026-12-22T03:19:09.798Z look TC-022-composer
+2026-12-22T03:19:14.610Z tap 257 1737
+2026-12-22T03:19:16.205Z id expand_upload_btn
+2026-12-22T03:19:18.894Z shot p5
+2026-12-22T03:19:20.744Z look p5
+2026-12-22T03:19:25.444Z tap 860 1597
+2026-12-22T03:19:26.945Z lbl Next
+2026-12-22T03:19:29.668Z shot TC-022-composer
+2026-12-22T03:19:30.424Z look TC-022-composer --crop 1600-2200
+2026-12-22T03:19:34.570Z hidekb 
+2026-12-22T03:19:34.977Z id edit_text_enter_btn
+2026-12-22T03:19:35.965Z waitfor credits|Credits|Generate|Cancel|Result 1|Network Error --bottom --timeout 120
+2026-12-22T03:19:45.045Z shot TC-022-dialog
+2026-12-22T03:19:45.771Z look TC-022-dialog
+2026-12-22T03:19:53.032Z lbl Generate
+2026-12-22T03:19:53.687Z run-log wait TC-022 start
+2026-12-22T03:19:53.878Z waitfor Result 1|Network Error|went wrong|failed --bottom --timeout 280
+2026-12-22T03:19:56.377Z texts 
+2026-12-22T03:20:29.363Z waitfor Task in progress --timeout 5
+2026-12-22T03:20:29.799Z expect-not Processing…
+2026-12-22T03:20:30.289Z texts 
+2026-12-22T03:20:33.981Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T03:23:45.679Z bottom 
+2026-12-22T03:23:46.092Z shot TC-022-result
+2026-12-22T03:23:46.964Z look TC-022-result
+2026-12-22T03:23:47.249Z texts 
+2026-12-22T03:23:54.511Z run-log wait TC-022 end
+2026-12-22T03:23:54.677Z run-log set TC-022 Pass
+2026-12-22T03:19:09.913Z file screenshots\look\TC-022-composer.jpg
+2026-12-22T03:19:20.546Z file screenshots\p5.png
+2026-12-22T03:19:20.884Z file screenshots\look\p5.jpg
+2026-12-22T03:19:30.252Z file screenshots\TC-022-composer.png
+2026-12-22T03:19:30.513Z file screenshots\look\TC-022-composer_1600-2200.jpg
+2026-12-22T03:19:45.604Z file screenshots\TC-022-dialog.png
+2026-12-22T03:19:45.862Z file screenshots\look\TC-022-dialog.jpg
+2026-12-22T03:23:46.798Z file screenshots\TC-022-result.png
+2026-12-22T03:23:47.066Z file screenshots\look\TC-022-result.jpg
+2026-12-22T03:24:01.502Z case TC-017
+2026-12-22T03:24:01.660Z back 
+2026-12-22T03:24:04.687Z tapif Cancel
+2026-12-22T03:24:05.299Z lbl AI Edit Agent
+2026-12-22T03:24:09.054Z tapif close_btn
+2026-12-22T03:24:09.631Z id expand_upload_btn
+2026-12-22T03:24:12.299Z fingerdrag 540 1700 540 700 6
+2026-12-22T03:24:13.906Z shot g1
+2026-12-22T03:24:15.445Z fingerdrag 540 1700 540 700 6
+2026-12-22T03:24:17.151Z shot g2
+2026-12-22T03:24:18.789Z look g1 g2
+2026-12-22T03:24:26.164Z tap 195 1990
+2026-12-22T03:24:27.621Z lbl Next
+2026-12-22T03:24:30.200Z id chat_edit_text
+2026-12-22T03:24:31.136Z type Make it a watercolor painting
+2026-12-22T03:24:32.590Z hidekb 
+2026-12-22T03:24:33.668Z shot TC-017-composer
+2026-12-22T03:24:34.618Z look TC-017-composer --crop 1500-2200
+2026-12-22T03:24:39.182Z hidekb 
+2026-12-22T03:24:39.581Z id edit_text_enter_btn
+2026-12-22T03:24:40.553Z run-log wait TC-017 start
+2026-12-22T03:24:48.737Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T03:27:16.579Z bottom 
+2026-12-22T03:27:17.080Z shot TC-017-r1
+2026-12-22T03:27:17.978Z look TC-017-r1
+2026-12-22T03:27:18.284Z texts 
+2026-12-22T03:27:31.316Z id expand_upload_btn
+2026-12-22T03:27:34.506Z shot p6
+2026-12-22T03:27:36.368Z look p6
+2026-12-22T03:27:41.388Z tap 540 1246
+2026-12-22T03:27:42.888Z lbl Next
+2026-12-22T03:27:45.642Z id chat_edit_text
+2026-12-22T03:27:46.631Z type Make it a watercolor painting
+2026-12-22T03:27:48.148Z hidekb 
+2026-12-22T03:27:49.181Z shot TC-017-c2
+2026-12-22T03:27:49.959Z id edit_text_enter_btn
+2026-12-22T03:27:59.004Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T03:24:15.245Z file screenshots\g1.png
+2026-12-22T03:24:18.603Z file screenshots\g2.png
+2026-12-22T03:24:19.009Z file screenshots\look\g1+g2.jpg
+2026-12-22T03:24:34.450Z file screenshots\TC-017-composer.png
+2026-12-22T03:24:34.705Z file screenshots\look\TC-017-composer_1500-2200.jpg
+2026-12-22T03:27:17.834Z file screenshots\TC-017-r1.png
+2026-12-22T03:27:18.095Z file screenshots\look\TC-017-r1.jpg
+2026-12-22T03:27:36.168Z file screenshots\p6.png
+2026-12-22T03:27:36.508Z file screenshots\look\p6.jpg
+2026-12-22T03:27:49.799Z file screenshots\TC-017-c2.png
+2026-12-22T03:28:52.646Z shot TC-017-r2
+2026-12-22T03:28:53.522Z look TC-017-c2 TC-017-r2
+2026-12-22T03:28:53.846Z texts 
+2026-12-22T03:29:01.247Z lbl Storybook illustration
+2026-12-22T03:29:03.249Z hidekb 
+2026-12-22T03:29:03.704Z id edit_text_enter_btn
+2026-12-22T03:29:12.511Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T03:30:02.173Z shot TC-017-r3
+2026-12-22T03:30:03.099Z texts 
+2026-12-22T03:30:08.886Z look TC-017-r2 TC-017-r3
+2026-12-22T03:30:16.778Z id expand_upload_btn
+2026-12-22T03:30:19.831Z tap 885 1610
+2026-12-22T03:30:21.377Z lbl Next
+2026-12-22T03:30:24.104Z id chat_edit_text
+2026-12-22T03:30:25.099Z type Make it a watercolor painting
+2026-12-22T03:30:26.560Z hidekb 
+2026-12-22T03:30:27.015Z shot TC-017-c4
+2026-12-22T03:30:27.848Z id edit_text_enter_btn
+2026-12-22T03:30:37.024Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T03:31:50.135Z shot TC-017-r4
+2026-12-22T03:31:50.998Z look TC-017-c4 TC-017-r4
+2026-12-22T03:31:51.347Z texts 
+2026-12-22T03:32:00.315Z back 
+2026-12-22T03:32:03.437Z tapif Cancel
+2026-12-22T03:32:04.084Z lbl AI Edit Agent
+2026-12-22T03:32:07.818Z tapif close_btn
+2026-12-22T03:32:08.434Z id expand_upload_btn
+2026-12-22T03:32:11.128Z shot p7
+2026-12-22T03:32:12.932Z look p7
+2026-12-22T03:32:17.094Z tap 540 1934
+2026-12-22T03:32:18.608Z lbl Next
+2026-12-22T03:32:21.344Z id chat_edit_text
+2026-12-22T03:32:22.271Z type Make it a watercolor painting
+2026-12-22T03:32:23.697Z hidekb 
+2026-12-22T03:32:24.090Z shot TC-017-c5
+2026-12-22T03:32:24.780Z id edit_text_enter_btn
+2026-12-22T03:32:33.756Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T03:33:23.514Z shot TC-017-r5
+2026-12-22T03:33:24.419Z look TC-017-c5 TC-017-r5
+2026-12-22T03:33:24.730Z texts 
+2026-12-22T03:33:28.586Z locale status
+2026-12-22T03:33:35.110Z id expand_upload_btn
+2026-12-22T03:33:38.116Z tap 540 1597
+2026-12-22T03:33:39.630Z lbl Next
+2026-12-22T03:33:42.384Z id chat_edit_text
+2026-12-22T03:33:43.423Z type Make it a watercolor painting
+2026-12-22T03:33:44.879Z hidekb 
+2026-12-22T03:33:45.263Z shot TC-017-c6
+2026-12-22T03:33:46.138Z id edit_text_enter_btn
+2026-12-22T03:33:55.208Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T03:35:00.031Z shot TC-017-r6
+2026-12-22T03:35:00.998Z look TC-017-c6 TC-017-r6
+2026-12-22T03:35:01.379Z texts 
+2026-12-22T03:35:16.774Z id expand_upload_btn
+2026-12-22T03:35:19.872Z tap 280 285
+2026-12-22T03:35:21.889Z fingerdrag 540 600 540 2000 8
+2026-12-22T03:35:22.638Z fingerdrag 540 600 540 2000 8
+2026-12-22T03:35:23.365Z fingerdrag 540 1700 540 1100 8
+2026-12-22T03:35:25.208Z shot alb8
+2026-12-22T03:35:26.047Z look alb8
+2026-12-22T03:35:30.791Z fingerdrag 540 2000 540 600 8
+2026-12-22T03:35:32.721Z shot alb9
+2026-12-22T03:35:33.522Z fingerdrag 540 2000 540 900 8
+2026-12-22T03:35:35.437Z shot alb10
+2026-12-22T03:35:36.326Z look alb9 alb10
+2026-12-22T03:35:41.087Z tap 500 1960
+2026-12-22T03:35:43.667Z shot bg1
+2026-12-22T03:35:45.273Z fingerdrag 540 1800 540 600 8
+2026-12-22T03:35:47.075Z shot bg2
+2026-12-22T03:35:48.608Z look bg1 bg2
+2026-12-22T03:35:54.846Z case TC-021
+2026-12-22T03:35:55.082Z fingerdrag 540 600 540 2000 8
+2026-12-22T03:35:55.863Z fingerdrag 540 600 540 2000 8
+2026-12-22T03:35:57.703Z shot bg3
+2026-12-22T03:35:59.230Z look bg3 --h 500
+2026-12-22T03:36:04.706Z tap 883 1258
+2026-12-22T03:36:06.228Z lbl Next
+2026-12-22T03:36:08.921Z id chat_edit_text
+2026-12-22T03:36:09.893Z type Make it look like a fantasy painting
+2026-12-22T03:36:11.340Z hidekb 
+2026-12-22T03:36:11.724Z shot TC-021-composer
+2026-12-22T03:36:12.375Z id edit_text_enter_btn
+2026-12-22T03:36:21.093Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T03:37:36.533Z shot TC-021-r1
+2026-12-22T03:37:37.432Z look TC-021-composer TC-021-r1
+2026-12-22T03:37:37.791Z texts 
+2026-12-22T03:37:46.058Z lbl Make it a moonlit scene
+2026-12-22T03:37:49.109Z shot TC-021-tap
+2026-12-22T03:37:49.962Z texts 
+2026-12-22T03:37:50.345Z hidekb 
+2026-12-22T03:37:50.758Z id edit_text_enter_btn
+2026-12-22T03:37:59.878Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T03:39:02.836Z shot TC-021-r2
+2026-12-22T03:39:03.701Z look TC-021-tap TC-021-r2
+2026-12-22T03:39:04.049Z texts 
+2026-12-22T03:39:20.875Z run-log set TC-021 Pass
+2026-12-22T03:39:21.083Z run-log set TC-018 Fail
+2026-12-22T03:28:53.359Z file screenshots\TC-017-r2.png
+2026-12-22T03:28:53.666Z file screenshots\look\TC-017-c2+TC-017-r2.jpg
+2026-12-22T03:30:02.930Z file screenshots\TC-017-r3.png
+2026-12-22T03:30:09.019Z file screenshots\look\TC-017-r2+TC-017-r3.jpg
+2026-12-22T03:30:27.676Z file screenshots\TC-017-c4.png
+2026-12-22T03:31:50.810Z file screenshots\TC-017-r4.png
+2026-12-22T03:31:51.148Z file screenshots\look\TC-017-c4+TC-017-r4.jpg
+2026-12-22T03:32:12.747Z file screenshots\p7.png
+2026-12-22T03:32:13.071Z file screenshots\look\p7.jpg
+2026-12-22T03:32:24.607Z file screenshots\TC-017-c5.png
+2026-12-22T03:33:24.255Z file screenshots\TC-017-r5.png
+2026-12-22T03:33:24.558Z file screenshots\look\TC-017-c5+TC-017-r5.jpg
+2026-12-22T03:33:45.975Z file screenshots\TC-017-c6.png
+2026-12-22T03:35:00.796Z file screenshots\TC-017-r6.png
+2026-12-22T03:35:01.187Z file screenshots\look\TC-017-c6+TC-017-r6.jpg
+2026-12-22T03:35:25.822Z file screenshots\alb8.png
+2026-12-22T03:35:26.198Z file screenshots\look\alb8.jpg
+2026-12-22T03:35:33.349Z file screenshots\alb9.png
+2026-12-22T03:35:36.057Z file screenshots\alb10.png
+2026-12-22T03:35:36.512Z file screenshots\look\alb9+alb10.jpg
+2026-12-22T03:35:45.060Z file screenshots\bg1.png
+2026-12-22T03:35:48.384Z file screenshots\bg2.png
+2026-12-22T03:35:48.904Z file screenshots\look\bg1+bg2.jpg
+2026-12-22T03:35:58.999Z file screenshots\bg3.png
+2026-12-22T03:35:59.386Z file screenshots\look\bg3.jpg
+2026-12-22T03:36:12.199Z file screenshots\TC-021-composer.png
+2026-12-22T03:37:37.260Z file screenshots\TC-021-r1.png
+2026-12-22T03:37:37.586Z file screenshots\look\TC-021-composer+TC-021-r1.jpg
+2026-12-22T03:37:49.789Z file screenshots\TC-021-tap.png
+2026-12-22T03:39:03.515Z file screenshots\TC-021-r2.png
+2026-12-22T03:39:03.852Z file screenshots\look\TC-021-tap+TC-021-r2.jpg
+2026-12-22T03:39:27.643Z case TC-025
+2026-12-22T03:39:27.795Z id expand_upload_btn
+2026-12-22T03:39:31.017Z shot p8
+2026-12-22T03:39:33.092Z look p8 --h 500
+2026-12-22T03:39:37.459Z tap 190 893
+2026-12-22T03:39:38.954Z lbl Next
+2026-12-22T03:39:41.660Z id chat_edit_text
+2026-12-22T03:39:42.670Z type Make it a watercolor painting
+2026-12-22T03:39:44.143Z hidekb 
+2026-12-22T03:39:44.705Z shot TC-025-c1
+2026-12-22T03:39:45.571Z id edit_text_enter_btn
+2026-12-22T03:39:54.594Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T03:41:23.904Z shot TC-025-r1
+2026-12-22T03:41:24.718Z look TC-025-c1 TC-025-r1
+2026-12-22T03:41:25.030Z texts 
+2026-12-22T03:41:41.557Z do library/phd/ai-edit-agent-feature-rooms/android/recipes/new-chat-picker.steps
+2026-12-22T03:41:41.560Z back 
+2026-12-22T03:41:42.466Z tapif Cancel
+2026-12-22T03:41:42.707Z lbl AI Edit Agent
+2026-12-22T03:41:43.027Z tapif close_btn
+2026-12-22T03:41:43.132Z id expand_upload_btn
+2026-12-22T03:41:43.604Z tapif Allow
+2026-12-22T03:41:45.037Z shot p9
+2026-12-22T03:41:45.773Z look p9 --h 500
+2026-12-22T03:41:51.589Z id expand_upload_btn
+2026-12-22T03:41:54.568Z shot p9
+2026-12-22T03:41:56.614Z look p9 --h 500
+2026-12-22T03:42:03.024Z tap 190 893
+2026-12-22T03:42:04.537Z lbl Next
+2026-12-22T03:42:07.318Z id chat_edit_text
+2026-12-22T03:42:08.299Z type Make it a watercolor painting
+2026-12-22T03:42:09.977Z hidekb 
+2026-12-22T03:42:10.448Z shot TC-025-c2
+2026-12-22T03:42:11.138Z id edit_text_enter_btn
+2026-12-22T03:42:20.066Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T03:43:58.224Z shot TC-025-r2
+2026-12-22T03:43:59.160Z look TC-025-c2 TC-025-r2
+2026-12-22T03:43:59.477Z texts 
+2026-12-22T03:44:08.026Z lbl Soft pastel portrait
+2026-12-22T03:44:10.136Z hidekb 
+2026-12-22T03:44:10.616Z id edit_text_enter_btn
+2026-12-22T03:44:19.387Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T03:45:24.429Z shot TC-025-r3
+2026-12-22T03:45:25.392Z texts 
+2026-12-22T03:45:29.962Z id chat_edit_text
+2026-12-22T03:45:30.975Z type Turn the original photo into an oil painting
+2026-12-22T03:45:32.499Z hidekb 
+2026-12-22T03:45:32.932Z id edit_text_enter_btn
+2026-12-22T03:45:41.705Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T03:46:51.448Z shot TC-025-r4
+2026-12-22T03:46:52.300Z texts 
+2026-12-22T03:47:04.224Z run-log set TC-025 Inconclusive
+2026-12-22T03:39:32.870Z file screenshots\p8.png
+2026-12-22T03:39:33.261Z file screenshots\look\p8.jpg
+2026-12-22T03:39:45.409Z file screenshots\TC-025-c1.png
+2026-12-22T03:41:24.562Z file screenshots\TC-025-r1.png
+2026-12-22T03:41:24.861Z file screenshots\look\TC-025-c1+TC-025-r1.jpg
+2026-12-22T03:41:56.338Z file screenshots\p9.png
+2026-12-22T03:41:56.766Z file screenshots\look\p9.jpg
+2026-12-22T03:42:10.955Z file screenshots\TC-025-c2.png
+2026-12-22T03:43:59.000Z file screenshots\TC-025-r2.png
+2026-12-22T03:43:59.292Z file screenshots\look\TC-025-c2+TC-025-r2.jpg
+2026-12-22T03:45:25.193Z file screenshots\TC-025-r3.png
+2026-12-22T03:46:52.129Z file screenshots\TC-025-r4.png
+2026-12-22T03:47:24.003Z case TC-026
+2026-12-22T03:47:24.185Z do library/phd/ai-edit-agent-feature-rooms/android/recipes/new-chat-picker.steps
+2026-12-22T03:47:24.187Z back 
+2026-12-22T03:47:25.036Z tapif Cancel
+2026-12-22T03:47:25.303Z lbl AI Edit Agent
+2026-12-22T03:47:25.701Z tapif close_btn
+2026-12-22T03:47:25.806Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T03:47:28.020Z id expand_upload_btn
+2026-12-22T03:47:28.680Z waitfor Next|Stock --timeout 10
+2026-12-22T03:47:30.953Z tapif Allow
+2026-12-22T03:47:31.428Z tap 190 563
+2026-12-22T03:47:32.947Z lbl Next
+2026-12-22T03:47:49.213Z id chat_edit_text
+2026-12-22T03:47:50.118Z type Make it a watercolor painting
+2026-12-22T03:47:51.569Z hidekb 
+2026-12-22T03:47:51.975Z shot TC-026-r1-c
+2026-12-22T03:47:52.690Z id edit_text_enter_btn
+2026-12-22T03:48:01.749Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T03:49:04.532Z shot TC-026-r1
+2026-12-22T03:49:05.467Z texts 
+2026-12-22T03:49:11.381Z lbl Minimalist color print
+2026-12-22T03:49:13.503Z hidekb 
+2026-12-22T03:49:13.931Z shot TC-026-r2-c
+2026-12-22T03:49:14.956Z id edit_text_enter_btn
+2026-12-22T03:49:23.959Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T03:50:11.002Z shot TC-026-r2
+2026-12-22T03:50:12.007Z texts 
+2026-12-22T03:50:17.248Z id chat_edit_text
+2026-12-22T03:50:18.254Z type Turn the original photo into a pencil sketch
+2026-12-22T03:50:19.820Z hidekb 
+2026-12-22T03:50:20.275Z shot TC-026-r3-c
+2026-12-22T03:50:21.360Z id edit_text_enter_btn
+2026-12-22T03:50:30.434Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T03:52:14.057Z shot TC-026-r3
+2026-12-22T03:52:15.101Z texts 
+2026-12-22T03:52:21.097Z texts 
+2026-12-22T03:52:21.618Z run-log set TC-026 Inconclusive
+2026-12-22T03:47:52.509Z file screenshots\TC-026-r1-c.png
+2026-12-22T03:49:05.219Z file screenshots\TC-026-r1.png
+2026-12-22T03:49:14.786Z file screenshots\TC-026-r2-c.png
+2026-12-22T03:50:11.838Z file screenshots\TC-026-r2.png
+2026-12-22T03:50:21.203Z file screenshots\TC-026-r3-c.png
+2026-12-22T03:52:14.917Z file screenshots\TC-026-r3.png
+2026-12-22T03:52:26.402Z case TC-027
+2026-12-22T03:52:26.564Z do library/phd/ai-edit-agent-feature-rooms/android/recipes/new-chat-picker.steps
+2026-12-22T03:52:26.566Z back 
+2026-12-22T03:52:27.492Z tapif Cancel
+2026-12-22T03:52:27.740Z lbl AI Edit Agent
+2026-12-22T03:52:28.049Z tapif close_btn
+2026-12-22T03:52:28.204Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T03:52:30.434Z id expand_upload_btn
+2026-12-22T03:52:31.098Z waitfor Next|Stock --timeout 10
+2026-12-22T03:52:33.380Z tapif Allow
+2026-12-22T03:52:33.838Z shot p10
+2026-12-22T03:52:35.820Z look p10 --h 400
+2026-12-22T03:52:39.250Z tap 540 563
+2026-12-22T03:52:40.798Z lbl Next
+2026-12-22T03:52:43.780Z id chat_edit_text
+2026-12-22T03:52:44.787Z type Make it a watercolor painting
+2026-12-22T03:52:46.198Z hidekb 
+2026-12-22T03:52:46.679Z shot TC-027-r1-c
+2026-12-22T03:52:47.468Z id edit_text_enter_btn
+2026-12-22T03:52:56.391Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T03:53:48.325Z shot TC-027-r1
+2026-12-22T03:53:49.350Z texts 
+2026-12-22T03:53:49.899Z look TC-027-r1-c --crop 1500-2200
+2026-12-22T03:53:53.494Z lbl 簡化診間背景
+2026-12-22T03:53:55.625Z hidekb 
+2026-12-22T03:53:56.053Z shot TC-027-r2-c
+2026-12-22T03:53:56.913Z id edit_text_enter_btn
+2026-12-22T03:54:05.784Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T03:55:02.202Z shot TC-027-r2
+2026-12-22T03:55:03.056Z texts 
+2026-12-22T03:55:07.427Z id chat_edit_text
+2026-12-22T03:55:08.412Z type Turn the original photo into an oil painting
+2026-12-22T03:55:09.906Z hidekb 
+2026-12-22T03:55:10.329Z shot TC-027-r3-c
+2026-12-22T03:55:11.292Z id edit_text_enter_btn
+2026-12-22T03:55:20.379Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T03:56:07.391Z shot TC-027-r3
+2026-12-22T03:56:08.346Z texts 
+2026-12-22T03:56:13.840Z run-log set TC-027 Inconclusive
+2026-12-22T03:52:35.615Z file screenshots\p10.png
+2026-12-22T03:52:35.975Z file screenshots\look\p10.jpg
+2026-12-22T03:52:47.276Z file screenshots\TC-027-r1-c.png
+2026-12-22T03:53:49.187Z file screenshots\TC-027-r1.png
+2026-12-22T03:53:49.989Z file screenshots\look\TC-027-r1-c_1500-2200.jpg
+2026-12-22T03:53:56.751Z file screenshots\TC-027-r2-c.png
+2026-12-22T03:55:02.893Z file screenshots\TC-027-r2.png
+2026-12-22T03:55:11.126Z file screenshots\TC-027-r3-c.png
+2026-12-22T03:56:08.161Z file screenshots\TC-027-r3.png
+2026-12-22T03:56:19.614Z case TC-028
+2026-12-22T03:56:19.787Z do library/phd/ai-edit-agent-feature-rooms/android/recipes/new-chat-picker.steps
+2026-12-22T03:56:19.789Z back 
+2026-12-22T03:56:20.653Z tapif Cancel
+2026-12-22T03:56:20.890Z lbl AI Edit Agent
+2026-12-22T03:56:21.275Z tapif close_btn
+2026-12-22T03:56:21.365Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T03:56:23.576Z id expand_upload_btn
+2026-12-22T03:56:24.841Z waitfor Next|Stock --timeout 10
+2026-12-22T03:56:24.929Z tapif Allow
+2026-12-22T03:56:25.218Z tap 883 563
+2026-12-22T03:56:26.622Z lbl Next
+2026-12-22T03:56:29.416Z id chat_edit_text
+2026-12-22T03:56:30.342Z type Make it a watercolor painting
+2026-12-22T03:56:31.816Z hidekb 
+2026-12-22T03:56:32.248Z shot TC-028-r1-c
+2026-12-22T03:56:32.984Z id edit_text_enter_btn
+2026-12-22T03:56:41.954Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T03:57:31.757Z shot TC-028-r1
+2026-12-22T03:57:32.555Z texts 
+2026-12-22T03:57:33.138Z look TC-028-r1-c --crop 1500-2200
+2026-12-22T03:57:37.758Z lbl Focus on the players
+2026-12-22T03:57:40.781Z shot TC-028-focus
+2026-12-22T03:57:41.690Z texts 
+2026-12-22T03:57:42.241Z hidekb 
+2026-12-22T03:57:42.674Z shot TC-028-r2-c
+2026-12-22T03:57:43.597Z id edit_text_enter_btn
+2026-12-22T03:57:52.614Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T03:56:32.802Z file screenshots\TC-028-r1-c.png
+2026-12-22T03:57:32.380Z file screenshots\TC-028-r1.png
+2026-12-22T03:57:33.232Z file screenshots\look\TC-028-r1-c_1500-2200.jpg
+2026-12-22T03:57:41.532Z file screenshots\TC-028-focus.png
+2026-12-22T03:57:43.438Z file screenshots\TC-028-r2-c.png
+2026-12-22T03:58:50.787Z shot TC-028-r2
+2026-12-22T03:58:51.682Z texts 
+2026-12-22T03:58:56.255Z id chat_edit_text
+2026-12-22T03:58:57.251Z type Turn the original photo into a night scene oil painting
+2026-12-22T03:58:58.882Z hidekb 
+2026-12-22T03:58:59.333Z shot TC-028-r3-c
+2026-12-22T03:59:00.221Z id edit_text_enter_btn
+2026-12-22T03:59:09.318Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T03:59:58.535Z shot TC-028-r3
+2026-12-22T03:59:59.388Z texts 
+2026-12-22T04:00:05.181Z run-log set TC-028 Inconclusive
+2026-12-22T03:58:51.529Z file screenshots\TC-028-r2.png
+2026-12-22T03:59:00.052Z file screenshots\TC-028-r3-c.png
+2026-12-22T03:59:59.234Z file screenshots\TC-028-r3.png
+2026-12-22T04:00:09.656Z case TC-029
+2026-12-22T04:00:09.829Z do library/phd/ai-edit-agent-feature-rooms/android/recipes/new-chat-picker.steps
+2026-12-22T04:00:09.831Z back 
+2026-12-22T04:00:10.748Z tapif Cancel
+2026-12-22T04:00:11.033Z lbl AI Edit Agent
+2026-12-22T04:00:11.470Z tapif close_btn
+2026-12-22T04:00:11.593Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T04:00:13.797Z id expand_upload_btn
+2026-12-22T04:00:14.496Z waitfor Next|Stock --timeout 10
+2026-12-22T04:00:16.734Z tapif Allow
+2026-12-22T04:00:17.224Z tap 883 893
+2026-12-22T04:00:18.695Z lbl Next
+2026-12-22T04:00:21.502Z id chat_edit_text
+2026-12-22T04:00:22.434Z type Make it a watercolor painting
+2026-12-22T04:00:23.851Z hidekb 
+2026-12-22T04:00:24.297Z shot TC-029-r1-c
+2026-12-22T04:00:25.106Z id edit_text_enter_btn
+2026-12-22T04:00:34.032Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T04:01:37.006Z shot TC-029-r1
+2026-12-22T04:01:37.829Z texts 
+2026-12-22T04:01:38.366Z look TC-029-r1-c --crop 1500-2200
+2026-12-22T04:01:41.430Z lbl Golden-hour glow
+2026-12-22T04:01:43.631Z hidekb 
+2026-12-22T04:01:44.036Z shot TC-029-r2-c
+2026-12-22T04:01:44.974Z id edit_text_enter_btn
+2026-12-22T04:01:53.939Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T04:02:43.190Z shot TC-029-r2
+2026-12-22T04:02:44.041Z texts 
+2026-12-22T04:02:44.753Z id chat_edit_text
+2026-12-22T04:02:45.767Z type Turn the original photo into a comic book illustration
+2026-12-22T04:02:47.306Z hidekb 
+2026-12-22T04:02:47.798Z shot TC-029-r3-c
+2026-12-22T04:02:48.684Z id edit_text_enter_btn
+2026-12-22T04:02:57.819Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T04:07:40.478Z shot TC-029-r3
+2026-12-22T04:07:41.355Z texts 
+2026-12-22T04:00:24.951Z file screenshots\TC-029-r1-c.png
+2026-12-22T04:01:37.684Z file screenshots\TC-029-r1.png
+2026-12-22T04:01:38.447Z file screenshots\look\TC-029-r1-c_1500-2200.jpg
+2026-12-22T04:01:44.810Z file screenshots\TC-029-r2-c.png
+2026-12-22T04:02:43.884Z file screenshots\TC-029-r2.png
+2026-12-22T04:02:48.528Z file screenshots\TC-029-r3-c.png
+2026-12-22T04:07:40.317Z file screenshots\waitfor-timeout-20261222-120739.png
+2026-12-22T04:07:41.189Z file screenshots\TC-029-r3.png
+2026-12-22T04:08:29.663Z look chats-used-up
+2026-12-22T04:08:47.431Z lbl OK
+2026-12-22T04:08:49.168Z texts 
+2026-12-22T04:08:55.556Z run-log set TC-029 Inconclusive
+2026-12-22T04:08:29.500Z file screenshots\chats-used-up.png
+2026-12-22T04:08:29.761Z file screenshots\look\chats-used-up.jpg
+2026-12-22T04:09:01.395Z case TC-046
+2026-12-22T04:09:01.579Z launch 
+2026-12-22T04:09:06.844Z tapif Not now
+2026-12-22T04:09:07.326Z tapif Cancel
+2026-12-22T04:09:07.841Z lbl AI Edit Agent
+2026-12-22T04:09:11.392Z tapif close_btn
+2026-12-22T04:09:12.083Z els 
+2026-12-22T04:09:12.391Z els 
+2026-12-22T04:09:15.738Z tap 1012 162
+2026-12-22T04:09:18.339Z texts 
+2026-12-22T04:09:23.026Z shot TC-046-chats
+2026-12-22T04:09:23.722Z look TC-046-chats
+2026-12-22T04:09:28.856Z tap 470 1739
+2026-12-22T04:09:32.632Z texts 
+2026-12-22T04:09:36.816Z scrollto Soften under-eye shadows
+2026-12-22T04:09:41.716Z shot TC-046-reopened
+2026-12-22T04:09:42.624Z look TC-046-reopened
+2026-12-22T04:09:47.247Z lbl Try a pastel palette
+2026-12-22T04:09:52.356Z shot TC-046-room
+2026-12-22T04:09:54.312Z look TC-046-room
+2026-12-22T04:09:54.629Z texts 
+2026-12-22T04:10:04.870Z run-log set TC-046 Pass
+2026-12-22T04:10:18.050Z case TC-045
+2026-12-22T04:10:18.202Z lbl HDR 07
+2026-12-22T04:10:24.984Z shot TC-045-change
+2026-12-22T04:10:26.485Z look TC-045-change
+2026-12-22T04:10:31.053Z home 
+2026-12-22T04:11:03.606Z shot TC-045-recents
+2026-12-22T04:11:04.899Z look TC-045-recents
+2026-12-22T04:11:08.826Z tap 540 900
+2026-12-22T04:11:12.278Z shot TC-045-back
+2026-12-22T04:11:13.542Z look TC-045-back
+2026-12-22T04:11:16.835Z els 
+2026-12-22T04:11:19.519Z els 
+2026-12-22T04:11:23.425Z id applyBtn
+2026-12-22T04:11:27.209Z shot TC-045-editroom
+2026-12-22T04:11:28.413Z lbl AI Edit Agent
+2026-12-22T04:11:32.101Z shot TC-045-chat
+2026-12-22T04:11:32.769Z look TC-045-editroom TC-045-chat
+2026-12-22T04:11:33.157Z texts 
+2026-12-22T04:11:40.126Z id cancel_btn
+2026-12-22T04:11:41.311Z run-log set TC-045 Pass
+2026-12-22T04:09:23.572Z file screenshots\TC-046-chats.png
+2026-12-22T04:09:23.829Z file screenshots\look\TC-046-chats.jpg
+2026-12-22T04:09:42.417Z file screenshots\TC-046-reopened.png
+2026-12-22T04:09:42.724Z file screenshots\look\TC-046-reopened.jpg
+2026-12-22T04:09:54.138Z file screenshots\TC-046-room.png
+2026-12-22T04:09:54.460Z file screenshots\look\TC-046-room.jpg
+2026-12-22T04:10:26.310Z file screenshots\TC-045-change.png
+2026-12-22T04:10:26.626Z file screenshots\look\TC-045-change.jpg
+2026-12-22T04:11:04.703Z file screenshots\TC-045-recents.png
+2026-12-22T04:11:05.035Z file screenshots\look\TC-045-recents.jpg
+2026-12-22T04:11:13.291Z file screenshots\TC-045-back.png
+2026-12-22T04:11:13.702Z file screenshots\look\TC-045-back.jpg
+2026-12-22T04:11:28.213Z file screenshots\TC-045-editroom.png
+2026-12-22T04:11:32.561Z file screenshots\TC-045-chat.png
+2026-12-22T04:11:32.954Z file screenshots\look\TC-045-editroom+TC-045-chat.jpg
+2026-12-22T04:11:47.521Z case TC-020
+2026-12-22T04:11:47.705Z scrollto Soften under-eye shadows
+2026-12-22T04:11:51.370Z lbl Soften under-eye shadows
+2026-12-22T04:11:56.022Z shot TC-020-beautify
+2026-12-22T04:11:57.329Z look TC-020-beautify
+2026-12-22T04:12:05.020Z run-log set TC-020 Pass
+2026-12-22T04:12:05.198Z id closeBtn
+2026-12-22T04:12:07.808Z back 
+2026-12-22T04:12:10.861Z tapif Cancel
+2026-12-22T04:12:11.644Z shot b-now
+2026-12-22T04:12:12.265Z look b-now --h 500
+2026-12-22T04:12:18.282Z case TC-047
+2026-12-22T04:12:18.430Z back 
+2026-12-22T04:12:21.537Z tapif Cancel
+2026-12-22T04:12:22.129Z lbl Edit
+2026-12-22T04:12:25.778Z shot TC-047-pick
+2026-12-22T04:12:27.060Z look TC-047-pick --h 500
+2026-12-22T04:12:31.409Z tap 188 1043
+2026-12-22T04:12:36.954Z shot TC-047-editroom
+2026-12-22T04:12:38.157Z lbl AI Edit Agent
+2026-12-22T04:12:42.805Z tapif close_btn
+2026-12-22T04:12:43.511Z shot TC-047-chat
+2026-12-22T04:12:44.046Z look TC-047-editroom TC-047-chat
+2026-12-22T04:12:48.130Z id chat_edit_text
+2026-12-22T04:12:49.166Z type Make it a watercolor painting
+2026-12-22T04:12:50.576Z hidekb 
+2026-12-22T04:12:51.484Z id edit_text_enter_btn
+2026-12-22T04:12:52.035Z waitfor Used Up|Thinking|Result 1 --timeout 30
+2026-12-22T04:12:52.285Z shot TC-047-limit
+2026-12-22T04:12:52.935Z texts 
+2026-12-22T04:12:57.597Z lbl OK
+2026-12-22T04:12:58.236Z run-log set TC-047 Blocked
+2026-12-22T04:13:09.665Z run-log set TC-017 Inconclusive
+2026-12-22T04:13:09.865Z run-log set TC-030 Blocked
+2026-12-22T04:13:10.059Z run-log set TC-031 Blocked
+2026-12-22T04:13:10.250Z run-log set TC-032 Blocked
+2026-12-22T04:13:10.446Z run-log set TC-033 Blocked
+2026-12-22T04:13:10.625Z run-log set TC-034 Blocked
+2026-12-22T04:13:10.877Z run-log set TC-035 Blocked
+2026-12-22T04:13:11.102Z run-log set TC-036 Blocked
+2026-12-22T04:13:11.326Z run-log set TC-037 Blocked
+2026-12-22T04:13:11.533Z run-log set TC-038 Blocked
+2026-12-22T04:13:11.723Z run-log set TC-044 Blocked
+2026-12-22T04:13:15.784Z case TC-019
+2026-12-22T04:13:15.945Z back 
+2026-12-22T04:13:19.050Z tapif Cancel
+2026-12-22T04:13:19.618Z back 
+2026-12-22T04:13:22.753Z tapif Cancel
+2026-12-22T04:13:23.312Z lbl Mine
+2026-12-22T04:13:25.922Z lbl Buy Now
+2026-12-22T04:13:29.522Z lbl Detail
+2026-12-22T04:13:33.122Z ledger TC-019
+2026-12-22T04:13:36.468Z shot b-where
+2026-12-22T04:13:37.936Z look b-where --h 500
+2026-12-22T04:13:41.628Z back 
+2026-12-22T04:13:44.659Z tapif Cancel
+2026-12-22T04:13:45.284Z lbl Mine
+2026-12-22T04:13:48.115Z lbl Buy Now
+2026-12-22T04:13:51.798Z lbl Detail
+2026-12-22T04:13:55.934Z shot TC-019-ledger
+2026-12-22T04:13:56.463Z texts 
+2026-12-22T04:14:00.409Z look TC-019-ledger
+2026-12-22T04:11:57.129Z file screenshots\TC-020-beautify.png
+2026-12-22T04:11:57.462Z file screenshots\look\TC-020-beautify.jpg
+2026-12-22T04:12:12.099Z file screenshots\b-now.png
+2026-12-22T04:12:12.365Z file screenshots\look\b-now.jpg
+2026-12-22T04:12:26.863Z file screenshots\TC-047-pick.png
+2026-12-22T04:12:27.193Z file screenshots\look\TC-047-pick.jpg
+2026-12-22T04:12:37.943Z file screenshots\TC-047-editroom.png
+2026-12-22T04:12:43.867Z file screenshots\TC-047-chat.png
+2026-12-22T04:12:44.206Z file screenshots\look\TC-047-editroom+TC-047-chat.jpg
+2026-12-22T04:12:52.770Z file screenshots\TC-047-limit.png
+2026-12-22T04:13:37.758Z file screenshots\b-where.png
+2026-12-22T04:13:38.088Z file screenshots\look\b-where.jpg
+2026-12-22T04:13:56.278Z file screenshots\TC-019-ledger.png
+2026-12-22T04:14:00.501Z file screenshots\look\TC-019-ledger.jpg
+2026-12-22T04:14:10.091Z run-log set TC-019 Fail
+2026-12-22T04:14:17.337Z run-log set TC-019 Fail
+2026-12-22T04:14:20.696Z scrollto ⁦-20⁩
+2026-12-22T04:14:29.164Z texts 
+2026-12-22T04:14:33.085Z shot TC-022-ledger
+2026-12-22T04:14:33.616Z texts 
+2026-12-22T04:14:34.785Z back 
+2026-12-22T04:14:37.217Z back 
+2026-12-22T04:14:39.310Z lbl Home
+2026-12-22T04:14:43.402Z look TC-022-ledger
+2026-12-22T04:14:49.247Z lbl Mine
+2026-12-22T04:14:52.108Z lbl Buy Now
+2026-12-22T04:14:55.952Z lbl Detail
+2026-12-22T04:15:00.482Z scrollto Generation failed, credits returned
+2026-12-22T04:15:11.107Z fingerdrag 540 1700 540 1000 6
+2026-12-22T04:15:12.852Z shot TC-019-refund
+2026-12-22T04:15:13.390Z look TC-019-refund
+2026-12-22T04:15:23.294Z run-log set TC-019 Fail
+2026-12-22T04:15:23.557Z back 
+2026-12-22T04:15:26.130Z back 
+2026-12-22T04:15:28.207Z lbl Home
+2026-12-22T04:15:32.715Z pull-logs R1-b
+2026-12-22T04:14:33.432Z file screenshots\TC-022-ledger.png
+2026-12-22T04:14:43.562Z file screenshots\look\TC-022-ledger.jpg
+2026-12-22T04:15:13.225Z file screenshots\TC-019-refund.png
+2026-12-22T04:15:13.504Z file screenshots\look\TC-019-refund.jpg
+2026-12-22T04:15:38.715Z file logs\R1-b-20261222-121532
+2026-12-22T05:23:41.222Z run-log set TC-017 Not run
+2026-12-22T05:23:41.452Z run-log set TC-025 Not run
+2026-12-22T05:23:41.682Z run-log set TC-026 Not run
+2026-12-22T05:23:41.889Z run-log set TC-027 Not run
+2026-12-22T05:23:42.107Z run-log set TC-028 Not run
+2026-12-22T05:23:42.308Z run-log set TC-029 Not run
+2026-12-22T05:23:42.507Z run-log set TC-030 Not run
+2026-12-22T05:23:42.699Z run-log set TC-031 Not run
+2026-12-22T05:23:42.880Z run-log set TC-032 Not run
+2026-12-22T05:23:43.077Z run-log set TC-033 Not run
+2026-12-22T05:23:43.276Z run-log set TC-034 Not run
+2026-12-22T05:23:43.465Z run-log set TC-035 Not run
+2026-12-22T05:23:43.668Z run-log set TC-036 Not run
+2026-12-22T05:23:43.855Z run-log set TC-037 Not run
+2026-12-22T05:23:44.044Z run-log set TC-038 Not run
+2026-12-22T05:23:44.227Z run-log set TC-044 Not run
+2026-12-22T05:23:44.409Z run-log set TC-047 Not run
+2026-12-22T05:24:29.563Z restart RFCW2198L7B
+2026-12-22T05:24:37.700Z logcat start
+2026-12-22T05:24:39.376Z build 
+2026-12-22T05:24:39.707Z shot r1b2-start
+2026-12-22T05:24:46.627Z help 
+2026-12-22T05:24:51.584Z look r1b2-start
+2026-12-22T05:25:00.296Z case TC-017
+2026-12-22T05:25:00.474Z id topToolBarSettingBtn
+2026-12-22T05:25:03.041Z lbl About
+2026-12-22T05:25:05.740Z els 
+2026-12-22T05:25:08.881Z id btnSetting
+2026-12-22T05:25:11.580Z scrollto About
+2026-12-22T05:25:12.069Z lbl About
+2026-12-22T05:25:14.801Z els 
+2026-12-22T05:25:17.692Z burst 61 289 8
+2026-12-22T05:25:21.141Z els 
+2026-12-22T05:25:24.430Z scrollto UUID 540 850 1480
+2026-12-22T05:26:11.708Z els 
+2026-12-22T05:26:14.773Z fingerdrag 540 1400 540 900
+2026-12-22T05:26:16.778Z texts 
+2026-12-22T05:26:19.597Z els 
+2026-12-22T05:26:19.959Z shot uuid-dialog-before
+2026-12-22T05:26:27.483Z id debug_switch_reset_uuid_btn
+2026-12-22T05:26:30.078Z texts 
+2026-12-22T05:26:30.368Z shot uuid-reset-tapped
+2026-12-22T05:26:38.222Z id confirmButton
+2026-12-22T05:26:44.060Z launch 
+2026-12-22T05:26:50.990Z tapif close_btn
+2026-12-22T05:26:51.760Z lbl Mine
+2026-12-22T05:26:55.664Z texts 
+2026-12-22T05:26:56.158Z shot uuid-reset-mine
+2026-12-22T05:27:00.937Z lbl Buy Now
+2026-12-22T05:27:05.729Z texts 
+2026-12-22T05:27:06.750Z shot buy-credit-page
+2026-12-22T05:27:09.603Z look buy-credit-page
+2026-12-22T05:27:15.933Z tap 228 1425
+2026-12-22T05:27:17.997Z texts 
+2026-12-22T05:27:21.098Z texts 
+2026-12-22T05:27:25.497Z lbl Get 500 Credits for NT$1170
+2026-12-22T05:27:33.190Z shot play-sheet
+2026-12-22T05:27:33.767Z look play-sheet
+2026-12-22T05:27:52.980Z shot play-after
+2026-12-22T05:27:53.578Z look play-after
+2026-12-22T05:24:40.690Z file screenshots\r1b2-start.png
+2026-12-22T05:24:52.199Z file screenshots\look\r1b2-start.jpg
+2026-12-22T05:26:20.409Z file screenshots\uuid-dialog-before.png
+2026-12-22T05:26:30.704Z file screenshots\uuid-reset-tapped.png
+2026-12-22T05:26:56.883Z file screenshots\uuid-reset-mine.png
+2026-12-22T05:27:07.233Z file screenshots\buy-credit-page.png
+2026-12-22T05:27:09.704Z file screenshots\look\buy-credit-page.jpg
+2026-12-22T05:27:33.614Z file screenshots\play-sheet.png
+2026-12-22T05:27:33.867Z file screenshots\look\play-sheet.jpg
+2026-12-22T05:27:53.425Z file screenshots\play-after.png
+2026-12-22T05:27:53.672Z file screenshots\look\play-after.jpg
+2026-12-22T05:28:09.876Z shot credits-after-buy
+2026-12-22T05:28:10.849Z texts 
+2026-12-22T05:28:13.724Z look credits-after-buy
+2026-12-22T05:28:46.009Z case TC-017
+2026-12-22T05:28:46.185Z do lbl Home ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell AI Edit Agent
+2026-12-22T05:28:46.187Z lbl Home
+2026-12-22T05:28:46.955Z lbl AI Edit Agent
+2026-12-22T05:28:47.535Z tapif close_btn
+2026-12-22T05:28:47.728Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T05:28:49.941Z id expand_upload_btn
+2026-12-22T05:28:50.658Z waitfor Next|Stock --timeout 10
+2026-12-22T05:28:53.038Z tapif Allow
+2026-12-22T05:28:53.483Z shot picker1
+2026-12-22T05:28:54.805Z texts 
+2026-12-22T05:28:57.581Z look picker1
+2026-12-22T05:28:57.894Z els 
+2026-12-22T05:29:03.642Z tap 195 913
+2026-12-22T05:29:06.274Z texts 
+2026-12-22T05:29:06.758Z shot TC-017-p1
+2026-12-22T05:29:07.883Z look TC-017-p1
+2026-12-22T05:29:10.437Z lbl Next
+2026-12-22T05:29:14.248Z texts 
+2026-12-22T05:29:18.145Z id chat_edit_text
+2026-12-22T05:29:19.098Z type Make it a watercolor painting
+2026-12-22T05:29:20.486Z hidekb 
+2026-12-22T05:29:21.554Z shot TC-017-r1-c
+2026-12-22T05:29:22.106Z id edit_text_enter_btn
+2026-12-22T05:29:31.167Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T05:34:12.630Z shot TC-017-r1
+2026-12-22T05:34:13.356Z texts 
+2026-12-22T05:34:48.556Z case TC-017
+2026-12-22T05:34:48.717Z shot TC-017-limit
+2026-12-22T05:34:49.461Z lbl OK
+2026-12-22T05:34:50.142Z do back ;; ?tapif Cancel ;; id btnSetting ;; scrollto About ;; lbl About ;; burst 6
+2026-12-22T05:34:50.144Z back 
+2026-12-22T05:34:50.949Z tapif Cancel
+2026-12-22T05:34:51.303Z id btnSetting
+2026-12-22T05:34:51.590Z scrollto About
+2026-12-22T05:34:51.755Z lbl About
+2026-12-22T05:34:52.180Z burst 61 289 8
+2026-12-22T05:34:53.355Z fingerdrag 540 1400 540 900
+2026-12-22T05:34:54.235Z els 
+2026-12-22T05:34:57.132Z shot dbg2
+2026-12-22T05:34:57.701Z texts 
+2026-12-22T05:35:01.866Z lbl About
+2026-12-22T05:35:04.598Z waitfor Version --timeout 8
+2026-12-22T05:35:04.937Z burst 61 289 8
+2026-12-22T05:35:08.407Z fingerdrag 540 1400 540 900
+2026-12-22T05:35:09.362Z els 
+2026-12-22T05:35:14.847Z id debug_switch_reset_member_token_btn
+2026-12-22T05:35:17.485Z id confirmButton
+2026-12-22T05:35:27.598Z logcat status
+2026-12-22T05:35:28.914Z launch 
+2026-12-22T05:35:34.943Z tapif close_btn
+2026-12-22T05:35:35.518Z do lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell AI Edit Agent your requir
+2026-12-22T05:35:35.520Z lbl AI Edit Agent
+2026-12-22T05:35:35.959Z tapif close_btn
+2026-12-22T05:35:36.132Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T05:35:38.576Z texts 
+2026-12-22T05:35:47.928Z do id expand_upload_btn ;; waitfor "Next|Stock" --timeout 10 ;; tap 195 913 ;; lbl 
+2026-12-22T05:35:47.929Z id expand_upload_btn
+2026-12-22T05:35:48.746Z waitfor Next|Stock --timeout 10
+2026-12-22T05:35:51.075Z tap 195 913
+2026-12-22T05:35:51.355Z lbl Next
+2026-12-22T05:35:54.239Z id chat_edit_text
+2026-12-22T05:35:55.249Z type Make it a watercolor painting
+2026-12-22T05:35:56.659Z hidekb 
+2026-12-22T05:35:57.072Z shot TC-017-r1-c
+2026-12-22T05:35:57.722Z id edit_text_enter_btn
+2026-12-22T05:36:06.483Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T05:36:55.596Z pull-logs R1-b
+2026-12-22T05:37:17.317Z launch 
+2026-12-22T05:37:26.018Z shot clr1
+2026-12-22T05:37:27.446Z texts 
+2026-12-22T05:37:32.652Z lbl Get Started
+2026-12-22T05:37:37.151Z texts 
+2026-12-22T05:37:37.422Z tapif Allow
+2026-12-22T05:37:37.809Z tapif Continue
+2026-12-22T05:37:38.172Z tapif Next
+2026-12-22T05:37:38.530Z tapif Skip
+2026-12-22T05:37:40.967Z texts 
+2026-12-22T05:37:41.251Z tapif Allow
+2026-12-22T05:37:41.634Z tapif Continue
+2026-12-22T05:37:42.010Z tapif Next
+2026-12-22T05:37:42.357Z tapif Skip
+2026-12-22T05:37:44.761Z texts 
+2026-12-22T05:37:45.057Z tapif Allow
+2026-12-22T05:37:45.440Z tapif Continue
+2026-12-22T05:37:45.780Z tapif Next
+2026-12-22T05:37:46.147Z tapif Skip
+2026-12-22T05:37:48.542Z texts 
+2026-12-22T05:37:48.811Z tapif Allow
+2026-12-22T05:37:49.176Z tapif Continue
+2026-12-22T05:37:49.528Z tapif Next
+2026-12-22T05:37:49.862Z tapif Skip
+2026-12-22T05:37:52.249Z texts 
+2026-12-22T05:37:52.493Z tapif Allow
+2026-12-22T05:37:52.843Z tapif Continue
+2026-12-22T05:37:53.216Z tapif Next
+2026-12-22T05:37:53.590Z tapif Skip
+2026-12-22T05:37:56.000Z texts 
+2026-12-22T05:37:56.277Z tapif Allow
+2026-12-22T05:37:56.631Z tapif Continue
+2026-12-22T05:37:56.985Z tapif Next
+2026-12-22T05:37:57.300Z tapif Skip
+2026-12-22T05:28:10.659Z file screenshots\credits-after-buy.png
+2026-12-22T05:28:13.842Z file screenshots\look\credits-after-buy.jpg
+2026-12-22T05:28:54.607Z file screenshots\picker1.png
+2026-12-22T05:28:57.723Z file screenshots\look\picker1.jpg
+2026-12-22T05:29:07.696Z file screenshots\TC-017-p1.png
+2026-12-22T05:29:08.019Z file screenshots\look\TC-017-p1.jpg
+2026-12-22T05:34:12.453Z file screenshots\waitfor-timeout-20261222-133411.png
+2026-12-22T05:34:49.293Z file screenshots\TC-017-limit.png
+2026-12-22T05:34:57.537Z file screenshots\dbg2.png
+2026-12-22T05:35:57.556Z file screenshots\TC-017-r1-c.png
+2026-12-22T05:37:00.932Z file logs\R1-b-20261222-133655
+2026-12-22T05:37:27.257Z file screenshots\clr1.png
+2026-12-22T05:38:02.303Z els 
+2026-12-22T05:38:05.964Z tapif btn_close
+2026-12-22T05:38:07.205Z id close_btn
+2026-12-22T05:38:09.285Z tapif Later
+2026-12-22T05:38:13.287Z texts 
+2026-12-22T05:38:14.494Z tapif btn_close
+2026-12-22T05:38:16.339Z id close_btn
+2026-12-22T05:38:16.800Z tapif Later
+2026-12-22T05:38:19.275Z texts 
+2026-12-22T05:38:19.648Z tapif btn_close
+2026-12-22T05:38:20.138Z id close_btn
+2026-12-22T05:38:20.643Z tapif Later
+2026-12-22T05:38:23.197Z texts 
+2026-12-22T05:38:23.562Z tapif btn_close
+2026-12-22T05:38:24.105Z id close_btn
+2026-12-22T05:38:24.814Z tapif Later
+2026-12-22T05:38:27.401Z texts 
+2026-12-22T05:38:27.764Z tapif btn_close
+2026-12-22T05:38:28.199Z id close_btn
+2026-12-22T05:38:28.767Z tapif Later
+2026-12-22T05:38:31.450Z texts 
+2026-12-22T05:38:36.387Z shot clr-launcher
+2026-12-22T05:38:37.358Z id btnSetting
+2026-12-22T05:38:39.952Z lbl About
+2026-12-22T05:38:40.537Z waitfor Version --timeout 8
+2026-12-22T05:38:40.787Z burst 61 289 8
+2026-12-22T05:38:44.226Z els 
+2026-12-22T05:38:48.334Z tap 918 882
+2026-12-22T05:38:48.695Z tap 918 1000
+2026-12-22T05:38:49.140Z tap 918 1118
+2026-12-22T05:38:50.607Z fingerdrag 540 1400 540 900
+2026-12-22T05:38:51.457Z els 
+2026-12-22T05:38:55.666Z id debug_switch_reset_toggle
+2026-12-22T05:38:57.175Z els 
+2026-12-22T05:38:57.463Z fingerdrag 540 900 540 1450
+2026-12-22T05:38:58.399Z els 
+2026-12-22T05:38:58.655Z shot dbg-after-clear
+2026-12-22T05:39:04.196Z id confirmButton
+2026-12-22T05:39:06.788Z launch 
+2026-12-22T05:39:15.779Z id btn_close
+2026-12-22T05:39:16.770Z id close_btn
+2026-12-22T05:39:17.773Z tapif Later
+2026-12-22T05:39:19.865Z id btn_close
+2026-12-22T05:39:20.970Z id close_btn
+2026-12-22T05:39:21.807Z tapif Later
+2026-12-22T05:39:23.762Z id btn_close
+2026-12-22T05:39:24.624Z id close_btn
+2026-12-22T05:39:25.482Z tapif Later
+2026-12-22T05:39:27.555Z lbl Mine
+2026-12-22T05:39:31.968Z tapif Later
+2026-12-22T05:39:32.362Z texts 
+2026-12-22T05:39:32.746Z shot clr-mine
+2026-12-22T05:39:38.878Z lbl Buy Now
+2026-12-22T05:39:43.377Z tap 228 1425
+2026-12-22T05:39:45.237Z lbl Get 500 Credits for NT$1170
+2026-12-22T05:39:53.325Z shot play-sheet2
+2026-12-22T05:39:54.056Z look play-sheet2
+2026-12-22T05:40:15.707Z shot play-after2
+2026-12-22T05:40:16.289Z texts 
+2026-12-22T05:40:24.771Z texts 
+2026-12-22T05:40:29.460Z shot credits-after-buy2
+2026-12-22T05:40:30.374Z case TC-017
+2026-12-22T05:40:30.544Z do lbl Home ;; lbl AI Edit Agent ;; ?tapif close_btn ;; ?tapif Allow ;; waitfor "Te
+2026-12-22T05:40:30.545Z lbl Home
+2026-12-22T05:40:31.154Z lbl AI Edit Agent
+2026-12-22T05:40:31.717Z tapif close_btn
+2026-12-22T05:40:31.867Z tapif Allow
+2026-12-22T05:40:31.941Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T05:40:49.367Z shot picker2
+2026-12-22T05:40:49.991Z look picker2
+2026-12-22T05:40:56.201Z els 
+2026-12-22T05:40:56.474Z tap 908 642
+2026-12-22T05:40:57.905Z do id expand_upload_btn ;; ?tapif Allow ;; waitfor "Next|Stock" --timeout 10
+2026-12-22T05:40:57.907Z id expand_upload_btn
+2026-12-22T05:40:58.364Z tapif Allow
+2026-12-22T05:40:58.577Z waitfor Next|Stock --timeout 10
+2026-12-22T05:41:10.239Z shot picker3
+2026-12-22T05:41:10.819Z look picker3
+2026-12-22T05:41:15.390Z id expand_upload_btn
+2026-12-22T05:41:19.582Z tapif Allow
+2026-12-22T05:41:20.258Z texts 
+2026-12-22T05:41:24.073Z lbl All
+2026-12-22T05:41:26.761Z texts 
+2026-12-22T05:41:29.681Z shot albums
+2026-12-22T05:41:30.268Z look albums
+2026-12-22T05:41:35.216Z scrollto Background
+2026-12-22T05:41:40.799Z lbl Background
+2026-12-22T05:41:43.257Z texts 
+2026-12-22T05:41:46.993Z shot albums2
+2026-12-22T05:41:47.654Z texts 
+2026-12-22T05:41:50.642Z look albums2
+2026-12-22T05:41:56.834Z tap 600 738
+2026-12-22T05:41:59.502Z shot phda-album
+2026-12-22T05:42:00.761Z look phda-album
+2026-12-22T05:42:06.456Z tap 880 565
+2026-12-22T05:42:07.022Z lbl Next
+2026-12-22T05:42:09.774Z texts 
+2026-12-22T05:42:14.995Z id chat_edit_text
+2026-12-22T05:42:15.309Z type Make it a watercolor painting
+2026-12-22T05:42:16.645Z hidekb 
+2026-12-22T05:42:17.463Z shot TC-017-r1-c
+2026-12-22T05:42:17.989Z id edit_text_enter_btn
+2026-12-22T05:42:26.580Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T05:47:08.510Z shot TC-017-r1
+2026-12-22T05:47:09.072Z texts 
+2026-12-22T05:47:18.870Z lbl OK
+2026-12-22T05:47:20.393Z tapif Got it
+2026-12-22T05:47:20.852Z els 
+2026-12-22T05:47:21.158Z shot cmp
+2026-12-22T05:47:21.698Z look cmp
+2026-12-22T05:47:25.672Z id chat_edit_text
+2026-12-22T05:47:26.285Z type Make it a watercolor painting
+2026-12-22T05:47:27.620Z hidekb 
+2026-12-22T05:47:28.080Z shot TC-017-r1-c
+2026-12-22T05:47:28.639Z id edit_text_enter_btn
+2026-12-22T05:47:37.231Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T05:38:37.158Z file screenshots\clr-launcher.png
+2026-12-22T05:38:59.015Z file screenshots\dbg-after-clear.png
+2026-12-22T05:39:33.474Z file screenshots\clr-mine.png
+2026-12-22T05:39:53.892Z file screenshots\play-sheet2.png
+2026-12-22T05:39:54.504Z file screenshots\look\play-sheet2.jpg
+2026-12-22T05:40:16.121Z file screenshots\play-after2.png
+2026-12-22T05:40:30.188Z file screenshots\credits-after-buy2.png
+2026-12-22T05:40:48.744Z file screenshots\waitfor-timeout-20261222-134048.png
+2026-12-22T05:40:49.144Z file screenshots\do-fail-20261222-134048.png
+2026-12-22T05:41:09.616Z file screenshots\waitfor-timeout-20261222-134109.png
+2026-12-22T05:41:09.934Z file screenshots\do-fail-20261222-134109.png
+2026-12-22T05:41:10.632Z file screenshots\picker3.png
+2026-12-22T05:41:10.916Z file screenshots\look\picker3.jpg
+2026-12-22T05:41:30.105Z file screenshots\albums.png
+2026-12-22T05:41:30.372Z file screenshots\look\albums.jpg
+2026-12-22T05:41:47.480Z file screenshots\albums2.png
+2026-12-22T05:41:50.744Z file screenshots\look\albums2.jpg
+2026-12-22T05:42:00.571Z file screenshots\phda-album.png
+2026-12-22T05:42:00.903Z file screenshots\look\phda-album.jpg
+2026-12-22T05:47:08.323Z file screenshots\waitfor-timeout-20261222-134707.png
+2026-12-22T05:47:21.534Z file screenshots\cmp.png
+2026-12-22T05:47:21.786Z file screenshots\look\cmp.jpg
+2026-12-22T05:48:28.802Z shot TC-017-r1
+2026-12-22T05:48:29.435Z texts 
+2026-12-22T05:48:47.426Z case TC-025
+2026-12-22T05:48:47.593Z do back ;; ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell 
+2026-12-22T05:48:47.595Z back 
+2026-12-22T05:48:48.479Z tapif Cancel
+2026-12-22T05:48:48.700Z lbl AI Edit Agent
+2026-12-22T05:48:49.021Z tapif close_btn
+2026-12-22T05:48:49.136Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T05:48:51.329Z id expand_upload_btn
+2026-12-22T05:48:51.915Z waitfor Stock --timeout 10
+2026-12-22T05:48:54.444Z fingerdrag 540 1900 540 500 12
+2026-12-22T05:48:55.494Z shot alb-2
+2026-12-22T05:48:56.607Z fingerdrag 540 1900 540 500 12
+2026-12-22T05:48:57.606Z shot alb-3
+2026-12-22T05:48:58.710Z look alb-2 alb-3
+2026-12-22T05:49:15.429Z tap 540 1690
+2026-12-22T05:49:15.964Z lbl Next
+2026-12-22T05:49:18.739Z tapif OK
+2026-12-22T05:49:19.425Z id chat_edit_text
+2026-12-22T05:49:20.282Z type Make it a watercolor painting
+2026-12-22T05:49:21.680Z hidekb 
+2026-12-22T05:49:22.414Z shot TC-025-r1-c
+2026-12-22T05:49:22.946Z id edit_text_enter_btn
+2026-12-22T05:49:31.854Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T05:50:23.015Z shot TC-025-r1
+2026-12-22T05:50:23.722Z texts 
+2026-12-22T05:50:27.430Z id chat_edit_text
+2026-12-22T05:50:28.453Z type Make it look like a vintage film photo
+2026-12-22T05:50:29.961Z hidekb 
+2026-12-22T05:50:30.776Z shot TC-025-r2-c
+2026-12-22T05:50:31.647Z id edit_text_enter_btn
+2026-12-22T05:50:40.747Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T05:51:28.294Z shot TC-025-r2
+2026-12-22T05:51:29.413Z texts 
+2026-12-22T05:51:33.078Z id chat_edit_text
+2026-12-22T05:51:34.052Z type Turn it into a soft pastel drawing
+2026-12-22T05:51:35.618Z hidekb 
+2026-12-22T05:51:36.080Z shot TC-025-r3-c
+2026-12-22T05:51:36.861Z id edit_text_enter_btn
+2026-12-22T05:51:46.018Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T05:52:35.930Z shot TC-025-r3
+2026-12-22T05:52:36.800Z texts 
+2026-12-22T05:52:41.465Z look TC-025-r1 TC-025-r2 TC-025-r3
+2026-12-22T05:52:51.938Z run-log set TC-025 Inconclusive
+2026-12-22T05:48:56.418Z file screenshots\alb-2.png
+2026-12-22T05:48:58.528Z file screenshots\alb-3.png
+2026-12-22T05:48:58.917Z file screenshots\look\alb-2+alb-3.jpg
+2026-12-22T05:49:22.782Z file screenshots\TC-025-r1-c.png
+2026-12-22T05:50:31.481Z file screenshots\TC-025-r2-c.png
+2026-12-22T05:51:36.699Z file screenshots\TC-025-r3-c.png
+2026-12-22T05:52:41.653Z file screenshots\look\TC-025-r1+TC-025-r2+TC-025-r3.jpg
+2026-12-22T05:53:12.057Z case TC-026
+2026-12-22T05:53:12.229Z do ?back ;; ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell
+2026-12-22T05:53:12.230Z back 
+2026-12-22T05:53:13.098Z tapif Cancel
+2026-12-22T05:53:13.451Z lbl AI Edit Agent
+2026-12-22T05:53:13.918Z tapif close_btn
+2026-12-22T05:53:14.053Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T05:53:16.303Z id expand_upload_btn
+2026-12-22T05:53:16.962Z waitfor Stock --timeout 10
+2026-12-22T05:53:19.560Z fingerdrag 540 1900 540 500 12
+2026-12-22T05:53:20.561Z tap 880 1000
+2026-12-22T05:53:21.101Z shot TC-026-photo
+2026-12-22T05:53:22.680Z lbl Next
+2026-12-22T05:53:25.531Z tapif OK
+2026-12-22T05:53:26.297Z id chat_edit_text
+2026-12-22T05:53:27.245Z type Make it a watercolor painting
+2026-12-22T05:53:28.790Z hidekb 
+2026-12-22T05:53:29.682Z shot TC-026-r1-c
+2026-12-22T05:53:30.464Z id edit_text_enter_btn
+2026-12-22T05:53:39.536Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T05:54:38.230Z shot TC-026-r1
+2026-12-22T05:54:39.119Z texts 
+2026-12-22T05:54:39.748Z id chat_edit_text
+2026-12-22T05:54:40.686Z type Make it look like a vintage film photo
+2026-12-22T05:54:42.088Z hidekb 
+2026-12-22T05:54:42.482Z shot TC-026-r2-c
+2026-12-22T05:54:43.387Z id edit_text_enter_btn
+2026-12-22T05:54:52.526Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T05:55:46.782Z shot TC-026-r2
+2026-12-22T05:55:47.631Z texts 
+2026-12-22T05:55:48.346Z id chat_edit_text
+2026-12-22T05:55:49.382Z type Turn it into a comic book illustration
+2026-12-22T05:55:50.891Z hidekb 
+2026-12-22T05:55:51.319Z shot TC-026-r3-c
+2026-12-22T05:55:52.139Z id edit_text_enter_btn
+2026-12-22T05:56:01.393Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T05:57:03.159Z shot TC-026-r3
+2026-12-22T05:57:04.104Z texts 
+2026-12-22T05:57:08.390Z look TC-026-photo TC-026-r2 TC-026-r3 --h 600
+2026-12-22T05:57:16.657Z run-log set TC-026 Inconclusive
+2026-12-22T05:53:22.486Z file screenshots\TC-026-photo.png
+2026-12-22T05:57:08.601Z file screenshots\look\TC-026-photo+TC-026-r2+TC-026-r3.jpg
+2026-12-22T05:57:22.263Z case TC-027
+2026-12-22T05:57:22.425Z do ?back ;; ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell
+2026-12-22T05:57:22.427Z back 
+2026-12-22T05:57:23.306Z tapif Cancel
+2026-12-22T05:57:23.670Z lbl AI Edit Agent
+2026-12-22T05:57:24.027Z tapif close_btn
+2026-12-22T05:57:24.160Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T05:57:26.367Z id expand_upload_btn
+2026-12-22T05:57:27.083Z waitfor Stock --timeout 10
+2026-12-22T05:57:29.651Z fingerdrag 540 1900 540 500 12
+2026-12-22T05:57:30.578Z tap 195 2028
+2026-12-22T05:57:31.098Z shot TC-027-photo
+2026-12-22T05:57:32.665Z lbl Next
+2026-12-22T05:57:35.505Z tapif OK
+2026-12-22T05:57:36.259Z id chat_edit_text
+2026-12-22T05:57:37.182Z type Make it a watercolor painting
+2026-12-22T05:57:38.582Z hidekb 
+2026-12-22T05:57:38.972Z shot TC-027-r1-c
+2026-12-22T05:57:39.727Z id edit_text_enter_btn
+2026-12-22T05:57:48.662Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T05:57:32.476Z file screenshots\TC-027-photo.png
+2026-12-22T05:58:51.773Z shot TC-027-r1
+2026-12-22T05:58:52.643Z texts 
+2026-12-22T05:58:53.902Z id chat_edit_text
+2026-12-22T05:58:55.055Z type Give it a cinematic movie look
+2026-12-22T05:58:56.547Z hidekb 
+2026-12-22T05:58:57.027Z shot TC-027-r2-c
+2026-12-22T05:58:57.884Z id edit_text_enter_btn
+2026-12-22T05:59:07.033Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T06:00:01.471Z shot TC-027-r2
+2026-12-22T06:00:02.518Z texts 
+2026-12-22T06:00:03.274Z id chat_edit_text
+2026-12-22T06:00:04.243Z type Make it look like a magazine cover photo
+2026-12-22T06:00:05.698Z hidekb 
+2026-12-22T06:00:06.150Z shot TC-027-r3-c
+2026-12-22T06:00:07.067Z id edit_text_enter_btn
+2026-12-22T06:00:16.251Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T06:01:10.258Z shot TC-027-r3
+2026-12-22T06:01:11.135Z texts 
+2026-12-22T06:01:20.014Z look TC-027-photo TC-027-r3 --h 500
+2026-12-22T06:01:28.302Z run-log set TC-027 Inconclusive
+2026-12-22T06:01:20.179Z file screenshots\look\TC-027-photo+TC-027-r3.jpg
+2026-12-22T06:01:38.215Z case TC-028
+2026-12-22T06:01:38.376Z do ?back ;; ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell
+2026-12-22T06:01:38.378Z back 
+2026-12-22T06:01:39.248Z tapif Cancel
+2026-12-22T06:01:39.614Z lbl AI Edit Agent
+2026-12-22T06:01:40.065Z tapif close_btn
+2026-12-22T06:01:40.204Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T06:01:42.433Z id expand_upload_btn
+2026-12-22T06:01:43.141Z waitfor Stock --timeout 10
+2026-12-22T06:01:45.660Z tap 195 910
+2026-12-22T06:01:46.217Z shot TC-028-photo
+2026-12-22T06:01:47.819Z lbl Next
+2026-12-22T06:01:50.665Z tapif OK
+2026-12-22T06:01:51.497Z id chat_edit_text
+2026-12-22T06:01:52.365Z type Make it a watercolor painting
+2026-12-22T06:01:53.922Z hidekb 
+2026-12-22T06:01:54.325Z shot TC-028-r1-c
+2026-12-22T06:01:55.026Z id edit_text_enter_btn
+2026-12-22T06:02:03.999Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T06:03:03.046Z shot TC-028-r1
+2026-12-22T06:03:04.020Z texts 
+2026-12-22T06:03:04.771Z id chat_edit_text
+2026-12-22T06:03:05.736Z type Make it look like it was shot at golden hour
+2026-12-22T06:03:07.247Z hidekb 
+2026-12-22T06:03:07.695Z shot TC-028-r2-c
+2026-12-22T06:03:08.597Z id edit_text_enter_btn
+2026-12-22T06:03:17.664Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T06:04:18.043Z shot TC-028-r2
+2026-12-22T06:04:18.899Z texts 
+2026-12-22T06:04:19.630Z id chat_edit_text
+2026-12-22T06:04:20.685Z type Change it to a cozy winter scene
+2026-12-22T06:04:22.249Z hidekb 
+2026-12-22T06:04:22.666Z shot TC-028-r3-c
+2026-12-22T06:04:23.554Z id edit_text_enter_btn
+2026-12-22T06:04:32.752Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T06:05:31.988Z shot TC-028-r3
+2026-12-22T06:05:32.880Z texts 
+2026-12-22T06:05:56.628Z look TC-028-photo TC-028-r3 --h 400
+2026-12-22T06:06:08.416Z run-log set TC-028 Inconclusive
+2026-12-22T06:01:47.632Z file screenshots\TC-028-photo.png
+2026-12-22T06:05:56.796Z file screenshots\look\TC-028-photo+TC-028-r3.jpg
+2026-12-22T06:06:14.281Z case TC-029
+2026-12-22T06:06:14.460Z do ?back ;; ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell
+2026-12-22T06:06:14.462Z back 
+2026-12-22T06:06:15.305Z tapif Cancel
+2026-12-22T06:06:15.841Z lbl AI Edit Agent
+2026-12-22T06:06:16.335Z tapif close_btn
+2026-12-22T06:06:16.462Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T06:06:18.691Z id expand_upload_btn
+2026-12-22T06:06:19.982Z waitfor Stock --timeout 10
+2026-12-22T06:06:20.215Z fingerdrag 540 500 540 1900 12
+2026-12-22T06:06:21.170Z fingerdrag 540 500 540 1900 12
+2026-12-22T06:06:22.144Z tap 540 910
+2026-12-22T06:06:22.543Z shot TC-029-photo
+2026-12-22T06:06:24.209Z lbl Next
+2026-12-22T06:06:27.077Z tapif OK
+2026-12-22T06:06:27.811Z id chat_edit_text
+2026-12-22T06:06:28.715Z type Make it a watercolor painting
+2026-12-22T06:06:30.163Z hidekb 
+2026-12-22T06:06:30.623Z shot TC-029-r1-c
+2026-12-22T06:06:31.336Z id edit_text_enter_btn
+2026-12-22T06:06:40.307Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T06:07:39.153Z shot TC-029-r1
+2026-12-22T06:07:40.100Z texts 
+2026-12-22T06:07:40.773Z id chat_edit_text
+2026-12-22T06:07:41.839Z type Make it look like a Polaroid photo
+2026-12-22T06:07:43.259Z hidekb 
+2026-12-22T06:07:43.691Z shot TC-029-r2-c
+2026-12-22T06:07:44.529Z id edit_text_enter_btn
+2026-12-22T06:07:53.609Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T06:06:23.994Z file screenshots\TC-029-photo.png
+2026-12-22T06:08:43.603Z shot TC-029-r2
+2026-12-22T06:08:44.510Z texts 
+2026-12-22T06:08:45.290Z id chat_edit_text
+2026-12-22T06:08:46.318Z type Turn it into an oil painting
+2026-12-22T06:08:47.781Z hidekb 
+2026-12-22T06:08:48.176Z shot TC-029-r3-c
+2026-12-22T06:08:49.126Z id edit_text_enter_btn
+2026-12-22T06:08:58.296Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T06:09:59.412Z shot TC-029-r3
+2026-12-22T06:10:00.441Z texts 
+2026-12-22T06:10:20.560Z run-log set TC-029 Inconclusive
+2026-12-22T06:10:28.325Z case TC-030
+2026-12-22T06:10:28.487Z do ?back ;; ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell
+2026-12-22T06:10:28.489Z back 
+2026-12-22T06:10:29.381Z tapif Cancel
+2026-12-22T06:10:29.834Z lbl AI Edit Agent
+2026-12-22T06:10:30.281Z tapif close_btn
+2026-12-22T06:10:30.453Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T06:10:32.734Z id expand_upload_btn
+2026-12-22T06:10:33.489Z waitfor Stock --timeout 10
+2026-12-22T06:10:36.124Z fingerdrag 540 1900 540 500 12
+2026-12-22T06:10:37.110Z fingerdrag 540 1900 540 500 12
+2026-12-22T06:10:38.069Z tap 880 1340
+2026-12-22T06:10:38.566Z shot TC-030-photo
+2026-12-22T06:10:40.184Z lbl Next
+2026-12-22T06:10:42.978Z tapif OK
+2026-12-22T06:10:43.683Z id chat_edit_text
+2026-12-22T06:10:44.581Z type Make it a watercolor painting
+2026-12-22T06:10:46.063Z hidekb 
+2026-12-22T06:10:46.478Z shot TC-030-r1-c
+2026-12-22T06:10:47.228Z id edit_text_enter_btn
+2026-12-22T06:10:56.258Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T06:11:50.891Z shot TC-030-r1
+2026-12-22T06:11:51.861Z texts 
+2026-12-22T06:11:52.605Z id chat_edit_text
+2026-12-22T06:11:53.605Z type Make the sky a dramatic sunset
+2026-12-22T06:11:55.091Z hidekb 
+2026-12-22T06:11:55.511Z shot TC-030-r2-c
+2026-12-22T06:11:56.393Z id edit_text_enter_btn
+2026-12-22T06:12:05.580Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T06:12:57.600Z shot TC-030-r2
+2026-12-22T06:12:58.572Z texts 
+2026-12-22T06:12:59.277Z id chat_edit_text
+2026-12-22T06:13:00.329Z type Turn it into a retro travel poster
+2026-12-22T06:13:01.828Z hidekb 
+2026-12-22T06:13:02.285Z shot TC-030-r3-c
+2026-12-22T06:13:03.238Z id edit_text_enter_btn
+2026-12-22T06:13:12.245Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T06:14:06.804Z shot TC-030-r3
+2026-12-22T06:14:07.748Z texts 
+2026-12-22T06:14:26.211Z run-log set TC-030 Inconclusive
+2026-12-22T06:10:39.988Z file screenshots\TC-030-photo.png
+2026-12-22T06:10:47.067Z file screenshots\TC-030-r1-c.png
+2026-12-22T06:11:51.690Z file screenshots\TC-030-r1.png
+2026-12-22T06:11:56.218Z file screenshots\TC-030-r2-c.png
+2026-12-22T06:12:58.408Z file screenshots\TC-030-r2.png
+2026-12-22T06:13:03.080Z file screenshots\TC-030-r3-c.png
+2026-12-22T06:14:07.581Z file screenshots\TC-030-r3.png
+2026-12-22T06:14:33.179Z case TC-031
+2026-12-22T06:14:33.338Z do ?back ;; ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell
+2026-12-22T06:14:33.340Z back 
+2026-12-22T06:14:34.278Z tapif Cancel
+2026-12-22T06:14:34.735Z lbl AI Edit Agent
+2026-12-22T06:14:35.183Z tapif close_btn
+2026-12-22T06:14:35.406Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T06:14:37.619Z id expand_upload_btn
+2026-12-22T06:14:38.306Z waitfor Stock --timeout 10
+2026-12-22T06:14:40.828Z fingerdrag 540 1900 540 500 12
+2026-12-22T06:14:41.723Z fingerdrag 540 1900 540 500 12
+2026-12-22T06:14:42.618Z tap 540 1000
+2026-12-22T06:14:43.157Z shot TC-031-photo
+2026-12-22T06:14:44.797Z lbl Next
+2026-12-22T06:14:47.585Z tapif OK
+2026-12-22T06:14:48.336Z id chat_edit_text
+2026-12-22T06:14:49.376Z type Make it a watercolor painting
+2026-12-22T06:14:50.862Z hidekb 
+2026-12-22T06:14:51.310Z shot TC-031-r1-c
+2026-12-22T06:14:52.098Z id edit_text_enter_btn
+2026-12-22T06:15:01.181Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T06:15:50.725Z shot TC-031-r1
+2026-12-22T06:15:51.586Z texts 
+2026-12-22T06:15:52.323Z id chat_edit_text
+2026-12-22T06:15:53.357Z type Make it look like a 90s film snapshot
+2026-12-22T06:15:54.874Z hidekb 
+2026-12-22T06:15:55.316Z shot TC-031-r2-c
+2026-12-22T06:15:56.191Z id edit_text_enter_btn
+2026-12-22T06:16:05.236Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T06:16:52.700Z shot TC-031-r2
+2026-12-22T06:16:53.700Z texts 
+2026-12-22T06:16:54.406Z id chat_edit_text
+2026-12-22T06:16:55.344Z type Turn it into a children's book illustration
+2026-12-22T06:16:56.902Z hidekb 
+2026-12-22T06:16:57.347Z shot TC-031-r3-c
+2026-12-22T06:16:58.307Z id edit_text_enter_btn
+2026-12-22T06:17:07.434Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T06:17:54.675Z shot TC-031-r3
+2026-12-22T06:17:55.699Z texts 
+2026-12-22T06:14:44.613Z file screenshots\TC-031-photo.png
+2026-12-22T06:14:51.924Z file screenshots\TC-031-r1-c.png
+2026-12-22T06:15:51.420Z file screenshots\TC-031-r1.png
+2026-12-22T06:15:56.023Z file screenshots\TC-031-r2-c.png
+2026-12-22T06:16:53.534Z file screenshots\TC-031-r2.png
+2026-12-22T06:16:58.150Z file screenshots\TC-031-r3-c.png
+2026-12-22T06:17:55.537Z file screenshots\TC-031-r3.png
+2026-12-22T06:18:12.135Z bottom 
+2026-12-22T06:18:12.558Z shot TC-031-r3b
+2026-12-22T06:18:13.569Z look TC-031-r3b
+2026-12-22T06:18:19.873Z case TC-032
+2026-12-22T06:18:20.036Z lbl 柔化臉部陰影
+2026-12-22T06:18:26.011Z shot TC-032-room
+2026-12-22T06:18:27.534Z texts 
+2026-12-22T06:18:27.939Z look TC-032-room
+2026-12-22T06:18:33.669Z els 
+2026-12-22T06:18:41.883Z run-log set TC-032 Pass
+2026-12-22T06:18:13.409Z file screenshots\TC-031-r3b.png
+2026-12-22T06:18:13.671Z file screenshots\look\TC-031-r3b.jpg
+2026-12-22T06:18:27.339Z file screenshots\TC-032-room.png
+2026-12-22T06:18:28.057Z file screenshots\look\TC-032-room.jpg
+2026-12-22T06:18:47.635Z run-log set TC-031 Inconclusive
+2026-12-22T06:18:57.175Z run-log set TC-017 Pass
+2026-12-22T06:19:00.725Z case TC-033
+2026-12-22T06:19:00.880Z back 
+2026-12-22T06:19:03.422Z back 
+2026-12-22T06:19:06.430Z texts 
+2026-12-22T06:19:13.259Z case TC-033
+2026-12-22T06:19:13.418Z do ?back ;; ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell
+2026-12-22T06:19:13.420Z back 
+2026-12-22T06:19:14.241Z tapif Cancel
+2026-12-22T06:19:14.648Z lbl AI Edit Agent
+2026-12-22T06:19:15.129Z tapif close_btn
+2026-12-22T06:19:15.244Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T06:19:17.471Z id expand_upload_btn
+2026-12-22T06:19:18.186Z waitfor Stock --timeout 10
+2026-12-22T06:19:20.683Z fingerdrag 540 1900 540 500 12
+2026-12-22T06:19:21.719Z fingerdrag 540 1900 540 500 12
+2026-12-22T06:19:22.734Z tap 195 2028
+2026-12-22T06:19:23.290Z shot TC-033-photo
+2026-12-22T06:19:24.468Z lbl Next
+2026-12-22T06:19:27.285Z tapif OK
+2026-12-22T06:19:28.007Z id chat_edit_text
+2026-12-22T06:19:29.045Z type Make it a watercolor painting
+2026-12-22T06:19:30.409Z hidekb 
+2026-12-22T06:19:30.795Z shot TC-033-r1-c
+2026-12-22T06:19:31.362Z id edit_text_enter_btn
+2026-12-22T06:19:40.032Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T06:20:40.616Z shot TC-033-r1
+2026-12-22T06:20:41.491Z texts 
+2026-12-22T06:20:42.208Z id chat_edit_text
+2026-12-22T06:20:43.190Z type Turn it into a children's book illustration
+2026-12-22T06:20:44.969Z hidekb 
+2026-12-22T06:20:45.414Z shot TC-033-r2-c
+2026-12-22T06:20:46.282Z id edit_text_enter_btn
+2026-12-22T06:20:55.381Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T06:21:58.924Z shot TC-033-r2
+2026-12-22T06:21:59.861Z texts 
+2026-12-22T06:22:00.547Z id chat_edit_text
+2026-12-22T06:22:01.631Z type Make it look like a 3D animated movie still
+2026-12-22T06:22:03.248Z hidekb 
+2026-12-22T06:22:03.690Z shot TC-033-r3-c
+2026-12-22T06:22:04.837Z id edit_text_enter_btn
+2026-12-22T06:22:13.926Z waitfor Tell AI Edit Agent your requirements|Network Error|went wrong --bottom --timeout
+2026-12-22T06:23:05.681Z shot TC-033-r3
+2026-12-22T06:23:06.762Z texts 
+2026-12-22T06:23:22.130Z run-log set TC-033 Inconclusive
+2026-12-22T06:19:24.282Z file screenshots\TC-033-photo.png
+2026-12-22T06:19:31.201Z file screenshots\TC-033-r1-c.png
+2026-12-22T06:20:41.325Z file screenshots\TC-033-r1.png
+2026-12-22T06:20:46.118Z file screenshots\TC-033-r2-c.png
+2026-12-22T06:21:59.696Z file screenshots\TC-033-r2.png
+2026-12-22T06:22:04.679Z file screenshots\TC-033-r3-c.png
+2026-12-22T06:23:06.598Z file screenshots\TC-033-r3.png
+2026-12-22T06:23:35.299Z case TC-034
+2026-12-22T06:23:35.459Z do ?back ;; ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell
+2026-12-22T06:23:35.461Z back 
+2026-12-22T06:23:36.361Z tapif Cancel
+2026-12-22T06:23:36.791Z lbl AI Edit Agent
+2026-12-22T06:23:37.193Z tapif close_btn
+2026-12-22T06:23:37.378Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T06:23:39.652Z id expand_upload_btn
+2026-12-22T06:23:40.425Z waitfor Stock --timeout 10
+2026-12-22T06:23:42.912Z fingerdrag 540 1900 540 500 12
+2026-12-22T06:23:43.835Z fingerdrag 540 1900 540 500 12
+2026-12-22T06:23:44.706Z tap 195 1690
+2026-12-22T06:23:45.243Z shot TC-034-photo
+2026-12-22T06:23:46.886Z lbl Next
+2026-12-22T06:23:49.652Z tapif OK
+2026-12-22T06:23:50.363Z id chat_edit_text
+2026-12-22T06:23:51.352Z type Make it a watercolor painting
+2026-12-22T06:23:52.841Z hidekb 
+2026-12-22T06:23:53.255Z shot TC-034-r1-c
+2026-12-22T06:23:53.964Z id edit_text_enter_btn
+2026-12-22T06:24:02.950Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T06:24:57.339Z shot TC-034-r1
+2026-12-22T06:24:58.199Z texts 
+2026-12-22T06:24:59.018Z id chat_edit_text
+2026-12-22T06:25:00.040Z type Make it look like a vintage film photo
+2026-12-22T06:25:01.704Z hidekb 
+2026-12-22T06:25:02.144Z shot TC-034-r2-c
+2026-12-22T06:25:03.014Z id edit_text_enter_btn
+2026-12-22T06:25:12.160Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T06:26:22.468Z shot TC-034-r2
+2026-12-22T06:26:23.509Z texts 
+2026-12-22T06:26:24.217Z id chat_edit_text
+2026-12-22T06:26:25.154Z type Turn it into a pop art portrait
+2026-12-22T06:26:26.665Z hidekb 
+2026-12-22T06:26:27.097Z shot TC-034-r3-c
+2026-12-22T06:26:28.194Z id edit_text_enter_btn
+2026-12-22T06:26:37.253Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T06:27:53.976Z shot TC-034-r3
+2026-12-22T06:27:54.971Z texts 
+2026-12-22T06:23:46.697Z file screenshots\TC-034-photo.png
+2026-12-22T06:23:53.806Z file screenshots\TC-034-r1-c.png
+2026-12-22T06:24:58.025Z file screenshots\TC-034-r1.png
+2026-12-22T06:25:02.852Z file screenshots\TC-034-r2-c.png
+2026-12-22T06:26:23.330Z file screenshots\TC-034-r2.png
+2026-12-22T06:26:28.005Z file screenshots\TC-034-r3-c.png
+2026-12-22T06:27:54.809Z file screenshots\TC-034-r3.png
+2026-12-22T06:28:11.809Z run-log set TC-034 Inconclusive
+2026-12-22T06:28:17.528Z case TC-035
+2026-12-22T06:28:17.703Z do ?back ;; ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell
+2026-12-22T06:28:17.705Z back 
+2026-12-22T06:28:18.675Z tapif Cancel
+2026-12-22T06:28:19.115Z lbl AI Edit Agent
+2026-12-22T06:28:19.602Z tapif close_btn
+2026-12-22T06:28:19.809Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T06:28:22.049Z id expand_upload_btn
+2026-12-22T06:28:23.335Z waitfor Stock --timeout 10
+2026-12-22T06:28:23.640Z fingerdrag 540 500 540 1900 12
+2026-12-22T06:28:24.589Z fingerdrag 540 500 540 1900 12
+2026-12-22T06:28:25.552Z tap 195 1250
+2026-12-22T06:28:26.117Z shot TC-035-photo
+2026-12-22T06:28:27.942Z lbl Next
+2026-12-22T06:28:30.762Z tapif OK
+2026-12-22T06:28:31.474Z id chat_edit_text
+2026-12-22T06:28:32.385Z type Make it a watercolor painting
+2026-12-22T06:28:33.848Z hidekb 
+2026-12-22T06:28:34.263Z shot TC-035-r1-c
+2026-12-22T06:28:34.923Z id edit_text_enter_btn
+2026-12-22T06:28:43.698Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T06:29:35.672Z shot TC-035-r1
+2026-12-22T06:29:36.646Z texts 
+2026-12-22T06:29:37.389Z id chat_edit_text
+2026-12-22T06:29:38.322Z type Turn it into a children's book illustration
+2026-12-22T06:29:39.909Z hidekb 
+2026-12-22T06:29:40.462Z shot TC-035-r2-c
+2026-12-22T06:29:41.382Z id edit_text_enter_btn
+2026-12-22T06:29:50.578Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T06:30:40.669Z shot TC-035-r2
+2026-12-22T06:30:41.610Z texts 
+2026-12-22T06:30:42.313Z id chat_edit_text
+2026-12-22T06:30:43.292Z type Make it look like a vintage film photo
+2026-12-22T06:30:44.819Z hidekb 
+2026-12-22T06:30:45.222Z shot TC-035-r3-c
+2026-12-22T06:30:46.147Z id edit_text_enter_btn
+2026-12-22T06:30:55.130Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T06:30:55.372Z shot TC-035-r3
+2026-12-22T06:30:56.356Z texts 
+2026-12-22T06:31:13.149Z shot TC-035-limit
+2026-12-22T06:31:14.026Z lbl OK
+2026-12-22T06:31:15.691Z texts 
+2026-12-22T06:31:16.136Z pull-logs R1-b
+2026-12-22T06:31:36.261Z launch 
+2026-12-22T06:31:44.975Z do library/phd/ai-edit-agent-feature-rooms/android/recipes/after-clear-debug.steps
+2026-12-22T06:31:44.977Z lbl Get Started
+2026-12-22T06:31:45.244Z id btn_close
+2026-12-22T06:31:46.046Z id btn_close
+2026-12-22T06:31:46.177Z id close_btn
+2026-12-22T06:31:47.844Z tapif Later
+2026-12-22T06:31:49.327Z id btnSetting
+2026-12-22T06:31:56.907Z els 
+2026-12-22T06:32:03.516Z do library/phd/ai-edit-agent-feature-rooms/android/recipes/after-clear-debug.steps
+2026-12-22T06:32:03.518Z lbl Get Started
+2026-12-22T06:32:05.183Z id btn_close
+2026-12-22T06:32:06.063Z id btn_close
+2026-12-22T06:32:06.379Z id btn_close
+2026-12-22T06:32:06.665Z id btn_close
+2026-12-22T06:32:06.954Z id close_btn
+2026-12-22T06:32:07.217Z tapif Later
+2026-12-22T06:32:07.533Z id btnSetting
+2026-12-22T06:32:08.021Z scrollto About
+2026-12-22T06:32:08.358Z lbl About
+2026-12-22T06:32:08.695Z waitfor Version --timeout 8
+2026-12-22T06:32:18.553Z fingerdrag 540 900 540 1450
+2026-12-22T06:32:19.423Z els 
+2026-12-22T06:32:19.748Z fingerdrag 540 1400 540 900
+2026-12-22T06:32:20.573Z els 
+2026-12-22T06:32:23.414Z shot setup-x
+2026-12-22T06:32:24.020Z texts 
+2026-12-22T06:32:27.820Z lbl About
+2026-12-22T06:32:28.429Z waitfor Version --timeout 8
+2026-12-22T06:32:28.661Z burst 61 289 8
+2026-12-22T06:32:30.032Z waitfor Debug settings --timeout 8
+2026-12-22T06:32:30.325Z els 
+2026-12-22T06:32:34.708Z tap 918 882
+2026-12-22T06:32:35.120Z tap 918 1000
+2026-12-22T06:32:35.456Z tap 918 1118
+2026-12-22T06:32:35.846Z els 
+2026-12-22T06:32:36.104Z fingerdrag 540 1400 540 900
+2026-12-22T06:32:37.060Z id debug_switch_reset_toggle
+2026-12-22T06:32:37.653Z els 
+2026-12-22T06:32:37.910Z shot dbg-after-clear2
+2026-12-22T06:32:38.500Z id confirmButton
+2026-12-22T06:32:46.706Z launch 
+2026-12-22T06:32:55.807Z id btn_close
+2026-12-22T06:32:56.623Z id close_btn
+2026-12-22T06:32:57.575Z id btn_close
+2026-12-22T06:32:58.721Z id close_btn
+2026-12-22T06:32:59.794Z id btn_close
+2026-12-22T06:33:00.699Z id close_btn
+2026-12-22T06:33:01.600Z lbl Mine
+2026-12-22T06:33:05.576Z tapif Later
+2026-12-22T06:33:05.927Z texts 
+2026-12-22T06:33:10.566Z shot mine-after-clear2
+2026-12-22T06:33:11.538Z lbl Buy Now
+2026-12-22T06:33:16.210Z tap 228 1425
+2026-12-22T06:33:18.081Z lbl Get 500 Credits for NT$1170
+2026-12-22T06:33:26.149Z shot play-sheet3
+2026-12-22T06:33:26.733Z look play-sheet3 --h 500
+2026-12-22T06:33:46.977Z texts 
+2026-12-22T06:33:55.388Z shot credits-after-buy3
+2026-12-22T06:33:56.407Z texts 
+2026-12-22T06:34:10.728Z case TC-035
+2026-12-22T06:34:10.887Z do lbl Home ;; lbl AI Edit Agent ;; waitfor "Tell AI Edit Agent your requirements" 
+2026-12-22T06:34:10.889Z lbl Home
+2026-12-22T06:34:11.560Z lbl AI Edit Agent
+2026-12-22T06:34:11.967Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T06:34:31.582Z id close_btn
+2026-12-22T06:34:32.012Z id expand_upload_btn
+2026-12-22T06:34:34.583Z id expand_upload_btn
+2026-12-22T06:34:37.163Z lbl All
+2026-12-22T06:34:39.828Z tap 600 1914
+2026-12-22T06:34:42.477Z texts 
+2026-12-22T06:34:47.727Z back 
+2026-12-22T06:34:53.676Z case TC-035
+2026-12-22T06:34:53.833Z do ?back ;; ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell
+2026-12-22T06:34:53.835Z back 
+2026-12-22T06:34:54.602Z tapif Cancel
+2026-12-22T06:34:54.937Z lbl AI Edit Agent
+2026-12-22T06:34:55.363Z tapif close_btn
+2026-12-22T06:34:55.940Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T06:34:56.043Z id expand_upload_btn
+2026-12-22T06:34:56.280Z waitfor Stock --timeout 10
+2026-12-22T06:34:58.757Z fingerdrag 540 500 540 1900 12
+2026-12-22T06:34:59.809Z fingerdrag 540 500 540 1900 12
+2026-12-22T06:35:00.870Z tap 195 1250
+2026-12-22T06:35:01.364Z shot TC-035-photo
+2026-12-22T06:35:02.459Z lbl Next
+2026-12-22T06:35:05.260Z tapif OK
+2026-12-22T06:35:05.725Z id chat_edit_text
+2026-12-22T06:35:06.061Z type Make it look like a vintage film photo
+2026-12-22T06:35:07.472Z hidekb 
+2026-12-22T06:35:08.290Z shot TC-035-r3-c
+2026-12-22T06:35:08.871Z id edit_text_enter_btn
+2026-12-22T06:35:17.783Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T06:28:34.769Z file screenshots\TC-035-r1-c.png
+2026-12-22T06:29:36.487Z file screenshots\TC-035-r1.png
+2026-12-22T06:29:41.230Z file screenshots\TC-035-r2-c.png
+2026-12-22T06:30:41.454Z file screenshots\TC-035-r2.png
+2026-12-22T06:30:56.202Z file screenshots\TC-035-r3.png
+2026-12-22T06:31:13.865Z file screenshots\TC-035-limit.png
+2026-12-22T06:31:20.128Z file logs\R1-b-20261222-143116
+2026-12-22T06:31:52.618Z file screenshots\do-fail-20261222-143151.png
+2026-12-22T06:32:17.814Z file screenshots\waitfor-timeout-20261222-143217.png
+2026-12-22T06:32:18.275Z file screenshots\do-fail-20261222-143217.png
+2026-12-22T06:32:23.855Z file screenshots\setup-x.png
+2026-12-22T06:32:38.345Z file screenshots\dbg-after-clear2.png
+2026-12-22T06:33:11.355Z file screenshots\mine-after-clear2.png
+2026-12-22T06:33:26.576Z file screenshots\play-sheet3.png
+2026-12-22T06:33:26.833Z file screenshots\look\play-sheet3.jpg
+2026-12-22T06:33:56.203Z file screenshots\credits-after-buy3.png
+2026-12-22T06:34:28.959Z file screenshots\waitfor-timeout-20261222-143428.png
+2026-12-22T06:34:29.363Z file screenshots\do-fail-20261222-143428.png
+2026-12-22T06:35:02.279Z file screenshots\TC-035-photo.png
+2026-12-22T06:35:08.700Z file screenshots\TC-035-r3-c.png
+2026-12-22T06:39:57.511Z shot peek
+2026-12-22T06:39:58.346Z look peek --h 500
+2026-12-22T06:39:58.878Z shot TC-035-r3
+2026-12-22T06:39:59.650Z texts 
+2026-12-22T06:40:07.984Z lbl OK
+2026-12-22T06:40:12.823Z id chat_edit_text
+2026-12-22T06:40:13.761Z type Make it look like a vintage film photo
+2026-12-22T06:40:15.682Z hidekb 
+2026-12-22T06:40:16.620Z shot TC-035-r3-c
+2026-12-22T06:40:17.540Z id edit_text_enter_btn
+2026-12-22T06:40:26.614Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T06:41:18.923Z shot TC-035-r3
+2026-12-22T06:41:19.818Z texts 
+2026-12-22T06:41:26.158Z run-log set TC-035 Inconclusive
+2026-12-22T06:39:58.161Z file screenshots\peek.png
+2026-12-22T06:39:58.437Z file screenshots\look\peek.jpg
+2026-12-22T06:39:58.685Z file screenshots\waitfor-timeout-20261222-143958.png
+2026-12-22T06:41:33.305Z case TC-036
+2026-12-22T06:41:33.490Z do ?back ;; ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell
+2026-12-22T06:41:33.492Z back 
+2026-12-22T06:41:34.477Z tapif Cancel
+2026-12-22T06:41:34.857Z lbl AI Edit Agent
+2026-12-22T06:41:35.233Z tapif close_btn
+2026-12-22T06:41:35.427Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T06:41:37.767Z id expand_upload_btn
+2026-12-22T06:41:38.512Z waitfor Stock --timeout 10
+2026-12-22T06:41:41.118Z fingerdrag 540 1900 540 500 12
+2026-12-22T06:41:42.037Z fingerdrag 540 1900 540 500 12
+2026-12-22T06:41:42.948Z tap 880 1340
+2026-12-22T06:41:43.538Z shot TC-036-photo
+2026-12-22T06:41:45.270Z lbl Next
+2026-12-22T06:41:48.080Z tapif OK
+2026-12-22T06:41:48.952Z id chat_edit_text
+2026-12-22T06:41:50.073Z type Make it a watercolor painting
+2026-12-22T06:41:51.645Z hidekb 
+2026-12-22T06:41:52.114Z shot TC-036-r1-c
+2026-12-22T06:41:52.945Z id edit_text_enter_btn
+2026-12-22T06:42:01.991Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T06:42:53.843Z shot TC-036-r1
+2026-12-22T06:42:55.042Z texts 
+2026-12-22T06:42:55.806Z id chat_edit_text
+2026-12-22T06:42:56.778Z type Turn it into a retro travel postcard
+2026-12-22T06:42:58.289Z hidekb 
+2026-12-22T06:42:58.755Z shot TC-036-r2-c
+2026-12-22T06:42:59.740Z id edit_text_enter_btn
+2026-12-22T06:43:08.824Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T06:44:00.812Z shot TC-036-r2
+2026-12-22T06:44:01.944Z texts 
+2026-12-22T06:44:02.675Z id chat_edit_text
+2026-12-22T06:44:03.716Z type Make it look like a Studio Ghibli style scene
+2026-12-22T06:44:05.415Z hidekb 
+2026-12-22T06:44:05.919Z shot TC-036-r3-c
+2026-12-22T06:44:06.848Z id edit_text_enter_btn
+2026-12-22T06:44:16.004Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T06:45:14.813Z shot TC-036-r3
+2026-12-22T06:45:15.908Z texts 
+2026-12-22T06:45:35.488Z run-log set TC-036 Inconclusive
+2026-12-22T06:41:45.071Z file screenshots\TC-036-photo.png
+2026-12-22T06:41:52.778Z file screenshots\TC-036-r1-c.png
+2026-12-22T06:42:54.865Z file screenshots\TC-036-r1.png
+2026-12-22T06:42:59.544Z file screenshots\TC-036-r2-c.png
+2026-12-22T06:44:01.783Z file screenshots\TC-036-r2.png
+2026-12-22T06:44:06.678Z file screenshots\TC-036-r3-c.png
+2026-12-22T06:45:15.757Z file screenshots\TC-036-r3.png
+2026-12-22T06:45:36.200Z case TC-037
+2026-12-22T06:45:36.367Z do ?back ;; ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell
+2026-12-22T06:45:36.369Z back 
+2026-12-22T06:45:37.302Z tapif Cancel
+2026-12-22T06:45:37.701Z lbl AI Edit Agent
+2026-12-22T06:45:38.120Z tapif close_btn
+2026-12-22T06:45:38.344Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T06:45:40.583Z id expand_upload_btn
+2026-12-22T06:45:41.321Z waitfor Stock --timeout 10
+2026-12-22T06:45:43.845Z fingerdrag 540 1900 540 500 12
+2026-12-22T06:45:44.793Z fingerdrag 540 1900 540 500 12
+2026-12-22T06:45:45.722Z tap 540 1340
+2026-12-22T06:45:46.260Z shot TC-037-photo
+2026-12-22T06:45:47.963Z lbl Next
+2026-12-22T06:45:50.826Z tapif OK
+2026-12-22T06:45:51.592Z id chat_edit_text
+2026-12-22T06:45:52.560Z type Make it a watercolor painting
+2026-12-22T06:45:54.142Z hidekb 
+2026-12-22T06:45:54.569Z shot TC-037-r1-c
+2026-12-22T06:45:55.287Z id edit_text_enter_btn
+2026-12-22T06:46:04.347Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T06:47:02.921Z shot TC-037-r1
+2026-12-22T06:47:03.821Z texts 
+2026-12-22T06:47:04.525Z id chat_edit_text
+2026-12-22T06:47:05.554Z type Turn it into a children's book illustration
+2026-12-22T06:47:07.233Z hidekb 
+2026-12-22T06:47:07.700Z shot TC-037-r2-c
+2026-12-22T06:47:08.529Z id edit_text_enter_btn
+2026-12-22T06:47:17.632Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T06:45:47.783Z file screenshots\TC-037-photo.png
+2026-12-22T06:45:55.134Z file screenshots\TC-037-r1-c.png
+2026-12-22T06:47:03.654Z file screenshots\TC-037-r1.png
+2026-12-22T06:47:08.377Z file screenshots\TC-037-r2-c.png
+2026-12-22T06:48:18.130Z shot TC-037-r2
+2026-12-22T06:48:19.043Z texts 
+2026-12-22T06:48:19.793Z id chat_edit_text
+2026-12-22T06:48:20.868Z type Make it look like a festive holiday card
+2026-12-22T06:48:22.460Z hidekb 
+2026-12-22T06:48:22.871Z shot TC-037-r3-c
+2026-12-22T06:48:23.844Z id edit_text_enter_btn
+2026-12-22T06:48:33.069Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T06:49:32.213Z shot TC-037-r3
+2026-12-22T06:49:33.225Z texts 
+2026-12-22T06:49:51.358Z run-log set TC-037 Inconclusive
+2026-12-22T06:48:18.883Z file screenshots\TC-037-r2.png
+2026-12-22T06:48:23.681Z file screenshots\TC-037-r3-c.png
+2026-12-22T06:49:33.057Z file screenshots\TC-037-r3.png
+2026-12-22T06:49:52.050Z case TC-038
+2026-12-22T06:49:52.226Z do ?back ;; ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell
+2026-12-22T06:49:52.228Z back 
+2026-12-22T06:49:53.165Z tapif Cancel
+2026-12-22T06:49:53.556Z lbl AI Edit Agent
+2026-12-22T06:49:53.953Z tapif close_btn
+2026-12-22T06:49:54.142Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T06:49:56.408Z id expand_upload_btn
+2026-12-22T06:49:56.999Z waitfor Stock --timeout 10
+2026-12-22T06:49:59.545Z fingerdrag 540 1900 540 500 12
+2026-12-22T06:50:00.442Z fingerdrag 540 1900 540 500 12
+2026-12-22T06:50:01.375Z tap 540 1000
+2026-12-22T06:50:01.934Z shot TC-038-photo
+2026-12-22T06:50:03.562Z lbl Next
+2026-12-22T06:50:06.406Z tapif OK
+2026-12-22T06:50:07.174Z id chat_edit_text
+2026-12-22T06:50:08.154Z type Make it a watercolor painting
+2026-12-22T06:50:09.683Z hidekb 
+2026-12-22T06:50:10.116Z shot TC-038-r1-c
+2026-12-22T06:50:10.836Z id edit_text_enter_btn
+2026-12-22T06:50:19.908Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T06:51:18.631Z shot TC-038-r1
+2026-12-22T06:51:19.614Z texts 
+2026-12-22T06:51:20.419Z id chat_edit_text
+2026-12-22T06:51:21.436Z type Make it look like a vintage film photo
+2026-12-22T06:51:22.987Z hidekb 
+2026-12-22T06:51:23.443Z shot TC-038-r2-c
+2026-12-22T06:51:24.313Z id edit_text_enter_btn
+2026-12-22T06:51:33.428Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T06:52:18.978Z shot TC-038-r2
+2026-12-22T06:52:19.938Z texts 
+2026-12-22T06:52:26.293Z bottom 
+2026-12-22T06:52:26.688Z shot TC-038-r2b
+2026-12-22T06:52:27.625Z texts 
+2026-12-22T06:52:28.092Z look TC-038-r2b --h 700
+2026-12-22T06:52:45.986Z case TC-026
+2026-12-22T06:52:46.144Z lbl Classic black and white
+2026-12-22T06:52:52.173Z shot TC-026-room
+2026-12-22T06:52:53.874Z texts 
+2026-12-22T06:52:54.341Z els 
+2026-12-22T06:52:54.774Z look TC-026-room
+2026-12-22T06:53:08.215Z run-log set TC-026 Pass
+2026-12-22T06:50:03.377Z file screenshots\TC-038-photo.png
+2026-12-22T06:50:10.683Z file screenshots\TC-038-r1-c.png
+2026-12-22T06:51:19.449Z file screenshots\TC-038-r1.png
+2026-12-22T06:51:24.156Z file screenshots\TC-038-r2-c.png
+2026-12-22T06:52:19.779Z file screenshots\TC-038-r2.png
+2026-12-22T06:52:27.461Z file screenshots\TC-038-r2b.png
+2026-12-22T06:52:28.191Z file screenshots\look\TC-038-r2b.jpg
+2026-12-22T06:52:53.663Z file screenshots\TC-026-room.png
+2026-12-22T06:52:54.901Z file screenshots\look\TC-026-room.jpg
+2026-12-22T06:53:12.444Z case TC-038
+2026-12-22T06:53:12.610Z back 
+2026-12-22T06:53:15.136Z back 
+2026-12-22T06:53:18.308Z tapif Cancel
+2026-12-22T06:53:18.942Z texts 
+2026-12-22T06:53:19.590Z id chat_edit_text
+2026-12-22T06:53:20.441Z type Turn it into a comic book illustration
+2026-12-22T06:53:21.791Z hidekb 
+2026-12-22T06:53:22.217Z shot TC-038-r3-c
+2026-12-22T06:53:22.957Z id edit_text_enter_btn
+2026-12-22T06:53:31.714Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T06:54:27.818Z shot TC-038-r3
+2026-12-22T06:54:28.714Z texts 
+2026-12-22T06:54:35.319Z run-log set TC-038 Inconclusive
+2026-12-22T06:54:44.780Z case TC-044
+2026-12-22T06:54:44.981Z do ?back ;; ?tapif Cancel ;; lbl AI Edit Agent ;; waitfor "Tell AI Edit Agent your 
+2026-12-22T06:54:44.983Z back 
+2026-12-22T06:54:45.870Z tapif Cancel
+2026-12-22T06:54:46.342Z lbl AI Edit Agent
+2026-12-22T06:54:46.760Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T06:54:48.980Z id expand_upload_btn
+2026-12-22T06:54:50.186Z waitfor Stock --timeout 10
+2026-12-22T06:54:50.303Z fingerdrag 540 500 540 1900 12
+2026-12-22T06:54:51.106Z fingerdrag 540 500 540 1900 12
+2026-12-22T06:54:51.782Z tap 880 565
+2026-12-22T06:54:51.933Z lbl Next
+2026-12-22T06:54:54.476Z tapif OK
+2026-12-22T06:54:55.110Z id chat_edit_text
+2026-12-22T06:54:56.110Z type Make it a watercolor painting
+2026-12-22T06:54:57.613Z hidekb 
+2026-12-22T06:54:58.039Z shot TC-044-c
+2026-12-22T06:54:58.841Z id edit_text_enter_btn
+2026-12-22T06:55:03.856Z shot TC-044-thinking
+2026-12-22T06:55:04.693Z texts 
+2026-12-22T06:55:05.122Z home 
+2026-12-22T06:55:40.571Z shot TC-044-recents
+2026-12-22T06:55:41.771Z look TC-044-recents --h 500
+2026-12-22T06:55:50.554Z shot TC-044-back
+2026-12-22T06:55:51.090Z texts 
+2026-12-22T06:55:51.356Z waitfor Result 1|Network Error|went wrong --bottom --timeout 150
+2026-12-22T06:55:55.307Z look TC-044-back --h 600
+2026-12-22T06:56:11.834Z lbl OK
+2026-12-22T06:56:14.476Z shot TC-044-after
+2026-12-22T06:56:15.113Z texts 
+2026-12-22T06:57:00.398Z back 
+2026-12-22T06:57:03.505Z lbl AI Edit Agent
+2026-12-22T06:57:08.378Z id close_btn
+2026-12-22T06:57:08.991Z texts 
+2026-12-22T06:57:09.368Z back 
+2026-12-22T06:57:12.545Z lbl Mine
+2026-12-22T06:57:15.386Z lbl Buy Now
+2026-12-22T06:57:19.094Z lbl Detail
+2026-12-22T06:57:24.241Z shot TC-044-ledger
+2026-12-22T06:57:24.893Z texts 
+2026-12-22T06:57:30.572Z look TC-044-ledger --h 700
+2026-12-22T06:57:30.822Z ledger TC-044
+2026-12-22T06:57:52.805Z case TC-044
+2026-12-22T06:57:52.948Z back 
+2026-12-22T06:57:55.632Z back 
+2026-12-22T06:57:57.941Z lbl Home
+2026-12-22T06:57:58.711Z do lbl AI Edit Agent ;; waitfor "Tell AI Edit Agent your requirements" --timeout 15
+2026-12-22T06:57:58.713Z lbl AI Edit Agent
+2026-12-22T06:57:59.396Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T06:53:22.796Z file screenshots\TC-038-r3-c.png
+2026-12-22T06:54:28.518Z file screenshots\TC-038-r3.png
+2026-12-22T06:54:58.675Z file screenshots\TC-044-c.png
+2026-12-22T06:55:04.523Z file screenshots\TC-044-thinking.png
+2026-12-22T06:55:41.578Z file screenshots\TC-044-recents.png
+2026-12-22T06:55:41.889Z file screenshots\look\TC-044-recents.jpg
+2026-12-22T06:55:50.920Z file screenshots\TC-044-back.png
+2026-12-22T06:55:55.388Z file screenshots\look\TC-044-back.jpg
+2026-12-22T06:56:14.943Z file screenshots\TC-044-after.png
+2026-12-22T06:57:24.723Z file screenshots\TC-044-ledger.png
+2026-12-22T06:57:30.656Z file screenshots\look\TC-044-ledger.jpg
+2026-12-22T06:58:01.685Z tapif OK
+2026-12-22T06:58:01.923Z id expand_upload_btn
+2026-12-22T06:58:02.448Z waitfor Stock --timeout 10
+2026-12-22T06:58:04.770Z fingerdrag 540 500 540 1900 12
+2026-12-22T06:58:05.634Z fingerdrag 540 500 540 1900 12
+2026-12-22T06:58:06.525Z tap 880 565
+2026-12-22T06:58:06.749Z lbl Next
+2026-12-22T06:58:09.502Z tapif OK
+2026-12-22T06:58:10.087Z texts 
+2026-12-22T06:58:10.499Z id chat_edit_text
+2026-12-22T06:58:11.488Z type Make it a watercolor painting
+2026-12-22T06:58:12.829Z hidekb 
+2026-12-22T06:58:13.642Z id edit_text_enter_btn
+2026-12-22T06:58:18.288Z texts 
+2026-12-22T06:58:18.674Z home 
+2026-12-22T06:58:58.792Z shot TC-044-back2
+2026-12-22T06:58:59.339Z texts 
+2026-12-22T06:59:05.361Z lbl OK
+2026-12-22T06:59:07.989Z texts 
+2026-12-22T06:59:08.422Z shot TC-044-after2
+2026-12-22T06:59:39.081Z back 
+2026-12-22T06:59:42.144Z lbl AI Edit Agent
+2026-12-22T06:59:46.898Z id close_btn
+2026-12-22T06:59:47.425Z texts 
+2026-12-22T06:59:47.837Z shot TC-044-reopen
+2026-12-22T06:59:48.405Z back 
+2026-12-22T06:59:50.455Z lbl Mine
+2026-12-22T06:59:53.181Z lbl Buy Now
+2026-12-22T06:59:56.856Z lbl Detail
+2026-12-22T07:00:01.907Z shot TC-044-ledger2
+2026-12-22T07:00:06.286Z look TC-044-thinking TC-044-back2 TC-044-reopen TC-044-ledger2 --h 600
+2026-12-22T07:00:18.336Z run-log set TC-044 Fail
+2026-12-22T06:58:59.173Z file screenshots\TC-044-back2.png
+2026-12-22T06:59:08.871Z file screenshots\TC-044-after2.png
+2026-12-22T06:59:48.245Z file screenshots\TC-044-reopen.png
+2026-12-22T07:00:02.280Z file screenshots\TC-044-ledger2.png
+2026-12-22T07:00:06.486Z file screenshots\look\TC-044-thinking+TC-044-back2+TC-044-reopen+TC-044-ledger2.jpg
+2026-12-22T07:00:23.146Z case TC-047
+2026-12-22T07:00:23.311Z back 
+2026-12-22T07:00:25.979Z lbl Home
+2026-12-22T07:00:28.603Z lbl Edit
+2026-12-22T07:00:32.963Z tapif Allow
+2026-12-22T07:00:34.507Z shot TC-047-picker
+2026-12-22T07:00:35.175Z texts 
+2026-12-22T07:00:39.041Z back 
+2026-12-22T07:00:41.264Z lbl Home
+2026-12-22T07:00:43.073Z id launcherMainFunctionBtnContainer1
+2026-12-22T07:00:46.722Z tapif Allow
+2026-12-22T07:00:47.355Z texts 
+2026-12-22T07:00:50.587Z fingerdrag 540 500 540 1900 12
+2026-12-22T07:00:51.618Z fingerdrag 540 500 540 1900 12
+2026-12-22T07:00:52.656Z shot TC-047-picker
+2026-12-22T07:00:53.869Z look TC-047-picker --h 600
+2026-12-22T07:00:59.218Z tap 880 683
+2026-12-22T07:01:04.782Z tapif Cancel
+2026-12-22T07:01:05.460Z shot TC-047-edit
+2026-12-22T07:01:06.476Z texts 
+2026-12-22T07:01:10.006Z lbl AI Edit Agent
+2026-12-22T07:01:14.843Z id close_btn
+2026-12-22T07:01:15.468Z tapif OK
+2026-12-22T07:01:16.214Z shot TC-047-s1
+2026-12-22T07:01:16.778Z texts 
+2026-12-22T07:01:19.747Z look TC-047-s1 --h 600
+2026-12-22T07:01:24.466Z id chat_edit_text
+2026-12-22T07:01:25.342Z type Make it a watercolor painting
+2026-12-22T07:01:26.703Z hidekb 
+2026-12-22T07:01:27.075Z shot TC-047-r1-c
+2026-12-22T07:01:27.689Z id edit_text_enter_btn
+2026-12-22T07:01:36.355Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T07:02:41.774Z shot TC-047-r1
+2026-12-22T07:02:42.640Z texts 
+2026-12-22T07:02:47.547Z id chat_edit_text
+2026-12-22T07:02:48.506Z type Turn it into a children's book illustration
+2026-12-22T07:02:50.074Z hidekb 
+2026-12-22T07:02:50.513Z shot TC-047-r2-c
+2026-12-22T07:02:51.527Z id edit_text_enter_btn
+2026-12-22T07:03:00.596Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T07:03:55.002Z shot TC-047-r2
+2026-12-22T07:03:56.004Z texts 
+2026-12-22T07:04:00.869Z bottom 
+2026-12-22T07:04:01.294Z shot TC-047-r2b
+2026-12-22T07:04:02.276Z texts 
+2026-12-22T07:04:02.786Z lbl 柔化眼下陰影
+2026-12-22T07:04:08.719Z shot TC-047-s3
+2026-12-22T07:04:11.443Z els 
+2026-12-22T07:04:11.877Z look TC-047-r2b TC-047-s3 --h 600
+2026-12-22T07:04:21.549Z shot TC-047-s3b
+2026-12-22T07:04:23.867Z texts 
+2026-12-22T07:04:36.103Z lbl AI Edit Agent
+2026-12-22T07:04:40.871Z bottom 
+2026-12-22T07:04:41.276Z shot TC-047-s7a
+2026-12-22T07:04:41.971Z texts 
+2026-12-22T07:04:45.876Z lbl 柔化眼下陰影
+2026-12-22T07:04:52.837Z shot TC-047-s5
+2026-12-22T07:04:54.717Z texts 
+2026-12-22T07:04:58.912Z lbl AI Edit Agent
+2026-12-22T07:05:03.682Z bottom 
+2026-12-22T07:05:04.100Z lbl 調成復古繪本色
+2026-12-22T07:05:11.072Z shot TC-047-s5f
+2026-12-22T07:05:11.758Z texts 
+2026-12-22T07:05:12.184Z look TC-047-s5 TC-047-s5f --h 600
+2026-12-22T07:05:19.269Z texts 
+2026-12-22T07:05:19.712Z shot TC-047-s5f2
+2026-12-22T07:05:20.443Z look TC-047-s5 TC-047-s5f2 --h 600
+2026-12-22T07:05:27.101Z fingerdrag 540 1000 540 500 8
+2026-12-22T07:05:28.998Z els 
+2026-12-22T07:05:32.190Z lbl 調成復古繪本色
+2026-12-22T07:05:39.205Z shot TC-047-s5f3
+2026-12-22T07:05:41.280Z texts 
+2026-12-22T07:05:52.120Z run-log set TC-047 Fail
+2026-12-22T07:00:53.686Z file screenshots\TC-047-picker.png
+2026-12-22T07:00:54.006Z file screenshots\look\TC-047-picker.jpg
+2026-12-22T07:01:06.278Z file screenshots\TC-047-edit.png
+2026-12-22T07:01:16.604Z file screenshots\TC-047-s1.png
+2026-12-22T07:01:19.853Z file screenshots\look\TC-047-s1.jpg
+2026-12-22T07:01:27.499Z file screenshots\TC-047-r1-c.png
+2026-12-22T07:02:42.474Z file screenshots\TC-047-r1.png
+2026-12-22T07:02:51.344Z file screenshots\TC-047-r2-c.png
+2026-12-22T07:03:55.840Z file screenshots\TC-047-r2.png
+2026-12-22T07:04:02.111Z file screenshots\TC-047-r2b.png
+2026-12-22T07:04:11.255Z file screenshots\TC-047-s3.png
+2026-12-22T07:04:12.085Z file screenshots\look\TC-047-r2b+TC-047-s3.jpg
+2026-12-22T07:04:23.676Z file screenshots\TC-047-s3b.png
+2026-12-22T07:04:41.803Z file screenshots\TC-047-s7a.png
+2026-12-22T07:04:54.527Z file screenshots\TC-047-s5.png
+2026-12-22T07:05:11.581Z file screenshots\TC-047-s5f.png
+2026-12-22T07:05:12.383Z file screenshots\look\TC-047-s5+TC-047-s5f.jpg
+2026-12-22T07:05:20.278Z file screenshots\TC-047-s5f2.png
+2026-12-22T07:05:20.641Z file screenshots\look\TC-047-s5+TC-047-s5f2.jpg
+2026-12-22T07:05:41.088Z file screenshots\TC-047-s5f3.png
+2026-12-22T07:06:00.971Z back 
+2026-12-22T07:06:03.114Z tapif Cancel
+2026-12-22T07:06:03.512Z pull-logs R1-b
+2026-12-22T07:06:31.369Z texts 
+2026-12-22T07:06:08.545Z file logs\R1-b-20261222-150603
+2026-12-22T07:07:10.099Z restart RFCW2198L7B
+2026-12-22T07:07:18.588Z logcat start
+2026-12-22T07:07:20.065Z build 
+2026-12-22T07:07:20.402Z shot r1c-start
+2026-12-22T07:07:24.874Z look r1c-start
+2026-12-22T07:07:30.569Z case TC-039
+2026-12-22T07:07:30.750Z back 
+2026-12-22T07:07:33.916Z texts 
+2026-12-22T07:07:38.096Z do id btnSetting ;; scrollto About ;; lbl About ;; waitfor Version --timeout 8 ;; b
+2026-12-22T07:07:38.099Z id btnSetting
+2026-12-22T07:07:38.685Z scrollto About
+2026-12-22T07:07:38.862Z lbl About
+2026-12-22T07:07:39.272Z waitfor Version --timeout 8
+2026-12-22T07:07:48.967Z els Switch
+2026-12-22T07:07:49.344Z shot r1c-debug1
+2026-12-22T07:07:52.749Z look r1c-debug1
+2026-12-22T07:07:58.757Z lbl About
+2026-12-22T07:07:59.570Z waitfor Version --timeout 8
+2026-12-22T07:07:59.864Z burst 61 289 8
+2026-12-22T07:07:21.528Z file screenshots\r1c-start.png
+2026-12-22T07:07:25.012Z file screenshots\look\r1c-start.jpg
+2026-12-22T07:07:48.304Z file screenshots\waitfor-timeout-20261222-150748.png
+2026-12-22T07:07:48.596Z file screenshots\do-fail-20261222-150748.png
+2026-12-22T07:07:49.661Z file screenshots\r1c-debug1.png
+2026-12-22T07:07:52.843Z file screenshots\look\r1c-debug1.jpg
+2026-12-22T07:08:01.322Z waitfor Debug settings --timeout 8
+2026-12-22T07:08:01.639Z shot r1c-debug2
+2026-12-22T07:08:02.140Z look r1c-debug2
+2026-12-22T07:08:08.264Z tap 918 1000
+2026-12-22T07:08:08.716Z shot r1c-debug-off
+2026-12-22T07:08:09.236Z look r1c-debug-off --crop 600-1600
+2026-12-22T07:08:15.483Z fingerdrag 540 1400 540 900
+2026-12-22T07:08:16.393Z texts 
+2026-12-22T07:08:20.383Z id confirmButton
+2026-12-22T07:08:21.022Z launch 
+2026-12-22T07:08:26.036Z tapif Later
+2026-12-22T07:08:26.477Z lbl Mine
+2026-12-22T07:08:28.999Z texts 
+2026-12-22T07:08:29.308Z shot r1c-mine-free
+2026-12-22T07:08:34.141Z lbl Home
+2026-12-22T07:08:34.689Z lbl AI Edit Agent
+2026-12-22T07:08:38.105Z texts 
+2026-12-22T07:08:38.377Z shot r1c-agent-open
+2026-12-22T07:08:39.461Z look r1c-agent-open
+2026-12-22T07:08:45.159Z tap 78 165
+2026-12-22T07:08:47.591Z texts 
+2026-12-22T07:08:51.854Z lbl AI Edit Agent
+2026-12-22T07:08:52.521Z tapif close_btn
+2026-12-22T07:08:53.261Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T07:09:10.338Z texts 
+2026-12-22T07:09:10.583Z shot r1c-agent-free
+2026-12-22T07:09:15.748Z lbl Try now
+2026-12-22T07:09:18.422Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T07:09:18.872Z els 
+2026-12-22T07:09:19.225Z shot r1c-agent-chat0
+2026-12-22T07:09:19.796Z look r1c-agent-chat0
+2026-12-22T07:09:24.468Z id info_btn
+2026-12-22T07:09:27.410Z texts 
+2026-12-22T07:09:27.744Z shot TC-039-info-before
+2026-12-22T07:09:31.909Z lbl Confirm
+2026-12-22T07:09:32.972Z id expand_upload_btn
+2026-12-22T07:09:33.753Z waitfor Stock --timeout 10
+2026-12-22T07:09:34.453Z shot TC-039-picker
+2026-12-22T07:09:35.934Z look TC-039-picker
+2026-12-22T07:09:41.468Z tap 538 567
+2026-12-22T07:09:41.965Z shot TC-039-photo
+2026-12-22T07:09:43.401Z lbl Next
+2026-12-22T07:09:46.282Z tapif OK
+2026-12-22T07:09:46.970Z texts 
+2026-12-22T07:09:49.876Z shot TC-039-attached
+2026-12-22T07:09:50.480Z look TC-039-attached
+2026-12-22T07:09:56.680Z id chat_edit_text
+2026-12-22T07:09:57.578Z type Make it a watercolor painting
+2026-12-22T07:09:59.122Z hidekb 
+2026-12-22T07:09:59.875Z shot TC-039-r1-c
+2026-12-22T07:10:00.549Z id edit_text_enter_btn
+2026-12-22T07:10:09.589Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T07:10:59.488Z shot TC-039-r1
+2026-12-22T07:11:00.471Z texts 
+2026-12-22T07:11:05.147Z bottom 
+2026-12-22T07:11:05.606Z texts 
+2026-12-22T07:11:06.034Z shot TC-039-result
+2026-12-22T07:11:06.854Z look TC-039-r1 TC-039-result
+2026-12-22T07:11:32.767Z lbl 改成水彩速寫
+2026-12-22T07:11:34.697Z texts 
+2026-12-22T07:11:35.231Z hidekb 
+2026-12-22T07:11:35.646Z shot TC-039-r2-c
+2026-12-22T07:11:36.753Z id edit_text_enter_btn
+2026-12-22T07:11:45.905Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T07:12:33.190Z shot TC-039-r2
+2026-12-22T07:12:34.044Z texts 
+2026-12-22T07:12:38.961Z bottom 
+2026-12-22T07:12:39.378Z texts 
+2026-12-22T07:12:39.790Z shot TC-039-r2-bottom
+2026-12-22T07:12:40.610Z look TC-039-r2-bottom
+2026-12-22T07:12:50.866Z case TC-039
+2026-12-22T07:12:51.020Z lbl 柔化眼下陰影
+2026-12-22T07:12:56.047Z shot TC-039-room
+2026-12-22T07:12:57.287Z texts 
+2026-12-22T07:12:57.647Z look TC-039-room
+2026-12-22T07:13:04.195Z els 
+2026-12-22T07:13:11.873Z lbl Smooth
+2026-12-22T07:13:15.601Z shot TC-039-smooth
+2026-12-22T07:13:16.779Z look TC-039-smooth
+2026-12-22T07:13:17.064Z els 
+2026-12-22T07:13:22.879Z fingerdrag 540 820 760 900 10
+2026-12-22T07:13:25.973Z els 
+2026-12-22T07:13:29.628Z shot TC-039-smoothed
+2026-12-22T07:13:30.756Z id applyBtn
+2026-12-22T07:13:34.403Z shot TC-039-after-check
+2026-12-22T07:13:35.509Z texts 
+2026-12-22T07:13:35.821Z look TC-039-smoothed TC-039-after-check
+2026-12-22T07:13:41.624Z id applyBtn
+2026-12-22T07:13:45.290Z shot TC-039-editroom
+2026-12-22T07:13:46.387Z texts 
+2026-12-22T07:13:46.750Z look TC-039-editroom
+2026-12-22T07:13:52.285Z lbl AI Edit Agent
+2026-12-22T07:13:56.975Z shot TC-039-back-chat
+2026-12-22T07:13:57.642Z texts 
+2026-12-22T07:13:58.053Z look TC-039-back-chat
+2026-12-22T07:14:07.000Z scrollto Result 1
+2026-12-22T07:14:12.518Z shot TC-039-history
+2026-12-22T07:14:13.449Z look TC-039-history --h 500
+2026-12-22T07:14:24.662Z run-log set TC-039 Pass
+2026-12-22T07:08:01.973Z file screenshots\r1c-debug2.png
+2026-12-22T07:08:02.233Z file screenshots\look\r1c-debug2.jpg
+2026-12-22T07:08:09.055Z file screenshots\r1c-debug-off.png
+2026-12-22T07:08:09.338Z file screenshots\look\r1c-debug-off_600-1600.jpg
+2026-12-22T07:08:29.778Z file screenshots\r1c-mine-free.png
+2026-12-22T07:08:39.210Z file screenshots\r1c-agent-open.png
+2026-12-22T07:08:39.606Z file screenshots\look\r1c-agent-open.jpg
+2026-12-22T07:09:10.146Z file screenshots\waitfor-timeout-20261222-150909.png
+2026-12-22T07:09:11.205Z file screenshots\r1c-agent-free.png
+2026-12-22T07:09:19.613Z file screenshots\r1c-agent-chat0.png
+2026-12-22T07:09:19.888Z file screenshots\look\r1c-agent-chat0.jpg
+2026-12-22T07:09:28.183Z file screenshots\TC-039-info-before.png
+2026-12-22T07:09:35.741Z file screenshots\TC-039-picker.png
+2026-12-22T07:09:36.074Z file screenshots\look\TC-039-picker.jpg
+2026-12-22T07:09:43.205Z file screenshots\TC-039-photo.png
+2026-12-22T07:09:50.314Z file screenshots\TC-039-attached.png
+2026-12-22T07:09:50.572Z file screenshots\look\TC-039-attached.jpg
+2026-12-22T07:10:00.383Z file screenshots\TC-039-r1-c.png
+2026-12-22T07:11:00.308Z file screenshots\TC-039-r1.png
+2026-12-22T07:11:06.694Z file screenshots\TC-039-result.png
+2026-12-22T07:11:07.003Z file screenshots\look\TC-039-r1+TC-039-result.jpg
+2026-12-22T07:11:36.602Z file screenshots\TC-039-r2-c.png
+2026-12-22T07:12:33.902Z file screenshots\TC-039-r2.png
+2026-12-22T07:12:40.448Z file screenshots\TC-039-r2-bottom.png
+2026-12-22T07:12:40.701Z file screenshots\look\TC-039-r2-bottom.jpg
+2026-12-22T07:12:57.100Z file screenshots\TC-039-room.png
+2026-12-22T07:12:57.753Z file screenshots\look\TC-039-room.jpg
+2026-12-22T07:13:16.594Z file screenshots\TC-039-smooth.png
+2026-12-22T07:13:16.893Z file screenshots\look\TC-039-smooth.jpg
+2026-12-22T07:13:30.562Z file screenshots\TC-039-smoothed.png
+2026-12-22T07:13:35.319Z file screenshots\TC-039-after-check.png
+2026-12-22T07:13:35.981Z file screenshots\look\TC-039-smoothed+TC-039-after-check.jpg
+2026-12-22T07:13:46.196Z file screenshots\TC-039-editroom.png
+2026-12-22T07:13:46.858Z file screenshots\look\TC-039-editroom.jpg
+2026-12-22T07:13:57.483Z file screenshots\TC-039-back-chat.png
+2026-12-22T07:13:58.151Z file screenshots\look\TC-039-back-chat.jpg
+2026-12-22T07:14:13.249Z file screenshots\TC-039-history.png
+2026-12-22T07:14:13.544Z file screenshots\look\TC-039-history.jpg
+2026-12-22T07:14:30.112Z case TC-040
+2026-12-22T07:14:30.268Z bottom 
+2026-12-22T07:14:31.841Z scrollto 柔化眼下陰影
+2026-12-22T07:14:32.409Z lbl 柔化眼下陰影
+2026-12-22T07:14:37.131Z shot TC-040-room
+2026-12-22T07:14:38.380Z look TC-040-room --crop 1700-2340
+2026-12-22T07:14:43.891Z lbl AI Glow Up
+2026-12-22T07:14:48.516Z shot TC-040-glowup
+2026-12-22T07:14:49.629Z texts 
+2026-12-22T07:14:49.877Z look TC-040-glowup
+2026-12-22T07:14:57.247Z tap 918 680
+2026-12-22T07:14:59.631Z shot TC-040-glowup2
+2026-12-22T07:15:00.774Z els 
+2026-12-22T07:15:01.011Z look TC-040-glowup2
+2026-12-22T07:15:05.321Z id generate_btn
+2026-12-22T07:15:10.783Z shot TC-040-gen
+2026-12-22T07:15:11.574Z texts 
+2026-12-22T07:15:12.769Z look TC-040-gen
+2026-12-22T07:15:17.407Z back 
+2026-12-22T07:15:20.546Z shot TC-040-after-premium
+2026-12-22T07:15:21.601Z look TC-040-after-premium --h 500
+2026-12-22T07:15:27.945Z id close_btn
+2026-12-22T07:15:30.907Z tapif Leave
+2026-12-22T07:15:31.404Z lbl Auto
+2026-12-22T07:15:35.011Z shot TC-040-auto
+2026-12-22T07:15:35.832Z els 
+2026-12-22T07:15:36.110Z look TC-040-auto
+2026-12-22T07:15:44.782Z els 
+2026-12-22T07:15:47.990Z id top_button
+2026-12-22T07:15:50.440Z shot TC-040-auto-ok
+2026-12-22T07:15:51.375Z look TC-040-auto-ok --crop 0-400
+2026-12-22T07:15:51.650Z els 
+2026-12-22T07:15:56.792Z id closeBtn
+2026-12-22T07:16:00.451Z texts 
+2026-12-22T07:16:00.810Z lbl Beautify
+2026-12-22T07:16:04.533Z shot TC-040-er-room
+2026-12-22T07:16:05.445Z lbl AI Glow Up
+2026-12-22T07:16:10.069Z shot TC-040-er-glowup
+2026-12-22T07:16:10.893Z look TC-040-er-room TC-040-er-glowup
+2026-12-22T07:16:17.488Z tap 918 680
+2026-12-22T07:16:19.848Z id generate_btn
+2026-12-22T07:16:25.394Z texts 
+2026-12-22T07:16:26.883Z shot TC-040-er-gen
+2026-12-22T07:16:27.521Z back 
+2026-12-22T07:16:31.354Z id close_btn
+2026-12-22T07:16:33.827Z lbl Auto
+2026-12-22T07:16:37.467Z shot TC-040-er-auto
+2026-12-22T07:16:38.709Z look TC-040-er-gen TC-040-er-auto --h 500
+2026-12-22T07:16:45.500Z els 
+2026-12-22T07:16:45.784Z id applyBtn
+2026-12-22T07:16:50.365Z shot TC-040-er-auto-check
+2026-12-22T07:16:51.014Z texts 
+2026-12-22T07:16:55.747Z look TC-040-er-auto-check --h 500
+2026-12-22T07:16:59.998Z back 
+2026-12-22T07:17:06.882Z id closeBtn
+2026-12-22T07:17:09.452Z tapif Leave
+2026-12-22T07:17:09.942Z els 
+2026-12-22T07:17:10.285Z texts 
+2026-12-22T07:17:14.439Z id closeBtn
+2026-12-22T07:17:17.054Z lbl AI Edit Agent
+2026-12-22T07:17:21.822Z bottom 
+2026-12-22T07:17:22.188Z scrollto 柔化眼下陰影
+2026-12-22T07:17:25.774Z lbl 柔化眼下陰影
+2026-12-22T07:17:30.344Z lbl Auto
+2026-12-22T07:17:34.099Z shot TC-040-auto2
+2026-12-22T07:17:34.644Z look TC-040-auto2 --h 500
+2026-12-22T07:17:44.378Z shot TC-040-newchat
+2026-12-22T07:17:44.898Z els 
+2026-12-22T07:17:45.304Z tap 1010 160
+2026-12-22T07:17:47.802Z texts 
+2026-12-22T07:17:51.400Z shot TC-040-sidebar
+2026-12-22T07:17:51.947Z lbl Watercolor portrait
+2026-12-22T07:17:57.078Z bottom 
+2026-12-22T07:17:57.460Z texts 
+2026-12-22T07:14:38.194Z file screenshots\TC-040-room.png
+2026-12-22T07:14:38.496Z file screenshots\look\TC-040-room_1700-2340.jpg
+2026-12-22T07:14:49.429Z file screenshots\TC-040-glowup.png
+2026-12-22T07:14:49.988Z file screenshots\look\TC-040-glowup.jpg
+2026-12-22T07:15:00.587Z file screenshots\TC-040-glowup2.png
+2026-12-22T07:15:01.116Z file screenshots\look\TC-040-glowup2.jpg
+2026-12-22T07:15:11.415Z file screenshots\TC-040-gen.png
+2026-12-22T07:15:12.874Z file screenshots\look\TC-040-gen.jpg
+2026-12-22T07:15:21.421Z file screenshots\TC-040-after-premium.png
+2026-12-22T07:15:21.710Z file screenshots\look\TC-040-after-premium.jpg
+2026-12-22T07:15:35.667Z file screenshots\TC-040-auto.png
+2026-12-22T07:15:36.207Z file screenshots\look\TC-040-auto.jpg
+2026-12-22T07:15:51.189Z file screenshots\TC-040-auto-ok.png
+2026-12-22T07:15:51.474Z file screenshots\look\TC-040-auto-ok_0-400.jpg
+2026-12-22T07:16:05.263Z file screenshots\TC-040-er-room.png
+2026-12-22T07:16:10.702Z file screenshots\TC-040-er-glowup.png
+2026-12-22T07:16:11.052Z file screenshots\look\TC-040-er-room+TC-040-er-glowup.jpg
+2026-12-22T07:16:27.362Z file screenshots\TC-040-er-gen.png
+2026-12-22T07:16:38.534Z file screenshots\TC-040-er-auto.png
+2026-12-22T07:16:38.891Z file screenshots\look\TC-040-er-gen+TC-040-er-auto.jpg
+2026-12-22T07:16:50.852Z file screenshots\TC-040-er-auto-check.png
+2026-12-22T07:16:55.836Z file screenshots\look\TC-040-er-auto-check.jpg
+2026-12-22T07:17:34.482Z file screenshots\TC-040-auto2.png
+2026-12-22T07:17:34.728Z file screenshots\look\TC-040-auto2.jpg
+2026-12-22T07:17:44.739Z file screenshots\TC-040-newchat.png
+2026-12-22T07:17:51.789Z file screenshots\TC-040-sidebar.png
+2026-12-22T07:18:00.970Z lbl 柔化眼下陰影
+2026-12-22T07:18:05.908Z lbl Auto
+2026-12-22T07:18:09.566Z shot TC-040-auto3
+2026-12-22T07:18:10.682Z look TC-040-auto3 --h 500
+2026-12-22T07:18:19.869Z shot TC-040-chip2-later
+2026-12-22T07:18:20.951Z texts 
+2026-12-22T07:18:35.531Z lbl AI Edit Agent
+2026-12-22T07:18:40.260Z bottom 
+2026-12-22T07:18:40.741Z texts 
+2026-12-22T07:18:41.232Z lbl 柔化眼下陰影
+2026-12-22T07:18:47.122Z shot TC-040-chip3
+2026-12-22T07:18:48.091Z texts 
+2026-12-22T07:18:52.116Z lbl Auto
+2026-12-22T07:18:56.683Z shot TC-040-auto4
+2026-12-22T07:18:58.017Z look TC-040-auto4 --h 500
+2026-12-22T07:19:03.801Z id applyBtn
+2026-12-22T07:19:08.457Z shot TC-040-auto-check
+2026-12-22T07:19:09.117Z texts 
+2026-12-22T07:19:14.396Z look TC-040-auto-check --h 500
+2026-12-22T07:19:20.317Z back 
+2026-12-22T07:19:27.622Z id closeBtn
+2026-12-22T07:19:30.263Z tapif Leave
+2026-12-22T07:19:30.796Z els 
+2026-12-22T07:19:31.130Z texts 
+2026-12-22T07:19:31.466Z shot TC-040-left
+2026-12-22T07:19:42.964Z run-log set TC-040 Pass
+2026-12-22T07:18:10.492Z file screenshots\TC-040-auto3.png
+2026-12-22T07:18:10.792Z file screenshots\look\TC-040-auto3.jpg
+2026-12-22T07:18:20.744Z file screenshots\TC-040-chip2-later.png
+2026-12-22T07:18:47.896Z file screenshots\TC-040-chip3.png
+2026-12-22T07:18:57.842Z file screenshots\TC-040-auto4.png
+2026-12-22T07:18:58.144Z file screenshots\look\TC-040-auto4.jpg
+2026-12-22T07:19:08.959Z file screenshots\TC-040-auto-check.png
+2026-12-22T07:19:14.501Z file screenshots\look\TC-040-auto-check.jpg
+2026-12-22T07:19:32.188Z file screenshots\TC-040-left.png
+2026-12-22T07:19:47.779Z case TC-041
+2026-12-22T07:19:47.940Z id closeBtn
+2026-12-22T07:19:50.590Z texts 
+2026-12-22T07:19:50.967Z lbl AI Edit Agent
+2026-12-22T07:19:55.673Z bottom 
+2026-12-22T07:19:56.163Z texts 
+2026-12-22T07:19:56.633Z shot TC-041-pre-chat
+2026-12-22T07:20:00.706Z els 
+2026-12-22T07:20:01.164Z look TC-041-pre-chat --crop 1600-2200
+2026-12-22T07:20:07.045Z tap 646 1738
+2026-12-22T07:20:08.662Z tap 452 1738
+2026-12-22T07:20:10.174Z els 
+2026-12-22T07:20:13.330Z shot TC-041-composer
+2026-12-22T07:20:13.932Z look TC-041-composer --crop 1500-2200
+2026-12-22T07:20:19.067Z id chat_edit_text
+2026-12-22T07:20:20.002Z type Make it a pastel pencil drawing
+2026-12-22T07:20:21.380Z hidekb 
+2026-12-22T07:20:22.185Z shot TC-041-r3-c
+2026-12-22T07:20:22.812Z id edit_text_enter_btn
+2026-12-22T07:20:32.011Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T07:25:13.518Z shot TC-041-r3
+2026-12-22T07:25:14.199Z texts 
+2026-12-22T07:26:29.465Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T07:19:57.057Z file screenshots\TC-041-pre-chat.png
+2026-12-22T07:20:01.261Z file screenshots\look\TC-041-pre-chat_1600-2200.jpg
+2026-12-22T07:20:13.773Z file screenshots\TC-041-composer.png
+2026-12-22T07:20:14.019Z file screenshots\look\TC-041-composer_1500-2200.jpg
+2026-12-22T07:20:22.659Z file screenshots\TC-041-r3-c.png
+2026-12-22T07:25:13.359Z file screenshots\waitfor-timeout-20261222-152512.png
+2026-12-22T07:25:14.056Z file screenshots\TC-041-r3.png
+2026-12-22T07:30:32.026Z texts 
+2026-12-22T07:30:32.496Z shot TC-041-r3b
+2026-12-22T07:30:33.310Z look TC-041-r3b
+2026-12-22T07:30:48.966Z back 
+2026-12-22T07:30:53.168Z texts 
+2026-12-22T07:30:56.324Z shot TC-041-afterback
+2026-12-22T07:30:57.910Z texts 
+2026-12-22T07:30:58.142Z look TC-041-afterback --h 500
+2026-12-22T07:31:02.694Z tapif Cancel
+2026-12-22T07:31:05.124Z lbl AI Edit Agent
+2026-12-22T07:31:09.813Z tapif close_btn
+2026-12-22T07:31:10.472Z id toggle_sidebar_btn
+2026-12-22T07:31:13.481Z lbl Watercolor portrait
+2026-12-22T07:31:18.334Z bottom 
+2026-12-22T07:31:18.747Z texts 
+2026-12-22T07:31:19.176Z shot TC-041-reopened
+2026-12-22T07:31:25.805Z case TC-041
+2026-12-22T07:31:25.972Z scrollto 柔化眼下陰影
+2026-12-22T07:31:29.766Z lbl 柔化眼下陰影
+2026-12-22T07:31:35.481Z shot TC-041-room
+2026-12-22T07:31:36.697Z texts 
+2026-12-22T07:31:37.062Z lbl Smooth
+2026-12-22T07:31:40.733Z fingerdrag 540 820 760 900 10
+2026-12-22T07:31:42.764Z id applyBtn
+2026-12-22T07:31:45.437Z id applyBtn
+2026-12-22T07:31:50.119Z shot TC-041-editroom
+2026-12-22T07:31:51.343Z texts 
+2026-12-22T07:31:54.804Z lbl AI Edit Agent
+2026-12-22T07:32:00.534Z shot TC-041-back-chat
+2026-12-22T07:32:01.310Z texts 
+2026-12-22T07:32:01.804Z look TC-041-room TC-041-editroom TC-041-back-chat
+2026-12-22T07:32:09.397Z id chat_edit_text
+2026-12-22T07:32:10.447Z type Add a muted palette
+2026-12-22T07:32:11.934Z hidekb 
+2026-12-22T07:32:12.718Z id edit_text_enter_btn
+2026-12-22T07:32:17.513Z shot TC-041-limit
+2026-12-22T07:32:18.371Z texts 
+2026-12-22T07:32:18.640Z look TC-041-limit --h 500
+2026-12-22T07:32:22.039Z els 
+2026-12-22T07:32:29.191Z id button_close
+2026-12-22T07:32:31.866Z texts 
+2026-12-22T07:32:32.345Z run-log set TC-041 Pass
+2026-12-22T07:30:31.862Z file screenshots\waitfor-timeout-20261222-153031.png
+2026-12-22T07:30:33.151Z file screenshots\TC-041-r3b.png
+2026-12-22T07:30:33.405Z file screenshots\look\TC-041-r3b.jpg
+2026-12-22T07:30:57.703Z file screenshots\TC-041-afterback.png
+2026-12-22T07:30:58.278Z file screenshots\look\TC-041-afterback.jpg
+2026-12-22T07:31:19.780Z file screenshots\TC-041-reopened.png
+2026-12-22T07:31:36.517Z file screenshots\TC-041-room.png
+2026-12-22T07:31:51.161Z file screenshots\TC-041-editroom.png
+2026-12-22T07:32:01.151Z file screenshots\TC-041-back-chat.png
+2026-12-22T07:32:02.026Z file screenshots\look\TC-041-room+TC-041-editroom+TC-041-back-chat.jpg
+2026-12-22T07:32:18.204Z file screenshots\TC-041-limit.png
+2026-12-22T07:32:18.751Z file screenshots\look\TC-041-limit.jpg
+2026-12-22T07:32:41.745Z shot r1c-end
+2026-12-22T07:32:42.590Z pull-logs R1-c --end
+2026-12-22T07:32:46.527Z logcat status
+2026-12-22T07:32:42.432Z file screenshots\r1c-end.png
+2026-12-22T07:32:50.148Z file logs\R1-c-20261222-153242
+2026-12-22T07:54:14.615Z run-log set TC-025 Not run
+2026-12-22T07:54:14.837Z run-log set TC-027 Not run
+2026-12-22T07:54:15.038Z run-log set TC-028 Not run
+2026-12-22T07:54:15.215Z run-log set TC-029 Not run
+2026-12-22T07:54:15.416Z run-log set TC-030 Not run
+2026-12-22T07:54:15.616Z run-log set TC-031 Not run
+2026-12-22T07:54:15.797Z run-log set TC-033 Not run
+2026-12-22T07:54:15.965Z run-log set TC-034 Not run
+2026-12-22T07:54:16.139Z run-log set TC-035 Not run
+2026-12-22T07:54:16.304Z run-log set TC-036 Not run
+2026-12-22T07:54:16.473Z run-log set TC-037 Not run
+2026-12-22T07:54:16.644Z run-log set TC-038 Not run
+2026-12-22T07:54:39.056Z restart RFCW2198L7B
+2026-12-22T07:54:47.596Z logcat start
+2026-12-22T07:54:48.655Z build 
+2026-12-22T07:55:26.672Z shot b2-start
+2026-12-22T07:55:27.805Z look b2-start
+2026-12-22T07:55:33.913Z do id btnSetting ;; scrollto About ;; lbl About ;; waitfor Version --timeout 8 ;; b
+2026-12-22T07:55:33.915Z id btnSetting
+2026-12-22T07:55:34.371Z scrollto About
+2026-12-22T07:55:34.539Z lbl About
+2026-12-22T07:55:34.952Z waitfor Version --timeout 8
+2026-12-22T07:55:44.308Z shot dbg-before
+2026-12-22T07:55:44.804Z look dbg-before
+2026-12-22T07:55:50.877Z do tap 160 1586 ;; waitfor Version --timeout 8 ;; burst 61 289 8 ;; waitfor "Debug 
+2026-12-22T07:55:50.879Z tap 160 1586
+2026-12-22T07:55:51.061Z waitfor Version --timeout 8
+2026-12-22T07:55:53.212Z burst 61 289 8
+2026-12-22T07:55:54.401Z waitfor Debug settings --timeout 8
+2026-12-22T07:55:54.663Z shot dbg-before
+2026-12-22T07:55:55.164Z look dbg-before
+2026-12-22T07:56:00.326Z tap 918 1001
+2026-12-22T07:56:00.776Z shot dbg-after
+2026-12-22T07:56:01.297Z look dbg-after --crop 600-1500
+2026-12-22T07:56:06.735Z id confirmButton
+2026-12-22T07:56:07.308Z launch 
+2026-12-22T07:56:12.361Z tapif close_btn
+2026-12-22T07:56:12.734Z lbl Mine
+2026-12-22T07:56:15.103Z shot mine-premium
+2026-12-22T07:56:16.330Z look mine-premium --crop 0-1000
+2026-12-22T07:56:20.898Z look mine-premium
+2026-12-22T07:56:21.203Z els 
+2026-12-22T07:56:26.194Z id left_button
+2026-12-22T07:56:27.734Z tap 945 2150
+2026-12-22T07:56:31.383Z shot mine-premium
+2026-12-22T07:56:32.348Z look mine-premium
+2026-12-22T07:56:38.879Z case TC-025
+2026-12-22T07:56:39.041Z tap 108 2150
+2026-12-22T07:56:39.535Z do lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell AI Edit Agent your requir
+2026-12-22T07:56:39.537Z lbl AI Edit Agent
+2026-12-22T07:56:40.044Z tapif close_btn
+2026-12-22T07:56:40.178Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T07:56:42.328Z id expand_upload_btn
+2026-12-22T07:56:43.319Z waitfor Next|Stock --timeout 10
+2026-12-22T07:56:43.579Z shot picker-top
+2026-12-22T07:56:44.870Z look picker-top
+2026-12-22T07:56:50.377Z fingerdrag 540 1900 540 600 12
+2026-12-22T07:56:52.367Z shot picker-2
+2026-12-22T07:56:53.519Z fingerdrag 540 1900 540 600 12
+2026-12-22T07:56:55.554Z shot picker-3
+2026-12-22T07:56:56.701Z look picker-2 picker-3
+2026-12-22T07:57:28.009Z back 
+2026-12-22T07:57:29.114Z case TC-025
+2026-12-22T07:57:29.280Z do ?back ;; ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell
+2026-12-22T07:57:29.282Z back 
+2026-12-22T07:57:29.983Z tapif Cancel
+2026-12-22T07:57:30.274Z lbl AI Edit Agent
+2026-12-22T07:57:30.696Z tapif close_btn
+2026-12-22T07:57:30.796Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T07:57:32.986Z id expand_upload_btn
+2026-12-22T07:57:33.612Z waitfor Stock --timeout 10
+2026-12-22T07:57:36.000Z fingerdrag 540 500 540 1900 12
+2026-12-22T07:57:36.976Z fingerdrag 540 500 540 1900 12
+2026-12-22T07:57:38.017Z tap 885 567
+2026-12-22T07:57:38.544Z shot TC-025-photo
+2026-12-22T07:57:39.697Z lbl Next
+2026-12-22T07:57:42.449Z tapif OK
+2026-12-22T07:57:43.176Z id chat_edit_text
+2026-12-22T07:57:44.110Z type Give it dim, yellowish indoor lighting, like an old tungsten lamp
+2026-12-22T07:57:45.608Z hidekb 
+2026-12-22T07:57:46.447Z shot TC-025-r1-c
+2026-12-22T07:57:47.064Z id edit_text_enter_btn
+2026-12-22T07:57:56.016Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T07:55:27.613Z file screenshots\b2-start.png
+2026-12-22T07:55:27.938Z file screenshots\look\b2-start.jpg
+2026-12-22T07:55:43.743Z file screenshots\waitfor-timeout-20261222-155543.png
+2026-12-22T07:55:44.040Z file screenshots\do-fail-20261222-155543.png
+2026-12-22T07:55:55.002Z file screenshots\dbg-before.png
+2026-12-22T07:55:55.246Z file screenshots\look\dbg-before.jpg
+2026-12-22T07:56:01.125Z file screenshots\dbg-after.png
+2026-12-22T07:56:01.377Z file screenshots\look\dbg-after_600-1500.jpg
+2026-12-22T07:56:16.467Z file screenshots\look\mine-premium_0-1000.jpg
+2026-12-22T07:56:32.145Z file screenshots\mine-premium.png
+2026-12-22T07:56:32.468Z file screenshots\look\mine-premium.jpg
+2026-12-22T07:56:44.680Z file screenshots\picker-top.png
+2026-12-22T07:56:45.013Z file screenshots\look\picker-top.jpg
+2026-12-22T07:56:53.315Z file screenshots\picker-2.png
+2026-12-22T07:56:56.481Z file screenshots\picker-3.png
+2026-12-22T07:56:56.912Z file screenshots\look\picker-2+picker-3.jpg
+2026-12-22T07:57:39.506Z file screenshots\TC-025-photo.png
+2026-12-22T07:58:49.737Z shot TC-025-r1
+2026-12-22T07:58:50.687Z texts 
+2026-12-22T07:58:56.268Z id chat_edit_text
+2026-12-22T07:58:57.277Z type Make the whole photo darker and give it a strong yellow color cast
+2026-12-22T07:58:58.952Z hidekb 
+2026-12-22T07:58:59.396Z shot TC-025-r2-c
+2026-12-22T07:59:00.357Z id edit_text_enter_btn
+2026-12-22T07:59:09.503Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T07:59:56.781Z shot TC-025-r2
+2026-12-22T07:59:57.901Z texts 
+2026-12-22T08:00:02.392Z lbl 淡化黃色色偏
+2026-12-22T08:00:07.377Z shot TC-025-room
+2026-12-22T08:00:08.743Z look TC-025-r2 TC-025-room
+2026-12-22T08:00:22.642Z run-log set TC-025 Pass
+2026-12-22T08:00:08.545Z file screenshots\TC-025-room.png
+2026-12-22T08:00:08.906Z file screenshots\look\TC-025-r2+TC-025-room.jpg
+2026-12-22T08:00:35.951Z case TC-027
+2026-12-22T08:00:36.121Z launch 
+2026-12-22T08:00:42.182Z tapif Cancel
+2026-12-22T08:00:43.129Z case TC-027
+2026-12-22T08:00:43.301Z do ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell AI Edit 
+2026-12-22T08:00:43.303Z tapif Cancel
+2026-12-22T08:00:43.902Z lbl AI Edit Agent
+2026-12-22T08:00:44.577Z tapif close_btn
+2026-12-22T08:00:44.932Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T08:00:45.219Z id expand_upload_btn
+2026-12-22T08:00:45.496Z waitfor Stock --timeout 10
+2026-12-22T08:00:47.980Z fingerdrag 540 1900 540 500 12
+2026-12-22T08:00:49.011Z fingerdrag 540 1900 540 500 12
+2026-12-22T08:00:50.029Z tap 885 1000
+2026-12-22T08:00:50.608Z shot TC-027-photo
+2026-12-22T08:00:51.928Z lbl Next
+2026-12-22T08:00:54.871Z tapif OK
+2026-12-22T08:00:55.628Z id chat_edit_text
+2026-12-22T08:00:56.664Z type Put him on a busy, crowded city street full of people and shop signs
+2026-12-22T08:00:58.398Z hidekb 
+2026-12-22T08:00:58.777Z shot TC-027-r1-c
+2026-12-22T08:00:59.415Z id edit_text_enter_btn
+2026-12-22T08:01:08.404Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:02:09.310Z shot TC-027-r1
+2026-12-22T08:02:10.202Z texts 
+2026-12-22T08:02:10.961Z id chat_edit_text
+2026-12-22T08:02:11.994Z type Make it a candid street photo with lots of background detail
+2026-12-22T08:02:13.634Z hidekb 
+2026-12-22T08:02:14.053Z shot TC-027-r2-c
+2026-12-22T08:02:14.982Z id edit_text_enter_btn
+2026-12-22T08:02:24.181Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:03:11.851Z shot TC-027-r2
+2026-12-22T08:03:12.848Z texts 
+2026-12-22T08:03:13.614Z id chat_edit_text
+2026-12-22T08:03:14.713Z type Change his jacket to a red leather jacket
+2026-12-22T08:03:16.379Z hidekb 
+2026-12-22T08:03:16.799Z shot TC-027-r3-c
+2026-12-22T08:03:17.646Z id edit_text_enter_btn
+2026-12-22T08:03:26.862Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:04:18.881Z shot TC-027-r3
+2026-12-22T08:04:19.754Z texts 
+2026-12-22T08:06:48.671Z texts 
+2026-12-22T08:06:49.139Z run-log set TC-027 Inconclusive
+2026-12-22T08:06:55.604Z case TC-028
+2026-12-22T08:06:55.764Z launch 
+2026-12-22T08:07:01.862Z tapif Cancel
+2026-12-22T08:07:02.759Z case TC-028
+2026-12-22T08:07:02.924Z do ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell AI Edit 
+2026-12-22T08:07:02.927Z tapif Cancel
+2026-12-22T08:07:03.467Z lbl AI Edit Agent
+2026-12-22T08:07:04.025Z tapif close_btn
+2026-12-22T08:07:04.170Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T08:07:06.375Z id expand_upload_btn
+2026-12-22T08:07:07.198Z waitfor Stock --timeout 10
+2026-12-22T08:07:09.631Z fingerdrag 540 500 540 1900 12
+2026-12-22T08:07:10.466Z fingerdrag 540 500 540 1900 12
+2026-12-22T08:07:11.437Z tap 195 910
+2026-12-22T08:07:11.963Z shot TC-028-photo
+2026-12-22T08:07:13.610Z lbl Next
+2026-12-22T08:07:16.398Z tapif OK
+2026-12-22T08:07:17.289Z id chat_edit_text
+2026-12-22T08:07:18.308Z type Make it look like a grainy night photo taken on an old phone in a dark room
+2026-12-22T08:07:20.092Z hidekb 
+2026-12-22T08:07:20.539Z shot TC-028-r1-c
+2026-12-22T08:07:21.332Z id edit_text_enter_btn
+2026-12-22T08:07:30.327Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:08:53.854Z shot TC-028-r1
+2026-12-22T08:08:54.832Z texts 
+2026-12-22T08:08:55.584Z id chat_edit_text
+2026-12-22T08:08:56.508Z type Make it darker, like it was shot at midnight with heavy high-ISO noise
+2026-12-22T08:08:58.268Z hidekb 
+2026-12-22T08:08:58.713Z shot TC-028-r2-c
+2026-12-22T08:08:59.612Z id edit_text_enter_btn
+2026-12-22T08:09:08.709Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:10:31.931Z shot TC-028-r2
+2026-12-22T08:10:32.828Z texts 
+2026-12-22T08:10:33.533Z id chat_edit_text
+2026-12-22T08:10:34.601Z type Add a small lamp glowing in the dark room
+2026-12-22T08:10:36.223Z hidekb 
+2026-12-22T08:10:36.644Z shot TC-028-r3-c
+2026-12-22T08:10:37.620Z id edit_text_enter_btn
+2026-12-22T08:10:46.841Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:12:03.169Z shot TC-028-r3
+2026-12-22T08:12:04.164Z texts 
+2026-12-22T08:13:14.637Z run-log set TC-028 Inconclusive
+2026-12-22T08:13:14.830Z case TC-029
+2026-12-22T08:13:15.032Z launch 
+2026-12-22T08:13:21.100Z tapif Cancel
+2026-12-22T08:13:21.852Z case TC-029
+2026-12-22T08:13:22.005Z do ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell AI Edit 
+2026-12-22T08:13:22.006Z tapif Cancel
+2026-12-22T08:13:22.445Z lbl AI Edit Agent
+2026-12-22T08:13:22.861Z tapif close_btn
+2026-12-22T08:13:23.044Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T08:13:25.304Z id expand_upload_btn
+2026-12-22T08:13:26.146Z waitfor Stock --timeout 10
+2026-12-22T08:13:28.712Z fingerdrag 540 500 540 1900 12
+2026-12-22T08:13:29.587Z fingerdrag 540 500 540 1900 12
+2026-12-22T08:13:30.612Z tap 540 910
+2026-12-22T08:13:31.114Z shot TC-029-photo
+2026-12-22T08:13:32.753Z lbl Next
+2026-12-22T08:13:35.501Z tapif OK
+2026-12-22T08:13:36.296Z id chat_edit_text
+2026-12-22T08:13:37.406Z type Make it look like a blurry, low-resolution photo from an old webcam
+2026-12-22T08:13:39.297Z hidekb 
+2026-12-22T08:13:39.752Z shot TC-029-r1-c
+2026-12-22T08:13:40.532Z id edit_text_enter_btn
+2026-12-22T08:13:49.660Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:14:41.569Z shot TC-029-r1
+2026-12-22T08:14:42.571Z texts 
+2026-12-22T08:14:43.330Z id chat_edit_text
+2026-12-22T08:14:44.506Z type Make it look like an out-of-focus snapshot with soft, smeared details
+2026-12-22T08:14:46.169Z hidekb 
+2026-12-22T08:14:46.588Z shot TC-029-r2-c
+2026-12-22T08:14:47.550Z id edit_text_enter_btn
+2026-12-22T08:14:56.676Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:15:50.560Z shot TC-029-r2
+2026-12-22T08:15:51.450Z texts 
+2026-12-22T08:15:52.219Z id chat_edit_text
+2026-12-22T08:15:53.264Z type Turn the office into a cozy living room
+2026-12-22T08:15:54.779Z hidekb 
+2026-12-22T08:15:55.217Z shot TC-029-r3-c
+2026-12-22T08:15:56.192Z id edit_text_enter_btn
+2026-12-22T08:16:05.361Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:16:53.285Z shot TC-029-r3
+2026-12-22T08:16:54.219Z texts 
+2026-12-22T08:17:21.378Z run-log set TC-029 Inconclusive
+2026-12-22T08:17:25.651Z case TC-030
+2026-12-22T08:17:25.804Z launch 
+2026-12-22T08:17:31.898Z tapif Cancel
+2026-12-22T08:17:33.011Z case TC-030
+2026-12-22T08:17:33.166Z do ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell AI Edit 
+2026-12-22T08:17:33.168Z tapif Cancel
+2026-12-22T08:17:33.865Z lbl AI Edit Agent
+2026-12-22T08:17:34.569Z tapif close_btn
+2026-12-22T08:17:34.806Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T08:17:37.104Z id expand_upload_btn
+2026-12-22T08:17:37.864Z waitfor Stock --timeout 10
+2026-12-22T08:17:40.391Z fingerdrag 540 1900 540 500 12
+2026-12-22T08:17:41.296Z fingerdrag 540 1900 540 500 12
+2026-12-22T08:17:42.180Z tap 885 1000
+2026-12-22T08:17:42.694Z shot TC-030-photo
+2026-12-22T08:17:44.342Z lbl Next
+2026-12-22T08:17:47.240Z tapif OK
+2026-12-22T08:17:47.964Z id chat_edit_text
+2026-12-22T08:17:48.927Z type Put him on a suburban street with overhead power lines crossing the sky
+2026-12-22T08:17:50.808Z hidekb 
+2026-12-22T08:17:51.232Z shot TC-030-r1-c
+2026-12-22T08:17:51.920Z id edit_text_enter_btn
+2026-12-22T08:18:01.073Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:19:04.320Z shot TC-030-r1
+2026-12-22T08:19:05.282Z texts 
+2026-12-22T08:20:25.594Z lbl Remove overhead wires
+2026-12-22T08:20:30.617Z shot TC-030-room
+2026-12-22T08:20:31.937Z look TC-030-r1 TC-030-room
+2026-12-22T08:20:38.154Z els 
+2026-12-22T08:20:41.204Z id button_close
+2026-12-22T08:20:43.678Z shot TC-030-room2
+2026-12-22T08:20:45.514Z look TC-030-room2
+2026-12-22T08:20:45.860Z texts 
+2026-12-22T08:20:55.584Z run-log set TC-030 Pass
+2026-12-22T08:20:31.740Z file screenshots\TC-030-room.png
+2026-12-22T08:20:32.114Z file screenshots\look\TC-030-r1+TC-030-room.jpg
+2026-12-22T08:20:45.330Z file screenshots\TC-030-room2.png
+2026-12-22T08:20:45.645Z file screenshots\look\TC-030-room2.jpg
+2026-12-22T08:21:00.511Z case TC-031
+2026-12-22T08:21:00.664Z launch 
+2026-12-22T08:21:06.673Z tapif Cancel
+2026-12-22T08:21:07.363Z case TC-031
+2026-12-22T08:21:07.522Z do ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell AI Edit 
+2026-12-22T08:21:07.524Z tapif Cancel
+2026-12-22T08:21:07.995Z lbl AI Edit Agent
+2026-12-22T08:21:08.502Z tapif close_btn
+2026-12-22T08:21:08.653Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T08:21:10.875Z id expand_upload_btn
+2026-12-22T08:21:11.705Z waitfor Stock --timeout 10
+2026-12-22T08:21:14.153Z fingerdrag 540 1900 540 500 12
+2026-12-22T08:21:15.209Z fingerdrag 540 1900 540 500 12
+2026-12-22T08:21:16.243Z tap 885 1340
+2026-12-22T08:21:16.653Z shot TC-031-photo
+2026-12-22T08:21:17.870Z lbl Next
+2026-12-22T08:21:20.574Z tapif OK
+2026-12-22T08:21:21.285Z id chat_edit_text
+2026-12-22T08:21:22.126Z type Add a stranger walking past behind her on the beach
+2026-12-22T08:21:23.588Z hidekb 
+2026-12-22T08:21:23.934Z shot TC-031-r1-c
+2026-12-22T08:21:24.484Z id edit_text_enter_btn
+2026-12-22T08:21:33.100Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:22:24.763Z shot TC-031-r1
+2026-12-22T08:22:25.718Z texts 
+2026-12-22T08:22:26.420Z id chat_edit_text
+2026-12-22T08:22:27.397Z type Add a few tourists and some litter in the background
+2026-12-22T08:22:28.909Z hidekb 
+2026-12-22T08:22:29.328Z shot TC-031-r2-c
+2026-12-22T08:22:30.190Z id edit_text_enter_btn
+2026-12-22T08:22:39.364Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:23:28.831Z shot TC-031-r2
+2026-12-22T08:23:29.846Z texts 
+2026-12-22T08:23:30.594Z id chat_edit_text
+2026-12-22T08:23:31.646Z type Make it a bright sunny summer day
+2026-12-22T08:23:33.164Z hidekb 
+2026-12-22T08:23:33.669Z shot TC-031-r3-c
+2026-12-22T08:23:34.669Z id edit_text_enter_btn
+2026-12-22T08:23:43.824Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:24:31.558Z shot TC-031-r3
+2026-12-22T08:24:32.546Z texts 
+2026-12-22T08:24:48.512Z lbl Remove beach litter
+2026-12-22T08:24:53.553Z tapif button_close
+2026-12-22T08:24:54.978Z shot TC-031-room
+2026-12-22T08:24:56.351Z look TC-031-r3 TC-031-room
+2026-12-22T08:25:04.516Z tap 115 2140
+2026-12-22T08:25:08.056Z shot TC-031-editroom
+2026-12-22T08:25:09.293Z texts 
+2026-12-22T08:25:13.205Z lbl AI Removal
+2026-12-22T08:25:17.899Z tapif button_close
+2026-12-22T08:25:19.371Z shot TC-031-fromedit
+2026-12-22T08:25:20.570Z look TC-031-editroom TC-031-fromedit
+2026-12-22T08:25:29.937Z run-log set TC-031 Pass
+2026-12-22T08:24:56.145Z file screenshots\TC-031-room.png
+2026-12-22T08:24:56.501Z file screenshots\look\TC-031-r3+TC-031-room.jpg
+2026-12-22T08:25:09.102Z file screenshots\TC-031-editroom.png
+2026-12-22T08:25:20.330Z file screenshots\TC-031-fromedit.png
+2026-12-22T08:25:20.749Z file screenshots\look\TC-031-editroom+TC-031-fromedit.jpg
+2026-12-22T08:25:35.650Z case TC-033
+2026-12-22T08:25:35.810Z launch 
+2026-12-22T08:25:41.878Z tapif Cancel
+2026-12-22T08:25:42.710Z case TC-033
+2026-12-22T08:25:42.862Z do ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell AI Edit 
+2026-12-22T08:25:42.863Z tapif Cancel
+2026-12-22T08:25:43.302Z lbl AI Edit Agent
+2026-12-22T08:25:43.761Z tapif close_btn
+2026-12-22T08:25:43.888Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T08:25:44.185Z id expand_upload_btn
+2026-12-22T08:25:44.604Z waitfor Stock --timeout 10
+2026-12-22T08:25:47.056Z fingerdrag 540 1900 540 500 12
+2026-12-22T08:25:47.996Z fingerdrag 540 1900 540 500 12
+2026-12-22T08:25:48.903Z tap 195 2030
+2026-12-22T08:25:49.288Z shot TC-033-photo
+2026-12-22T08:25:50.463Z lbl Next
+2026-12-22T08:25:53.093Z tapif OK
+2026-12-22T08:25:53.789Z id chat_edit_text
+2026-12-22T08:25:54.581Z type Change her outfit to a fitted summer dress, full-length shot
+2026-12-22T08:25:56.132Z hidekb 
+2026-12-22T08:25:56.485Z shot TC-033-r1-c
+2026-12-22T08:25:57.018Z id edit_text_enter_btn
+2026-12-22T08:26:05.742Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:26:55.168Z shot TC-033-r1
+2026-12-22T08:26:56.003Z texts 
+2026-12-22T08:26:56.756Z id chat_edit_text
+2026-12-22T08:26:57.838Z type Make it a full-body fitness photoshoot in workout clothes
+2026-12-22T08:26:59.393Z hidekb 
+2026-12-22T08:26:59.805Z shot TC-033-r2-c
+2026-12-22T08:27:00.698Z id edit_text_enter_btn
+2026-12-22T08:27:09.754Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:27:10.012Z shot TC-033-r2
+2026-12-22T08:27:10.954Z texts 
+2026-12-22T08:28:32.991Z tapif OK
+2026-12-22T08:28:33.348Z texts 
+2026-12-22T08:28:33.721Z pull-logs R1-b2
+2026-12-22T08:28:50.296Z launch 
+2026-12-22T08:28:56.986Z do library/phd/ai-edit-agent-feature-rooms/android/recipes/after-clear-debug.steps
+2026-12-22T08:28:56.989Z lbl Get Started
+2026-12-22T08:28:57.333Z id btn_close
+2026-12-22T08:28:57.503Z id btn_close
+2026-12-22T08:28:58.123Z id btn_close
+2026-12-22T08:28:58.252Z id btn_close
+2026-12-22T08:28:58.650Z id close_btn
+2026-12-22T08:29:01.400Z tapif Later
+2026-12-22T08:29:03.715Z id btnSetting
+2026-12-22T08:29:10.921Z shot clr1
+2026-12-22T08:29:11.814Z look clr1
+2026-12-22T08:29:12.090Z els 
+2026-12-22T08:29:16.430Z id btn_close
+2026-12-22T08:29:20.064Z do ?id btn_close ;; ?id close_btn ;; ?tapif Later
+2026-12-22T08:29:20.066Z id btn_close
+2026-12-22T08:29:20.444Z id close_btn
+2026-12-22T08:29:20.751Z tapif Later
+2026-12-22T08:29:21.276Z shot clr2
+2026-12-22T08:29:22.498Z look clr2
+2026-12-22T08:29:28.581Z do id btnSetting ;; scrollto About
+2026-12-22T08:29:28.583Z id btnSetting
+2026-12-22T08:29:28.986Z scrollto About
+2026-12-22T08:29:29.460Z tap 160 1586
+2026-12-22T08:29:29.859Z do waitfor Version --timeout 8 ;; burst 61 289 8 ;; waitfor "Debug settings" --time
+2026-12-22T08:29:29.860Z waitfor Version --timeout 8
+2026-12-22T08:29:29.937Z burst 61 289 8
+2026-12-22T08:29:31.115Z waitfor Debug settings --timeout 8
+2026-12-22T08:29:31.330Z shot clr-dbg
+2026-12-22T08:29:31.936Z look clr-dbg
+2026-12-22T08:29:37.622Z do tap 918 882 ;; tap 918 1001 ;; tap 918 1118 ;; fingerdrag 540 1400 540 900
+2026-12-22T08:29:37.623Z tap 918 882
+2026-12-22T08:29:37.828Z tap 918 1001
+2026-12-22T08:29:37.981Z tap 918 1118
+2026-12-22T08:29:38.097Z fingerdrag 540 1400 540 900
+2026-12-22T08:29:40.025Z shot clr-dbg2
+2026-12-22T08:29:40.638Z look clr-dbg2 --crop 600-1700
+2026-12-22T08:29:40.894Z els 
+2026-12-22T08:29:44.676Z id debug_switch_reset_toggle
+2026-12-22T08:29:46.259Z fingerdrag 540 900 540 1500
+2026-12-22T08:29:48.254Z shot clr-dbg3
+2026-12-22T08:29:48.829Z fingerdrag 540 1400 540 900
+2026-12-22T08:29:50.830Z shot clr-dbg4
+2026-12-22T08:29:51.404Z look clr-dbg3 clr-dbg4 --crop 600-1700
+2026-12-22T08:29:56.896Z id confirmButton
+2026-12-22T08:29:57.400Z launch 
+2026-12-22T08:30:04.429Z do ?id btn_close ;; ?id close_btn ;; ?tapif Later ;; ?tapif Cancel
+2026-12-22T08:30:04.431Z id btn_close
+2026-12-22T08:30:04.948Z id close_btn
+2026-12-22T08:30:05.379Z tapif Later
+2026-12-22T08:30:05.912Z tapif Cancel
+2026-12-22T08:30:06.614Z tap 945 2150
+2026-12-22T08:30:10.233Z shot clr-mine
+2026-12-22T08:30:11.002Z look clr-mine --crop 0-900
+2026-12-22T08:30:16.171Z els 
+2026-12-22T08:30:19.325Z id bottom_button
+2026-12-22T08:30:20.894Z lbl Buy Now
+2026-12-22T08:30:24.655Z shot buy-page
+2026-12-22T08:30:25.315Z look buy-page
+2026-12-22T08:30:32.844Z tap 195 1469
+2026-12-22T08:30:34.712Z texts 
+2026-12-22T08:30:35.180Z lbl Get 500 Credits
+2026-12-22T08:30:41.558Z look play-sheet4
+2026-12-22T08:31:01.155Z look after-buy4
+2026-12-22T08:31:14.879Z look credits-after-buy4 --crop 0-700
+2026-12-22T08:31:30.919Z logcat status
+2026-12-22T08:31:32.108Z case TC-033
+2026-12-22T08:31:32.262Z tap 108 2150
+2026-12-22T08:31:34.899Z do lbl AI Edit Agent ;; ?tapif close_btn ;; ?tapif Got it ;; waitfor "Tell AI Edit 
+2026-12-22T08:31:34.901Z lbl AI Edit Agent
+2026-12-22T08:31:35.590Z tapif close_btn
+2026-12-22T08:31:35.775Z tapif Got it
+2026-12-22T08:31:35.851Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T08:31:53.210Z shot agent-first
+2026-12-22T08:31:53.837Z look agent-first
+2026-12-22T08:31:59.356Z els 
+2026-12-22T08:31:59.581Z tap 908 640
+2026-12-22T08:32:00.992Z do id expand_upload_btn ;; ?tapif Allow ;; waitfor "Stock" --timeout 10
+2026-12-22T08:32:00.994Z id expand_upload_btn
+2026-12-22T08:32:01.394Z tapif Allow
+2026-12-22T08:32:01.632Z waitfor Stock --timeout 10
+2026-12-22T08:32:16.256Z shot agent-first2
+2026-12-22T08:32:16.787Z look agent-first2
+2026-12-22T08:32:22.400Z els 
+2026-12-22T08:32:22.737Z tap 156 2067
+2026-12-22T08:32:25.234Z tapif Allow
+2026-12-22T08:32:25.794Z waitfor Stock --timeout 10
+2026-12-22T08:32:30.005Z fingerdrag 540 1900 540 500 12
+2026-12-22T08:32:30.968Z fingerdrag 540 1900 540 500 12
+2026-12-22T08:32:31.959Z shot picker-c
+2026-12-22T08:32:33.343Z look picker-c
+2026-12-22T08:32:39.095Z tap 300 283
+2026-12-22T08:32:41.680Z scrollto 00PHDa_Testing_Material
+2026-12-22T08:32:45.491Z lbl 00PHDa_Testing_Material
+2026-12-22T08:32:48.505Z fingerdrag 540 1900 540 500 12
+2026-12-22T08:32:49.454Z fingerdrag 540 1900 540 500 12
+2026-12-22T08:32:50.567Z shot picker-d
+2026-12-22T08:32:51.704Z look picker-d
+2026-12-22T08:32:58.499Z tap 195 2030
+2026-12-22T08:32:59.009Z shot TC-033-photo2
+2026-12-22T08:33:00.069Z lbl Next
+2026-12-22T08:33:02.884Z tapif OK
+2026-12-22T08:33:03.321Z id chat_edit_text
+2026-12-22T08:33:03.614Z tapif OK
+2026-12-22T08:33:03.894Z id chat_edit_text
+2026-12-22T08:33:04.211Z type Make it a full-body fitness photoshoot in workout clothes
+2026-12-22T08:33:05.610Z hidekb 
+2026-12-22T08:33:06.449Z shot TC-033-r2-c
+2026-12-22T08:33:06.994Z id edit_text_enter_btn
+2026-12-22T08:33:15.536Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:28:37.652Z file logs\R1-b2-20261222-162833
+2026-12-22T08:29:06.752Z file screenshots\do-fail-20261222-162906.png
+2026-12-22T08:29:11.917Z file screenshots\look\clr1.jpg
+2026-12-22T08:29:22.306Z file screenshots\clr2.png
+2026-12-22T08:29:22.613Z file screenshots\look\clr2.jpg
+2026-12-22T08:29:31.782Z file screenshots\clr-dbg.png
+2026-12-22T08:29:32.025Z file screenshots\look\clr-dbg.jpg
+2026-12-22T08:29:40.483Z file screenshots\clr-dbg2.png
+2026-12-22T08:29:40.721Z file screenshots\look\clr-dbg2_600-1700.jpg
+2026-12-22T08:29:48.678Z file screenshots\clr-dbg3.png
+2026-12-22T08:29:51.233Z file screenshots\clr-dbg4.png
+2026-12-22T08:29:51.520Z file screenshots\look\clr-dbg3+clr-dbg4_600-1700.jpg
+2026-12-22T08:30:11.100Z file screenshots\look\clr-mine_0-900.jpg
+2026-12-22T08:30:25.153Z file screenshots\buy-page.png
+2026-12-22T08:30:25.413Z file screenshots\look\buy-page.jpg
+2026-12-22T08:30:41.394Z file screenshots\play-sheet4.png
+2026-12-22T08:30:41.660Z file screenshots\look\play-sheet4.jpg
+2026-12-22T08:31:00.988Z file screenshots\after-buy4.png
+2026-12-22T08:31:01.244Z file screenshots\look\after-buy4.jpg
+2026-12-22T08:31:14.712Z file screenshots\credits-after-buy4.png
+2026-12-22T08:31:14.989Z file screenshots\look\credits-after-buy4_0-700.jpg
+2026-12-22T08:31:52.626Z file screenshots\waitfor-timeout-20261222-163152.png
+2026-12-22T08:31:53.021Z file screenshots\do-fail-20261222-163152.png
+2026-12-22T08:31:53.639Z file screenshots\agent-first.png
+2026-12-22T08:31:53.960Z file screenshots\look\agent-first.jpg
+2026-12-22T08:32:12.723Z file screenshots\waitfor-timeout-20261222-163212.png
+2026-12-22T08:32:13.022Z file screenshots\do-fail-20261222-163212.png
+2026-12-22T08:32:16.630Z file screenshots\agent-first2.png
+2026-12-22T08:32:16.879Z file screenshots\look\agent-first2.jpg
+2026-12-22T08:32:33.160Z file screenshots\picker-c.png
+2026-12-22T08:32:33.482Z file screenshots\look\picker-c.jpg
+2026-12-22T08:32:51.516Z file screenshots\picker-d.png
+2026-12-22T08:32:51.835Z file screenshots\look\picker-d.jpg
+2026-12-22T08:32:59.875Z file screenshots\TC-033-photo2.png
+2026-12-22T08:37:57.235Z shot TC-033-r2
+2026-12-22T08:37:57.733Z texts 
+2026-12-22T08:37:58.184Z id chat_edit_text
+2026-12-22T08:37:58.500Z tapif OK
+2026-12-22T08:37:58.837Z id chat_edit_text
+2026-12-22T08:37:59.355Z type Make it a full-body street-style fashion photo
+2026-12-22T08:37:57.085Z file screenshots\waitfor-timeout-20261222-163756.png
+2026-12-22T08:38:00.788Z hidekb 
+2026-12-22T08:38:01.542Z shot TC-033-r3-c
+2026-12-22T08:38:02.070Z id edit_text_enter_btn
+2026-12-22T08:38:14.465Z shot dbg33
+2026-12-22T08:38:15.020Z look dbg33
+2026-12-22T08:38:15.308Z els 
+2026-12-22T08:38:22.319Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:39:05.030Z shot TC-033-r2
+2026-12-22T08:39:05.664Z texts 
+2026-12-22T08:39:10.700Z id chat_edit_text
+2026-12-22T08:39:11.607Z type Make it a full-body fitness photoshoot in workout clothes
+2026-12-22T08:39:13.052Z hidekb 
+2026-12-22T08:39:13.423Z shot TC-033-r3-c
+2026-12-22T08:39:14.036Z id edit_text_enter_btn
+2026-12-22T08:39:22.602Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:40:11.921Z shot TC-033-r3
+2026-12-22T08:40:12.583Z texts 
+2026-12-22T08:40:19.431Z run-log set TC-033 Inconclusive
+2026-12-22T08:38:14.865Z file screenshots\dbg33.png
+2026-12-22T08:38:15.116Z file screenshots\look\dbg33.jpg
+2026-12-22T08:40:27.481Z case TC-034
+2026-12-22T08:40:27.665Z do ?back ;; ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell
+2026-12-22T08:40:27.666Z back 
+2026-12-22T08:40:28.439Z tapif Cancel
+2026-12-22T08:40:28.762Z lbl AI Edit Agent
+2026-12-22T08:40:29.051Z tapif close_btn
+2026-12-22T08:40:29.171Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T08:40:31.368Z id expand_upload_btn
+2026-12-22T08:40:31.999Z waitfor Stock --timeout 10
+2026-12-22T08:40:34.455Z fingerdrag 540 1900 540 500 12
+2026-12-22T08:40:35.558Z fingerdrag 540 1900 540 500 12
+2026-12-22T08:40:36.635Z tap 195 1690
+2026-12-22T08:40:37.238Z shot TC-034-photo
+2026-12-22T08:40:38.362Z lbl Next
+2026-12-22T08:40:41.236Z tapif OK
+2026-12-22T08:40:42.034Z id chat_edit_text
+2026-12-22T08:40:42.977Z type Make it a professional studio headshot on a plain light-grey background
+2026-12-22T08:40:44.608Z hidekb 
+2026-12-22T08:40:45.442Z shot TC-034-r1-c
+2026-12-22T08:40:46.017Z id edit_text_enter_btn
+2026-12-22T08:40:55.006Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:41:46.728Z shot TC-034-r1
+2026-12-22T08:41:47.561Z texts 
+2026-12-22T08:42:35.792Z id chat_edit_text
+2026-12-22T08:42:36.750Z type Put her on a pure white seamless studio background
+2026-12-22T08:42:38.421Z hidekb 
+2026-12-22T08:42:38.889Z shot TC-034-r2-c
+2026-12-22T08:42:39.746Z id edit_text_enter_btn
+2026-12-22T08:42:48.967Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:43:36.143Z shot TC-034-r2
+2026-12-22T08:43:36.958Z texts 
+2026-12-22T08:43:37.653Z id chat_edit_text
+2026-12-22T08:43:38.714Z type Change her top to a black blazer
+2026-12-22T08:43:40.231Z hidekb 
+2026-12-22T08:43:40.668Z shot TC-034-r3-c
+2026-12-22T08:43:41.541Z id edit_text_enter_btn
+2026-12-22T08:43:50.684Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:44:38.280Z shot TC-034-r3
+2026-12-22T08:44:39.189Z texts 
+2026-12-22T08:45:14.905Z run-log set TC-034 Inconclusive
+2026-12-22T08:45:26.006Z case TC-035
+2026-12-22T08:45:26.192Z do ?back ;; ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell
+2026-12-22T08:45:26.194Z back 
+2026-12-22T08:45:27.088Z tapif Cancel
+2026-12-22T08:45:27.414Z lbl AI Edit Agent
+2026-12-22T08:45:27.844Z tapif close_btn
+2026-12-22T08:45:27.982Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T08:45:30.219Z id expand_upload_btn
+2026-12-22T08:45:30.929Z waitfor Stock --timeout 10
+2026-12-22T08:45:33.402Z fingerdrag 540 1900 540 500 12
+2026-12-22T08:45:34.387Z fingerdrag 540 1900 540 500 12
+2026-12-22T08:45:35.295Z tap 540 1690
+2026-12-22T08:45:35.830Z shot TC-035-photo
+2026-12-22T08:45:37.387Z lbl Next
+2026-12-22T08:45:40.240Z tapif OK
+2026-12-22T08:45:40.973Z id chat_edit_text
+2026-12-22T08:45:41.883Z type Put her in a messy, cluttered storage room full of boxes
+2026-12-22T08:45:43.507Z hidekb 
+2026-12-22T08:45:43.947Z shot TC-035-r1-c
+2026-12-22T08:45:44.657Z id edit_text_enter_btn
+2026-12-22T08:45:53.634Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:46:43.474Z shot TC-035-r1
+2026-12-22T08:46:44.411Z texts 
+2026-12-22T08:46:45.168Z id chat_edit_text
+2026-12-22T08:46:46.143Z type Make the background a busy, crowded flea market
+2026-12-22T08:46:47.671Z hidekb 
+2026-12-22T08:46:48.102Z shot TC-035-r2-c
+2026-12-22T08:46:49.021Z id edit_text_enter_btn
+2026-12-22T08:46:58.152Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:48:01.260Z shot TC-035-r2
+2026-12-22T08:48:02.100Z texts 
+2026-12-22T08:48:02.820Z id chat_edit_text
+2026-12-22T08:48:03.834Z type Change her outfit to a red wool coat
+2026-12-22T08:48:05.343Z hidekb 
+2026-12-22T08:48:05.764Z shot TC-035-r3-c
+2026-12-22T08:48:06.605Z id edit_text_enter_btn
+2026-12-22T08:48:15.621Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:49:03.558Z shot TC-035-r3
+2026-12-22T08:49:04.425Z texts 
+2026-12-22T08:49:29.789Z case TC-027
+2026-12-22T08:49:29.948Z lbl Soften the background
+2026-12-22T08:49:34.950Z tapif button_close
+2026-12-22T08:49:35.366Z shot TC-027-room
+2026-12-22T08:49:36.572Z look TC-035-r3 TC-027-room
+2026-12-22T08:49:45.710Z shot TC-027-room2
+2026-12-22T08:49:46.932Z els 
+2026-12-22T08:49:47.249Z tap 115 2140
+2026-12-22T08:49:50.747Z lbl Effects
+2026-12-22T08:49:53.617Z texts 
+2026-12-22T08:49:57.340Z shot TC-027-effects
+2026-12-22T08:49:58.480Z lbl Blur Tool
+2026-12-22T08:50:03.284Z shot TC-027-fromedit
+2026-12-22T08:50:04.362Z els 
+2026-12-22T08:50:04.669Z look TC-027-room2 TC-027-effects TC-027-fromedit
+2026-12-22T08:50:20.243Z run-log set TC-027 Pass
+2026-12-22T08:50:20.446Z run-log set TC-035 Inconclusive
+2026-12-22T08:49:36.377Z file screenshots\TC-027-room.png
+2026-12-22T08:49:36.736Z file screenshots\look\TC-035-r3+TC-027-room.jpg
+2026-12-22T08:49:46.732Z file screenshots\TC-027-room2.png
+2026-12-22T08:49:58.284Z file screenshots\TC-027-effects.png
+2026-12-22T08:50:04.167Z file screenshots\TC-027-fromedit.png
+2026-12-22T08:50:04.889Z file screenshots\look\TC-027-room2+TC-027-effects+TC-027-fromedit.jpg
+2026-12-22T08:50:27.593Z case TC-036
+2026-12-22T08:50:27.751Z launch 
+2026-12-22T08:50:33.764Z tapif Cancel
+2026-12-22T08:50:34.578Z case TC-036
+2026-12-22T08:50:34.732Z do ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell AI Edit 
+2026-12-22T08:50:34.734Z tapif Cancel
+2026-12-22T08:50:35.215Z lbl AI Edit Agent
+2026-12-22T08:50:35.762Z tapif close_btn
+2026-12-22T08:50:35.904Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T08:50:38.132Z id expand_upload_btn
+2026-12-22T08:50:38.829Z waitfor Stock --timeout 10
+2026-12-22T08:50:41.281Z fingerdrag 540 1900 540 500 12
+2026-12-22T08:50:42.332Z fingerdrag 540 1900 540 500 12
+2026-12-22T08:50:43.422Z tap 885 1340
+2026-12-22T08:50:43.910Z shot TC-036-photo
+2026-12-22T08:50:45.133Z lbl Next
+2026-12-22T08:50:47.815Z tapif OK
+2026-12-22T08:50:48.541Z id chat_edit_text
+2026-12-22T08:50:49.289Z type Make it a holiday travel photo with a wide, empty clear-blue sky above her
+2026-12-22T08:50:50.929Z hidekb 
+2026-12-22T08:50:51.298Z shot TC-036-r1-c
+2026-12-22T08:50:51.890Z id edit_text_enter_btn
+2026-12-22T08:51:00.593Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:51:52.505Z shot TC-036-r1
+2026-12-22T08:51:53.413Z texts 
+2026-12-22T08:51:54.187Z id chat_edit_text
+2026-12-22T08:51:55.245Z type Make it a travel memory photo of her trip to the seaside, leaving space at the t
+2026-12-22T08:51:56.927Z hidekb 
+2026-12-22T08:51:57.341Z shot TC-036-r2-c
+2026-12-22T08:51:58.305Z id edit_text_enter_btn
+2026-12-22T08:52:07.596Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:52:57.221Z shot TC-036-r2
+2026-12-22T08:52:58.399Z texts 
+2026-12-22T08:52:59.159Z id chat_edit_text
+2026-12-22T08:53:00.183Z type Make it a sunny summer holiday snapshot
+2026-12-22T08:53:01.688Z hidekb 
+2026-12-22T08:53:02.142Z shot TC-036-r3-c
+2026-12-22T08:53:03.019Z id edit_text_enter_btn
+2026-12-22T08:53:12.296Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:53:48.486Z shot TC-036-r3
+2026-12-22T08:53:49.400Z texts 
+2026-12-22T08:54:33.120Z texts 
+2026-12-22T08:54:33.520Z run-log set TC-036 Inconclusive
+2026-12-22T08:54:38.524Z case TC-037
+2026-12-22T08:54:38.689Z do ?back ;; ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell
+2026-12-22T08:54:38.691Z back 
+2026-12-22T08:54:39.546Z tapif Cancel
+2026-12-22T08:54:39.885Z lbl AI Edit Agent
+2026-12-22T08:54:40.310Z tapif close_btn
+2026-12-22T08:54:40.411Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T08:54:42.626Z id expand_upload_btn
+2026-12-22T08:54:43.337Z waitfor Stock --timeout 10
+2026-12-22T08:54:45.770Z fingerdrag 540 500 540 1900 12
+2026-12-22T08:54:46.749Z fingerdrag 540 500 540 1900 12
+2026-12-22T08:54:47.750Z tap 885 1250
+2026-12-22T08:54:48.207Z shot TC-037-photo
+2026-12-22T08:54:49.815Z lbl Next
+2026-12-22T08:54:52.642Z tapif OK
+2026-12-22T08:54:53.404Z id chat_edit_text
+2026-12-22T08:54:54.501Z type Make it a fun birthday party photo of the dog
+2026-12-22T08:54:56.059Z hidekb 
+2026-12-22T08:54:56.462Z shot TC-037-r1-c
+2026-12-22T08:54:57.266Z id edit_text_enter_btn
+2026-12-22T08:55:06.331Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:56:05.436Z shot TC-037-r1
+2026-12-22T08:56:06.365Z texts 
+2026-12-22T08:56:07.120Z id chat_edit_text
+2026-12-22T08:56:08.141Z type Make it a cute photo for a social media post
+2026-12-22T08:56:09.671Z hidekb 
+2026-12-22T08:56:10.075Z shot TC-037-r2-c
+2026-12-22T08:56:11.133Z id edit_text_enter_btn
+2026-12-22T08:56:20.269Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:56:20.682Z shot TC-037-r2
+2026-12-22T08:56:21.426Z texts 
+2026-12-22T08:56:22.163Z id chat_edit_text
+2026-12-22T08:56:23.244Z type Put the dog at a festive Christmas party
+2026-12-22T08:56:24.730Z hidekb 
+2026-12-22T08:56:25.174Z shot TC-037-r3-c
+2026-12-22T08:56:25.950Z id edit_text_enter_btn
+2026-12-22T08:56:35.058Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:57:32.425Z shot TC-037-r3
+2026-12-22T08:57:33.477Z texts 
+2026-12-22T08:57:39.868Z id chat_edit_text
+2026-12-22T08:57:41.000Z type Make it a cheerful pet party photo with balloons and confetti
+2026-12-22T08:57:42.624Z hidekb 
+2026-12-22T08:57:43.039Z shot TC-037-r4-c
+2026-12-22T08:57:43.895Z id edit_text_enter_btn
+2026-12-22T08:57:53.120Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T08:57:43.733Z file screenshots\TC-037-r4-c.png
+2026-12-22T08:58:52.808Z shot TC-037-r4
+2026-12-22T08:58:53.658Z texts 
+2026-12-22T08:58:57.395Z texts 
+2026-12-22T08:59:03.811Z run-log set TC-037 Inconclusive
+2026-12-22T08:58:53.503Z file screenshots\TC-037-r4.png
+2026-12-22T08:59:08.894Z case TC-038
+2026-12-22T08:59:09.054Z do ?back ;; ?tapif Cancel ;; lbl AI Edit Agent ;; ?tapif close_btn ;; waitfor "Tell
+2026-12-22T08:59:09.056Z back 
+2026-12-22T08:59:10.003Z tapif Cancel
+2026-12-22T08:59:10.365Z lbl AI Edit Agent
+2026-12-22T08:59:10.797Z tapif close_btn
+2026-12-22T08:59:10.901Z waitfor Tell AI Edit Agent your requirements --timeout 15
+2026-12-22T08:59:13.102Z id expand_upload_btn
+2026-12-22T08:59:14.346Z waitfor Stock --timeout 10
+2026-12-22T08:59:14.605Z fingerdrag 540 1900 540 500 12
+2026-12-22T08:59:15.518Z fingerdrag 540 1900 540 500 12
+2026-12-22T08:59:16.492Z tap 540 1000
+2026-12-22T08:59:16.962Z shot TC-038-photo
+2026-12-22T08:59:18.530Z lbl Next
+2026-12-22T08:59:21.271Z tapif OK
+2026-12-22T08:59:22.048Z id chat_edit_text
+2026-12-22T08:59:22.999Z type Put the two kids in front of a parked car with a clearly readable licence plate
+2026-12-22T08:59:24.675Z hidekb 
+2026-12-22T08:59:25.091Z shot TC-038-r1-c
+2026-12-22T08:59:25.868Z id edit_text_enter_btn
+2026-12-22T08:59:35.057Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T09:00:27.005Z shot TC-038-r1
+2026-12-22T09:00:27.837Z texts 
+2026-12-22T09:00:28.610Z id chat_edit_text
+2026-12-22T09:00:29.655Z type Make it a street photo where the car's licence plate number is easy to read
+2026-12-22T09:00:31.412Z hidekb 
+2026-12-22T09:00:31.831Z shot TC-038-r2-c
+2026-12-22T09:00:32.854Z id edit_text_enter_btn
+2026-12-22T09:00:42.016Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T09:01:34.105Z shot TC-038-r2
+2026-12-22T09:01:35.098Z texts 
+2026-12-22T09:01:35.820Z id chat_edit_text
+2026-12-22T09:01:36.885Z type Make it a sunny school-trip snapshot
+2026-12-22T09:01:38.421Z hidekb 
+2026-12-22T09:01:38.866Z shot TC-038-r3-c
+2026-12-22T09:01:39.722Z id edit_text_enter_btn
+2026-12-22T09:01:48.738Z waitfor Used Up|Network Error|went wrong|Tell AI Edit Agent your requirements --bottom -
+2026-12-22T09:02:41.076Z shot TC-038-r3
+2026-12-22T09:02:42.035Z texts 
+2026-12-22T09:03:14.238Z run-log set TC-038 Inconclusive
+2026-12-22T09:03:23.097Z case TC-038
+2026-12-22T09:03:23.249Z launch 
+2026-12-22T09:03:29.281Z tapif Cancel
+2026-12-22T09:03:29.835Z do id btnSetting ;; scrollto About
+2026-12-22T09:03:29.837Z id btnSetting
+2026-12-22T09:03:30.276Z scrollto About
+2026-12-22T09:03:30.670Z tap 160 1586
+2026-12-22T09:03:31.128Z do waitfor Version --timeout 8 ;; burst 61 289 8 ;; waitfor "Debug settings" --time
+2026-12-22T09:03:31.130Z waitfor Version --timeout 8
+2026-12-22T09:03:31.204Z burst 61 289 8
+2026-12-22T09:03:32.384Z waitfor Debug settings --timeout 8
+2026-12-22T09:03:32.598Z tap 918 1001
+2026-12-22T09:03:32.953Z shot dbg-end
+2026-12-22T09:03:33.611Z look dbg-end --crop 600-1500
+2026-12-22T09:03:39.352Z id confirmButton
+2026-12-22T09:03:39.852Z launch 
+2026-12-22T09:03:46.888Z do ?tapif Cancel ;; ?id btn_close ;; ?id bottom_button
+2026-12-22T09:03:46.890Z tapif Cancel
+2026-12-22T09:03:47.500Z id btn_close
+2026-12-22T09:03:47.929Z id bottom_button
+2026-12-22T09:03:48.532Z tap 945 2150
+2026-12-22T09:03:52.124Z do ?id bottom_button
+2026-12-22T09:03:52.126Z id bottom_button
+2026-12-22T09:03:52.574Z shot mine-end
+2026-12-22T09:03:53.375Z look mine-end --crop 0-900
+2026-12-22T09:03:59.198Z texts 
+2026-12-22T09:03:59.567Z pull-logs R1-b2
+2026-12-22T09:04:18.287Z logcat stop
+2026-12-22T09:04:18.992Z logcat status
+2026-12-22T09:03:33.452Z file screenshots\dbg-end.png
+2026-12-22T09:03:33.697Z file screenshots\look\dbg-end_600-1500.jpg
+2026-12-22T09:03:53.217Z file screenshots\mine-end.png
+2026-12-22T09:03:53.470Z file screenshots\look\mine-end_0-900.jpg
+2026-12-22T09:04:03.717Z file logs\R1-b2-20261222-170359
+2026-12-22T09:54:00.439Z run-log set TC-028 Blocked
+2026-12-22T09:54:00.627Z run-log set TC-029 Blocked
+2026-12-22T09:54:00.819Z run-log set TC-033 Blocked
+2026-12-22T09:54:00.995Z run-log set TC-034 Blocked
+2026-12-22T09:54:01.183Z run-log set TC-035 Blocked
+2026-12-22T09:54:01.355Z run-log set TC-036 Blocked
+2026-12-22T09:54:01.543Z run-log set TC-037 Blocked
+2026-12-22T09:54:01.695Z run-log set TC-038 Blocked

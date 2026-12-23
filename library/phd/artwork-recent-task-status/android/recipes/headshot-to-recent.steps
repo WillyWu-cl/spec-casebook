@@ -1,0 +1,17 @@
+# Starts an AI Headshot (8 credits) from the Launcher's AI Photos tab and goes straight to My AI Artwork › Recent
+# while it is processing. Starts: Launcher, AI Photos tab showing the AI Headshot card. Ends: Recent, screenshot $1.
+# The picker tile at 870,1930 was the smiling woman in red on 2026-12-22 (Pixel 8a).
+lbl AI Headshot
+?id try_continue_btn
+id source_photo_import_area
+?waitfor Continue --timeout 6
+?lbl Continue
+tap 870 1930
+waitfor Generate --timeout 10
+lbl Generate
+waitfor My AI Artwork --timeout 30
+drag 100 300 900 300
+drag 100 300 900 300
+drag 100 300 900 300
+lbl Recent
+shot $1

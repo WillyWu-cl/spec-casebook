@@ -35,6 +35,7 @@
 // (run_ui from its table, user 2026-12-08), listed beside the home's design items.
 // --serve (default port 4493) rebuilds on every request; scripts/pages.ts serves it as /design/. POST apply/scope and
 // apply/decide take the block as text and run design.ts with it, from this computer only.
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { spawnSync } from 'node:child_process';
 import { existsSync, openSync, readdirSync, readFileSync, readSync, closeSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';

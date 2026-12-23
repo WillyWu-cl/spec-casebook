@@ -41,6 +41,7 @@
 // `as_screens` (`plan --as-screen <ids>`): listed frames a person decided are screens after all; each is planned as a
 // partial screen measured inside a phone as wide as the board's phones (else 375 pt). No Figma call: the board files
 // already hold them.
+import './hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';

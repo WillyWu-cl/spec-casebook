@@ -1,0 +1,160 @@
+{
+  "draft": "20261222-094730",
+  "current": [
+    "R1"
+  ],
+  "needs": {
+    "TC-023": [
+      "old-build"
+    ],
+    "TC-039": [
+      "new-account"
+    ],
+    "TC-041": [
+      "chat-count"
+    ]
+  },
+  "unavailable": {
+    "old-build": "no PhotoDirector Android build before 20.20.0 on this computer (only 20.20.0.v202612161943 in ~/.spec-agent-v2/android/apks/)"
+  },
+  "notes": {
+    "phone": "R1 runs on the Samsung S23 (adb RFCW2198L7B, Android 16, 1080x2340), build 20.20.0.v202612161943 (90202000), TR261216-0065 (user, 2026-12-22: 「請用S23進行測試」)",
+    "premium": "Premium (VIP) by the Settings › About backdoor 「Set to subscriber」 ON (KP-131); Free rows turn it OFF; never a sign-in",
+    "credits": "Every I2I request is charged; read the balance before and after each row that asserts no credits are used",
+    "chips": "Chips come from the AI (Q-9): a room row tries up to 3 results, then is Inconclusive with the chips seen"
+  },
+  "phases": [
+    {
+      "id": "R1",
+      "name": "Round 1: full run of v2 on the S23 (first run of the table)",
+      "round": true,
+      "note": "Build 20.20.0.v202612161943 (TR261216-0065). Premium for R1-a and R1-b, Free for R1-c. TC-023 Blocked test-data (no older build).",
+      "origin": {
+        "TC-001": "R1",
+        "TC-002": "R1",
+        "TC-003": "R1",
+        "TC-004": "R1",
+        "TC-005": "R1",
+        "TC-048": "R1",
+        "TC-006": "R1",
+        "TC-049": "R1",
+        "TC-007": "R1",
+        "TC-052": "R1",
+        "TC-008": "R1",
+        "TC-009": "R1",
+        "TC-050": "R1",
+        "TC-010": "R1",
+        "TC-024": "R1",
+        "TC-011": "R1",
+        "TC-012": "R1",
+        "TC-016": "R1",
+        "TC-051": "R1",
+        "TC-013": "R1",
+        "TC-014": "R1",
+        "TC-015": "R1",
+        "TC-042": "R1",
+        "TC-043": "R1",
+        "TC-019": "R1",
+        "TC-022": "R1",
+        "TC-017": "R1",
+        "TC-018": "R1",
+        "TC-021": "R1",
+        "TC-025": "R1",
+        "TC-026": "R1",
+        "TC-027": "R1",
+        "TC-028": "R1",
+        "TC-029": "R1",
+        "TC-030": "R1",
+        "TC-031": "R1",
+        "TC-032": "R1",
+        "TC-033": "R1",
+        "TC-034": "R1",
+        "TC-035": "R1",
+        "TC-036": "R1",
+        "TC-037": "R1",
+        "TC-038": "R1",
+        "TC-020": "R1",
+        "TC-044": "R1",
+        "TC-045": "R1",
+        "TC-046": "R1",
+        "TC-047": "R1",
+        "TC-039": "R1",
+        "TC-040": "R1",
+        "TC-041": "R1",
+        "TC-023": "R1"
+      },
+      "segments": [
+        {
+          "id": "R1-a",
+          "name": "Core journey (Premium): 2 + 2 chips, room exits ‹ / ✕ / Back, Apply, Edit Room, back to the chat",
+          "cases": [
+            "TC-001",
+            "TC-002",
+            "TC-003",
+            "TC-004",
+            "TC-005",
+            "TC-048",
+            "TC-006",
+            "TC-049",
+            "TC-007",
+            "TC-052",
+            "TC-008",
+            "TC-009",
+            "TC-010",
+            "TC-024",
+            "TC-011",
+            "TC-012",
+            "TC-016",
+            "TC-051",
+            "TC-050",
+            "TC-013",
+            "TC-014",
+            "TC-015",
+            "TC-042",
+            "TC-043"
+          ]
+        },
+        {
+          "id": "R1-b",
+          "name": "Suggestion counts, the rooms on the list, leave and return, entry from the Edit Room (Premium)",
+          "cases": [
+            "TC-019",
+            "TC-022",
+            "TC-017",
+            "TC-018",
+            "TC-021",
+            "TC-025",
+            "TC-026",
+            "TC-027",
+            "TC-028",
+            "TC-029",
+            "TC-030",
+            "TC-031",
+            "TC-032",
+            "TC-033",
+            "TC-034",
+            "TC-035",
+            "TC-036",
+            "TC-037",
+            "TC-038",
+            "TC-020",
+            "TC-044",
+            "TC-045",
+            "TC-046",
+            "TC-047"
+          ]
+        },
+        {
+          "id": "R1-c",
+          "name": "Free user and the older build; then the phase wrap-up",
+          "cases": [
+            "TC-039",
+            "TC-040",
+            "TC-041",
+            "TC-023"
+          ]
+        }
+      ]
+    }
+  ]
+}

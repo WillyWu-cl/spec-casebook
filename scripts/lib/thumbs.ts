@@ -2,6 +2,7 @@
 // 0.5–3 MB each). Made with macOS `sips` (as device.ts and coverage-page.ts already do) a few at a time, kept in
 // node_modules/.cache/spec-agent-v2-thumbs/ (git-ignored) under the source's path, size and mtime, so a re-captured
 // screenshot gets a new copy. Where sips is missing or fails, thumbnail() gives null and the caller sends the original.
+import './hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { adoptOldCache } from './legacy-names.ts';

@@ -71,8 +71,8 @@ Base feature: this page changes the Scrollable / Swipe Collage room (the app tit
 ## 4. Transparent images and GAI tools (pm-4-gai-alpha)
 - R-049 [PM:pm-4-gai-alpha D1-53] Before entering the Removal / Enhance room, the app checks whether the selected image has transparency (alpha), whatever its source.
 - R-050 [PM:pm-4-gai-alpha D1-53] No alpha: the room opens directly, as before.
-- R-051 [PM:pm-4-gai-alpha D1-53] Alpha: a dialog appears, title 「Transparent area detected」, text 「This image contains transparent areas. Transparent parts may turn black or white in the result.」, a checkbox 「Don't show again today」 and the buttons 「Cancel」 / 「Continue」 (buttons and copy confirmed by PM).
-- R-052 [PM:pm-4-gai-alpha D1-53; ruling REQ-002 (Q-3)] With 「Don't show again today」 ticked, that tool's dialog does not appear again for the rest of that day: its room opens directly. Removal and Enhance each keep their own tick (ruling REQ-002, Q-3: 「分開」): a tick on one never hides the other's dialog.
+- R-051 [PM:pm-4-gai-alpha D1-53; ruling REQ-007 (Q-1)] Alpha: a dialog appears, title 「Transparent area detected」, text 「This image contains transparent areas. Transparent parts may turn black or white in the result.」, a checkbox 「Don't show again today」 and the buttons 「Cancel」 / 「Continue」 (buttons and copy confirmed by PM). 「Cancel」 is the grey button on the left, 「Continue」 the peach button on the right (ruling REQ-007, Q-1: 「同假設」).
+- R-052 [PM:pm-4-gai-alpha D1-53; ruling REQ-002 (Q-3); ruling REQ-007 (Q-2)] With 「Don't show again today」 ticked, that tool's dialog does not appear again for the rest of that day: its room opens directly. Removal and Enhance each keep their own tick (ruling REQ-002, Q-3: 「分開」): a tick on one never hides the other's dialog. The tick counts however the dialog is closed: ticked and then 「Cancel」 also hides that tool's dialog for the rest of the day (ruling REQ-007, Q-2: 「算已勾選」).
 - R-053 [PM:pm-4-gai-alpha D1-53] 「Cancel」 closes the dialog and stays on the canvas.
 - R-054 [PM:pm-4-gai-alpha D1-53] 「Continue」 opens the Removal / Enhance room.
 - R-055 [PM:pm-4-gai-alpha D1-53] Every image with alpha is detected, including a PNG the user imports, not only cut-out layers.
@@ -95,8 +95,6 @@ Base feature: this page changes the Scrollable / Swipe Collage room (the app tit
 - R-068 [PM:pm-6-offcanvas-mask D1-49; KB: KP-030] Export writes only what lies inside each page.
 
 ## Open questions
-- Q-1 The alpha dialog mockup draws its two buttons without words; the flow arrows name them 「Cancel」 and 「Continue」 and the text says they are confirmed by PM. Assumption: grey left 「Cancel」, peach right 「Continue」. (R-051; TC-090)
-- Q-2 If the user ticks 「Don't show again today」 and then taps 「Cancel」, does the tick count for the rest of the day? Assumption: none; the row records what the app does and the outcome goes to PM. (R-052, R-053; TC-097)
 - Q-4 Tapping a frame that holds a photo 「behaves as before」, but the board writes 「(進 image focus)」 while base rule F6 selects the frame first. Which is it? Assumption: unchanged base F6 behaviour. (R-022; TC-034)
 - Q-5 Snap distance and whether the frame's edges (not only its centre lines) snap are 「示意」 on the board and follow the existing element rules. Assumption: centre lines and all four edges snap. (R-063, R-066; TC-112)
 - Q-6 「保留 mask 直到儲存（Export）才壓平」: after an Export, can the cut-out's mask still be edited in the project, or is the layer flattened? Assumption: only the saved file is flattened. (R-037; TC-052)
@@ -111,6 +109,8 @@ Base feature: this page changes the Scrollable / Swipe Collage room (the app tit
 ## Answered questions
 - Q-3 — answered by the user, 2026-12-02 (REQ-002): Removal and Enhance keep separate 「Don't show again today」 ticks (「分開」): R-052; TC-095.
 - Q-12 — answered by the user, 2026-12-02 (REQ-002): closing the picker leaves the canvas unchanged and the frame empty (「畫布不變，相框維持空的。」): R-019; TC-035.
+- Q-1 — answered by the user, 2026-12-22 (REQ-007): as assumed, grey left 「Cancel」, peach right 「Continue」 (「同假設」): R-051; TC-090.
+- Q-2 — answered by the user, 2026-12-22 (REQ-007): a tick closed with 「Cancel」 still counts for the rest of the day (「算已勾選」): R-052; TC-097 (now run after TC-096 on the moved date), TC-096.
 
 ## Added 2026-12-02 — coverage passes and standing inputs
 ### Job states
@@ -150,6 +150,7 @@ Base feature: this page changes the Scrollable / Swipe Collage room (the app tit
 | R-049 | the transparency check runs before the room opens, for every source | the dialog appearing or not for a cut-out, a slot photo, an imported PNG and a JPG | TC-082, TC-090, TC-098, TC-099 |
 | R-052 | the tick lasts for the rest of that day only | moving the phone date one day ahead | TC-094, TC-096 |
 | R-052 | each tool keeps its own tick (REQ-002) | ticking on Removal, then opening Enhance | TC-095 |
+| R-052 | a tick closed with 「Cancel」 still counts (REQ-007) | ticking, tapping 「Cancel」, then opening the tool again | TC-097 |
 | R-068 | only what lies inside each page is exported | opening the saved images | TC-011, TC-121, TC-122 |
 
 ### Variants
@@ -226,3 +227,4 @@ Base feature: this page changes the Scrollable / Swipe Collage room (the app tit
 | REQ-001 | R-001 – R-068 (the table itself) |
 | REQ-002 | R-052, R-019 (Q-3 and Q-12 answered); TC-095, TC-035 |
 | REQ-003 | R-001 (「NEW」 badge removed from the PM board); TC-001 |
+| REQ-007 | R-051, R-052 (Q-1 and Q-2 answered); TC-090, TC-097, TC-096 |

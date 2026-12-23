@@ -1,0 +1,595 @@
+{
+ "spec_folder": "specs/2026-12-21",
+ "platform": "android",
+ "inventory": "specs/2026-12-21/extracted/inventory.json",
+ "entries": [
+  {
+   "group": "C-ab290d",
+   "kind": "button",
+   "board": "flow",
+   "boards": [
+    "flow",
+    "ui"
+   ],
+   "name": "AI Anime_Tab",
+   "label": "choice of 5: 「Quick Action」 「Edit」 「Enhance」 「Portrait」 …",
+   "set": true,
+   "instances": 10,
+   "screens": [
+    "Edit Room · after Apply",
+    "Edit Room · after Apply · UI"
+   ],
+   "controls": [
+    "K-59d9e8",
+    "K-ce2026",
+    "K-2207fc",
+    "K-f74b77",
+    "K-b7f3fb",
+    "K-790f5b",
+    "K-d1b17d",
+    "K-faa909",
+    "K-953a37",
+    "K-368c03"
+   ],
+   "app": [],
+   "press": "TC-009",
+   "how": "trace"
+  },
+  {
+   "group": "K-c70402",
+   "kind": "button",
+   "board": "flow",
+   "boards": [
+    "flow",
+    "ui"
+   ],
+   "name": "btn_add_credit",
+   "label": "100",
+   "set": false,
+   "instances": 6,
+   "screens": [
+    "Agent chat I2I result · 2+2 (NEW)",
+    "Agent chat（原 chat，保留歷史）",
+    "Agent chat I2I result · default (NEW)",
+    "Agent chat I2I result · shortfall_1 (NEW",
+    "Agent chat I2I result · shortfall_0 (NEW",
+    "Agent chat I2I result · multi_result (NE"
+   ],
+   "controls": [
+    "K-aa894e",
+    "K-5e90a4"
+   ],
+   "app": [],
+   "press": "n/a: other feature: the credit pill is today's Agent control (phd/ai-edit-agent), unchanged here",
+   "how": "trace"
+  },
+  {
+   "group": "K-c9398d",
+   "kind": "button",
+   "board": "flow",
+   "boards": [
+    "flow",
+    "ui"
+   ],
+   "name": "btn_top_home_n",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Edit Room · after Apply",
+    "Edit Room · after Apply · UI"
+   ],
+   "controls": [
+    "K-1d6a14",
+    "K-df5df3"
+   ],
+   "app": [],
+   "press": "n/a: Edit Room control this spec does not change (the Edit Room rules hold)",
+   "how": "trace"
+  },
+  {
+   "group": "K-b54af3",
+   "kind": "button",
+   "board": "flow",
+   "boards": [
+    "flow",
+    "ui"
+   ],
+   "name": "Chip: Add HDR filter",
+   "label": "Reduce noise",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Agent chat I2I result · 2+2 (NEW)",
+    "Agent chat（原 chat，保留歷史）",
+    "Agent chat I2I result · default (NEW)"
+   ],
+   "controls": [
+    "K-b421ff",
+    "K-0a11f5"
+   ],
+   "app": [],
+   "press": "TC-011",
+   "how": "trace"
+  },
+  {
+   "group": "K-291e34",
+   "kind": "item",
+   "board": "flow",
+   "boards": [
+    "flow",
+    "ui"
+   ],
+   "name": "Chip: Make a storybook scene",
+   "label": "Make a storybook scene",
+   "set": false,
+   "instances": 6,
+   "screens": [
+    "Agent chat I2I result · 2+2 (NEW)",
+    "Agent chat（原 chat，保留歷史）",
+    "Agent chat I2I result · default (NEW)",
+    "Agent chat I2I result · shortfall_1 (NEW",
+    "Agent chat I2I result · shortfall_0 (NEW",
+    "Agent chat I2I result · multi_result (NE"
+   ],
+   "controls": [
+    "K-7f0dae",
+    "K-80b0c9"
+   ],
+   "app": [],
+   "press": "TC-002",
+   "how": "trace"
+  },
+  {
+   "group": "K-7ce35b",
+   "kind": "button",
+   "board": "flow",
+   "boards": [
+    "flow",
+    "ui"
+   ],
+   "name": "Chip: Soften the yellow wash",
+   "label": "Soften the yellow wash",
+   "set": false,
+   "instances": 4,
+   "screens": [
+    "Agent chat I2I result · 2+2 (NEW)",
+    "Agent chat（原 chat，保留歷史）",
+    "Agent chat I2I result · default (NEW)",
+    "Agent chat I2I result · shortfall_1 (NEW"
+   ],
+   "controls": [
+    "K-3a1119",
+    "K-a97c3a",
+    "K-a77c37"
+   ],
+   "app": [],
+   "press": "TC-004",
+   "how": "trace"
+  },
+  {
+   "group": "K-6357b9",
+   "kind": "button",
+   "board": "flow",
+   "boards": [
+    "flow",
+    "ui"
+   ],
+   "name": "Chip: Try vintage poster art",
+   "label": "Try vintage poster art",
+   "set": false,
+   "instances": 6,
+   "screens": [
+    "Agent chat I2I result · 2+2 (NEW)",
+    "Agent chat（原 chat，保留歷史）",
+    "Agent chat I2I result · default (NEW)",
+    "Agent chat I2I result · shortfall_1 (NEW",
+    "Agent chat I2I result · shortfall_0 (NEW",
+    "Agent chat I2I result · multi_result (NE"
+   ],
+   "controls": [
+    "K-5e30f5",
+    "K-63bea4"
+   ],
+   "app": [],
+   "press": "TC-021",
+   "how": "trace"
+  },
+  {
+   "group": "K-9e3f46",
+   "kind": "button",
+   "board": "flow",
+   "boards": [
+    "flow",
+    "ui"
+   ],
+   "name": "editing_area/btn_BA_n",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Edit Room · after Apply",
+    "Edit Room · after Apply · UI"
+   ],
+   "controls": [
+    "K-23e303",
+    "K-fb9578"
+   ],
+   "app": [],
+   "press": "n/a: Edit Room control this spec does not change (the Edit Room rules hold)",
+   "how": "trace"
+  },
+  {
+   "group": "K-a7be7b",
+   "kind": "button",
+   "board": "flow",
+   "boards": [
+    "flow",
+    "ui"
+   ],
+   "name": "editing_area/btn_redo_n",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Edit Room · after Apply",
+    "Edit Room · after Apply · UI"
+   ],
+   "controls": [
+    "K-2a9a0b",
+    "K-e7d3c4"
+   ],
+   "app": [],
+   "press": "n/a: Edit Room control this spec does not change (the Edit Room rules hold)",
+   "how": "trace"
+  },
+  {
+   "group": "K-07672b",
+   "kind": "button",
+   "board": "flow",
+   "boards": [
+    "flow",
+    "ui"
+   ],
+   "name": "editing_area/btn_undo_n",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Edit Room · after Apply",
+    "Edit Room · after Apply · UI"
+   ],
+   "controls": [
+    "K-dde743",
+    "K-9ba879"
+   ],
+   "app": [],
+   "press": "n/a: Edit Room control this spec does not change (the Edit Room rules hold)",
+   "how": "trace"
+  },
+  {
+   "group": "K-0431c3",
+   "kind": "button",
+   "board": "flow",
+   "boards": [
+    "flow",
+    "ui"
+   ],
+   "name": "ic_history",
+   "label": "",
+   "set": false,
+   "instances": 6,
+   "screens": [
+    "Agent chat I2I result · 2+2 (NEW)",
+    "Agent chat（原 chat，保留歷史）",
+    "Agent chat I2I result · default (NEW)",
+    "Agent chat I2I result · shortfall_1 (NEW",
+    "Agent chat I2I result · shortfall_0 (NEW",
+    "Agent chat I2I result · multi_result (NE"
+   ],
+   "controls": [
+    "K-b76ea4",
+    "K-8184a0"
+   ],
+   "app": [],
+   "press": "TC-024",
+   "how": "trace"
+  },
+  {
+   "group": "K-0fc044",
+   "kind": "button",
+   "board": "flow",
+   "boards": [
+    "flow",
+    "ui"
+   ],
+   "name": "ic_mosaic",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Edit Room · after Apply",
+    "Edit Room · after Apply · UI"
+   ],
+   "controls": [
+    "K-c0383c",
+    "K-e703a9"
+   ],
+   "app": [],
+   "press": "n/a: Edit Room control this spec does not change (the Edit Room rules hold); the Mosaic room is reached from a chip in TC-038",
+   "how": "trace"
+  },
+  {
+   "group": "K-2d7714",
+   "kind": "button",
+   "board": "flow",
+   "boards": [
+    "flow",
+    "ui"
+   ],
+   "name": "ic_removal",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Edit Room · after Apply",
+    "Edit Room · after Apply · UI"
+   ],
+   "controls": [
+    "K-85911a",
+    "K-36169b"
+   ],
+   "app": [],
+   "press": "n/a: Edit Room control this spec does not change (the Edit Room rules hold); the Removal room is reached from a chip in TC-031",
+   "how": "trace"
+  },
+  {
+   "group": "K-1fccd8",
+   "kind": "button",
+   "board": "flow",
+   "boards": [
+    "flow",
+    "ui"
+   ],
+   "name": "round/ic_add_image",
+   "label": "",
+   "set": false,
+   "instances": 6,
+   "screens": [
+    "Agent chat I2I result · 2+2 (NEW)",
+    "Agent chat（原 chat，保留歷史）",
+    "Agent chat I2I result · default (NEW)",
+    "Agent chat I2I result · shortfall_1 (NEW",
+    "Agent chat I2I result · shortfall_0 (NEW",
+    "Agent chat I2I result · multi_result (NE"
+   ],
+   "controls": [
+    "K-e9980a",
+    "K-2d2be0"
+   ],
+   "app": [],
+   "press": "n/a: other feature: today's composer add-photo button (phd/ai-edit-agent)",
+   "how": "trace"
+  },
+  {
+   "group": "K-86779f",
+   "kind": "button",
+   "board": "flow",
+   "boards": [
+    "flow",
+    "ui"
+   ],
+   "name": "round/ic_arrow_up",
+   "label": "",
+   "set": false,
+   "instances": 6,
+   "screens": [
+    "Agent chat I2I result · 2+2 (NEW)",
+    "Agent chat（原 chat，保留歷史）",
+    "Agent chat I2I result · default (NEW)",
+    "Agent chat I2I result · shortfall_1 (NEW",
+    "Agent chat I2I result · shortfall_0 (NEW",
+    "Agent chat I2I result · multi_result (NE"
+   ],
+   "controls": [
+    "K-2e84ff",
+    "K-e12210"
+   ],
+   "app": [],
+   "press": "TC-001",
+   "how": "trace"
+  },
+  {
+   "group": "K-684c1a",
+   "kind": "button",
+   "board": "flow",
+   "boards": [
+    "flow",
+    "ui"
+   ],
+   "name": "round/ic_crop",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Edit Room · after Apply",
+    "Edit Room · after Apply · UI"
+   ],
+   "controls": [
+    "K-6f14a1",
+    "K-592f28"
+   ],
+   "app": [],
+   "press": "TC-015",
+   "how": "trace"
+  },
+  {
+   "group": "K-e09af9",
+   "kind": "button",
+   "board": "flow",
+   "boards": [
+    "flow",
+    "ui"
+   ],
+   "name": "round/ic_text_bubble",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Edit Room · after Apply",
+    "Edit Room · after Apply · UI"
+   ],
+   "controls": [
+    "K-a9dd97",
+    "K-53a865"
+   ],
+   "app": [],
+   "press": "TC-010",
+   "how": "trace"
+  },
+  {
+   "group": "K-5371fb",
+   "kind": "tab",
+   "board": "flow",
+   "boards": [
+    "flow",
+    "ui"
+   ],
+   "name": "tab",
+   "label": "Background",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Edit Room · after Apply",
+    "Edit Room · after Apply · UI"
+   ],
+   "controls": [
+    "K-7502e7",
+    "K-045a41"
+   ],
+   "app": [],
+   "press": "n/a: Edit Room control this spec does not change (the Edit Room rules hold); the Background room is reached from a chip in TC-035",
+   "how": "trace"
+  },
+  {
+   "group": "K-3e24fa",
+   "kind": "button",
+   "board": "flow",
+   "boards": [
+    "flow",
+    "ui"
+   ],
+   "name": "top/ic_back",
+   "label": "",
+   "set": false,
+   "instances": 6,
+   "screens": [
+    "Agent chat I2I result · 2+2 (NEW)",
+    "Agent chat（原 chat，保留歷史）",
+    "Agent chat I2I result · default (NEW)",
+    "Agent chat I2I result · shortfall_1 (NEW",
+    "Agent chat I2I result · shortfall_0 (NEW",
+    "Agent chat I2I result · multi_result (NE"
+   ],
+   "controls": [
+    "K-6aa997",
+    "K-1595d5"
+   ],
+   "app": [],
+   "press": "TC-016",
+   "how": "trace"
+  },
+  {
+   "group": "K-b9d372",
+   "kind": "button",
+   "board": "flow",
+   "boards": [
+    "flow"
+   ],
+   "name": "top/ic_download",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Agent chat I2I result · 2+2 (NEW)",
+    "Agent chat（原 chat，保留歷史）"
+   ],
+   "controls": [
+    "K-c7eb83"
+   ],
+   "app": [],
+   "press": "n/a: other feature: today's save button on the result image",
+   "how": "trace"
+  },
+  {
+   "group": "K-edf20a",
+   "kind": "button",
+   "board": "ui",
+   "boards": [
+    "ui"
+   ],
+   "name": "Chip: Add a dreamy sunset sky",
+   "label": "Add a dreamy sunset sky",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Agent chat I2I result · shortfall_0 (NEW",
+    "Agent chat I2I result · multi_result (NE"
+   ],
+   "controls": [
+    "K-7eda79"
+   ],
+   "app": [],
+   "press": "n/a: sample AI chip text of a GAI chip; GAI chips are pressed by TC-002 and TC-021",
+   "how": "trace"
+  },
+  {
+   "group": "K-a13dd1",
+   "kind": "button",
+   "board": "ui",
+   "boards": [
+    "ui"
+   ],
+   "name": "Chip: Turn it into an anime poster",
+   "label": "Turn it into an anime poster",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Agent chat I2I result · shortfall_1 (NEW",
+    "Agent chat I2I result · shortfall_0 (NEW",
+    "Agent chat I2I result · multi_result (NE"
+   ],
+   "controls": [
+    "K-d250b2"
+   ],
+   "app": [],
+   "press": "n/a: sample AI chip text of a GAI chip; GAI chips are pressed by TC-002 and TC-021",
+   "how": "trace"
+  },
+  {
+   "group": "C-5861e9",
+   "kind": "button",
+   "board": "ui",
+   "boards": [
+    "ui"
+   ],
+   "name": "top/ic_download",
+   "label": "choice of 2",
+   "set": true,
+   "instances": 5,
+   "screens": [
+    "Agent chat I2I result · default (NEW)",
+    "Agent chat I2I result · shortfall_1 (NEW",
+    "Agent chat I2I result · shortfall_0 (NEW",
+    "Agent chat I2I result · multi_result (NE"
+   ],
+   "controls": [
+    "K-8bfde5",
+    "K-6930c0"
+   ],
+   "app": [],
+   "press": "n/a: other feature: today's save button on the result image",
+   "how": "trace"
+  }
+ ]
+}

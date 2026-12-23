@@ -1,0 +1,83 @@
+{
+  "Q-1": {
+    "question": "Wire Removal: the room list says it opens 「the AI Removal category where Wire Removal sits」, the note under the list says 「Wire Removal 導去 Quick Actions 分類」 [D2-08, D2-11], and Quick Actions (Auto) is listed as not offered. Which category opens? Assumption: the AI Removal category (the table row). R-032; TC-030.",
+    "answer": "去AI Removal",
+    "by": "",
+    "at": "2026-12-22T01:45:59.235Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-004, draft android/drafts/20261222-094730: R-032; TC-030 asserts the AI Removal category"
+  },
+  "Q-2": {
+    "question": "The room list has 「iOS deeplink」 and 「Android deeplink」 columns but no values. Which deeplink does each room use? Assumption: each room opens as it does from its Edit Room tab; the rows record the room's title. R-016; TC-004, TC-025 – TC-038.",
+    "answer": "同假設",
+    "by": "",
+    "at": "2026-12-22T01:45:59.235Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-004, draft android/drafts/20261222-094730: R-016; TC-004, TC-025 – TC-038 notes"
+  },
+  "Q-3": {
+    "question": "A reply with several images shows 4 GAI suggestions 「in one section」 [D2-02]: what is that section's title? Assumption: 「Want to try something more creative?」, as the mockup draws. R-011; TC-019.",
+    "answer": "同假設",
+    "by": "",
+    "at": "2026-12-22T01:45:59.235Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-004, draft android/drafts/20261222-094730: R-011; TC-019 asserts the section title"
+  },
+  "Q-4": {
+    "question": "The flow arrow takes the room's 「‹」 straight back to the chat, while the notes say 「‹ / ✕ and the leave prompt follow the Edit Room rules」. After a change in the room, does 「‹」 ask first, and with which dialog? Assumption: the Edit Room's leave dialog, then the chat. R-019; TC-006, TC-049.",
+    "answer": "會詢問 discard change",
+    "by": "",
+    "at": "2026-12-22T01:45:59.235Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-004, draft android/drafts/20261222-094730: R-019; TC-006, TC-049 expect the discard-change dialog"
+  },
+  "Q-5": {
+    "question": "Where does the room's 「✕」 lead when the room was opened from the Agent: the Edit Room (as for a room opened there) or the chat? No assumption: TC-007 records it.",
+    "answer": "從 AI Edit Agent 導流開啟的 feature room",
+    "by": "",
+    "at": "2026-12-22T01:54:43.494Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-005 (answer read from knowledge center #30b8d970b911, Meg Chen; the page answer held only the question title), draft android/drafts/20261222-094730: new R-052; TC-007, new TC-052"
+  },
+  "Q-6": {
+    "question": "After 「AI Edit Agent」 in the Edit Room brings the user back, is the image edited in the room added to the chat? D2-16 says room edits are not the Agent's. Assumption: no, the chat is as it was. R-025; TC-010.",
+    "answer": "不會",
+    "by": "",
+    "at": "2026-12-22T01:45:59.235Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-004, draft android/drafts/20261222-094730: R-025; TC-010"
+  },
+  "Q-8": {
+    "question": "Once the round trip has brought the user back to the original chat, where does the chat's 「‹」 (and Android system Back) lead: the Edit Room, or where the chat was first opened (the Launcher)? And where does the Edit Room lead when left? No assumption: TC-016, TC-050, TC-051 record it.",
+    "answer": "回到最初開啟的地方",
+    "by": "",
+    "at": "2026-12-22T01:45:59.235Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-004, draft android/drafts/20261222-094730: new R-051; TC-016, TC-051 expect the Launcher; Edit Room exit left as new Q-14 (TC-050)"
+  },
+  "Q-10": {
+    "question": "「僅新版 App 套用」 [D2-14]: from which app version, and does an older app really keep the 4 GAI suggestions (same server)? Assumption: builds before 27 1M keep the old suggestions. R-013; TC-023.",
+    "answer": "新版就是20.20.0",
+    "by": "",
+    "at": "2026-12-22T01:55:19.175Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-005, draft android/drafts/20261222-094730: R-013; TC-023"
+  },
+  "Q-11": {
+    "question": "Room list vs the [FYI] category table: the list names 「Body Tuner」, the FYI table 「Body Reshape」. Assumption: the same room, shown as Body Tuner in the app. R-035; TC-033.",
+    "answer": "Body Reshape已經改名成Body Tuner了",
+    "by": "",
+    "at": "2026-12-22T01:46:35.787Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-004, draft android/drafts/20261222-094730: R-035; TC-033 note"
+  }
+}

@@ -26,6 +26,7 @@
 // SPEC_AGENT_V2_ANDROID_KEYSTORE / _ALIAS / _PASS. The SDK is found at ANDROID_HOME, ANDROID_SDK_ROOT or
 // ~/Library/Android/sdk (build-tools with zipalign, apksigner and d8, a platform 31+, an NDK), the JDK at JAVA_HOME
 // or on PATH. A debuggable build runs slower: no timing taken on it counts.
+import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import './lib/legacy-names.ts';
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
@@ -43,7 +44,7 @@ const die = (msg: string, code = 1): never => { console.error(msg); process.exit
 
 // ---- tools ---------------------------------------------------------------------------------------------------------
 const run = (exe: string, args: string[], o: { env?: NodeJS.ProcessEnv; check?: boolean; input?: string } = {}) => {
-  const r = spawnSync(exe, args, { encoding: 'buffer', env: { ...process.env, ...o.env }, input: o.input, maxBuffer: 1 << 30 });
+  const r = spawnSync(exe, args, { windowsHide: true, encoding: 'buffer', env: { ...process.env, ...o.env }, input: o.input, maxBuffer: 1 << 30 });
   if (o.check !== false && r.status !== 0) die(`${basename(exe)} ${args.slice(0, 4).join(' ')} failed (${r.status}):\n${(r.stderr?.toString() || r.stdout?.toString() || '').trim().split('\n').slice(-12).join('\n')}`);
   return { status: r.status, out: r.stdout?.toString() ?? '', buf: r.stdout as Buffer, err: r.stderr?.toString() ?? '' };
 };

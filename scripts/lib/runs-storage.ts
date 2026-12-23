@@ -5,6 +5,7 @@
 //   dedupe  byte-identical files become APFS clones: every path and its bytes stay, each file stays separate if it is
 //           edited later, and the disk holds one copy. (`du` still counts each one; the free space is what grows.)
 // Everything else is measured only. Screenshots are never touched here.
+import './hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { closeSync, existsSync, lstatSync, openSync, readdirSync, readFileSync, readSync, renameSync, rmSync, statSync, utimesSync } from 'node:fs';

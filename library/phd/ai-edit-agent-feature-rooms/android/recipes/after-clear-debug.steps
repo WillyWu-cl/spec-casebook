@@ -1,0 +1,23 @@
+# Starts on the Launcher right after `pm clear` + first launch (consent page). Gets past the first-run pages, opens
+# Settings > About > debug dialog and turns Test server, Set to subscriber, Support ScreenShot for free user and
+# Get Fake Credit UUID ON, then OK. Ends in About; relaunch next (`launch`) and check Mine (Test Server, Hello VIP!).
+# Coordinates: S23 1080 x 2340 (the dialog's switches have one shared id).
+?lbl Get Started
+?id btn_close
+?id btn_close
+?id btn_close
+?id btn_close
+?id close_btn
+?tapif Later
+id btnSetting
+scrollto About
+lbl About
+waitfor Version --timeout 8
+burst 61 289 8
+waitfor "Debug settings" --timeout 8
+tap 918 882
+tap 918 1000
+tap 918 1118
+fingerdrag 540 1400 540 900
+id debug_switch_reset_toggle
+id confirmButton

@@ -1,0 +1,1905 @@
+2026-12-22T03:05:56.622Z restart 42201JEKB02229
+2026-12-22T03:06:09.644Z logcat start
+2026-12-22T03:06:10.575Z build 
+2026-12-22T03:06:11.148Z shot start-R1a
+2026-12-22T03:06:15.530Z look start-R1a
+2026-12-22T03:06:15.838Z els 
+2026-12-22T03:06:21.613Z id topToolBarHomeBtn
+2026-12-22T03:06:24.840Z texts 
+2026-12-22T03:06:28.079Z lbl Mine
+2026-12-22T03:06:31.774Z shot mine-start
+2026-12-22T03:06:32.833Z look mine-start
+2026-12-22T03:06:37.980Z lbl Home
+2026-12-22T03:06:40.127Z els 
+2026-12-22T03:06:43.347Z id btnSetting
+2026-12-22T03:06:45.665Z scrollto About
+2026-12-22T03:06:46.437Z lbl About
+2026-12-22T03:06:48.562Z els 
+2026-12-22T03:06:51.292Z burst 58 299 8
+2026-12-22T03:06:53.815Z els 
+2026-12-22T03:06:58.053Z tap 926 1055
+2026-12-22T03:06:59.658Z els 
+2026-12-22T03:07:00.070Z shot debug-subscriber-on
+2026-12-22T03:07:00.900Z els 
+2026-12-22T03:07:04.511Z id confirmButton
+2026-12-22T03:07:06.340Z launch 
+2026-12-22T03:07:11.792Z tapif Mine
+2026-12-22T03:07:14.898Z texts 
+2026-12-22T03:07:18.922Z shot mine-premium
+2026-12-22T03:07:20.246Z case TC-001
+2026-12-22T03:07:20.432Z lbl Home
+2026-12-22T03:07:22.761Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:07:25.980Z els 
+2026-12-22T03:07:29.159Z id batchToggleBatch
+2026-12-22T03:07:31.279Z shot picker-batch
+2026-12-22T03:07:32.498Z look picker-batch
+2026-12-22T03:07:45.465Z back 
+2026-12-22T03:07:47.821Z do library/phd/batch-editing-ux-refinement/android/recipes/batch5.steps
+2026-12-22T03:07:47.824Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:07:48.620Z waitfor Single --timeout 10
+2026-12-22T03:07:51.173Z id batchToggleBatch
+2026-12-22T03:07:51.896Z waitfor (0/20) --timeout 10
+2026-12-22T03:07:52.275Z tap 194 684
+2026-12-22T03:07:52.627Z tap 540 684
+2026-12-22T03:07:53.130Z tap 886 684
+2026-12-22T03:07:53.352Z tap 194 1030
+2026-12-22T03:07:53.568Z tap 886 1376
+2026-12-22T03:07:54.072Z expect (5/20)
+2026-12-22T03:07:54.527Z id pickedApplyBtn
+2026-12-22T03:07:55.523Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T03:08:03.290Z shot TC-001-room
+2026-12-22T03:08:04.793Z look TC-001-room
+2026-12-22T03:08:05.118Z els 
+2026-12-22T03:08:15.792Z run-log set TC-001 Pass
+2026-12-22T03:06:10.390Z file logs\.live
+2026-12-22T03:06:12.539Z file screenshots\start-R1a.png
+2026-12-22T03:06:15.654Z file screenshots\look\start-R1a.jpg
+2026-12-22T03:06:32.663Z file screenshots\mine-start.png
+2026-12-22T03:06:32.938Z file screenshots\look\mine-start.jpg
+2026-12-22T03:07:00.725Z file screenshots\debug-subscriber-on.png
+2026-12-22T03:07:20.053Z file screenshots\mine-premium.png
+2026-12-22T03:07:32.264Z file screenshots\picker-batch.png
+2026-12-22T03:07:32.622Z file screenshots\look\picker-batch.jpg
+2026-12-22T03:08:04.579Z file screenshots\TC-001-room.png
+2026-12-22T03:08:04.923Z file screenshots\look\TC-001-room.jpg
+2026-12-22T03:08:23.295Z case TC-003
+2026-12-22T03:08:23.456Z hold 408 1927
+2026-12-22T03:08:26.822Z shot TC-003-deletemode
+2026-12-22T03:08:28.377Z look TC-003-deletemode --crop 1600-2400
+2026-12-22T03:08:28.694Z els 
+2026-12-22T03:08:31.694Z look TC-003-deletemode
+2026-12-22T03:08:39.412Z run-log set TC-003 Pass
+2026-12-22T03:08:39.572Z case TC-004
+2026-12-22T03:08:39.756Z shot TC-004-step1
+2026-12-22T03:08:41.329Z lbl Adjustments
+2026-12-22T03:08:43.758Z shot TC-004-step2
+2026-12-22T03:08:45.287Z id EditViewUndoBtn
+2026-12-22T03:08:47.457Z shot TC-004-step3
+2026-12-22T03:08:48.885Z id EditViewCompareBtn
+2026-12-22T03:08:51.014Z shot TC-004-step4
+2026-12-22T03:08:52.543Z id topToolBarHomeBtn
+2026-12-22T03:08:55.637Z shot TC-004-step5
+2026-12-22T03:08:56.977Z look TC-004-step2 TC-004-step3 TC-004-step4 TC-004-step5
+2026-12-22T03:09:05.762Z do library/phd/batch-editing-ux-refinement/android/recipes/batch5.steps
+2026-12-22T03:09:05.764Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:09:06.710Z waitfor Single --timeout 10
+2026-12-22T03:09:09.197Z id batchToggleBatch
+2026-12-22T03:09:09.869Z waitfor (0/20) --timeout 10
+2026-12-22T03:09:10.292Z tap 194 684
+2026-12-22T03:09:10.665Z tap 540 684
+2026-12-22T03:09:11.096Z tap 886 684
+2026-12-22T03:09:11.435Z tap 194 1030
+2026-12-22T03:09:11.953Z tap 886 1376
+2026-12-22T03:09:12.488Z expect (5/20)
+2026-12-22T03:09:12.940Z id pickedApplyBtn
+2026-12-22T03:09:13.972Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T03:09:16.855Z hold 408 1927
+2026-12-22T03:09:20.174Z id EditViewUndoBtn
+2026-12-22T03:09:22.261Z shot TC-004-b-undo
+2026-12-22T03:09:23.791Z els 
+2026-12-22T03:09:24.442Z id EditViewCompareBtn
+2026-12-22T03:09:26.435Z shot TC-004-b-compare
+2026-12-22T03:09:27.965Z els 
+2026-12-22T03:09:28.650Z id topToolBarHomeBtn
+2026-12-22T03:09:31.696Z shot TC-004-b-home
+2026-12-22T03:09:32.999Z els 
+2026-12-22T03:09:36.722Z look TC-004-b-undo TC-004-b-compare TC-004-b-home --crop 1600-2400
+2026-12-22T03:09:43.328Z do library/phd/batch-editing-ux-refinement/android/recipes/batch5.steps
+2026-12-22T03:09:43.330Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:09:44.059Z waitfor Single --timeout 10
+2026-12-22T03:09:46.597Z id batchToggleBatch
+2026-12-22T03:09:47.304Z waitfor (0/20) --timeout 10
+2026-12-22T03:09:47.659Z tap 194 684
+2026-12-22T03:09:47.972Z tap 540 684
+2026-12-22T03:09:48.405Z tap 886 684
+2026-12-22T03:09:48.863Z tap 194 1030
+2026-12-22T03:09:49.346Z tap 886 1376
+2026-12-22T03:09:49.735Z expect (5/20)
+2026-12-22T03:09:50.150Z id pickedApplyBtn
+2026-12-22T03:09:51.021Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T03:09:53.905Z hold 408 1927
+2026-12-22T03:09:57.250Z shot TC-004-c-mode
+2026-12-22T03:09:58.746Z els 
+2026-12-22T03:09:59.278Z id topToolBarHomeBtn
+2026-12-22T03:10:02.320Z shot TC-004-c-home
+2026-12-22T03:10:03.845Z els 
+2026-12-22T03:10:04.552Z look TC-004-c-mode TC-004-c-home
+2026-12-22T03:10:14.023Z run-log set TC-004 Fail
+2026-12-22T03:10:18.547Z case TC-049
+2026-12-22T03:10:18.712Z hold 408 1927
+2026-12-22T03:10:22.035Z shot TC-049-mode
+2026-12-22T03:10:23.490Z els 
+2026-12-22T03:10:24.168Z back 
+2026-12-22T03:10:26.006Z shot TC-049-back
+2026-12-22T03:10:27.538Z els 
+2026-12-22T03:10:28.220Z look TC-049-mode TC-049-back --crop 1600-2400
+2026-12-22T03:10:34.666Z run-log set TC-049 Pass
+2026-12-22T03:10:34.864Z case TC-005
+2026-12-22T03:10:35.056Z hold 408 1927
+2026-12-22T03:08:28.188Z file screenshots\TC-003-deletemode.png
+2026-12-22T03:08:28.506Z file screenshots\look\TC-003-deletemode_1600-2400.jpg
+2026-12-22T03:08:31.811Z file screenshots\look\TC-003-deletemode.jpg
+2026-12-22T03:08:41.114Z file screenshots\TC-004-step1.png
+2026-12-22T03:08:45.092Z file screenshots\TC-004-step2.png
+2026-12-22T03:08:48.670Z file screenshots\TC-004-step3.png
+2026-12-22T03:08:52.331Z file screenshots\TC-004-step4.png
+2026-12-22T03:08:56.781Z file screenshots\TC-004-step5.png
+2026-12-22T03:08:57.305Z file screenshots\look\TC-004-step2+TC-004-step3+TC-004-step4+TC-004-step5.jpg
+2026-12-22T03:09:23.582Z file screenshots\TC-004-b-undo.png
+2026-12-22T03:09:27.775Z file screenshots\TC-004-b-compare.png
+2026-12-22T03:09:32.785Z file screenshots\TC-004-b-home.png
+2026-12-22T03:09:36.964Z file screenshots\look\TC-004-b-undo+TC-004-b-compare+TC-004-b-home_1600-2400.jpg
+2026-12-22T03:09:58.556Z file screenshots\TC-004-c-mode.png
+2026-12-22T03:10:03.653Z file screenshots\TC-004-c-home.png
+2026-12-22T03:10:04.746Z file screenshots\look\TC-004-c-mode+TC-004-c-home.jpg
+2026-12-22T03:10:23.290Z file screenshots\TC-049-mode.png
+2026-12-22T03:10:27.334Z file screenshots\TC-049-back.png
+2026-12-22T03:10:28.410Z file screenshots\look\TC-049-mode+TC-049-back_1600-2400.jpg
+2026-12-22T03:10:38.388Z tap 637 1867
+2026-12-22T03:10:40.139Z shot TC-005-dialog
+2026-12-22T03:10:41.415Z els 
+2026-12-22T03:10:44.815Z look TC-005-dialog --crop 800-1600
+2026-12-22T03:10:50.618Z run-log set TC-005 Pass
+2026-12-22T03:10:50.781Z case TC-006
+2026-12-22T03:10:50.964Z id right_button
+2026-12-22T03:10:52.639Z shot TC-006-cancel
+2026-12-22T03:10:54.148Z els 
+2026-12-22T03:10:55.005Z els 
+2026-12-22T03:11:00.259Z run-log set TC-006 Pass
+2026-12-22T03:11:00.432Z case TC-050
+2026-12-22T03:11:00.609Z tap 637 1867
+2026-12-22T03:11:02.414Z expect Remove this photo?
+2026-12-22T03:11:02.738Z shot TC-050-dialog
+2026-12-22T03:11:04.005Z back 
+2026-12-22T03:11:05.725Z shot TC-050-back
+2026-12-22T03:11:07.261Z els 
+2026-12-22T03:11:07.973Z els 
+2026-12-22T03:11:08.666Z look TC-050-dialog TC-050-back
+2026-12-22T03:11:13.749Z look TC-006-cancel TC-049-mode
+2026-12-22T03:11:20.156Z lbl Adjustments
+2026-12-22T03:11:23.426Z shot TC-050-after-adjust
+2026-12-22T03:11:24.929Z els 
+2026-12-22T03:11:25.602Z look TC-050-after-adjust
+2026-12-22T03:11:34.584Z run-log set TC-050 Fail
+2026-12-22T03:11:39.187Z case TC-007
+2026-12-22T03:11:39.374Z hold 408 1927
+2026-12-22T03:11:42.584Z tap 637 1867
+2026-12-22T03:11:44.433Z expect Remove this photo?
+2026-12-22T03:11:44.736Z shot TC-007-dialog
+2026-12-22T03:11:46.018Z id left_button
+2026-12-22T03:11:47.662Z shot TC-007-step1
+2026-12-22T03:11:49.145Z els 
+2026-12-22T03:11:49.829Z els 
+2026-12-22T03:11:50.514Z id batchStripDone
+2026-12-22T03:11:52.617Z shot TC-007-step2
+2026-12-22T03:11:54.011Z els 
+2026-12-22T03:11:54.717Z els 
+2026-12-22T03:11:55.379Z look TC-007-step1 TC-007-step2
+2026-12-22T03:12:03.196Z run-log set TC-007 Pass
+2026-12-22T03:12:03.355Z case TC-008
+2026-12-22T03:12:03.537Z id topToolBarHomeBtn
+2026-12-22T03:12:06.619Z texts 
+2026-12-22T03:12:11.747Z do library/phd/batch-editing-ux-refinement/android/recipes/batch5.steps
+2026-12-22T03:12:11.749Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:12:12.575Z waitfor Single --timeout 10
+2026-12-22T03:12:15.093Z id batchToggleBatch
+2026-12-22T03:12:15.781Z waitfor (0/20) --timeout 10
+2026-12-22T03:12:16.070Z tap 194 684
+2026-12-22T03:12:16.399Z tap 540 684
+2026-12-22T03:12:16.885Z tap 886 684
+2026-12-22T03:12:17.258Z tap 194 1030
+2026-12-22T03:12:17.678Z tap 886 1376
+2026-12-22T03:12:18.149Z expect (5/20)
+2026-12-22T03:12:18.522Z id pickedApplyBtn
+2026-12-22T03:12:19.373Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T03:12:22.272Z lbl Photo 3 of 5
+2026-12-22T03:12:24.823Z shot TC-008-current3
+2026-12-22T03:12:26.081Z hold 408 1927
+2026-12-22T03:12:29.330Z tap 637 1867
+2026-12-22T03:12:31.204Z expect Remove this photo?
+2026-12-22T03:12:31.499Z id left_button
+2026-12-22T03:12:33.134Z shot TC-008-after
+2026-12-22T03:12:34.604Z els 
+2026-12-22T03:12:35.307Z look TC-008-current3 TC-008-after
+2026-12-22T03:12:41.836Z id batchStripDone
+2026-12-22T03:12:43.953Z shot TC-008-done
+2026-12-22T03:12:45.336Z els 
+2026-12-22T03:12:46.026Z look TC-008-done --crop 1600-2100
+2026-12-22T03:12:53.707Z run-log set TC-008 Pass
+2026-12-22T03:12:53.929Z case TC-009
+2026-12-22T03:12:54.124Z id topToolBarHomeBtn
+2026-12-22T03:10:41.186Z file screenshots\TC-005-dialog.png
+2026-12-22T03:10:44.924Z file screenshots\look\TC-005-dialog_800-1600.jpg
+2026-12-22T03:10:53.935Z file screenshots\TC-006-cancel.png
+2026-12-22T03:11:03.813Z file screenshots\TC-050-dialog.png
+2026-12-22T03:11:07.035Z file screenshots\TC-050-back.png
+2026-12-22T03:11:08.849Z file screenshots\look\TC-050-dialog+TC-050-back.jpg
+2026-12-22T03:11:13.967Z file screenshots\look\TC-006-cancel+TC-049-mode.jpg
+2026-12-22T03:11:24.722Z file screenshots\TC-050-after-adjust.png
+2026-12-22T03:11:25.728Z file screenshots\look\TC-050-after-adjust.jpg
+2026-12-22T03:11:45.783Z file screenshots\TC-007-dialog.png
+2026-12-22T03:11:48.946Z file screenshots\TC-007-step1.png
+2026-12-22T03:11:53.794Z file screenshots\TC-007-step2.png
+2026-12-22T03:11:55.575Z file screenshots\look\TC-007-step1+TC-007-step2.jpg
+2026-12-22T03:12:25.860Z file screenshots\TC-008-current3.png
+2026-12-22T03:12:34.387Z file screenshots\TC-008-after.png
+2026-12-22T03:12:35.477Z file screenshots\look\TC-008-current3+TC-008-after.jpg
+2026-12-22T03:12:45.124Z file screenshots\TC-008-done.png
+2026-12-22T03:12:46.139Z file screenshots\look\TC-008-done_1600-2100.jpg
+2026-12-22T03:12:57.110Z do library/phd/batch-editing-ux-refinement/android/recipes/batch5.steps
+2026-12-22T03:12:57.113Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:12:57.957Z waitfor Single --timeout 10
+2026-12-22T03:13:00.453Z id batchToggleBatch
+2026-12-22T03:13:01.015Z waitfor (0/20) --timeout 10
+2026-12-22T03:13:01.386Z tap 194 684
+2026-12-22T03:13:01.717Z tap 540 684
+2026-12-22T03:13:02.126Z tap 886 684
+2026-12-22T03:13:02.560Z tap 194 1030
+2026-12-22T03:13:02.996Z tap 886 1376
+2026-12-22T03:13:03.468Z expect (5/20)
+2026-12-22T03:13:03.897Z id pickedApplyBtn
+2026-12-22T03:13:04.819Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T03:13:07.607Z lbl Photo 5 of 5
+2026-12-22T03:13:09.940Z shot TC-009-current5
+2026-12-22T03:13:10.997Z hold 722 1927
+2026-12-22T03:13:14.316Z els 
+2026-12-22T03:13:18.497Z tap 951 1867
+2026-12-22T03:13:20.348Z expect Remove this photo?
+2026-12-22T03:13:20.646Z id left_button
+2026-12-22T03:13:22.384Z shot TC-009-after
+2026-12-22T03:13:23.870Z els 
+2026-12-22T03:13:24.584Z id batchStripDone
+2026-12-22T03:13:26.750Z shot TC-009-done
+2026-12-22T03:13:28.233Z els 
+2026-12-22T03:13:28.846Z look TC-009-current5 TC-009-after TC-009-done
+2026-12-22T03:13:37.102Z run-log set TC-009 Pass
+2026-12-22T03:13:37.266Z case TC-010
+2026-12-22T03:13:37.445Z id topToolBarHomeBtn
+2026-12-22T03:13:40.373Z do library/phd/batch-editing-ux-refinement/android/recipes/batch5.steps
+2026-12-22T03:13:40.375Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:13:41.255Z waitfor Single --timeout 10
+2026-12-22T03:13:43.739Z id batchToggleBatch
+2026-12-22T03:13:44.358Z waitfor (0/20) --timeout 10
+2026-12-22T03:13:44.711Z tap 194 684
+2026-12-22T03:13:45.042Z tap 540 684
+2026-12-22T03:13:45.460Z tap 886 684
+2026-12-22T03:13:45.920Z tap 194 1030
+2026-12-22T03:13:46.367Z tap 886 1376
+2026-12-22T03:13:46.837Z expect (5/20)
+2026-12-22T03:13:47.284Z id pickedApplyBtn
+2026-12-22T03:13:48.082Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T03:13:50.969Z lbl Adjustments
+2026-12-22T03:13:54.138Z shot TC-010-adj
+2026-12-22T03:13:55.434Z els 
+2026-12-22T03:14:00.319Z tap 586 1827
+2026-12-22T03:14:02.295Z els 
+2026-12-22T03:14:07.568Z shot TC-010-exposure
+2026-12-22T03:14:09.022Z id applyBtn
+2026-12-22T03:14:12.510Z shot TC-010-pre
+2026-12-22T03:14:13.969Z els 
+2026-12-22T03:14:14.447Z look TC-010-exposure TC-010-pre
+2026-12-22T03:14:22.342Z hold 408 1927
+2026-12-22T03:14:25.638Z tap 637 1867
+2026-12-22T03:14:27.456Z expect Remove this photo?
+2026-12-22T03:14:27.764Z id left_button
+2026-12-22T03:14:29.442Z id batchStripDone
+2026-12-22T03:14:31.434Z shot TC-010-step3
+2026-12-22T03:14:32.939Z els 
+2026-12-22T03:14:33.599Z id EditViewUndoBtn
+2026-12-22T03:14:36.605Z shot TC-010-step4
+2026-12-22T03:14:38.116Z els 
+2026-12-22T03:14:41.329Z id EditViewRedoBtn
+2026-12-22T03:14:44.322Z shot TC-010-step5
+2026-12-22T03:14:45.868Z els 
+2026-12-22T03:14:46.506Z look TC-010-step3 TC-010-step4 TC-010-step5
+2026-12-22T03:14:55.950Z run-log set TC-010 Pass
+2026-12-22T03:14:56.153Z look TC-007-step2 --crop 1600-1800
+2026-12-22T03:13:10.777Z file screenshots\TC-009-current5.png
+2026-12-22T03:13:23.659Z file screenshots\TC-009-after.png
+2026-12-22T03:13:28.017Z file screenshots\TC-009-done.png
+2026-12-22T03:13:29.097Z file screenshots\look\TC-009-current5+TC-009-after+TC-009-done.jpg
+2026-12-22T03:13:55.221Z file screenshots\TC-010-adj.png
+2026-12-22T03:14:08.811Z file screenshots\TC-010-exposure.png
+2026-12-22T03:14:13.756Z file screenshots\TC-010-pre.png
+2026-12-22T03:14:14.639Z file screenshots\look\TC-010-exposure+TC-010-pre.jpg
+2026-12-22T03:14:32.723Z file screenshots\TC-010-step3.png
+2026-12-22T03:14:37.906Z file screenshots\TC-010-step4.png
+2026-12-22T03:14:45.662Z file screenshots\TC-010-step5.png
+2026-12-22T03:14:46.789Z file screenshots\look\TC-010-step3+TC-010-step4+TC-010-step5.jpg
+2026-12-22T03:14:56.284Z file screenshots\look\TC-007-step2_1600-1800.jpg
+2026-12-22T03:15:01.586Z case TC-015
+2026-12-22T03:15:01.742Z id topToolBarHomeBtn
+2026-12-22T03:15:04.749Z texts 
+2026-12-22T03:15:08.712Z lbl Discard
+2026-12-22T03:15:11.589Z do library/phd/batch-editing-ux-refinement/android/recipes/batch5.steps
+2026-12-22T03:15:11.591Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:15:13.134Z lbl Adjustments
+2026-12-22T03:15:15.610Z tap 586 1827
+2026-12-22T03:15:17.090Z els 
+2026-12-22T03:15:20.672Z shot tc015-state
+2026-12-22T03:15:21.978Z look tc015-state
+2026-12-22T03:15:22.289Z texts 
+2026-12-22T03:15:27.972Z els 
+2026-12-22T03:15:28.286Z tap 748 1299
+2026-12-22T03:15:30.759Z texts 
+2026-12-22T03:15:34.165Z do library/phd/batch-editing-ux-refinement/android/recipes/batch5.steps
+2026-12-22T03:15:34.168Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:15:35.064Z waitfor Single --timeout 10
+2026-12-22T03:15:37.521Z id batchToggleBatch
+2026-12-22T03:15:38.200Z waitfor (0/20) --timeout 10
+2026-12-22T03:15:38.477Z tap 194 684
+2026-12-22T03:15:38.786Z tap 540 684
+2026-12-22T03:15:39.158Z tap 886 684
+2026-12-22T03:15:39.611Z tap 194 1030
+2026-12-22T03:15:40.063Z tap 886 1376
+2026-12-22T03:15:40.552Z expect (5/20)
+2026-12-22T03:15:41.029Z id pickedApplyBtn
+2026-12-22T03:15:41.934Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T03:15:44.682Z lbl Adjustments
+2026-12-22T03:15:47.883Z tap 586 1827
+2026-12-22T03:15:49.838Z els 
+2026-12-22T03:15:53.804Z id batchApplyToAllBtn
+2026-12-22T03:15:57.029Z shot TC-015-all
+2026-12-22T03:15:58.410Z texts 
+2026-12-22T03:15:59.297Z look TC-015-all
+2026-12-22T03:16:05.594Z id applyBtn
+2026-12-22T03:16:08.994Z hold 408 1927
+2026-12-22T03:16:12.230Z tap 637 1867
+2026-12-22T03:16:14.051Z expect Remove this photo?
+2026-12-22T03:16:14.684Z id left_button
+2026-12-22T03:16:16.769Z tap 637 1867
+2026-12-22T03:16:18.573Z expect Remove this photo?
+2026-12-22T03:16:19.194Z id left_button
+2026-12-22T03:16:21.251Z id batchStripDone
+2026-12-22T03:16:23.102Z shot TC-015-pre
+2026-12-22T03:16:24.729Z els 
+2026-12-22T03:16:25.373Z look TC-015-pre
+2026-12-22T03:16:29.967Z hold 408 1927
+2026-12-22T03:16:33.255Z els 
+2026-12-22T03:16:37.337Z tap 637 1867
+2026-12-22T03:16:39.149Z expect Remove this photo?
+2026-12-22T03:16:39.454Z id left_button
+2026-12-22T03:16:41.061Z tap 637 1867
+2026-12-22T03:16:42.883Z expect Remove this photo?
+2026-12-22T03:16:43.183Z id left_button
+2026-12-22T03:16:44.837Z id batchStripDone
+2026-12-22T03:16:46.876Z shot TC-015-pre
+2026-12-22T03:16:47.864Z els 
+2026-12-22T03:16:48.525Z look TC-015-pre --crop 1600-2100
+2026-12-22T03:16:54.284Z id topToolBarExportBtn
+2026-12-22T03:16:58.605Z shot TC-015-save1
+2026-12-22T03:16:59.789Z texts 
+2026-12-22T03:17:03.048Z look TC-015-save1
+2026-12-22T03:17:25.041Z shot TC-015-gallery
+2026-12-22T03:17:25.778Z look TC-015-gallery
+2026-12-22T03:17:30.688Z tapif Don’t allow
+2026-12-22T03:17:31.034Z tapif Don't allow
+2026-12-22T03:17:34.775Z shot TC-015-gallery
+2026-12-22T03:17:36.368Z look TC-015-gallery
+2026-12-22T03:17:43.869Z run-log set TC-015 Pass
+2026-12-22T03:17:44.063Z activate 
+2026-12-22T03:15:12.884Z file screenshots\do-fail-20261222-111511.png
+2026-12-22T03:15:21.772Z file screenshots\tc015-state.png
+2026-12-22T03:15:22.086Z file screenshots\look\tc015-state.jpg
+2026-12-22T03:15:58.213Z file screenshots\TC-015-all.png
+2026-12-22T03:15:59.415Z file screenshots\look\TC-015-all.jpg
+2026-12-22T03:16:25.502Z file screenshots\look\TC-015-pre.jpg
+2026-12-22T03:16:47.704Z file screenshots\TC-015-pre.png
+2026-12-22T03:16:48.629Z file screenshots\look\TC-015-pre_1600-2100.jpg
+2026-12-22T03:16:59.391Z file screenshots\TC-015-save1.png
+2026-12-22T03:17:03.145Z file screenshots\look\TC-015-save1.jpg
+2026-12-22T03:17:36.161Z file screenshots\TC-015-gallery.png
+2026-12-22T03:17:36.491Z file screenshots\look\TC-015-gallery.jpg
+2026-12-22T03:17:46.721Z texts 
+2026-12-22T03:17:51.169Z case TC-016
+2026-12-22T03:17:51.327Z lbl Mine
+2026-12-22T03:17:54.680Z shot TC-016-before
+2026-12-22T03:17:56.076Z texts 
+2026-12-22T03:17:56.661Z lbl Home
+2026-12-22T03:17:58.814Z do library/phd/batch-editing-ux-refinement/android/recipes/batch5.steps
+2026-12-22T03:17:58.816Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:17:59.500Z waitfor Single --timeout 10
+2026-12-22T03:18:01.952Z id batchToggleBatch
+2026-12-22T03:18:02.409Z waitfor (0/20) --timeout 10
+2026-12-22T03:18:02.660Z tap 194 684
+2026-12-22T03:18:03.026Z tap 540 684
+2026-12-22T03:18:03.381Z tap 886 684
+2026-12-22T03:18:03.815Z tap 194 1030
+2026-12-22T03:18:04.238Z tap 886 1376
+2026-12-22T03:18:04.674Z expect (5/20)
+2026-12-22T03:18:05.094Z id pickedApplyBtn
+2026-12-22T03:18:05.966Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T03:18:14.053Z hold 408 1927
+2026-12-22T03:18:17.244Z els 
+2026-12-22T03:18:17.925Z tap 637 1867
+2026-12-22T03:18:19.776Z expect Remove this photo?
+2026-12-22T03:18:20.079Z id left_button
+2026-12-22T03:18:21.725Z tap 637 1867
+2026-12-22T03:18:23.518Z expect Remove this photo?
+2026-12-22T03:18:23.878Z id left_button
+2026-12-22T03:18:25.523Z id batchStripDone
+2026-12-22T03:18:27.627Z els 
+2026-12-22T03:18:28.220Z id topToolBarExportBtn
+2026-12-22T03:18:32.218Z shot TC-016-saved
+2026-12-22T03:18:33.070Z texts 
+2026-12-22T03:18:36.469Z tap 1026 180
+2026-12-22T03:18:38.951Z lbl Mine
+2026-12-22T03:18:41.985Z shot TC-016-after
+2026-12-22T03:18:43.380Z texts 
+2026-12-22T03:18:44.065Z look TC-016-before TC-016-saved TC-016-after
+2026-12-22T03:18:52.510Z run-log set TC-016 Pass
+2026-12-22T03:18:58.355Z case TC-002
+2026-12-22T03:18:58.528Z lbl Home
+2026-12-22T03:19:00.658Z do id launcherMainFunctionBtnContainer1 ;; waitfor "Single" --timeout 10 ;; id batc
+2026-12-22T03:19:00.660Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:19:01.471Z waitfor Single --timeout 10
+2026-12-22T03:19:03.982Z id batchToggleBatch
+2026-12-22T03:19:04.567Z waitfor (0/20) --timeout 10
+2026-12-22T03:19:04.767Z tap 194 684
+2026-12-22T03:19:05.118Z tap 540 684
+2026-12-22T03:19:05.547Z tap 886 684
+2026-12-22T03:19:06.026Z tap 194 1030
+2026-12-22T03:19:06.478Z tap 540 1030
+2026-12-22T03:19:06.963Z tap 886 1030
+2026-12-22T03:19:07.441Z tap 194 1376
+2026-12-22T03:19:07.960Z tap 540 1376
+2026-12-22T03:19:08.275Z tap 886 1376
+2026-12-22T03:19:08.780Z tap 194 1722
+2026-12-22T03:19:09.319Z tap 540 1722
+2026-12-22T03:19:09.890Z tap 886 1722
+2026-12-22T03:19:10.393Z expect (12/20)
+2026-12-22T03:19:10.958Z drag 540 1900 540 900
+2026-12-22T03:19:12.931Z shot TC-002-scroll
+2026-12-22T03:19:14.174Z look TC-002-scroll
+2026-12-22T03:19:19.039Z fingerdrag 540 1750 540 600 12
+2026-12-22T03:19:21.774Z shot TC-002-scroll2
+2026-12-22T03:19:22.944Z look TC-002-scroll2
+2026-12-22T03:19:29.319Z do tap 194 1013 ;; tap 540 1013 ;; tap 886 1013 ;; tap 194 1360 ;; tap 540 1360 ;; 
+2026-12-22T03:19:29.321Z tap 194 1013
+2026-12-22T03:19:29.891Z tap 540 1013
+2026-12-22T03:19:30.377Z tap 886 1013
+2026-12-22T03:19:30.852Z tap 194 1360
+2026-12-22T03:19:31.417Z tap 540 1360
+2026-12-22T03:19:31.821Z tap 886 1360
+2026-12-22T03:19:32.361Z tap 194 1707
+2026-12-22T03:19:32.895Z tap 540 1707
+2026-12-22T03:19:33.382Z expect (20/20)
+2026-12-22T03:19:34.095Z shot TC-002-picked
+2026-12-22T03:19:35.370Z id pickedApplyBtn
+2026-12-22T03:19:36.599Z waitfor Photo 1 of 20 --timeout 30
+2026-12-22T03:19:40.428Z shot TC-002-room
+2026-12-22T03:19:41.515Z els 
+2026-12-22T03:19:45.529Z fingerdrag 900 1927 100 1927 10
+2026-12-22T03:19:46.812Z fingerdrag 900 1927 100 1927 10
+2026-12-22T03:19:48.247Z fingerdrag 900 1927 100 1927 10
+2026-12-22T03:19:50.796Z els 
+2026-12-22T03:19:51.423Z shot TC-002-strip-end
+2026-12-22T03:19:52.527Z look TC-002-room TC-002-strip-end
+2026-12-22T03:20:01.209Z run-log set TC-002 Pass
+2026-12-22T03:20:01.429Z case TC-043
+2026-12-22T03:20:01.654Z id topToolBarHomeBtn
+2026-12-22T03:17:55.856Z file screenshots\TC-016-before.png
+2026-12-22T03:18:32.906Z file screenshots\TC-016-saved.png
+2026-12-22T03:18:43.162Z file screenshots\TC-016-after.png
+2026-12-22T03:18:44.353Z file screenshots\look\TC-016-before+TC-016-saved+TC-016-after.jpg
+2026-12-22T03:19:13.974Z file screenshots\TC-002-scroll.png
+2026-12-22T03:19:14.295Z file screenshots\look\TC-002-scroll.jpg
+2026-12-22T03:19:22.720Z file screenshots\TC-002-scroll2.png
+2026-12-22T03:19:23.054Z file screenshots\look\TC-002-scroll2.jpg
+2026-12-22T03:19:35.167Z file screenshots\TC-002-picked.png
+2026-12-22T03:19:41.315Z file screenshots\TC-002-room.png
+2026-12-22T03:19:52.331Z file screenshots\TC-002-strip-end.png
+2026-12-22T03:19:52.703Z file screenshots\look\TC-002-room+TC-002-strip-end.jpg
+2026-12-22T03:20:04.723Z do id launcherMainFunctionBtnContainer1 ;; waitfor "Single" --timeout 10 ;; id batc
+2026-12-22T03:20:04.726Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:20:05.477Z waitfor Single --timeout 10
+2026-12-22T03:20:07.970Z id batchToggleBatch
+2026-12-22T03:20:08.553Z waitfor (0/20) --timeout 10
+2026-12-22T03:20:08.953Z lbl All
+2026-12-22T03:20:10.788Z texts 
+2026-12-22T03:20:14.203Z shot TC-043-albums
+2026-12-22T03:20:15.097Z look TC-043-albums
+2026-12-22T03:20:23.432Z scrollto Casebook
+2026-12-22T03:20:32.381Z shot TC-043-albums2
+2026-12-22T03:20:33.330Z look TC-043-albums2
+2026-12-22T03:20:54.841Z back 
+2026-12-22T03:20:57.343Z back 
+2026-12-22T03:20:59.006Z do id launcherMainFunctionBtnContainer1 ;; waitfor "Single" --timeout 10 ;; id batc
+2026-12-22T03:20:59.008Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:20:59.499Z waitfor Single --timeout 10
+2026-12-22T03:21:02.019Z id batchToggleBatch
+2026-12-22T03:21:02.654Z waitfor (0/20) --timeout 10
+2026-12-22T03:21:03.057Z shot TC-043-picker
+2026-12-22T03:21:04.284Z look TC-043-picker
+2026-12-22T03:21:19.101Z launch 
+2026-12-22T03:21:24.644Z tapif Home
+2026-12-22T03:21:26.042Z do id launcherMainFunctionBtnContainer1 ;; waitfor "Single" --timeout 10 ;; id batc
+2026-12-22T03:21:26.044Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:21:26.873Z waitfor Single --timeout 10
+2026-12-22T03:21:29.241Z id batchToggleBatch
+2026-12-22T03:21:29.947Z waitfor (0/20) --timeout 10
+2026-12-22T03:21:30.377Z shot TC-043-picker2
+2026-12-22T03:21:31.527Z look TC-043-picker2
+2026-12-22T03:21:40.516Z do tap 194 684 ;; tap 886 684 ;; tap 540 684 ;; tap 540 1030 ;; tap 194 1030 ;; exp
+2026-12-22T03:21:40.518Z tap 194 684
+2026-12-22T03:21:41.019Z tap 886 684
+2026-12-22T03:21:41.488Z tap 540 684
+2026-12-22T03:21:41.960Z tap 540 1030
+2026-12-22T03:21:42.428Z tap 194 1030
+2026-12-22T03:21:42.850Z expect (5/20)
+2026-12-22T03:21:43.507Z shot TC-043-picked
+2026-12-22T03:21:44.825Z id pickedApplyBtn
+2026-12-22T03:21:46.157Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T03:21:50.081Z shot TC-043-room
+2026-12-22T03:21:51.470Z look TC-043-picked TC-043-room
+2026-12-22T03:21:56.483Z fingerdrag 900 2120 300 2120 8
+2026-12-22T03:21:58.534Z els 
+2026-12-22T03:22:02.464Z lbl Background
+2026-12-22T03:22:07.854Z shot TC-043-bgroom
+2026-12-22T03:22:08.979Z look TC-043-bgroom
+2026-12-22T03:22:09.288Z els 
+2026-12-22T03:22:18.759Z shot TC-043-bgroom2
+2026-12-22T03:22:19.979Z look TC-043-bgroom TC-043-bgroom2
+2026-12-22T03:22:20.337Z texts 
+2026-12-22T03:22:25.824Z els 
+2026-12-22T03:22:26.419Z tap 1381 1993
+2026-12-22T03:22:31.523Z tap 356 2053
+2026-12-22T03:22:37.372Z shot TC-043-picked-bg
+2026-12-22T03:22:38.772Z els 
+2026-12-22T03:22:39.419Z look TC-043-picked-bg
+2026-12-22T03:22:44.989Z id batchApplyToAllBtn
+2026-12-22T03:22:49.050Z shot TC-043-all
+2026-12-22T03:22:50.197Z texts 
+2026-12-22T03:22:50.851Z look TC-043-all
+2026-12-22T03:22:56.358Z id applyBtn
+2026-12-22T03:22:57.363Z waitfor skipped|no subject --timeout 6
+2026-12-22T03:23:06.290Z shot TC-043-after
+2026-12-22T03:23:07.595Z look TC-043-after
+2026-12-22T03:23:40.638Z launch 
+2026-12-22T03:23:46.121Z tapif Home
+2026-12-22T03:23:47.556Z do id launcherMainFunctionBtnContainer1 ;; waitfor "Single" --timeout 10 ;; id batc
+2026-12-22T03:23:47.559Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:23:48.409Z waitfor Single --timeout 10
+2026-12-22T03:23:50.922Z id batchToggleBatch
+2026-12-22T03:23:51.576Z waitfor (0/20) --timeout 10
+2026-12-22T03:23:51.981Z shot TC-043-picker3
+2026-12-22T03:23:53.379Z look TC-043-picker3
+2026-12-22T03:24:02.577Z do tap 194 1376 ;; tap 194 684 ;; tap 540 1376 ;; tap 194 1030 ;; tap 886 1376 ;; e
+2026-12-22T03:24:02.579Z tap 194 1376
+2026-12-22T03:24:03.095Z tap 194 684
+2026-12-22T03:24:03.461Z tap 540 1376
+2026-12-22T03:24:03.932Z tap 194 1030
+2026-12-22T03:24:04.401Z tap 886 1376
+2026-12-22T03:24:04.875Z expect (5/20)
+2026-12-22T03:24:05.521Z shot TC-043-picked2
+2026-12-22T03:24:06.976Z id pickedApplyBtn
+2026-12-22T03:24:08.258Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T03:24:12.214Z fingerdrag 900 2120 300 2120 8
+2026-12-22T03:24:14.504Z lbl Background
+2026-12-22T03:24:15.721Z waitfor Trending --timeout 60
+2026-12-22T03:25:17.852Z tap 356 2053
+2026-12-22T03:25:22.650Z id batchApplyToAllBtn
+2026-12-22T03:25:27.782Z shot TC-043-all2
+2026-12-22T03:25:28.942Z look TC-043-picked2 TC-043-all2
+2026-12-22T03:25:34.907Z id applyBtn
+2026-12-22T03:25:35.861Z waitfor skipped|no subject --timeout 6
+2026-12-22T03:25:45.154Z shot TC-043-after2
+2026-12-22T03:25:46.488Z look TC-043-after2
+2026-12-22T03:25:52.032Z lbl Photo 4 of 5
+2026-12-22T03:25:54.302Z shot TC-043-photo4
+2026-12-22T03:25:55.713Z lbl Photo 2 of 5
+2026-12-22T03:25:58.097Z shot TC-043-photo2
+2026-12-22T03:25:59.188Z look TC-043-photo2 TC-043-photo4
+2026-12-22T03:26:16.198Z launch 
+2026-12-22T03:26:21.827Z tapif Home
+2026-12-22T03:26:22.907Z do id launcherMainFunctionBtnContainer1 ;; waitfor "Single" --timeout 10 ;; id batc
+2026-12-22T03:26:22.909Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:26:23.867Z waitfor Single --timeout 10
+2026-12-22T03:26:26.522Z id batchToggleBatch
+2026-12-22T03:26:27.191Z waitfor (0/20) --timeout 10
+2026-12-22T03:26:27.628Z shot TC-043-picker4
+2026-12-22T03:26:28.858Z look TC-043-picker4
+2026-12-22T03:26:36.024Z do tap 886 1376 ;; tap 194 684 ;; tap 194 1722 ;; tap 540 684 ;; tap 540 1722 ;; ex
+2026-12-22T03:26:36.026Z tap 886 1376
+2026-12-22T03:26:36.478Z tap 194 684
+2026-12-22T03:26:36.818Z tap 194 1722
+2026-12-22T03:26:37.315Z tap 540 684
+2026-12-22T03:26:37.854Z tap 540 1722
+2026-12-22T03:26:38.292Z expect (5/20)
+2026-12-22T03:26:38.887Z shot TC-043-picked3
+2026-12-22T03:26:40.254Z id pickedApplyBtn
+2026-12-22T03:26:41.485Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T03:26:45.306Z shot TC-043-room3
+2026-12-22T03:26:46.655Z fingerdrag 900 2120 300 2120 8
+2026-12-22T03:26:48.885Z lbl Background
+2026-12-22T03:27:02.055Z shot TC-043-bg3
+2026-12-22T03:27:03.266Z look TC-043-picked3 TC-043-bg3
+2026-12-22T03:27:08.996Z tap 356 2053
+2026-12-22T03:27:13.734Z id batchApplyToAllBtn
+2026-12-22T03:27:14.895Z waitfor skipped|no subject --timeout 5
+2026-12-22T03:27:23.335Z shot TC-043-all3
+2026-12-22T03:27:24.552Z look TC-043-all3
+2026-12-22T03:27:30.287Z id applyBtn
+2026-12-22T03:27:31.316Z shot TC-043-toast
+2026-12-22T03:27:32.174Z waitfor skipped|subject --timeout 4
+2026-12-22T03:27:38.305Z shot TC-043-after3
+2026-12-22T03:27:39.635Z look TC-043-toast TC-043-after3
+2026-12-22T03:27:47.376Z id EditViewUndoBtn
+2026-12-22T03:27:50.251Z lbl Background
+2026-12-22T03:28:01.228Z tap 356 2053
+2026-12-22T03:28:05.959Z id batchApplyToAllBtn
+2026-12-22T03:28:09.993Z record start
+2026-12-22T03:28:11.992Z id applyBtn
+2026-12-22T03:28:20.969Z record stop TC-043-apply
+2026-12-22T03:28:23.017Z shot TC-043-after4
+2026-12-22T03:28:30.908Z look TC-043-rec-03 TC-043-rec-05 TC-043-rec-07 TC-043-rec-09 TC-043-rec-11 TC-043-rec
+2026-12-22T03:28:37.312Z look TC-043-rec-10 TC-043-rec-11 TC-043-rec-12 TC-043-after4 --h 700
+2026-12-22T03:28:44.731Z lbl Photo 4 of 5
+2026-12-22T03:28:47.248Z shot TC-043-p4b
+2026-12-22T03:28:48.279Z lbl Photo 2 of 5
+2026-12-22T03:28:50.688Z shot TC-043-p2b
+2026-12-22T03:28:51.643Z look TC-043-p2b TC-043-p4b
+2026-12-22T03:29:07.443Z run-log set TC-043 Fail
+2026-12-22T03:20:14.937Z file screenshots\TC-043-albums.png
+2026-12-22T03:20:15.205Z file screenshots\look\TC-043-albums.jpg
+2026-12-22T03:20:33.159Z file screenshots\TC-043-albums2.png
+2026-12-22T03:20:33.448Z file screenshots\look\TC-043-albums2.jpg
+2026-12-22T03:21:04.037Z file screenshots\TC-043-picker.png
+2026-12-22T03:21:04.394Z file screenshots\look\TC-043-picker.jpg
+2026-12-22T03:21:31.312Z file screenshots\TC-043-picker2.png
+2026-12-22T03:21:31.645Z file screenshots\look\TC-043-picker2.jpg
+2026-12-22T03:21:44.621Z file screenshots\TC-043-picked.png
+2026-12-22T03:21:51.255Z file screenshots\TC-043-room.png
+2026-12-22T03:21:51.657Z file screenshots\look\TC-043-picked+TC-043-room.jpg
+2026-12-22T03:22:08.764Z file screenshots\TC-043-bgroom.png
+2026-12-22T03:22:09.081Z file screenshots\look\TC-043-bgroom.jpg
+2026-12-22T03:22:19.795Z file screenshots\TC-043-bgroom2.png
+2026-12-22T03:22:20.158Z file screenshots\look\TC-043-bgroom+TC-043-bgroom2.jpg
+2026-12-22T03:22:38.529Z file screenshots\TC-043-picked-bg.png
+2026-12-22T03:22:39.539Z file screenshots\look\TC-043-picked-bg.jpg
+2026-12-22T03:22:49.977Z file screenshots\TC-043-all.png
+2026-12-22T03:22:50.966Z file screenshots\look\TC-043-all.jpg
+2026-12-22T03:23:06.127Z file screenshots\waitfor-timeout-20261222-112304.png
+2026-12-22T03:23:07.375Z file screenshots\TC-043-after.png
+2026-12-22T03:23:07.712Z file screenshots\look\TC-043-after.jpg
+2026-12-22T03:23:53.181Z file screenshots\TC-043-picker3.png
+2026-12-22T03:23:53.491Z file screenshots\look\TC-043-picker3.jpg
+2026-12-22T03:24:06.768Z file screenshots\TC-043-picked2.png
+2026-12-22T03:25:17.691Z file screenshots\waitfor-timeout-20261222-112516.png
+2026-12-22T03:25:28.729Z file screenshots\TC-043-all2.png
+2026-12-22T03:25:29.126Z file screenshots\look\TC-043-picked2+TC-043-all2.jpg
+2026-12-22T03:25:44.971Z file screenshots\waitfor-timeout-20261222-112542.png
+2026-12-22T03:25:46.275Z file screenshots\TC-043-after2.png
+2026-12-22T03:25:46.591Z file screenshots\look\TC-043-after2.jpg
+2026-12-22T03:25:55.499Z file screenshots\TC-043-photo4.png
+2026-12-22T03:25:58.983Z file screenshots\TC-043-photo2.png
+2026-12-22T03:25:59.366Z file screenshots\look\TC-043-photo2+TC-043-photo4.jpg
+2026-12-22T03:26:28.651Z file screenshots\TC-043-picker4.png
+2026-12-22T03:26:28.979Z file screenshots\look\TC-043-picker4.jpg
+2026-12-22T03:26:40.051Z file screenshots\TC-043-picked3.png
+2026-12-22T03:26:46.456Z file screenshots\TC-043-room3.png
+2026-12-22T03:27:03.071Z file screenshots\TC-043-bg3.png
+2026-12-22T03:27:03.450Z file screenshots\look\TC-043-picked3+TC-043-bg3.jpg
+2026-12-22T03:27:21.092Z file screenshots\waitfor-timeout-20261222-112720.png
+2026-12-22T03:27:24.352Z file screenshots\TC-043-all3.png
+2026-12-22T03:27:24.655Z file screenshots\look\TC-043-all3.jpg
+2026-12-22T03:27:31.984Z file screenshots\TC-043-toast.png
+2026-12-22T03:27:38.137Z file screenshots\waitfor-timeout-20261222-112736.png
+2026-12-22T03:27:39.403Z file screenshots\TC-043-after3.png
+2026-12-22T03:27:39.788Z file screenshots\look\TC-043-toast+TC-043-after3.jpg
+2026-12-22T03:28:24.373Z file screenshots\TC-043-after4.png
+2026-12-22T03:28:27.876Z file screenshots\TC-043-rec-01.png
+2026-12-22T03:28:27.916Z file screenshots\TC-043-rec-02.png
+2026-12-22T03:28:27.947Z file screenshots\TC-043-rec-03.png
+2026-12-22T03:28:27.986Z file screenshots\TC-043-rec-04.png
+2026-12-22T03:28:28.024Z file screenshots\TC-043-rec-05.png
+2026-12-22T03:28:28.072Z file screenshots\TC-043-rec-06.png
+2026-12-22T03:28:28.074Z file screenshots\TC-043-rec-07.png
+2026-12-22T03:28:28.076Z file screenshots\TC-043-rec-08.png
+2026-12-22T03:28:28.078Z file screenshots\TC-043-rec-09.png
+2026-12-22T03:28:28.080Z file screenshots\TC-043-rec-10.png
+2026-12-22T03:28:28.082Z file screenshots\TC-043-rec-11.png
+2026-12-22T03:28:28.082Z file screenshots\TC-043-rec-12.png
+2026-12-22T03:28:28.104Z file screenshots\TC-043-rec-13.png
+2026-12-22T03:28:31.266Z file screenshots\look\TC-043-rec-03+TC-043-rec-05+TC-043-rec-07+TC-043-rec-09+TC-043-rec-11+TC-043-rec-13.jpg
+2026-12-22T03:28:37.582Z file screenshots\look\TC-043-rec-10+TC-043-rec-11+TC-043-rec-12+TC-043-after4.jpg
+2026-12-22T03:28:48.112Z file screenshots\TC-043-p4b.png
+2026-12-22T03:28:51.479Z file screenshots\TC-043-p2b.png
+2026-12-22T03:28:51.781Z file screenshots\look\TC-043-p2b+TC-043-p4b.jpg
+2026-12-22T03:29:20.869Z launch 
+2026-12-22T03:29:25.102Z pull-logs R1-a
+2026-12-22T03:29:55.331Z run-log set TC-043 Fail
+2026-12-22T03:29:55.611Z run-log set TC-004 Fail
+2026-12-22T03:29:55.878Z run-log set TC-050 Fail
+2026-12-22T03:29:27.664Z file logs\R1-a-20261222-112925
+2026-12-22T03:30:43.931Z restart 42201JEKB02229
+2026-12-22T03:30:57.037Z logcat start
+2026-12-22T03:30:58.313Z build 
+2026-12-22T03:30:59.037Z shot r1b-start
+2026-12-22T03:31:00.447Z look r1b-start
+2026-12-22T03:31:05.762Z case TC-017
+2026-12-22T03:31:05.930Z do library/phd/batch-editing-ux-refinement/android/recipes/batch5.steps
+2026-12-22T03:31:05.932Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:31:07.015Z waitfor Single --timeout 10
+2026-12-22T03:31:09.690Z id batchToggleBatch
+2026-12-22T03:31:10.551Z waitfor (0/20) --timeout 10
+2026-12-22T03:31:10.891Z tap 194 684
+2026-12-22T03:31:11.252Z tap 540 684
+2026-12-22T03:31:11.775Z tap 886 684
+2026-12-22T03:31:12.292Z tap 194 1030
+2026-12-22T03:31:12.829Z tap 886 1376
+2026-12-22T03:31:13.403Z expect (5/20)
+2026-12-22T03:31:13.941Z id pickedApplyBtn
+2026-12-22T03:31:14.981Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T03:31:17.918Z shot TC-017-batch
+2026-12-22T03:31:19.086Z els 
+2026-12-22T03:31:22.753Z els 
+2026-12-22T03:31:23.514Z lbl Adjustments
+2026-12-22T03:31:26.911Z shot TC-017-room
+2026-12-22T03:31:27.843Z els 
+2026-12-22T03:31:31.935Z hold 408 1653
+2026-12-22T03:31:35.550Z shot TC-017-1-deletemode
+2026-12-22T03:31:36.548Z els 
+2026-12-22T03:31:39.820Z tap 637 1593
+2026-12-22T03:31:42.055Z shot TC-017-2-dialog
+2026-12-22T03:31:42.964Z texts 
+2026-12-22T03:31:47.093Z lbl Cancel
+2026-12-22T03:31:48.901Z shot TC-017-3-cancel
+2026-12-22T03:31:49.903Z els 
+2026-12-22T03:31:51.010Z els 
+2026-12-22T03:31:55.847Z tap 637 1593
+2026-12-22T03:31:58.067Z lbl Remove
+2026-12-22T03:32:00.316Z shot TC-017-5-removed
+2026-12-22T03:32:01.359Z els 
+2026-12-22T03:32:01.698Z id batchStripDone
+2026-12-22T03:32:03.182Z shot TC-017-6-done
+2026-12-22T03:32:04.159Z els 
+2026-12-22T03:32:04.510Z look TC-017-1-deletemode TC-017-2-dialog TC-017-5-removed TC-017-6-done
+2026-12-22T03:32:09.925Z els 
+2026-12-22T03:32:14.111Z id left_button
+2026-12-22T03:32:16.358Z shot TC-017-5-removed
+2026-12-22T03:32:17.405Z els 
+2026-12-22T03:32:18.437Z id batchStripDone
+2026-12-22T03:32:20.824Z shot TC-017-6-done
+2026-12-22T03:32:21.842Z els 
+2026-12-22T03:32:22.820Z look TC-017-5-removed TC-017-6-done
+2026-12-22T03:32:30.961Z run-log set TC-017 Pass
+2026-12-22T03:31:00.249Z file screenshots\r1b-start.png
+2026-12-22T03:31:00.570Z file screenshots\look\r1b-start.jpg
+2026-12-22T03:31:18.885Z file screenshots\TC-017-batch.png
+2026-12-22T03:31:27.669Z file screenshots\TC-017-room.png
+2026-12-22T03:31:36.374Z file screenshots\TC-017-1-deletemode.png
+2026-12-22T03:31:42.788Z file screenshots\TC-017-2-dialog.png
+2026-12-22T03:31:49.731Z file screenshots\TC-017-3-cancel.png
+2026-12-22T03:32:04.746Z file screenshots\look\TC-017-1-deletemode+TC-017-2-dialog+TC-017-5-removed+TC-017-6-done.jpg
+2026-12-22T03:32:17.221Z file screenshots\TC-017-5-removed.png
+2026-12-22T03:32:21.625Z file screenshots\TC-017-6-done.png
+2026-12-22T03:32:22.973Z file screenshots\look\TC-017-5-removed+TC-017-6-done.jpg
+2026-12-22T03:32:39.536Z case TC-024
+2026-12-22T03:32:39.700Z launch 
+2026-12-22T03:32:44.185Z do library/phd/batch-editing-ux-refinement/android/recipes/batch5.steps
+2026-12-22T03:32:44.187Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:32:45.179Z waitfor Single --timeout 10
+2026-12-22T03:32:47.751Z id batchToggleBatch
+2026-12-22T03:32:48.527Z waitfor (0/20) --timeout 10
+2026-12-22T03:32:48.874Z tap 194 684
+2026-12-22T03:32:49.191Z tap 540 684
+2026-12-22T03:32:49.424Z tap 886 684
+2026-12-22T03:32:49.829Z tap 194 1030
+2026-12-22T03:32:50.281Z tap 886 1376
+2026-12-22T03:32:50.752Z expect (5/20)
+2026-12-22T03:32:51.253Z id pickedApplyBtn
+2026-12-22T03:32:52.384Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T03:32:55.359Z lbl Adjustments
+2026-12-22T03:32:58.629Z tap 586 1827
+2026-12-22T03:33:00.664Z els 
+2026-12-22T03:33:06.859Z shot TC-024-0-exposure
+2026-12-22T03:33:07.840Z look TC-024-0-exposure --crop 1500-2274
+2026-12-22T03:33:14.924Z do hold 408 1653 ;; tap 637 1593 ;; waitfor "Remove this photo?" --timeout 5 ;; id 
+2026-12-22T03:33:14.925Z hold 408 1653
+2026-12-22T03:33:17.301Z tap 637 1593
+2026-12-22T03:33:17.983Z waitfor Remove this photo? --timeout 5
+2026-12-22T03:33:18.048Z id left_button
+2026-12-22T03:33:18.322Z id batchStripDone
+2026-12-22T03:33:20.186Z shot TC-024-1-removed
+2026-12-22T03:33:21.157Z els 
+2026-12-22T03:33:22.067Z id undoBtn
+2026-12-22T03:33:25.182Z shot TC-024-2-undo
+2026-12-22T03:33:26.217Z els 
+2026-12-22T03:33:29.719Z id redoBtn
+2026-12-22T03:33:32.635Z shot TC-024-3-redo
+2026-12-22T03:33:33.634Z els 
+2026-12-22T03:33:34.343Z look TC-024-1-removed TC-024-2-undo TC-024-3-redo
+2026-12-22T03:33:44.337Z run-log set TC-024 Pass
+2026-12-22T03:33:44.498Z case TC-026
+2026-12-22T03:33:44.683Z id closeBtn
+2026-12-22T03:33:47.056Z shot TC-026-1-dialog
+2026-12-22T03:33:47.929Z els 
+2026-12-22T03:33:51.062Z id right_button
+2026-12-22T03:33:52.769Z shot TC-026-2-keep
+2026-12-22T03:33:53.614Z els 
+2026-12-22T03:33:54.446Z look TC-026-1-dialog TC-026-2-keep
+2026-12-22T03:34:02.016Z run-log set TC-026 Pass
+2026-12-22T03:34:02.207Z case TC-051
+2026-12-22T03:34:02.411Z id closeBtn
+2026-12-22T03:34:04.907Z shot TC-051-1-dialog
+2026-12-22T03:34:05.863Z back 
+2026-12-22T03:34:07.622Z shot TC-051-2-back
+2026-12-22T03:34:08.590Z els 
+2026-12-22T03:34:09.571Z look TC-051-1-dialog TC-051-2-back
+2026-12-22T03:34:16.889Z run-log set TC-051 Pass
+2026-12-22T03:34:17.123Z case TC-025
+2026-12-22T03:34:17.327Z id closeBtn
+2026-12-22T03:34:19.811Z shot TC-025-3-dialog
+2026-12-22T03:34:20.867Z id left_button
+2026-12-22T03:34:23.058Z shot TC-025-4-discard
+2026-12-22T03:34:24.023Z els 
+2026-12-22T03:34:24.733Z look TC-025-3-dialog TC-025-4-discard
+2026-12-22T03:34:36.932Z run-log set TC-025 Pass
+2026-12-22T03:34:37.336Z case TC-054
+2026-12-22T03:34:37.614Z launch 
+2026-12-22T03:33:07.664Z file screenshots\TC-024-0-exposure.png
+2026-12-22T03:33:07.936Z file screenshots\look\TC-024-0-exposure_1500-2274.jpg
+2026-12-22T03:33:20.989Z file screenshots\TC-024-1-removed.png
+2026-12-22T03:33:26.028Z file screenshots\TC-024-2-undo.png
+2026-12-22T03:33:33.451Z file screenshots\TC-024-3-redo.png
+2026-12-22T03:33:34.533Z file screenshots\look\TC-024-1-removed+TC-024-2-undo+TC-024-3-redo.jpg
+2026-12-22T03:33:47.759Z file screenshots\TC-026-1-dialog.png
+2026-12-22T03:33:53.417Z file screenshots\TC-026-2-keep.png
+2026-12-22T03:33:54.596Z file screenshots\look\TC-026-1-dialog+TC-026-2-keep.jpg
+2026-12-22T03:34:05.682Z file screenshots\TC-051-1-dialog.png
+2026-12-22T03:34:08.374Z file screenshots\TC-051-2-back.png
+2026-12-22T03:34:09.752Z file screenshots\look\TC-051-1-dialog+TC-051-2-back.jpg
+2026-12-22T03:34:20.639Z file screenshots\TC-025-3-dialog.png
+2026-12-22T03:34:23.830Z file screenshots\TC-025-4-discard.png
+2026-12-22T03:34:24.888Z file screenshots\look\TC-025-3-dialog+TC-025-4-discard.jpg
+2026-12-22T03:34:42.596Z do library/phd/batch-editing-ux-refinement/android/recipes/batch5.steps
+2026-12-22T03:34:42.600Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:34:43.651Z waitfor Single --timeout 10
+2026-12-22T03:34:46.251Z id batchToggleBatch
+2026-12-22T03:34:46.949Z waitfor (0/20) --timeout 10
+2026-12-22T03:34:47.140Z tap 194 684
+2026-12-22T03:34:47.544Z tap 540 684
+2026-12-22T03:34:47.918Z tap 886 684
+2026-12-22T03:34:48.401Z tap 194 1030
+2026-12-22T03:34:48.873Z tap 886 1376
+2026-12-22T03:34:49.328Z expect (5/20)
+2026-12-22T03:34:49.810Z id pickedApplyBtn
+2026-12-22T03:34:50.807Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T03:34:53.882Z lbl Adjustments
+2026-12-22T03:34:57.134Z do hold 408 1653 ;; tap 637 1593 ;; waitfor "Remove this photo?" --timeout 5 ;; id 
+2026-12-22T03:34:57.136Z hold 408 1653
+2026-12-22T03:34:59.486Z tap 637 1593
+2026-12-22T03:35:00.081Z waitfor Remove this photo? --timeout 5
+2026-12-22T03:35:00.147Z id left_button
+2026-12-22T03:35:00.485Z id batchStripDone
+2026-12-22T03:35:02.326Z shot TC-054-1-removed
+2026-12-22T03:35:03.348Z back 
+2026-12-22T03:35:05.856Z shot TC-054-2-back
+2026-12-22T03:35:06.908Z els 
+2026-12-22T03:35:07.603Z look TC-054-1-removed TC-054-2-back
+2026-12-22T03:35:14.793Z run-log set TC-054 Pass
+2026-12-22T03:35:14.981Z case TC-028
+2026-12-22T03:35:15.184Z lbl Adjustments
+2026-12-22T03:35:18.382Z shot TC-028-0-room
+2026-12-22T03:35:19.369Z id closeBtn
+2026-12-22T03:35:22.126Z shot TC-028-1-close
+2026-12-22T03:35:23.088Z els 
+2026-12-22T03:35:23.703Z look TC-028-0-room TC-028-1-close
+2026-12-22T03:35:30.156Z run-log set TC-028 Pass
+2026-12-22T03:35:30.362Z case TC-053
+2026-12-22T03:35:30.563Z lbl Adjustments
+2026-12-22T03:35:33.975Z tap 586 1827
+2026-12-22T03:35:36.221Z shot TC-053-1-exposure
+2026-12-22T03:35:37.235Z back 
+2026-12-22T03:35:39.597Z shot TC-053-2-back
+2026-12-22T03:35:40.573Z els 
+2026-12-22T03:35:40.944Z look TC-053-1-exposure TC-053-2-back
+2026-12-22T03:35:48.797Z run-log set TC-053 Pass
+2026-12-22T03:35:49.008Z id left_button
+2026-12-22T03:35:49.642Z case TC-027
+2026-12-22T03:35:49.843Z launch 
+2026-12-22T03:35:54.303Z do library/phd/batch-editing-ux-refinement/android/recipes/batch5.steps
+2026-12-22T03:35:54.308Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:35:55.249Z waitfor Single --timeout 10
+2026-12-22T03:35:57.854Z id batchToggleBatch
+2026-12-22T03:35:58.548Z waitfor (0/20) --timeout 10
+2026-12-22T03:35:58.831Z tap 194 684
+2026-12-22T03:35:59.142Z tap 540 684
+2026-12-22T03:35:59.599Z tap 886 684
+2026-12-22T03:36:00.027Z tap 194 1030
+2026-12-22T03:36:00.521Z tap 886 1376
+2026-12-22T03:36:01.077Z expect (5/20)
+2026-12-22T03:36:01.531Z id pickedApplyBtn
+2026-12-22T03:36:02.494Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T03:36:05.449Z lbl Adjustments
+2026-12-22T03:36:08.810Z do hold 408 1653 ;; tap 637 1593 ;; waitfor "Remove this photo?" --timeout 5 ;; id 
+2026-12-22T03:36:08.812Z hold 408 1653
+2026-12-22T03:36:11.132Z tap 637 1593
+2026-12-22T03:36:11.781Z waitfor Remove this photo? --timeout 5
+2026-12-22T03:36:14.316Z id left_button
+2026-12-22T03:36:14.706Z id batchStripDone
+2026-12-22T03:36:16.611Z shot TC-027-1-removed
+2026-12-22T03:36:17.699Z id closeBtn
+2026-12-22T03:36:20.605Z shot TC-027-2-close
+2026-12-22T03:36:21.754Z els 
+2026-12-22T03:36:22.416Z look TC-027-1-removed TC-027-2-close
+2026-12-22T03:36:30.814Z run-log set TC-027 Pass
+2026-12-22T03:36:31.028Z case TC-018
+2026-12-22T03:36:31.245Z lbl Crop & Rotate
+2026-12-22T03:36:34.517Z shot TC-018-0-room
+2026-12-22T03:36:35.531Z els 
+2026-12-22T03:36:38.918Z hold 251 1716
+2026-12-22T03:36:42.447Z shot TC-018-1-deletemode
+2026-12-22T03:36:43.403Z els 
+2026-12-22T03:36:48.064Z tap 480 1656
+2026-12-22T03:36:50.075Z shot TC-018-2-dialog
+2026-12-22T03:36:51.001Z els 
+2026-12-22T03:36:51.330Z id left_button
+2026-12-22T03:36:53.495Z shot TC-018-3-removed
+2026-12-22T03:36:54.485Z els 
+2026-12-22T03:36:55.369Z id batchStripDone
+2026-12-22T03:36:57.621Z shot TC-018-4-done
+2026-12-22T03:36:58.590Z els 
+2026-12-22T03:36:59.347Z look TC-018-1-deletemode TC-018-2-dialog TC-018-3-removed TC-018-4-done
+2026-12-22T03:37:07.702Z run-log set TC-018 Pass
+2026-12-22T03:37:07.953Z case TC-029
+2026-12-22T03:37:08.182Z lbl Rotate
+2026-12-22T03:35:03.151Z file screenshots\TC-054-1-removed.png
+2026-12-22T03:35:06.707Z file screenshots\TC-054-2-back.png
+2026-12-22T03:35:07.791Z file screenshots\look\TC-054-1-removed+TC-054-2-back.jpg
+2026-12-22T03:35:19.200Z file screenshots\TC-028-0-room.png
+2026-12-22T03:35:22.916Z file screenshots\TC-028-1-close.png
+2026-12-22T03:35:23.866Z file screenshots\look\TC-028-0-room+TC-028-1-close.jpg
+2026-12-22T03:35:37.007Z file screenshots\TC-053-1-exposure.png
+2026-12-22T03:35:40.348Z file screenshots\TC-053-2-back.png
+2026-12-22T03:35:41.126Z file screenshots\look\TC-053-1-exposure+TC-053-2-back.jpg
+2026-12-22T03:36:17.505Z file screenshots\TC-027-1-removed.png
+2026-12-22T03:36:21.489Z file screenshots\TC-027-2-close.png
+2026-12-22T03:36:22.597Z file screenshots\look\TC-027-1-removed+TC-027-2-close.jpg
+2026-12-22T03:36:35.347Z file screenshots\TC-018-0-room.png
+2026-12-22T03:36:43.226Z file screenshots\TC-018-1-deletemode.png
+2026-12-22T03:36:50.822Z file screenshots\TC-018-2-dialog.png
+2026-12-22T03:36:54.296Z file screenshots\TC-018-3-removed.png
+2026-12-22T03:36:58.423Z file screenshots\TC-018-4-done.png
+2026-12-22T03:36:59.573Z file screenshots\look\TC-018-1-deletemode+TC-018-2-dialog+TC-018-3-removed+TC-018-4-done.jpg
+2026-12-22T03:37:10.538Z shot TC-029-1-rotate
+2026-12-22T03:37:11.625Z id closeBtn
+2026-12-22T03:37:13.629Z shot TC-029-2-dialog
+2026-12-22T03:37:14.494Z els 
+2026-12-22T03:37:14.823Z id left_button
+2026-12-22T03:37:16.970Z shot TC-029-3-discard
+2026-12-22T03:37:18.025Z look TC-029-1-rotate TC-029-2-dialog TC-029-3-discard
+2026-12-22T03:37:27.242Z run-log set TC-029 Pass
+2026-12-22T03:37:27.437Z case TC-019
+2026-12-22T03:37:27.639Z launch 
+2026-12-22T03:37:32.150Z do library/phd/batch-editing-ux-refinement/android/recipes/batch5.steps
+2026-12-22T03:37:32.153Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:37:33.083Z waitfor Single --timeout 10
+2026-12-22T03:37:35.612Z id batchToggleBatch
+2026-12-22T03:37:36.272Z waitfor (0/20) --timeout 10
+2026-12-22T03:37:36.617Z tap 194 684
+2026-12-22T03:37:36.959Z tap 540 684
+2026-12-22T03:37:37.431Z tap 886 684
+2026-12-22T03:37:37.835Z tap 194 1030
+2026-12-22T03:37:38.303Z tap 886 1376
+2026-12-22T03:37:38.791Z expect (5/20)
+2026-12-22T03:37:39.249Z id pickedApplyBtn
+2026-12-22T03:37:40.185Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T03:37:43.163Z lbl AI Enhance
+2026-12-22T03:37:47.126Z shot TC-019-0-room
+2026-12-22T03:37:48.255Z els 
+2026-12-22T03:37:51.756Z hold 251 1804
+2026-12-22T03:37:55.164Z shot TC-019-1-deletemode
+2026-12-22T03:37:56.322Z els 
+2026-12-22T03:37:11.297Z file screenshots\TC-029-1-rotate.png
+2026-12-22T03:37:14.287Z file screenshots\TC-029-2-dialog.png
+2026-12-22T03:37:17.834Z file screenshots\TC-029-3-discard.png
+2026-12-22T03:37:18.222Z file screenshots\look\TC-029-1-rotate+TC-029-2-dialog+TC-029-3-discard.jpg
+2026-12-22T03:37:48.066Z file screenshots\TC-019-0-room.png
+2026-12-22T03:37:56.132Z file screenshots\TC-019-1-deletemode.png
+2026-12-22T03:38:01.050Z tap 637 1744
+2026-12-22T03:38:02.995Z shot TC-019-2-dialog
+2026-12-22T03:38:04.030Z els 
+2026-12-22T03:38:04.335Z id left_button
+2026-12-22T03:38:06.490Z shot TC-019-3-removed
+2026-12-22T03:38:07.623Z els 
+2026-12-22T03:38:08.393Z id batchStripDone
+2026-12-22T03:38:10.531Z shot TC-019-4-done
+2026-12-22T03:38:11.670Z els 
+2026-12-22T03:38:12.418Z look TC-019-1-deletemode TC-019-2-dialog TC-019-3-removed TC-019-4-done
+2026-12-22T03:38:21.737Z run-log set TC-019 Pass
+2026-12-22T03:38:21.969Z case TC-030
+2026-12-22T03:38:22.464Z id enhanceBtn
+2026-12-22T03:38:25.778Z shot TC-030-0-enhancing
+2026-12-22T03:38:26.816Z texts 
+2026-12-22T03:38:31.028Z lbl Start
+2026-12-22T03:38:31.645Z run-log wait TC-030 start
+2026-12-22T03:38:34.879Z shot TC-030-1-progress
+2026-12-22T03:38:35.932Z texts 
+2026-12-22T03:38:38.877Z els 
+2026-12-22T03:38:43.231Z id right_button
+2026-12-22T03:38:46.895Z shot TC-030-1-progress
+2026-12-22T03:38:47.783Z texts 
+2026-12-22T03:38:51.348Z waitfor Enhanced|Done|Failed|failed|Error|error|Try again --timeout 240
+2026-12-22T03:39:20.139Z shot TC-030-1-result
+2026-12-22T03:39:21.757Z texts 
+2026-12-22T03:39:25.805Z run-log wait TC-030 end
+2026-12-22T03:39:25.976Z id closeBtn
+2026-12-22T03:39:28.100Z shot TC-030-2-dialog
+2026-12-22T03:39:29.321Z els 
+2026-12-22T03:39:29.652Z id left_button
+2026-12-22T03:39:32.092Z shot TC-030-3-discard
+2026-12-22T03:39:33.287Z look TC-030-1-result TC-030-2-dialog TC-030-3-discard
+2026-12-22T03:39:39.651Z lbl AI Enhance
+2026-12-22T03:39:42.794Z shot TC-030-4-reopen
+2026-12-22T03:39:43.842Z els 
+2026-12-22T03:39:44.690Z id closeBtn
+2026-12-22T03:39:46.794Z els 
+2026-12-22T03:39:55.300Z run-log set TC-030 Pass
+2026-12-22T03:39:55.498Z case TC-046
+2026-12-22T03:39:55.693Z lbl Filter
+2026-12-22T03:38:03.849Z file screenshots\TC-019-2-dialog.png
+2026-12-22T03:38:07.427Z file screenshots\TC-019-3-removed.png
+2026-12-22T03:38:11.493Z file screenshots\TC-019-4-done.png
+2026-12-22T03:38:12.671Z file screenshots\look\TC-019-1-deletemode+TC-019-2-dialog+TC-019-3-removed+TC-019-4-done.jpg
+2026-12-22T03:38:26.628Z file screenshots\TC-030-0-enhancing.png
+2026-12-22T03:38:47.607Z file screenshots\TC-030-1-progress.png
+2026-12-22T03:39:21.500Z file screenshots\TC-030-1-result.png
+2026-12-22T03:39:29.092Z file screenshots\TC-030-2-dialog.png
+2026-12-22T03:39:33.069Z file screenshots\TC-030-3-discard.png
+2026-12-22T03:39:33.562Z file screenshots\look\TC-030-1-result+TC-030-2-dialog+TC-030-3-discard.jpg
+2026-12-22T03:39:43.622Z file screenshots\TC-030-4-reopen.png
+2026-12-22T03:39:59.916Z shot TC-046-room
+2026-12-22T03:40:01.095Z look TC-046-room
+2026-12-22T03:40:01.440Z els 
+2026-12-22T03:40:08.244Z scrollto Lomo
+2026-12-22T03:40:13.836Z els 
+2026-12-22T03:40:18.346Z drag 1000 1876 100 1876
+2026-12-22T03:40:20.332Z els 
+2026-12-22T03:40:21.324Z drag 1000 1876 100 1876
+2026-12-22T03:40:23.388Z els 
+2026-12-22T03:40:24.366Z drag 1000 1876 100 1876
+2026-12-22T03:40:26.896Z els 
+2026-12-22T03:40:32.907Z shot TC-046-categories
+2026-12-22T03:40:34.108Z els 
+2026-12-22T03:40:39.550Z case TC-031
+2026-12-22T03:40:39.760Z lbl HDR 07
+2026-12-22T03:40:43.483Z shot TC-031-1-filter
+2026-12-22T03:40:44.899Z els 
+2026-12-22T03:40:45.857Z look TC-031-1-filter
+2026-12-22T03:40:54.890Z id closeBtn
+2026-12-22T03:40:57.124Z shot TC-031-2-dialog
+2026-12-22T03:40:58.260Z els 
+2026-12-22T03:40:58.558Z id left_button
+2026-12-22T03:41:00.653Z shot TC-031-3-discard
+2026-12-22T03:41:01.729Z look TC-031-2-dialog TC-031-3-discard
+2026-12-22T03:41:12.780Z run-log set TC-031 Pass
+2026-12-22T03:41:12.945Z run-log set TC-046 Fail
+2026-12-22T03:41:13.192Z case TC-020
+2026-12-22T03:41:13.373Z lbl Filter
+2026-12-22T03:41:17.618Z hold 251 1713
+2026-12-22T03:41:21.092Z shot TC-020-1-deletemode
+2026-12-22T03:41:22.285Z els 
+2026-12-22T03:41:27.126Z tap 637 1653
+2026-12-22T03:41:29.221Z shot TC-020-2-dialog
+2026-12-22T03:41:30.316Z els 
+2026-12-22T03:41:30.625Z id left_button
+2026-12-22T03:41:32.806Z shot TC-020-3-removed
+2026-12-22T03:41:33.946Z els 
+2026-12-22T03:41:34.844Z id batchStripDone
+2026-12-22T03:41:37.007Z shot TC-020-4-done
+2026-12-22T03:41:38.099Z els 
+2026-12-22T03:41:39.100Z look TC-020-1-deletemode TC-020-2-dialog TC-020-3-removed TC-020-4-done
+2026-12-22T03:41:48.732Z run-log set TC-020 Pass
+2026-12-22T03:41:48.946Z case TC-044
+2026-12-22T03:41:49.148Z launch 
+2026-12-22T03:41:53.825Z do library/phd/batch-editing-ux-refinement/android/recipes/batch5.steps
+2026-12-22T03:41:53.827Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:41:54.611Z waitfor Single --timeout 10
+2026-12-22T03:41:57.151Z id batchToggleBatch
+2026-12-22T03:41:57.808Z waitfor (0/20) --timeout 10
+2026-12-22T03:41:58.027Z tap 194 684
+2026-12-22T03:41:58.281Z tap 540 684
+2026-12-22T03:41:58.600Z tap 886 684
+2026-12-22T03:41:58.936Z tap 194 1030
+2026-12-22T03:41:59.376Z tap 886 1376
+2026-12-22T03:41:59.777Z expect (5/20)
+2026-12-22T03:42:00.183Z id pickedApplyBtn
+2026-12-22T03:42:01.081Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T03:42:04.106Z lbl Text
+2026-12-22T03:42:08.399Z shot TC-044-room
+2026-12-22T03:42:09.439Z look TC-044-room
+2026-12-22T03:42:09.832Z els 
+2026-12-22T03:42:16.682Z shot TC-044-0-submenu
+2026-12-22T03:42:17.755Z tap 447 1680
+2026-12-22T03:42:21.652Z shot TC-044-room
+2026-12-22T03:42:22.495Z look TC-044-room
+2026-12-22T03:42:22.801Z els 
+2026-12-22T03:42:32.574Z drag 1000 1660 100 1660
+2026-12-22T03:42:34.547Z els 
+2026-12-22T03:42:35.272Z drag 1000 1660 100 1660
+2026-12-22T03:42:37.243Z els 
+2026-12-22T03:42:38.078Z drag 1000 1660 100 1660
+2026-12-22T03:42:40.068Z els 
+2026-12-22T03:42:40.862Z shot TC-044-chips
+2026-12-22T03:42:41.785Z els 
+2026-12-22T03:42:49.085Z run-log set TC-044 Fail
+2026-12-22T03:42:49.352Z run-log set TC-048 Fail
+2026-12-22T03:40:00.847Z file screenshots\TC-046-room.png
+2026-12-22T03:40:01.210Z file screenshots\look\TC-046-room.jpg
+2026-12-22T03:40:33.874Z file screenshots\TC-046-categories.png
+2026-12-22T03:40:44.548Z file screenshots\TC-031-1-filter.png
+2026-12-22T03:40:46.026Z file screenshots\look\TC-031-1-filter.jpg
+2026-12-22T03:40:58.045Z file screenshots\TC-031-2-dialog.png
+2026-12-22T03:41:01.532Z file screenshots\TC-031-3-discard.png
+2026-12-22T03:41:01.892Z file screenshots\look\TC-031-2-dialog+TC-031-3-discard.jpg
+2026-12-22T03:41:22.061Z file screenshots\TC-020-1-deletemode.png
+2026-12-22T03:41:30.121Z file screenshots\TC-020-2-dialog.png
+2026-12-22T03:41:33.738Z file screenshots\TC-020-3-removed.png
+2026-12-22T03:41:37.892Z file screenshots\TC-020-4-done.png
+2026-12-22T03:41:39.374Z file screenshots\look\TC-020-1-deletemode+TC-020-2-dialog+TC-020-3-removed+TC-020-4-done.jpg
+2026-12-22T03:42:17.548Z file screenshots\TC-044-0-submenu.png
+2026-12-22T03:42:22.302Z file screenshots\TC-044-room.png
+2026-12-22T03:42:22.603Z file screenshots\look\TC-044-room.jpg
+2026-12-22T03:42:41.593Z file screenshots\TC-044-chips.png
+2026-12-22T03:42:53.430Z case TC-032
+2026-12-22T03:42:53.603Z tap 540 1809
+2026-12-22T03:42:56.613Z shot TC-032-1-preset
+2026-12-22T03:42:57.566Z id closeBtn
+2026-12-22T03:42:59.768Z shot TC-032-2-dialog
+2026-12-22T03:43:00.547Z els 
+2026-12-22T03:43:03.348Z id left_button
+2026-12-22T03:43:05.462Z shot TC-032-3-discard
+2026-12-22T03:43:06.425Z look TC-032-1-preset TC-032-2-dialog TC-032-3-discard
+2026-12-22T03:43:13.959Z run-log set TC-032 Pass
+2026-12-22T03:43:14.147Z case TC-021
+2026-12-22T03:43:14.318Z lbl Text
+2026-12-22T03:43:16.951Z tap 447 1680
+2026-12-22T03:43:20.813Z hold 251 1255
+2026-12-22T03:43:24.109Z shot TC-021-1-deletemode
+2026-12-22T03:43:25.109Z els 
+2026-12-22T03:43:29.656Z tap 637 1195
+2026-12-22T03:43:31.607Z shot TC-021-2-dialog
+2026-12-22T03:43:32.401Z els 
+2026-12-22T03:43:32.711Z id left_button
+2026-12-22T03:43:34.827Z shot TC-021-3-removed
+2026-12-22T03:43:35.673Z els 
+2026-12-22T03:43:36.488Z id batchStripDone
+2026-12-22T03:43:38.616Z shot TC-021-4-done
+2026-12-22T03:43:39.563Z els 
+2026-12-22T03:43:40.253Z look TC-021-1-deletemode TC-021-2-dialog TC-021-3-removed TC-021-4-done
+2026-12-22T03:43:47.657Z run-log set TC-021 Pass
+2026-12-22T03:43:47.819Z id closeBtn
+2026-12-22T03:43:50.069Z tapif Discard
+2026-12-22T03:43:50.531Z els 
+2026-12-22T03:43:54.533Z case TC-045
+2026-12-22T03:43:54.721Z lbl Sticker
+2026-12-22T03:43:58.944Z shot TC-045-room
+2026-12-22T03:43:59.836Z look TC-045-room
+2026-12-22T03:44:00.173Z els 
+2026-12-22T03:44:10.393Z run-log set TC-045 Fail
+2026-12-22T03:44:10.688Z case TC-033
+2026-12-22T03:44:10.880Z tap 135 1430
+2026-12-22T03:44:13.842Z shot TC-033-1-sticker
+2026-12-22T03:44:14.744Z id closeBtn
+2026-12-22T03:44:17.204Z shot TC-033-2-dialog
+2026-12-22T03:44:18.282Z els 
+2026-12-22T03:44:18.973Z id left_button
+2026-12-22T03:44:21.498Z shot TC-033-3-discard
+2026-12-22T03:44:22.580Z look TC-033-1-sticker TC-033-2-dialog TC-033-3-discard
+2026-12-22T03:44:28.239Z lbl Sticker
+2026-12-22T03:44:32.498Z els 
+2026-12-22T03:44:35.992Z els 
+2026-12-22T03:44:39.805Z tap 400 1700
+2026-12-22T03:44:44.770Z shot TC-033-1-sticker
+2026-12-22T03:44:45.795Z els 
+2026-12-22T03:44:46.518Z look TC-033-1-sticker
+2026-12-22T03:44:51.780Z id closeBtn
+2026-12-22T03:44:54.003Z shot TC-033-2-dialog
+2026-12-22T03:44:54.893Z els 
+2026-12-22T03:44:55.195Z id left_button
+2026-12-22T03:44:57.316Z shot TC-033-3-discard
+2026-12-22T03:44:58.297Z look TC-033-2-dialog TC-033-3-discard
+2026-12-22T03:45:05.966Z run-log set TC-033 Pass
+2026-12-22T03:45:06.177Z case TC-022
+2026-12-22T03:45:06.408Z lbl Sticker
+2026-12-22T03:42:57.375Z file screenshots\TC-032-1-preset.png
+2026-12-22T03:43:00.378Z file screenshots\TC-032-2-dialog.png
+2026-12-22T03:43:06.263Z file screenshots\TC-032-3-discard.png
+2026-12-22T03:43:06.620Z file screenshots\look\TC-032-1-preset+TC-032-2-dialog+TC-032-3-discard.jpg
+2026-12-22T03:43:24.927Z file screenshots\TC-021-1-deletemode.png
+2026-12-22T03:43:32.227Z file screenshots\TC-021-2-dialog.png
+2026-12-22T03:43:35.496Z file screenshots\TC-021-3-removed.png
+2026-12-22T03:43:39.381Z file screenshots\TC-021-4-done.png
+2026-12-22T03:43:40.483Z file screenshots\look\TC-021-1-deletemode+TC-021-2-dialog+TC-021-3-removed+TC-021-4-done.jpg
+2026-12-22T03:43:59.649Z file screenshots\TC-045-room.png
+2026-12-22T03:43:59.950Z file screenshots\look\TC-045-room.jpg
+2026-12-22T03:44:22.812Z file screenshots\look\TC-033-1-sticker+TC-033-2-dialog+TC-033-3-discard.jpg
+2026-12-22T03:44:45.595Z file screenshots\TC-033-1-sticker.png
+2026-12-22T03:44:46.627Z file screenshots\look\TC-033-1-sticker.jpg
+2026-12-22T03:44:54.714Z file screenshots\TC-033-2-dialog.png
+2026-12-22T03:44:58.113Z file screenshots\TC-033-3-discard.png
+2026-12-22T03:44:58.450Z file screenshots\look\TC-033-2-dialog+TC-033-3-discard.jpg
+2026-12-22T03:45:10.532Z hold 251 1255
+2026-12-22T03:45:14.081Z shot TC-022-1-deletemode
+2026-12-22T03:45:15.039Z els 
+2026-12-22T03:45:19.820Z tap 637 1195
+2026-12-22T03:45:21.850Z shot TC-022-2-dialog
+2026-12-22T03:45:22.764Z els 
+2026-12-22T03:45:23.095Z id left_button
+2026-12-22T03:45:25.331Z shot TC-022-3-removed
+2026-12-22T03:45:26.287Z els 
+2026-12-22T03:45:27.292Z id batchStripDone
+2026-12-22T03:45:29.708Z shot TC-022-4-done
+2026-12-22T03:45:30.692Z els 
+2026-12-22T03:45:31.496Z look TC-022-1-deletemode TC-022-2-dialog TC-022-3-removed TC-022-4-done
+2026-12-22T03:45:41.041Z run-log set TC-022 Pass
+2026-12-22T03:45:41.207Z case TC-047
+2026-12-22T03:45:41.391Z launch 
+2026-12-22T03:45:45.869Z do library/phd/batch-editing-ux-refinement/android/recipes/batch5.steps
+2026-12-22T03:45:45.872Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:45:46.759Z waitfor Single --timeout 10
+2026-12-22T03:45:49.322Z id batchToggleBatch
+2026-12-22T03:45:49.944Z waitfor (0/20) --timeout 10
+2026-12-22T03:45:50.182Z tap 194 684
+2026-12-22T03:45:50.514Z tap 540 684
+2026-12-22T03:45:50.955Z tap 886 684
+2026-12-22T03:45:51.380Z tap 194 1030
+2026-12-22T03:45:51.793Z tap 886 1376
+2026-12-22T03:45:52.246Z expect (5/20)
+2026-12-22T03:45:52.616Z id pickedApplyBtn
+2026-12-22T03:45:53.580Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T03:45:56.574Z lbl Background
+2026-12-22T03:46:02.892Z shot TC-047-room
+2026-12-22T03:46:03.781Z look TC-047-room
+2026-12-22T03:46:04.083Z texts 
+2026-12-22T03:46:12.952Z shot TC-047-room
+2026-12-22T03:46:13.968Z look TC-047-room
+2026-12-22T03:46:14.294Z els 
+2026-12-22T03:46:22.735Z run-log set TC-047 Fail
+2026-12-22T03:46:22.963Z case TC-034
+2026-12-22T03:46:23.175Z tap 300 1985
+2026-12-22T03:46:27.927Z shot TC-034-1-bg
+2026-12-22T03:46:28.930Z look TC-034-1-bg
+2026-12-22T03:46:33.468Z els 
+2026-12-22T03:46:34.105Z id closeBtn
+2026-12-22T03:46:36.162Z shot TC-034-2-dialog
+2026-12-22T03:46:37.103Z els 
+2026-12-22T03:46:39.931Z id left_button
+2026-12-22T03:46:42.042Z shot TC-034-3-discard
+2026-12-22T03:46:43.085Z look TC-034-2-dialog TC-034-3-discard
+2026-12-22T03:46:50.463Z run-log set TC-034 Pass
+2026-12-22T03:46:50.653Z case TC-023
+2026-12-22T03:46:50.825Z lbl Background
+2026-12-22T03:46:52.098Z waitfor Template --timeout 30
+2026-12-22T03:47:26.257Z els 
+2026-12-22T03:47:26.891Z hold 251 1640
+2026-12-22T03:47:30.187Z shot TC-023-1-deletemode
+2026-12-22T03:47:31.186Z els 
+2026-12-22T03:47:36.416Z tap 637 1580
+2026-12-22T03:47:38.165Z shot TC-023-2-dialog
+2026-12-22T03:47:39.003Z els 
+2026-12-22T03:47:39.305Z id left_button
+2026-12-22T03:47:41.392Z shot TC-023-3-removed
+2026-12-22T03:47:42.393Z els 
+2026-12-22T03:47:43.021Z id batchStripDone
+2026-12-22T03:47:45.100Z shot TC-023-4-done
+2026-12-22T03:47:46.029Z els 
+2026-12-22T03:47:46.711Z look TC-023-1-deletemode TC-023-2-dialog TC-023-3-removed TC-023-4-done
+2026-12-22T03:47:55.123Z run-log set TC-023 Pass
+2026-12-22T03:47:55.560Z launch 
+2026-12-22T03:45:14.832Z file screenshots\TC-022-1-deletemode.png
+2026-12-22T03:45:22.562Z file screenshots\TC-022-2-dialog.png
+2026-12-22T03:45:26.076Z file screenshots\TC-022-3-removed.png
+2026-12-22T03:45:30.509Z file screenshots\TC-022-4-done.png
+2026-12-22T03:45:31.738Z file screenshots\look\TC-022-1-deletemode+TC-022-2-dialog+TC-022-3-removed+TC-022-4-done.jpg
+2026-12-22T03:46:13.732Z file screenshots\TC-047-room.png
+2026-12-22T03:46:14.073Z file screenshots\look\TC-047-room.jpg
+2026-12-22T03:46:28.752Z file screenshots\TC-034-1-bg.png
+2026-12-22T03:46:29.042Z file screenshots\look\TC-034-1-bg.jpg
+2026-12-22T03:46:36.898Z file screenshots\TC-034-2-dialog.png
+2026-12-22T03:46:42.869Z file screenshots\TC-034-3-discard.png
+2026-12-22T03:46:43.255Z file screenshots\look\TC-034-2-dialog+TC-034-3-discard.jpg
+2026-12-22T03:47:24.048Z file screenshots\waitfor-timeout-20261222-114723.png
+2026-12-22T03:47:30.998Z file screenshots\TC-023-1-deletemode.png
+2026-12-22T03:47:38.816Z file screenshots\TC-023-2-dialog.png
+2026-12-22T03:47:42.221Z file screenshots\TC-023-3-removed.png
+2026-12-22T03:47:45.842Z file screenshots\TC-023-4-done.png
+2026-12-22T03:47:46.956Z file screenshots\look\TC-023-1-deletemode+TC-023-2-dialog+TC-023-3-removed+TC-023-4-done.jpg
+2026-12-22T03:48:00.127Z lbl Mine
+2026-12-22T03:48:04.424Z shot R1-b-credits
+2026-12-22T03:48:05.857Z texts 
+2026-12-22T03:48:17.127Z run-log set TC-030 Pass
+2026-12-22T03:48:20.827Z pull-logs R1-b
+2026-12-22T03:48:05.628Z file screenshots\R1-b-credits.png
+2026-12-22T03:48:23.766Z file logs\R1-b-20261222-114820
+2026-12-22T03:48:37.089Z logcat status
+2026-12-22T03:49:11.784Z restart 42201JEKB02229
+2026-12-22T03:49:21.732Z logcat start
+2026-12-22T03:49:23.289Z build 
+2026-12-22T03:49:23.680Z shot r1c-start
+2026-12-22T03:49:27.623Z look r1c-start
+2026-12-22T03:49:34.756Z case TC-035
+2026-12-22T03:49:34.946Z lbl Home
+2026-12-22T03:49:36.244Z do id launcherMainFunctionBtnContainer1 ;; waitfor "Single" --timeout 10 ;; id batc
+2026-12-22T03:49:36.246Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:49:37.217Z waitfor Single --timeout 10
+2026-12-22T03:49:39.892Z id batchToggleBatch
+2026-12-22T03:49:40.711Z waitfor (0/20) --timeout 10
+2026-12-22T03:49:41.235Z tap 194 684
+2026-12-22T03:49:41.585Z tap 540 684
+2026-12-22T03:49:42.003Z expect (2/20)
+2026-12-22T03:49:42.515Z id pickedApplyBtn
+2026-12-22T03:49:43.466Z waitfor Photo 1 of 2 --timeout 20
+2026-12-22T03:49:46.414Z shot TC-035-1
+2026-12-22T03:49:47.481Z look TC-035-1
+2026-12-22T03:49:56.861Z hold 251 1927
+2026-12-22T03:49:59.217Z els 
+2026-12-22T03:50:02.109Z shot TC-035-2
+2026-12-22T03:50:03.142Z tap 480 1867
+2026-12-22T03:50:03.980Z shot TC-035-3
+2026-12-22T03:50:05.002Z texts 
+2026-12-22T03:50:07.522Z lbl Remove
+2026-12-22T03:50:08.297Z shot TC-035-4
+2026-12-22T03:50:09.299Z texts 
+2026-12-22T03:50:09.627Z look TC-035-3 TC-035-4
+2026-12-22T03:50:14.697Z els 
+2026-12-22T03:50:17.176Z id left_button
+2026-12-22T03:50:18.982Z shot TC-035-4
+2026-12-22T03:50:19.990Z texts 
+2026-12-22T03:50:20.350Z look TC-035-4
+2026-12-22T03:50:27.003Z run-log set TC-035 Pass
+2026-12-22T03:50:27.222Z case TC-052
+2026-12-22T03:50:27.427Z back 
+2026-12-22T03:49:24.933Z file screenshots\r1c-start.png
+2026-12-22T03:49:27.748Z file screenshots\look\r1c-start.jpg
+2026-12-22T03:49:47.319Z file screenshots\TC-035-1.png
+2026-12-22T03:49:47.592Z file screenshots\look\TC-035-1.jpg
+2026-12-22T03:50:02.975Z file screenshots\TC-035-2.png
+2026-12-22T03:50:04.843Z file screenshots\TC-035-3.png
+2026-12-22T03:50:09.777Z file screenshots\look\TC-035-3+TC-035-4.jpg
+2026-12-22T03:50:19.820Z file screenshots\TC-035-4.png
+2026-12-22T03:50:20.454Z file screenshots\look\TC-035-4.jpg
+2026-12-22T03:50:29.281Z shot TC-052-1
+2026-12-22T03:50:30.441Z texts 
+2026-12-22T03:50:31.124Z els 
+2026-12-22T03:50:31.785Z look TC-052-1
+2026-12-22T03:50:38.462Z run-log set TC-052 Pass
+2026-12-22T03:50:38.634Z case TC-036
+2026-12-22T03:50:38.820Z back 
+2026-12-22T03:50:41.336Z texts 
+2026-12-22T03:50:45.345Z shot TC-036-0
+2026-12-22T03:50:46.632Z look TC-036-0
+2026-12-22T03:50:52.300Z do tap 540 684 ;; expect "(2/20)" ;; id pickedApplyBtn ;; waitfor "Photo 1 of 2" --
+2026-12-22T03:50:52.304Z tap 540 684
+2026-12-22T03:50:52.831Z expect (2/20)
+2026-12-22T03:50:53.261Z id pickedApplyBtn
+2026-12-22T03:50:54.141Z waitfor Photo 1 of 2 --timeout 20
+2026-12-22T03:50:56.854Z hold 251 1927
+2026-12-22T03:50:58.803Z tap 480 1867
+2026-12-22T03:50:59.144Z waitfor Remove this photo? --timeout 5
+2026-12-22T03:50:59.377Z shot TC-036-1
+2026-12-22T03:51:00.397Z id right_button
+2026-12-22T03:51:02.144Z shot TC-036-2
+2026-12-22T03:51:03.252Z els 
+2026-12-22T03:51:03.980Z look TC-036-1 TC-036-2
+2026-12-22T03:51:10.304Z run-log set TC-036 Pass
+2026-12-22T03:51:18.400Z case TC-037
+2026-12-22T03:51:18.566Z id batchStripDone
+2026-12-22T03:51:19.813Z lbl Adjustments
+2026-12-22T03:51:22.122Z shot TC-037-0
+2026-12-22T03:51:23.049Z els 
+2026-12-22T03:51:27.068Z tap 586 1827
+2026-12-22T03:51:28.176Z els 
+2026-12-22T03:51:32.190Z shot TC-037-1
+2026-12-22T03:51:33.202Z id applyBtn
+2026-12-22T03:51:36.041Z shot TC-037-2
+2026-12-22T03:51:36.975Z do hold 251 1927 ;; tap 480 1867 ;; waitfor "Remove this photo?" --timeout 5 ;; id 
+2026-12-22T03:51:36.977Z hold 251 1927
+2026-12-22T03:51:39.090Z tap 480 1867
+2026-12-22T03:51:39.483Z waitfor Remove this photo? --timeout 5
+2026-12-22T03:51:39.535Z id left_button
+2026-12-22T03:51:39.861Z waitfor Only 1 photo left --timeout 5
+2026-12-22T03:51:40.102Z shot TC-037-3
+2026-12-22T03:51:41.138Z lbl Continue in Single Edit
+2026-12-22T03:51:44.910Z shot TC-037-4
+2026-12-22T03:51:46.282Z texts 
+2026-12-22T03:51:49.050Z els 
+2026-12-22T03:51:49.779Z look TC-037-1 TC-037-2 TC-037-3 TC-037-4
+2026-12-22T03:51:54.747Z id EditViewUndoBtn
+2026-12-22T03:51:56.900Z shot TC-037-5
+2026-12-22T03:51:58.020Z look TC-037-4 TC-037-5 --crop 200-1500
+2026-12-22T03:52:05.483Z run-log set TC-037 Pass
+2026-12-22T03:52:05.752Z case TC-038
+2026-12-22T03:52:06.006Z id topToolBarHomeBtn
+2026-12-22T03:52:08.955Z texts 
+2026-12-22T03:52:14.503Z do library/phd/batch-editing-ux-refinement/android/recipes/batch2.steps
+2026-12-22T03:52:14.505Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:52:15.552Z waitfor Single --timeout 10
+2026-12-22T03:52:18.100Z id batchToggleBatch
+2026-12-22T03:52:18.751Z waitfor (0/20) --timeout 10
+2026-12-22T03:52:18.981Z tap 194 684
+2026-12-22T03:52:19.300Z tap 540 684
+2026-12-22T03:52:19.786Z expect (2/20)
+2026-12-22T03:52:20.201Z id pickedApplyBtn
+2026-12-22T03:52:21.015Z waitfor Photo 1 of 2 --timeout 20
+2026-12-22T03:52:23.960Z do lbl Adjustments ;; waitfor "Exposure" --timeout 5 ;; tap 586 1827
+2026-12-22T03:52:23.964Z lbl Adjustments
+2026-12-22T03:52:25.054Z waitfor Exposure --timeout 5
+2026-12-22T03:52:27.945Z tap 586 1827
+2026-12-22T03:52:28.714Z els 
+2026-12-22T03:52:29.445Z do id applyBtn ;; waitfor "Photo 1 of 2" --timeout 5 ;; hold 251 1927 ;; tap 480 18
+2026-12-22T03:52:29.448Z id applyBtn
+2026-12-22T03:52:30.709Z waitfor Photo 1 of 2 --timeout 5
+2026-12-22T03:52:31.013Z hold 251 1927
+2026-12-22T03:52:32.931Z tap 480 1867
+2026-12-22T03:52:33.401Z waitfor Remove this photo? --timeout 5
+2026-12-22T03:52:40.981Z shot TC-038-1
+2026-12-22T03:52:41.996Z lbl Stay in Batch Edit
+2026-12-22T03:52:44.352Z shot TC-038-2
+2026-12-22T03:52:45.475Z els 
+2026-12-22T03:52:49.511Z do hold 251 1927 ;; tap 480 1867 ;; waitfor "Remove this photo?" --timeout 5 ;; id 
+2026-12-22T03:52:49.514Z hold 251 1927
+2026-12-22T03:52:51.609Z tap 480 1867
+2026-12-22T03:52:51.949Z waitfor Remove this photo? --timeout 5
+2026-12-22T03:52:51.996Z id left_button
+2026-12-22T03:52:52.299Z waitfor Only 1 photo left --timeout 5
+2026-12-22T03:52:54.881Z shot TC-038-1
+2026-12-22T03:52:55.709Z lbl Stay in Batch Edit
+2026-12-22T03:52:57.453Z shot TC-038-2
+2026-12-22T03:52:58.365Z els 
+2026-12-22T03:53:01.533Z id EditViewUndoBtn
+2026-12-22T03:53:04.106Z shot TC-038-3
+2026-12-22T03:53:05.133Z els 
+2026-12-22T03:53:05.769Z look TC-038-1 TC-038-2 TC-038-3
+2026-12-22T03:53:13.811Z run-log set TC-038 Pass
+2026-12-22T03:53:14.026Z case TC-039
+2026-12-22T03:53:14.233Z hold 94 1927
+2026-12-22T03:50:30.225Z file screenshots\TC-052-1.png
+2026-12-22T03:50:31.908Z file screenshots\look\TC-052-1.jpg
+2026-12-22T03:50:46.440Z file screenshots\TC-036-0.png
+2026-12-22T03:50:46.746Z file screenshots\look\TC-036-0.jpg
+2026-12-22T03:51:00.219Z file screenshots\TC-036-1.png
+2026-12-22T03:51:03.086Z file screenshots\TC-036-2.png
+2026-12-22T03:51:04.163Z file screenshots\look\TC-036-1+TC-036-2.jpg
+2026-12-22T03:51:22.840Z file screenshots\TC-037-0.png
+2026-12-22T03:51:33.035Z file screenshots\TC-037-1.png
+2026-12-22T03:51:36.821Z file screenshots\TC-037-2.png
+2026-12-22T03:51:40.931Z file screenshots\TC-037-3.png
+2026-12-22T03:51:45.995Z file screenshots\TC-037-4.png
+2026-12-22T03:51:50.060Z file screenshots\look\TC-037-1+TC-037-2+TC-037-3+TC-037-4.jpg
+2026-12-22T03:51:57.841Z file screenshots\TC-037-5.png
+2026-12-22T03:51:58.183Z file screenshots\look\TC-037-4+TC-037-5_200-1500.jpg
+2026-12-22T03:52:39.549Z file screenshots\waitfor-timeout-20261222-115238.png
+2026-12-22T03:52:40.408Z file screenshots\do-fail-20261222-115239.png
+2026-12-22T03:52:55.550Z file screenshots\TC-038-1.png
+2026-12-22T03:52:58.206Z file screenshots\TC-038-2.png
+2026-12-22T03:53:04.975Z file screenshots\TC-038-3.png
+2026-12-22T03:53:05.964Z file screenshots\look\TC-038-1+TC-038-2+TC-038-3.jpg
+2026-12-22T03:53:17.533Z shot TC-039-1
+2026-12-22T03:53:18.595Z els 
+2026-12-22T03:53:21.810Z tap 150 1867
+2026-12-22T03:53:23.583Z shot TC-039-2
+2026-12-22T03:53:24.633Z els 
+2026-12-22T03:53:25.262Z look TC-039-1 TC-039-2 --crop 1600-2300
+2026-12-22T03:53:31.623Z run-log set TC-039 Pass
+2026-12-22T03:53:31.799Z case TC-041
+2026-12-22T03:53:32.005Z id topToolBarHomeBtn
+2026-12-22T03:53:34.635Z texts 
+2026-12-22T03:53:38.076Z texts 
+2026-12-22T03:53:38.379Z lbl Discard
+2026-12-22T03:53:40.549Z do library/phd/batch-editing-ux-refinement/android/recipes/batch2.steps
+2026-12-22T03:53:40.552Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:53:41.835Z do lbl Adjustments ;; waitfor "Exposure" --timeout 5
+2026-12-22T03:53:41.837Z lbl Adjustments
+2026-12-22T03:53:43.155Z fingerdrag 459 1827 586 1827 8
+2026-12-22T03:53:44.470Z els 
+2026-12-22T03:53:44.793Z shot TC-041-1
+2026-12-22T03:53:48.349Z texts 
+2026-12-22T03:53:51.314Z id right_button
+2026-12-22T03:53:53.933Z do library/phd/batch-editing-ux-refinement/android/recipes/batch2.steps
+2026-12-22T03:53:53.935Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:53:54.937Z waitfor Single --timeout 10
+2026-12-22T03:53:57.487Z id batchToggleBatch
+2026-12-22T03:53:58.096Z waitfor (0/20) --timeout 10
+2026-12-22T03:53:58.333Z tap 194 684
+2026-12-22T03:53:58.679Z tap 540 684
+2026-12-22T03:53:59.117Z expect (2/20)
+2026-12-22T03:53:59.433Z id pickedApplyBtn
+2026-12-22T03:53:59.941Z waitfor Photo 1 of 2 --timeout 20
+2026-12-22T03:54:02.767Z do lbl Adjustments ;; waitfor "Exposure" --timeout 5
+2026-12-22T03:54:02.769Z lbl Adjustments
+2026-12-22T03:54:03.809Z waitfor Exposure --timeout 5
+2026-12-22T03:54:06.783Z fingerdrag 459 1827 586 1827 8
+2026-12-22T03:54:08.019Z els 
+2026-12-22T03:54:08.710Z shot TC-041-1
+2026-12-22T03:54:13.061Z hold 251 1653
+2026-12-22T03:54:15.440Z els 
+2026-12-22T03:54:19.577Z tap 480 1593
+2026-12-22T03:54:20.639Z waitfor Remove this photo? --timeout 5
+2026-12-22T03:54:20.927Z shot TC-041-2
+2026-12-22T03:54:21.793Z id left_button
+2026-12-22T03:54:22.385Z waitfor Only 1 photo left --timeout 5
+2026-12-22T03:54:22.645Z shot TC-041-3
+2026-12-22T03:54:23.442Z lbl Continue in Single Edit
+2026-12-22T03:54:27.058Z shot TC-041-4
+2026-12-22T03:54:28.186Z texts 
+2026-12-22T03:54:28.791Z look TC-041-1 TC-041-2 TC-041-3 TC-041-4
+2026-12-22T03:54:35.965Z run-log set TC-041 Pass
+2026-12-22T03:54:36.149Z case TC-042
+2026-12-22T03:54:36.313Z id topToolBarHomeBtn
+2026-12-22T03:54:38.833Z texts 
+2026-12-22T03:54:43.392Z do library/phd/batch-editing-ux-refinement/android/recipes/batch2.steps
+2026-12-22T03:54:43.394Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:54:44.242Z waitfor Single --timeout 10
+2026-12-22T03:54:46.734Z id batchToggleBatch
+2026-12-22T03:54:47.386Z waitfor (0/20) --timeout 10
+2026-12-22T03:54:47.585Z tap 194 684
+2026-12-22T03:54:47.920Z tap 540 684
+2026-12-22T03:54:48.322Z expect (2/20)
+2026-12-22T03:54:48.532Z id pickedApplyBtn
+2026-12-22T03:54:49.222Z waitfor Photo 1 of 2 --timeout 20
+2026-12-22T03:54:52.118Z do lbl Adjustments ;; waitfor "Exposure" --timeout 5 ;; hold 251 1653 ;; tap 480 15
+2026-12-22T03:54:52.120Z lbl Adjustments
+2026-12-22T03:54:53.142Z waitfor Exposure --timeout 5
+2026-12-22T03:54:56.089Z hold 251 1653
+2026-12-22T03:54:57.939Z tap 480 1593
+2026-12-22T03:54:58.368Z waitfor Remove this photo? --timeout 5
+2026-12-22T03:55:00.838Z id left_button
+2026-12-22T03:55:01.226Z waitfor Only 1 photo left --timeout 5
+2026-12-22T03:55:03.962Z shot TC-042-1
+2026-12-22T03:55:04.894Z lbl Stay in Batch Edit
+2026-12-22T03:55:07.040Z shot TC-042-2
+2026-12-22T03:55:08.092Z els 
+2026-12-22T03:55:08.887Z look TC-042-1 TC-042-2
+2026-12-22T03:55:16.315Z run-log set TC-042 Pass
+2026-12-22T03:55:16.514Z case TC-011
+2026-12-22T03:55:16.715Z back 
+2026-12-22T03:53:18.434Z file screenshots\TC-039-1.png
+2026-12-22T03:53:24.468Z file screenshots\TC-039-2.png
+2026-12-22T03:53:25.488Z file screenshots\look\TC-039-1+TC-039-2_1600-2300.jpg
+2026-12-22T03:53:41.595Z file screenshots\do-fail-20261222-115340.png
+2026-12-22T03:53:42.908Z file screenshots\do-fail-20261222-115342.png
+2026-12-22T03:54:09.449Z file screenshots\TC-041-1.png
+2026-12-22T03:54:21.626Z file screenshots\TC-041-2.png
+2026-12-22T03:54:23.297Z file screenshots\TC-041-3.png
+2026-12-22T03:54:28.021Z file screenshots\TC-041-4.png
+2026-12-22T03:54:29.039Z file screenshots\look\TC-041-1+TC-041-2+TC-041-3+TC-041-4.jpg
+2026-12-22T03:55:04.752Z file screenshots\TC-042-1.png
+2026-12-22T03:55:07.906Z file screenshots\TC-042-2.png
+2026-12-22T03:55:09.030Z file screenshots\look\TC-042-1+TC-042-2.jpg
+2026-12-22T03:55:18.765Z texts 
+2026-12-22T03:55:21.754Z id topToolBarHomeBtn
+2026-12-22T03:55:24.241Z texts 
+2026-12-22T03:55:27.523Z do library/phd/batch-editing-ux-refinement/android/recipes/batch5.steps
+2026-12-22T03:55:27.525Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:55:28.516Z waitfor Single --timeout 10
+2026-12-22T03:55:31.026Z id batchToggleBatch
+2026-12-22T03:55:31.623Z waitfor (0/20) --timeout 10
+2026-12-22T03:55:31.924Z tap 194 684
+2026-12-22T03:55:32.207Z tap 540 684
+2026-12-22T03:55:32.631Z tap 886 684
+2026-12-22T03:55:33.030Z tap 194 1030
+2026-12-22T03:55:33.500Z tap 886 1376
+2026-12-22T03:55:33.819Z expect (5/20)
+2026-12-22T03:55:34.256Z id pickedApplyBtn
+2026-12-22T03:55:35.135Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T03:55:38.068Z do hold 251 1927 ;; tap 480 1867 ;; waitfor "Remove this photo?" --timeout 5
+2026-12-22T03:55:38.070Z hold 251 1927
+2026-12-22T03:55:40.167Z tap 480 1867
+2026-12-22T03:55:40.532Z waitfor Remove this photo? --timeout 5
+2026-12-22T03:55:40.769Z els 
+2026-12-22T03:55:44.089Z shot TC-011-1
+2026-12-22T03:55:45.110Z id extra_checkbox
+2026-12-22T03:55:45.744Z els 
+2026-12-22T03:55:46.029Z shot TC-011-2
+2026-12-22T03:55:47.049Z id left_button
+2026-12-22T03:55:48.684Z shot TC-011-3
+2026-12-22T03:55:49.783Z els 
+2026-12-22T03:55:52.781Z tap 794 1867
+2026-12-22T03:55:54.563Z shot TC-011-4
+2026-12-22T03:55:55.654Z els 
+2026-12-22T03:55:56.354Z look TC-011-2 TC-011-3 TC-011-4
+2026-12-22T03:56:04.662Z run-log set TC-011 Pass
+2026-12-22T03:56:04.855Z case TC-012
+2026-12-22T03:56:05.020Z id batchStripDone
+2026-12-22T03:56:06.103Z id topToolBarHomeBtn
+2026-12-22T03:56:08.487Z texts 
+2026-12-22T03:56:12.100Z do library/phd/batch-editing-ux-refinement/android/recipes/batch5.steps
+2026-12-22T03:56:12.102Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:56:13.115Z waitfor Single --timeout 10
+2026-12-22T03:56:15.650Z id batchToggleBatch
+2026-12-22T03:56:16.268Z waitfor (0/20) --timeout 10
+2026-12-22T03:56:16.438Z tap 194 684
+2026-12-22T03:56:16.826Z tap 540 684
+2026-12-22T03:56:17.277Z tap 886 684
+2026-12-22T03:56:17.519Z tap 194 1030
+2026-12-22T03:56:18.001Z tap 886 1376
+2026-12-22T03:56:18.332Z expect (5/20)
+2026-12-22T03:56:18.754Z id pickedApplyBtn
+2026-12-22T03:56:19.663Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T03:56:22.454Z do lbl Adjustments ;; waitfor "Exposure" --timeout 5 ;; hold 251 1653
+2026-12-22T03:56:22.456Z lbl Adjustments
+2026-12-22T03:56:23.480Z waitfor Exposure --timeout 5
+2026-12-22T03:56:26.412Z hold 251 1653
+2026-12-22T03:56:28.760Z shot TC-012-1
+2026-12-22T03:56:29.648Z els 
+2026-12-22T03:56:32.970Z tap 637 1593
+2026-12-22T03:56:35.116Z shot TC-012-2
+2026-12-22T03:56:36.095Z els 
+2026-12-22T03:56:37.095Z look TC-012-1 TC-012-2
+2026-12-22T03:56:43.878Z run-log set TC-012 Pass
+2026-12-22T03:56:44.070Z case TC-040
+2026-12-22T03:56:44.247Z id batchStripDone
+2026-12-22T03:56:45.574Z back 
+2026-12-22T03:56:47.456Z texts 
+2026-12-22T03:56:51.673Z id topToolBarHomeBtn
+2026-12-22T03:56:54.231Z tapif Discard
+2026-12-22T03:56:55.634Z texts 
+2026-12-22T03:56:56.376Z do library/phd/batch-editing-ux-refinement/android/recipes/batch2.steps
+2026-12-22T03:56:56.378Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:56:57.311Z waitfor Single --timeout 10
+2026-12-22T03:56:59.760Z id batchToggleBatch
+2026-12-22T03:57:00.146Z waitfor (0/20) --timeout 10
+2026-12-22T03:57:00.330Z tap 194 684
+2026-12-22T03:57:00.686Z tap 540 684
+2026-12-22T03:57:01.070Z expect (2/20)
+2026-12-22T03:57:01.474Z id pickedApplyBtn
+2026-12-22T03:57:02.250Z waitfor Photo 1 of 2 --timeout 20
+2026-12-22T03:57:05.150Z hold 251 1927
+2026-12-22T03:57:07.432Z shot TC-040-1
+2026-12-22T03:57:08.485Z tap 480 1867
+2026-12-22T03:57:10.227Z shot TC-040-2
+2026-12-22T03:57:11.162Z texts 
+2026-12-22T03:57:13.303Z look TC-040-1 TC-040-2
+2026-12-22T03:57:23.135Z run-log set TC-040 Pass
+2026-12-22T03:57:23.352Z lbl Stay in Batch Edit
+2026-12-22T03:55:44.949Z file screenshots\TC-011-1.png
+2026-12-22T03:55:46.878Z file screenshots\TC-011-2.png
+2026-12-22T03:55:49.613Z file screenshots\TC-011-3.png
+2026-12-22T03:55:55.483Z file screenshots\TC-011-4.png
+2026-12-22T03:55:56.561Z file screenshots\look\TC-011-2+TC-011-3+TC-011-4.jpg
+2026-12-22T03:56:29.477Z file screenshots\TC-012-1.png
+2026-12-22T03:56:35.930Z file screenshots\TC-012-2.png
+2026-12-22T03:56:37.245Z file screenshots\look\TC-012-1+TC-012-2.jpg
+2026-12-22T03:57:08.322Z file screenshots\TC-040-1.png
+2026-12-22T03:57:10.988Z file screenshots\TC-040-2.png
+2026-12-22T03:57:13.453Z file screenshots\look\TC-040-1+TC-040-2.jpg
+2026-12-22T03:57:24.000Z id topToolBarHomeBtn
+2026-12-22T03:57:25.783Z tapif Discard
+2026-12-22T03:57:30.628Z case TC-013
+2026-12-22T03:57:31.514Z launch 
+2026-12-22T03:57:34.760Z texts 
+2026-12-22T03:57:38.125Z shot TC-013-0
+2026-12-22T03:57:39.360Z do library/phd/batch-editing-ux-refinement/android/recipes/batch5.steps
+2026-12-22T03:57:39.362Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:57:39.940Z waitfor Single --timeout 10
+2026-12-22T03:57:42.420Z id batchToggleBatch
+2026-12-22T03:57:42.908Z waitfor (0/20) --timeout 10
+2026-12-22T03:57:43.119Z tap 194 684
+2026-12-22T03:57:43.342Z tap 540 684
+2026-12-22T03:57:43.698Z tap 886 684
+2026-12-22T03:57:44.052Z tap 194 1030
+2026-12-22T03:57:44.507Z tap 886 1376
+2026-12-22T03:57:44.929Z expect (5/20)
+2026-12-22T03:57:45.305Z id pickedApplyBtn
+2026-12-22T03:57:46.101Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T03:57:49.155Z do lbl Adjustments ;; waitfor "Exposure" --timeout 5 ;; hold 251 1653
+2026-12-22T03:57:49.157Z lbl Adjustments
+2026-12-22T03:57:50.139Z waitfor Exposure --timeout 5
+2026-12-22T03:57:52.965Z hold 251 1653
+2026-12-22T03:57:55.347Z tap 480 1593
+2026-12-22T03:57:57.395Z shot TC-013-1
+2026-12-22T03:57:58.632Z texts 
+2026-12-22T03:58:02.175Z id extra_checkbox
+2026-12-22T03:58:02.853Z shot TC-013-2
+2026-12-22T03:58:03.834Z id left_button
+2026-12-22T03:57:39.173Z file screenshots\TC-013-0.png
+2026-12-22T03:57:58.455Z file screenshots\TC-013-1.png
+2026-12-22T03:58:03.635Z file screenshots\TC-013-2.png
+2026-12-22T03:58:05.464Z id batchStripDone
+2026-12-22T03:58:06.722Z id applyBtn
+2026-12-22T03:58:09.492Z shot TC-013-3
+2026-12-22T03:58:10.317Z els 
+2026-12-22T03:58:16.861Z tap 586 1827
+2026-12-22T03:58:17.847Z els 
+2026-12-22T03:58:21.796Z id applyBtn
+2026-12-22T03:58:24.662Z shot TC-013-4
+2026-12-22T03:58:25.594Z els 
+2026-12-22T03:58:26.062Z hold 251 1927
+2026-12-22T03:58:28.291Z shot TC-013-5
+2026-12-22T03:58:29.260Z tap 480 1867
+2026-12-22T03:58:31.060Z shot TC-013-6
+2026-12-22T03:58:31.956Z els 
+2026-12-22T03:58:34.676Z look TC-013-1 TC-013-2 TC-013-5 TC-013-6
+2026-12-22T03:58:52.585Z run-log set TC-013 Pass
+2026-12-22T03:58:58.381Z case TC-014
+2026-12-22T03:58:58.552Z id batchStripDone
+2026-12-22T03:58:59.622Z launch 
+2026-12-22T03:59:03.316Z do library/phd/batch-editing-ux-refinement/android/recipes/batch5.steps
+2026-12-22T03:59:03.318Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:59:03.756Z waitfor Single --timeout 10
+2026-12-22T03:59:06.349Z id batchToggleBatch
+2026-12-22T03:59:07.068Z waitfor (0/20) --timeout 10
+2026-12-22T03:59:07.397Z tap 194 684
+2026-12-22T03:59:07.686Z tap 540 684
+2026-12-22T03:59:08.090Z tap 886 684
+2026-12-22T03:59:08.513Z tap 194 1030
+2026-12-22T03:59:09.015Z tap 886 1376
+2026-12-22T03:59:09.433Z expect (5/20)
+2026-12-22T03:59:09.849Z id pickedApplyBtn
+2026-12-22T03:59:10.851Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T03:59:13.859Z hold 251 1927
+2026-12-22T03:59:16.070Z tap 480 1867
+2026-12-22T03:59:17.902Z shot TC-014-0
+2026-12-22T03:59:18.858Z texts 
+2026-12-22T03:59:23.380Z id extra_checkbox
+2026-12-22T03:59:23.975Z shot TC-014-1
+2026-12-22T03:59:24.975Z id left_button
+2026-12-22T03:59:26.582Z tap 480 1867
+2026-12-22T03:59:28.424Z texts 
+2026-12-22T03:59:29.149Z els 
+2026-12-22T03:59:29.793Z id batchStripDone
+2026-12-22T03:59:30.901Z id topToolBarHomeBtn
+2026-12-22T03:59:33.288Z tapif Discard
+2026-12-22T03:59:34.498Z do library/phd/batch-editing-ux-refinement/android/recipes/batch5.steps
+2026-12-22T03:59:34.500Z id launcherMainFunctionBtnContainer1
+2026-12-22T03:59:35.432Z waitfor Single --timeout 10
+2026-12-22T03:59:37.952Z id batchToggleBatch
+2026-12-22T03:59:38.550Z waitfor (0/20) --timeout 10
+2026-12-22T03:59:38.770Z tap 194 684
+2026-12-22T03:59:39.050Z tap 540 684
+2026-12-22T03:59:39.418Z tap 886 684
+2026-12-22T03:59:39.911Z tap 194 1030
+2026-12-22T03:59:40.361Z tap 886 1376
+2026-12-22T03:59:40.850Z expect (5/20)
+2026-12-22T03:59:41.272Z id pickedApplyBtn
+2026-12-22T03:59:42.163Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T04:01:03.455Z hold 251 1927
+2026-12-22T04:01:05.778Z shot TC-014-2
+2026-12-22T04:01:06.866Z tap 480 1867
+2026-12-22T04:01:08.769Z shot TC-014-3
+2026-12-22T04:01:09.831Z texts 
+2026-12-22T04:01:10.147Z els 
+2026-12-22T04:01:13.012Z id right_button
+2026-12-22T04:01:17.064Z look TC-014-0 TC-014-2 TC-014-3
+2026-12-22T04:01:27.253Z run-log set TC-014 Pass
+2026-12-22T03:58:10.151Z file screenshots\TC-013-3.png
+2026-12-22T03:58:25.423Z file screenshots\TC-013-4.png
+2026-12-22T03:58:29.110Z file screenshots\TC-013-5.png
+2026-12-22T03:58:31.796Z file screenshots\TC-013-6.png
+2026-12-22T03:58:34.906Z file screenshots\look\TC-013-1+TC-013-2+TC-013-5+TC-013-6.jpg
+2026-12-22T03:59:18.695Z file screenshots\TC-014-0.png
+2026-12-22T03:59:24.813Z file screenshots\TC-014-1.png
+2026-12-22T04:01:06.689Z file screenshots\TC-014-2.png
+2026-12-22T04:01:09.654Z file screenshots\TC-014-3.png
+2026-12-22T04:01:17.270Z file screenshots\look\TC-014-0+TC-014-2+TC-014-3.jpg
+2026-12-22T04:01:36.421Z id batchStripDone
+2026-12-22T04:01:37.451Z id topToolBarHomeBtn
+2026-12-22T04:01:39.846Z tapif Discard
+2026-12-22T04:01:46.273Z case teardown
+2026-12-22T04:01:46.437Z lbl Home
+2026-12-22T04:01:47.775Z id btnSetting
+2026-12-22T04:01:48.791Z scrollto About
+2026-12-22T04:01:49.240Z lbl About
+2026-12-22T04:01:51.080Z burst 58 299 8
+2026-12-22T04:01:53.591Z els 
+2026-12-22T04:01:57.589Z tap 926 1055
+2026-12-22T04:01:58.091Z els 
+2026-12-22T04:01:58.438Z shot debug-subscriber-off
+2026-12-22T04:01:59.228Z id confirmButton
+2026-12-22T04:01:59.922Z launch 
+2026-12-22T04:02:04.380Z tapif Mine
+2026-12-22T04:02:07.653Z shot mine-free
+2026-12-22T04:02:08.715Z texts 
+2026-12-22T04:02:11.386Z pull-logs R1-c --end
+2026-12-22T04:02:13.802Z logcat status
+2026-12-22T04:01:59.073Z file screenshots\debug-subscriber-off.png
+2026-12-22T04:02:08.529Z file screenshots\mine-free.png
+2026-12-22T04:02:16.493Z file logs\R1-c-20261222-120211
+2026-12-22T04:03:55.231Z look TC-004-step1 TC-004-step2 TC-050-back TC-006-cancel
+2026-12-22T04:03:55.716Z look TC-046-room TC-044-room TC-045-room TC-047-room
+2026-12-22T04:04:04.486Z look TC-050-back TC-006-cancel TC-050-after-adjust --crop 1550-2300
+2026-12-22T04:04:20.975Z logcat start
+2026-12-22T04:04:22.174Z case TC-050
+2026-12-22T04:04:23.045Z launch 
+2026-12-22T04:04:26.056Z lbl Home
+2026-12-22T04:04:26.388Z do library/phd/batch-editing-ux-refinement/android/recipes/batch5.steps
+2026-12-22T04:04:26.390Z id launcherMainFunctionBtnContainer1
+2026-12-22T04:04:27.789Z do hold 408 1927 ;; tap 637 1867 ;; waitfor "Remove this photo?" --timeout 5
+2026-12-22T04:04:27.791Z hold 408 1927
+2026-12-22T04:04:29.500Z tap 637 1867
+2026-12-22T04:04:29.669Z waitfor Remove this photo? --timeout 5
+2026-12-22T04:04:38.826Z shot TC-050-r-dialog
+2026-12-22T04:04:40.185Z back 
+2026-12-22T04:04:42.159Z shot TC-050-r-back
+2026-12-22T04:04:43.381Z els 
+2026-12-22T04:04:48.077Z shot chk
+2026-12-22T04:04:49.382Z look chk
+2026-12-22T04:04:55.310Z do library/phd/batch-editing-ux-refinement/android/recipes/batch5.steps
+2026-12-22T04:04:55.312Z id launcherMainFunctionBtnContainer1
+2026-12-22T04:04:56.074Z waitfor Single --timeout 10
+2026-12-22T04:04:58.657Z id batchToggleBatch
+2026-12-22T04:04:59.331Z waitfor (0/20) --timeout 10
+2026-12-22T04:04:59.683Z tap 194 684
+2026-12-22T04:05:00.001Z tap 540 684
+2026-12-22T04:05:00.388Z tap 886 684
+2026-12-22T04:05:00.911Z tap 194 1030
+2026-12-22T04:05:01.293Z tap 886 1376
+2026-12-22T04:05:01.533Z expect (5/20)
+2026-12-22T04:05:01.849Z id pickedApplyBtn
+2026-12-22T04:05:02.605Z waitfor Photo 1 of 5 --timeout 20
+2026-12-22T04:05:05.570Z do hold 408 1927 ;; tap 637 1867 ;; waitfor "Remove this photo?" --timeout 5
+2026-12-22T04:05:05.572Z hold 408 1927
+2026-12-22T04:05:07.604Z tap 637 1867
+2026-12-22T04:05:07.985Z waitfor Remove this photo? --timeout 5
+2026-12-22T04:05:08.217Z shot TC-050-r-dialog
+2026-12-22T04:05:09.241Z back 
+2026-12-22T04:05:11.468Z shot TC-050-r-back
+2026-12-22T04:05:12.523Z els 
+2026-12-22T04:05:17.769Z shot TC-050-r-back2
+2026-12-22T04:05:18.734Z look TC-050-r-dialog TC-050-r-back TC-050-r-back2
+2026-12-22T04:05:31.817Z els 
+2026-12-22T04:05:32.415Z do tap 637 1867 ;; waitfor "Remove this photo?" --timeout 5 ;; id right_button
+2026-12-22T04:05:32.417Z tap 637 1867
+2026-12-22T04:05:32.984Z waitfor Remove this photo? --timeout 5
+2026-12-22T04:05:33.027Z id right_button
+2026-12-22T04:05:35.019Z shot TC-050-r-cancel
+2026-12-22T04:05:36.082Z els 
+2026-12-22T04:05:55.398Z run-log set TC-050 Pass
+2026-12-22T04:05:55.616Z case TC-004
+2026-12-22T04:05:55.838Z shot TC-004-r-mode
+2026-12-22T04:03:55.550Z file screenshots\look\TC-004-step1+TC-004-step2+TC-050-back+TC-006-cancel.jpg
+2026-12-22T04:03:55.942Z file screenshots\look\TC-046-room+TC-044-room+TC-045-room+TC-047-room.jpg
+2026-12-22T04:04:04.714Z file screenshots\look\TC-050-back+TC-006-cancel+TC-050-after-adjust_1550-2300.jpg
+2026-12-22T04:04:27.480Z file screenshots\do-fail-20261222-120426.png
+2026-12-22T04:04:37.330Z file screenshots\waitfor-timeout-20261222-120436.png
+2026-12-22T04:04:38.514Z file screenshots\do-fail-20261222-120437.png
+2026-12-22T04:04:49.201Z file screenshots\chk.png
+2026-12-22T04:04:49.515Z file screenshots\look\chk.jpg
+2026-12-22T04:05:09.074Z file screenshots\TC-050-r-dialog.png
+2026-12-22T04:05:12.369Z file screenshots\TC-050-r-back.png
+2026-12-22T04:05:18.576Z file screenshots\TC-050-r-back2.png
+2026-12-22T04:05:18.956Z file screenshots\look\TC-050-r-dialog+TC-050-r-back+TC-050-r-back2.jpg
+2026-12-22T04:05:35.912Z file screenshots\TC-050-r-cancel.png
+2026-12-22T04:05:56.896Z lbl Adjustments
+2026-12-22T04:05:59.681Z shot TC-004-r-after
+2026-12-22T04:06:00.746Z els 
+2026-12-22T04:06:09.123Z look TC-004-r-mode TC-004-r-after
+2026-12-22T04:06:09.501Z id topToolBarHomeBtn
+2026-12-22T04:06:11.984Z tapif Discard
+2026-12-22T04:06:19.420Z texts 
+2026-12-22T04:06:19.758Z pull-logs R1-c-recheck --end
+2026-12-22T04:06:22.365Z logcat status
+2026-12-22T04:08:18.298Z look TC-046-categories
+2026-12-22T04:08:30.062Z look library/phd/batch-editing-ux-refinement/android/ebugs/2026-12-22-r1/upload_filin
+2026-12-22T04:08:33.325Z look ../../../ebugs/2026-12-22-r1/upload_filing/20.20.0_bux04_text_no_compare ../../.
+2026-12-22T04:10:43.016Z logcat status
+2026-12-22T04:05:56.728Z file screenshots\TC-004-r-mode.png
+2026-12-22T04:06:00.572Z file screenshots\TC-004-r-after.png
+2026-12-22T04:06:09.299Z file screenshots\look\TC-004-r-mode+TC-004-r-after.jpg
+2026-12-22T04:06:23.099Z file logs\R1-c-recheck-20261222-120619
+2026-12-22T04:08:18.415Z file screenshots\look\TC-046-categories.jpg
+2026-12-22T04:08:33.477Z file screenshots\look\.._.._.._ebugs_2026-12-22-r1_upload_filing_20.20.0_bux04_text_no_compare+.._.._.._ebugs_2026-12-22-r1_upload_filing_20.2.jpg
+2026-12-22T04:11:06.193Z logcat status
