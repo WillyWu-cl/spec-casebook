@@ -652,10 +652,13 @@ second start just prints the running server's address.
   the versions under way and for AT, with readers' comments; it opens on the next GM), **Agentic runs** (tested by the
   agent, waiting for AT conversion), **Regression (AT)** (converted, with their Jenkins results), **Crashes &
   known bugs** (crash rates an agent read from iDelphiva, and the eBug report as the team's weekly report counts it,
-  snapshotted every Monday at 08:00) and **Released versions** (per version: what escaped and where it came from, the critical
-  ones from customers and whether a hotfix or a later version fixed them, hotfixes, DRE, crashes after launch and
-  KPI lights). Each product and
-  platform is its own: no versions, results or answers are taken from another platform.
+  snapshotted every Monday at 08:00) and **CS issues**. Under **Compare releases**, select **Version / GM** to
+  see a version's KPIs, critical fixes, linked issues and customer-service eBugs. The comparison shows the latest
+  seven releases with separate S1 and S2 counts. **Show all** makes older versions available in the picker.
+  In **CS summary**, select the ticket or review count to see the issues highlighted in the support email and
+  any individual anonymized summaries. **Email source and coverage** shows the saved subject and totals.
+  **No version specified** lists issues the team did not link to a release and shows cumulative feature requests
+  through the latest week on the suggestion sheet where available.
 - Features are grouped by the **app version** the Kanban roadmap puts them in, newest first, then 「Not tested yet」.
   Only the next GM is open; the Version menu adds the next GMs. The roadmap is re-read every few hours, or now with
   `node scripts/roadmap.ts all fetch` (`--dry-run` to preview).
@@ -910,10 +913,10 @@ current list.
 | `new_ai_content_testing` | Every new template / style / preset of an AI feature, or every sticker of a pack, tried one by one on an Android phone over adb, each result checked, `result.json` out; resumes after an account switch (macOS and Windows) |
 | `domain-knowledge` | Facts no spec states, filed at CyberLink, product or feature scope |
 | `whats-next` | Refreshes the Dashboard's 「To do」 summary after every test on a device (run, recheck, MUI, design check, verification), Save, filing or AT conversion |
-| `crash-rate` | The Dashboard's 「Crashes & known bugs」 tab: crash rates per version read from iDelphiva (the connector must be connected in the session) and saved; the product's open eBugs read from eCL |
+| `crash-rate` | Crash rates from the connected iDelphiva account and open eBugs from eCL on Crashes & known bugs. CS issues shows the D+7 and D+30 readings by version. |
 | `qa_log_check` | Event tracking (Mixpanel, UMA…) against the product's tracking sheet: parse every tab, list what each platform has to verify, journeys and account states, log capture, and the log scored event by event (wrong values, missing params, events missing from one sink) |
 | `push-notification` | Push campaign from its eCL MSR: read the localized content, get the phone's push token, send each language from 「QA Test Push」, check title, message, Action Name, image and deep link on the phone, then the TR's QA Report |
-| `cs-report` | The Released versions tab's customer-support data: the support team's weekly report (tickets and store reviews, mailed as prose) read by an agent into a reading per product and week: the issues tied to a version, the ones the support team raises, the concerns tied to none; and the suggestion sheet |
+| `cs-report` | Browse tickets and reviews in CS summary, check a release's linked issues and CS eBugs, and see unassigned issues and cumulative feature requests. |
 | `capabilities` | `/capabilities`: everything the repo can do (the workflows, and also knowledge, rules, page servers, settings, roadmap, upkeep, where things are), what each needs, whether this computer is ready, and for each a guide: when to pick it, how to set it up, how to use it (`references/guides.md`, one more per phone platform) |
 
 Each skill's `SKILL.md` holds its workflow; details sit in `references/` and are read only when a task needs them,
@@ -1019,9 +1022,9 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | `skip.ts [<product> <platform> "<item title>" [--note "<why>"] [--off]]` | Marks a roadmap item as skipped (no table, tested and filed by hand): listed apart on the Dashboard, left out of To do |
 | `log-check.ts parse <sheet.xlsx> --out <events.json> \| plan <events.json> --platform p \| check <events.json> <logs…> --platform p --product <product>` | Event tracking (`qa_log_check`): a tracking sheet → expectations and the sheet's own issues; what a platform has to verify; captured logs scored against the sheet, sink against sink, with coverage |
 | `crash.ts [due] \| <product> <platform> show \| template \| save <draft.json> --by <who>` | Crash rates for the Dashboard's last tab: which readings are missing or over a week old, the draft's shape, and saving what an agent read from iDelphiva (this computer only) |
-| `cs.ts [due] \| <product> show <platform> \| keys <report> \| template <report> \| save <report> <draft.json> --by <who> \| sheet \| correct <report> <key> [--version …] [--category …] --by <who>` | Customer-support readings for the Released versions tab: which weekly reports are missing, the issue keys saved so far, the draft's shape, saving what an agent read from a report, and reading the suggestion sheet (this computer only) |
+| `cs.ts [due] \| <product> show <platform> \| keys <report> \| template <report> \| save <report> <draft.json> --by <who> \| sheet \| correct <report> <key> [--version …] [--category …] --by <who>` | Customer-support readings for the CS issues tab, including missing weekly reports, saved issue keys, draft format, saving a reading and reading the suggestion sheet (this computer only) |
 | `known-bugs.ts <product> <platform> [--cached] [--json] \| import <weekly.json>` | The product's eBug report, counted as the team's weekly eBug report is (Current, Others and each one's postponed; bugs new in the current version apart): writes this week's point and its list snapshot, prints the figures; `import <weekly.json>` takes in the team's weekly history (reading only) |
-| `quality.ts <product> <platform> [--cached] [--json] \| escapes [<version>] \| tag <BugCode> <case\|agent\|scope\|clear> … \| mark <BugCode> [--source …] [--fix …] [--version …] \| due \| summarize <draft.json> --by …` | Quality after release per version of the roadmap (found before GM, escaped, [CS], hotfixes, DRE, shares, crash-free D+7 / D+30, KPI light), the escaped bugs, and why each was missed (kept in `library/<product>/escapes.<platform>.json`) |
+| `quality.ts <product> <platform> [--cached] [--json] \| escapes [<version>] \| tag <BugCode> <case\|agent\|scope\|clear> … \| mark <BugCode> [--source …] [--fix …] [--version …] \| due \| summarize <draft.json> --by …` | Quality after release per version of the roadmap (found before GM, escaped, [CS], hotfixes, DRE, shares, crash-free D+7 / D+30, KPI light), CS-only summaries, source records and why each bug was missed (kept in `library/<product>/escapes.<platform>.json`) |
 | `summary.ts due \| <product> <platform> facts \| save <draft.json> --by <agent> \| show \| owner <feature> "<Name>, <Name>"` | The Dashboard's 「To do」 summaries: which need writing, today's facts for the agent, and saving its draft |
 | `knowledge.ts <feature> [<platform>] [--for analysis\|run\|ebug\|verify\|at] …` | Merged domain knowledge, validation, inbox |
 | `page-lint.ts` | Holds pages to the shared components and HTML rules |
