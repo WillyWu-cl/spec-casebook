@@ -1,0 +1,72 @@
+{
+ "ISS-XNSI-01": {
+  "cases": [
+   "TC-002",
+   "TC-004",
+   "TC-006"
+  ],
+  "why": "Sale interstitial does not show at the cold launch; it shows only after the IAP page is closed"
+ },
+ "ISS-XNSI-02": {
+  "cases": [
+   "TC-070"
+  ],
+  "why": "Xmas splash page shows the regular app icon, not the Christmas icon"
+ },
+ "ISS-XNSI-03": {
+  "cases": [
+   "TC-010",
+   "TC-011",
+   "TC-004"
+  ],
+  "why": "IAP page: the sale picture is followed by AI Edit Agent and Smart AI Removal, not Object Removal and Body Reshape"
+ },
+ "ISS-XNSI-04": {
+  "cases": [
+   "TC-010",
+   "TC-011"
+  ],
+  "why": "No gold sparkle decorations around the plan rows on the sale IAP page"
+ },
+ "ISS-XNSI-05": {
+  "cases": [
+   "TC-060"
+  ],
+  "why": "Credit IAP page: free-user sale pack has a 「Santa's bonus pack」 header bar, not the first-purchase style 「SANTA BONUS OFFER」 tag"
+ },
+ "ISS-XNSI-06": {
+  "cases": [
+   "TC-060"
+  ],
+  "why": "PM: free-user 500-credit sale pack $54.99 is 21.4% below the regular $69.99, not 20%"
+ },
+ "ISS-XNSI-07": {
+  "cases": [
+   "TC-033",
+   "TC-035"
+  ],
+  "why": "Countdown bubble does not appear at 72:00:00 on the open Launcher, only after a relaunch"
+ },
+ "ISS-XNSI-08": {
+  "cases": [
+   "TC-046"
+  ],
+  "why": "PM: interstitial trial CTA reads 「Start 7-Day Free Trial」, Design 「Get 7-Day Free Trial」"
+ },
+ "ISS-XNSI-09": {
+  "cases": [
+   "TC-073"
+  ],
+  "why": "PM: paid user's Mine 「My Credits」 card has no Christmas decoration"
+ },
+ "ISS-XNSI-10": {
+  "cases": [],
+  "why": "PM: iOS policy text under the subscription CTAs differs from the PM sentences"
+ },
+ "ISS-XNSI-11": {
+  "cases": [
+   "TC-065"
+  ],
+  "why": "PM: a right swipe from the left edge does not close the Credit IAP page"
+ }
+}

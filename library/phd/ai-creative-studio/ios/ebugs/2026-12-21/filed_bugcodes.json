@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "creator": "WILLY_WU",
+    "creators_read_back": [
+      "WILLY_WU"
+    ],
+    "token_owner": "",
+    "method": "api",
+    "tr": "TR261218-0023",
+    "server": "",
+    "version": "20.16.7",
+    "build": "2612181114",
+    "filed_on": "2026-12-21"
+  },
+  "bugs": [
+    {
+      "bugcode": "PHI262612P0022",
+      "short": "PHD-i 20.16.7 - [AIAgent] AI Creative Studio: Kling Image 4.0 (Pro+ model) usable by Free user, no Pro+ mark or paywall",
+      "status": "NewCreated",
+      "severity": 2,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "created": "2026-12-21T14:09:47",
+      "build": "2612181114",
+      "tr": "TR261218-0023",
+      "product": "PhotoDirector Mobile for iOS",
+      "template": "PhotoDirector iOS 20.16",
+      "assignee": null,
+      "handler": "SYSTEM",
+      "version": "20.16.7",
+      "bug_source": "QA",
+      "reproduce": "2/2",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap AI Creative Studio on the Launcher\n3. Tap Try now\n4. Tap Custom\n5. Tap the Model dropdown\n6. Look at the Kling Image 4.0 row\n7. Tap Kling Image 4.0\n8. Tap + under Add your images\n9. Tap a photo\n10. Type a prompt in Prompts\n11. Tap Generate\n12. Check the result\n\nResult:\nA Free user can pick Kling Image 4.0 (only a NEW tag, no Pro+ mark) and generate with it for 5 credits; no Pro+ paywall.\n摘要：Free 使用者可用 Kling Image 4.0 扣 5 點直接生成，沒有 Pro+ 標示與付費牆。\n{20.16.7_kling_model_list_no_proplus_mark.jpg} {20.16.7_kling_generate_5_credits.jpg} {20.16.7_kling_generated_result.jpg} {20.16.7_kling_free_user_debug_plan.jpg} {20.16.7_kling_free_user_mine.jpg}\n\nExpect Result:\nKling Image 4.0 is proplus: it shows the Pro+ mark, and a Free user gets the Pro+ upgrade page instead of a generation.\n摘要：Kling Image 4.0 為 proplus，應有 Pro+ 標示，Free 使用者應導到 Pro+ 升級頁。\n\nNote:\nDevice: iPhone 14 Pro Max / iOS 26.5, Demo Server, Free account (Develop Info Debug Subscription Plan = Free); found on 20.16.7.2612171822 (R30), not rechecked on R31\nSpec Link: TR261221-0008 CMS model list sheet, I2I_Model_List tab (Kling Image 4.0 row, UsageType proplus) -\nhttps://docs.google.com/spreadsheets/d/1-cqRZzKiANQHzi6PcCz1HkLdoFT1GqT3DkeAkibcVts/edit?gid=1153703081#gid=1153703081\n<Claude Reviewed>",
+      "attachments": [
+        "20.16.7_kling_model_list_no_proplus_mark.jpg",
+        "20.16.7_kling_generate_5_credits.jpg",
+        "20.16.7_kling_generated_result.jpg",
+        "20.16.7_kling_free_user_debug_plan.jpg",
+        "20.16.7_kling_free_user_mine.jpg"
+      ],
+      "key": "AI-Creative-Studio-01",
+      "iss": "ISSUE-01",
+      "feature": "AI-Creative-Studio",
+      "problem_type": "Functional"
+    }
+  ],
+  "dispositions": {}
+}

@@ -269,6 +269,7 @@ forgets the certificate trust.
 | `SPEC_AGENT_V2_WDA_BUNDLE` | Bundle ID of your WebDriverAgentRunner | `com.cyberlinkqa1-4.WebDriverAgentRunner` |
 | `SPEC_AGENT_V2_APP_BUNDLE` | Bundle ID of the app under test | from the product's `product.json` |
 | `SPEC_AGENT_V2_APP_NAME` | The app name TestFlight lists (`app-setup.ts reinstall`) | from `product.json` |
+| `SPEC_AGENT_V2_WDA_PORT` | WDA port for a second phone run at the same time (e.g. `8101`); remembered in `.wda-port` | Appium's 8100 |
 
 ```bash
 export SPEC_AGENT_V2_UDID=<your phone UDID> SPEC_AGENT_V2_WDA_TEAM=<team ID> SPEC_AGENT_V2_WDA_BUNDLE=<bundle ID>
@@ -276,6 +277,16 @@ export SPEC_AGENT_V2_UDID=<your phone UDID> SPEC_AGENT_V2_WDA_TEAM=<team ID> SPE
 
 Set the WDA values only if you signed WebDriverAgent under another account. The run folder remembers the UDID in
 `.udid`; the older `PDR_*` spellings still work.
+
+**Two iPhones at once** (one run, for example one agent session, per phone, both on the same Appium server): give
+the second phone its own WDA port with `SPEC_AGENT_V2_WDA_PORT` when you start it. The screenshot stream uses the port
+plus 1000 and WDA builds in its own DerivedData folder (`WebDriverAgent-port<port>`), so the two never collide. The
+run folder remembers the port in `.wda-port`, so later commands in that run need no variable. Leave it unset for the
+first phone (Appium's 8100).
+
+```bash
+SPEC_AGENT_V2_WDA_PORT=8101 node scripts/device.ts <run dir> start <second phone UDID>
+```
 
 ### 4b. Android phone (for Android runs)
 
@@ -896,6 +907,7 @@ current list.
 | `qa-report` | Verify a TR's bugs on its build and file the QA Report (needs `~/.ecl_token`) |
 | `figma` | Full Design Figma data (source) and the design check against the app (conformance) |
 | `at-conversion` | A finished table (Android, or iOS where the product has an iOS AT repo) → AT checklist in the team's sheet format and pytest code in that repo's shape |
+| `new_ai_content_testing` | Every new template / style / preset of an AI feature, or every sticker of a pack, tried one by one on an Android phone over adb, each result checked, `result.json` out; resumes after an account switch (macOS and Windows) |
 | `domain-knowledge` | Facts no spec states, filed at CyberLink, product or feature scope |
 | `whats-next` | Refreshes the Dashboard's 「To do」 summary after every test on a device (run, recheck, MUI, design check, verification), Save, filing or AT conversion |
 | `crash-rate` | The Dashboard's 「Crashes & known bugs」 tab: crash rates per version read from iDelphiva (the connector must be connected in the session) and saved; the product's open eBugs read from eCL |

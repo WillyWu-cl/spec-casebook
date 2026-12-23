@@ -261,3 +261,64 @@ The 00PHDa_Testing_Material red-haired close-up portrait is refused by the serve
 request (log AIEditAgent_Generate_Status generate_status nsfw_failed, errorCode 4000 External Error): a warning tile
 replaces its result, other images of the request are delivered and only they are charged (7 each). Avoid that photo
 for Agent rows, or use it on purpose for a moderation case.
+
+## KP-204 Setting the iPhone clock in Settings
+- kind: howto · platform: ios · use: run · tags: setup, clock, date, sale
+- source: xmas-ny-sale iOS run 2026-12-17-r1 R1-a, R1-b (iPhone 15 QADM_DST2310049; inbox I-114, I-117) · verified: 20.16.7 (2612161920) (2026-12-17)
+
+Settings › General › Date & Time, 「Set Automatically」 off; the time picker is three PickerWheels (hour, minute,
+AM/PM) set with `device.ts wheel <n> <value>`; recipe `library/phd/xmas-ny-sale/ios/recipes/set-date.steps` (run with
+`SPEC_AGENT_V2_APP_BUNDLE=com.apple.Preferences`). Settings reopens on the page it was left on, so the recipe must not
+assume the root; its first run after the app was in front sometimes stops early: read the date cell back and rerun.
+The iPhone 15's region shows the Japanese calendar (「Dec 15, Reiwa 8」). Prefer an app date deeplink where one exists
+(xmas-ny-sale KF-001): a moved clock breaks purchases (KP-206) and WDA restarts (KP-205).
+
+## KP-205 WDA cannot start while the iPhone date is past its profile's expiry
+- kind: quirk · platform: ios · use: run · tags: setup, clock, wda, appium
+- source: orchestrator, xmas-ny-sale iOS run 2026-12-17-r1, 2026-12-18 (inbox I-120); a WDA fact, likely true of every app, seen on PhotoDirector · verified: 2026-12-18
+
+The free-signed WDA has a 7-day profile; with the phone date moved past its expiry WDA cannot be (re)launched
+(xcodebuild code 65, 「This provisioning profile has expired」). Start WDA on the real date, then move the clock; never
+`device.ts restart` / `start` with the date moved past the expiry. Recovery: Set Automatically on by hand, restart,
+then move the date again.
+
+## KP-206 iOS credit purchases fail on the server with a moved clock
+- kind: quirk · platform: ios · use: run, ebug · tags: credits, purchase, clock, server, sale
+- source: xmas-ny-sale iOS run 2026-12-17-r1 R1-e TC-066 (inbox I-124, O-12) · verified: 20.16.7 (2612161920) (2026-12-18)
+
+With the iPhone clock moved off the real date, a sandbox credit purchase completes on Apple's side but the app shows
+「Server purchase unsuccessful」: the verify call answers HTTP 403, Monetize_Credit_Pay status=failed, no credits, no
+Detail row. Not a defect: buy on the real date (with an app date deeplink for the sale period). iOS counterpart of
+KP-144.
+
+## KP-207 XCTest screen recording can drop WDA; use the MJPEG stream
+- kind: quirk · platform: ios · use: run · tags: wda, recording, splash
+- source: xmas-ny-sale iOS run 2026-12-17-r1 R1-a (inbox I-114, O-4) · verified: 2026-12-17
+
+`mobile: startXCTestScreenRecording` dropped the WDA connection once. WDA's MJPEG stream (port WDA+1000,
+`tools/mjpeg-grab.sh` in the run folder) works for splash and short-lived screens.
+
+## KP-208 iOS credit debug page: a fresh free credit user
+- kind: howto · platform: ios · use: run · tags: credits, debug, setup, trial
+- source: user (Willy) + agent, TR261217-0048 R30, iPhone 14 Pro Max, 2026-12-18 (inbox I-123) · verified: 20.16.7 (2026-12-18)
+
+Mine tab › long-press the credit icon left of the My Credits balance (about 5 s) opens a credit debug page (Clear ALL
+and Close APP, Clear UUID, Clear MemberToken, Print UserData, Query Usage…). Clear UUID, then terminate and reopen the
+app: a fresh free user with 0 credits, for first-time and one-time free-trial states. iOS counterpart of KP-105.
+
+## KP-209 「Clear ALL and Close APP」 is not a first install
+- kind: quirk · platform: ios · use: run · tags: credits, debug, setup, first-install
+- source: agent, TR261217-0048 R30, iPhone 14 Pro Max, 2026-12-18 (inbox I-125) · verified: 20.16.7 (2026-12-18)
+
+It says 「clear done, please restart the app.」 but leaves the app running; after terminate + reopen the app goes
+straight to the Launcher (no onboarding, Demo Server still on, credits 0, feature intro dialogs still show). A
+first-install or version-update check needs a real install (KP-210).
+
+## KP-210 Testing the Launcher content dialog by installing an older build first
+- kind: howto · platform: ios · use: run · tags: install, update, content-dialog, launcher
+- source: user (Willy) + agent, TR261217-0048 R30, iPhone 14 Pro Max, 2026-12-18 (inbox I-126) · verified: 20.16.7 (2026-12-18)
+
+The Launcher 「content dialog」 shows after a first install or a version update. Install an older TR AdHoc build over
+the current one with `devicectl` (20.16.7 → 20.16.6 was accepted, app data kept), open it twice, then install the new
+build. 20.16.6 showed 「New Content ✨」 (Portrait Templates (100+) / Seasonal Stickers (250+), Try Now) on its 2nd
+launch; 20.16.7 (content dialog sunset) showed none in 3 launches after the update.

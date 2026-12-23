@@ -1,0 +1,15 @@
+# Dedupe — Xmas & NY Sale R1 (iOS), 2026-12-18 — DONE, no duplicates on iOS
+# ecl_query.py dedupe upload/bodies.json --product "PhotoDirector Mobile for iOS": 8 candidates per entry (feature tag
+# Xmas_NY_Sale is new on iOS; raw output dedupe_raw.txt); 「Open in the pool on 20.16.7」: 0. Whole pool also searched
+# by text (ecl_query.py bugs --text …): Xmas, NY_sale, "NY sale", Christmas, "New Year", countdown, Santa, splash,
+# interstitial, "bonus pack", sparkle, Credit_IAP, "Free Trial" (197 hits). No ticket on 20.16.x; every sale ticket is
+# from an earlier year's sale build (19.9.0 2024, 20.8.x 2025), so none stands in for a failure today; related only:
+#   PHI242411-0081 NewCreated (19.9.0) No promotion dialog at 1st launch under non-CHT/CHS/JPN/ENU languages — other languages, 2024 build; related to ISS-XNSI-01, not a duplicate (ours: English, shows only after IAP close).
+#   PHI242411-0082 Rejected (19.9.0) No content promotion dialog at 2nd launch — 2024 content dialog; not ISS-XNSI-01.
+#   PHI252511-0085 Close (20.8.0) No Xmas subscription pop up after new install and launch — 2025 build; related to ISS-XNSI-01.
+#   PHI252511-0064 / PHI252511-0081 Close (20.8.0) sale IAP video in summer style — 2025 art; related to ISS-XNSI-03.
+#   PHI252512-0016 Assigned (20.8.5) [UX] No new special price info on the sale IAP — 2025; the 2026 IAP shows the struck-through and sale prices (TC-012 Pass); not related to any entry.
+#   PHI242411-0085 Close (19.9.0) discount info between launcher bubble and IAP — 2024; not ISS-XNSI-07.
+#   PHI252511-0028 / -0037, PHI252512-0035 Close (20.8.x) credit IAP Xmas pack / style — 2025; not ISS-XNSI-05 / -06.
+#   PHI232311-0096 NewCreated (18.8.0) Launcher: the two countdown timers are not synced — 2023, other timers; not ISS-XNSI-07.
+# Result: all 11 entries stay new. Android tickets are not duplicates (per OS); Android R1 filed PHA262026P0152 (NY icon), which iOS passes (TC-031).

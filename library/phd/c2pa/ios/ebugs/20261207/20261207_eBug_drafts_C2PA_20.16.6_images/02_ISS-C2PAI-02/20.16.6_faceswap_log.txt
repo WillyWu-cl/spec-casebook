@@ -1,0 +1,16 @@
+# AI Face Swap — PhotoDirector iOS 20.16.6 (2612041948), iPhone 16 / iOS 18.1, 2026-12-07
+# file pulled byte-for-byte from the camera roll (AFC): IMG_3923.JPG
+# CLC2PA 1.0.1127 clc2pa_verify_summary / clc2pa_verify_file
+
+$ clc2pa_verify IMG_3923.JPG
+{"clc2pa_version":"1.0"}
+outputs/AIFaceSwap/IMG_3923.JPG	ERROR sdk: no JUMBF data found
+
+$ clc2pa_verify --full IMG_3923.JPG
+{"clc2pa_version":"1.0"}
+outputs/AIFaceSwap/IMG_3923.JPG	ERROR sdk: no JUMBF data found
+
+# control, same phone and session (AI Creative Studio, My AI Artwork › Save):
+$ clc2pa_verify IMG_3929.PNG
+{"clc2pa_version":"1.0"}
+outputs/AICreativeStudio/IMG_3929.PNG	{"validation_state":"Valid","manifest_count":1,"title":"signed.png","issuer":"CyberLink","sign_time":"","source_type":"trainedAlgorithmicMedia","source_type_known":true,"generative_ai_declared_here":true,"generative_ai":true,"ai":true,"actions":["c2pa.created"]}

@@ -1,0 +1,19 @@
+seq	sku	generated on iPhone 14 Pro Max (PhotoDirector 20.16.7 build 2612171822)	expected	shown	balance before→after	charged	verdict	evidence
+12	genimage_1_img_google_gemini3.1flashlite_enable_1k	CS Custom › Nano Banana 2 Lite (part 1)	3	3	2000→1997	3	Pass	14_cs_before_gen, 17_artwork
+13	genimage_1_img_google_gemini3.1flash_enable_2k	CS Custom › Nano Banana 2 (Gemini 3.1), 1 photo + prompt	6	6	1117→1111	6	Pass	p2_cs_nb2_ready2, p2_cs_nb2_artwork
+10	genimage_1_img_google_gemini3pro_template	CS Template › Christmas › Crimson Christmas	8	8	1111→1103	8	Pass	p2_cs_tpl_crimson_ready, _artwork
+6	genimage_1_img_google_gemini3.1flash_template	CS Template › Christmas › Santa Whispered (Style_40302)	8	8	1103→1095	8	Pass	p2_cs_tpl_santa_whispered_ready, _artwork
+11	genimage_1_img_openai_gptimage2_template	CS Template › Creative › Silly Scribble (Style_40100)	8	8	1095→1087	8	Pass	p2_cs_tpl_silly_scribble_ready, _artwork
+35	genvideo_1_sec_kling_custom_4.0flash_enable_single_720p	I2V Custom › Kling 4.0 › I2V_3rd_party_flash, On, 5s	6×5=30	30	1317→1287	30	Pass	p2_k40_flash_on_5(_panel), _artwork
+18	genvideo_1_sec_kling_custom_4.0std_enable_single_1080p	I2V Custom › Kling 4.0 › Pro, On, 5s	14×5=70	70	1287→1217	70	Pass	p2_k40_pro_on_5_try3(_panel), p2_k40_pro_on_5_artwork
+39,49	genvideo_1_sec_bytedance_custom_seedance2.0fast_none_single(_720p)	I2V Custom › Seedance 2.0 › Standard, Off, 5s	8×5=40	40	1897→1857	40	Pass	p2_sd20_std_off_5(_panel), _artwork
+40,50	genvideo_1_sec_bytedance_custom_seedance2.0fast_enable_single(_720p)	Seedance 2.0 › Standard, On, 5s	8×5=40	40	1857→1817	40	Pass	p2_sd20_std_on_5
+41,59	genvideo_1_sec_bytedance_custom_seedance2.0std_none_single(_1080p)	Seedance 2.0 › Pro, Off, 5s	20×5=100	100	1817→1717	100	Pass	p2_sd20_pro_off_5
+42,60	genvideo_1_sec_bytedance_custom_seedance2.0std_enable_single(_1080p)	Seedance 2.0 › Pro, On, 5s	20×5=100	100	1717→1617	100	Pass	p2_sd20_pro_on_5
+47	genvideo_1_sec_bytedance_custom_seedance2.5std_none_single_1080p	Seedance 2.5 › Pro, Off, 5s	30×5=150	150	1617→1467	150	Pass	p2_sd25_pro_off_5
+48	genvideo_1_sec_bytedance_custom_seedance2.5std_enable_single_1080p	Seedance 2.5 › Pro, On, 5s	30×5=150	150	1467→1317	150	Pass	p2_sd25_pro_on_5
+24	genvideo_1_sec_google_custom_geminiomni1.2flash_enable_single_720p	Gemini Omni Flash 1.2 › Standard, On, 5s	5×5=25	25	1922→1897	25	Pass	p2_gem_std_on_5
+44	genvideo_1_sec_alibaba_custom_wan3.0_enable_single_720p	Wan 3.0 › Standard, On, 5s	5×5=25	25	1947→1922	25	Pass	p2_wan_std_on_5
+46	genvideo_1_sec_alibaba_custom_wan3.0_enable_single_1080p	Wan 3.0 › Pro, On, 5s	10×5=50	50	1997→1947	50	Pass	p2_00_start, p2_wan_pro_on_after
+37	gen-pixverseeffect-std_8_sec_tmpl	I2V Template › Skyfall Vanguard (Example_395: Pixverse, 8s, Standard)	40	40	1217→1177	40	Pass	p2_tpl_395_skyfall, _artwork
+38	gen-pixverseeffect-pro_8_sec_tmpl	I2V Template › Calorie Quest (Example_381: Pixverse, 8s, Pro)	60	60	1177→1117	60	Pass	p2_tpl_381_calorie, _artwork

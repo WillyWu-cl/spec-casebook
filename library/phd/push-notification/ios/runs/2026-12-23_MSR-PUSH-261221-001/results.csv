@@ -1,0 +1,43 @@
+language,check,verdict,evidence,note
+ENG,arrives,Pass,screenshots/ENG_shade.png,
+ENG,title,Pass,ENG_notification.txt; screenshots/ENG_expanded.png,
+ENG,message,Pass,ENG_notification.txt; screenshots/ENG_expanded.png,
+ENG,action name button,Not reached,screenshots/ENG_expanded.png,payload buttonlist []; no action shown (MSR Action Name: Try Now)
+ENG,app icon and name,Pass,screenshots/ENG_shade.png,
+ENG,tap opens deep link page,Pass,screenshots/ENG_opened.png,Image to Video page
+CHT,arrives,Pass,screenshots/CHT_shade.png,
+CHT,title,Pass,CHT_notification.txt; screenshots/CHT_expanded.png,
+CHT,message,Pass,CHT_notification.txt; screenshots/CHT_expanded.png,
+CHT,action name button,Not reached,screenshots/CHT_expanded.png,payload buttonlist []; no action shown (MSR Action Name: 立即試用)
+CHT,app icon and name,Pass,screenshots/CHT_shade.png,
+CHT,tap opens deep link page,Pass,screenshots/CHT_opened.png,Image to Video page
+CHS,arrives,Pass,screenshots/CHS_shade.png,
+CHS,title,Pass,CHS_notification.txt; screenshots/CHS_expanded.png,
+CHS,message,Pass,CHS_notification.txt; screenshots/CHS_expanded.png,
+CHS,action name button,Not reached,screenshots/CHS_expanded.png,payload buttonlist []; no action shown (MSR Action Name: 立即试用)
+CHS,app icon and name,Pass,screenshots/CHS_shade.png,
+CHS,tap opens deep link page,Pass,screenshots/CHS_opened.png,Image to Video page
+JPN,arrives,Pass,screenshots/JPN_shade.png,
+JPN,title,Pass,JPN_notification.txt; screenshots/JPN_expanded.png,
+JPN,message,Pass,JPN_notification.txt; screenshots/JPN_expanded.png,
+JPN,action name button,Not reached,screenshots/JPN_expanded.png,payload buttonlist []; no action shown (MSR Action Name: 試してみる)
+JPN,app icon and name,Pass,screenshots/JPN_shade.png,
+JPN,tap opens deep link page,Pass,screenshots/JPN_opened.png,Image to Video page
+ESP,arrives,Pass,screenshots/ESP_shade.png,
+ESP,title,Pass,ESP_notification.txt; screenshots/ESP_expanded.png,
+ESP,message,Pass,ESP_notification.txt; screenshots/ESP_expanded.png,
+ESP,action name button,Not reached,screenshots/ESP_expanded.png,payload buttonlist []; no action shown (MSR Action Name: Prueba Ahora)
+ESP,app icon and name,Pass,screenshots/ESP_shade.png,
+ESP,tap opens deep link page,Pass,screenshots/ESP_opened.png,Image to Video page
+KOR,arrives,Pass,screenshots/KOR_shade.png,
+KOR,title,Pass,KOR_notification.txt; screenshots/KOR_expanded.png,
+KOR,message,Pass,KOR_notification.txt; screenshots/KOR_expanded.png,
+KOR,action name button,Not reached,screenshots/KOR_expanded.png,payload buttonlist []; no action shown (MSR Action Name: 지금 시도하기)
+KOR,app icon and name,Pass,screenshots/KOR_shade.png,
+KOR,tap opens deep link page,Pass,screenshots/KOR_opened.png,Image to Video page
+DEU,arrives,Pass,screenshots/DEU_shade.png,
+DEU,title,Pass,DEU_notification.txt; screenshots/DEU_expanded.png,
+DEU,message,Pass,DEU_notification.txt; screenshots/DEU_expanded.png,
+DEU,action name button,Not reached,screenshots/DEU_expanded.png,payload buttonlist []; no action shown (MSR Action Name: Jetzt Ausprobieren)
+DEU,app icon and name,Pass,screenshots/DEU_shade.png,
+DEU,tap opens deep link page,Pass,screenshots/DEU_opened.png,Image to Video page

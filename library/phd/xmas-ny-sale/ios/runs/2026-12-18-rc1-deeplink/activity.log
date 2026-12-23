@@ -1,0 +1,224 @@
+2026-12-18T03:11:57.440Z status 
+2026-12-18T03:12:02.198Z start 00008120-000628103452201E
+2026-12-18T03:12:20.079Z case TC-040
+2026-12-18T03:12:20.158Z shot RC1-a_start
+2026-12-18T03:12:27.924Z deeplink clphd://uiTest?date=2026-12-25T10:00:00%2B08:00
+2026-12-18T03:12:31.180Z els btnIAP|:|campaign|interstitial
+2026-12-18T03:12:32.523Z shot TC-040_probe_dl1225
+2026-12-18T03:12:38.681Z activate 
+2026-12-18T03:12:41.676Z activate 
+2026-12-18T03:12:46.677Z els btnIAP
+2026-12-18T03:12:48.041Z els :
+2026-12-18T03:12:49.421Z shot TC-040_probe_dl1225_bg
+2026-12-18T03:13:06.854Z deeplink clphd://uiTest?date=2027-01-01T12:00:00%2B08:00
+2026-12-18T03:13:10.094Z activate 
+2026-12-18T03:13:13.085Z activate 
+2026-12-18T03:13:18.086Z shot TC-040_probe_dl0101
+2026-12-18T03:13:23.924Z terminate 
+2026-12-18T03:13:25.074Z launch 
+2026-12-18T03:13:34.523Z shot TC-040_probe_cold_after0101
+2026-12-18T03:13:35.262Z els campaign
+2026-12-18T03:13:42.545Z waitfor campaignInterstitialCloseButton|interstitialCloseButton --timeout 30
+2026-12-18T03:14:17.391Z shot TC-040_probe_cold_t40
+2026-12-18T03:14:22.310Z deeplink clphd://uiTest?date=2026-12-16T09:00:00%2B08:00
+2026-12-18T03:14:22.530Z waitfor campaignInterstitialCloseButton|interstitialCloseButton --timeout 15
+2026-12-18T03:14:38.711Z activate 
+2026-12-18T03:14:41.585Z activate 
+2026-12-18T03:14:42.557Z waitfor campaignInterstitialCloseButton|interstitialCloseButton --timeout 30
+2026-12-18T03:15:17.127Z shot TC-040_s1_dl1216_bg
+2026-12-18T03:15:21.302Z id btnIAP
+2026-12-18T03:15:27.206Z shot TC-040_s1_iap
+2026-12-18T03:15:27.689Z lbl btn closeIAP n
+2026-12-18T03:15:31.089Z waitfor campaignInterstitialCloseButton|interstitialCloseButton --timeout 20
+2026-12-18T03:15:51.703Z shot TC-040_s1_afterIAP
+2026-12-18T03:16:06.127Z run-log set TC-040 Blocked
+2026-12-18T03:16:17.560Z case TC-041
+2026-12-18T03:16:17.643Z terminate 
+2026-12-18T03:16:18.793Z launch 
+2026-12-18T03:16:20.171Z waitfor campaignInterstitialCloseButton|interstitialCloseButton --timeout 15
+2026-12-18T03:16:39.580Z deeplink clphd://uiTest?date=2026-12-16T09:10:00%2B08:00
+2026-12-18T03:16:39.791Z activate 
+2026-12-18T03:16:42.065Z activate 
+2026-12-18T03:16:43.034Z waitfor campaignInterstitialCloseButton|interstitialCloseButton --timeout 15
+2026-12-18T03:16:59.174Z shot TC-041_s1
+2026-12-18T03:17:03.533Z run-log set TC-041 Blocked
+2026-12-18T03:17:08.576Z case TC-042
+2026-12-18T03:17:08.652Z terminate 
+2026-12-18T03:17:09.894Z launch 
+2026-12-18T03:17:11.323Z waitfor campaignInterstitialCloseButton|interstitialCloseButton --timeout 15
+2026-12-18T03:17:26.868Z deeplink clphd://uiTest?date=2026-12-17T09:00:00%2B08:00
+2026-12-18T03:17:27.087Z activate 
+2026-12-18T03:17:29.383Z activate 
+2026-12-18T03:17:30.353Z waitfor campaignInterstitialCloseButton|interstitialCloseButton --timeout 20
+2026-12-18T03:17:55.237Z shot TC-042_s1_bg
+2026-12-18T03:17:55.639Z id btnIAP
+2026-12-18T03:18:00.183Z lbl btn closeIAP n
+2026-12-18T03:18:03.512Z waitfor campaignInterstitialCloseButton|interstitialCloseButton --timeout 20
+2026-12-18T03:18:28.395Z shot TC-042_s1_afterIAP
+2026-12-18T03:18:36.810Z run-log set TC-042 Blocked
+2026-12-18T03:18:42.335Z case TC-043
+2026-12-18T03:18:42.419Z terminate 
+2026-12-18T03:18:43.609Z launch 
+2026-12-18T03:18:45.018Z waitfor campaignInterstitialCloseButton|interstitialCloseButton --timeout 15
+2026-12-18T03:19:00.583Z deeplink clphd://uiTest?date=2026-12-18T09:00:00%2B08:00
+2026-12-18T03:19:00.798Z activate 
+2026-12-18T03:19:03.073Z activate 
+2026-12-18T03:19:04.037Z waitfor campaignInterstitialCloseButton|interstitialCloseButton --timeout 20
+2026-12-18T03:19:24.723Z shot TC-043_s1_bg
+2026-12-18T03:19:25.270Z id btnIAP
+2026-12-18T03:19:30.219Z lbl btn closeIAP n
+2026-12-18T03:19:33.633Z waitfor campaignInterstitialCloseButton|interstitialCloseButton --timeout 20
+2026-12-18T03:19:54.641Z shot TC-043_s1_afterIAP
+2026-12-18T03:19:59.493Z run-log set TC-043 Blocked
+2026-12-18T03:20:04.138Z case TC-047
+2026-12-18T03:20:04.210Z run-log set TC-047 Blocked
+2026-12-18T03:20:09.101Z case TC-049
+2026-12-18T03:20:09.191Z terminate 
+2026-12-18T03:20:10.377Z launch --lang ja
+2026-12-18T03:20:11.765Z waitfor campaignInterstitialCloseButton|interstitialCloseButton --timeout 15
+2026-12-18T03:20:28.005Z deeplink clphd://uiTest?date=2026-12-15T10:00:00%2B08:00
+2026-12-18T03:20:28.216Z activate 
+2026-12-18T03:20:30.471Z activate 
+2026-12-18T03:20:31.415Z waitfor campaignInterstitialCloseButton|interstitialCloseButton --timeout 20
+2026-12-18T03:20:52.994Z shot TC-049_s1_bg
+2026-12-18T03:20:53.394Z id btnIAP
+2026-12-18T03:20:58.098Z shot TC-049_iap
+2026-12-18T03:20:58.516Z lbl btn closeIAP n
+2026-12-18T03:21:01.881Z waitfor campaignInterstitialCloseButton|interstitialCloseButton --timeout 20
+2026-12-18T03:21:25.713Z shot TC-049_s1_afterIAP
+2026-12-18T03:21:34.583Z terminate 
+2026-12-18T03:21:35.781Z launch 
+2026-12-18T03:21:43.210Z els Edit
+2026-12-18T03:21:44.451Z shot TC-049_restored_en
+2026-12-18T03:21:50.052Z run-log set TC-049 Blocked
+2026-12-18T03:21:56.121Z case TC-003
+2026-12-18T03:21:56.207Z terminate 
+2026-12-18T03:21:57.350Z launch 
+2026-12-18T03:21:58.752Z waitfor campaignInterstitialCloseButton|interstitialCloseButton --timeout 15
+2026-12-18T03:22:14.289Z deeplink clphd://uiTest?date=2026-12-27T23:50:00%2B08:00
+2026-12-18T03:22:14.502Z activate 
+2026-12-18T03:22:17.370Z activate 
+2026-12-18T03:22:18.332Z waitfor campaignInterstitialCloseButton|interstitialCloseButton --timeout 20
+2026-12-18T03:22:41.069Z els btnIAP
+2026-12-18T03:22:43.449Z els :
+2026-12-18T03:22:45.845Z shot TC-003_s3_icon
+2026-12-18T03:22:57.466Z els Button
+2026-12-18T03:23:03.416Z id Close
+2026-12-18T03:23:05.127Z waitfor campaignInterstitialCloseButton|interstitialCloseButton --timeout 15
+2026-12-18T03:23:21.092Z els btnIAP
+2026-12-18T03:23:22.476Z shot TC-003_s3_icon
+2026-12-18T03:23:30.217Z deeplink clphd://uiTest?date=2026-12-27T23:51:00%2B08:00
+2026-12-18T03:23:30.443Z activate 
+2026-12-18T03:23:32.703Z activate 
+2026-12-18T03:23:33.623Z waitfor campaignInterstitialCloseButton|interstitialCloseButton --timeout 15
+2026-12-18T03:23:49.155Z els :
+2026-12-18T03:23:50.555Z shot TC-003_s3_icon2
+2026-12-18T03:23:54.726Z id btnIAP
+2026-12-18T03:24:00.300Z shot TC-003_s4_iap
+2026-12-18T03:24:05.332Z lbl btn closeIAP n
+2026-12-18T03:24:08.543Z waitfor campaignInterstitialCloseButton|interstitialCloseButton --timeout 20
+2026-12-18T03:24:33.015Z shot TC-003_s2_afterIAP
+2026-12-18T03:24:43.580Z run-log set TC-003 Blocked
+2026-12-18T03:24:49.206Z case TC-033
+2026-12-18T03:24:49.286Z terminate 
+2026-12-18T03:24:50.490Z launch 
+2026-12-18T03:24:51.902Z waitfor campaignInterstitialCloseButton|interstitialCloseButton|Try Now --timeout 12
+2026-12-18T03:25:04.733Z deeplink clphd://uiTest?date=2026-12-24T23:59:00%2B08:00
+2026-12-18T03:25:04.959Z activate 
+2026-12-18T03:25:06.219Z activate 
+2026-12-18T03:25:07.190Z shot TC-033_s1_2359
+2026-12-18T03:25:07.607Z els :
+2026-12-18T03:25:12.592Z els :
+2026-12-18T03:25:23.932Z els :
+2026-12-18T03:25:35.259Z els :
+2026-12-18T03:25:46.637Z els :
+2026-12-18T03:25:57.992Z els :
+2026-12-18T03:26:09.359Z els :
+2026-12-18T03:26:20.734Z els :
+2026-12-18T03:26:32.106Z shot TC-033_s2_after0000
+2026-12-18T03:26:36.358Z els :
+2026-12-18T03:26:47.731Z els :
+2026-12-18T03:26:59.150Z els :
+2026-12-18T03:27:10.522Z els :
+2026-12-18T03:27:21.885Z els :
+2026-12-18T03:27:33.241Z els :
+2026-12-18T03:27:44.600Z shot TC-033_s2_t2min
+2026-12-18T03:27:52.346Z activate 
+2026-12-18T03:27:55.312Z activate 
+2026-12-18T03:28:01.288Z els :
+2026-12-18T03:28:02.650Z shot TC-033_s2_bgfg
+2026-12-18T03:28:03.059Z id btnIAP
+2026-12-18T03:28:07.753Z shot TC-033_s2_iap
+2026-12-18T03:28:08.146Z lbl btn closeIAP n
+2026-12-18T03:28:14.380Z els :
+2026-12-18T03:28:32.861Z run-log set TC-033 Blocked
+2026-12-18T03:28:37.822Z terminate 
+2026-12-18T03:28:38.984Z launch 
+2026-12-18T03:28:48.411Z els Try Now
+2026-12-18T03:28:49.723Z shot RC1-a_end
+2026-12-18T03:29:38.668Z run-log set TC-044 Blocked
+2026-12-18T03:29:38.741Z run-log set TC-050 Blocked
+2026-12-18T03:29:38.815Z run-log set TC-035 Blocked
+2026-12-18T03:12:20.479Z file screenshots/RC1-a_start.png
+2026-12-18T03:12:32.803Z file screenshots/TC-040_probe_dl1225.png
+2026-12-18T03:12:49.733Z file screenshots/TC-040_probe_dl1225_bg.png
+2026-12-18T03:13:18.378Z file screenshots/TC-040_probe_dl0101.png
+2026-12-18T03:13:34.966Z file screenshots/TC-040_probe_cold_after0101.png
+2026-12-18T03:14:17.303Z file screenshots/waitfor-timeout-20261218-111417.png
+2026-12-18T03:14:17.705Z file screenshots/TC-040_probe_cold_t40.png
+2026-12-18T03:14:38.623Z file screenshots/waitfor-timeout-20261218-111438.png
+2026-12-18T03:15:17.042Z file screenshots/waitfor-timeout-20261218-111516.png
+2026-12-18T03:15:17.442Z file screenshots/TC-040_s1_dl1216_bg.png
+2026-12-18T03:15:22.750Z file screenshots/taps/20261218-111522-01.jpg
+2026-12-18T03:15:27.512Z file screenshots/TC-040_s1_iap.png
+2026-12-18T03:15:31.002Z file screenshots/taps/20261218-111530-01.jpg
+2026-12-18T03:15:51.610Z file screenshots/waitfor-timeout-20261218-111551.png
+2026-12-18T03:15:51.971Z file screenshots/TC-040_s1_afterIAP.png
+2026-12-18T03:16:39.498Z file screenshots/TC-041_s1_cold.png
+2026-12-18T03:16:59.072Z file screenshots/waitfor-timeout-20261218-111658.png
+2026-12-18T03:16:59.465Z file screenshots/TC-041_s1.png
+2026-12-18T03:17:26.724Z file screenshots/TC-042_s1_cold.png
+2026-12-18T03:17:55.162Z file screenshots/waitfor-timeout-20261218-111754.png
+2026-12-18T03:17:55.522Z file screenshots/TC-042_s1_bg.png
+2026-12-18T03:17:57.086Z file screenshots/taps/20261218-111757-01.jpg
+2026-12-18T03:18:03.422Z file screenshots/taps/20261218-111803-01.jpg
+2026-12-18T03:18:28.311Z file screenshots/waitfor-timeout-20261218-111827.png
+2026-12-18T03:18:28.677Z file screenshots/TC-042_s1_afterIAP.png
+2026-12-18T03:19:00.500Z file screenshots/TC-043_s1_cold.png
+2026-12-18T03:19:24.589Z file screenshots/waitfor-timeout-20261218-111924.png
+2026-12-18T03:19:25.114Z file screenshots/TC-043_s1_bg.png
+2026-12-18T03:19:27.075Z file screenshots/taps/20261218-111927-01.jpg
+2026-12-18T03:19:33.504Z file screenshots/taps/20261218-111933-01.jpg
+2026-12-18T03:19:54.430Z file screenshots/waitfor-timeout-20261218-111954.png
+2026-12-18T03:19:55.027Z file screenshots/TC-043_s1_afterIAP.png
+2026-12-18T03:20:27.926Z file screenshots/TC-049_s1_cold.png
+2026-12-18T03:20:52.903Z file screenshots/waitfor-timeout-20261218-112052.png
+2026-12-18T03:20:53.274Z file screenshots/TC-049_s1_bg.png
+2026-12-18T03:20:54.996Z file screenshots/taps/20261218-112054-01.jpg
+2026-12-18T03:20:58.384Z file screenshots/TC-049_iap.png
+2026-12-18T03:21:01.783Z file screenshots/taps/20261218-112101-01.jpg
+2026-12-18T03:21:25.615Z file screenshots/waitfor-timeout-20261218-112125.png
+2026-12-18T03:21:26.102Z file screenshots/TC-049_s1_afterIAP.png
+2026-12-18T03:21:44.743Z file screenshots/TC-049_restored_en.png
+2026-12-18T03:22:14.201Z file screenshots/TC-003_s1_cold_newcontent.png
+2026-12-18T03:22:40.981Z file screenshots/waitfor-timeout-20261218-112240.png
+2026-12-18T03:23:05.033Z file screenshots/taps/20261218-112304-01.jpg
+2026-12-18T03:23:21.002Z file screenshots/waitfor-timeout-20261218-112320.png
+2026-12-18T03:23:22.772Z file screenshots/TC-003_s3_icon.png
+2026-12-18T03:23:49.074Z file screenshots/waitfor-timeout-20261218-112348.png
+2026-12-18T03:23:50.955Z file screenshots/TC-003_s3_icon2.png
+2026-12-18T03:23:56.193Z file screenshots/taps/20261218-112356-01.jpg
+2026-12-18T03:24:00.623Z file screenshots/TC-003_s4_iap.png
+2026-12-18T03:24:08.461Z file screenshots/taps/20261218-112408-01.jpg
+2026-12-18T03:24:32.927Z file screenshots/waitfor-timeout-20261218-112432.png
+2026-12-18T03:24:33.328Z file screenshots/TC-003_s2_afterIAP.png
+2026-12-18T03:25:04.635Z file screenshots/TC-033_s1_cold.png
+2026-12-18T03:25:07.497Z file screenshots/TC-033_s1_2359.png
+2026-12-18T03:26:32.417Z file screenshots/TC-033_s2_after0000.png
+2026-12-18T03:27:44.897Z file screenshots/TC-033_s2_t2min.png
+2026-12-18T03:28:02.943Z file screenshots/TC-033_s2_bgfg.png
+2026-12-18T03:28:04.640Z file screenshots/taps/20261218-112804-01.jpg
+2026-12-18T03:28:08.038Z file screenshots/TC-033_s2_iap.png
+2026-12-18T03:28:11.276Z file screenshots/taps/20261218-112811-01.jpg
+2026-12-18T03:28:50.012Z file screenshots/RC1-a_end.png
+2026-12-18T03:28:50.165Z file logs/RC1-a-syslog

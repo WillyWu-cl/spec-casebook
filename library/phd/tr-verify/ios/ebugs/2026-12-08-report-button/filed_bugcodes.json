@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "creator": "WILLY_WU",
+    "creators_read_back": [
+      "WILLY_WU"
+    ],
+    "token_owner": "",
+    "method": "api",
+    "tr": "TR261207-0041",
+    "server": "",
+    "version": "20.16.6",
+    "build": "2612072005",
+    "filed_on": "2026-12-08"
+  },
+  "bugs": [
+    {
+      "bugcode": "PHI262612P0010",
+      "short": "PHD-i 20.16.6 - [AIAgent][UI] Send Feedback: Attach Screenshots title and + keep old theme color after Light/Dark switch",
+      "status": "NewCreated",
+      "severity": 2,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "created": "2026-12-08T10:24:56",
+      "build": "2612072005",
+      "tr": "TR261207-0041",
+      "product": "PhotoDirector Mobile for iOS",
+      "template": "PhotoDirector iOS 20.16",
+      "assignee": null,
+      "handler": "SYSTEM",
+      "version": "20.16.6",
+      "bug_source": "QA",
+      "reproduce": "5/5",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP with the iPhone in Dark mode\n2. Tap Mine\n3. Tap My Artwork\n4. Tap a photo result\n5. Open the iOS Settings app\n6. Tap Display & Brightness\n7. Tap Light\n8. Switch back to the APP\n9. Tap the Report button\n\nResult:\nThe 「Attach Screenshots (Images)」 title is white on the light page and the + in the add-image box is missing.\n摘要：App 開著時切換深淺色，回饋頁的附圖標題和「+」仍是舊主題顏色，看不見。\n{20.16.6_feedback_theme.jpg}\n\nExpect Result:\nAfter a Light/Dark switch, every text and icon on Send Feedback uses the new theme's colours and stays readable.\n摘要：切換深淺色後，回饋頁所有文字與圖示都應套用新主題顏色並清楚可見。\n\nNote:\nDevice: iPhone 16 / iOS 18.1\nSpec Link: TR261207-0041 change log (My Artwork: Add report button in all GAI results; shared feedback screen) -\nhttps://ecl.cyberlink.com/IF3/tr/BPM/FormView/TR261207-0041\n<Claude Reviewed>",
+      "attachments": [
+        "20.16.6_feedback_theme.jpg"
+      ],
+      "key": "2026-12-08_eBug_drafts_ReportButton-01",
+      "iss": "ISS-RPTI-01",
+      "feature": "2026-12-08_eBug_drafts_ReportButton",
+      "problem_type": "UI"
+    }
+  ],
+  "dispositions": {}
+}

@@ -1,0 +1,12 @@
+{
+  "Q-4": "IAP 頁 CTA 下方的文字：Design（2026-11-17）是「Auto-renewal  for $29.99/year」，PM 頁則放政策文字（R-018 – R-020），PM 頁沒有日期。假設（以 Design 為優先）：可試用用戶選 Yearly 時顯示 Design 那一行；Design 沒畫的不可試用與 Monthly 文字照 PM。需在實機確認並詢問 PM。",
+  "Q-5": "插頁上可試用用戶的 CTA：Design 是「Get 7-Day Free Trial」，PM 是「Start 7-Day Free Trial」（IAP 頁兩邊都是「Start 7-Day Free Trial」）。假設（以 Design 為優先，頁面日期 2026-11-17）：「Get 7-Day Free Trial」。",
+  "Q-6": "插頁大字百分比的取整方式：規格只給公式。假設：無條件捨去成整數（58.3 → 58）；若某個當地幣別算出小數 .5 以上，兩種結果都記下並詢問。",
+  "Q-7": "Yearly 的「SAVE」標籤：Design 是「SAVE 75%」、PM 是「SAVE 58%」。特價期間 IAP 頁的 Yearly 標籤會不會像插頁一樣用特價月費重算，還是維持原樣？假設：維持現狀（兩個數字都是範例），測試時記下實際顯示的數字。",
+  "Q-8": "付費用戶看到哪個點數方案（R-064）：規格說明寫依 Credit Auto Pass 資格決定（Auto Pass 或折扣方案），mockup 下方的說明卻寫依首購資格決定（首購方案或折扣方案）。假設：兩個條件都適用，順序是：有 Auto Pass 資格就顯示 Auto Pass，否則有首購資格顯示首購方案，兩者都沒有才顯示 1000 點折扣方案；每種狀態各一列。",
+  "Q-9": "折扣方案的價格：mockup 上 500 點和 1000 點都寫「$49.99」，而 SKU 名稱結尾是「summer_sale」（沿用夏季特賣）。假設：以各商品在商店的價格為準（iOS 上是 App Store）（比原本 500 / 1000 點方案低 20%），沿用的 SKU id 是刻意的。",
+  "Q-12": "Design 的連結「JSON下載路徑」（OneDrive 資料夾）在這裡打不開。假設：裡面是動畫檔（NY 圖示的 Lottie JSON，R-032），不含規則；請向 Design 確認是否還有其他內容。",
+  "Q-13": "Xmas 的啟動頁圖示和 Mine 點數卡裝飾（R-070、R-071）是否也適用於付費用戶？規格說明把它們列在「Xmas Sale 期間」底下，沒有指定用戶類型。假設：所有用戶都適用。",
+  "Q-14": "CTA 下方的政策文字（R-018 – R-020、R-050、R-051）是寫給 Google Play 的（「cancel in Google Play > Subscriptions」、「Manage or cancel in Google Play > Subscriptions.」），規格沒有 iOS 版的寫法。假設：iOS 顯示同樣的句子，只是把取消的地方換成 Apple 的（App Store／Apple 帳號的訂閱項目），不會出現 Google Play；各列會記下實際文字，iOS 上出現「Google Play」就算錯。請 PM 提供 iOS 字串。",
+  "Q-15": "規格只寫了 Google Play 的 SKU id（「monthly_subscription_2026_xmas_newyear」、「phd_500_credit_freeuser_summer_sale」、「phd_1000_credit_paiduser_summer_sale」）。假設：iOS 有對應的 App Store 商品、折扣相同；各列核對 Apple 購買視窗上的價格，並記下 App log 裡的商品 id。請 RD 提供 iOS 商品 id。"
+}

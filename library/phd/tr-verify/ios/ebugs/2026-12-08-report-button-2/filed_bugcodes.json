@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "creator": "WILLY_WU",
+    "creators_read_back": [
+      "WILLY_WU"
+    ],
+    "token_owner": "",
+    "method": "api",
+    "tr": "TR261207-0041",
+    "server": "",
+    "version": "20.16.6",
+    "build": "2612072005",
+    "filed_on": "2026-12-08"
+  },
+  "bugs": [
+    {
+      "bugcode": "PHI262612P0011",
+      "short": "PHD-i 20.16.6 - [UI] My AI Artwork: Move Report button of photo preview from top left to top right",
+      "status": "NewCreated",
+      "severity": 3,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "created": "2026-12-08T16:58:35",
+      "build": "2612072005",
+      "tr": "TR261207-0041",
+      "product": "PhotoDirector Mobile for iOS",
+      "template": "PhotoDirector iOS 20.16",
+      "assignee": null,
+      "handler": "SYSTEM",
+      "version": "20.16.6",
+      "bug_source": "QA",
+      "reproduce": "3/3",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap Mine\n3. Tap My Artwork\n4. Tap a photo result\n\nResult:\nThe Report button is at the top left of the photo preview, next to Back.\n摘要：圖片預覽頁的 Report 按鈕在左上角，緊貼返回鍵。\n{20.16.6_report_position.jpg}\n\nExpect Result:\nThe Report button is at the top right of the photo preview, as PM requested.\n摘要：依 PM 要求，Report 按鈕應移到圖片預覽頁右上角。\n\nNote:\nDevice: iPhone 16 / iOS 18.1\nSpec Link: PM request 2026-12-08 (Report button at the top right of the My AI Artwork photo preview); TR261207-0041 change log -\nhttps://ecl.cyberlink.com/IF3/tr/BPM/FormView/TR261207-0041\n<Claude Reviewed>",
+      "attachments": [
+        "20.16.6_report_position.jpg"
+      ],
+      "key": "2026-12-08_eBug_drafts_ReportButton2-01",
+      "iss": "ISS-RPTI-02",
+      "feature": "2026-12-08_eBug_drafts_ReportButton2",
+      "problem_type": "UI"
+    },
+    {
+      "bugcode": "PHI262612P0012",
+      "short": "PHD-i 20.16.6 - [AIAgent] My AI Artwork: Video results open Save & Share with no Report button",
+      "status": "NewCreated",
+      "severity": 2,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "created": "2026-12-08T16:58:40",
+      "build": "2612072005",
+      "tr": "TR261207-0041",
+      "product": "PhotoDirector Mobile for iOS",
+      "template": "PhotoDirector iOS 20.16",
+      "assignee": null,
+      "handler": "SYSTEM",
+      "version": "20.16.6",
+      "bug_source": "QA",
+      "reproduce": "4/4",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap Mine\n3. Tap My Artwork\n4. Tap AI Anime Video\n5. Tap a finished video result\n\nResult:\nSave & Share opens with only Back and Home in the top bar; there is no Report button.\n摘要：影片結果開在 Save & Share 頁，沒有 Report 按鈕。\n{20.16.6_video_no_report.jpg}\n\nExpect Result:\nVideo results show a Report button that opens Send Feedback, as photo results do.\n摘要：影片結果也應有 Report 按鈕，點擊開啟 Send Feedback，與圖片結果一致。\n\nNote:\nDevice: iPhone 16 / iOS 18.1\nSpec Link: TR261207-0041 change log (My Artwork: Add report button in all GAI results) -\nhttps://ecl.cyberlink.com/IF3/tr/BPM/FormView/TR261207-0041\n<Claude Reviewed>",
+      "attachments": [
+        "20.16.6_video_no_report.jpg"
+      ],
+      "key": "2026-12-08_eBug_drafts_ReportButton2-02",
+      "iss": "ISS-RPTI-03",
+      "feature": "2026-12-08_eBug_drafts_ReportButton2",
+      "problem_type": "Functional"
+    }
+  ],
+  "dispositions": {}
+}

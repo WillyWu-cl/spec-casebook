@@ -1,14 +1,14 @@
 {
   "product": "phd",
   "platform": "ios",
-  "written_at": "2026-12-22T06:31:23.624Z",
+  "written_at": "2026-12-23T08:51:03.939Z",
   "by": "Claude",
-  "fingerprint": "1ccc26fe82d14ea2",
+  "fingerprint": "bb164c4c8b318adb",
   "facts": {
     "product": "phd",
     "product_name": "PhotoDirector",
     "platform": "ios",
-    "today": "2026-12-22",
+    "today": "2026-12-23",
     "qa_owner": "Willy",
     "versions": [
       {
@@ -16,7 +16,7 @@
         "gm": "2027-01-27",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 36,
+        "days_to_gm": 35,
         "uncovered_items": [
           "AI Edit Agent (Edit by Chat) Phase 2: Support I2V",
           "AI Edit Agent: switch I2I model to GPT Image 2.5, IRIS to GPT-6 Luna, Xpromo PDRM (Margin improvement)",
@@ -50,16 +50,80 @@
         "tables": []
       },
       {
+        "version": "20.18.0",
+        "gm": "2027-03-03",
+        "stage": "later",
+        "ongoing": true,
+        "days_to_gm": 70,
+        "uncovered_items": [
+          "Swipe Collage (TBD)",
+          "AI Expand: Upgrade to Qwen & move into Crop Rotate",
+          "AI Headshot V3 (Flux 1 sunset)",
+          "Character Motion Swap: supports SCAIL-2 & support model list (CMS config)",
+          "AI Glow Up: Upgrade to Flux 2 Klein (Flux 1 sunset)",
+          "New Installer 3 Day Free Premium Access (TBD)",
+          "Creative Reel (Opus 5.5)",
+          "AI Transition (Seedance 2.5)",
+          "Image to Video: Move generate button into model list & add a Quick-return button",
+          "Launcher Design Refinement",
+          "Launcher: support different ratio in trending banner",
+          "Portrait: Move AI Glow Up into Beautify",
+          "CMS Config Opening Intro Video & Feature Banner",
+          "Photopicker optimization: remember user's last opend photo",
+          "Camera UI refinement for 1:1, 3:4, 9:16",
+          "My Artwork: Handle AI Removal result errors",
+          "My Artwork: add category list & select all behavior",
+          "My Artwork: Video result auto save",
+          "AI Removal: Add retry flow",
+          "Add reset / undo / redo buttons for Cutout"
+        ],
+        "tables": [
+          {
+            "feature": "phd/ai-edit-agent-feature-rooms",
+            "title": "AI Edit Agent Phase 3: Guide users to feature rooms",
+            "cases": 0,
+            "ran": 0,
+            "pass": 0,
+            "fail": 0,
+            "blocked": 0,
+            "not_run": 0,
+            "last_run": "",
+            "tested_on": "",
+            "running": false,
+            "drafts": 1,
+            "questions_open": 13,
+            "answers_to_apply": 0,
+            "notes_open": 0,
+            "bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "design_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui": "none",
+            "design": "none",
+            "at": "waiting",
+            "blocked_why": [],
+            "owners": []
+          }
+        ]
+      },
+      {
         "version": "20.19.0",
         "gm": "2027-04-14",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 113,
+        "days_to_gm": 112,
         "uncovered_items": [
           "Year End Recap: Creative Reel (Opus 5.5)",
           "AI Transition feature: locate in (Cinematic) Reel Creator room",
           "AI Hair Color: support custom (GPT Image 2.5 Flare)",
-          "Xmas & NY Sale",
           "Launcher Design Refinement",
           "Photo Makeup - Eye Colors",
           "New mechanism for one-time free trial",
@@ -129,7 +193,7 @@
             "tested_on": "",
             "running": false,
             "drafts": 2,
-            "questions_open": 11,
+            "questions_open": 17,
             "answers_to_apply": 0,
             "notes_open": 0,
             "bugs": {
@@ -262,6 +326,40 @@
             "owners": []
           },
           {
+            "feature": "phd/artwork-recent-task-status",
+            "title": "Artwork: processing tasks shown in Recent",
+            "cases": 0,
+            "ran": 0,
+            "pass": 0,
+            "fail": 0,
+            "blocked": 0,
+            "not_run": 0,
+            "last_run": "",
+            "tested_on": "",
+            "running": false,
+            "drafts": 1,
+            "questions_open": 6,
+            "answers_to_apply": 0,
+            "notes_open": 0,
+            "bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "design_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui": "none",
+            "design": "none",
+            "at": "waiting",
+            "blocked_why": [],
+            "owners": []
+          },
+          {
             "feature": "phd/swipe-collage-custom",
             "title": "Swipe Collage Custom",
             "cases": 0,
@@ -302,7 +400,19 @@
       "results_owner": "Willy",
       "tables": [],
       "suite": null,
-      "candidates": []
+      "candidates": [
+        {
+          "feature": "phd/xmas-ny-sale",
+          "title": "Xmas & NY Sale",
+          "version": "20.16.7",
+          "owners": [
+            "Willy"
+          ],
+          "cases": 59,
+          "fail": 9,
+          "blocked": 21
+        }
+      ]
     }
   },
   "comments_read": [],
@@ -380,16 +490,73 @@
         ]
       },
       {
-        "version": "20.19.0",
+        "version": "20.18.0",
         "status": {
-          "en": "GM is on 04-14. Four tables are written and none has been run, because no 20.19.0 iOS build has been tested yet: Scrollable Collage (151 cases), Batch Editing (125), AI Background (49, moved here from 20.18.0 with its roadmap item) and Image to Video Reuse (47). 62 PM questions are open between them, and the design check is due on Scrollable Collage, Batch Editing and AI Background. Batch Editing has two drafts waiting for review: the Curve and HSL panels keeping their values when folded and opened again, Next with no photo ticked, and the ruling that ✕ or Back on the AI Enhance page asks to discard changes once an edit was made. 24 roadmap items have no iOS table, among them the Batch Editing item that adds text, filter, background and stickers, the Xmas & NY Sale, AI Hair Color custom and the Cutout reset, undo and redo buttons.",
-          "zh": "GM 在 04-14。四張測試表已寫好但都還沒執行，因為還沒有在 20.19.0 的 iOS build 上測過：Scrollable Collage（151 個案例）、Batch Editing（125 個）、AI Background（49 個，隨路線圖項目從 20.18.0 移到這個版本）與 Image to Video Reuse（47 個）。合計 62 個問題等 PM 回覆，Scrollable Collage、Batch Editing、AI Background 的設計比對也還沒做。Batch Editing 有兩份草稿待審：Curve 與 HSL 面板收合後再打開要保留數值、沒勾選照片時點 Next，以及「在 AI Enhance 頁做過編輯後按 ✕ 或返回要詢問是否捨棄變更」的裁定。有 24 個路線圖項目沒有 iOS 的測試表，包括加入文字、濾鏡、背景、貼圖的 Batch Editing 項目、Xmas & NY Sale、AI Hair Color 自訂，以及 Cutout 的重設、復原、重做按鈕。"
+          "en": "GM is on 03-03. One table is a draft waiting for review: AI Edit Agent's guidance to the feature rooms, with 13 open PM questions and no approved case. 20 other roadmap items have no iOS table, among them Swipe Collage, AI Headshot V3 and the new AI Transition.",
+          "zh": "GM 在 03-03。目前有一張測試表草稿待審：AI Edit Agent 引導使用者到功能頁，有 13 個問題等 PM 回覆，還沒有核准的案例。另有 20 個路線圖項目沒有 iOS 測試表，包括 Swipe Collage、AI Headshot V3 與新的 AI Transition。"
         },
         "next": [
           {
             "do": {
-              "en": "Answer the open questions of Scrollable Collage (21), Image to Video Reuse (16), AI Background (14) and Batch Editing (11).",
-              "zh": "回覆這四張表的待解問題：Scrollable Collage（21 個）、Image to Video Reuse（16 個）、AI Background（14 個）、Batch Editing（11 個）。"
+              "en": "Review and save the draft table of AI Edit Agent's guidance to the feature rooms",
+              "zh": "審查並儲存「AI Edit Agent 引導使用者到功能頁」的草稿表"
+            },
+            "why": {
+              "en": "It has no approved case yet, so nothing can be run against the GM on 03-03.",
+              "zh": "目前沒有核准的案例，無法針對 03-03 的 GM 執行任何測試。"
+            },
+            "who": "QA",
+            "owner": "Willy",
+            "gm": true,
+            "when": "now",
+            "feature": "phd/ai-edit-agent-feature-rooms",
+            "link": "cases"
+          },
+          {
+            "do": {
+              "en": "Answer the 13 open questions on AI Edit Agent's guidance to the feature rooms",
+              "zh": "回覆「AI Edit Agent 引導使用者到功能頁」的 13 個待解問題"
+            },
+            "why": {
+              "en": "Until PM answers, its cases are judged against assumptions.",
+              "zh": "PM 回覆前，案例只能依假設判定。"
+            },
+            "who": "PM",
+            "owner": "Meg Chen",
+            "gm": true,
+            "when": "plan",
+            "by": "2027-02-10",
+            "feature": "phd/ai-edit-agent-feature-rooms",
+            "link": "cases"
+          },
+          {
+            "do": {
+              "en": "Hand the agent the specs of the 20 roadmap items of 20.18.0 with no iOS table",
+              "zh": "把 20.18.0 沒有 iOS 測試表的 20 個路線圖項目 spec 交給 agent 建表"
+            },
+            "why": {
+              "en": "These items ship in 20.18.0 with no iOS test cases.",
+              "zh": "這些項目會隨 20.18.0 上架，卻沒有 iOS 測試案例。"
+            },
+            "who": "QA",
+            "owner": "Willy",
+            "gm": true,
+            "when": "plan",
+            "by": "2027-02-10"
+          }
+        ]
+      },
+      {
+        "version": "20.19.0",
+        "status": {
+          "en": "GM is on 04-14. Four tables are written and none has been run, because no 20.19.0 iOS build has been tested yet: Scrollable Collage (151 cases), Batch Editing (125), AI Background (49) and Image to Video Reuse (47). 68 PM questions are open between them, and the design check is due on Scrollable Collage, Batch Editing and AI Background. Batch Editing also has two drafts waiting for review. 23 roadmap items have no iOS table.",
+          "zh": "GM 在 04-14。四張測試表已寫好但都還沒執行，因為還沒有在 20.19.0 的 iOS build 上測過：Scrollable Collage（151 個案例）、Batch Editing（125 個）、AI Background（49 個）與 Image to Video Reuse（47 個）。合計 68 個問題等 PM 回覆，Scrollable Collage、Batch Editing、AI Background 的設計比對也還沒做。Batch Editing 另有兩份草稿待審。有 23 個路線圖項目沒有 iOS 測試表。"
+        },
+        "next": [
+          {
+            "do": {
+              "en": "Answer the open questions of Scrollable Collage (21), Batch Editing (17), Image to Video Reuse (16) and AI Background (14)",
+              "zh": "回覆這四張表的待解問題：Scrollable Collage（21 個）、Batch Editing（17 個）、Image to Video Reuse（16 個）、AI Background（14 個）"
             },
             "why": {
               "en": "Until PM answers, those cases are judged against assumptions; answers after the first run mean running them again before the GM on 04-14.",
@@ -403,8 +570,8 @@
           },
           {
             "do": {
-              "en": "Hand the agent the specs of the 24 roadmap items of 20.19.0 with no iOS table, starting with Batch Editing's text, filter, background and stickers.",
-              "zh": "把 20.19.0 沒有 iOS 測試表的 24 個路線圖項目 spec 交給 agent 建表，先從 Batch Editing 的文字、濾鏡、背景、貼圖開始。"
+              "en": "Hand the agent the specs of the 23 roadmap items of 20.19.0 with no iOS table, starting with Batch Editing's text, filter, background and stickers",
+              "zh": "把 20.19.0 沒有 iOS 測試表的 23 個路線圖項目 spec 交給 agent 建表，先從 Batch Editing 的文字、濾鏡、背景、貼圖開始"
             },
             "why": {
               "en": "These items ship in 20.19.0 with no iOS test cases. The Batch Editing one extends a feature that already has a table, so its cases can join before the first run.",
@@ -452,14 +619,14 @@
       {
         "version": "none",
         "status": {
-          "en": "Two iOS features are still drafts and have no place on the iOS roadmap, so no GM depends on them yet: AI Creative Studio Inspiration (5 open PM questions) and Swipe Collage Custom (11). Neither has approved cases.",
-          "zh": "有兩個 iOS 功能還是草稿，在 iOS 路線圖上也沒有對應的版本，所以目前沒有任何 GM 受它們影響：AI Creative Studio Inspiration（5 個問題等 PM 回覆）與 Swipe Collage Custom（11 個）。兩者都還沒有核准的案例。"
+          "en": "Three iOS features are still drafts with no place on the iOS roadmap, so no GM depends on them: AI Creative Studio Inspiration, processing tasks shown in Artwork's Recent, and Swipe Collage Custom. The two push notification tests of 12-23 (AI Photo Enhance and the Image to Video Christmas push) passed in every language tested, and their QA Reports are filed.",
+          "zh": "有三個 iOS 功能還是草稿，在 iOS 路線圖上沒有對應版本，所以沒有任何 GM 受它們影響：AI Creative Studio Inspiration、Artwork 的 Recent 顯示處理中任務、Swipe Collage Custom。12-23 的兩個推播測試（AI Photo Enhance 與 Image to Video 聖誕推播）在測過的語言上全部通過，QA Report 已送出。"
         },
         "next": [
           {
             "do": {
-              "en": "Say which iOS version AI Creative Studio Inspiration and Swipe Collage Custom belong to.",
-              "zh": "指定 AI Creative Studio Inspiration 與 Swipe Collage Custom 各屬於哪個 iOS 版本。"
+              "en": "Say which iOS version AI Creative Studio Inspiration, Artwork's processing tasks in Recent and Swipe Collage Custom belong to",
+              "zh": "指定 AI Creative Studio Inspiration、Artwork 的 Recent 顯示處理中任務與 Swipe Collage Custom 各屬於哪個 iOS 版本"
             },
             "why": {
               "en": "Until they have a version, the Dashboard cannot show them against a GM date and nobody knows which build to run them on.",
@@ -472,35 +639,17 @@
           },
           {
             "do": {
-              "en": "Review and save the draft table of Swipe Collage Custom.",
-              "zh": "審查並儲存 Swipe Collage Custom 的草稿表。"
+              "en": "Review and save the draft tables of these three features",
+              "zh": "審查並儲存這三個功能的草稿表"
             },
             "why": {
-              "en": "The table has no approved cases yet, so nothing can be run until the draft is saved.",
-              "zh": "這張表還沒有任何核准的案例，草稿儲存之前無法執行。"
+              "en": "None of them has an approved case, so nothing can be run.",
+              "zh": "三者都沒有核准的案例，無法執行。"
             },
             "who": "QA",
             "owner": "Willy",
             "gm": false,
-            "when": "now",
-            "feature": "phd/swipe-collage-custom",
-            "link": "cases"
-          },
-          {
-            "do": {
-              "en": "Review and save the draft table of AI Creative Studio Inspiration.",
-              "zh": "審查並儲存 AI Creative Studio Inspiration 的草稿表。"
-            },
-            "why": {
-              "en": "It is also still a draft with no approved cases.",
-              "zh": "它同樣還是草稿，沒有核准的案例。"
-            },
-            "who": "QA",
-            "owner": "Willy",
-            "gm": false,
-            "when": "now",
-            "feature": "phd/ai-creative-studio-inspiration",
-            "link": "cases"
+            "when": "now"
           }
         ]
       }
@@ -508,9 +657,25 @@
   },
   "at": {
     "headline": {
-      "en": "PhotoDirector iOS has nothing on the AT side: no table has been converted and no AT suite result has been read. A conversion starts from a table's finished run, and no iOS table has been run yet, so nothing is ready to convert.",
-      "zh": "PhotoDirector iOS 的 AT 目前是空的：沒有測試表轉成 AT，也沒有讀過 AT 測試結果。轉換要以一張表完整執行過的結果為基礎，而 iOS 的表都還沒執行過，所以目前沒有可以轉換的表。"
+      "en": "No PhotoDirector iOS table has been converted to AT and no AT suite result has been read. One table is ready for conversion: Xmas & NY Sale, with its run complete.",
+      "zh": "PhotoDirector iOS 還沒有測試表轉成 AT，也沒有讀過 AT 測試結果。目前有一張表可以轉換：Xmas & NY Sale，已完整執行過。"
     },
-    "next": []
+    "next": [
+      {
+        "do": {
+          "en": "Choose which case priorities of Xmas & NY Sale to convert to AT, then have the agent convert them",
+          "zh": "決定 Xmas & NY Sale 要把哪些優先度的案例轉成 AT，再交給 agent 轉換"
+        },
+        "why": {
+          "en": "It would be the first iOS table with automated tests.",
+          "zh": "這會是第一張有自動化測試的 iOS 表。"
+        },
+        "who": "QA",
+        "owner": "Willy",
+        "when": "now",
+        "feature": "phd/xmas-ny-sale",
+        "link": "results"
+      }
+    ]
   }
 }

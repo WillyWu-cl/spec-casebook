@@ -1,0 +1,49 @@
+{
+ "_comment": "Worked example: PhotoDirector Android 20.15.0 AI Headshot, verified on a physical Galaxy A55 (1080x2340). Copy this file and re-measure every selector and y-band for a new feature or a different screen size - do not assume these carry over.",
+
+ "feature": "AI Headshot",
+ "package": "com.cyberlink.photodirector",
+ "feature_activity": "com.cyberlink.photodirector.pages.aiheadshot.AIHeadshotActivity",
+
+ "feature_marker": "ai_headshot_main_layout",
+ "result_markers": ["create_more_btn", "artwork_title_textview"],
+
+ "groups": [
+  {"name": "Female", "tab": {"desc": "Female"}, "tab_xy": [447, 733]},
+  {"name": "Male",   "tab": {"desc": "Male"},   "tab_xy": [632, 733]}
+ ],
+
+ "item_name_id": "template_name_text_view",
+ "item_tile_id": "ai_headshot_template_main",
+
+ "generate": {"text": "Generate"},
+ "generate_xy": [540, 2103],
+
+ "back_from_result": {"id": "back_btn"},
+ "back_from_result_xy": [105, 148],
+
+ "ledger_id": "txtCreditRemain",
+ "unit_cost": 8,
+
+ "grid": {
+  "sweet_y": 1450,
+  "tolerance": 220,
+  "label_to_tile": 423,
+  "min_y": 900,
+  "max_y": 2000,
+  "up_from": 1100,
+  "up_to": 1900,
+  "down_from": 1800,
+  "down_to": 1250,
+  "reset_swipes": 14
+ },
+
+ "busy_texts": ["processing"],
+ "fail_texts": ["fail", "error", "try again", "retry", "went wrong",
+                "not enough", "unable", "unsuccessful", "timeout", "timed out",
+                "could not be loaded"],
+
+ "nav_timeout": 35,
+ "generate_timeout": 180,
+ "max_scrolls": 24
+}

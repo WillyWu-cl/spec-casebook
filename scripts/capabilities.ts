@@ -3,7 +3,8 @@
 // Usage:
 //   node scripts/capabilities.ts               every capability: Ready, or what is missing on this computer
 //   node scripts/capabilities.ts <id>          one capability (ids below: table, pm-questions, run-ios, run-android, ebugs, qr, design,
-//                                              figma-data, knowledge, at, dashboard, hub, mui, whats-next, crash, cs, rules, roadmap, upkeep)
+//                                              figma-data, knowledge, at, dashboard, hub, mui, whats-next, crash, cs, rules, roadmap, upkeep,
+//                                              ai-content)
 //   node scripts/capabilities.ts --json        the same as JSON (for the skill)
 // What each capability needs from the person (files, decisions, sign-ins) is in .claude/skills/capabilities/SKILL.md;
 // this script only answers "is this computer ready".
@@ -83,6 +84,7 @@ const CAPS: { id: string; name: string; need: string[]; optional?: string[] }[] 
   { id: 'rules', name: 'Rules and product profiles: see them, add one, add a product (AGENTS.md, preferences/, profile.ts)', need: ['node'] },
   { id: 'roadmap', name: 'Roadmap and entry points from the team\'s sheets (roadmap.ts, entry-points.ts); skip a roadmap item (skip.ts)', need: ['node'] },
   { id: 'upkeep', name: 'Upkeep: disk use, checks before a push, skills kept in sync (runs-storage.ts, pr-check.ts, skill-lint.ts)', need: ['node', 'deps'] },
+  { id: 'ai-content', name: 'Every new AI template, style or sticker tried one by one (new_ai_content_testing)', need: ['python', 'adb'] },
 ];
 
 const args = process.argv.slice(2), json = args.includes('--json'), want = args.find(a => !a.startsWith('--'));

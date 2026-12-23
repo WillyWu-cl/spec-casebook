@@ -111,3 +111,27 @@ Photos opens the same room as the Edit room's AI Scene and generates on tapping 
 「Rate Us」 / 「Your photo looks perfect! Enjoying PhotoDirector?」 with 「Not Now」 and 「Totally!」: no star picker and
 no feedback box. 「Totally!」 opens the app's Google Play page. It appeared by itself on the Save & Share page after
 an Edit Room save (once the 2nd save of a session, the 1st having shown the Premium page).
+
+## KP-201 iOS ids of the IAP, credit and sale screens
+- kind: fact · platform: ios · use: run · tags: ids, iap, credits, interstitial, sale
+- source: xmas-ny-sale iOS run 2026-12-17-r1 R1-a – R1-c (inbox I-113, I-116, I-118) · verified: 20.16.7 (2612161920) (2026-12-17)
+
+Launcher IAP icon `btnIAP` (label 「pro n」 outside a sale); IAP page close 「btn closeIAP n」 (24,60 pt); Mine credit
+card `btnMyCredit`; Credit IAP back `btnBack` (26,98); offer card `priceContentView`. A sale campaign interstitial uses
+`campaignInterstitialCloseButton` / `campaignInterstitialBuyButton`; the generic premium interstitial uses
+`interstitialCloseButton`. The sale countdown bubble is a StaticText 「HH:MM:SS」 left of `btnIAP`.
+
+## KP-202 Leaving the iOS purchase pages
+- kind: quirk · platform: ios · use: run · tags: iap, credits, navigation, safari
+- source: xmas-ny-sale iOS run 2026-12-17-r1 R1-a (inbox I-113) · verified: 20.16.7 (2612161920) (2026-12-17)
+
+The Credit IAP page does not close on an edge swipe: use `btnBack`. The Terms / Privacy links open Safari: return
+with the status-bar 「◀ PhotoDirector」 link. 「Restore purchase」 asks for the Apple ID password (sandbox): stop there.
+
+## KP-203 iOS Develop Info: Show Interstitial and Share logs
+- kind: fact · platform: ios · use: run · tags: debug, develop-info, interstitial, logs
+- source: xmas-ny-sale iOS run 2026-12-17-r1 R1-b (inbox I-116, O-5) · verified: 20.16.7 (2612161920) (2026-12-17)
+
+Develop Info (reached as in the product profile › *Runs on iOS*) has 「Show Interstitial › Go」, which shows the
+generic 「Join Premium right now」 interstitial, not a sale campaign's (so it cannot stand in for one), and 「Share logs
+› Share」, an app-log share sheet: a possible iOS app-log pull, not yet tried.
