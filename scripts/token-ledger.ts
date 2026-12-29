@@ -19,13 +19,15 @@ const lib = join(ROOT, 'library'), dirs = (d: string) => existsSync(d) ? readdir
 const byFeature = new Map<string, string[]>();   // feature → run dirs with a ledger
 for (const p of dirs(lib)) for (const f of dirs(join(lib, p))) for (const pl of ['ios', 'android', 'pc', 'mac']) {
   const runs = join(lib, p, f, pl, 'runs');
-  for (const r of dirs(runs)) if (existsSync(join(runs, r, 'tokens.jsonl'))) (byFeature.get(`${p}/${f}`) ?? byFeature.set(`${p}/${f}`, []).get(`${p}/${f}`)!).push(join(runs, r));
+  const key = `${p}/${f}/${pl}`;
+  for (const r of dirs(runs)) if (existsSync(join(runs, r, 'tokens.jsonl'))) (byFeature.get(key) ?? byFeature.set(key, []).get(key)!).push(join(runs, r));
 }
 const files = projectTranscripts(ROOT), known = localKnown(files);
 let n = 0, bad = 0, total = 0, extra = 0;
-for (const [feature, runDirs] of byFeature) {
+for (const [key, runDirs] of byFeature) {
+  const [product, name, platform] = key.split('/'), feature = `${product}/${name}`;
   if (only && feature !== only) continue;
-  const names = new Set(runDirs.map(d => basename(d))), local = localRunMessages(files, names, feature);
+  const names = new Set(runDirs.map(d => basename(d))), local = localRunMessages(files, names, feature, platform);
   for (const d of runDirs) {
     n++;
     const file = join(d, 'tokens.jsonl'), mine = local.get(basename(d)) ?? [], ids = new Set(mine.map(m => m.id));

@@ -12,7 +12,8 @@ screenshot and page source of the screen on the phone and logs it with the case 
 tries; a screen that never holds still is saved `unsettled` and the check flags it (`state`), so capture it again
 once still. A capture taken while a chat was still scrolling put every app box on the wrong thing.
 The capture is refused when it is not in its frame's state (user, 2026-11-04): dark or light (from the frame's fill,
-else its image) and the keyboard up or down, as `design.ts … screens` lists for each screen; `--anyway "<why>"` keeps
+else its image), the keyboard up or down, as `design.ts … screens` lists for each screen, and the phone turned as a
+`landscape` or upright phone frame is drawn (2026-12-24; a dialog or close-up is taken either way); `--anyway "<why>"` keeps
 it with the reason (the app ignores dark mode: then it is a finding). The automatic watch skips a screen shown in the
 wrong state the same way. Never copy one frame's capture to another frame of different state.
 

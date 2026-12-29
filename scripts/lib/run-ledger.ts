@@ -10,7 +10,7 @@ import './hide-windows.ts'; // no console windows on Windows (lib/hide-windows.t
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
-import { ownWords, transcriptMessages, transcriptRuns, type Msg } from '../token-usage.ts';
+import { ownWords, runMentions, transcriptMessages, transcriptRunPaths, type Msg } from '../token-usage.ts';
 
 // Tracked files under a run folder that match the last commit. Their mtime is when git checked them out (a pull or a
 // clone), not when the run wrote them, so they are never stamped; the run machine stamps each one before it is committed
@@ -48,6 +48,13 @@ export function activityPoints(dir: string, also: string[] = [], stamp = true): 
 }
 
 export type RunTime = { wall: number; active: number; from: number; to: number; idle: [number, number][]; segments: [string, number][]; cases: { id: string; segment: string; ms: number }[] };
+// init and carry stamp rows before any case has run. They are results, but their
+// timestamps are not boundaries between work on two different segments.
+export const measuredCase = (r: Record<string, string>) => !r.Carried && !r.Actual?.startsWith('Not run by policy:');
+export function segmentRecords(rows: Record<string, string>[]) {
+  return rows.filter(measuredCase).map(r => ({ t: Date.parse(r['Recorded At']), seg: r.Segment || '-' }))
+    .filter(r => Number.isFinite(r.t)).sort((a, b) => a.t - b.t);
+}
 export const hm = (ms: number) => `${Math.floor(ms / 3_600_000)}h ${String(Math.round(ms / 60_000) % 60).padStart(2, '0')}m`;
 /** Test time against idle time (gaps over `idleMin` minutes with no activity), per segment and case, from the activity
  *  points and the results' Recorded At (`run-log.ts time`, and the report's time table). `stamp: false` reads the
@@ -60,13 +67,13 @@ export function runTime(dir: string, rows: Record<string, string>[], idleMin = 1
   const cap = idleMin * 60_000; let active = 0; const idle: [number, number][] = [];
   for (let i = 1; i < pts.length; i++) { const g = pts[i] - pts[i - 1]; if (g <= cap) active += g; else idle.push([pts[i - 1], pts[i]]); }
   const activeBetween = (a: number, b: number) => { let s = 0; for (let i = 1; i < pts.length; i++) { if (pts[i] <= a || pts[i - 1] >= b) continue; const lo = Math.max(pts[i - 1], a), hi = Math.min(pts[i], b); const g = pts[i] - pts[i - 1]; if (g <= cap) s += hi - lo; } return s; };
-  const done = rows.filter(r => Date.parse(r['Recorded At'])).sort((a, b) => Date.parse(a['Recorded At']) - Date.parse(b['Recorded At']));
+  const done = rows.filter(r => measuredCase(r) && Date.parse(r['Recorded At'])).sort((a, b) => Date.parse(a['Recorded At']) - Date.parse(b['Recorded At']));
   const seg: Record<string, number> = {}, cases: RunTime['cases'] = []; let prev = pts[0];
   for (const r of done) { const t = Date.parse(r['Recorded At']), a = activeBetween(prev, t), k = r.Segment || '-'; seg[k] = (seg[k] ?? 0) + a; cases.push({ id: r.ID, segment: k, ms: a }); prev = t; }
   return { wall: pts.at(-1)! - pts[0], active, from: pts[0], to: pts.at(-1)!, idle, segments: Object.entries(seg), cases };
 }
 
-/** Run folders named in a subagent's brief (its first user message), each with the features whose path names it ('' for
+/** Run folders named in a subagent's brief (its first user message), each with the table paths naming it ('' for
  *  a bare folder name). A segment subagent exists only for its run, so all of its messages belong to that run, also those
  *  before its first device command (reading the plan and skill) and after its last one (the phase wrap-up: eBug drafts,
  *  report), which the activity spans miss (2026-11-11: R2 lost 25 %). Two features can have run folders of the same name
@@ -87,22 +94,19 @@ function briefRuns(file: string): Map<string, Set<string>> {
     if (!line.includes('"user"')) continue;
     let o: any; try { o = JSON.parse(line); } catch { continue; }
     if (o.type !== 'user') continue;
-    for (const m of ownWords(o).matchAll(/(?:library\/([a-z0-9-]+\/[a-z0-9-]+)\/(?:ios|android|pc|mac)\/runs\/)?\b(20\d\d-\d\d-\d\d-[A-Za-z0-9][A-Za-z0-9_-]*)/g))
-      (runs.get(m[2]) ?? runs.set(m[2], new Set()).get(m[2])!).add(m[1] ?? '');
+    for (const [, path = '', run] of runMentions(ownWords(o)))
+      (runs.get(run) ?? runs.set(run, new Set()).get(run)!).add(path);
     break;
   }
   briefMemo.set(file, { size, runs });
   return runs;
 }
-/** Whether a brief makes this subagent the run's own: it names the folder under `feature`'s path, or only bare and
- *  under no other feature's path (or no feature is given). */
-function briefOwns(file: string, run: string, feature?: string): boolean { return owns(briefRuns(file).get(run), feature); }
-/** Whether the features a run folder was named under (`''` = bare) make it this feature's: named under its path, or
- *  only bare (or no feature is given). */
-function owns(fs: Set<string> | undefined, feature?: string): boolean {
-  if (!fs) return false;
-  if (!feature) return true;
-  return fs.has(feature) || (fs.has('') && fs.size === 1);
+const featureOf = (path: string) => path.slice(0, path.lastIndexOf('/'));
+/** A bare mention counts only when there is no explicit path for this run name. */
+function owns(paths: Set<string> | undefined, feature?: string, platform?: string): boolean {
+  if (!paths) return false;
+  if (paths.size === 1 && paths.has('')) return true;
+  return [...paths].some(p => p && (!feature || featureOf(p) === feature) && (!platform || p.endsWith('/' + platform)));
 }
 
 // A path that names no feature of the library (a made-up one in a test or an example) is not a second feature.
@@ -111,10 +115,11 @@ const isFeature = (f: string) => !f || existsSync(join(LIBRARY, f));
 /** Messages of this machine's transcripts by run folder: a session (main transcript plus its subagents) counts for every
  *  run folder its main conversation names in its own words (token-usage.ts ownWords), under `feature`'s path when given or only bare (owns): a session that names
  *  the folder only under another feature's path is that feature's run (2026-12-04, two runs both 2026-12-04-r1-full
- *  at once: each page counted the other's session); a session naming it under several features' paths counts only
- *  through its subagents. Messages of a subagent whose brief names the run (under `feature`'s path when
- *  given, briefOwns) carry `whole: true`: they count for it whatever the activity spans say. */
-export function localRunMessages(files: string[], runs: Set<string>, feature?: string): Map<string, (Msg & { whole?: boolean })[]> {
+ *  at once: each page counted the other's session). A session naming the same folder under several features, or
+ *  several platforms when one was requested, counts only through workers briefed for that table. Their messages
+ *  carry `whole: true`: they count whatever the activity spans say. */
+export function localRunMessages(files: string[], runs: Set<string>, feature?: string, platform?: string): Map<string, (Msg & { whole?: boolean })[]> {
+  const forFeature = (path: string) => path && (!feature || featureOf(path) === feature);
   const groups = new Map<string, string[]>();
   for (const f of files) { const k = f.includes('/subagents/') ? dirname(dirname(f)) : f.replace(/\.jsonl$/, ''); (groups.get(k) ?? groups.set(k, []).get(k)!).push(f); }
   const out = new Map<string, (Msg & { whole?: boolean })[]>();
@@ -123,17 +128,31 @@ export function localRunMessages(files: string[], runs: Set<string>, feature?: s
     // an eBug session's helper) made its whole session count toward that run. Subagents count through their brief.
     const by = new Map<string, Set<string>>(), name = (r: string, x: string) => (by.get(r) ?? by.set(r, new Set()).get(r)!).add(x);
     for (const f of fs) {
-      if (!f.includes('/subagents/')) { for (const [r, feats] of transcriptRuns(f)) if (runs.has(r)) for (const x of feats) if (isFeature(x)) name(r, x); }
-      // a subagent briefed for the run makes its session the run's orchestrator
-      else for (const r of runs) if (briefOwns(f, r, feature)) name(r, feature ?? '');
+      const worker = f.includes('/subagents/'), refs = worker ? briefRuns(f) : transcriptRunPaths(f);
+      for (const [r, paths] of refs) {
+        if (!runs.has(r) || (worker && !owns(paths, feature))) continue;
+        for (const path of paths) {
+          const id = featureOf(path);
+          if (id === feature || isFeature(id)) name(r, path);
+        }
+      }
     }
     if (!by.size) continue;
     const msgs = transcriptMessages(fs);
-    for (const [r, feats] of by) {
-      const whole = new Set(fs.filter(f => f.includes('/subagents/') && briefOwns(f, r, feature)).flatMap(f => transcriptMessages([f]).map(m => m.id)));
-      // A session that names the folder under two or more features' paths (one that looked into both runs) cannot be
-      // told apart: only its subagents whose brief names this run count.
-      const all = owns(feats, feature) && [...feats].filter(Boolean).length <= 1;
+    for (const [r, paths] of by) {
+      const explicit = [...paths].filter(Boolean);
+      const tables = explicit.filter(forFeature), matches = owns(paths, feature, platform);
+      // A bare brief inherits its parent's platform when known. Multiple named platforms require
+      // a worker brief that identifies just one of them.
+      if (platform && tables.length && !matches) continue;
+      const all = matches && new Set(platform ? explicit : explicit.map(featureOf)).size <= 1;
+      const workers = fs.filter(f => {
+        if (!f.includes('/subagents/')) return false;
+        const brief = briefRuns(f).get(r);
+        if (!brief || !owns(brief, feature, platform)) return false;
+        return !platform || tables.length <= 1 || [...brief].filter(forFeature).length === 1;
+      });
+      const whole = new Set(transcriptMessages(workers).map(m => m.id));
       const pick = all ? msgs : msgs.filter(m => whole.has(m.id));
       if (pick.length) (out.get(r) ?? out.set(r, []).get(r)!).push(...pick.map(m => whole.has(m.id) ? { ...m, whole: true } : m));
     }
@@ -149,7 +168,7 @@ export function localKnown(files: string[]): Set<string> {
   return new Set(transcriptMessages(files.filter(f => have.has(f.includes('/subagents/') ? dirname(dirname(f)) : f.replace(/\.jsonl$/, '')))).map(m => m.id));
 }
 
-const ledgerCache = new Map<string, { size: number; byId: Map<string, Msg> }>();
+const ledgerCache = new Map<string, { size: number; mtime: number; byId: Map<string, Msg> }>();
 /** The run folder's tokens.jsonl merged with `local` (messages this machine sees for it); new or changed messages are
  *  appended. Returns every message of the ledger, last line per id.
  *  `prune` keeps the ledger to the current rule (2026-12-14): the ledger only ever grew, so a message an earlier rule
@@ -157,22 +176,24 @@ const ledgerCache = new Map<string, { size: number; byId: Map<string, Msg> }>();
  *  tokens of other sessions. A line whose id is in `known` (localKnown) and not among `mine` (every message
  *  localRunMessages gives this run, before the span filter) is removed and the file rewritten. */
 export function syncTokens(file: string, local: Msg[], prune?: { known: Set<string>; mine: Msg[] }): Msg[] {
-  const size = existsSync(file) ? statSync(file).size : 0;
+  const st = statSync(file, { throwIfNoEntry: false }), size = st?.size ?? 0, mtime = st?.mtimeMs ?? 0;
   let c = ledgerCache.get(file);
-  if (!c || c.size !== size) {
+  if (!c || c.size !== size || c.mtime !== mtime) {
     const byId = new Map<string, Msg>();
     if (size) for (const l of readFileSync(file, 'utf8').split('\n')) {
       if (!l) continue;
       try { const o = JSON.parse(l); byId.set(o.id, { id: o.id, ts: o.ts, t: Date.parse(o.ts), model: o.model, input: o.input, cacheWrite: o.cacheWrite, cacheRead: o.cacheRead, output: o.output }); } catch {}
     }
-    c = { size, byId }; ledgerCache.set(file, c);
+    c = { size, mtime, byId }; ledgerCache.set(file, c);
   }
   if (prune) {
     const mine = new Set(prune.mine.map(m => m.id)), gone = [...c.byId.keys()].filter(id => prune.known.has(id) && !mine.has(id));
     if (gone.length) {
       for (const id of gone) c.byId.delete(id);
-      const kept = readFileSync(file, 'utf8').split('\n').filter(l => { if (!l) return false; try { return c!.byId.has(JSON.parse(l).id); } catch { return true; } });
-      writeFileSync(file, kept.length ? kept.join('\n') + '\n' : ''); c.size = statSync(file).size;
+      const drop = new Set(gone);
+      const kept = readFileSync(file, 'utf8').split('\n').filter(l => { if (!l) return false; try { return !drop.has(JSON.parse(l).id); } catch { return true; } });
+      writeFileSync(file, kept.length ? [...new Set(kept)].join('\n') + '\n' : '');
+      const updated = statSync(file); c.size = updated.size; c.mtime = updated.mtimeMs;
     }
   }
   // A transcript can hold one message ID twice (a streamed partial with zero counts, then the final one): keep the
@@ -183,10 +204,13 @@ export function syncTokens(file: string, local: Msg[], prune?: { known: Set<stri
   const add: string[] = [];
   for (const m of best.values()) {
     const o = c.byId.get(m.id);
-    if (o && o.input === m.input && o.cacheWrite === m.cacheWrite && o.cacheRead === m.cacheRead && o.output === m.output) continue;
+    if (o && o.model === m.model && o.ts === m.ts && o.input === m.input && o.cacheWrite === m.cacheWrite && o.cacheRead === m.cacheRead && o.output === m.output) continue;
     c.byId.set(m.id, m);
     add.push(JSON.stringify({ id: m.id, ts: m.ts, model: m.model, input: m.input, cacheWrite: m.cacheWrite, cacheRead: m.cacheRead, output: m.output }));
   }
-  if (add.length) { appendFileSync(file, add.join('\n') + '\n'); c.size = statSync(file).size; }
+  if (add.length) {
+    appendFileSync(file, add.join('\n') + '\n');
+    const updated = statSync(file); c.size = updated.size; c.mtime = updated.mtimeMs;
+  }
   return [...c.byId.values()];
 }

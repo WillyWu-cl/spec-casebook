@@ -67,7 +67,7 @@ label burned in. When a row needs a non-AI clip, pick a named fixture (`fixtures
 
 ## KP-134 device-android label matches that hit the wrong control
 - kind: quirk · platform: android · use: run · tags: tools, appium, editor, labels
-- source: AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-021); Recent Task Model Info Android run 2026-11-26-r1-full (inbox I-029); Christmas & New Year Sales Android run 2026-11-26 R4-b O-7 (inbox I-033); AIGC Watermark Android run 2026-12-01-r5-full O-4, O-21, O-26, O-27; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-069, TC-079; AIGC Watermark Android run 2026-12-18-r6-full R6-g TC-073, R6-k (inbox I-351, I-359); AIGC Watermark Android run 2026-12-21-r8-full O-6, O-7 (type after clear changed a project; lbl Remove Passersby, lbl Pro); AIGC Watermark Android run 2026-12-22-r9-full O-12, O-23, O-36, O-51, TC-258, TC-172; AI Music Generator Android run 2026-12-22-r1-full R1-b (run-state.md) · verified: 17.1.0 build 2612211 (2026-12-22)
+- source: AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-021); Recent Task Model Info Android run 2026-11-26-r1-full (inbox I-029); Christmas & New Year Sales Android run 2026-11-26 R4-b O-7 (inbox I-033); AIGC Watermark Android run 2026-12-01-r5-full O-4, O-21, O-26, O-27; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-069, TC-079; AIGC Watermark Android run 2026-12-18-r6-full R6-g TC-073, R6-k (inbox I-351, I-359); AIGC Watermark Android run 2026-12-21-r8-full O-6, O-7 (type after clear changed a project; lbl Remove Passersby, lbl Pro); AIGC Watermark Android run 2026-12-22-r9-full O-12, O-23, O-36, O-51, TC-258, TC-172; AI Music Generator Android run 2026-12-22-r1-full R1-b (run-state.md) / AI Music Generator Android A53 2026-12-24-r2-full TC-040; Reel Creator AI Transition Android run 2026-12-10-r3-full R9-e TC-069, TC-070 (the completion notice's View) · verified: 17.1.0 build 2612211 (2026-12-24)
 
 In the editor `lbl Audio` can hit `[AID]TimeLine_Audio` instead of the Global toolbar's Audio (tap by bounds, ~310,2400
 on the Sony); `lbl Male` matches Female; `lbl Replace` on 「Generate Another Voice?」 hits the tick label (tap
@@ -83,6 +83,8 @@ prompt hint first; `id iv_home` on a My Artwork result page reported a click and
 Also on 2612161: `lbl Male` hit Female on AI Art too (tap the tab by position); `scrollto` with a clip selected drags the clip out
 of the preview frame (drag along the clip toolbar instead; Undo restores it).
 On 2612211 `lbl Male` hits Female in AI Music Generator's Vocal Gender menu too: tap the row by position.
+On a completion notice `lbl View` matches its title 「…Tap here to view your results.」 and does nothing: tap
+`id tv_view` (View) or `id tv_close` (Close), as reel-creator-opus KF-021 says.
 
 ## KP-136 Add Media and the New Project picker share one sort setting
 - kind: quirk · platform: android · use: run · tags: add-media, sort, fixtures
@@ -113,7 +115,7 @@ an app defect: run sign-in, purchase, generation and Google Drive rows on the or
 
 ## KP-164 Add Media has a Getty 「Premium」 tab on 2611301
 - kind: fact · platform: android · use: analysis, run · tags: add-media, stock, getty, iap
-- source: Video Enhance Android run 2026-12-01-r5-full O-2, TC-255 (scope: seen in Video Enhance's Add Media, the app's shared picker); Reel Creator Opus Android run 2026-12-04-r1-full R1-b TC-024 (Reel Creator's Add Media Video and Photo tabs, inbox I-059); Reel Creator AI Transition Android run 2026-12-04-r1-full O-4 (R1-b, TC-051, zh-Hant tabs); Reel Creator Opus Android run 2026-12-09-r2-full R2-b TC-024 (inbox I-117); Reel Creator AI Transition Android run 2026-12-16-r7-full TC-025, TC-027 (Photo tab: gettyimages | iStock and Pexels); Reel Creator Opus Android run 2026-12-15-r4-full · verified: 17.0.0 build 2612041 (2026-12-09); 17.0.0 build 2612101 (2026-12-16)
+- source: Video Enhance Android run 2026-12-01-r5-full O-2, TC-255 (scope: seen in Video Enhance's Add Media, the app's shared picker); Reel Creator Opus Android run 2026-12-04-r1-full R1-b TC-024 (Reel Creator's Add Media Video and Photo tabs, inbox I-059); Reel Creator AI Transition Android run 2026-12-04-r1-full O-4 (R1-b, TC-051, zh-Hant tabs); Reel Creator Opus Android run 2026-12-09-r2-full R2-b TC-024 (inbox I-117); Reel Creator AI Transition Android run 2026-12-16-r7-full TC-025, TC-027 (Photo tab: gettyimages | iStock and Pexels); Reel Creator Opus Android run 2026-12-15-r4-full; corrected by Reel Creator AI Transition Android run 2026-12-10-r3-full R9-b, TC-025 · verified: 17.0.0 build 2612041 (2026-12-09); 17.0.0 build 2612101 (2026-12-16)
 
 Add Media's provider tabs gained a separate 「Premium」 tab (`pickerGettyPro`) after gettyimages | iStock; 2611251 had
 none. The tabs follow the app language: in zh-Hant a 「Pro」 badge over gettyimages, then iStock and 「Pexels」 (2612041). Its clips open the 「Get Getty Images Premium Stock Media」 offer (Yearly NT$1,350.00, Monthly NT$160.00; store
@@ -121,6 +123,8 @@ prices, never asserted).
 On 2612041 in English (R2, 2026-12-09) the Video tab's source row read 「gettyimages | iStock」 (Pro badge) and 「GIPHY」
 (`pickerGIPHY`), the Photo tab 「gettyimages | iStock」 (Pro) and 「Pexels」 (`pickerPexels`); the All tab only the album
 dropdown. Android has no Recents or My Cloud (KP-195).
+On 2612081 (A53, English, Reel Creator photo templates) there is no separate 「Premium」 tab: the row reads 「All ▾」,
+gettyimages | iStock with a 「Pro」 badge, Pexels, pixabay, Google Drive, Google Photos (it scrolls sideways).
 
 ## KP-187 Swipes on the Samsung SM-A5560 must be long
 - kind: quirk · platform: android · use: run · tags: device, samsung, swipe, gestures
@@ -132,13 +136,15 @@ moved.
 
 ## KP-188 Counting toasts in the Samsung's logcat
 - kind: howto · platform: android · use: run · tags: device, samsung, logs, toast
-- source: Reel Creator Opus Android run 2026-12-04-r1-full R1-b, TC-030 (inbox I-059); Reel Creator Opus Android run 2026-12-09-r2-full R2-b TC-031 (inbox I-119); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-045; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-041; Reel Creator Opus Android run 2026-12-15-r4-full · verified: 17.0.0 build 2612101 (2026-12-15)
+- source: Reel Creator Opus Android run 2026-12-04-r1-full R1-b, TC-030 (inbox I-059); Reel Creator Opus Android run 2026-12-09-r2-full R2-b TC-031 (inbox I-119); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-045; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-041; Reel Creator Opus Android run 2026-12-15-r4-full; Reel Creator AI Transition Android run 2026-12-10-r3-full R9-b (Appium's toast lines, A53) · verified: 17.0.0 build 2612101 (2026-12-15)
 
 On the SM-A5560 the system logs every toast as `I Toast   : show: caller = …` followed by a `show: contextDispId …`
 line, without the toast's text: count the `show: caller` lines in a case's log slice to prove a toast did or did not
 show, and read its words on screen.
 Toasts fade in: a screenshot within ~0.2 s of the tap shows none yet, and one stays about 3 s; judge 「one toast at a
 time」 from a screen recording.
+Appium's UiAutomator2 server logs each toast's words as `I appium : Clearing toast message: [<text>, PowerDirector]` at
+the next command (A53, 2612081): grep it to read a toast a screenshot missed.
 
 ## KP-192 `uiautomator dump` fails while a video plays and leaves the old file
 - kind: quirk · platform: android · use: run · tags: automation, adb, uiautomator, playback
@@ -329,7 +335,7 @@ com.ethanhsu7J4.TrustAnchor, never launched), so the trust stays when the driver
 
 ## KP-230 System permission dialogs: tap by position, read in the phone's language
 - kind: quirk · platform: android · use: run · tags: permission, automation, device-android, locale
-- source: Reel Creator Opus Android run 2026-12-10-r3-full R3-b TC-040 (SM-A5560; inbox I-154); Reel Creator AI Transition Android run 2026-12-14-r3-full O-5, TC-025 (`lbl 允許` did nothing, a tap by position allowed); Reel Creator Opus Android run 2026-12-15-r4-full R4-b TC-040 (Sony; inbox I-281) · verified: 17.0.0 build 2612101 (2026-12-14)
+- source: Reel Creator Opus Android run 2026-12-10-r3-full R3-b TC-040 (SM-A5560; inbox I-154); Reel Creator AI Transition Android run 2026-12-14-r3-full O-5, TC-025 (`lbl 允許` did nothing, a tap by position allowed); Reel Creator Opus Android run 2026-12-15-r4-full R4-b TC-040 (Sony; inbox I-281); Reel Creator AI Transition Android run 2026-12-10-r3-full R9-b (SM-A5360, English prompt) · verified: 17.0.0 build 2612101 (2026-12-14)
 
 `device-android.ts` resolves a short `id` to the app's package, so the permission dialog's buttons
 (com.android.permissioncontroller `permission_allow_button` / `permission_allow_all_button`) are not found by id, and
@@ -338,6 +344,7 @@ come in the phone's system language (zh-Hant on the QA phones) even after `launc
 On the Sony XQ-BT52 (Android 12) after `pm clear` Add Media shows the app's 「File access permission is required」 › Next,
 then one system prompt 「Allow PowerDirector to access photos and media on your device?」 (ALLOW / DON'T ALLOW; ALLOW at
 ~540,1358); Android 12 grants READ / WRITE_EXTERNAL_STORAGE, not READ_MEDIA_* (KP-193).
+In English `lbl Allow` hits the message 「Allow PowerDirector to access…」 the same way (SM-A5360: Allow at 540,1955).
 
 ## KP-235 `launch --lang` sets a per-app language on the A55
 - kind: quirk · platform: android · use: run · tags: mui, locale, device-android, automation
@@ -424,9 +431,9 @@ build is installed back over it.
 
 ## KP-314 `device-android.ts type` drops the end of a long text
 - kind: quirk · platform: android · use: run · tags: tools, appium, typing, keyboard
-- source: AI Music Generator Android run 2026-12-22-r1-full O-30, TC-170 (A53) · verified: 17.1.0 build 2612211 (2026-12-22)
+- source: AI Music Generator Android run 2026-12-22-r1-full O-30, TC-170 (A53) / AI Music Generator Android A53 2026-12-24-r2-full TC-170 · verified: 17.1.0 build 2612211 (2026-12-24)
 
-Of 374 characters only 323–331 arrived. Type in parts of about 100, or use `setval`, and check the count on screen. One call failed with
+Of 374 characters only 323–331 arrived in R1 and 307 or 313 in R2. Type in parts of about 100, or use `setval`, and check the count on screen. One call failed with
 HTTP 500 at the keyboard switch and left Appium's UnicodeIME selected and the Samsung keyboard disabled: restore it with
 `ime enable` and `ime set com.samsung.android.honeyboard/.service.HoneyBoardService`.
 
@@ -443,3 +450,56 @@ after 2 s of a 45 s generation. Wait until `generationLoading` is gone instead.
 
 A page read on Add Media's Recents album hangs: open the AT album instead, and tap a photo by its coordinates (a press by
 its id does nothing). A page read cuts a text field's value at 500 characters: compare the field's counter, not the text.
+
+## KP-317 Appium recording can fail after Samsung Screen recorder on the A53 and A55
+- kind: quirk · platform: android · use: run · tags: recording, appium, samsung, tools
+- source: AI Music Generator Android A53 2026-12-24-r2-full O-5, O-24, TC-056, TC-177, TC-203 / AI Music Generator Android A55 2026-12-24-r3-full O-7, O-23, TC-056 · verified: 17.1.0 build 2612232 (2026-12-24)
+
+After Samsung recording with media audio, Appium recording start returned HTTP 500 with 「killall: screenrecord: No such process」.
+Restarting UiAutomator2 did not help. Normal actions and Samsung Screen recorder still worked. Its toolbar can cover the history and
+home icons, and a press there can stop the recording. Seen on the A55 too.
+
+## KP-318 Positions and share targets that differ on the Samsung A55
+- kind: quirk · platform: android · use: run · tags: device, a55, replay, keyboard, share
+- source: AI Music Generator Android A55 2026-12-24-r3-full O-1, O-7, O-22, O-23, O-26 · verified: 17.1.0 build 2612232 (2026-12-24)
+
+SM-A5560 (1080 x 2340, font scale 1.15): keyboard Enter at 985,2115 and Delete at 993,1964, first photo of Add Media at y 780, so flows and
+recipes recorded on the A53 stop there. A plain launch can drop the app's English: launch with `--lang en`. The share sheet has no target that
+saves an audio file; File Manager + (com.alphainventor.filemanager), installed on 2026-12-24, does.
+
+## KP-319 Play Protect blocks the Appium UiAutomator2 server install
+- kind: quirk · platform: android · use: run · tags: appium, tools, install, play-protect, device
+- source: Reel Creator Opus Android run 2026-12-10-r4-full setup and R6-a (runs/_wda-debug-20261210-a53, _wda-debug-20261210-pixel10; scope: seen on PowerDirector runs, a property of the phones and the driver) · verified: 17.0.0 build 2612081 (2026-12-10)
+
+Since 2026-12-10 Google Play Protect rejects `adb install` of io.appium.uiautomator2.server v4.27.0 (「Unsafe app blocked」,
+built for an older Android) on the Samsung A53 R5CT32Q3WQN and the Pixel 10, so `device-android.ts restart` fails. Fix
+(A53): `adb -s <serial> install -r --no-incremental <appium>/node_modules/appium-uiautomator2-server/apks/appium-uiautomator2-server-v4.27.0.apk`
+while the user taps More details › Install anyway; if a newer `.server.test` (from the 7.0.9 driver) is left on the phone,
+install that folder's `appium-uiautomator2-server-debug-androidTest.apk` too. The Pixel 10 stayed blocked.
+
+## KP-320 A looping video slows Appium's finders
+- kind: quirk · platform: android · use: run · tags: appium, tools, reel-creator, preview, timing
+- source: Reel Creator Opus Android run 2026-12-10-r4-full R6-a; Reel Creator AI Transition Android run 2026-12-10-r3-full R9-a TC-010 · verified: 17.0.0 build 2612081 (2026-12-10)
+
+On a looping video (Reel Creator's template preview, the Pro paywall) `id` / `lbl` finders hung until
+`waitForIdleTimeout` was set to 100 ms (2026-12-10; `device-android.ts` now sets 0 per session, KP-250), and a page-source tap can still take ~12 s to land.
+For timing rows (a first-time hint, the first second) send taps with `adb shell input tap` / motionevent in one adb call.
+UiAutomator2 4.27.0 writes no drawing-order; `device-android.ts` then hides nothing as covered. Related: KP-192,
+reel-creator-opus KF-011.
+
+## KP-321 Reading whether the app's sound is muted
+- kind: howto · platform: android · use: run · tags: audio, mute, logs, preview
+- source: Reel Creator AI Transition Android run 2026-12-10-r3-full R9-a TC-018; Reel Creator Opus Android run 2026-12-10-r4-full R6-a TC-017; also used by Reel Creator AI Transition Android run 2026-12-11-r2-full O-3 · verified: 17.0.0 build 2612081 (2026-12-10)
+
+`adb shell dumpsys media.audio_flinger`: PowerDirector's active track line (client = the app's pid) reads L/R vol 0.0
+(-inf dB) when muted and 1.0 (0 dB) when not. On Android 12 `dumpsys audio` shows no mutedState. Judge mute rows by the
+sound and the icon together.
+Same reading on the Sony (Android 12): KP-275.
+
+## KP-323 Reading notification and network state on the Samsung A53
+- kind: quirk · platform: android · use: run · tags: device, samsung, notification, offline, network
+- source: Reel Creator AI Transition Android run 2026-12-10-r3-full R9-e TC-065, TC-071 (A53 R5CT32Q3WQN, Android 12) · verified: 17.0.0 build 2612081 (2026-12-11)
+
+On the A53 R5CT32Q3WQN `dumpsys notification` reads `allowNoti=false` for PowerDirector while Settings › Notifications
+shows 「Show notifications」 On and notifications are posted: read the Settings switch, not allowNoti. The phone has no
+SIM (「No SIM | Emergency calls only」), so an offline row needs only Wi-Fi off.

@@ -67,7 +67,7 @@ h2 { font-size: var(--fs-lg); font-weight: 650; margin-bottom: 10px }
 .noimg { position: absolute; left: 12px; bottom: 10px; color: #cfd8d9; font-size: var(--fs-sm); background: #0009; padding: 4px 8px; border-radius: var(--r-md) }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px; max-height: 76vh; overflow: auto }
 .panel .empty { color: var(--muted) }
-.pill { display: inline-block; white-space: nowrap; border-radius: var(--r-pill); padding: 1px 9px; font-size: var(--fs-xs); font-weight: 600; color: #fff }
+.pill { display: inline-block; white-space: nowrap; border-radius: var(--r-pill); padding: 1px 9px; font-size: var(--fs-xs); font-weight: 600; color: var(--on-accent,#fff) }
 .row { border-top: 1px solid var(--line); padding: 8px 0; font-size: var(--fs-md) }
 .row .id { font-family: var(--mono); font-size: var(--fs-sm); font-weight: 600 }
 .res { font-size: var(--fs-xs); font-weight: 600; margin-left: 6px }
@@ -93,7 +93,7 @@ tbody tr.go { cursor: pointer } tbody tr.go:hover { background: var(--chip-bg) }
 .lead { margin: 6px 0 0; max-width: 80ch }
 .lang { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--panel) }
 .lang button { font: 600 var(--fs-sm) var(--body); border: 0; background: transparent; color: var(--muted); padding: 6px 12px; cursor: pointer }
-.lang button[aria-pressed="true"] { background: var(--accent); color: #fff }
+.lang button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent,#fff) }
 .stat ul.d { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 2px }
 .muted { color: var(--muted) }
 .legend .hint { color: var(--muted); font-size: var(--fs-sm) }
@@ -131,16 +131,16 @@ tbody tr.go { cursor: pointer } tbody tr.go:hover { background: var(--chip-bg) }
     <p class="lead" id="lead"></p>
     <div class="sub" id="sub"></div>
   </div>
-  <div class="lang" role="group" aria-label="Language"><button data-lang="en">English</button><button data-lang="zh">繁體中文</button></div>
+  <div class="lang" role="group" aria-label="Language" data-al="aLang"><button data-lang="en">English</button><button data-lang="zh">繁體中文</button></div>
 </header>
 <p class="verdict" id="verdict"></p>
 <section class="strip" id="strip"></section>
 <div class="legend" id="legend"></div>
 <div class="main">
-  <div class="side"><form class="casef" id="casef"><input id="caseq" autocomplete="off" spellcheck="false"></form><div class="srcf" id="srcf"></div><nav class="boards" id="boards" aria-label="Boards"></nav></div>
+  <div class="side"><form class="casef" id="casef"><input id="caseq" autocomplete="off" spellcheck="false"></form><div class="srcf" id="srcf"></div><nav class="boards" id="boards" aria-label="Boards" data-al="boards"></nav></div>
   <div class="stage" id="stage">
     <svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg>
-    <div class="tools"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit" data-t="fit"></button></div>
+    <div class="tools"><button id="zin" aria-label="Zoom in" data-al="aZoomIn">+</button><button id="zout" aria-label="Zoom out" data-al="aZoomOut">−</button><button id="fit" data-t="fit"></button></div>
     <div class="noimg" id="noimg" hidden></div>
     <div class="tip" id="tip" hidden></div>
     <div class="casebar" id="casebar" hidden></div>
@@ -152,9 +152,9 @@ tbody tr.go { cursor: pointer } tbody tr.go:hover { background: var(--chip-bg) }
   <p class="sub intro" data-t="gapsIntro" data-html></p>
   <div class="reasons" id="reasons"></div>
   <div class="filters">
-    <select id="gstat" aria-label="Status"></select>
-    <select id="gboard" aria-label="Board"></select>
-    <input id="gq" aria-label="Filter">
+    <select id="gstat" aria-label="Status" data-al="thStatus"></select>
+    <select id="gboard" aria-label="Board" data-al="thBoard"></select>
+    <input id="gq" aria-label="Filter" data-al="filter">
   </div>
   <div class="cb-scroll" tabindex="0" role="region" aria-labelledby="gaps-h"><table><thead><tr><th data-t="thWhat"></th><th data-t="thBoard"></th><th data-t="thName"></th><th data-t="thStatus"></th><th data-t="thWhy"></th><th data-t="thRows"></th></tr></thead><tbody id="gtb"></tbody></table></div>
 </section>
@@ -200,6 +200,7 @@ const I18N = {
     kinds: { button: 'button', item: 'list item', input: 'text input', toggle: 'toggle', tab: 'tab', arrow: 'flow arrow' },
     gapsTitle: 'Not pressed on the device yet',
     gapsIntro: 'Each item here has its rows in the table. <b>Planned, not run yet</b>: no device run has used those rows (new rows run in the next round). <b>Blocked on device</b>: the rows ran but could not reach the control; the reason comes from the run. <b>No row (missing)</b> would be a real gap: a control or arrow no row covers. Click a reason to filter, a row to see it on the board.',
+    aLang: 'Language', aZoomIn: 'Zoom in', aZoomOut: 'Zoom out',
     all: 'All states', allBoards: 'All boards', filter: 'Filter by name or label', undismissed: 'Input not dismissed',
     thWhat: 'What', thBoard: 'Board', thName: 'Name / edge', thStatus: 'Status', thWhy: 'Why', thRows: 'Rows',
     whyNotrun: 'Rows in the table; not run on the device yet', whyNone: 'No row covers it', whyUndismissed: 'No dismissing row ran', whyBlocked: 'Blocked',
@@ -255,6 +256,7 @@ const I18N = {
     kinds: { button: '按鈕', item: '清單項目', input: '文字輸入框', toggle: '開關', tab: '分頁', arrow: '流程箭頭' },
     gapsTitle: '尚未在裝置上按過',
     gapsIntro: '這裡每一項在表格中都有案例。<b>已規劃，尚未執行</b>：還沒有裝置執行用過這些案例（新案例在下一輪執行）。<b>裝置上受阻</b>：案例已執行但無法到達該控制項，原因取自執行紀錄。<b>無案例（缺漏）</b>才是真正的缺口：沒有任何案例涵蓋的控制項或箭頭。點選原因可篩選，點選一列可在畫板上查看。',
+    aLang: '語言', aZoomIn: '放大', aZoomOut: '縮小',
     all: '所有狀態', allBoards: '所有畫板', filter: '依名稱或標籤篩選', undismissed: '輸入框未關閉',
     thWhat: '項目', thBoard: '畫板', thName: '名稱 / 流程', thStatus: '狀態', thWhy: '原因', thRows: '案例',
     whyNotrun: '案例在表格中；尚未在裝置上執行', whyNone: '沒有案例涵蓋', whyUndismissed: '沒有執行關閉它的案例', whyBlocked: '受阻',
@@ -321,7 +323,9 @@ function header() {
   $('sub').title = D.runs.join('\n');
   for (const b of document.querySelectorAll('.lang button')) b.setAttribute('aria-pressed', String(b.dataset.lang === L));
   for (const el of document.querySelectorAll('[data-t]')) el[el.hasAttribute('data-html') ? 'innerHTML' : 'textContent'] = t(el.dataset.t);
-  $('gq').placeholder = t('filter'); $('caseq').placeholder = t('caseFind');
+  // 2026-12-28: the names assistive tech reads follow the language too (data-al = the string's key)
+  for (const el of document.querySelectorAll('[data-al]')) el.setAttribute('aria-label', t(el.dataset.al));
+  $('gq').placeholder = t('filter'); $('caseq').placeholder = t('caseFind'); $('caseq').setAttribute('aria-label', t('caseFind'));
   const keep = $('gstat').value, keepB = $('gboard').value;
   $('gstat').innerHTML = `<option value="">${t('all')}</option>` + ['notrun', 'blocked', 'none'].map(s => `<option value="${s}">${ST()[s]}</option>`).join('') + `<option value="undismissed">${t('undismissed')}</option>`;
   $('gboard').innerHTML = `<option value="">${t('allBoards')}</option>` + D.boards.map(b => `<option value="${esc(b.name)}">${esc(BN(b.name))}</option>`).join('');
@@ -343,6 +347,7 @@ function strip() {
   $('verdict').innerHTML = missing ? t('verdictMissing')(missing, c.none || 0, a.none || 0)
     : t('verdictOk') + (left ? t('verdictLeft')((c.notrun || 0) + (a.notrun || 0), (c.blocked || 0) + (a.blocked || 0)) : '');
   const failed = D.groups.filter(g => g.fail).length;
+  const UM = D.unmatched_total ?? D.unmatched.length;   // the page data lists only the first of them (coverage-page.ts, UNMATCHED_SHOWN)
   $('strip').innerHTML =
     stat(t('cControls'), (c.proof || 0) + (c.ran || 0), req.length, order.map(s => [s, c[s] || 0]),
       [...split(c), ...(c.none ? [] : [`${dot('none')} ${t('missing0')}`]), `${dot('na')} ${t('excluded')(D.groups.length - req.length)}`, `<span class="muted">${t('copies')(D.groups.reduce((n, g) => n + g.instances, 0))}</span>`]) +
@@ -350,7 +355,7 @@ function strip() {
     (() => { const nr = D.notes.filter(n => n.status !== 'na'), cn = cnt(nr, n => n.status);
       return stat(t('cNotes'), cn.ran || 0, nr.length, order.map(s => [s, cn[s] || 0]), [...split(cn), `${dot('na')} ${t('excluded')(D.notes.length - nr.length)}`, `<span class="muted">${t('notesNote')}</span>`]); })() +
     stat(t('cInputs'), dis, inputs.length, [['ran', dis]], [D.taps ? t('inputsByTap') : t('inputsByRow')]) +
-    (D.taps ? stat(t('cTaps'), D.taps - D.unmatched.length, D.taps, [['proof', D.taps - D.unmatched.length], ['none', D.unmatched.length]], [t('tapsNote')(D.unmatched.length, D.groups.reduce((n, g) => n + g.proof.filter(p => p.ambiguous).length, 0))])
+    (D.taps ? stat(t('cTaps'), D.taps - UM, D.taps, [['proof', D.taps - UM], ['none', UM]], [t('tapsNote')(UM, D.groups.reduce((n, g) => n + g.proof.filter(p => p.ambiguous).length, 0))])
       : '') +
     stat(t('cFailed'), failed, req.length, [['fail', failed]], [t('failedNote')]);
 }
@@ -739,9 +744,12 @@ function unmatchedList() {
   $('umtable').hidden = $('umtable').parentElement.hidden = !D.taps;   // its scroll box too, so no empty stop for the keyboard
   if (!D.taps) { $('umtb').innerHTML = ''; $('um-sec').querySelector('.intro').textContent = t('umNoLog'); return; }
   const target = u => D.groups.find(x => x.group === u.best_group);
-  $('umtb').innerHTML = D.unmatched.slice(0, 400).map((u, i) => `<tr data-i="${i}"${target(u) ? ' class="go"' : ''}><td class="mono">${esc(u.run)}<br>${esc(u.case || '?')}</td><td>${esc(u.el || `point ${u.x},${u.y}`)}</td>
+  $('umtb').innerHTML = D.unmatched.map((u, i) => `<tr data-i="${i}"${target(u) ? ' class="go"' : ''}><td class="mono">${esc(u.run)}<br>${esc(u.case || '?')}</td><td>${esc(u.el || `point ${u.x},${u.y}`)}</td>
     <td>${u.best ? `${esc(u.best)} <span class="mono">(${u.best_score})</span>` : '—'}</td><td>${u.shot ? `<a href="${esc(u.shot)}" target="_blank" rel="noopener">${t('screenshot')}</a>` : ''}</td></tr>`).join('')
     || `<tr><td colspan="4" style="color:var(--muted)">${t('umNone')}</td></tr>`;
+  // the page carries only the first of them (coverage-page.ts, UNMATCHED_SHOWN): say so, the tile above counts them all
+  const all = D.unmatched_total ?? D.unmatched.length;
+  if (all > D.unmatched.length) $('umtb').insertAdjacentHTML('beforeend', `<tr><td colspan="4" style="color:var(--muted)">${L === 'zh' ? `只列出前 ${D.unmatched.length} 筆，共 ${all} 筆。` : `The first ${D.unmatched.length} of ${all} are listed.`}</td></tr>`);
   for (const row of document.querySelectorAll('#umtb tr.go')) row.onclick = e => { if (e.target.closest('a')) return; const g = target(D.unmatched[+row.dataset.i]);
     goTo({ t: 'g', id: g.group, board: g.board, r: g.rects[0] }); };
 }

@@ -1,0 +1,17 @@
+# sort-favorites.steps for the Samsung A55 (1080 x 2340, font scale 1.15): sets 「Sort By」 on 「Favorite」 and opens the panel again.
+# $1 = y of the order: Newest 1626, Oldest 1764, Name (A → Z) 1904, Name (Z → A) 2042. $2 = screenshot prefix (the case ID).
+# Starts: 「Favorite」 with two or more songs. Ends: the panel closed again; screenshots $2-picked, $2-sorted, $2-panel.
+# The panel is not in the page source: its rows and ✓ are pressed by position. Never close it with Back (TC-199).
+id iv_my_music_sort
+wait 1.5
+tap 200 $1
+wait 1
+shot $2-picked
+tap 1000 1490
+wait 2
+shot $2-sorted
+id iv_my_music_sort
+wait 1.5
+shot $2-panel
+tap 540 900
+wait 1

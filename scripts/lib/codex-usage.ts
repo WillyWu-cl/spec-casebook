@@ -7,12 +7,13 @@
 //   counters   Codex counts cached input inside input_tokens, and reasoning inside output_tokens. A ledger line keeps
 //              the ledger's fields: input = input_tokens − cached_input_tokens − cache_write_input_tokens, cacheRead =
 //              cached_input_tokens, cacheWrite = cache_write_input_tokens, output = output_tokens; id = the response id.
-//   which run  A thread the orchestrator spawned (a segment's worker) belongs whole to the first run folder its own
+//   which run  An explicit codex-scope.json owns the root and its descendants from start through the cutoff, including
+//              setup and wrap-up outside the activity log. Otherwise a worker belongs whole to the first run folder its own
 //              tool calls name (its brief is encrypted in the log, and its first command reads `<run dir>/briefs/…`),
 //              when it worked on a run: it recorded a result or a checkpoint or drove the phone (ACTS). Looking into
 //              a run is not working on it. The first thread of a session (the orchestrator) counts for the run folders
-//              its user's words name, those its tool calls name when it worked on a run itself, and the runs of the
-//              workers it spawned, inside the run's active spans. An approval
+//              its workers own, or the folders its user's words or its own work name when it has no workers,
+//              inside the run's active spans. An approval
 //              reviewer's thread (「guardian」) counts as the thread it reviews. A run folder named under another
 //              feature's path is that feature's.
 //   ledger     <run dir>/tokens-codex.jsonl, same line format as tokens.jsonl, written by `run-log.ts <run dir> usage
@@ -31,7 +32,7 @@ import { homedir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { zstdDecompressSync } from 'node:zlib';
 import { ROOT } from './library.ts';
-import { activityPoints, syncTokens } from './run-ledger.ts';
+import { activityPoints, segmentRecords, syncTokens } from './run-ledger.ts';
 import type { Msg } from '../token-usage.ts';
 
 export type Weights = { vendor: string; match: RegExp; input: number; cacheWrite: number; cacheRead: number; output: number; scale: number; assumed?: string };
@@ -44,12 +45,12 @@ export const weightsOf = (model: string) => MODEL_WEIGHTS.find(w => w.match.test
 export const weightOf = (m: Pick<Msg, 'model' | 'input' | 'cacheWrite' | 'cacheRead' | 'output'>) => { const w = weightsOf(m.model); return (m.input * w.input + m.cacheWrite * w.cacheWrite + m.cacheRead * w.cacheRead + m.output * w.output) * w.scale; };
 
 export const codexHome = () => process.env.CODEX_HOME || join(homedir(), '.codex');
-type Named = { feature: string; run: string; by: 'user' | 'tool' };
+type Named = { feature: string; platform?: string; run: string; by: 'user' | 'tool' };
 /** One reading of a plan limit, as Codex logs it with every response: the window's length, when it resets, % used. */
-export type Limit = { t: number; minutes: number; resetsAt: number; pct: number; plan: string };
-type Rollout = { file: string; id: string; fileId: string; session: string; parent: string; kind: 'root' | 'spawned' | 'guardian'; cwd: string; msgs: Msg[]; named: Named[]; acts: boolean; limits: Limit[] };
+export type Limit = { t: number; minutes: number; resetsAt: number; pct: number; plan: string; repeats?: number[] };
+type Rollout = { file: string; id: string; fileId: string; session: string; parent: string; kind: 'root' | 'spawned' | 'guardian'; cwd: string; msgs: Msg[]; named: Named[]; acts: boolean; limits: Limit[]; taskEnds?: number[] };
 
-const RUN_RE = /(?:library\/([a-z0-9-]+\/[a-z0-9-]+)\/(?:ios|android|pc|mac)\/runs\/)?\b(20\d\d-\d\d-\d\d-[A-Za-z0-9][A-Za-z0-9_-]*)/g;
+const RUN_RE = /(?:library\/([a-z0-9-]+\/[a-z0-9-]+)\/(ios|android|pc|mac)\/runs\/)?\b(20\d\d-\d\d-\d\d-[A-Za-z0-9][A-Za-z0-9_-]*)/g;
 // Working on a run, as against looking into one: a call that records a result or a checkpoint, or drives the phone.
 // It must be the command itself (`node scripts/…`): a review session names the same scripts in `git diff` and `nl`.
 const ACTS = /node\s+scripts\/run-log\.ts[^\n]{0,240}?\b(set|checkpoint|init|gate|carry|wrapup|observe)\b|node\s+scripts\/(device(-android)?|app-setup)\.ts\b/;
@@ -57,9 +58,10 @@ const ACTS = /node\s+scripts\/run-log\.ts[^\n]{0,240}?\b(set|checkpoint|init|gat
 export const UNKNOWN_MODEL = 'codex-unknown';
 export function codexMsg(o: any, model = UNKNOWN_MODEL): Msg | null {
   const p = o?.payload, u = p?.usage, ts: string = o?.timestamp ?? '';
-  if (!u || !p.response_id || !ts) return null;
+  if (!u || !p.response_id || !Number.isFinite(Date.parse(ts))) return null;
   const cached = u.cached_input_tokens ?? 0, write = u.cache_write_input_tokens ?? 0;
-  return { id: p.response_id, t: Date.parse(ts), ts, model: p.model ?? model, input: Math.max(0, (u.input_tokens ?? 0) - cached - write), cacheWrite: write, cacheRead: cached, output: u.output_tokens ?? 0 };
+  if (![u.input_tokens, cached, write, u.output_tokens].every(n => Number.isSafeInteger(n) && n >= 0) || cached + write > u.input_tokens) return null;
+  return { id: p.response_id, t: Date.parse(ts), ts, model: p.model ?? model, input: u.input_tokens - cached - write, cacheWrite: write, cacheRead: cached, output: u.output_tokens };
 }
 // what a user typed, not what the app put in front of it (the AGENTS.md copy, context blocks, a reviewer's transcript)
 const typed = (text: string) => !/^\s*(# AGENTS\.md instructions|<|The following is the Codex agent history)/.test(text);
@@ -67,6 +69,7 @@ const typed = (text: string) => !/^\s*(# AGENTS\.md instructions|<|The following
 /** Parse a rollout's text: its thread, its usage records, and the run folders its user's words and tool calls name, in order. */
 export type { Rollout };
 export function parseRollout(file: string, text: string | Iterable<string>): Rollout | null {
+  const taskEnds: number[] = [];
   let meta: any, acts = false, model: string | undefined; const msgs: Msg[] = [], named: Named[] = [], limits: Limit[] = [];
   for (const line of typeof text === 'string' ? text.split('\n') : text) {
     if (!line) continue;
@@ -74,13 +77,29 @@ export function parseRollout(file: string, text: string | Iterable<string>): Rol
     if (head.includes('"session_meta"')) { try { meta ??= JSON.parse(line).payload; } catch {} continue; }
     // a usage record of an older Codex names no model: it is the model of the turn it was made in
     if (head.includes('"turn_context"')) { model = /"model":"([^"]+)"/.exec(line)?.[1] ?? model; continue; }
-    if (head.includes('"token_usage_record"')) { try { const m = codexMsg(JSON.parse(line), model); if (m) msgs.push(m); } catch {} continue; }
+    if (head.includes('"token_usage_record"')) {
+      try {
+        const o = JSON.parse(line);
+        if (o.payload?.thread_id && o.payload.thread_id !== meta?.id) continue; // inherited history in a fork
+        const m = codexMsg(o, model); if (m) msgs.push(m);
+      } catch {} // The last line of a live rollout may still be appending.
+      continue;
+    }
+    if (head.includes('"event_msg"') && /"type":"(task_complete|turn_aborted)"/.test(line.slice(0, 240))) {
+      try {
+        const e = JSON.parse(line);
+        if ((!e.payload?.thread_id || e.payload.thread_id === meta?.id) && Date.parse(e.timestamp)) taskEnds.push(Date.parse(e.timestamp));
+      } catch {} // Incomplete live record.
+      continue;
+    }
     if (head.includes('"event_msg"') && line.slice(0, 400).includes('"token_count"')) {
-      // the account's limits at this moment; only a change is kept (a reading comes with every response)
+      // Keep changes for calibration and the times of unchanged readings for explicit run boundaries.
       try { const o = JSON.parse(line), rl = o.payload?.rate_limits, t = Date.parse(o.timestamp);
+        if (o.payload?.thread_id && o.payload.thread_id !== meta?.id) continue;
         for (const w of [rl?.primary, rl?.secondary]) if (w && typeof w.used_percent === 'number' && w.window_minutes && t) {
           const last = [...limits].reverse().find(x => x.minutes === w.window_minutes);
           if (!last || last.pct !== w.used_percent || Math.abs(last.resetsAt - w.resets_at) > 120) limits.push({ t, minutes: w.window_minutes, resetsAt: w.resets_at ?? 0, pct: w.used_percent, plan: rl.plan_type ?? '' });
+          else (last.repeats ??= []).push(t);
         } } catch {}
       continue;
     }
@@ -88,17 +107,17 @@ export function parseRollout(file: string, text: string | Iterable<string>): Rol
     if (!acts && ACTS.test(line) && /"type":"(function_call|custom_tool_call)"/.test(line)) acts = true;
     RUN_RE.lastIndex = 0; const names = RUN_RE.test(line); RUN_RE.lastIndex = 0; if (!names) continue;
     let p: any; try { p = JSON.parse(line).payload; } catch { continue; }
-    const add = (s: string, by: Named['by']) => { for (const m of s.matchAll(RUN_RE)) named.push({ feature: m[1] ?? '', run: m[2], by }); };
+    const add = (s: string, by: Named['by']) => { for (const m of s.matchAll(RUN_RE)) named.push({ feature: m[1] ?? '', platform: m[2], run: m[3], by }); };
     if (p?.type === 'message' && p.role === 'user') { for (const c of Array.isArray(p.content) ? p.content : []) if (typeof c?.text === 'string' && typed(c.text)) add(c.text, 'user'); }
     else if (p?.type === 'function_call' || p?.type === 'custom_tool_call') add(String(p.arguments ?? p.input ?? ''), 'tool');
   }
   if (!meta?.id) return null;
   const src = meta.source, kind = src?.subagent?.thread_spawn ? 'spawned' : src?.subagent ? 'guardian' : 'root';
-  return { file, id: meta.id, fileId: /([0-9a-f]{8}-[0-9a-f-]{27})\.jsonl(\.zst)?$/.exec(file)?.[1] ?? meta.id, session: meta.session_id ?? meta.id, parent: meta.parent_thread_id ?? '', kind, cwd: meta.cwd ?? '', msgs, named, acts, limits };
+  return { file, id: meta.id, fileId: /([0-9a-f]{8}-[0-9a-f-]{27})\.jsonl(\.zst)?$/.exec(file)?.[1] ?? meta.id, session: meta.session_id ?? meta.id, parent: meta.parent_thread_id || src?.subagent?.thread_spawn?.parent_thread_id || '', kind, cwd: meta.cwd ?? '', msgs, named, acts, limits, taskEnds };
 }
 
 // A rollout is read whole when its size or time changed, and what was read is kept on disk (a run's are 130 MB).
-const diskDir = join(ROOT, 'node_modules', '.cache', 'spec-agent-v2-codex'), CACHE_V = 5;
+const diskDir = join(ROOT, 'node_modules', '.cache', 'spec-agent-v2-codex'), CACHE_V = 7;
 const ROLLOUT = /^rollout-.*\.jsonl(\.zst)?$/, MAX_LINE = 0x1fffffe8;
 /** A rollout's lines, one string each: a compressed rollout can be longer unpacked than one string may be (a
  *  session with many screenshots: over 512 MB). A single line that long is passed over. */
@@ -148,12 +167,55 @@ export function codexRollouts(root = ROOT, home = codexHome()): string[] {
   return out.sort().filter(f => { let c = cwdMemo.get(f); if (c === undefined) cwdMemo.set(f, c = f.endsWith('.zst') ? readRollout(f)?.cwd ?? '' : rolloutCwd(f)); return c === want; });
 }
 
-const owns = (n: Named, feature?: string) => !feature || !n.feature || n.feature === feature;
+export const CODEX_SCOPE = 'codex-scope.json';
+export type CodexScope = { root: string; start: string; through?: string };
+export function validateCodexScope(value: unknown): CodexScope {
+  const { root, start, through } = (value ?? {}) as Partial<CodexScope>;
+  const iso = (s: unknown): s is string => typeof s === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(s) && Number.isFinite(Date.parse(s));
+  if (typeof root !== 'string' || !/^[\w-]+$/.test(root) || !iso(start) || (through !== undefined && (!iso(through) || Date.parse(through) < Date.parse(start))))
+    throw new Error(`Invalid ${CODEX_SCOPE}: expected root thread ID, start and optional through (ISO timestamps with time zone, start <= through)`);
+  return through === undefined ? { root, start } : { root, start, through };
+}
+export function readCodexScope(runDir: string): CodexScope | null {
+  const file = join(runDir, CODEX_SCOPE);
+  return existsSync(file) ? validateCodexScope(JSON.parse(readFileSync(file, 'utf8'))) : null;
+}
+
+// A shared session ID, folder or clock interval alone does not establish ownership. Follow actual parent links,
+// including helpers that never drive a device or mention a run folder. A resumed thread may have several files.
+function threadTree(all: Rollout[], root: string): Rollout[] {
+  const ids = new Set([root]);
+  for (let size = 0; size !== ids.size;) {
+    size = ids.size;
+    for (const r of all) if (ids.has(r.id) || ids.has(r.fileId) || ids.has(r.parent)) { ids.add(r.id); ids.add(r.fileId); }
+  }
+  return all.filter(r => ids.has(r.id));
+}
+// An interrupted run may never reach the final report. A subsequent request in
+// the same conversation must not keep adding usage to that run.
+function scopeEnd(all: Rollout[], scope: CodexScope) {
+  if (scope.through) return Date.parse(scope.through);
+  const start = Date.parse(scope.start);
+  return Math.min(Date.now(), ...all.filter(r => r.id === scope.root || r.fileId === scope.root)
+    .flatMap(r => r.taskEnds ?? []).filter(t => t >= start));
+}
+function scopedMessages(all: Rollout[], scope: CodexScope) {
+  const start = Date.parse(scope.start), end = scopeEnd(all, scope);
+  const byId = new Map<string, Msg & { whole: true }>();
+  const tree = threadTree(all, scope.root), inside = (m: Msg) => m.t >= start && m.t <= end;
+  // A partial export that lacks the root cannot establish a new baseline.
+  if (!tree.some(r => (r.id === scope.root || r.fileId === scope.root) && r.msgs.some(inside))) return byId;
+  for (const r of tree) for (const m of r.msgs) if (inside(m)) byId.set(m.id, { ...m, whole: true });
+  return byId;
+}
+
+const owns = (n: Named, feature?: string, platform?: string) => (!feature || !n.feature || n.feature === feature)
+  && (!platform || !n.platform || n.platform === platform);
 /** Messages of these rollouts by run folder, as run-ledger.ts localRunMessages gives Claude's: `whole` on a worker's
  *  (and its reviewer's) messages, which count whatever the activity spans say. `runs`: every run folder of the table,
  *  not only the one asked about: a worker belongs to the first of them it names, and a name that is no run folder (an
  *  eBug batch is dated the same way) is passed over. */
-export function codexRunMessages(files: string[], runs: Set<string>, feature?: string, read: (f: string) => Rollout | null = readRollout): Map<string, (Msg & { whole?: boolean })[]> {
+export function codexRunMessages(files: string[], runs: Set<string>, feature?: string, read: (f: string) => Rollout | null = readRollout, platform?: string): Map<string, (Msg & { whole?: boolean })[]> {
   const all = files.map(read).filter((r): r is Rollout => !!r), byId = new Map<string, Rollout[]>();
   for (const r of all) for (const id of new Set([r.id, r.fileId])) (byId.get(id) ?? byId.set(id, []).get(id)!).push(r);
   // a thread resumed in a later file is one thread
@@ -164,7 +226,7 @@ export function codexRunMessages(files: string[], runs: Set<string>, feature?: s
   const wholeRun = (r: Rollout, seen = new Set<string>()): string | undefined => {
     if (r.kind !== 'spawned' || seen.has(r.id)) return undefined; seen.add(r.id);
     const t = thread(r), first = t.flatMap(x => x.named).find(n => n.by === 'tool' && runs.has(n.run));
-    if (!first || !owns(first, feature)) return undefined;
+    if (!first || !owns(first, feature, platform)) return undefined;
     if (t.some(x => x.acts)) return first.run;
     const p = byId.get(r.parent)?.[0];
     return p && wholeRun(p, seen) === first.run ? first.run : undefined;
@@ -176,8 +238,11 @@ export function codexRunMessages(files: string[], runs: Set<string>, feature?: s
     if (r.kind === 'guardian') { const p = byId.get(r.parent)?.[0]; return p ? claims(p, seen) : []; }
     if (r.kind === 'spawned') { const run = wholeRun(r); return run ? [{ run, whole: true }] : []; }
     const t = thread(r), acting = t.some(x => x.acts);
-    const mine = new Set(t.flatMap(x => x.named).filter(n => runs.has(n.run) && owns(n, feature) && (n.by === 'user' || acting)).map(n => n.run));
-    for (const w of all) if (w.kind === 'spawned' && w.session === r.session) { const run = wholeRun(w); if (run) mine.add(run); }
+    // A worker-driven run often reads a concurrent sibling's files. Those incidental names cannot claim the
+    // orchestrator's responses for both runs. Only fall back to its own mentions when no worker identifies a run.
+    const mine = new Set<string>();
+    for (const w of threadTree(all, r.id)) if (w.kind === 'spawned') { const run = wholeRun(w); if (run) mine.add(run); }
+    if (!mine.size) for (const n of t.flatMap(x => x.named)) if (runs.has(n.run) && owns(n, feature, platform) && (n.by === 'user' || acting)) mine.add(n.run);
     return [...mine].map(run => ({ run, whole: false }));
   };
   for (const r of all) for (const c of claims(r)) give(c.run, r, c.whole);
@@ -247,9 +312,17 @@ export function codexCalibration(files: string[], read: (f: string) => Rollout |
   return [...by.values()].map(c => { const s = c.per.sort((a, b) => a - b); return { model: c.model, minutes: c.minutes, plan: c.plan, ticks: s.length, perPoint: Math.round(quantile(s, 0.75)), median: Math.round(quantile(s, 0.5)), from: c.from, to: c.to }; });
 }
 /** The limit windows a run's Codex responses fall in, with the account's readings and the rates (above). */
-export function codexLimits(runMsgs: Msg[], files: string[], read: (f: string) => Rollout | null = readRollout): CodexLimits {
-  const all = files.map(read).filter((r): r is Rollout => !!r), local = metered(all), cal = codexCalibration(files, read);
-  const windows: LimitWindow[] = [], t0 = Math.min(...runMsgs.map(m => m.t)), t1 = Math.max(...runMsgs.map(m => m.t));
+export function codexLimits(runMsgs: Msg[], files: string[], read: (f: string) => Rollout | null = readRollout, scope: CodexScope | null = null): CodexLimits {
+  const t0 = scope ? Date.parse(scope.start) : Math.min(...runMsgs.map(m => m.t));
+  const all = files.map(read).filter((r): r is Rollout => !!r);
+  const t1 = scope ? scopeEnd(all, scope) : Math.max(...runMsgs.map(m => m.t));
+  const local = metered(all), cal = codexCalibration(files, read, t1);
+  const windows: LimitWindow[] = [];
+  // Readings can precede the first response or trail the last one. Only a thread in the explicit scope may
+  // supply its endpoints. All logged responses are still needed to calibrate the account's plan.
+  const samples = scope ? threadTree(all, scope.root).flatMap(r => r.limits.flatMap(l =>
+    [l.t, ...(l.repeats ?? [])].filter(t => t >= t0 && t <= t1).map(t => ({ ...l, t }))
+  )).sort((a, b) => a.t - b.t || a.pct - b.pct) : null;
   // the run's model: the one that used most of its metered tokens
   const used = new Map<string, number>(); for (const m of runMsgs) if (!UNMETERED.test(m.model)) used.set(m.model, (used.get(m.model) ?? 0) + weightOf(m));
   const main = [...used].sort((a, b) => b[1] - a[1])[0]?.[0];
@@ -261,8 +334,10 @@ export function codexLimits(runMsgs: Msg[], files: string[], read: (f: string) =
   const inForce = (short: boolean) => groups.filter(x => (x.readings[0].minutes <= 360) === short && x.readings[0].t <= t0).sort((a, b) => b.readings.findLast(r => r.t <= t0)!.t - a.readings.findLast(r => r.t <= t0)!.t)[0];
   for (const grp of groups) {
     const { readings: g, rises } = grp, end = g[0].resetsAt * 1000, start = end - g[0].minutes * 60_000;
-    if (t1 <= start || t0 >= end || !(grp === inForce(g[0].minutes <= 360) || g.some(x => x.t > t0 && x.t <= t1))) continue;
-    const from = [...g].reverse().find(x => x.t <= t0) ?? g[0], to = [...g].reverse().find(x => x.t <= t1) ?? from, plan = to.plan;
+    const observed = samples?.filter(x => sameWindow(g[0], x));
+    if (observed ? !observed.length : t1 <= start || t0 >= end || !(grp === inForce(g[0].minutes <= 360) || g.some(x => x.t > t0 && x.t <= t1))) continue;
+    const from = observed?.[0] ?? g.findLast(x => x.t <= t0) ?? g[0];
+    const to = observed?.reduce((a, b) => b.pct >= a.pct ? b : a) ?? g.findLast(x => x.t <= t1) ?? from, plan = to.plan;
     const mine = cal.filter(c => (c.minutes <= 360) === (g[0].minutes <= 360) && c.plan === plan), rates = Object.fromEntries(mine.map(c => [c.model, 1 / c.perPoint]));
     const c = mine.find(c => c.model === main);
     let basis: LimitWindow['basis'], rate: number | null;
@@ -270,7 +345,7 @@ export function codexLimits(runMsgs: Msg[], files: string[], read: (f: string) =
     else {
       // no interval of this model yet: the window's own rise, from its first rise to the last one the run saw
       // (to the last one read, for a run too short to have seen two)
-      const seen = rises.filter(x => x.t <= t1), span = seen.length > 1 ? seen : rises, a = span[0], b = span.at(-1);
+      const seen = rises.filter(x => x.t <= t1), span = scope || seen.length > 1 ? seen : rises, a = span[0], b = span.at(-1);
       const weighted = a && b ? local.filter(m => m.t > a.t && m.t <= b.t).reduce((s, m) => s + weightOf(m), 0) : 0;
       rate = a && b && weighted > 0 && b.pct > a.pct ? (b.pct - a.pct) / weighted : null;
       basis = { kind: 'window', from: a?.t ?? g[0].t, to: b?.t ?? g[0].t, pctFrom: a?.pct ?? g[0].pct, pctTo: b?.pct ?? g[0].pct, weighted: Math.round(weighted) };
@@ -280,13 +355,20 @@ export function codexLimits(runMsgs: Msg[], files: string[], read: (f: string) =
   return { at: new Date().toISOString(), windows };
 }
 export const readCodexLimits = (runDir: string): CodexLimits | null => { try { return JSON.parse(readFileSync(join(runDir, CODEX_LIMITS), 'utf8')); } catch { return null; } };
-/** A message's share of each kind of window, in % of the Codex plan: `h5` a window of up to 6 hours, `week` a longer
- *  one. By its own model's rate, else the run's; the approval reviewer's messages are no part of the plan (0). */
+/** A message's share of each kind of window, in % of the Codex plan. A replacement window supersedes the previous
+ *  one even when the old reset time is in the future. Never substitute a different model's rate. */
 export function codexShare(limits: CodexLimits | null, m: Msg): { h5: number | null; week: number | null } {
   const out: { h5: number | null; week: number | null } = { h5: null, week: null };
-  for (const w of limits?.windows ?? []) {
-    const end = w.resetsAt * 1000, rate = w.rates?.[m.model] ?? w.rate; if (rate == null || m.t >= end || m.t < end - w.minutes * 60_000) continue;
-    const k = w.minutes <= 360 ? 'h5' : 'week'; out[k] = (out[k] ?? 0) + (UNMETERED.test(m.model) ? 0 : weightOf(m) * rate);
+  for (const k of ['h5', 'week'] as const) {
+    const windows = (limits?.windows ?? []).filter(w => (w.minutes <= 360) === (k === 'h5')).sort((a, b) => a.run.from - b.run.from);
+    // Just after a reset the response can arrive a moment before its own window's first reading.
+    const prior = windows.findLast(x => x.run.from <= m.t);
+    const w = prior && prior.resetsAt * 1000 > m.t ? prior : windows.find(x => x.run.from > m.t);
+    if (!w) continue;
+    const end = w.resetsAt * 1000;
+    if (m.t >= end || m.t < end - w.minutes * 60_000) continue;
+    const rate = w.rates?.[m.model] ?? (w.basis.kind === 'model' && w.basis.model !== m.model ? null : w.rate);
+    out[k] = UNMETERED.test(m.model) ? 0 : rate == null ? null : weightOf(m) * rate;
   }
   return out;
 }
@@ -302,9 +384,23 @@ function spans(runDir: string, rows: Record<string, string>[]): [number, number]
   for (let i = 1; i < pts.length; i++) if (pts[i] - pts[i - 1] <= IDLE) { const l = out.at(-1); if (l && l[1] === pts[i - 1]) l[1] = pts[i]; else out.push([pts[i - 1], pts[i]]); }
   return out;
 }
-/** A discarded run may have used this exact path. Keep whole workers inside the replacement run. */
-export function codexMessagesForRun(runDir: string, runs: Set<string>, feature?: string, files = codexRollouts()) {
-  const messages = codexRunMessages(files, runs, feature).get(basename(resolve(runDir))) ?? [];
+// Explicit roots may have workers in other working directories. Legacy name matching remains checkout-local.
+const filesForRun = (dir: string) => existsSync(join(dir, CODEX_SCOPE)) ? allCodexRollouts() : codexRollouts();
+export function codexMessagesForRun(runDir: string, runs: Set<string>, feature?: string, files = filesForRun(runDir)) {
+  const scope = readCodexScope(runDir), run = basename(resolve(runDir));
+  const scoped = (s: CodexScope) => scopedMessages(files.map(readRollout).filter((r): r is Rollout => !!r), s);
+  if (scope) return [...scoped(scope).values()].sort((a, b) => a.t - b.t);
+  const platform = /\/(ios|android|pc|mac)\/runs\//.exec(resolve(runDir).replaceAll('\\', '/'))?.[1];
+  let messages = codexRunMessages(files, runs, feature, readRollout, platform).get(run) ?? [];
+  // A thread can later run another test. Reserve only responses inside a sibling's explicit interval.
+  for (const sibling of runs) if (sibling !== run && messages.length) {
+    const other = readCodexScope(join(runDir, '..', sibling));
+    if (other) {
+      const reserved = scoped(other);
+      messages = messages.filter(m => !reserved.has(m.id));
+    }
+  }
+  // A discarded run may have used this exact path. Keep whole workers inside the replacement run.
   const boundary = join(runDir, 'codex-start.txt');
   if (!existsSync(boundary)) return messages;
   const start = Date.parse(readFileSync(boundary, 'utf8').trim());
@@ -314,21 +410,25 @@ export function codexMessagesForRun(runDir: string, runs: Set<string>, feature?:
 
 /** Add this computer's Codex usage of a run to its tokens-codex.jsonl (and drop lines this computer's rollouts show
  *  are not the run's). Returns how many lines the ledger then holds and how many were new. */
-export function syncCodex(runDir: string, feature: string, rows: Record<string, string>[], files = codexRollouts()): { file: string; lines: number; added: number } {
+export function syncCodex(runDir: string, feature: string, rows: Record<string, string>[], files = filesForRun(runDir)): { file: string; lines: number; added: number } {
   const file = join(runDir, CODEX_LEDGER), run = basename(resolve(runDir));
   const runsDir = resolve(runDir, '..'), all = new Set([run, ...readdirSync(runsDir, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name)]);
-  const mine = codexMessagesForRun(runDir, all, feature || undefined, files), sp = spans(runDir, rows);
+  const scope = readCodexScope(runDir);
+  const mine = codexMessagesForRun(runDir, all, feature || undefined, files), sp = scope ? [] : spans(runDir, rows);
   const local = mine.filter(m => m.whole || sp.some(([a, b]) => m.t > a && m.t <= b));
-  if (!local.length && !existsSync(file)) return { file, lines: 0, added: 0 };
-  const before = syncTokens(file, []).length;
+  if (!local.length && (scope || !existsSync(file))) return { file, lines: readLedger(file).length, added: 0 };
+  const before = new Set(syncTokens(file, []).map(m => m.id));
   const known = new Set(files.flatMap(f => readRollout(f)?.msgs.map(m => m.id) ?? []));
-  const after = syncTokens(file, local, { known, mine: local }).length;
+  const after = syncTokens(file, local, { known, mine: local });
   // the plan's limits as this computer's logs give them, kept with the ledger so every computer shows the same %
   if (local.length) {
-    const lim = codexLimits(local, allCodexRollouts()), was = readCodexLimits(runDir), same = (x: CodexLimits | null) => JSON.stringify(x?.windows ?? null);
-    if (lim.windows.length && same(lim) !== same(was)) writeFileSync(join(runDir, CODEX_LIMITS), JSON.stringify(lim, null, 1) + '\n');
+    const lim = codexLimits(local, scope ? files : allCodexRollouts(), readRollout, scope), was = readCodexLimits(runDir), same = (x: CodexLimits | null) => JSON.stringify(x?.windows ?? null);
+    if ((lim.windows.length || (was && after.every(m => known.has(m.id)))) && same(lim) !== same(was))
+      writeFileSync(join(runDir, CODEX_LIMITS), JSON.stringify(lim, null, 1) + '\n');
+  } else if (before.size && !after.length && readCodexLimits(runDir)?.windows.length) {
+    writeFileSync(join(runDir, CODEX_LIMITS), JSON.stringify({ at: new Date().toISOString(), windows: [] }, null, 1) + '\n');
   }
-  return { file, lines: after, added: Math.max(0, after - before) };
+  return { file, lines: after.length, added: after.filter(m => !before.has(m.id)).length };
 }
 
 export type UsageRow = { segment: string; vendor: string; models: string[]; messages: number; input: number; cacheWrite: number; cacheRead: number; output: number; weighted: number };
@@ -341,7 +441,7 @@ export const readLedger = (file: string): Msg[] => {
  *  recorded after it; after the last one it is the wrap-up's. */
 export function runUsage(runDir: string, rows: Record<string, string>[]): { rows: UsageRow[]; assumed: string[] } {
   const msgs = [...readLedger(join(runDir, 'tokens.jsonl')), ...readLedger(join(runDir, CODEX_LEDGER))];
-  const recs = rows.map(r => ({ t: Date.parse(r['Recorded At']), seg: r.Segment || '-' })).filter(r => r.t).sort((a, b) => a.t - b.t);
+  const recs = segmentRecords(rows);
   const order = [...new Set(rows.map(r => r.Segment || '-')), 'wrap-up'], by = new Map<string, UsageRow>(), assumed = new Set<string>();
   for (const m of msgs) {
     const w = weightsOf(m.model), seg = recs.find(r => r.t >= m.t)?.seg ?? 'wrap-up', k = `${seg}|${w.vendor}`;

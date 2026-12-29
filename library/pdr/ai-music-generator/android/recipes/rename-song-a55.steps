@@ -1,0 +1,11 @@
+# rename-song.steps for the Samsung A55 (1080 x 2340, font scale 1.15). $1 = y of the song's ⋮ button, $2 = the new name (quoted).
+# Starts: My AI Music, 「Favorite」 or 「Generated」, the song in view, nothing selected. Ends: the same page, song renamed.
+# The ⋮ sheet's rows are not in the page source: 「Share」 y 1770, 「Rename」 y 1905, 「Delete」 y 2040 are pressed by position.
+tap 1012 $1 --on iv_my_music_song_more
+wait 1.5
+tap 230 1905
+waitfor "OK" --timeout 10
+clear et_rename_title
+type $2
+id btn_rename_ok
+wait 1.5

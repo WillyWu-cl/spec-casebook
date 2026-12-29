@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "creator": "ETHAN_HSU",
+    "creators_read_back": [
+      "ETHAN_HSU"
+    ],
+    "token_owner": "",
+    "method": "api",
+    "tr": "TR261223-0075",
+    "server": "Stage",
+    "version": "17.1.0",
+    "build": "2612232",
+    "filed_on": "2026-12-28"
+  },
+  "bugs": [
+    {
+      "bugcode": "DRA262612P0303",
+      "short": "PDR-A 17.1.0 - [AIAgent] AI Music Generator: playing time stays at 00:00 when a song is replayed after switching tabs",
+      "status": "BugNeedReview",
+      "severity": 2,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "ETHAN_HSU",
+      "created": "2026-12-28T08:44:21",
+      "build": "2612232",
+      "tr": "TR261223-0075",
+      "product": "PowerDirector Mobile for Android",
+      "template": "Generic v17.1",
+      "assignee": null,
+      "handler": "ALBERT_CHANG, BALLY_HSU, MIKE_LU, NICKLOUS_CHEN, SAM_CHANG, WILLY_WU",
+      "version": "17.1.0",
+      "bug_source": "QA",
+      "reproduce": "4/4",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap 「AI Magic」\n3. Scroll to 「AI Music Generator」\n4. Tap 「AI Music Generator」\n5. Tap the history icon to open My AI Music with a finished song\n6. Tap play on the song\n7. Tap the 「Favorite」 tab\n8. Tap the 「Generated」 tab\n9. Tap play on the same song\n10. Wait 5 seconds\n11. Check the time, the ring on the pause button and the waveform\n\nResult:\nThe song plays, but its time stays at 00:00 and the ring and the waveform do not move.\n摘要：切換分頁後再播放同一首歌，有聲音，但時間停在 00:00，進度環與波形都不動。\n{17.1.0_amg23_time_stays_zero.jpg} {17.1.0_amg23_first_play_normal.jpg} {17.1.0_amg23_player_log.txt}\n\nExpect Result:\nThe time, the ring and the waveform move with the song, as they do the first time it is played.\n摘要：時間、進度環與波形應隨歌曲前進，與第一次播放時相同。\n\nNote:\nDevice: Samsung Galaxy A55 SM-A5560 / Android 17\nSpec Link: Design, Recent Task (My AI Music) board (row of the playing song) -\nhttps://www.figma.com/design/800JBuZzygF16uBSMQB9wQ/AI-Music-Generator?node-id=2914-25649\nBasis: In-product — the same row counts normally on its first play, and other songs count normally after the switch.\n<Claude Reviewed>",
+      "attachments": [
+        "17.1.0_amg23_time_stays_zero.jpg",
+        "17.1.0_amg23_first_play_normal.jpg",
+        "17.1.0_amg23_player_log.txt"
+      ],
+      "key": "AI-Music-Generator-R3-01",
+      "iss": "ISS-AMG-23",
+      "feature": "AI-Music-Generator-R3",
+      "problem_type": "Functional"
+    }
+  ],
+  "dispositions": {}
+}

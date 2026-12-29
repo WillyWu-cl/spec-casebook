@@ -111,7 +111,7 @@ dialog::backdrop { background: rgba(10, 16, 18, 0.6) }
 .it details.how > summary { cursor: pointer; color: var(--muted); font-size: var(--fs-sm) }
 .it details.how[open] { display: grid; gap: 3px }
 .it .h { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap }
-.it .num { font: 700 var(--fs-sm) var(--mono); color: #fff; border-radius: var(--r-sm); padding: 0 6px }
+.it .num { font: 700 var(--fs-sm) var(--mono); color: var(--on-accent, #fff); border-radius: var(--r-sm); padding: 0 6px }
 .it .k { font: 600 var(--fs-xs) var(--mono) }
 .it .v { margin-left: auto; font: 600 var(--fs-xs) var(--body) }
 .grp { display: grid; gap: 8px }
@@ -164,7 +164,7 @@ dialog::backdrop { background: rgba(10, 16, 18, 0.6) }
 /* Plan view: the scope, then one line per screen grouped by board, each with Include / Exclude and a reason */
 .views { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--panel) }
 .views button { font: 650 var(--fs-md) var(--display); border: 0; background: transparent; color: var(--ink); padding: 6px 16px; cursor: pointer }
-.views button[aria-pressed="true"] { background: var(--accent); color: #fff }
+.views button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent, #fff) }
 .scope { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 16px; display: grid; gap: 12px }
 .scope h2, .pb h3 { font: 700 var(--fs-lg) var(--display); margin: 0 }
 .sh { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap }
@@ -185,7 +185,7 @@ details.blist > summary { cursor: pointer; color: var(--muted); margin-top: 4px 
 .pr.todo { border-left-color: var(--differs); background: color-mix(in srgb, var(--differs) 7%, var(--panel)) }
 .pr .ask { grid-column: 2 / -1; font-size: var(--fs-sm); color: var(--ink) } .pr .ask b { color: var(--differs) }
 .pr.todo .dc button { border-color: var(--differs) }
-#pcopy.go { background: var(--accent); color: #fff; border-color: var(--accent) }
+#pcopy.go { background: var(--accent); color: var(--on-accent, #fff); border-color: var(--accent) }
 @media (max-width: 760px) { .pr { grid-template-columns: 72px minmax(0, 1fr) } .pr .rt, .pr .dc { grid-column: 1 / -1 } }
 .pr .tn { width: 100%; aspect-ratio: 375 / 812; overflow: hidden; border-radius: var(--r-sm); background: var(--chip-bg); position: relative; cursor: pointer; border: 0; padding: 0 }
 .pr .tn img { display: block; width: 100% } .pr .tn .cut { position: absolute; max-width: none }
@@ -489,7 +489,7 @@ $('pcopy').onclick = async () => {
   if (bad.length) { alert(t('needWhy')(bad.length)); return; }
   const done = !D.screens.some(lookOf);
   const block = [`DESIGN SCOPE ${D.feature} both`, ...ids.map(id => SC[id].x ? `exclude ${id}: ${SC[id].why.trim()}` : `include ${id}`), ...(done ? ['reviewed'] : [])].join('\n');
-  if (D.live) {
+  if (canSave) {   // as the decisions button: the hub and other computers copy, they cannot save (2026-12-28)
     $('pcopy').disabled = true; $('pcopy').textContent = t('saving');
     try { await post('scope', block); SC = {}; saveSc(); location.reload(); } catch (e) { alert(`${t('saveFail')}\n${e.message}`); pbtn(); }
     return;
@@ -647,6 +647,10 @@ function renderUsage() {
 }
 if (D.live) setInterval(async () => { if (document.hidden) return; try { const r = await fetch('usage.json', { cache: 'no-store' }); if (r.ok) { D.usage = await r.json(); (window.SPEC_AGENT_V2?.quiet ?? (f => f()))(renderUsage); } } catch (e) {} }, 10000);
 function render() {
+  // the page's language and the names of the unlabelled menus follow the switch (2026-12-28)
+  document.documentElement.lang = L === 'zh' ? 'zh-Hant' : 'en';
+  for (const [id, en, zh] of [['pboard', 'Board', '畫板'], ['board', 'Board', '畫板'], ['psort', 'Order', '排序'], ['rsort', 'Order', '排序'], ['kind', 'Difference', '差異']]) $(id).setAttribute('aria-label', tx(en, zh));
+  document.querySelector('.lang')?.setAttribute('aria-label', tx('Language', '語言'));
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === L)));
   $('eyebrow').textContent = t('eyebrow'); $('h1').textContent = t('title')(D.title); $('q').placeholder = t('search');
   runUi(D.missing || view === 'results');
@@ -1063,7 +1067,7 @@ addEventListener('hashchange', fromHash);
 // changed and nothing in it is being typed in (decisions are kept in DEC either way)
 if (window.SPEC_AGENT_V2) SPEC_AGENT_V2.onData = d => {
   const was = open && JSON.stringify(D.screens?.find(s => s.id === open));
-  D = d; render();
+  const save = D.save; D = d; D.save = save; render();   // whether this reader can save was decided for the page, not by a data update (2026-12-28)
   if (open && $('dlg').open && JSON.stringify(D.screens?.find(s => s.id === open)) !== was && !$('dlg').contains(document.activeElement))
     setTimeout(() => open && detail(open));   // after SPEC_AGENT_V2.quiet: detail() adds listeners, so it is drawn whole
 };

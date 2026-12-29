@@ -21,6 +21,7 @@ export type PageData = {
   question_settled?: Record<string, { state: string; by: string; at: string; note: string; codes?: string[] }>;   // what a completed run settled (lib/questions.ts readSettled)
   question_bugs?: Record<string, string[]>;   // Q-id → the filed eBugs that carry the question to its owner (lib/boards.ts filedQuestions)
   questions_zh?: Record<string, string>;   // Chinese reading copy of the questions by Q-id (questions.zh-Hant.json), shown in 中文 mode
+  answer_max?: number;   // the longest answer the server keeps (lib/questions.ts ANSWER_MAX)
   answers?: Record<string, { answer: string; by: string; at: string; platform: string; status: string; resolution?: string; question: string }>;
   zh?: Record<string, Record<string, string>>;   // Chinese reading copy by case ID (review.ts), shown in 中文 mode
 };

@@ -54,9 +54,11 @@ Figma output from the committed responses and board images, and every later step
 
 → `conformance-plan.md` §1. **The source read comes first**: a Design board the spec agent v2 inventories that is not read
 whole is a *source gap* and `status` stops on it. `plan.json` gives each Design screen its route (a spec agent v2 row, else
-the Design's arrows; a screen only the arrows reach is a **gap**, one with no route is `no-route`).
-**What counts as a screen (user, 2026-11-19)**: a phone frame, a `partial` close-up, a `dialog` beside the phones;
-every other frame is listed by `status` until made a screen (`plan --as-screen`) or skipped with a reason.
+the Design's arrows; a screen only the arrows reach is a **gap**, one with no route is `no-route` until a row is
+named for it with `plan --route`).
+**What counts as a screen (user, 2026-11-19)**: a phone frame (upright, or turned and flagged `landscape`), a
+`partial` close-up, a `dialog` beside the phones; every other frame is listed by `status` until made a screen
+(`plan --as-screen`) or skipped with a reason.
 
 ## 1b. Scope review (user, 2026-11-03)
 

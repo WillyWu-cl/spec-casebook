@@ -21,19 +21,16 @@
 // forum report has no mark of its own), or leaves a bug out (「Not an escape」), or adds one by its code. A customer's
 // report escaped a release that was out when it was made (see ESCAPED). A QA bug filed after
 // the GM day whose fix went into a build of that same version did not escape: it was fixed before the release.
-// ESCAPED = ONE NUMBER (user, 2026-12-22: "count all, maybe it should just be one number?"): every bug found on a
-// version after its GM, whoever found it (customer service, the forum, QA), in S1+S2 escaped, DRE and the KPI light.
-// Who found it is a detail of the bug (`source`; `cs`, `forum`, `qa` count them), and for QA's own also the kind of
-// work and the day most were filed, because one exploration batch can be most of a version's number. (For some hours
-// that day only users' reports counted; the user chose the one number.) A customer's report is dated by its CS ticket number, not by the day QA filed the eBug: the numbers run
+// The source determines whether an eBug belongs in the release brief. A CS ticket number increases
 // company-wide, so a ticket is no newer than the earliest eBug carrying the same or a higher number (`csReported`);
 // and it belongs to the version eCL says the customer was on (kept for the bugs of a [CS] project, `customerVersion`),
 // else the one its title names or its build belongs to (`buildVersions`), where that was out by then, else the release
 // out that day.
-// THE NUMBERS ARE CUSTOMER SERVICE'S (user, 2026-12-23: "都改成只看CS issue當數字", replacing the one number above): escaped,
-// S1+S2 escaped, where the critical fixes went, DRE and the KPI light count only the bugs whose source is customer
-// service. What the forum and QA found after the GM is still listed under the version (`listed`, `forum`, `qa`,
-// `qa_kinds`) and counts in no number.
+// Release metrics and summaries use customer-service eBugs (2026-12-23). Keep the other sources in the
+// underlying records for corrections and diagnosis, outside the brief.
+// A customer-service eBug eCL closed as 「NotReproducible」 (user, 2026-12-28) is no defect and in no figure, but the
+// customer reported it: it is listed apart under the version it would have counted for (`not_reproduced`), or with no
+// version when it falls on none of the roadmap (`not_reproduced_unversioned`).
 // Critical = S1 or S2. Each escaped bug also says where its fix went (user, 2026-12-16: fixed by a hotfix and fixed in
 // a later version are listed apart): from eCL's 「Close to build」 (17.0.0.2612151 → 17.0.0; a version off the Kanban
 // is a hotfix), else still open, else for a person to say.
@@ -41,7 +38,7 @@
 // open on that Monday, whatever its status was then (eCL keeps no status history), so it is not the eBug report's
 // count and is drawn apart from it.
 // The roadmap keeps a version's GM day, not its FCS day, and no hotfix record: both are said on the page.
-// Read from eCL on request with this computer's token; kept on this computer only (~/.spec-agent-v2/quality/, never
+// Read from eCL on request with this computer's token; cached for the Dashboard and hub sync (~/.spec-agent-v2/quality/, never
 // committed). Reading only: nothing is written to a ticket. Each platform is its own.
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -85,12 +82,12 @@ export type Reason = 'case' | 'agent' | 'scope';
 /** What an agent wrote about what users reported on one version, with the bugs it was written from. */
 export type Summary = { en: string; zh: string; codes: string[]; by: string; at: string };
 export type Tag = { reason?: Reason; table: string; source?: Source | 'none'; fix?: Fix; version?: string; note?: string; by: string; at: string };
-/** The KPI thresholds: S1+S2 bugs that may escape a release, whether crash-free users over the first 7 days must be
- *  no lower than the release before, and optional floors for DRE and for crash-free users (percent). */
-export type Kpi = { escapes_s12_max: number; crash_not_below_previous: boolean; dre_min?: number; crash_free_min?: number };
-/** The review's two examples (no severe escape; crash-free users no lower than the version before at the same days),
- *  used until the team sets its own in product.json. */
-export const DEFAULT_KPI: Kpi = { escapes_s12_max: 0, crash_not_below_previous: true };
+/** Only S1 CS eBugs affect the severity KPI. The tolerance is an absolute drop in percentage
+ *  points from the previous D+7 reading. Optional absolute floors remain independent. */
+export type Kpi = { escapes_s1_max: number; crash_not_below_previous: boolean; crash_tolerance_pp: number; dre_min?: number; crash_free_min?: number };
+export const DEFAULT_KPI: Kpi = { escapes_s1_max: 0, crash_not_below_previous: true, crash_tolerance_pp: 0.05 };
+type KpiCheck = { kpi: 'escapes_s1' | 'crash_vs_previous' | 'dre' | 'crash_free'; met: boolean | null;
+  value: number | null; limit: number | null; previous?: number; previous_version?: string };
 
 const idOk = (product: string, platform: string) => /^[a-z0-9-]+$/.test(product) && PLATFORMS.includes(platform);
 const readJson = <T>(file: string, or: T): T => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return or; } };
@@ -98,6 +95,9 @@ const storeFile = (product: string, platform: string, dir = DIR) => join(dir, `$
 const taipeiDay = (at = Date.now()) => new Date(at + 8 * 3_600_000).toISOString().slice(0, 10);
 const pct = (a: number, b: number) => b ? Math.round(a / b * 1000) / 10 : null;
 const NOT_A_DEFECT = /^(cancelled|canceled|nab|notreproducible|newfeature|proposenab)$/;
+/** eCL closed it as 「NotReproducible」: QA could not make it happen. Not a confirmed defect, so in no figure; a customer's
+ *  one is still listed, apart, under the version it was reported on (user, 2026-12-28). */
+export const notReproduced = (b: { status: string }) => /^notreproducible$/.test(b.status.replace(/\s+/g, '').toLowerCase());
 const AI_TAG = /\[(ai\s?found|ai\s?agent|at\s?found)\]/i;
 // customer service files in its own project (「[CS] PowerDirector for Android」) or, where a product has none, in the
 // version's project with a 「_CS:」 title; QA marks a customer's report it files itself with [CS],
@@ -163,8 +163,12 @@ export function readTags(product: string, platform: string): Record<string, Tag>
   for (const t of Object.values(tags)) if (t.source && t.source !== 'none' && !SOURCES.includes(t.source)) delete t.source;
   return tags;
 }
-/** Whether a user reported it: what the written summaries are about. */
-const byUser = (e: { source: string }): boolean => e.source === 'cs' || e.source === 'forum';
+/** A saved summary may predate a correction or the CS-only brief. Never present a mixed summary as CS. */
+export function customerSummary(summary: Summary | undefined, codes: string[]) {
+  if (!summary?.codes.length || !summary.codes.every(code => codes.includes(code))) return null;
+  const { en, zh, by, at } = summary;
+  return { en, zh, by, at, newer: codes.filter(code => !summary.codes.includes(code)).length };
+}
 /** The written summary of what escaped each version (an agent's, `scripts/quality.ts … summarize`). */
 export const readSummaries = (product: string, platform: string): Record<string, Summary> => idOk(product, platform) ? readJson<any>(tagFile(product, platform), {})?.summaries ?? {} : {};
 const NOTE = 'What was said about each bug that escaped a release: why it was missed (case: no case covered it; agent: a case covered it and the run missed it; scope: outside what the table tests) and the table that should have caught it; where it came from when eCL does not show it (source: cs, forum, qa = found by QA after the GM, or none = not an escape); where its fix went (fix: hotfix, later, open); and, for a bug added by hand, the version it escaped. summaries: what users reported on each version, written by an agent from the bugs in codes. Set on the Dashboard\'s Released versions tab or with scripts/quality.ts.';
@@ -177,7 +181,7 @@ export function saveSummaries(product: string, platform: string, given: Record<s
   for (const [version, t] of Object.entries(given)) {
     const row = rows.get(version); if (!row?.released) throw new Error(`${version} is not a released version on the ${platform} roadmap.`);
     const en = String(t?.en ?? '').trim(), zh = String(t?.zh ?? '').trim(); if (!en || !zh || en.length > 700 || zh.length > 700) throw new Error(`${version}: a summary needs "en" and "zh", at most 700 characters each.`);
-    all[version] = { en, zh, codes: row.escapes.filter(byUser).map(e => e.code).sort(), by: by.slice(0, 60), at: now.toISOString() };
+    all[version] = { en, zh, codes: row.escapes.filter(e => e.counted && e.source === 'cs').map(e => e.code).sort(), by: by.slice(0, 60), at: now.toISOString() };
   }
   writeSaid(product, platform, readTags(product, platform), all); return Object.keys(given);
 }
@@ -231,8 +235,17 @@ export function suggestTable(short: string, tables: string[]): string {
   return scored[0]?.id ?? '';
 }
 
-const kpiOf = (product: string, platform: string): { kpi: Kpi; set: boolean } => { const k = readJson<any>(join(LIBRARY, product, 'product.json'), {})?.[platform]?.kpi;
-  return k && typeof k === 'object' ? { kpi: { ...DEFAULT_KPI, ...Object.fromEntries(Object.entries(k).filter(([n, v]) => ['escapes_s12_max', 'dre_min', 'crash_free_min'].includes(n) ? Number.isFinite(v) : n === 'crash_not_below_previous' && typeof v === 'boolean')) } as Kpi, set: true } : { kpi: DEFAULT_KPI, set: false }; };
+function kpiOf(product: string, platform: string): { kpi: Kpi; set: boolean } {
+  const k = readJson<any>(join(LIBRARY, product, 'product.json'), {})?.[platform]?.kpi;
+  const overrides: Partial<Kpi> = {};
+  if (Number.isInteger(k?.escapes_s1_max) && k.escapes_s1_max >= 0) overrides.escapes_s1_max = k.escapes_s1_max;
+  if (typeof k?.crash_not_below_previous === 'boolean') overrides.crash_not_below_previous = k.crash_not_below_previous;
+  for (const name of ['crash_tolerance_pp', 'dre_min', 'crash_free_min'] as const) {
+    const value = k?.[name];
+    if (Number.isFinite(value) && value >= 0 && value <= 100) overrides[name] = value;
+  }
+  return { kpi: { ...DEFAULT_KPI, ...overrides }, set: Object.keys(overrides).length > 0 };
+}
 const verKey = (v: string) => v.split('.').map(n => n.padStart(6, '0')).join('.');
 
 // ---- which version a build belongs to, and when a customer's ticket was opened
@@ -310,10 +323,30 @@ export function qualityView(product: string, platform: string, opts: { dir?: str
   for (const [v, list] of byVersion) { const seen = new Set<string>();
     byVersion.set(v, [...list].sort((x, y) => Number(!!y.tag) - Number(!!x.tag) || Number(!!csNumber(y.bug?.short ?? '')) - Number(!!csNumber(x.bug?.short ?? ''))).filter(e => {
       if (!e.bug || (e.source !== 'cs' && e.source !== 'forum') || e.tag) return true; const t = bareTitle(e.bug); if (seen.has(t)) return false; seen.add(t); return true; })); }
+  // What customers reported and QA could not reproduce (user, 2026-12-28): a customer-service eBug eCL closed as
+  // 「NotReproducible」 is no confirmed defect and stays out of every figure above, but the problem was reported, so it
+  // is listed apart under the version it would have counted for, by the same rule; one that falls on no version of the
+  // roadmap (older than it, or before its first GM) is kept with the version the bug itself names. One a person added
+  // by its code is already in that version's list.
+  // The customers' eBugs eCL closed as no bug (NAB, New feature, Cancelled; user, 2026-12-28: "show the NAB, New feature
+  // and Cancelled CS eBugs too") are listed the same way, in a list of their own (`not_defect`), each with its status.
+  type Unrep = { code: string; short: string; status: string; severity: number | null; created: string; reported: string; named: string };
+  const unrep = new Map<string, Unrep[]>(), unrepLoose: Unrep[] = [], nodef = new Map<string, Unrep[]>(), nodefLoose: Unrep[] = [];
+  for (const b of every) { const nr = notReproduced(b);
+    if (!(nr || NOT_A_DEFECT.test(b.status.replace(/\s+/g, '').toLowerCase())) || escaped.has(b.code) || (tags[b.code]?.source ?? autoSource(b)) !== 'cs') continue;
+    const v = escapedFrom(b, 'cs'), day = reportedBy(b), e: Unrep = { code: b.code, short: b.short, status: b.status, severity: b.severity, created: b.created, reported: day < b.created ? day : '', named: b.seen || b.version };
+    const by = nr ? unrep : nodef;
+    if (v) by.set(v, [...(by.get(v) ?? []), e]); else (nr ? unrepLoose : nodefLoose).push(e); }
+  const bySeverity = (a: Unrep, b: Unrep) => (a.severity ?? 9) - (b.severity ?? 9) || b.created.localeCompare(a.created);
   const said = readSummaries(product, platform);
   // crash-free users over the first n days from launch: the days' users with no crash ÷ the days' users
-  const window = (version: string, n: number) => { const days = crash?.releases.find(r => r.version === version)?.days ?? []; if (!days.length || Math.max(...days.map(d => d.n)) < n - 1) return null;
-    const w = days.filter(d => d.n < n), users = w.reduce((s, d) => s + (d.users ?? 0), 0), hit = w.reduce((s, d) => s + (d.affected_users ?? 0), 0); return crashFree({ users, affected_users: hit }) ?? null; };
+  const window = (version: string, n: number) => {
+    const w = crash?.releases.find(r => r.version === version)?.days.filter(d => d.n < n) ?? [];
+    // A gap in the reading or an unreported crash count cannot establish a crash-free baseline.
+    if (w.length !== n || w.some(d => d.users == null || d.affected_users == null)) return null;
+    const users = w.reduce((s, d) => s + d.users!, 0), hit = w.reduce((s, d) => s + d.affected_users!, 0);
+    return crashFree({ users, affected_users: hit }) ?? null;
+  };
   const rows = shown.map(r => {
     const released = r.gm < today, crit = (b: { severity: number | null }) => (b.severity ?? 9) <= 2;
     // where the fix went: a person's word, else eCL's 「Close to build」 (a version off the roadmap is a hotfix), else open
@@ -322,9 +355,7 @@ export function qualityView(product: string, platform: string, opts: { dir?: str
     const list = (released ? byVersion.get(r.version) ?? [] : []).map(e => ({ code: e.code, short: e.bug?.short ?? '', status: e.bug?.status ?? '', severity: e.bug?.severity ?? null, created: e.bug?.created ?? '', cs: e.source === 'cs', ai: !!e.bug?.ai, open: e.bug ? !e.bug.closed : false,
       source: e.source, source_auto: e.source_auto, counted: e.source !== 'none', reported: e.bug && e.source !== 'qa' && reportedBy(e.bug) < e.bug.created ? reportedBy(e.bug) : '', kind: kindOf(e.bug), added: !!e.tag?.version, missing: !e.bug, ...fixOf(e), suggest: e.bug ? suggestTable(e.bug.short, tables) : '', tag: e.tag }))
       .sort((a, b) => Number(b.counted) - Number(a.counted) || (a.severity ?? 9) - (b.severity ?? 9) || b.created.localeCompare(a.created));
-    // The numbers count customer service's bugs only (user, 2026-12-23: "都改成只看CS issue當數字"): escaped, S1+S2 escaped,
-    // where the critical fixes went, DRE and the KPI light. What the forum and QA found after the GM stays in the
-    // version's list (`after`, `listed`, `forum`, `qa`) and in no number.
+    // Retain raw sources for diagnostics. Only CS eBugs enter the brief and its escape metrics.
     const after = list.filter(e => e.counted), escapes = after.filter(e => e.source === 'cs'), own = list.filter(e => e.source === 'qa'), n = (src: Source) => list.filter(e => e.source === src).length;
     // found before its release: QA's bugs of this version that did not escape it
     const finds = bugs.filter(b => b.version === r.version && autoSource(b) === 'qa' && !escaped.has(b.code));
@@ -334,26 +365,38 @@ export function qualityView(product: string, platform: string, opts: { dir?: str
     return { version: r.version, gm: r.gm, released, found: all.length, before: finds.length, qa: own.length, qa_kinds: { explore: own.filter(e => e.kind === 'explore').length, content: own.filter(e => e.kind === 'content').length, other: own.filter(e => e.kind === 'other').length },
       // the day most of them were filed, when that is most of them: one batch, not a stream of findings
       qa_batch: busy && busy[1] >= 5 && busy[1] / own.length >= 0.5 ? { day: busy[0], n: busy[1] } : null,
-      summary: sum ? { en: sum.en, zh: sum.zh, by: sum.by, at: sum.at, newer: after.filter(e => byUser(e) && !sum.codes.includes(e.code)).length } : null, cs: n('cs'), forum: n('forum'), listed: after.length, escaped: escapes.length, escapes_s12: escapes.filter(crit).length,
+      summary: customerSummary(sum, escapes.map(e => e.code)), cs: n('cs'), forum: n('forum'), listed: after.length, escaped: escapes.length,
+      escapes_s1: hard.filter(e => e.severity === 1).length, escapes_s12: hard.length,
       // the critical (S1+S2) ones, by where their fix went
       crit_hotfix: fixed('hotfix'), crit_later: fixed('later'), crit_open: fixed('open'), crit_unsaid: fixed(''),
       hotfixes: offRoadmap.filter(v => hotfixBase(v, rels) === r.version).sort((a, b) => verKey(a).localeCompare(verKey(b))),
       // nothing found before its GM under its number: no share to work out
       dre: released && finds.length ? pct(finds.length, finds.length + escapes.length) : null, s12_share: pct(all.filter(crit).length, all.length), ai_share: pct(all.filter(b => b.ai).length, all.length),
-      d7: window(r.version, 7), d30: window(r.version, 30), escapes: list };
+      d7: window(r.version, 7), d30: window(r.version, 30), escapes: list,
+      // reported by customers, not reproduced by QA: listed, in no figure of this row
+      not_reproduced: (released ? unrep.get(r.version) ?? [] : []).sort(bySeverity),
+      // reported by customers, closed in eCL as no bug (NAB, New feature, Cancelled): listed, in no figure
+      not_defect: (released ? nodef.get(r.version) ?? [] : []).sort(bySeverity) };
   });
   // the light of each released version: every threshold met, missed, or not yet to be judged
-  const lit = rows.map((r, i) => { if (!r.released) return { ...r, light: 'none' as const, checks: [] as { kpi: string; met: boolean | null; value: number | null; limit: number | null }[] };
-    const prev = rows.slice(0, i).reverse().find(x => x.released && x.d7 != null), checks: { kpi: string; met: boolean | null; value: number | null; limit: number | null }[] = [
-      { kpi: 'escapes_s12', met: store ? r.escapes_s12 <= kpi.escapes_s12_max : null, value: store ? r.escapes_s12 : null, limit: kpi.escapes_s12_max },
-      ...(kpi.crash_not_below_previous ? [{ kpi: 'crash_vs_previous', met: r.d7 != null && prev?.d7 != null ? r.d7 >= prev.d7 : null, value: r.d7, limit: prev?.d7 ?? null }] : []),
-      ...(kpi.dre_min != null ? [{ kpi: 'dre', met: r.dre != null ? r.dre >= kpi.dre_min : null, value: r.dre, limit: kpi.dre_min }] : []),
-      ...(kpi.crash_free_min != null ? [{ kpi: 'crash_free', met: r.d7 != null ? r.d7 >= kpi.crash_free_min : null, value: r.d7, limit: kpi.crash_free_min }] : [])];
+  const lit = rows.map((r, i) => {
+    const checks: KpiCheck[] = [];
+    if (!r.released) return { ...r, light: 'none' as const, checks };
+    checks.push({ kpi: 'escapes_s1', met: store ? r.escapes_s1 <= kpi.escapes_s1_max : null, value: store ? r.escapes_s1 : null, limit: kpi.escapes_s1_max });
+    if (kpi.crash_not_below_previous) {
+      const prev = rows.slice(0, i).reverse().find(x => x.released && x.d7 != null);
+      // Match crashFree's thousandths of a percentage point so equality at the boundary passes.
+      const limit = prev?.d7 == null ? null : Math.max(0, Math.round((prev.d7 - kpi.crash_tolerance_pp) * 1000) / 1000);
+      checks.push({ kpi: 'crash_vs_previous', value: r.d7, previous: prev?.d7 ?? undefined, previous_version: prev?.version,
+        limit, met: r.d7 != null && limit != null ? r.d7 >= limit : null });
+    }
+    if (kpi.dre_min != null) checks.push({ kpi: 'dre', met: r.dre != null ? r.dre >= kpi.dre_min : null, value: r.dre, limit: kpi.dre_min });
+    if (kpi.crash_free_min != null) checks.push({ kpi: 'crash_free', met: r.d7 != null ? r.d7 >= kpi.crash_free_min : null, value: r.d7, limit: kpi.crash_free_min });
     return { ...r, checks, light: checks.some(c => c.met === false) ? 'red' as const : checks.some(c => c.met == null) ? 'amber' as const : 'green' as const }; });
   // the open bugs on each of the last Mondays, by create and close time
   const monday = (d: string) => { const t = new Date(`${d}T00:00:00Z`); return new Date(t.getTime() - ((t.getUTCDay() + 6) % 7) * 86_400_000).toISOString().slice(0, 10); };
   const last = monday(today), trend = store ? Array.from({ length: TREND_WEEKS }, (_, i) => new Date(Date.parse(`${last}T00:00:00Z`) - (TREND_WEEKS - 1 - i) * 7 * 86_400_000).toISOString().slice(0, 10)).filter(d => d >= store.reached)
     .map(d => { const open = bugs.filter(b => !/^\s*\[CS\]/i.test(b.project) && b.created <= d && (!b.closed || b.closed > d)); return { monday: d, open: open.length, s12: open.filter(b => (b.severity ?? 9) <= 2).length }; }) : [];
   return { product, platform, ecl_product: eclProduct(product, platform), read: store ? { at: store.at, since: store.since, complete: store.complete, reached: store.reached, bugs: store.bugs.length, ...(store.error ? { error: store.error } : {}) } : null,
-    kpi, kpi_set: set, rows: lit.reverse(), trend, tables, versions: rels.filter(r => r.gm < today).map(r => r.version).reverse(), has_fix_builds: every.some(b => b.fixed != null), crash_source: crash?.source ?? '' };
+    kpi, kpi_set: set, rows: lit.reverse(), not_reproduced_unversioned: unrepLoose.sort(bySeverity), not_defect_unversioned: nodefLoose.sort(bySeverity), trend, tables, versions: rels.filter(r => r.gm < today).map(r => r.version).reverse(), has_fix_builds: every.some(b => b.fixed != null), crash_source: crash?.source ?? '' };
 }

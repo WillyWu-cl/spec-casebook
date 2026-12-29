@@ -4,7 +4,10 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { zstdCompressSync } from 'node:zlib';
-import { codexCalibration, codexLimits, codexMsg, codexMessagesForRun, codexRunMessages, codexShare, parseRollout, rolloutLines, weightOf, type Rollout } from '../lib/codex-usage.ts';
+import {
+  CODEX_LEDGER, CODEX_LIMITS, CODEX_SCOPE, codexCalibration, codexLimits, codexMsg, codexMessagesForRun, codexRunMessages,
+  codexShare, parseRollout, readCodexLimits, readCodexScope, readLedger, rolloutLines, syncCodex, validateCodexScope, weightOf, type Rollout,
+} from '../lib/codex-usage.ts';
 
 const meta = (id: string, x: Record<string, unknown> = {}) => JSON.stringify({ timestamp: '2026-12-14T08:00:00.000Z', type: 'session_meta', payload: { id, session_id: 'S', cwd: '/repo', source: 'vscode', ...x } });
 const use = (id: string, ts: string, input = 1000, cached = 900, output = 10) => JSON.stringify({ timestamp: ts, type: 'token_usage_record', payload: { response_id: id, model: 'gpt-6', usage: { input_tokens: input, cached_input_tokens: cached, cache_write_input_tokens: 0, output_tokens: output, reasoning_output_tokens: 4, total_tokens: input + output } } });
@@ -17,6 +20,15 @@ test('a usage record becomes a ledger line: cached input leaves input, reasoning
   assert.deepEqual({ ...m, t: 0 }, { id: 'resp_1', t: 0, ts: '2026-12-14T08:44:43.537Z', model: 'gpt-6', input: 12011, cacheWrite: 0, cacheRead: 10624, output: 101 });
   assert.equal(weightOf(m), 12011 + 10624 * 0.1 + 101 * 8);
   assert.equal(weightOf({ model: 'claude-opus-5-5', input: 10, cacheWrite: 100, cacheRead: 1000, output: 1 }), 10 + 125 + 100 + 5);   // Claude keeps the Progress page's ratios
+  const event = JSON.parse(use('resp_2', m.ts, 1000, 700, 65));
+  event.payload.usage.cache_write_input_tokens = 80;
+  const written = codexMsg(event)!;
+  assert.equal(written.input + written.cacheRead + written.cacheWrite + written.output, 1065);
+  assert.equal(written.input, 220);
+  event.payload.usage.cache_write_input_tokens = 301;
+  assert.equal(codexMsg(event), null); // impossible split
+  delete event.payload.usage.input_tokens;
+  assert.equal(codexMsg(event), null); // no invented zero for an incomplete record
 });
 
 test('a rollout names runs by its tool calls and what the user typed, not by the instructions the app puts in front', () => {
@@ -39,9 +51,12 @@ test('workers are whole for the first run folder they name when they worked on a
     R({ id: 'other', kind: 'spawned', parent: 'root', acts: true, msgs: [m('ot')], named: [named('2026-12-14-r4-full', 'tool', 'pdr/other')] }),
   ];
   const byFile = new Map(all.map(r => [r.file, r]));
-  const got = codexRunMessages(all.map(r => r.file), new Set(['2026-12-14-r4-full', '2026-12-14-r3-full']), 'pdr/x-feature', f => byFile.get(f) ?? null);
+  const claims = () => codexRunMessages(all.map(r => r.file), new Set(['2026-12-14-r4-full', '2026-12-14-r3-full']), 'pdr/x-feature', f => byFile.get(f) ?? null);
+  const got = claims();
   assert.deepEqual([...got.keys()], ['2026-12-14-r4-full']);
   assert.deepEqual(got.get('2026-12-14-r4-full')!.map(x => `${x.id}${x.whole ? ' whole' : ''}`).sort(), ['g1a whole', 'k1a whole', 'root1', 'w1a whole']);
+  all[0].acts = true; all[0].named.push(named('2026-12-14-r3-full'));
+  assert.deepEqual(claims(), got); // reading a sibling during the run does not give it this worker's root
 });
 
 const T = (h: number) => Date.parse('2026-12-14T00:00:00Z') + h * 3_600_000, reset = T(24 * 5) / 1000;
@@ -82,6 +97,7 @@ test('a model\'s rate: the upper quartile of its one-point intervals, the review
   const run = r.msgs.filter(m => ['d', 'g', 'e', 'h'].includes(m.id)), lim = codexLimits(run, ['/s/a.jsonl'], () => r), w = lim.windows[0];
   assert.deepEqual([w.basis.kind, w.basis.model, w.basis.ticks, w.rate, w.run.pctFrom, w.run.pctTo], ['model', 'gpt-6', 4, 1 / 2_000_000, 4, 9]);
   assert.deepEqual(run.map(m => codexShare(lim, m).week), [1, 0, 1, 1.5]);   // d by gpt-6's rate, the reviewer nothing, e by gpt-7's, h after the last rise
+  assert.equal(codexShare(lim, { ...run[0], model: 'gpt-unknown' }).week, null);
 });
 
 test('a run after the last rise of its window still has the window; a window the plan replaced is not the run\'s', () => {
@@ -89,6 +105,100 @@ test('a run after the last rise of its window still has the window; a window the
   const r = parseRollout('/s/a.jsonl', [meta2, count(1, 1), u('a', 2), count(2, 2), u('b', 3), count(3, 3), count(4, 1, later), u('c', 5), count(5, 2, later), u('d', 6), count(6, 3, later), u('e', 7), u('f', 8)].join('\n'))!;
   const lim = codexLimits(r.msgs.filter(m => m.id === 'e' || m.id === 'f'), ['/s/a.jsonl'], () => r);
   assert.deepEqual(lim.windows.map(w => [w.resetsAt, w.run.pctFrom, w.run.pctTo, w.basis.ticks]), [[later, 3, 3, 2]]);
+  const both = codexLimits(r.msgs, ['/s/a.jsonl'], () => r);
+  assert.equal(both.windows.length, 2);
+  both.windows[1].rates = { 'gpt-6': 2 / 1_000_000 };
+  assert.deepEqual(r.msgs.map(m => codexShare(both, m).week), [1, 1, 2, 2, 2, 2]); // no double charge during the overlap
+  both.windows[0].resetsAt = T(3.5) / 1000;
+  assert.equal(codexShare(both, { ...r.msgs[0], t: T(3.9) }).week, 2); // first response after a reset but before the new reading
+});
+
+const iso = (hour: number) => new Date(T(hour)).toISOString();
+test('an interrupted scope excludes later turns and clears stale local readings', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'codex-ended-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const folder = join(dir, '2026-12-14-r4-full'), file = join(dir, 'root.jsonl');
+  mkdirSync(folder);
+  writeFileSync(join(folder, CODEX_SCOPE), JSON.stringify({ root: 'P', start: iso(1) }));
+  writeFileSync(join(folder, CODEX_LIMITS), JSON.stringify({ windows: [{ minutes: 10080 }] }));
+  const end = JSON.stringify({ timestamp: iso(3), type: 'event_msg', payload: { type: 'turn_aborted' } });
+  writeFileSync(file, [meta('P'), u('run', 2), end, u('next', 4), count(5, 12)].join('\n'));
+  assert.equal(syncCodex(folder, 'pdr/x-feature', [], [file]).lines, 1);
+  assert.deepEqual(readLedger(join(folder, CODEX_LEDGER)).map(m => m.id), ['run']);
+  assert.deepEqual(readCodexLimits(folder)?.windows, []);
+});
+
+test('fallback matching distinguishes same-day runs of the same feature on two platforms', () => {
+  const r = parseRollout('/s/worker.jsonl', [meta('W', { source: { subagent: { thread_spawn: { parent_thread_id: 'P' } } } }),
+    tool('node scripts/device-android.ts ' + RUN + ' restart'), u('only-android', 1)].join('\n'))!;
+  const claims = (platform: string) => codexRunMessages([r.file], new Set(['2026-12-14-r4-full']), 'pdr/x-feature', () => r, platform);
+  assert.equal(claims('ios').size, 0);
+  assert.equal(claims('android').size, 1);
+});
+test('explicit boundaries use only observed account readings in the root tree and freeze the model rate at the cutoff', () => {
+  const scope = { root: 'T', start: iso(2), through: iso(6) };
+  const r = parseRollout('/s/a.jsonl', [meta2, count(0, 0), count(1, 1), count(2, 1), u('a', 3), count(4, 2), u('b', 5),
+    count(6, 2), count(7, 2), u('future', 8, 'gpt-6', 10_000_000), count(9, 3)].join('\n'))!;
+  const lim = codexLimits(r.msgs.slice(0, 2), [r.file], () => r, scope);
+  const w = lim.windows[0];
+  assert.deepEqual(w.run, { from: T(2), to: T(6), pctFrom: 1, pctTo: 2 });
+  assert.deepEqual([w.basis.ticks, w.basis.perPoint], [1, 1_000_000]);
+  assert.equal(codexLimits(r.msgs.slice(0, 2), [r.file], () => r).windows[0].basis.ticks, 1);
+  assert.equal(codexLimits(r.msgs.slice(0, 2), [r.file], () => r, { ...scope, root: 'different' }).windows.length, 0);
+});
+
+test('explicit ownership includes setup, nested helpers and wrap-up once, excluding inherited history and unrelated threads', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'codex-owned-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const run = RUN.split('/').at(-1)!, folder = join(dir, run), ledger = join(folder, CODEX_LEDGER), scopeFile = join(folder, CODEX_SCOPE);
+  mkdirSync(folder);
+  const scope = { root: 'P', start: iso(1), through: iso(5) };
+  assert.equal(readCodexScope(folder), null);
+  for (const bad of [{}, { ...scope, start: 'invalid' }, { ...scope, through: iso(0) }, { ...scope, root: '' }])
+    assert.throws(() => validateCodexScope(bad), /Invalid codex-scope/);
+  writeFileSync(scopeFile, JSON.stringify(scope));
+  assert.deepEqual(readCodexScope(folder), scope);
+  const inherited = JSON.parse(u('inherited', 3)); inherited.payload.thread_id = 'not-W';
+  const files = [
+    [meta('G', { parent_thread_id: 'W' }), u('nested', 3), count(4, 12)],
+    [meta('W', { source: { subagent: { thread_spawn: { parent_thread_id: 'P' } } } }), JSON.stringify(inherited), u('helper', 2), u('helper', 2)],
+    [meta('P'), u('prior', 0), count(1, 10), u('setup', 1), u('wrap', 5), u('later', 6), '{"type":"token_usage_record","payload":'],
+    [meta('other'), tool(`node scripts/device-android.ts ${RUN} restart`), u('unrelated', 4), count(4.5, 13)],
+  ].map((lines, i) => { const f = join(dir, i + '.jsonl'); writeFileSync(f, lines.join('\n')); return f; });
+  const sync = (sources = files) => syncCodex(folder, 'pdr/x-feature', [], sources);
+  const ids = () => readLedger(ledger).map(m => m.id).sort();
+  writeFileSync(ledger, JSON.stringify(codexMsg(JSON.parse(u('unrelated', 4)))) + '\n');
+  assert.equal(sync().added, 4); // four new responses even though the net increase is three
+  assert.deepEqual(ids(), ['helper', 'nested', 'setup', 'wrap']);
+  assert.deepEqual(readCodexLimits(folder)?.windows[0].run, { from: T(1), to: T(4), pctFrom: 10, pctTo: 12 });
+  assert.equal(sync().added, 0);
+  assert.equal(sync(files.slice(0, 2)).lines, 4); // missing root on another machine
+  writeFileSync(scopeFile, JSON.stringify({ root: 'P', start: iso(1) }));
+  assert.equal(sync().lines, 5);
+  writeFileSync(scopeFile, JSON.stringify(scope));
+  assert.equal(sync().lines, 4);
+  assert.deepEqual(ids(), ['helper', 'nested', 'setup', 'wrap']);
+});
+
+test('a scoped sibling reserves only its interval, and correcting an empty local ledger clears only its own stale limits', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'codex-sibling-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const run = RUN.split('/').at(-1)!, sibling = '2026-12-14-r3-full', folder = join(dir, run), file = join(dir, 'root.jsonl');
+  mkdirSync(folder); mkdirSync(join(dir, sibling));
+  writeFileSync(join(dir, sibling, CODEX_SCOPE), JSON.stringify({ root: 'P', start: iso(1), through: iso(3) }));
+  writeFileSync(file, [meta('P'), user(RUN), u('shared', 2), u('later', 4)].join('\n'));
+  const messages = codexMessagesForRun(folder, new Set([run, sibling]), 'pdr/x-feature', [file]);
+  assert.deepEqual(messages.map(m => m.id), ['later']);
+  const ledger = join(folder, CODEX_LEDGER);
+  const line = (id: string) => JSON.stringify(codexMsg(JSON.parse(u(id, 2)))) + '\n';
+  writeFileSync(ledger, line('shared') + line('remote'));
+  writeFileSync(join(folder, CODEX_LIMITS), JSON.stringify({ windows: [{ minutes: 10080 }] }));
+  assert.equal(syncCodex(folder, 'pdr/x-feature', [], [file]).lines, 1);
+  assert.equal(readCodexLimits(folder)?.windows.length, 1);
+  assert.deepEqual(readLedger(ledger).map(m => m.id), ['remote']);
+  writeFileSync(ledger, line('shared') + '\n');
+  assert.equal(syncCodex(folder, 'pdr/x-feature', [], [file]).lines, 0);
+  assert.equal(readCodexLimits(folder)?.windows.length, 0);
 });
 
 test('reusing a discarded run path excludes earlier worker responses only with an explicit start', t => {

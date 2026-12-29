@@ -52,7 +52,7 @@ still read 「Cinematic Reel Creator」 (CMS text, KP-184). Older entries (KP-09
 
 ## KP-185 Reel Creator's entries on 17.0.0
 - kind: fact · platform: android · use: analysis, run · tags: reel-creator, entry-point, editor, navigation
-- source: Reel Creator Opus Android run 2026-12-04-r1-full TC-086 – TC-097 (inbox I-061); Reel Creator AI Transition Android run 2026-12-04-r1-full R1-d, TC-086, TC-088 (inbox I-065); Reel Creator Opus Android run 2026-12-09-r2-full R2-e TC-088 – TC-098; Reel Creator AI Transition Android 2026-12-15-r6-full TC-082, TC-086, TC-089, TC-092; Reel Creator AI Transition Android run 2026-12-16-r7-full TC-082, TC-086, TC-089, TC-092; Reel Creator Opus Android run 2026-12-16-r4-full TC-086 – TC-098 (inbox I-268) · verified: 17.0.0 build 2612151 (2026-12-16)
+- source: Reel Creator Opus Android run 2026-12-04-r1-full TC-086 – TC-097 (inbox I-061); Reel Creator AI Transition Android run 2026-12-04-r1-full R1-d, TC-086, TC-088 (inbox I-065); Reel Creator Opus Android run 2026-12-09-r2-full R2-e TC-088 – TC-098; Reel Creator AI Transition Android 2026-12-15-r6-full TC-082, TC-086, TC-089, TC-092; Reel Creator AI Transition Android run 2026-12-16-r7-full TC-082, TC-086, TC-089, TC-092; Reel Creator Opus Android run 2026-12-16-r4-full TC-086 – TC-098 (inbox I-268); Reel Creator AI Transition Android run 2026-12-10-r3-full TC-086 – TC-097, R9-e TC-084, TC-088, TC-091 · verified: 17.0.0 build 2612151 (2026-12-16)
 
 Every entry (Launcher shortcut, AI Magic tab card, Global › AI Magic 8th, the Photo / PIP Photo first-layer button,
 KP-110) opens the new Reel Creator Home directly once the first-entry Demo has been seen, and brings nothing of the
@@ -60,10 +60,10 @@ selection in (KP-171). ‹ keeps the selection (KP-112). After generation, check
 
 ## KP-195 Android's Add Media has no Recents or My Cloud
 - kind: decision · platform: android · use: analysis, run, ebug · tags: add-media, picker, my-cloud, recents
-- source: eCL DRA262612P0084 and DRA262612P0085 closed NAB 2026-12-08 (read 2026-12-10, inbox I-147); Reel Creator Opus Android run 2026-12-09-r2-full TC-024, TC-042; Reel Creator Opus Android run 2026-12-10-r3-full TC-024, TC-042; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-025, TC-037, TC-024, Reel Creator AI Transition Android run 2026-12-14-r4-full TC-025, TC-027, TC-037; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-025, TC-027, TC-037; Reel Creator AI Transition Android run 2026-12-16-r7-full TC-025, TC-027, TC-037; Reel Creator Opus Android run 2026-12-15-r4-full; AI Music Generator Android run 2026-12-22-r1-full TC-029 · verified: 17.1.0 build 2612211 (2026-12-22)
+- source: eCL DRA262612P0084 and DRA262612P0085 closed NAB 2026-12-08 (read 2026-12-10, inbox I-147); Reel Creator Opus Android run 2026-12-09-r2-full TC-024, TC-042; Reel Creator Opus Android run 2026-12-10-r3-full TC-024, TC-042; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-025, TC-037, TC-024, Reel Creator AI Transition Android run 2026-12-14-r4-full TC-025, TC-027, TC-037; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-025, TC-027, TC-037; Reel Creator AI Transition Android run 2026-12-16-r7-full TC-025, TC-027, TC-037; Reel Creator Opus Android run 2026-12-15-r4-full; AI Music Generator Android run 2026-12-22-r1-full TC-029; Reel Creator AI Transition Android run 2026-12-10-r3-full R9-b TC-025 (the source row, KP-164) · verified: 17.1.0 build 2612211 (2026-12-22)
 
 The Media Picker's Recents and My Cloud are a PowerDirector iOS-only feature; Android's Add Media is local media (the
-album dropdown 「All ▾」) plus third-party stock (KP-164) by design. A spec drawing them is not asserted on Android.
+album dropdown 「All ▾」) plus third-party sources (stock, KP-164; Google Drive, Google Photos) by design. A spec drawing them is not asserted on Android.
 
 ## KP-218 iOS editor places that differ from the toolbar sheet
 - kind: fact · platform: ios · use: analysis · tags: entry-point, toolbar, editor

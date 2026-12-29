@@ -1,0 +1,11 @@
+# AI Music Generator R3 · Android · 2026-12-24 · Stage · 17.1.0.2612232 · TR261223-0075. Existing tickets listed only, no comment added.
+# ISS-AMG-23: whole pool searched for Music Generator and AI Music, plus the script's search of the drafts (dedupe-query.txt).
+# Read in full: DRA242412-0039 (no progress bar while playing, closed, 14.7.0, on every play), DRA242412-0037 and -0067 (closed, play icon and hidden waveform), DRA242412-0118 (closed, dragging the waveform), DRA262612P0287 and P0288 (colours), DRA262612P0280 (silence in the file). None covers a time that stays at 00:00 after a tab change.
+# All 17.1.0 titles checked, including the 15 design-check tickets DRA262612P0282 to P0296 on the same TR.
+DRA262612P0257	Unselecting 「Drill」 also breaks 「Sexy Drill」. Still fails on 2612232 (NeedCodeReview on 2026-12-24).	TC-028
+DRA262612P0272	The sort icon of 「Favorite」 disappears in 「Manage」. Still fails on 2612232 (NeedCodeReview on 2026-12-24).	TC-154
+DRA262612P0260	O-10, O-15, O-19. Songs asked at 00:30 run up to 02:23 on 2612232.	TC-068, TC-071, TC-072, TC-073, TC-075, TC-076, TC-077, TC-079, TC-081, TC-082, TC-085, TC-086, TC-087, TC-088, TC-089, TC-092, TC-093, TC-095, TC-096, TC-099, TC-100, TC-101, TC-102, TC-104, TC-105, TC-110, TC-111, TC-114, TC-116, TC-117, TC-168
+DRA262612P0280	O-10, O-15. Music goes on after a silent gap of 1.5 to 6.5 s inside the song (below -55 dB, 1 s or more), shorter than the ticket's 7.6 to 7.9 s.	TC-067, TC-075, TC-092, TC-101, TC-112, TC-117, TC-167
+DRA262612P0267	The clip on the timeline carries the name from before the rename.	TC-135
+DRA262612P0268	Text of the 「Permanently Delete」 dialog, seen beside the row.	TC-133
+# O-27, seen on 2612232 while preparing another row (TC-137 and TC-120 stay carried): DRA262612P0265 (list empty after an app-data clear and sign-in, Propose Wont Fix on 2026-12-24) and DRA262612P0269 (no 「Manage」 on the empty list).

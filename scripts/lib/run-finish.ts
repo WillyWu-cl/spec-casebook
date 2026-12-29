@@ -354,9 +354,11 @@ export function block(run: Run, name: Block): string {
       table(['Observation', 'Category', 'Closest case', 'Segment', 'Outcome', 'What'], obs.map(o => [o.id, o.category || '**none**', o.cases, o.segment, o.outcome ? `${o.outcome}: ${o.note}` : '**open**', firstSentence(o.text, 180)])));
   } else if (name === 'usage') {
     const u = runUsage(run.dir, rows), M = (x: number) => `${(x / 1e6).toFixed(2)} M`, vendors = [...new Set(u.rows.map(r => r.vendor))];
-    const sum = (rs: typeof u.rows, label: string, vendor: string) => [label, vendor, [...new Set(rs.flatMap(r => r.models))].join(', '), rs.reduce((s, r) => s + r.messages, 0), ...(['input', 'cacheWrite', 'cacheRead', 'output', 'weighted'] as const).map(k => M(rs.reduce((s, r) => s + r[k], 0)))];
+    const sum = (rs: typeof u.rows, label: string, vendor: string) => [label, vendor, [...new Set(rs.flatMap(r => r.models))].join(', '), rs.reduce((s, r) => s + r.messages, 0),
+      ...(['input', 'cacheWrite', 'cacheRead', 'output'] as const).map(k => M(rs.reduce((s, r) => s + r[k], 0))),
+      rs.reduce((s, r) => s + r.input + r.cacheWrite + r.cacheRead + r.output, 0).toLocaleString('en-US'), M(rs.reduce((s, r) => s + r.weighted, 0))];
     if (!u.rows.length) body.push('## AI usage', '', `No AI usage is recorded for this run: neither \`tokens.jsonl\` (Claude, kept by the pages server) nor \`${CODEX_LEDGER}\` (Codex, \`run-log.ts <run dir> usage --write\`) holds a message of it.`);
-    else body.push('## AI usage', '', table(['Segment', 'Made with', 'Model', 'AI steps', 'Input', 'Cache write', 'Cache read', 'Output', 'Weighted'],
+    else body.push('## AI usage', '', table(['Segment', 'Made with', 'Model', 'AI steps', 'Uncached input', 'Cache write', 'Cache read', 'Output', 'Raw tokens', 'Weighted'],
       [...u.rows.map(r => sum([r], r.segment, r.vendor)), ...vendors.map(v => sum(u.rows.filter(r => r.vendor === v), '**Total**', v))]), '',
       `Weighted: input-token equivalents by each model's own price ratios (${MODEL_WEIGHTS.map(w => `${w.vendor} input ${w.input}, cache write ${w.cacheWrite}, cache read ${w.cacheRead}, output ${w.output}`).join('; ')}). A message counts for the segment of the next case recorded after it.${u.assumed.length ? ` Assumed, not set by the team: ${u.assumed.join('; ')}.` : ''}`);
   } else if (name === 'time') {

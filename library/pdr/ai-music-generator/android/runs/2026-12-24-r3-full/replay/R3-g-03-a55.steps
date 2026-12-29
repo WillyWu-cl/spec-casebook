@@ -1,0 +1,108 @@
+# R3-g-03.steps with this phone's positions (A55, 1080 x 2340): TC-128, TC-129, TC-130, TC-195, TC-131 on the second song (y 867).
+# Starts and ends on My AI Music > Generated, the song pair on top. Share / Rename / Delete of the sheet: y 1773 / 1909 / 2044.
+case TC-128
+tap 1012 867 --on iv_my_music_song_more
+wait 1
+shot TC-128-menu --settle
+tap 540 920 --on action_bar_root
+wait 1
+id tv_my_music_manage
+wait 1
+shot TC-128-manage --settle
+id tv_my_music_cancel
+wait 1
+case TC-129
+tap 1012 867 --on iv_my_music_song_more
+wait 1
+tap 250 1909 --on action_bar_root
+waitfor et_rename_title --timeout 6
+shot TC-129-dialog --settle
+clear et_rename_title
+type "Project 01"
+shot TC-129-typed --settle
+hidekb
+wait 1
+shot TC-129-kbclosed --settle
+id btn_rename_ok
+wait 2
+shot TC-129-renamed --settle
+id iv_my_music_back
+waitfor iv_history --timeout 8
+id iv_history
+waitfor iv_my_music_song_play --timeout 10
+wait 1
+shot TC-129-reopened --settle
+case TC-130
+tap 1012 867 --on iv_my_music_song_more
+wait 1
+tap 250 1909 --on action_bar_root
+waitfor et_rename_title --timeout 6
+clear et_rename_title
+type "Another name"
+hidekb
+wait 1
+shot TC-130-typed --settle
+id btn_rename_cancel
+wait 1
+shot TC-130-cancelled --settle
+case TC-195
+tap 1012 867 --on iv_my_music_song_more
+wait 1
+tap 250 1909 --on action_bar_root
+waitfor et_rename_title --timeout 6
+hidekb
+wait 1
+shot TC-195-dialog --settle
+back
+wait 1
+shot TC-195-back --settle
+case TC-131
+tap 1012 867 --on iv_my_music_song_more
+wait 1
+tap 250 1909 --on action_bar_root
+waitfor et_rename_title --timeout 6
+clear et_rename_title
+hidekb
+wait 1
+shot TC-131-empty --settle
+id btn_rename_ok
+wait 1
+shot TC-131-empty-ok --settle
+tap 1012 867 --on iv_my_music_song_more
+wait 1
+tap 250 1909 --on action_bar_root
+waitfor et_rename_title --timeout 6
+clear et_rename_title
+type "   "
+hidekb
+wait 1
+id btn_rename_ok
+wait 1
+shot TC-131-spaces-ok --settle
+tap 1012 867 --on iv_my_music_song_more
+wait 1
+tap 250 1909 --on action_bar_root
+waitfor et_rename_title --timeout 6
+clear et_rename_title
+type "Long name test Long name test Long name test Long name test Long name test Long name test Long name test Long name test Long name test Long name test Long name test Long name test Long name test Long name test Long name test Long name test Long name test Long name test Long name test Long name test "
+hidekb
+wait 1
+shot TC-131-long --settle
+id btn_rename_ok
+wait 1
+shot TC-131-long-ok --settle
+tap 1012 867 --on iv_my_music_song_more
+wait 1
+tap 250 1909 --on action_bar_root
+waitfor et_rename_title --timeout 6
+clear et_rename_title
+type "Project 01"
+id et_rename_title
+wait 1
+shot TC-129-keyboard --settle
+back
+wait 1
+shot TC-129-keyboard-closed --settle
+id btn_rename_ok
+wait 1
+shot TC-131-restored --settle

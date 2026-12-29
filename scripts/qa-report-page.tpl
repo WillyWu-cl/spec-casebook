@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>__TITLE__</title>
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--fg:#1b1f24;--muted:#5b6470;--line:#d9dde3;--ok:#17803d;--fail:#c62828;--hold:#5b6470;--accent:#1a5fd0;--pre:#f0f2f5}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121417;--card:#1b1e23;--fg:#e6e8eb;--muted:#9aa3ad;--line:#2e333a;--ok:#4cc27a;--fail:#ff6b6b;--hold:#9aa3ad;--accent:#6ea2ff;--pre:#23272d}}
-:root[data-theme="dark"]{--bg:#121417;--card:#1b1e23;--fg:#e6e8eb;--muted:#9aa3ad;--line:#2e333a;--ok:#4cc27a;--fail:#ff6b6b;--nv:#e0b84a;--hold:#9aa3ad;--accent:#6ea2ff;--pre:#23272d}
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1b1f24;--muted:#5b6470;--line:#d9dde3;--ok:#17803d;--fail:#c62828;--hold:#5b6470;--accent:#1a5fd0;--pre:#f0f2f5;--on-accent:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121417;--card:#1b1e23;--fg:#e6e8eb;--muted:#9aa3ad;--line:#2e333a;--ok:#4cc27a;--fail:#ff6b6b;--hold:#9aa3ad;--accent:#6ea2ff;--pre:#23272d;--on-accent:#121417}}
+:root[data-theme="dark"]{--bg:#121417;--card:#1b1e23;--fg:#e6e8eb;--muted:#9aa3ad;--line:#2e333a;--ok:#4cc27a;--fail:#ff6b6b;--nv:#e0b84a;--hold:#9aa3ad;--accent:#6ea2ff;--pre:#23272d;--on-accent:#121417}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs-md, 15px)/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:1100px;margin:0 auto;padding:16px}
@@ -22,7 +22,7 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--pre);padding:10p
 .OK{color:var(--ok)}.Fail{color:var(--fail)}.Hold{color:var(--hold)}
 .row-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 select,button,textarea{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg, 8px);padding:6px 10px}
-button{cursor:pointer}button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button{cursor:pointer}button.primary{background:var(--accent);color:var(--on-accent,#fff);border-color:var(--accent)}
 textarea{width:100%;min-height:90px;font:var(--fs-sm, 13px)/1.45 ui-monospace,Menlo,monospace;resize:vertical}
 .edited{border-color:var(--accent)}
 .imgs{display:flex;gap:8px;overflow-x:auto;padding:4px 0}

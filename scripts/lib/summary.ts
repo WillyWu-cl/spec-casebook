@@ -390,7 +390,8 @@ export function addComment(product: string, platform: string, body: { by?: unkno
   if (!goodToken(body.token)) throw new Error('This browser could not sign the comment; reload the page.');
   if (t.comments.length >= 500) throw new Error('This thread is full (500 comments).');
   // an undone delete puts the comment back as it was (same id and time), for the browser that wrote it
-  const r = body.restore, back = r && /^[\w-]{6,40}$/.test(String(r.id)) && !t.comments.some(c => c.id === r.id) && !Number.isNaN(Date.parse(r.at));
+  // (an id is a string, 2026-12-28 review: one sent as a one-item list passed the check and doubled another writer's id)
+  const r = body.restore, back = typeof r?.id === 'string' && /^[\w-]{6,40}$/.test(r.id) && !t.comments.some(c => c.id === r.id) && !Number.isNaN(Date.parse(r.at));
   const c: Comment = { id: back ? String(r.id) : randomBytes(6).toString('hex'), at: back ? new Date(r.at).toISOString() : new Date().toISOString(), by: text(body.by, 60), text: words,
     on: back && typeof r.on === 'string' ? r.on.slice(0, 40) : readSummary(product, platform)?.written_at ?? '', k: keyOf(body.token) };
   writeThread(product, platform, { ...t, comments: [...t.comments, c].sort((a, b) => a.at.localeCompare(b.at)) });
@@ -401,7 +402,7 @@ export function deleteComment(product: string, platform: string, id: string, tok
   const t = readThread(product, platform), c = t.comments.find(x => x.id === id);
   if (!c) throw new Error('That comment is already gone.');
   if (!local && !(goodToken(token) && c.k === keyOf(token))) throw new Error('Only the browser that wrote a comment, or the computer running the pages, can delete it.');
-  writeThread(product, platform, { ...t, comments: t.comments.filter(x => x.id !== id) });
+  writeThread(product, platform, { ...t, comments: t.comments.filter(x => x !== c) });
   return c;
 }
 /** A reader asks for a new summary: kept until one is saved, and listed by `summary.ts due`. */

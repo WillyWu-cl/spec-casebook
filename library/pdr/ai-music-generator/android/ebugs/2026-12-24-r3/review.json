@@ -1,0 +1,12 @@
+{
+  "tr": "TR261223-0075",
+  "build": "2612232",
+  "trNote": "The TR header confirms 17.1.0.2612232, the build tested on the Galaxy A55.",
+  "lede": "One new finding. Of the 41 failures, 30 are carried with their R1 tickets, 2 are open tickets that still fail on this build and 9 are product questions.",
+  "why": {
+    "ISS-AMG-23": "Happened every time it was tried. S2, chosen by the reviewer on 2026-12-28: the Design's playing row counts as the requirement."
+  },
+  "related": {
+    "ISS-AMG-23": "No ticket covers a stuck time. Nearest: DRA242412-0039, closed (no progress bar at all in 14.7.0), and DRA262612P0288 (waveform colour)."
+  }
+}

@@ -612,6 +612,70 @@ test('watch: never saves over a hand capture, and takes only the frame drawn in 
   rmSync(dir, { recursive: true, force: true });
 });
 
+// ---- landscape frames (2026-12-24) ------------------------------------------------------------------------------------
+// A feature drawn both ways, in its own fixture: board 8:1 has an upright phone, the same screen turned (812 × 375), a
+// long landscape page (taller than wide), a dialog and a close-up that are wider than tall; board 9:1 has a phone and a
+// 690 × 330 note. Only what findScreens flags `landscape` has a side: a dialog or close-up is drawn on a phone held
+// either way, and a note 330 pt tall is not a phone.
+const LF = 'zztest/land-fixture', LFEAT = join(FD, 'land-fixture'), LEX = join(LFEAT, 'specs', '2026-01-01', 'extracted'), LOUT = join(LEX, 'figma-source', 'design', 'out');
+const landFixture = () => {
+  const frame = (id: string, parent: string, name: string, box: number[], lines: string[]) => [{ id, parent, type: 'FRAME', name, box, abs: box, depth: 1 },
+    ...lines.map((t, i) => ({ ...text(`${id}${i}`, id, t, [box[0] + 20, box[1] + 20 + 30 * i, 200, 20]), box: [box[0] + 20, box[1] + 20 + 30 * i, 200, 20], depth: 2 }))];
+  const gen = ['Describe your music', 'Instrumental', 'Generate', 'Recent tasks'];
+  put(join(LFEAT, 'specs', '2026-01-01', 'spec-set.json'), { feature: LF, folder: '2026-01-01', received_at: '2026-01-01T00:00:00Z', spec_set_sha256: 'x', files: [] });
+  put(join(LEX, 'figma-frames.json'), { files: { design: { fileKey: 'KEY456', page: '0:1' } } });
+  put(join(LOUT, '8-1.json'), { board: { id: '8:1', name: 'Both ways', box: [0, 0, 3000, 2500] }, nodes: [{ id: '8:1', parent: null, type: 'FRAME', name: 'Both ways', box: [0, 0, 3000, 2500], abs: [0, 0, 3000, 2500], depth: 0 },
+    ...frame('8:10', '8:1', 'Generator', [0, 0, 375, 812], gen),
+    ...frame('8:20', '8:1', 'Leave dialog', [500, 0, 270, 194], ['Leave this page?', 'Your music is not saved', 'Cancel', 'Leave']),
+    ...frame('8:30', '8:1', 'Generator_landscape', [0, 1000, 812, 375], gen),
+    ...frame('8:40', '8:1', 'Recent_landscape', [1000, 1000, 812, 1200], ['My AI Music', 'Generated', 'Favorite', 'Manage']),
+    ...frame('8:50', '8:1', 'Settings close-up', [1000, 0, 375, 350], ['Mode', 'Standard', 'Professional', 'Apply'])] });
+  put(join(LOUT, '9-1.json'), { board: { id: '9:1', name: 'Notes', box: [0, 3000, 2000, 900] }, nodes: [{ id: '9:1', parent: null, type: 'FRAME', name: 'Notes', box: [0, 0, 2000, 900], abs: [0, 3000, 2000, 900], depth: 0 },
+    ...frame('9:10', '9:1', 'Demo', [0, 0, 375, 812], ['Try It Now']), ...frame('9:20', '9:1', 'Node index', [500, 0, 690, 330], ['Generator 2885:55441', 'Recent task 2914:24883'])] });
+  const r = run('figma-source.ts', [LF, 'screens', 'design']);
+  assert.equal(r.status, 0, r.out);
+  return read(join(LOUT, 'screens.json'));
+};
+
+test('figma-source screens: a phone turned to landscape is a screen, a 690 × 330 note is not', () => {
+  const sc = landFixture(), flags = (id: string) => { const s = sc.find((x: any) => x.id === id); return s ? [!!s.landscape, !!s.partial, !!s.dialog] : null; };
+  assert.deepEqual(sc.map((s: any) => s.id).sort(), ['8:10', '8:20', '8:30', '8:40', '8:50', '9:10']);
+  assert.deepEqual(flags('8:10'), [false, false, false]);
+  assert.deepEqual(flags('8:30'), [true, false, false], '812 × 375: a phone on its side');
+  assert.deepEqual(flags('8:40'), [true, false, false], 'a long page as wide as the turned phone on its board');
+  assert.deepEqual(flags('8:50'), [false, true, false], 'a close-up wider than tall has no side');
+  assert.deepEqual(flags('8:20'), [false, true, true]);
+  assert.equal(flags('9:20'), null, '330 pt is no phone\'s short side (360–450): a note beside the phones');
+  rmSync(LFEAT, { recursive: true, force: true });
+});
+
+test('watch: a frame\'s side is its landscape flag only; a dialog or close-up wider than tall is taken either way', async () => {
+  const { armWatch, stateMismatch, watchSource } = await import('../lib/design-watch.ts');
+  const sc = landFixture(), dir = join(LFEAT, 'android', 'runs', 'r1'); mkdirSync(dir, { recursive: true });
+  // the plan carries each screen's flags as buildPlan does; 8:10 has none, as in a screens.json older than the flag
+  put(join(LFEAT, 'android', 'design', 'plan.json'), { spec_set: '2026-01-01', by_case: { 'TC-001': ['8:10', '8:20'] }, screens: sc.map((s: any) => ({ ...s, status: 'routed' })) });
+  const up = await pngOf([12, 12, 12], 40, 80), side = await pngOf([12, 12, 12], 80, 40);
+  for (const id of ['8:10', '8:20', '8:50']) assert.deepEqual(stateMismatch(dir, id, up, null), [], `${id} from an upright phone`);
+  for (const id of ['8:30', '8:40']) assert.match(stateMismatch(dir, id, up, null).join('\n'), /Figma draws it in landscape, the phone is in portrait/, id);
+  for (const id of ['8:30', '8:40', '8:20', '8:50']) assert.deepEqual(stateMismatch(dir, id, side, null), [], `${id} from a turned phone`);
+  assert.match(stateMismatch(dir, '8:10', side, null).join('\n'), /Figma draws it in portrait, the phone is in landscape/);
+  // the watch: an upright phone takes the dialog and the upright frame, never the turned twin with the same texts
+  const tv = (t: string, i: number) => `<android.widget.TextView class="android.widget.TextView" text="${t}" bounds="[60,${300 + 90 * i}][700,${360 + 90 * i}]" displayed="true"/>`;
+  const page = (w: number, h: number, lines: string[]) => `<hierarchy index="0" class="hierarchy" rotation="${w > h ? 1 : 0}" width="${w}" height="${h}">${lines.map(tv).join('')}</hierarchy>`;
+  const gen = ['Describe your music', 'Instrumental', 'Generate', 'Recent tasks'], shot = async () => Buffer.from('png');
+  writeFileSync(join(dir, '.case'), 'TC-001');
+  assert.match(armWatch(dir, 'TC-001').join('\n'), /watching 2 screen\(s\) of TC-001/);
+  const w = read(join(dir, '.design-watch.json')).screens;
+  assert.deepEqual(['8:10', '8:20', '8:30', '8:40', '8:50'].map(id => w[id].land), [false, null, true, true, null]);
+  assert.match(await watchSource(dir, page(1080, 2400, ['Leave this page?', 'Your music is not saved', 'Cancel', 'Leave']), shot, async () => ({ width: 1080, height: 2400 })) ?? '', /captured 8:20 Leave dialog automatically/);
+  const a = await watchSource(dir, page(1080, 2400, gen), shot, async () => ({ width: 1080, height: 2400 })) ?? '';
+  assert.match(a, /captured 8:10 Generator automatically/); assert.doesNotMatch(a, /8:30/);
+  assert.match(await watchSource(dir, page(2400, 1080, gen), shot, async () => ({ width: 2400, height: 1080 })) ?? '', /captured 8:30 Generator_landscape automatically/);
+  // a close-up is taken from a turned phone too
+  assert.match(await watchSource(dir, page(2400, 1080, ['Mode', 'Standard', 'Professional', 'Apply']), shot, async () => ({ width: 2400, height: 1080 })) ?? '', /captured 8:50 Settings close-up automatically/);
+  rmSync(LFEAT, { recursive: true, force: true });
+});
+
 // ---- figma-source receipts -------------------------------------------------------------------------------------------
 test('figma-source: scope.json records the list, boards read and ids not found', () => {
   const resp = join(EX, 'figma-source', 'design', 'responses');

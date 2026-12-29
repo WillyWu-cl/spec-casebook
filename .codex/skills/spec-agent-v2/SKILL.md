@@ -280,8 +280,9 @@ answer) in `new-case-notes.json`, and tell the user which rows each note became.
 **Question answers (user, 2026-11-04).** The Cases page lists the Open questions of the draft's `requirements.md` (else
 the approved table's) in a collapsed panel above the table, **Questions for the team**: each question in plain words,
 the assumption its rows use, its rows and an answer box; each row a question touches shows a small `Q-n ?` marker that
-opens it (no separate tab: the user wants the pages few and easy to read). **Save answers** works apart from the table
-Save and writes `library/<product>/<feature>/question-answers.json` (platform-scoped PM keys such as `<platform>:Q-4`,
+opens it (no separate tab: the user wants the pages few and easy to read). **Save answers** works apart from the table Save, from any computer that has the page open and on the
+hub (a saved answer has an **Edit** button; answers typed on the hub are fetched and written into the file by
+`scripts/questions.ts`), and writes `library/<product>/<feature>/question-answers.json` (platform-scoped PM keys such as `<platform>:Q-4`,
 legacy Q-id keys, original text and `status: "open"`). For `[PM]` use `references/pm-questions.md`. For device questions describe what is unclear,
 where the sources differ and what the rows assume, ending `Assumption: …` and the R- and TC- ids (the panel shows
 the ids as row links). Whenever the user says answers are in, and before any other work on the feature, run

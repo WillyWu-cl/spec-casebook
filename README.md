@@ -22,8 +22,9 @@ is fixed for every future spec; tables are never padded by copying another tool'
 
 The repo is self-contained: a table, a run or a filing needs no other QA repository.
 
-> **New here?** Clone, install (below), open the folder in your agent and type **`/capabilities`**. It lists what
-> the repo can do, what each capability needs from you and whether this computer is ready.
+> **Ask anything about this repo** with `/capabilities` followed by a question. Ask why a number changed,
+> where to find a file, how a rule works or what to check after an error. Use `/capabilities` alone for the menu.
+> **`/install`** installs the software this computer lacks, for everything the repo can use or for one part.
 
 ---
 
@@ -38,6 +39,7 @@ The repo is self-contained: a table, a run or a filing needs no other QA reposit
   - [What to ask for](#what-to-ask-for)
   - [Building or updating a table](#building-or-updating-a-table)
   - [Running a table on a phone](#running-a-table-on-a-phone)
+  - [Run analysis and optimization](#run-analysis-and-optimization)
   - [Filing eBugs](#filing-ebugs)
   - [Verifying bugs and QA Reports](#verifying-bugs-and-qa-reports)
   - [Converting a table to AT](#converting-a-table-to-at)
@@ -113,7 +115,7 @@ flowchart LR
 | **Board** | One titled frame group in the spec (Main flow, Error Handling, a dated update board), listed in `boards.json`. |
 | **Requirement** | One testable statement from the spec, `R-001`, with its source tag (`[PM:<board>]`, `[DS:<board>]`, `[MX:<board>]`, an arrow, a ledger entry, a build note). |
 | **Case (row)** | `TC-001`: Section, Precondition, Action, Expected Result, Priority, Spec Ref, Notes. IDs are never reused or renumbered. |
-| **Approved table** | `cases.csv`, the feature's correct answer. Changed only through the review page's Save or an explicit request; each Save is a new version. |
+| **Approved table** | `cases.csv` is authoritative. A Save from a new draft creates a version. Saving that draft again updates the same version. Changes require review Save or an explicit request. |
 | **Draft** | A proposed change: `draft.csv` with a `Change` column (`new`, `modified`, `removed`, `unchanged`), `requirements.md`, `update-plan.md`. |
 | **Request ledger** | `requests.md` in the feature folder: every request from you, a colleague, a reviewer or RD, numbered `REQ-001`… and re-applied on every draft. |
 | **Open question** | A product decision (`Q-12 [PM]`) goes to Knowledge Center. A device question has an observing row and an outcome at wrap-up. |
@@ -170,6 +172,26 @@ git clone -c core.autocrlf=false git@github.com:ethan-hsu-cl/spec-agent-v2.git
 
 You need **Node 22.18 or newer** (it runs the TypeScript directly), **Git** and **Python 3**.
 
+**In one go.** With Node installed, one script installs the rest, on macOS (Homebrew) and Windows (winget). It
+shows its plan first and changes nothing until `--apply`:
+
+```bash
+node scripts/install.ts
+```
+
+```bash
+node scripts/install.ts --apply
+```
+
+That is everything the repo can use on this OS: the base below, the phone tools of Setup 4 and 4b, rsync for the
+hub, ffmpeg. For one part only, name it: `node scripts/install.ts hub --apply`, `… run-android --apply`, `… ebugs
+--apply` (`--list` shows the parts and each one's tools; `base` is this section alone). Only what is missing is
+installed: nothing already there is upgraded or removed. A licence is accepted only with `--accept-licenses`; what
+needs your password, your Apple ID or a system prompt is listed for you to do. In the agent: **`/install`**, or
+"install what the hub needs". Sign-ins and tokens are not software: Setup 5 to 6.
+
+**By hand**, the base is:
+
 ```bash
 npm install
 ```
@@ -203,6 +225,7 @@ runs:
 | iPhone runs (`device.ts`, `app-setup.ts`) | ✓ | ✗ |
 | Android runs (`device-android.ts`) | ✓ | ✓ |
 | eBug drafts, format check, filing, QA Reports | ✓ | ✓ |
+| Sending files to the hub (`hub.ts push`) | ✓ | ✓ once rsync is installed: `node scripts/install.ts hub --apply` |
 
 <details>
 <summary><b>Windows notes</b></summary>
@@ -214,6 +237,11 @@ runs:
 - Python is usually `python` or `py -3`; use that wherever the skills write `python3`.
 - `~` in these docs is your user folder (`%USERPROFILE%`).
 - Set a variable for the session with `$env:NAME = "value"` (PowerShell) or `export NAME=value` (Git Bash).
+- **Sending files to the hub needs rsync, and Windows has none.** `node scripts/install.ts hub --apply` installs
+  MSYS2 (`winget install -e --id MSYS2.MSYS2`) and, in it, rsync with the ssh that belongs to it (`pacman -S rsync
+  openssh`). Nothing is added to PATH: `hub.ts` finds `C:\msys64\usr\bin\rsync.exe` itself and runs it with its own
+  ssh (Windows' own ssh cannot carry it). Elsewhere: set `SPEC_AGENT_V2_RSYNC` to `rsync.exe`. Check with
+  `node scripts/hub.ts push <product> --dry-run`, which signs in and sends nothing.
 
 </details>
 
@@ -227,12 +255,20 @@ node scripts/status.ts
 node scripts/capabilities.ts
 ```
 
-The second shows, per capability, **Ready** or what is missing and how to fix it.
+The second shows, per capability, **Ready** or what is missing and how to fix it. Ready means present: it does not test
+whether a token or a sign-in still works.
+For a QA Report (`qr`), translation test (`mui`) or design check (`design`), the command shows iOS and Android
+separately. Use `node scripts/capabilities.ts design --platform ios` or `--platform android` to check one platform.
+
+**Accounts, connectors and tokens in one place:**
+[`guides-accounts.md`](.claude/skills/capabilities/references/guides-accounts.md) lists which ones each kind of work
+needs and, for each, how to get, keep, test and renew it: GitHub, eCL, Figma, Atlassian, Jenkins / ReportPortal,
+iDelphiva, mail, Knowledge Center and the browser pane's sign-ins. Or ask the agent: "Set up my accounts for filing eBugs."
 
 ### 4. iPhone (for iOS runs)
 
-macOS only. The scripts drive the QA iPhone through Appium's XCUITest driver, which builds WebDriverAgent (WDA) on
-the phone with Xcode. The scripts reuse a live session and never stop Appium or WDA.
+macOS only. `device.ts` starts the shared iOS Appium server on port 4723 if needed. With a signed WebDriverAgent
+(WDA) build and its `.xctestrun` file, the script launches WDA itself and gives Appium's XCUITest driver its URL.
 
 1. Install **Xcode**, open it once, and sign in under Xcode › Settings › Accounts with an Apple ID in the team that
    signs WDA (the QA team, `LR55RBG94F`, by default).
@@ -249,37 +285,37 @@ the phone with Xcode. The scripts reuse a live session and never stop Appium or 
 3. On the iPhone: install the QA build from TestFlight, connect by USB and tap **Trust**, turn on Settings › Privacy &
    Security › **Developer Mode** (it restarts), then Settings › Developer › **Enable UI Automation**, and set
    Auto-Lock to **Never**.
-4. Start Appium in its own terminal and leave it running (port 4723):
+4. Set the phone's UDID below. Use a signed build in `~/Library/Developer/Xcode/DerivedData/WebDriverAgent-*`.
+   To make or renew it, follow the [WDA build instructions](.claude/skills/spec-agent-v2/references/run-ios.md#step-1-the-device-session-and-wda)
+   for `xcodebuild build-for-testing`. If the phone lacks WDA, use `node scripts/device.ts <run dir> install-wda`.
+   If prompted, trust the Developer App certificate under Settings › General › VPN & Device Management.
+5. Reuse a live session. If none is available, run `node scripts/device.ts <run dir> start`. Use
+   `node scripts/device.ts <run dir> status` to check the session and provisioning profile expiry.
 
-   ```bash
-   appium --relaxed-security
-   ```
-
-5. Set the variables below and run `node scripts/device.ts <run dir> start`. The first start builds WDA (a few
-   minutes). On an untrusted-certificate BLOCKER, trust the Developer App certificate on the phone (Settings ›
-   General › VPN & Device Management) and start again.
-
-After that, every segment begins with `device.ts <run dir> restart`. **Never uninstall WDA** from the phone: it then
-forgets the certificate trust.
+Each segment begins with `device.ts <run dir> restart`, which keeps a live session less than three hours old.
+Leave the shared server running. **Never uninstall WDA or its trust anchor** from the phone.
 
 | Variable | What it is | Default |
 | --- | --- | --- |
-| `SPEC_AGENT_V2_UDID` | The phone's UDID (`xcrun xctrace list devices`), or pass it to `device.ts start <udid>` | none, required |
-| `SPEC_AGENT_V2_WDA_TEAM` | Apple team ID that signs WebDriverAgent | `LR55RBG94F` |
-| `SPEC_AGENT_V2_WDA_BUNDLE` | Bundle ID of your WebDriverAgentRunner | `com.cyberlinkqa1-4.WebDriverAgentRunner` |
+| `SPEC_AGENT_V2_UDID` | The phone's UDID (`xcrun xctrace list devices`), or pass it to `device.ts <run dir> start <udid>` | none, required |
+| `SPEC_AGENT_V2_WDA_DERIVED` | Pin the DerivedData folder of a signed WDA build | Prefers a usable build matching the phone, then the newest usable build |
+| `SPEC_AGENT_V2_WDA_TEAM` | Team ID for the fallback Appium launch | Selected build's team or `LR55RBG94F` |
+| `SPEC_AGENT_V2_WDA_BUNDLE` | Runner bundle ID for the fallback Appium launch | Selected build's bundle or `com.cyberlinkqa1-4.WebDriverAgentRunner` |
+| `APPIUM_URL` | Shared iOS Appium server | `http://127.0.0.1:4723` |
 | `SPEC_AGENT_V2_APP_BUNDLE` | Bundle ID of the app under test | from the product's `product.json` |
 | `SPEC_AGENT_V2_APP_NAME` | The app name TestFlight lists (`app-setup.ts reinstall`) | from `product.json` |
 
 ```bash
-export SPEC_AGENT_V2_UDID=<your phone UDID> SPEC_AGENT_V2_WDA_TEAM=<team ID> SPEC_AGENT_V2_WDA_BUNDLE=<bundle ID>
+export SPEC_AGENT_V2_UDID="<your phone UDID>"
 ```
 
-Set the WDA values only if you signed WebDriverAgent under another account. The run folder remembers the UDID in
-`.udid`; the older `PDR_*` spellings still work.
+The run folder remembers the UDID in `.udid`. The older `PDR_*` spellings still work.
 
 ### 4b. Android phone (for Android runs)
 
-`scripts/device-android.ts` (Appium + UiAutomator2) takes the same commands as `device.ts`. One-time setup on a Mac:
+`scripts/device-android.ts` (Appium + UiAutomator2) takes the same commands as `device.ts`. One-time setup on a Mac,
+which `node scripts/install.ts run-android --apply` does for whatever is missing (the SDK licences only with
+`--accept-licenses`); by hand:
 
 ```bash
 brew install --cask android-platform-tools android-commandlinetools
@@ -302,7 +338,8 @@ appium driver install uiautomator2
 ```
 
 On Windows, get `adb` from Android Studio's SDK Manager or `winget install Google.PlatformTools`, plus Java 17
-(`JAVA_HOME`), `ANDROID_HOME` and the same Appium driver.
+(`JAVA_HOME`), `ANDROID_HOME` and the same Appium driver. `node scripts/install.ts run-android --apply` installs the
+platform-tools, Java 17, Appium and the driver; the SDK's build-tools and the two variables stay yours.
 
 On the phone (your part; these are system settings): Developer options › **USB debugging** on, accept 「Allow USB
 debugging?」 with *Always allow from this computer*, a screen lock of None or Swipe (a PIN stops the script), and
@@ -432,7 +469,14 @@ codex mcp login atlassian
 
 Store your personal ECL API token in `~/.ecl_token` (from <https://ecl.cyberlink.com/sso/mgm/tokenPage>; on Windows
 `%USERPROFILE%\.ecl_token`). It is used for dedupe searches, filing, QA Reports and reading tickets back. Keep it out
-of the repo.
+of the repo. With the token copied, on a Mac:
+
+```bash
+pbpaste | tr -d '[:space:]' > ~/.ecl_token && chmod 600 ~/.ecl_token
+```
+
+The command that tests it, and the other accounts (AT results, crash rates, GAI engines, Knowledge Center), are in
+[`guides-accounts.md`](.claude/skills/capabilities/references/guides-accounts.md).
 
 ### 7. Open the folder in your agent
 
@@ -442,12 +486,29 @@ of the repo.
 
 ### What to ask for
 
+The [capabilities skill](.claude/skills/capabilities/SKILL.md) answers from the current checkout.
+**Ask** for an explanation or status. **Diagnose** a problem from saved evidence. **Do** a task by
+requesting it directly. Questions alone start no device session, account test, server, filing or upload.
+For machine readiness, name a workflow or request a full setup check.
+
+| Example question | Reference |
+|---|---|
+| How does a spec become a test and which configuration wins? | [Architecture](.claude/skills/capabilities/references/architecture.md) |
+| Which drafts or questions are still open? Why does this case exist? | [Repository questions](.claude/skills/capabilities/references/repo-questions.md) |
+| Save returned 409. How do I keep my edits? | [Troubleshooting](.claude/skills/capabilities/references/troubleshooting.md) |
+| Why did a failed case become a pass on the Dashboard? | [Metrics and status](.claude/skills/capabilities/references/metrics-and-status.md) |
+| Which files reach Git and which reach the hub? | [Data and sharing](.claude/skills/capabilities/references/data-and-sharing.md) |
+| What runs automatically when I open the Dashboard? | [Automation and schedules](.claude/skills/capabilities/references/automation-and-schedules.md) |
+| What changed recently? Where should I add a test? | [Development](.claude/skills/capabilities/references/development.md) |
+
 | You want to… | Say something like… |
 | --- | --- |
 | See what the repo can do, where things are kept, how to start the pages | `/capabilities` (covers every part of the repo) |
+| Install what this computer lacks | `/install` (everything this OS can use), or "Install what the hub needs", "Install what Android runs need" (only that part) |
 | Make a new table | "Make the test cases for AI Mini Drama from these spec files" (attach files, a Figma link or a Jira ticket link) |
 | Make a table from a Jira ticket | "Run spec agent v2 on <ticket link>" (the ticket's PM and Design links, text, attachments and comments are the spec, for its project's platform only) |
-| Read a Kanban ticket | "Look at PDRA-700" or paste its link (summary, scope, status, Figma links; read-only) |
+| Read a Kanban ticket (`jira`) | "Summarize PDRA-700's scope, status and Figma links. Leave the ticket and tables unchanged." |
+| Check for spec changes in Figma (`figma-changes`) | "Which boards and wording changed since the last read, and which requirements do they affect?" |
 | Update for a new spec | "Here's the newest PM spec" (attach it) |
 | Reuse an approved table | Give the same spec files; the agent names the approved version and asks |
 | Add a check or a rule | "Add a check for …", "From now on …" (it goes in the request ledger) |
@@ -455,6 +516,9 @@ of the repo.
 | Answer open questions | "Q-12: use the newer one" (answers become ledger entries and row changes) |
 | Run a table | "Run the AI Mini Drama Android table on the phone, phase by phase" |
 | Continue a run | "Continue the run" (resumes from the last checkpoint) |
+| Estimate app credits (`credits`) | "How many credits will the remaining cases need, including a margin for retries?" |
+| Inspect a run (`run-analysis`) | "Show raw tokens, estimated usage, account-wide percentages and time for this run. Compare segment A with the last round." |
+| Check repeat runs (`replay`) | "From past runs, which routes could we replay and what could carrying known failures forward miss?" |
 | Compare completed runs | "Compare the original and new test processes for managers" ([report format](.claude/skills/spec-agent-v2/references/run-comparison.md)) |
 | Recheck the open questions | "Do a run to check the open questions for …" (only the rows of the questions a run left not reached) |
 | Draft and file eBugs | "Draft the eBugs for P23", then sign off on the review page and "file them" |
@@ -463,11 +527,14 @@ of the repo.
 | Run the MUI test | "Run the MUI phase for …" (only on request, never part of a full run) |
 | Test event tracking (Mixpanel, UMA) | "Test the Mixpanel / UMA events in <sheet link>" (`qa_log_check`: the sheet becomes expectations, the app's log is scored against them) |
 | Test a push notification campaign | "Test the push in <MSR or TR link> on Android" (`push-notification`: each language sent from the MSR's QA Test Push, text and deep link checked on the phone, then the QR) |
-| Check the app against the Design | "Does the app match the Design for …?" |
+| Review Android translations offline (`mui-strings`) | "Check this APK for missing translations and changed placeholders." |
+| Check the app against the Design | "Check this iOS build against the Design link, even without a test table." |
+| Refresh the GAI engines (`gai`) | "Update the GAI engines using the original Excel file from Microsoft 365 MCP." |
 | Teach it a fact | "Remember that …" or hand over notes (domain knowledge) |
 | See what it knows and is told | "Show me the knowledge page" (Settings › Rules and knowledge), or "What do you know about … on PowerDirector?" |
 | Add a standing rule | "From now on …" (every product) or "For PhotoDirector only …" (its profile) |
 | Start or share the pages | "Open the Dashboard", "Start the pages so my colleague can open them" |
+| Find the shared Dashboard (`hub`) | "Show me the hub where I can see runs from all our computers." |
 | See tables and results | "Open the Dashboard" |
 | Compare with the spec agent v1 | "Compare the spec agent v2 with the spec agent v1" (report only, adds no rows) |
 
@@ -494,8 +561,9 @@ Before any work on a feature, the agent reads its product's profile (`node scrip
 4. **Value check**, then the draft (`draft.csv`), built by a `build-draft.ts` kept in the draft folder.
 5. **`check.ts` must pass**: every row traces to a requirement, every arrow is walked, every control pressed (inputs
    also dismissed), every ledger entry cited, every grid filled, device questions observed by rows and PM decisions queued separately.
-6. **Review** on the Cases tab of the pages server (or `review.ts`). Edit, Keep or Delete rows, add cases in free
-   text, then **Save as approved table**. The previous version moves to `history/`.
+6. **Review** on Cases. Edit, keep or delete rows. **Save answers** records replies separately.
+   **Save as approved table** saves rows and records **Add case** notes for the next draft. A different draft
+   archives the previous version under `history/`. Saving the same draft again keeps its version.
 7. **Chinese copy**: `zh-copy.ts … export`, translate the batches, `merge`. Only rows the Save changed are translated
    again.
 
@@ -536,7 +604,14 @@ for one question and a final confirmation. Never combine a dry run with a live a
 - **Each segment runs in a clean agent context.** The chat you talk to only orchestrates and doesn't ask between
   segments. Each segment's agent reads one brief (`segment-brief.ts`): the run rules, the product's rules and the
   knowledge its rows need, cut from the files, instead of reading them all again. A background `run-watchdog.ts` wakes it when a segment finishes or stalls, so it never polls.
-- A run starts the pages server; the **Progress** tab shows every case, checkpoint, time and token use as it goes.
+- A run starts the pages server. The **Progress** tab shows every case, checkpoint, time and token use as it goes.
+  For Codex, `run-log.ts init` records the current thread and task start in `codex-scope.json` when the local
+  session is available. The first `report-tables --write` after all cases and wrap-up steps are recorded fixes the
+  cutoff. Setup and review by that thread and its workers count once, including work outside phone activity.
+  Earlier runs without a scope still use transcript references and active spans. `usage --write` refreshes both
+  ledgers. The raw total includes cached inputs once and reasoning within output. Weighted tokens estimate plan
+  usage. The account percentage also includes other work. For manual snapshots use `usage-log.ts --provider
+  claude|codex` and mark a new run's first reading with `--baseline`.
 - Rows that leave a state the UI can't undo (「Don't show again」) run after every row that needs the old state.
 - After every segment, app logs are pulled and cut per case (`log-slice.ts`), and every failure's credit charge and
   refund is checked.
@@ -554,6 +629,24 @@ for one question and a final confirmation. Never combine a dry run with a live a
   question marked determined, to be filed or still not reached with what was narrowed. A question about a Figma page
   that was never read is settled by reading that page, not on the phone.
 
+### Run analysis and optimization
+
+These checks use saved files and need no phone.
+
+- **Usage and timing.** `node scripts/run-log.ts <run dir> usage` reads the Claude and Codex ledgers by segment.
+  Keep raw tokens separate from weighted estimates and account-wide plan readings. Use
+  `node scripts/run-compare.ts <run dir> [<second run dir>]` to inspect one run or compare matching cases across
+  two runs. Filter with `--cases TC-001,TC-002` or `--segments a,d`. Check that usage sources match. Report total
+  elapsed time, active time and the portion of active time spent waiting separately.
+- **Replay and known failures.** `node scripts/replay.ts --backtest <feature> <platform>` checks whether later
+  runs followed earlier routes. `node scripts/carry-check.ts <feature> <platform> --cases` shows where a carried
+  failure could have hidden a different result. Only a phone run verifies replay, and missing historical eBug
+  statuses can inflate the count of missed changes.
+- **App credits.** `node scripts/credits.ts <run dir>` estimates remaining spend and adds a 25% margin. Add
+  `--segment <id>` to limit the estimate. This spends no credits.
+- **Tool calls.** With local Claude transcripts, `node scripts/run-calls.ts <run dir>` groups calls by case
+  and flags repeated starts, fixed waits and opportunities to combine calls. These are estimates for review.
+
 ### Filing eBugs
 
 Failed cases that share a defect become one draft entry: numbered one-action Repro steps, a Spec Link, an image, and
@@ -567,7 +660,8 @@ the log excerpt when a log shows the cause. The batch is deduplicated against EC
 `/qa-report <TR>` (the `qa-report` skill) verifies the tester's bugs on the TR's build in **one ordered journey**,
 reading RD's notes first and judging each bug against today's spec. The QR lists only OK and Fail rows, names the
 phone's signed-in account, and uploads each bug's screenshots and logs to that eBug. You approve `qr-review.html`
-before the IF3 form is filled and saved once.
+before the IF3 form is filled and saved once. A request or product profile can override the default tester
+scope. Incomplete checks stay on Hold in the draft and remain unverified on the TR.
 
 ### Converting a table to AT
 
@@ -589,14 +683,18 @@ into the Regression (AT) list.
 ### MUI (translation) test
 
 A table can end with an `MUI` section (translation and truncation, screen × language). MUI is **its own phase, run
-only on request**. Android translations are read straight from the build's APK (`mui-strings.ts`, no phone); the
-phone walks each language for truncation. Translation bugs go to PC-Doc; truncation and layout to RD.
+only on request**. To check Android strings offline, use `node scripts/mui-strings.ts <feature> --apk <file.apk>`
+with the Android SDK's `aapt2`. It flags missing translations, English text and placeholder differences for review.
+Truncation requires a phone walk in each language. Translation bugs go to PC-Doc and truncation and layout to RD.
 
 ### Design check and full Figma data
 
 The `figma` skill ([`SKILL.md`](.claude/skills/figma/SKILL.md)) answers "does the app match the Design?" screen by
 screen, and reads the Design file's full data when someone needs it. It works beside the spec agent v2 or on its own.
 
+- **Changes since the last spec read.** For a feature with saved board fingerprints, `figma-check.ts` prepares a
+  check per Figma file. After the agent compares the replies and reads the changed groups, `figma-text.ts` lists
+  added and removed wording and links it to traced requirements where available.
 - **Source read** ([`source.md`](.claude/skills/figma/references/source.md)): every node's geometry, styling, text,
   components, variables and arrows, by one Figma REST call plus one `use_figma` call (`figma-rest.ts`), or the
   `use_figma`-only route (`figma-source.ts`) when asked. A later read touches only changed boards.
@@ -609,8 +707,8 @@ screen, and reads the Design file's full data when someone needs it. It works be
 
   1. **Plan**: each Design screen with the spec agent v2 row that reaches it (else a path along the Design's arrows). A
      screen only the Design reaches is a gap for the analysis.
-  2. **Capture**: during a spec agent v2 run, captures happen automatically; a design pass alone walks only what the runs
-     left (`screens --left <run>`).
+  2. **Capture** screens automatically during a table run or follow the Design's arrows for a standalone pass.
+     If a routed screen is missing or in the wrong state, repeat the full capture pass.
   3. **Check**: `check <run>` measures each capture against Figma: text and its words, place, truncation, wrapping,
      padding, borders, gaps, font size, colours, icons.
   4. **Review**: two independent passes, then `settle`.
@@ -637,14 +735,31 @@ second start just prints the running server's address.
 **The Dashboard** (the first page):
 
 - Choose the **product**, then the **platform** (PC, Mac, Android, iOS; one with no table yet is dimmed).
-- Five tabs: **To do** (an agent's summary, per product and platform, of the tasks to plan or do now for
+- Six tabs: **To do** (an agent's summary, per product and platform, of the tasks to plan or do now for
   the versions under way and for AT, with readers' comments; it opens on the next GM), **Agentic runs** (tested by the
   agent, waiting for AT conversion), **Regression (AT)** (converted, with their Jenkins results), **Crashes &
   known bugs** (crash rates an agent read from iDelphiva, and the eBug report as the team's weekly report counts it,
-  snapshotted every Monday at 08:00) and **Released versions** (per version: what escaped and where it came from, the critical
-  ones from customers and whether a hotfix or a later version fixed them, hotfixes, DRE, crashes after launch and
-  KPI lights). Each product and
-  platform is its own: no versions, results or answers are taken from another platform.
+  snapshotted every Monday at 08:00), **CS issues** and **Wishlist** (anyone who can open the page leaves a wish: for a
+  feature, a general modification, a dashboard improvement or something else, each kind a sub tab; written and
+  deleted like a To do comment, kept on the pages computer). Under **CS issues**, **Compare releases**, select **Version / GM** to
+  see a version's KPIs, critical fixes, linked issues and customer-service eBugs. The comparison shows the latest
+  seven releases with separate S1 and S2 counts. **Show all** makes older versions available in the picker.
+  The default KPIs require zero S1 CS eBugs and allow D+7 crash-free users to fall by up to 0.05 percentage
+  points from the previous release with data on that platform. S2 still counts toward critical fixes.
+  **CS summary** opens tickets by default. Select the review count to see store reviews from the support email and
+  any individual anonymized summaries. **Email source and coverage** shows the saved subject and totals.
+  **No version specified** lists issues the team did not link to a release and shows cumulative feature requests
+  through the latest week on the suggestion sheet where available.
+- **GAI**, the last choice of the first menu after the products, has no platform and no tabs: the engines the
+  team tests, newest first, with status, schedule and report link, a search box and a count per status. The
+  [GAI engines workflow](.claude/skills/gai-engines/SKILL.md) uses Microsoft 365 MCP to retrieve the original
+  SharePoint workbook. The connected host pipes the Excel bytes or the binary MCP result to
+  `node scripts/gai.ts xlsx`. The script reads the configured tab and its hyperlink targets in memory.
+  A scheduled task needs connector access in its own host and access to the local script. The pages server
+  watches the saved reading. The page shows its age and who read it, with a warning after seven days.
+  Where another app saves the workbook into a folder of the pages computer (`node scripts/gai.ts file "<path>"`
+  names it, on that computer only), the pages server imports that saved copy by itself, and the refresh button
+  beside the sheet link reads the copy again: the saved copy, not the live sheet.
 - Features are grouped by the **app version** the Kanban roadmap puts them in, newest first, then 「Not tested yet」.
   Only the next GM is open; the Version menu adds the next GMs. The roadmap is re-read every few hours, or now with
   `node scripts/roadmap.ts all fetch` (`--dry-run` to preview).
@@ -657,7 +772,7 @@ second start just prints the running server's address.
 
 | Tab | What it shows |
 | --- | --- |
-| **Cases** | The review page: every row, its change, the open and settled questions, **+ Add case** (describe it in your words). Save works only on the computer running the server. |
+| **Cases** | The review page: every row, its change, the open and settled questions, **+ Add case** (describe it in your words). Save works only on the computer running the server; anyone who has the page open can save an answer to a question, and change a saved one with **Edit**. |
 | **Progress** | The run plan: phases, segments, every case, time and token use, live during a run. |
 | **Results** | Each run case by case: what happened, screenshots (arrow keys step through), linked eBugs. Filter by result, segment or disposition. |
 | **Coverage** | Figma boards with every control and arrow marked, and tap screenshots as proof. `…/coverage/#case=TC-012` opens one case. |
@@ -670,7 +785,8 @@ dropdown opens on hover.
 
 **Sharing on the network.** With `--lan`, anyone on the network with the address can open the pages. To ask other
 computers for a passcode once, start it with `--passcode <code>` (on the hub: `node scripts/hub.ts on --passcode
-<code>`, kept until `--no-passcode`). Pages aren't encrypted either way.
+<code>`, kept until `--no-passcode`). Pages use plain HTTP. Status and startup messages indicate whether a
+passcode is required without printing its value. Browser preferences belong to each visitor.
 
 **The hub: one computer that holds everyone's files and hosts the pages.** Each working computer sends its files
 straight to the hub with rsync over SSH, so the hub's Dashboard is the complete one; git is not what carries them.
@@ -678,7 +794,8 @@ straight to the hub with rsync over SSH, so the hub's Dashboard is the complete 
 - **Sending** (any computer): `node scripts/hub.ts push [<product>[/<feature>]] [--dry-run]` sends this checkout's
   `library/` and `at/`: cases, results, run screenshots, logs, design boards and captures, committed or not. Nothing
   is deleted on the hub, and a file that is newer there is never replaced (the push's line names it). Nothing is
-  set up or typed on a sending computer: the push signs in with the repo's own key (`hub-key/`, below).
+  set up or typed on a sending computer: the push signs in with the repo's own key (`hub-key/`, below). A Windows
+  computer needs rsync once (`node scripts/install.ts hub --apply`, [Windows notes](#2-install)).
 - **The push key** (2026-12-18): one SSH key pair is committed in `hub-key/`, so having the repo is what lets a
   computer send. The hub installs it by itself (at `on`, and within 5 minutes of the pull that brings a new one),
   limited to `scripts/hub-gate.ts`: the key can only let rsync write into the hub folder's `library/`, `at/`,
@@ -719,20 +836,26 @@ straight to the hub with rsync over SSH, so the hub's Dashboard is the complete 
   packages (`npm install --omit=dev`, by `on` and at every start of `serve` when one is missing or the lock file
   changed): without them a page that needs one does not start.
   `node scripts/hub.ts serve` starts the hub's pages from that folder: shared on the network (no passcode unless one is set),
-  on the address's port, following `origin/main` for its code every 5 minutes. They show and never save: review and
-  save on your own computer's pages, then push (To do comments are the exception: typed on the hub, kept there).
+  on the address's port, following `origin/main` for its code every 5 minutes. Save table edits in the working
+  checkout and push them. The hub keeps its own To do comments, step marks and requests for an update. Answers to a
+  table's questions can be saved on the hub by anyone: it keeps them in its own state folder, the working computers
+  read them back from its pages (at each `hub.ts push` and when `scripts/questions.ts` is run), and they enter
+  `question-answers.json` where the agent applies them. A hub that asks for a passcode does not hand them to the
+  other computers yet: `hub.ts push` says so, and those answers are then read on the hub's own page.
   `node scripts/pages.ts --hub` starts this checkout's own pages and the hub's in one go (`hub.ts on --with-pages`:
   every start does); `node scripts/hub.ts autostart on` starts the hub at login and keeps the computer awake.
 - **Removed and read elsewhere**: a run or eBug folder its sender removed is moved to `removed/<date>/` in the hub's
-  folder, never deleted; each computer's eBug statuses, TR details and crash and known-bug readings are folded into
-  the hub's own.
+  folder when eligible. Remote pushes also attempt to send eBug statuses, TR details, crash and known-bug
+  readings, release quality, saved CS data, including suggestion sheets, and the GAI engines' reading. This
+  applies to light and scoped pushes too. See [data and sharing](.claude/skills/capabilities/references/data-and-sharing.md).
 - `node scripts/hub.ts` shows the hub, whether it answers, and on the hub which computer sent files when.
 
 Not on the hub yet: AT and Skip marks, a way in from outside the office
 network, and a limit on how long the hub keeps original screenshots.
 
-**Settings and 「Rules and knowledge」.** `/settings/` holds this browser's appearance, language and name (usage is always shown as a
-share of a 6.25× Team seat; the seat is fixed). `/settings/rules/` (linked from Settings) shows what the agent is told and what it
+**Settings and 「Rules and knowledge」.** `/settings/` holds this browser's appearance, language and name.
+Claude estimates use a fixed 6.25× Team seat. Codex estimates use separate model rates.
+`/settings/rules/` (linked from Settings) shows what the agent is told and what it
 knows, read from the repo and never changed there: **Rules** (the rules for every session, the team preferences by
 kind of work, each product's own rules, and which files each skill reads on every platform or on one) and
 **Knowledge** (every domain-knowledge entry by product, then area or feature, with its status and what is parked in
@@ -764,16 +887,18 @@ has no Figma screenshot from its spec PDF; `--runs <folders>` limits the page to
 ├── CLAUDE.md                 # Points Claude Code at AGENTS.md
 ├── INVESTIGATE.md            # Ideas to investigate, not implemented
 ├── .mcp.json                 # MCP servers: figma-design (qa-dm), figma-pm (qa1), atlassian (your account)
+├── hub.json                  # Shared Dashboard address and destination for sending files
 ├── .claude/skills/           # Skills for Claude Code (edit here)
 ├── .codex/skills/            # The same skills for Codex (synced copy)
 ├── scripts/                  # TypeScript tools; page templates (*.tpl); PAGES.md (how pages look)
-│   ├── lib/                  # Shared helpers
+│   ├── lib/                  # Shared helpers and the capabilities.ts readiness catalog
 │   ├── figma/                # Figma plugin scripts run through use_figma
 │   └── test/                 # npm test
 ├── templates/                # Exported table template
 ├── at/<platform>/<product>/<feature>/  # AT conversion of a table: selection, flow, checklist, pytest code (at-conversion)
 └── library/
     ├── knowledge/            # Facts true of every CyberLink product (KC-…)
+    ├── gai/source.json       # The sheet and tab the Dashboard's GAI section is read from (gai-engines, gai.ts); not a product
     └── <product>/            # pdr = PowerDirector, phd = PhotoDirector
         ├── product.json      # App ids per platform, ECL names, ticket prefixes, QR template, languages, roadmap sheet
         ├── profile/          # The product's own rules (preferences.md, <skill>.md, <skill>.<platform>.md;
@@ -826,9 +951,11 @@ Using `library/pdr/ai-mini-drama/` (`<p>` is a platform folder: `ios/`, `android
 | `release.json` | The app version the Kanban roadmap puts the feature in (written by `roadmap.ts`) |
 | `regression.json`, `at.json` | The AT mark and the Jenkins job its AT runs in |
 | `mui.json` | Languages and string prefixes for the MUI test |
+| `android/mui/` | Offline APK string report (`mui-strings.md`) and text by language (`mui-strings.json`) |
 | `knowledge/` | Feature facts (`KF-…`); `sources/` keeps what they came from (originals local only) |
 | `specs/<date>/` | One spec set: `spec-set.json` (committed), original files (local only), `extracted/` |
 | `specs/<date>/extracted/` | Board text and notes, `arrows.json`, the Figma inventory (`figma-inventory-*.json`, `inventory.json`, overrides and reviews) |
+| `specs/<date>/extracted/figma-check.json`, `figma-text-diff.json` | Changed boards and wording against the saved spec |
 | `specs/<date>/extracted/figma/` | Board screenshots (`shots.json`), shared by the coverage page and the figma skill |
 | `specs/<date>/extracted/figma-source/design/` | The figma skill's source read (`responses/`, `hashes.json`, `scope.json`; `out/` rebuilt locally) |
 | `<p>/cases.csv` | **The approved table** |
@@ -841,6 +968,8 @@ Using `library/pdr/ai-mini-drama/` (`<p>` is a platform folder: `ios/`, `android
 | `<p>/fixtures.md` | What the phone needs for a run |
 | `<p>/drafts/<id>/` | Each draft: `draft.csv`, `requirements.md`, `update-plan.md`, `phases.json`, `build-draft.ts` |
 | `<p>/runs/` | Run plans and one folder per run (results, reports, observations, `design/` captures and verdicts) |
+| `<p>/runs/usage.jsonl` | Account-wide plan snapshots, including other work on the same account |
+| `<p>/runs/<run>/` | Claude and Codex ledgers, `activity.log`, recorded generation waits, credit checks and any `replay/` routes |
 | `<p>/ebugs/<date>/` | eBug drafts, review page, dedupe and filing records |
 | `<p>/design/plan.json` | Design check plan |
 | `<p>/recipes/`, `<p>/comparisons/` | Saved device command sequences; comparisons with other tools |
@@ -890,19 +1019,21 @@ current list.
 
 | Skill | Use |
 | --- | --- |
-| `spec-agent-v2` | Spec → reviewed table, updates, reuse; coverage passes, standing inputs, value check; on-device runs and management comparisons; MUI; reads Jira tickets; routes PM questions to [Knowledge Center](.claude/skills/spec-agent-v2/references/pm-questions.md) |
+| `spec-agent-v2` | Read Jira tickets, check Figma changes, create, update or reuse reviewed tables, check coverage and route PM questions to [Knowledge Center](.claude/skills/spec-agent-v2/references/pm-questions.md). Run tables and MUI checks, inspect APK translations offline, estimate credits, analyze usage and replay, and compare runs for managers. |
 | `ebug-draft-generator` | eBug drafts from failed cases |
 | `ebug-tr-filer` | Dedupe, format check, review page, filing through the IF3 API, read-back (needs `~/.ecl_token`) |
 | `qa-report` | Verify a TR's bugs on its build and file the QA Report (needs `~/.ecl_token`) |
-| `figma` | Full Design Figma data (source) and the design check against the app (conformance) |
+| `figma` | Read the full Design Figma data and check the app against it during a table run or in a standalone pass. |
 | `at-conversion` | A finished table (Android, or iOS where the product has an iOS AT repo) → AT checklist in the team's sheet format and pytest code in that repo's shape |
 | `domain-knowledge` | Facts no spec states, filed at CyberLink, product or feature scope |
 | `whats-next` | Refreshes the Dashboard's 「To do」 summary after every test on a device (run, recheck, MUI, design check, verification), Save, filing or AT conversion |
-| `crash-rate` | The Dashboard's 「Crashes & known bugs」 tab: crash rates per version read from iDelphiva (the connector must be connected in the session) and saved; the product's open eBugs read from eCL |
+| `crash-rate` | Crash rates from the connected iDelphiva account and open eBugs from eCL on Crashes & known bugs. CS issues shows the D+7 and D+30 readings by version and checks S1 CS eBugs and D+7 crash-free users. Hub sync can include these readings. |
 | `qa_log_check` | Event tracking (Mixpanel, UMA…) against the product's tracking sheet: parse every tab, list what each platform has to verify, journeys and account states, log capture, and the log scored event by event (wrong values, missing params, events missing from one sink) |
 | `push-notification` | Push campaign from its eCL MSR: read the localized content, get the phone's push token, send each language from 「QA Test Push」, check title, message, Action Name, image and deep link on the phone, then the TR's QA Report |
-| `cs-report` | The Released versions tab's customer-support data: the support team's weekly report (tickets and store reviews, mailed as prose) read by an agent into a reading per product and week: the issues tied to a version, the ones the support team raises, the concerns tied to none; and the suggestion sheet |
-| `capabilities` | `/capabilities`: everything the repo can do (the workflows, and also knowledge, rules, page servers, settings, roadmap, upkeep, where things are), what each needs, whether this computer is ready, and for each a guide: when to pick it, how to set it up, how to use it (`references/guides.md`, one more per phone platform) |
+| `cs-report` | CS summary opens ticket groups by default. Browse store reviews, linked issues, CS eBugs, unassigned issues and cumulative feature requests. Hub sync can include these readings. |
+| `gai-engines` | Microsoft 365 MCP supplies the original SharePoint workbook. The script extracts engine names, status, schedules and report links without opening a browser or registering a Graph app. Hub sync can include the reading. |
+| `capabilities` | [Ask anything about the repo](#what-to-ask-for), diagnose a problem, choose a workflow or check this computer. See the [guides](.claude/skills/capabilities/references/guides.md) for actions, phone setup and access. |
+| `install` | `/install`: installs the software this computer lacks (macOS and Windows), everything the repo can use on this OS or only what a named part needs; plan first, only what is missing, licences and anything with a password stay yours (`scripts/install.ts`) |
 
 Each skill's `SKILL.md` holds its workflow; details sit in `references/` and are read only when a task needs them,
 so a run segment doesn't load the analysis rules. **Products and platforms are kept apart the same way:** a skill
@@ -920,15 +1051,17 @@ node scripts/sync-skills.ts
 
 ## Scripts
 
-Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` is the full ID (`pdr/ai-mini-drama`),
-`<platform>` is `ios`, `android`, `pc` or `mac`. Most scripts print their full usage at the top of the file.
+Run commands from the repo root. `<feature>` is the full ID (`pdr/ai-mini-drama`), and `<platform>` is
+`ios`, `android`, `pc` or `mac`. Read each script's header and argument handling first. Some tools change
+files by default. The internal helpers below are called by their owners.
 
 **Tables and specs**
 
 | Script | What it does |
 | --- | --- |
 | `status.ts` | Every approved table and open draft |
-| `capabilities.ts [<id>] [--json]` | What this computer is ready for, and how to fix what is missing |
+| `capabilities.ts [<id>] [--platform ios\|android] [--json]` | Check readiness and see what is missing. Choose a platform for `qr`, `mui` or `design`, or see both. |
+| `install.ts [<part> …] [--apply] [--accept-licenses] [--skip <tool>,…] [--platform ios\|android] [--json] [--os <os>] \| --list` | The software this computer lacks, for everything or for the parts named: the plan, and with `--apply` the install (only what is missing) |
 | `profile.ts <product> [<skill>] [--platform p] \| --list` | A product's own rules (with `--platform`, only that platform's file) |
 | `fingerprint.ts <feature> <platform> <files…>` | Spec files vs the approved table: NEW, SAME or CHANGED |
 | `add-spec.ts <feature> <files…>` | Copies a spec set into `specs/<date>/` |
@@ -970,20 +1103,22 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | `device.ts <run dir> <command>` | iPhone: screenshots, taps, `case`, `scrollto`, `waitfor`, `pink`, recipes, logs, design captures |
 | `device-android.ts <run dir> <command>` | The same on Android, plus `back`, `wifi`, `build`, `logcat`, `pull-logs` |
 | `app-setup.ts <run dir> <command>` | Build check, reinstall, first launch, developer server, log pulls, sandbox credit top-up (`topup --need auto --confirm`) |
-| `credits.ts <run dir> [--segment <id>] [--balance <N>]` | What the rows still to run need in credits, and whether the balance covers it (checked before a run starts) |
+| `credits.ts <run dir> [--segment <id>] [--balance <N>]` | Estimate credits for remaining cases. `--balance` also records the balance check. |
 | `phone-settings.ts <command> <serial> …` | Android notifications, permissions and gallery contents a row needs |
-| `run-log.ts <run dir> <command>` | Results, dispositions, phases, gate, retest queue, known failures carried forward, checkpoints, time summary; `wait <ID> start\|end` (each generation's start and end, for the report's *Generation waits* table); `observe` (an off-case finding with its category, later its outcome), `usage [--write]` (AI usage per segment from both ledgers; adds this computer's Codex sessions to `tokens-codex.jsonl`); at a wrap-up `wrapup` (the steps done or not), `report-tables --write` (the report's tables from the records) and `finish` (what the run still lacks) |
+| `run-log.ts <run dir> <command>` | Record results, dispositions, phases, gates, checkpoints and observations. Inspect `retest`, `time --cases` and `usage` (Claude and Codex by segment). `wait <ID> start\|end` records generation waits. At wrap-up use `wrapup`, `report-tables --write` and `finish` to check completeness. |
+| `run-log.ts <run dir> carry [--dry]` | Carry eligible known failures into a repeat run. `--dry` saves a preview to `carry-dry.json` without changing results. Exclude rechecks, verifications, MUI and release candidates. |
 | `run-watchdog.ts <run dir>` | Background watch that exits on a new checkpoint or a 20-minute stall |
-| `replay.ts <run dir>` | Replay flows for the rows that passed last time, in the last run's order, and the last route of each passed row that has no flow (`--backtest` checks the idea on past runs) |
+| `replay.ts <run dir> [--dry]` | Prepare flows for unchanged cases that passed last time and routes for other eligible cases. Use `--dry` to preview or `--backtest <feature> <platform>` to check previous runs. |
 | `recipes.ts <run dir>` | The stretches of commands a run sent in three or more rows that no recipe holds; `--write <n> <name>` drafts one as a recipe (wrap-up step `recipes`) |
 | `carry-check.ts [<feature> <platform>]` | Back-test of carrying known failures forward (`run-log.ts <run dir> carry`) on past runs |
 | `segment-brief.ts <run dir> [<segment>]` | Writes the one brief a segment's agent reads (`<run dir>/briefs/`, local) |
-| `run-compare.ts <run before> [<run after>] [--segments a,d]` | AI usage, phone time and results of the same cases in two runs |
+| `run-compare.ts <run before> [<run after>] [--segments a,d] [--cases TC-001,TC-002] [--ledger] [--json]` | Inspect one run or compare weighted usage, phone time, waits and results for matching cases in two runs. `--ledger` uses saved ledgers on both sides. |
+| `run-calls.ts <run dir> [--since ISO] [--until ISO]` | Audit tool calls by case using Claude session transcripts and device activity. |
 | `comparison-page.ts <comparison.json> <report.html>` | Render the English / Traditional Chinese management report with usage, active time, cost per round and optional annual impact |
 | `log-slice.ts <run dir> <pull dir>` | Cuts a log pull into per-case excerpts |
-| `mui-strings.ts <feature> --apk <file>` | A feature's strings in every language, from the Android APK |
+| `mui-strings.ts <feature> --apk <file> [--prefix a,b] [--out <dir>]` | Check the Android APK's strings in each configured language offline using `aapt2`. |
 | `runs-storage.ts` | Measures run folders; clears restorable copies with `--apply` (the agent does this when a run finishes) |
-| `token-usage.ts`, `usage-log.ts`, `settings.ts` | Token and plan usage for run reports (always a 6.25× Team seat); this computer's settings |
+| `token-usage.ts`, `usage-log.ts`, `settings.ts` | Claude token counts, account-wide plan readings and this computer's settings |
 
 **eBugs, QA Reports and AT**
 
@@ -1004,18 +1139,28 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | `hub.ts [push [<product>[/<feature>]] \| on \| serve \| key [new] \| off \| address [<url>] \| pull]` | The hub: show it, send this checkout's files to it (rsync over SSH), become it, start its pages |
 | `plan-page.ts`, `results-page.ts`, `coverage-page.ts`, `design-page.ts` | Single pages, built or served alone |
 | `roadmap.ts <product\|all> fetch \| show` | Reads the Kanban roadmap into `releases.json` and each `release.json` |
+| `gai.ts [due] \| show \| xlsx [--dry-run] [--by <who>] \| file ["<path>" \| --off] \| import \| receive --by <who> [--seconds <n>] \| save <grid.json> --by <who>` | Show the last reading or its age. Pipe raw workbook bytes, a Work IQ fetch_blob result or an embedded MCP file to `xlsx`. Preview with `--dry-run`. `file` names (or shows, or with `--off` forgets) the saved copy of the workbook on this computer, which the pages server imports by itself when it is newer than the reading; `import` does that by hand. Manual receiver and complete grid imports remain available. Remote hub sync can copy the reading. |
 | `skip.ts [<product> <platform> "<item title>" [--note "<why>"] [--off]]` | Marks a roadmap item as skipped (no table, tested and filed by hand): listed apart on the Dashboard, left out of To do |
 | `log-check.ts parse <sheet.xlsx> --out <events.json> \| plan <events.json> --platform p \| check <events.json> <logs…> --platform p --product <product>` | Event tracking (`qa_log_check`): a tracking sheet → expectations and the sheet's own issues; what a platform has to verify; captured logs scored against the sheet, sink against sink, with coverage |
-| `crash.ts [due] \| <product> <platform> show \| template \| save <draft.json> --by <who>` | Crash rates for the Dashboard's last tab: which readings are missing or over a week old, the draft's shape, and saving what an agent read from iDelphiva (this computer only) |
-| `cs.ts [due] \| <product> show <platform> \| keys <report> \| template <report> \| save <report> <draft.json> --by <who> \| sheet \| correct <report> <key> [--version …] [--category …] --by <who>` | Customer-support readings for the Released versions tab: which weekly reports are missing, the issue keys saved so far, the draft's shape, saving what an agent read from a report, and reading the suggestion sheet (this computer only) |
+| `crash.ts [due] \| <product> <platform> show \| template \| save <draft.json> --by <who>` | Check for missing or stale readings and save an iDelphiva snapshot. Remote hub sync can copy it. |
+| `cs.ts [due] \| <product> show <platform> \| keys <report> \| template <report> \| save <report> <draft.json> --by <who> \| sheet \| correct <report> <key> [--version …] [--category …] --by <who>` | Customer-support readings for the CS issues tab, including missing weekly reports, saved issue keys, draft format, saving a reading and reading the suggestion sheet. Remote hub sync can copy both. |
 | `known-bugs.ts <product> <platform> [--cached] [--json] \| import <weekly.json>` | The product's eBug report, counted as the team's weekly eBug report is (Current, Others and each one's postponed; bugs new in the current version apart): writes this week's point and its list snapshot, prints the figures; `import <weekly.json>` takes in the team's weekly history (reading only) |
-| `quality.ts <product> <platform> [--cached] [--json] \| escapes [<version>] \| tag <BugCode> <case\|agent\|scope\|clear> … \| mark <BugCode> [--source …] [--fix …] [--version …] \| due \| summarize <draft.json> --by …` | Quality after release per version of the roadmap (found before GM, escaped, [CS], hotfixes, DRE, shares, crash-free D+7 / D+30, KPI light), the escaped bugs, and why each was missed (kept in `library/<product>/escapes.<platform>.json`) |
+| `quality.ts <product> <platform> [--cached] [--json] \| escapes [<version>] \| tag <BugCode> <case\|agent\|scope\|clear> … \| mark <BugCode> [--source …] [--fix …] [--version …] \| due \| summarize <draft.json> --by …` | Quality after release per version of the roadmap (found before GM, escaped, [CS], hotfixes, DRE, shares, crash-free D+7 / D+30, KPI light), CS-only summaries, source records and why each bug was missed (kept in `library/<product>/escapes.<platform>.json`) |
 | `summary.ts due \| <product> <platform> facts \| save <draft.json> --by <agent> \| show \| owner <feature> "<Name>, <Name>"` | The Dashboard's 「To do」 summaries: which need writing, today's facts for the agent, and saving its draft |
 | `knowledge.ts <feature> [<platform>] [--for analysis\|run\|ebug\|verify\|at] …` | Merged domain knowledge, validation, inbox |
 | `page-lint.ts` | Holds pages to the shared components and HTML rules |
-| `skill-lint.ts`, `sync-skills.ts` | Keep skills product-neutral and one platform's detail in that platform's file; copy them to `.codex/skills/` |
+| `skill-lint.ts`, `sync-skills.ts` | Check product and platform boundaries. Both `skill-lint.ts` and `npm test` check catalog IDs, references, local links, the script index and command examples. `sync-skills.ts` copies skills to `.codex/skills/`. |
 | `pr-check.ts` | Checks a branch before a push or PR |
 | `token-ledger.ts` | Checks every run's `tokens.jsonl` holds only its own sessions' messages (`--apply` removes the rest) |
+
+**Internal and feature-specific helpers**
+
+| Script | Purpose |
+|---|---|
+| `hub-gate.ts` | Restricted receiving command for transfers to the hub. Managed by the hub setup. |
+| `wda-forward.ts` | USB forwarding for the prebuilt iPhone automation service, started by `device.ts`. |
+| `music-form.ts`, `tag-box.ts` | Prepare a form and inspect tag lists during the corresponding Android test cases. |
+| `pull-songs.ts`, `song-check.ts` | Collect a case's generated outputs and inspect local audio for QA. A human reviews uncertain findings. |
 
 `npm run <name>` shortcuts exist for the common ones (`status`, `check`, `review`, `export`, `fingerprint`,
 `add-spec`, `new-draft`, `spec-boards`, `render-tiles`, `render-region`, `ebug-defaults`, `ebug-review`, `coverage`,
@@ -1044,7 +1189,7 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 - Before changing a page, read [`scripts/PAGES.md`](scripts/PAGES.md).
 - Never edit an approved `cases.csv` by hand; go through a draft and the review page.
 - Keep spec files only under `library/<product>/<feature>/specs/`.
-- People who forked the repo are told of changes by GitHub: every weekday at 08:00 Taipei, when `main` changed, the *Fork digest*
+- People who forked the repo are told of changes by GitHub: early every weekday morning (asked for at 02:17 Taipei, so it is there by the start of work even when GitHub starts it hours late), when `main` changed, the *Fork digest*
   workflow ([`.github/workflows/fork-digest.yml`](.github/workflows/fork-digest.yml)) comments on one pinned issue
   with the new commits and an @mention of every fork's owner. To stop the mail, unsubscribe from that issue.
 
@@ -1120,4 +1265,4 @@ rsync -a library/ai-mini-drama/ library/pdr/ai-mini-drama/ && rm -rf library/ai-
 - [`scripts/PAGES.md`](scripts/PAGES.md): how the pages and the Dashboard look and behave
 - [`FIGMA-SOURCE-VS-FIGMA-AGENT.md`](FIGMA-SOURCE-VS-FIGMA-AGENT.md): how the figma skill compares with the Figma Agent
 - [`library/pdr/ai-mini-drama/requests.md`](library/pdr/ai-mini-drama/requests.md): an example request ledger
-- [`INVESTIGATE.md`](INVESTIGATE.md): ideas not yet implemented
+- [Investigation notes](INVESTIGATE.md) include historical plans. Check current code and tests for implementation status.

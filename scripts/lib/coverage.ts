@@ -61,18 +61,33 @@ export function words(s: string) {
   return out;
 }
 const PRESS = /^(tap|hold|burst|id|lbl|tapif|clear|setval)$/;
-function positionScore(t: TapLog, m: { box: number[]; sw: number; sh: number }) {
-  if (!t.win) return { score: 0, how: '' };
-  const [W, H] = t.win.split('x').map(Number), [x, y, w, h] = m.box, k = W / m.sw;
+// 2026-12-28: what depends on the tap alone or on the control alone (normalised labels, word sets, the control's boxes
+// mapped to one window size) is derived once, not for every tap × control pair (it was most of a Coverage build).
+// matchTaps passes both in; a lone scoreTap call derives them itself. Scores and reasons are unchanged.
+type Member = MatchGroup['members'][number];
+type Span = [number, number, string];
+type TapPrep = { texts: string[]; nt: { T: string; b: Set<string> }[]; ew?: Set<string>; win?: number[]; pts: [number, number][] };
+type GroupPrep = { app: Set<string>; nl: { L: string; a: Set<string> }[]; gw?: Set<string>; spans: Map<string, { xs: Span[]; ys: Span[] }[]> };
+function prepTap(t: TapLog): TapPrep {
+  const texts = [t.el?.label, t.el?.name, t.el?.value].filter((v): v is string => !!v);
   const pts: [number, number][] = [];
   if (t.x !== undefined && t.y !== undefined) pts.push([t.x, t.y]);
   if (t.el && t.el.w > 0) pts.push([t.el.x + t.el.w / 2, t.el.y + t.el.h / 2]);
-  if (!pts.length) return { score: 0, how: '' };
-  const xs: [number, number, string][] = [[x * k, w * k, 'scaled'], [x, w, 'left'], [W - (m.sw - x), w, 'right']];
+  return { texts, nt: texts.map(normLabel).filter(Boolean).map(T => ({ T, b: new Set(T.split(' ')) })), win: t.win ? t.win.split('x').map(Number) : undefined, pts };
+}
+const prepGroup = (g: MatchGroup): GroupPrep => ({ app: new Set(g.app), spans: new Map(),
+  nl: g.labels.map(normLabel).filter(l => l && l !== '#').map(L => ({ L, a: new Set(L.split(' ')) })) });
+// where a control's box may sit in a window of W x H points: one entry per window size, kept with the control group
+function spansOf(m: Member, W: number, H: number) {
+  const [x, y, w, h] = m.box, k = W / m.sw;
+  const xs: Span[] = [[x * k, w * k, 'scaled'], [x, w, 'left'], [W - (m.sw - x), w, 'right']];
   // a long scrolling page only maps from the top (its lower part depends on the scroll position)
-  const ys: [number, number, string][] = m.sh > 1000 ? [[y, h, 'top']] : [[y * k, h * k, 'scaled'], [y * H / m.sh, h * H / m.sh, 'stretched'], [y, h, 'top'], [H - (m.sh - y), h, 'bottom']];
+  const ys: Span[] = m.sh > 1000 ? [[y, h, 'top']] : [[y * k, h * k, 'scaled'], [y * H / m.sh, h * H / m.sh, 'stretched'], [y, h, 'top'], [H - (m.sh - y), h, 'bottom']];
+  return { xs, ys };
+}
+function positionScore(tp: TapPrep, { xs, ys }: { xs: Span[]; ys: Span[] }) {
   let best = { score: 0, how: '' };
-  for (const [px, py] of pts) for (const [rx, rw, hx] of xs) for (const [ry, rh, hy] of ys) {
+  for (const [px, py] of tp.pts) for (const [rx, rw, hx] of xs) for (const [ry, rh, hy] of ys) {
     const pad = 6;
     if (px >= rx - pad && px <= rx + rw + pad && py >= ry - pad && py <= ry + rh + pad) {
       const sc = hx === 'scaled' && (hy === 'scaled' || hy === 'stretched') ? 0.5 : 0.45;
@@ -81,28 +96,30 @@ function positionScore(t: TapLog, m: { box: number[]; sw: number; sh: number }) 
   }
   return best;
 }
-export function scoreTap(t: TapLog, g: MatchGroup): TapMatch {
+export function scoreTap(t: TapLog, g: MatchGroup, tp: TapPrep = prepTap(t), gp: GroupPrep = prepGroup(g)): TapMatch {
   const why: string[] = [];
-  const texts = [t.el?.label, t.el?.name, t.el?.value].filter((v): v is string => !!v);
   let text = 0;
-  if (g.app.length && texts.some(v => g.app.includes(v))) { text = 1; why.push('app id'); }
-  const nl = g.labels.map(normLabel).filter(l => l && l !== '#'), nt = texts.map(normLabel).filter(Boolean);
-  for (const L of nl) for (const T of nt) {
+  if (gp.app.size && tp.texts.some(v => gp.app.has(v))) { text = 1; why.push('app id'); }
+  for (const { L, a } of gp.nl) for (const { T, b } of tp.nt) {
     let sc = 0, w = '';
     if (T === L) { sc = 0.9; w = `label 「${L}」`; }
     else if (Math.min(T.length, L.length) >= 4 && (T.startsWith(L) || L.startsWith(T))) { sc = 0.75; w = `label 「${L}」 (truncated)`; }
     else if (L.length >= 4 && T.includes(L)) { sc = 0.65; w = `label 「${L}」 inside the element's text`; }
-    else { const a = new Set(L.split(' ')), b = new Set(T.split(' ')); let n = 0; for (const x of a) if (b.has(x)) n++;
+    else { let n = 0; for (const x of a) if (b.has(x)) n++;
       if (a.size >= 2 && n / (a.size + b.size - n) >= 0.6) { sc = 0.6; w = `label words 「${L}」`; } }
     if (sc > text) { text = sc; why.splice(0, why.length, w); }
   }
   if (text < 0.55) {
-    const gw = words(g.name), ew = words(texts.join(' '));
+    const gw = gp.gw ??= words(g.name), ew = tp.ew ??= words(tp.texts.join(' '));
     const shared = [...gw].filter(x => ew.has(x));
     if (shared.length) { text = 0.55; why.push(`icon/id word 「${shared.join(', ')}」`); }
   }
   let pos = { score: 0, how: '' };
-  for (const m of g.members) { const p = positionScore(t, m); if (p.score > pos.score) pos = p; }
+  if (tp.win && tp.pts.length) {
+    let spans = gp.spans.get(t.win!);
+    if (!spans) gp.spans.set(t.win!, spans = g.members.map(m => spansOf(m, tp.win![0], tp.win![1])));
+    for (const s of spans) { const p = positionScore(tp, s); if (p.score > pos.score) pos = p; }
+  }
   let score = text ? text + (pos.score ? 0.15 : 0) : pos.score;
   if (pos.score) why.push(pos.how);
   if (!score) return { score: 0, why: [], outside_rows: false, text: false };
@@ -115,9 +132,11 @@ export function scoreTap(t: TapLog, g: MatchGroup): TapMatch {
 }
 export function matchTaps(taps: TapLog[], groups: MatchGroup[], threshold = 0.6) {
   const assigned = new Map<string, { tap: TapLog; m: TapMatch }[]>(), unmatched: { tap: TapLog; best?: string; score: number; tie?: string }[] = [];
+  const preps = groups.map(prepGroup);
   for (const t of taps) {
     if (!PRESS.test(t.cmd)) continue;
-    const ranked = groups.map(g => ({ g, m: scoreTap(t, g) })).filter(r => r.m.score > 0).sort((a, b) => b.m.score - a.m.score);
+    const tp = prepTap(t);
+    const ranked = groups.map((g, i) => ({ g, m: scoreTap(t, g, tp, preps[i]) })).filter(r => r.m.score > 0).sort((a, b) => b.m.score - a.m.score);
     const [top, next] = ranked;
     if (!top || top.m.score < threshold) { unmatched.push({ tap: t, best: top?.g.group, score: top?.m.score ?? 0 }); continue; }
     const nameOf = (g: MatchGroup) => `${g.name}${g.labels[0] ? ` 「${g.labels[0]}」` : ''}`;
@@ -126,7 +145,8 @@ export function matchTaps(taps: TapLog[], groups: MatchGroup[], threshold = 0.6)
       if (!top.m.text) { unmatched.push({ tap: t, best: top.g.group, score: top.m.score, tie: `${nameOf(top.g)} or ${nameOf(next.g)}` }); continue; }
       top.m.ambiguous = `${nameOf(next.g)} (${next.m.score})`;
     }
-    assigned.set(top.g.group, [...(assigned.get(top.g.group) ?? []), { tap: t, m: top.m }]);
+    const hits = assigned.get(top.g.group);
+    if (hits) hits.push({ tap: t, m: top.m }); else assigned.set(top.g.group, [{ tap: t, m: top.m }]);
   }
   return { assigned, unmatched };
 }

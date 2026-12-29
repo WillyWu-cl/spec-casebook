@@ -87,7 +87,7 @@ details.zh pre{font:var(--fs-md)/1.65 var(--body),"Microsoft JhengHei","PingFang
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
 .seg button{border:0;border-radius:0;padding:6px 10px;background:var(--soft);font-variant-numeric:tabular-nums}
 .seg button+button{border-left:1px solid var(--line)}
-.seg button[aria-pressed="true"]{background:var(--sevc);color:#fff}
+.seg button[aria-pressed="true"]{background:var(--sevc);color:var(--on-accent,#fff)}
 .bar select{width:auto}
 .ctx{flex:1 1 260px;display:grid;gap:4px;min-width:0}
 .ctx span{font:600 var(--fs-xs) var(--body);color:var(--accent)}

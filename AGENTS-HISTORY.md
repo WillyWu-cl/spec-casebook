@@ -556,6 +556,12 @@ belongs to no skill.
   section headings 「Agentic runs: to do」「Regression (AT): to do」; internal names (`whats-next`, `summary.ts`) kept.
   Same day, user asked for the other changes proposed: remaining 「done next」 wording, and each step marked `now` (can
   start today) or `plan` with a `by` date, shown as 「Do now」 and 「Plan」 groups; the save check refuses a step without them.
+- **Version menu remembered per product, platform and tab (2026-12-28).** User: 「can the dashboard remember the
+  status of each product platform combination individually for each session connected? use cookie or something」, e.g.
+  PowerDirector Android set to 「Next 2 GMs」 while PowerDirector iOS keeps the default. Until then the browser held one
+  version choice for every product, and switching product cleared it. Kept in localStorage rather than a cookie: the
+  server has no use for it, and it was already where the tab was kept. Per tab as well (the agent's call): each tab
+  offers different choices, and a tab that does not offer the remembered one used to overwrite it with the default.
 - **Dashboard opens on the next GM; each product and platform is its own (2026-12-07).** User, on PowerDirector iOS:
   「why is it showing all the way to 17.1.0 when the next GM is 16.8.6?」, then: 「the default rule for the dashboard
   should be showing the past ones folded, and showing the "Next GM", then only showing the others when selected via
@@ -789,3 +795,42 @@ belongs to no skill.
   only (Allure's word), agentic results keep Blocked; fork owners are @mentioned on one issue, every weekday at 08:00 Taipei (「8am taiwan time every weekday」, the same day; first set to daily 09:00), by a
   GitHub Action (`.github/workflows/fork-digest.yml`), no SMTP. The tab strip per version is the agent's reading of
   the first, fourth and fifth notes.
+- **GAI section on the Dashboard (user, 2026-12-28).** 「for the dashboard, other than the four current product and
+  platform, there needs to be a new section for GAI, it should be the same layer as the products but it shouldn't need
+  any plaform, the basic column should be the following: Engine name / status / schedule / report link」. Built as a
+  choice of the product menu with no platform menu and no tabs. The agent's calls, not the user's: the list is a
+  committed file changed by a script (`library/gai/engines.json`, `scripts/gai.ts`), status and schedule are free
+  words, a status badge is tinted by what it says, and no engine was entered (none was named).
+  **Read from the team's sheet (user, the same day):** "here's a link to some current results, can you include this
+  into the workflow to update the GAI tab?", with a link to one tab of the team's workbook on the company's
+  SharePoint. The hand-kept file and its `set` / `remove` commands were replaced by a reading an agent takes from
+  that tab (`library/gai/source.json`, `scripts/gai.ts receive` / `save`, the `gai-engines` skill). The agent's
+  calls, not the user's: the status is the tab's Status columns, with 「Drop」 taken from the report cell when no
+  Status column says one; the row's date and the first line of its summary sit under the name; the engines are
+  listed newest first with a search box and a chip per status; the reading is kept on the pages computer and not
+  in git, because its report links are the team's share links, and the owners' names, the details and the benchmark
+  are not kept; and the tab was read through the signed-in browser pane, because the Microsoft 365 connector was
+  not connected yet. The first reading: 181 engines, 24 「Close」, 1 「Drop」, 156 with no status. The user then
+  added the connector ("I've also added a plugin to microsoft 365, if you can't access the link directly through
+  code you can try that"): tried the same day, it finds the workbook and reads the tab as rows of text, with no address for a linked
+  cell, so the browser route stays the one used (it keeps the report links).
+  **The saved copy and the refresh button (user, the same day).** The user asked whether the tab updates in real
+  time like the other sheets: "if so add the same refresh button next to the sheet link". It did not: the sheet
+  answers only a signed-in person, and the browser sign-in, in the user's words, "gets logged out easily".
+  OneDrive was installed, but a single shared file cannot be added as a shortcut (folders only). The Microsoft
+  365 connector in the user's other Claude app (Cowork) could save the original .xlsx into a local folder, and
+  that copy was verified to parse to the same reading as the browser route (190 engines, 168 with report links).
+  Offered the ways on, the user chose "Server watches folder": the pages server imports the saved file by itself
+  and the GAI tab has the refresh button (`lib/gai-file.ts`, `gai.ts file` / `import`, `/gai/refresh`). The
+  agent's calls, not the user's: a copy is imported only when it is newer than the reading shown; the copy's path
+  is kept per computer, outside git and the hub sync; and the button is labelled as reading the saved copy, not
+  the live sheet, because the tab is only as fresh as the last save.
+- **Wishlist tab on the Dashboard (user, 2026-12-28).** 「something new to add for the dashboard, next to the "CS
+  issue" tab put a tab like the comment section of the todo tab for people to put in wishlists for different
+  features」. Built as a sixth tab per product and platform. The agent's calls, not the user's: a wish names its
+  feature in free words (the product's tables offered as a list, empty = the whole product) and the list is filtered
+  by feature; the form sits above the list and the newest wish is first; wishes stay on the pages computer like the
+  To do comments (never in git, never pushed); no status, votes or editing. Later the same day: 「for the wishlist tab,
+  it should not only have feature, it should also have "general modification" or "dashboard improvement" etc.
+  putting these as separate sub tabs also works」. Built as a kind on each wish and the kinds as the chips above the
+  list. The agent's calls: a fourth kind 「Other」, and a dashboard improvement shown under every product and platform.

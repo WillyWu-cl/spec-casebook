@@ -17,11 +17,14 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --new:#5cc58e; --new-soft:#173a29; --mod:#e7a94a; --mod-soft:#3b2c12; --rem:#f07a70; --rem-soft:#3e1d1a; --edit:#93a6ff; --edit-soft:#232c55}}
-header{padding:28px 0 4px;display:grid;gap:8px}
+/* the same values when the theme is set to dark by hand (2026-12-28: only the system setting reached them) */
+:root[data-theme="dark"]{
+  --new:#5cc58e; --new-soft:#173a29; --mod:#e7a94a; --mod-soft:#3b2c12; --rem:#f07a70; --rem-soft:#3e1d1a; --edit:#93a6ff; --edit-soft:#232c55}
+header{padding:28px 0 4px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 header h1{margin:0;font:750 var(--fs-2xl) var(--display);letter-spacing:-.01em}
-header .facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:var(--fs-md);color:var(--muted)}
+header .facts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:var(--fs-md);color:var(--muted)}
 header .facts code{font-family:var(--mono);font-size:var(--fs-sm)}
-main{padding:16px 0 110px;display:grid;gap:14px}
+main{padding:16px 0 calc(var(--foot,57px) + 53px);display:grid;gap:14px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg)}
 details.panel>summary{cursor:pointer;padding:10px 14px;font-weight:600}
 details.panel .md{padding:0 14px 14px;max-height:460px;overflow:auto;font-size:var(--fs-sm)}
@@ -41,7 +44,8 @@ input[type=search]{flex:1 1 220px;min-width:0}
 .sep{width:1px;height:22px;background:var(--line)}
 .brk{flex-basis:100%;height:0}
 /* the sheet scrolls inside its own box, so the header row, ID and Decision stay in view both ways (user, 2026-11-06) */
-.tablewrap{overflow:auto;max-height:calc(100vh - 96px)}
+/* --foot: the fixed footer's measured height (2026-12-28: on a phone it wraps, and the box's last rows sat under it) */
+.tablewrap{overflow:auto;max-height:max(240px,calc(100vh - var(--foot,57px) - 39px))}
 /* Priority sits beside the ID; Spec Ref and Notes are one full-width line under the row (the checkbox shows it), so the
    three text columns keep their width (user, 2026-11-27: the old side columns squeezed Action and hid Notes) */
 table{border-collapse:separate;border-spacing:0;width:100%;min-width:760px;background:var(--surface)}
@@ -84,7 +88,7 @@ tr.deleted td:not(.dec){opacity:.45} tr.deleted textarea{text-decoration:line-th
 td.dec{white-space:nowrap}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
 .seg button{border:0;background:var(--surface);color:var(--muted);font:600 var(--fs-xs) var(--body);padding:4px 8px;cursor:pointer}
-.seg button[aria-pressed="true"].k{background:var(--new);color:#fff} .seg button[aria-pressed="true"].d{background:var(--rem);color:#fff}
+.seg button[aria-pressed="true"].k{background:var(--new);color:var(--on-accent,#fff)} .seg button[aria-pressed="true"].d{background:var(--rem);color:var(--on-accent,#fff)}
 button:focus-visible,.chip:focus-visible{outline:2px solid var(--edit);outline-offset:2px}
 .add{border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:var(--r-md);padding:3px 8px;font:500 var(--fs-xs) var(--body);cursor:pointer}
 tr.newcase td{background:var(--new-soft);padding:10px 12px}
@@ -95,10 +99,13 @@ tr.newcase .nh b{color:var(--new)} tr.newcase .nh button{margin-left:auto}
 tr.newcase td>*{position:sticky;left:12px;max-width:calc(100vw - 72px)}
 footer{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px var(--gutter);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;z-index:5}
 footer .counts{font-size:var(--fs-sm);color:var(--muted)} footer .counts b{color:var(--fg)}
+footer .acts{display:flex;gap:8px;flex-wrap:wrap}
+/* a phone: the three buttons share one row under a smaller counts line (2026-12-28: the footer was three lines, 150px) */
+@media (max-width:600px){footer{padding-block:6px;gap:6px} footer .counts{flex-basis:100%;font-size:var(--fs-xs)} footer .acts{flex:1 1 100%;flex-wrap:nowrap;gap:6px} footer .acts .btn{flex:1 1 0;min-width:0;padding:6px;font-size:var(--fs-xs)}}
 .btn{border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:8px 14px;border-radius:var(--r-md);font:600 var(--fs-sm) var(--body);cursor:pointer}
-.btn.primary{background:var(--edit);color:#fff;border-color:var(--edit)}
+.btn.primary{background:var(--edit);color:var(--on-accent,#fff);border-color:var(--edit)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-#toast{position:fixed;right:20px;bottom:70px;background:var(--fg);color:var(--bg);padding:10px 14px;border-radius:var(--r-md);font-size:var(--fs-sm);max-width:520px;display:none;z-index:6}
+#toast{position:fixed;right:20px;bottom:calc(var(--foot,57px) + 13px);background:var(--fg);color:var(--bg);padding:10px 14px;border-radius:var(--r-md);font-size:var(--fs-sm);max-width:520px;display:none;z-index:6}
 .note{font-size:var(--fs-sm);color:var(--muted)}
 a.spec{display:inline-block;margin-top:4px;font:600 var(--fs-xs) var(--mono);color:var(--edit);text-decoration:none;border:1px solid var(--edit-soft);border-radius:var(--r-sm);padding:1px 5px}
 a.spec:hover{background:var(--edit-soft)}
@@ -122,6 +129,9 @@ body.l-zh .qitem .qtext:not(.zh),body.l-zh .qitem .qassume:not(.zh){font-size:va
 .qrow{display:inline-flex;gap:4px;align-items:center} .qrow a.qcase{font-family:var(--mono);color:var(--edit)} .qrow a.spec{margin-top:0}
 .qitem textarea{border:1px solid var(--line);background:var(--surface);min-height:3.2em;font-size:var(--fs-sm)}
 .qmeta{font-size:var(--fs-xs);color:var(--muted)} .qres{font-size:var(--fs-sm);color:var(--new)}
+/* a saved answer is read as text, with Edit beside it (user, 2026-12-28); the box comes back while it is edited */
+.qans{display:flex;gap:10px;align-items:flex-start} .qans>div{flex:1;min-width:0;font-size:var(--fs-sm);white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid var(--line);padding:2px 0 2px 10px}
+.qitem .btn.sm{padding:3px 10px;font-size:var(--fs-xs)} .qedit{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:var(--fs-xs);color:var(--muted)}
 .qsettled{border-top:1px solid var(--line);padding-top:8px} .qsettled summary{cursor:pointer;font-weight:600;font-size:var(--fs-sm);color:var(--muted)}
 .qdone{padding:8px 0;border-bottom:1px solid var(--line);font-size:var(--fs-sm)} .qdone:last-child{border-bottom:0} .qdone.hit{box-shadow:0 0 0 2px var(--edit)}
 .qfoot{display:flex;gap:10px;align-items:center;justify-content:flex-end}
@@ -134,9 +144,10 @@ tr.focus td{background:var(--edit-soft)} tr.focus td.id{box-shadow:inset 3px 0 0
 body.l-zh td textarea[data-f]{font-size:var(--fs-xs);color:var(--muted);min-height:1.6em}
 body.l-zh td textarea[data-f]:focus{font-size:var(--fs-sm);color:var(--fg)}
 body.l-zh td .cv{font-size:var(--fs-xs);color:var(--muted);min-height:1.6em}
-header .lang{justify-self:end;display:inline-flex;border:1px solid #ffffff55;border-radius:var(--r-md);overflow:hidden;margin-top:-34px}
-header .lang button{border:0;background:transparent;color:#fff;font:600 var(--fs-xs) var(--body);padding:5px 10px;cursor:pointer}
-header .lang button[aria-pressed="true"]{background:var(--edit)}
+/* the static file's own switch, beside the title (2026-12-28: it was white on the page and lay over the facts line) */
+header .lang{grid-area:1/2;align-self:center;display:inline-flex;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--surface)}
+header .lang button{border:0;background:transparent;color:var(--fg);font:600 var(--fs-xs) var(--body);padding:5px 10px;cursor:pointer}
+header .lang button[aria-pressed="true"]{background:var(--fg);color:var(--surface)}
 </style>
 </head>
 <body>
@@ -155,7 +166,7 @@ header .lang button[aria-pressed="true"]{background:var(--edit)}
 </main>
 <footer>
   <span class="counts" id="counts"></span>
-  <span style="display:flex;gap:8px;flex-wrap:wrap">
+  <span class="acts">
     <button class="btn" id="copyCsv" data-i="copyCsv">Copy final CSV</button>
     <button class="btn" id="copyDec" data-i="copyDec">Copy decisions</button>
     <button class="btn primary" id="save" data-i="save">Save as approved table</button>
@@ -193,9 +204,13 @@ const I18N={zh:{plan:'更新計畫',req:'從規格整理出的需求',ID:'編號
   counts:(f,k,e,a,d,n)=>`最終表格 <b>${f}</b> 筆 · 保留 ${k} · 已修改 ${e} · 已新增 ${a} · 已刪除 ${d}${n?` · 下一版草稿有 <b>${n}</b> 則新案例說明`:''}`,countsView:n=>`<b>${n}</b> 筆案例`,
   copied:l=>`已複製${l}。`,copyFail:'複製失敗，請手動選取文字。',csvLabel:'最終 CSV',decLabel:'審查決定',csvNotes:'已複製最終 CSV。新案例說明還不是正式的列：請用「複製審查決定」或「儲存」交給 agent。',
   fillFirst:ids=>`儲存前請先填寫 ${ids} 的操作步驟與預期結果。`,staleAsk:'確定：捨棄我的修改並顯示目前的案例。\n取消：保留我的修改（可用「複製審查決定」交給 agent）。',saved:(v,c,p)=>`已儲存為核准版本 ${v}：${c} 筆案例。${p}`,savedNotes:(n,f)=>` · ${n} 則新案例說明已存到 ${f}：請 agent 把它們寫進下一版草稿。`,saveFail:'儲存失敗：',
-  noSave:'請透過 scripts/review.ts 開啟這個頁面才能儲存。',
+  noSave:'請透過 scripts/review.ts 開啟這個頁面才能儲存。',nothingChanged:'尚未有任何修改',
+  covTip:'涵蓋範圍：這個案例對應規格的哪裡，以及它會操作的控制項',progTip:'進度：執行這個案例的區段與最新結果',resTip:'結果：每次執行的發現與截圖',qmOpen:'這一列依據一個待回答問題的假設：點這裡閱讀或回答',qmDone:'已回答並已套用',qmWait:'已回答，等待 agent 處理',
   qTitle:'給團隊的問題',qOpen:'待回答',qAnswered:'已回答',qHint:'規格不清楚的地方，表格先依假設撰寫。知道答案的請填寫，其他的可以先跳過。',qName:'您的名字',qOpt:'選填',
-  qRows:'相關案例：',qAssume:'目前表格的假設：',qPh:'如果您知道答案，請填在這裡',qStOpen:'待回答',qStDone:'已套用',qStWait:'已回答 · 等待 agent 處理',qSaveBtn:'儲存回答',qUnsaved:n=>`${n} 則未儲存`,qNoZh:'這題還沒有中文翻譯。'}};
+  qRows:'相關案例：',qAssume:'目前表格的假設：',qPh:'如果您知道答案，請填在這裡',qStOpen:'待回答',qStDone:'已套用',qStWait:'已回答 · 等待 agent 處理',qSaveBtn:'儲存回答',qUnsaved:n=>`${n} 則未儲存`,qNoZh:'這題還沒有中文翻譯。',
+  qEdit:'編輯',qCancel:'取消',qEditTip:'修改這則已儲存的回答',qEditHint:'清空後儲存會移除這則回答。',qReopen:'這則回答已套用；修改後會請 agent 重新處理。',qSaving:'儲存中…',qNotSaved:'未儲存：',
+  qSavedToast:'回答已儲存。請告訴 agent 回答已填好，它會更新案例。',qConflict:ids=>`${ids} 剛才已被其他人修改，沒有覆蓋。您輸入的內容還在，目前儲存的回答顯示在上方，請看過後再儲存。`,qMovedNote:'您編輯時，其他人已儲存了這則回答，目前的內容是：',qTooLong:(ids,n)=>`${ids} 超過 ${n} 個字元，沒有儲存。請縮短後再儲存，內容還在輸入框裡。`,qSignIn:'登入已失效。請重新整理頁面並登入，您輸入的內容會保留。',qNoServer:'這是唯讀的檔案，請從頁面伺服器開啟才能儲存回答。',
+  qMeta:(t,by,p,ch)=>`${t} 回答${by?`，${by}`:''}（${p} 頁面）${ch?'，問題內容之後有修改':''}`}};
 let L='en';try{L=window.SPEC_AGENT_V2?.lang??(new URLSearchParams(location.search).get('lang')==='zh'||localStorage.getItem('spec-agent-v2-lang')==='zh'?'zh':'en')}catch(e){}
 const T=(k,...a)=>{const v=L==='zh'?I18N.zh[k]:undefined;return typeof v==='function'?v(...a):v??null};
 const secZh=s=>{if(L!=='zh')return s;const r=rows.find(r=>r.cur.Section===s&&ZH[r.cur.ID]);return r?ZH[r.cur.ID].Section||s:s};
@@ -204,7 +219,7 @@ function applyLang(){
   document.querySelectorAll('[data-i]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=T(e.dataset.i)??e.dataset.en});
   document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===L)));
 }
-function setLang(v){if(v===L)return;L=v;try{localStorage.setItem('spec-agent-v2-lang',v)}catch(e){}applyLang();header();filters();body();counts()}
+function setLang(v){if(v===L)return;L=v;try{localStorage.setItem('spec-agent-v2-lang',v)}catch(e){}applyLang();header();questions();filters();body();counts()}
 addEventListener('spec-agent-v2-lang',e=>setLang(e.detail));
 if(!window.SPEC_AGENT_V2){$('#lang').hidden=false;document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l))}
 // state: each row keeps its original values, current values, and the decision (keep/delete)
@@ -243,6 +258,17 @@ function md(src){
 // anyone who knows the answer. Answers are saved on their own (POST answers, scoped to this platform) and the agent
 // applies them; they do not need the table to be saved, and typing one is kept in this browser until it is saved.
 let QKEY=KEY+':answers';let qEdits={};try{qEdits=JSON.parse(localStorage.getItem(QKEY)||'{}')}catch(e){}
+// Anyone who has the page open may save answers (user, 2026-12-28), whichever computer serves it; only a file opened
+// from disk has nowhere to send them. qBase: the saved answer an edit was started from, so the server can refuse to
+// put it over one somebody else saved meanwhile.
+const QCAN=REVIEW&&location.protocol!=='file:';let qBase={};try{qBase=JSON.parse(localStorage.getItem(QKEY+':base')||'{}')}catch(e){}
+// kept with the draft, so a draft found again after a reload is still checked against the answer it was started from;
+// qMoved: answers somebody else saved while this page was editing them, shown above the box until the edit ends
+const qMoved=new Set();
+const qKeep=()=>{try{for(const[k,o]of[[QKEY,qEdits],[QKEY+':base',qBase]])Object.keys(o).length?localStorage.setItem(k,JSON.stringify(o)):localStorage.removeItem(k)}catch(e){}};
+const PLAT={ios:'iOS',android:'Android',pc:'PC',mac:'Mac'};
+// only the questions that have a box: a draft whose question was settled or left the list is not counted or sent
+const qDirty=()=>(D.questions||[]).map(q=>q.id).filter(id=>qEdits[id]!==undefined&&!qSettled(id)&&(qEdits[id]||'').trim()!==((qSaved(id)||{}).answer||''));
 const qSaved=id=>(D.answers||{})[id];
 // a question nobody answered but a filed eBug carries to its owner is 'filed' (user, 2026-11-25), not open
 const qBugs=id=>[...new Set([...((D.question_bugs||{})[id]||[]),...(((D.question_settled||{})[id]||{}).codes||[])])];
@@ -261,11 +287,17 @@ function questions(){
   const pmHint=qs.some(q=>q.kc)?(L==='zh'?'PM 問題由知識中心追蹤。儲存回答不會送出問題。':'PM questions are tracked separately. Saving answers does not send anything to Knowledge Center.'):'';
   const qsumText=L==='zh'?`${T('qTitle')} <span class="note">（${T('qOpen')} ${open}${filed?` · 已處理 ${filed}`:''}${ans?` · ${T('qAnswered')} ${ans}`:''}）</span><span class="qhint">${pmHint||T('qHint')}</span>`:`Questions for the team <span class="note">(${open} open${filed?` · ${filed} settled`:''}${ans?` · ${ans} answered`:''})</span><span class="qhint">${pmHint||'Where the spec is unclear the rows follow an assumption. Answer any question you know; leave the rest.'}</span>`;
   $('#qSum').innerHTML=`<span class="qsum">${qsumText}</span>`;
-  const unsaved=Object.keys(qEdits).filter(id=>(qEdits[id]||'').trim()!==((qSaved(id)||{}).answer||'')).length;
+  for(const id of Object.keys(qEdits))if(qBase[id]===undefined)qBase[id]=(qSaved(id)||{}).answer||'';
+  const unsaved=qDirty().length;
   let by='';try{by=localStorage.getItem('spec-agent-v2-q-by')||''}catch(e){}
   const QZ=D.questions_zh||{};
   $('#qList').innerHTML=`<label class="qname">${T('qName')??'Your name'} <input id="qBy" value="${esc(by)}" placeholder="${T('qOpt')??'optional'}"></label>`+qs.filter(q=>!qSettled(q.id)).map(q=>{
-    const [text,assume]=qSplit(q.text),a=qSaved(q.id),st=qState(q.id),v=qEdits[q.id]!==undefined?qEdits[q.id]:(a?a.answer:'');
+    const [text,assume]=qSplit(q.text),a=qSaved(q.id),st=qState(q.id),editing=qEdits[q.id]!==undefined,v=editing?qEdits[q.id]:(a?a.answer:'');
+    // a saved answer reads as text with Edit beside it; the box is there for a question with no answer and during an edit
+    const moved=!!a&&editing&&(qMoved.has(q.id)||a.answer!==qBase[q.id]);if(moved){qMoved.add(q.id);qBase[q.id]=a.answer}
+    const box=a&&!editing?`<div class="qans"><div>${esc(a.answer)}</div>${QCAN?`<button class="btn sm" data-qedit="${esc(q.id)}" title="${esc(T('qEditTip')??'Change this saved answer')}">${T('qEdit')??'Edit'}</button>`:''}</div>`
+      :`${moved?`<div class="qedit">${T('qMovedNote')??'Someone else saved this answer while you were editing. It now reads:'}</div><div class="qans"><div>${esc(a.answer)}</div></div>`:''}<textarea data-qa="${esc(q.id)}" aria-label="${esc(q.id)}" maxlength="${D.answer_max||4000}" placeholder="${T('qPh')??'Your answer, if you know it'}">${esc(v)}</textarea>${a?`<div class="qedit"><button class="btn sm" data-qcancel="${esc(q.id)}">${T('qCancel')??'Cancel'}</button><span>${a.status==='done'?(T('qReopen')??'This answer was applied; a change asks the agent to apply it again.')+' ':''}${T('qEditHint')??'Saving it empty removes the answer.'}</span></div>`:''}`;
+    const when=a?cbWhenZ(a.at,L):'',meta=!a?'':T('qMeta',when,a.by,PLAT[a.platform]||a.platform,a.question!==q.text)??`Answered ${when}${a.by?' by '+a.by:''} (${PLAT[a.platform]||a.platform} page)${a.question!==q.text?', the question has changed since':''}`;
     const z=L==='zh'?QZ[q.id]:'',zi=z?z.search(/假設[：:]/):-1,zq=z?(zi<0?z:z.slice(0,zi)).trim():'',za=zi<0?'':z.slice(zi).replace(/^假設[：:]\s*/,'').trim();
     const zhHtml=L!=='zh'?'':z?`<div class="qtext zh">${esc(zq)}</div>${za?`<div class="qassume zh"><b>${T('qAssume')}</b>${esc(za)}</div>`:''}`:`<div class="qassume">${T('qNoZh')}</div>`;
     const rowsHtml=q.rows.length?`<div class="qrows"><span>${(T('qRows')??'Rows:').trim()}</span>${q.rows.map(id=>{const r=find(id),pl=r&&!r.added?pageLinks(id):[];
@@ -273,27 +305,42 @@ function questions(){
     const kcLabel=!q.kc?'':q.kc.state==='pm-submitted'?q.kc.reference:st!=='open'?'':q.kc.state==='pm-check'?(L==='zh'?'知識中心 · 請核對紀錄':'Knowledge Center · Verify delivery'):(L==='zh'?'知識中心 · 尚未送出':'Knowledge Center · Unsent');
     return `<div class="qitem" id="q-${esc(q.id)}"><div class="qhead">${esc(q.id)} <span class="qstate ${st}">${st==='open'?T('qStOpen')??'Open':st==='done'?T('qStDone')??'Applied':T('qStWait')??'Answered · waiting for the agent'}</span>${kcLabel?`<span class="qstate answered">${esc(kcLabel)}</span>`:!q.kc&&qSet(q.id)?`<span class="qstate answered" title="${esc(qSet(q.id).note)}">${qSet(q.id).state==='filed'?'':qSet(q.id).state==='to-file'?(L==='zh'?'待開單給 PM':'To be filed to PM'):(L==='zh'?'執行未觸及':'Not reached by the run')} · ${esc(qSet(q.id).by)}</span>`:''}</div>
       ${zhHtml}<div class="qtext">${esc(text)}</div>${assume?`<div class="qassume"><b>For now the rows assume:</b> ${esc(assume)}</div>`:''}${rowsHtml}
-      <textarea data-qa="${esc(q.id)}" placeholder="${T('qPh')??'Your answer, if you know it'}">${esc(v)}</textarea>
-      ${a?`<div class="qmeta">Answered ${esc(a.at.slice(0,16).replace('T',' '))}${a.by?' by '+esc(a.by):''} (${esc(a.platform==='ios'?'iOS':'Android')} page)${a.question!==q.text?' · the question has changed since':''}</div>`:''}${a&&a.resolution?`<div class="qres">${esc(a.resolution)}</div>`:''}</div>`}).join('')+
+      ${box}
+      ${a?`<div class="qmeta">${esc(meta)}</div>`:''}${a&&a.resolution?`<div class="qres">${esc(a.resolution)}</div>`:''}</div>`}).join('')+
     (filed?`<details class="qsettled"><summary>${L==='zh'?`已處理（${filed}）：已開單或已由執行確認`:`Settled (${filed}): filed as an eBug, or determined by a run`}</summary>${qs.filter(q=>qSettled(q.id)).map(q=>{
       const st=qState(q.id),z=L==='zh'?QZ[q.id]:'',[text]=qSplit(q.text);
       const how=st==='filed'?`${L==='zh'?'已開單':'Filed as an eBug'} · ${qBugs(q.id).map(c=>`<a href="https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=${encodeURIComponent(c)}" target="_blank" rel="noopener noreferrer">${esc(c)}</a>`).join(', ')}`:`${L==='zh'?'已確認':'Determined'} · ${esc(qSet(q.id).by)}: ${esc(qSet(q.id).note)}`;
       return `<div class="qdone" id="q-${esc(q.id)}"><b>${esc(q.id)}</b> <span>${esc(z||text)}</span><div class="qres">${how}</div></div>`}).join('')}</details>`:'')+
-    `<div class="qfoot"><span class="note" id="qSt">${unsaved?unsaved+' unsaved':''}</span><button class="btn primary" id="qSave"${unsaved&&D.save?'':' disabled'}${D.save?'':' title="Answers can be saved only on the computer running the pages."'}>${T('qSaveBtn')??'Save answers'}</button></div>`;
+    `<div class="qfoot"><span class="note" id="qSt">${unsaved?T('qUnsaved',unsaved)??unsaved+' unsaved':''}</span><button class="btn primary" id="qSave"${unsaved&&QCAN?'':' disabled'}${QCAN?'':` title="${esc(T('qNoServer')??'This is a read-only file: open the page from the pages server to save answers.')}"`}>${T('qSaveBtn')??'Save answers'}</button></div>`;
   $('#qBy').oninput=e=>{try{localStorage.setItem('spec-agent-v2-q-by',e.target.value)}catch(x){}};
-  $('#qList').querySelectorAll('textarea[data-qa]').forEach(t=>t.oninput=()=>{qEdits[t.dataset.qa]=t.value;try{localStorage.setItem(QKEY,JSON.stringify(qEdits))}catch(e){}
-    const n=Object.keys(qEdits).filter(id=>(qEdits[id]||'').trim()!==((qSaved(id)||{}).answer||'')).length;$('#qSt').textContent=n?n+' unsaved':'';$('#qSave').disabled=!n||!D.save});
+  const keep=qKeep,base=id=>{if(qBase[id]===undefined)qBase[id]=(qSaved(id)||{}).answer||''};
+  if(qMoved.size)keep();
+  $('#qList').querySelectorAll('textarea[data-qa]').forEach(t=>t.oninput=()=>{base(t.dataset.qa);qEdits[t.dataset.qa]=t.value;keep();
+    const n=qDirty().length;$('#qSt').textContent=n?T('qUnsaved',n)??n+' unsaved':'';$('#qSave').disabled=!n||!QCAN});
+  $('#qList').querySelectorAll('[data-qedit]').forEach(b=>b.onclick=()=>{const id=b.dataset.qedit;qBase[id]=(qSaved(id)||{}).answer||'';qEdits[id]=qBase[id];qMoved.delete(id);keep();questions();
+    const t=$('#qList').querySelector(`textarea[data-qa="${id}"]`);if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}});
+  $('#qList').querySelectorAll('[data-qcancel]').forEach(b=>b.onclick=()=>{const id=b.dataset.qcancel;delete qEdits[id];delete qBase[id];qMoved.delete(id);keep();questions();$('#qList').querySelector(`[data-qedit="${id}"]`)?.focus()});
   $('#qSave').onclick=async()=>{
-    const items=Object.keys(qEdits).map(id=>({id,answer:(qEdits[id]||'').trim(),question:(qs.find(q=>q.id===id)||{}).text||''})).filter(x=>x.answer!==((qSaved(x.id)||{}).answer||''));
-    $('#qSt').textContent='Saving…';
-    try{const res=await fetch('answers',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({by:$('#qBy').value.trim(),items})});const j=await res.json();if(!res.ok)throw new Error(j.error||res.status);
-      D.answers=j.answers;qEdits={};try{localStorage.removeItem(QKEY)}catch(e){}questions();body();toast('Answers saved. Tell the agent they are in; it updates the rows.')}
-    catch(e){$('#qSt').textContent='Not saved: '+e.message}};
+    const items=qDirty().map(id=>({id,answer:(qEdits[id]||'').trim(),question:(qs.find(q=>q.id===id)||{}).text||'',base:qBase[id]??((qSaved(id)||{}).answer||'')}));
+    $('#qSt').textContent=T('qSaving')??'Saving…';$('#qSave').disabled=true;
+    try{const res=await fetch('answers',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({by:$('#qBy').value.trim(),items})});
+      // a refusal can be plain text (the passcode's sign-in ended, a page starting again): say what to do, not a parse error
+      let j={};try{j=JSON.parse(await res.text())}catch(e){}
+      if(res.status===401)throw new Error(T('qSignIn')??'your sign-in ended. Reload the page and sign in; what you typed is kept.');
+      if(!res.ok||!j.answers)throw new Error(j.error||'HTTP '+res.status);
+      // an answer somebody else changed meanwhile was not written: what was typed stays in its box, now against theirs
+      // and so does one that is too long to keep. A draft with no box (its question settled or gone) was not sent: kept too
+      const lost=j.conflicts||[],long=j.too_long||[],sent=new Set(items.map(x=>x.id));
+      for(const id of lost)qMoved.add(id);
+      for(const id of sent)if(!lost.includes(id)&&!long.includes(id)){delete qEdits[id];delete qBase[id];qMoved.delete(id)}
+      D.answers=j.answers;keep();questions();body();
+      toast(long.length?T('qTooLong',long.join(', '),j.max||4000)??`${long.join(', ')}: over ${j.max||4000} characters, not saved. Shorten it and save again; the text is still in the box.`:lost.length?T('qConflict',lost.join(', '))??`${lost.join(', ')} was changed by someone else just now and was not replaced. What you typed is still in the box, under the answer saved now: read it, then save again.`:T('qSavedToast')??'Answers saved. Tell the agent they are in; it updates the rows.')}
+    catch(e){$('#qSt').textContent=(T('qNotSaved')??'Not saved: ')+e.message;$('#qSave').disabled=false}};
 }
 function openQuestion(id){const el=document.getElementById('q-'+id);if(!el)return;$('#qBox').open=true;if(el.closest('.qsettled'))el.closest('.qsettled').open=true;
-  document.querySelectorAll('.qitem.hit,.qdone.hit').forEach(x=>x.classList.remove('hit'));el.classList.add('hit');el.scrollIntoView({block:'center'});el.querySelector('textarea')?.focus({preventScroll:true})}
+  document.querySelectorAll('.qitem.hit,.qdone.hit').forEach(x=>x.classList.remove('hit'));el.classList.add('hit');el.scrollIntoView({block:'center'});(el.querySelector('textarea')||el.querySelector('[data-qedit]'))?.focus({preventScroll:true})}
 function header(){
-  const plat=D.platform==='ios'?'iOS':'Android';
+  const plat=PLAT[D.platform]||D.platform;
   $('#h').textContent=`${D.title} · ${plat} · ${REVIEW?T('cases')??'Cases':T('approvedCases')??'Approved test cases'}`;
   const f=[];
   if(REVIEW){f.push(D.based_on_version?T('updates',D.based_on_version)??`Approved table v${D.based_on_version}`:T('noApproved')??'No approved table yet');f.push(`${/^edit-/.test(D.draft)?T('workCopy')??'Working copy':T('draft')??'Draft'} <code>${esc(D.draft)}</code>`);}
@@ -307,11 +354,22 @@ function header(){
   $('#foot').textContent=(REVIEW?T('foot')??'Edits and new-case notes are kept in this browser until you save. Save writes the approved CSV, keeps the previous version in history/, regenerates the Excel and HTML views, and hands new-case notes to the agent for the next draft.':T('footView')??'Read-only view generated from cases.csv.')+(L==='zh'&&!Object.keys(ZH).length?' '+T('noZh'):'');
 }
 let wide=false;try{wide=!!localStorage.getItem('cases-wide')}catch(e){}
+const cnt=(k,v)=>rows.filter(r=>k==='change'?(r.cur.Change||'')===v:k==='prio'?(r.cur.Priority||'none')===v:state(r)===v).length;
+// After an edit or a chip press only the counts and the pressed chip change: set them in place (2026-12-28). Building
+// the bar again on a cell's blur replaced the control being clicked, so the first click after an edit did nothing,
+// and a pressed chip lost the keyboard focus.
+function chipCounts(){
+  $('#filters').querySelectorAll('.chip').forEach(b=>{const k=b.dataset.k,v=b.dataset.v,n=b.querySelector('b');
+    if(n)n.textContent=cnt(k,v);b.setAttribute('aria-pressed',String(k==='prio'?(F.prio||'all')===v:F[k]===v));
+    if(k==='prio'&&v==='none')b.hidden=!cnt(k,v)&&F.prio!=='none'});
+}
+let qTimer=0;
 function filters(){
   $('#tbl').classList.toggle('slim',!wide);
-  const cnt=(k,v)=>rows.filter(r=>k==='change'?(r.cur.Change||'')===v:k==='prio'?(r.cur.Priority||'none')===v:state(r)===v).length;
-  // P1 / P2 / P3 (user, 2026-11-27); 「not set」 only when some row has none
-  const prios=['P1','P2','P3','none'].filter(v=>v!=='none'||cnt('prio','none'));
+  // drawn again (language, new data, a link to a hidden row): the control in use keeps the focus and the caret
+  const at=document.activeElement,was=at&&at.closest?.('#filters')?[at.id?'#'+at.id:`.chip[data-k="${at.dataset.k}"][data-v="${at.dataset.v}"]`,at.id==='q'?[at.selectionStart,at.selectionEnd]:null]:null;
+  // P1 / P2 / P3 (user, 2026-11-27); 「not set」 is shown only while some row has none (chipCounts)
+  const prios=['P1','P2','P3','none'];
   const changes=['new','modified','removed','unchanged'].filter(v=>cnt('change',v));
   const states=['kept','edited','added','deleted'];
   let h=`<input type="search" id="q" placeholder="${esc(T('search')??'Search ID or text')}" value="${esc(F.q)}"><select id="sec"><option value="">${T('allSections')??'All sections'} (${rows.length})</option>${sections().map(s=>`<option value="${esc(s)}"${F.section===s?' selected':''}>${esc(secZh(s))}</option>`).join('')}</select>`;
@@ -322,9 +380,12 @@ function filters(){
   h+=`<label class="colsw"><input type="checkbox" id="cols"${wide?' checked':''}> ${T('cols')??'Show Spec Ref and Notes'}</label>`;
   $('#filters').innerHTML=h;
   $('#cols').onchange=e=>{wide=e.target.checked;try{localStorage.setItem('cases-wide',wide?'1':'')}catch(x){}$('#tbl').classList.toggle('slim',!wide);body()};
-  $('#q').oninput=e=>{F.q=e.target.value;body()};
+  // the list is drawn once typing pauses, not on every key (2026-12-28: about 0.1 s a key on a 500-row table)
+  $('#q').oninput=e=>{F.q=e.target.value;clearTimeout(qTimer);qTimer=setTimeout(body,120)};
   $('#sec').onchange=e=>{F.section=e.target.value;body()};
-  $('#filters').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{F[b.dataset.k]=b.dataset.k==='prio'&&b.dataset.v==='all'?'':b.dataset.v;filters();body()});
+  $('#filters').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{F[b.dataset.k]=b.dataset.k==='prio'&&b.dataset.v==='all'?'':b.dataset.v;chipCounts();body()});
+  chipCounts();
+  if(was){const el=$('#filters').querySelector(was[0]);if(el){el.focus({preventScroll:true});if(was[1])try{el.setSelectionRange(...was[1])}catch(e){}}}
 }
 function visible(r){
   const z=L==='zh'&&ZH[r.cur.ID]?' '+Object.values(ZH[r.cur.ID]).join(' '):'';
@@ -361,22 +422,23 @@ function idCell(r){
   const spec=links.length?`<div class="xl">${links.join('')}</div>`:'';
   // the open questions this row's assumption depends on: a marker that opens the question above the table
   const qm=(D.questions||[]).filter(q=>q.rows.includes(r.cur.ID)).map(q=>{const st=qState(q.id);
-    return `<a class="qmark ${st}" href="#q-${esc(q.id)}" data-q="${esc(q.id)}" title="${esc(st==='open'?'This row assumes an answer to an open question: read it or answer it':st==='done'?'Answered and applied':'Answered, waiting for the agent')}">${esc(q.id)}${st==='open'?' ?':' ✓'}</a>`}).join(' ');
+    return `<a class="qmark ${st}" href="#q-${esc(q.id)}" data-q="${esc(q.id)}" title="${esc(st==='open'?T('qmOpen')??'This row assumes an answer to an open question: read it or answer it':st==='done'?T('qmDone')??'Answered and applied':T('qmWait')??'Answered, waiting for the agent')}">${esc(q.id)}${st==='open'?' ?':' ✓'}</a>`}).join(' ');
   const why=(L==='zh'&&ZH[r.cur.ID]?.['Change Reason'])||r.cur['Change Reason'];
   return `<div class="idl">${esc(r.cur.ID)}${prioBadge(r)}</div><div>${badges}</div>${qm?`<div>${qm}</div>`:''}${spec}${why?`<div class="reason">${esc(why)}</div>`:''}`;
 }
 // the Cov / Prog / Res links of a case, on its row and under each question that names it
 function pageLinks(id){
-  return [PAGES.coverage&&`<a class="spec" href="${esc(PAGES.coverage)}#case=${encodeURIComponent(id)}" aria-label="Coverage: where in the spec this case comes from and the controls it presses" data-tip="Coverage: where in the spec this case comes from and the controls it presses">Cov</a>`,
-    PAGES.plan&&`<a class="spec" href="${esc(PAGES.plan)}#case=${encodeURIComponent(id)}" aria-label="Progress: the segment that runs this case and its latest result" data-tip="Progress: the segment that runs this case and its latest result">Prog</a>`,
-    PAGES.results&&`<a class="spec" href="${esc(PAGES.results)}#case=${encodeURIComponent(id)}" aria-label="Results: what each run found, with screenshots" data-tip="Results: what each run found, with screenshots">Res</a>`].filter(Boolean);
+  const a=(href,k,en,l)=>{const t=esc(T(k)??en);return href&&`<a class="spec" href="${esc(href)}#case=${encodeURIComponent(id)}" aria-label="${t}" data-tip="${t}">${l}</a>`};
+  return [a(PAGES.coverage,'covTip','Coverage: where in the spec this case comes from and the controls it presses','Cov'),
+    a(PAGES.plan,'progTip','Progress: the segment that runs this case and its latest result','Prog'),
+    a(PAGES.results,'resTip','Results: what each run found, with screenshots','Res')].filter(Boolean);
 }
 const find=id=>rows.find(r=>r.cur.ID===id);
-function bindField(el){el.onchange=el.oninput=()=>{const r=find(el.dataset.id);r.cur[el.dataset.f]=el.value;persist();counts();const td=document.querySelector(`tr[data-row="${CSS.escape(el.dataset.id)}"]>td.id`);if(td){td.innerHTML=idCell(r);td.querySelectorAll('select.prio').forEach(bindField)}};el.onblur=()=>filters()}
+function bindField(el){el.onchange=el.oninput=()=>{const r=find(el.dataset.id);r.cur[el.dataset.f]=el.value;persist();counts();if(el.dataset.f==='Priority')chipCounts();const td=document.querySelector(`tr[data-row="${CSS.escape(el.dataset.id)}"]>td.id`);if(td){td.innerHTML=idCell(r);td.querySelectorAll('select.prio').forEach(bindField)}};el.onblur=chipCounts}
 function editCell(d){
   const ta=document.createElement('textarea');ta.dataset.id=d.dataset.id;ta.dataset.f=d.dataset.f;ta.rows=2;ta.value=find(d.dataset.id).cur[d.dataset.f]??'';
   d.replaceWith(ta);bindField(ta);ta.focus();
-  ta.onblur=()=>{filters();const v=document.createElement('div');v.className='cv';v.tabIndex=0;v.dataset.id=ta.dataset.id;v.dataset.f=ta.dataset.f;v.textContent=ta.value;ta.replaceWith(v)};
+  ta.onblur=()=>{chipCounts();const v=document.createElement('div');v.className='cv';v.tabIndex=0;v.dataset.id=ta.dataset.id;v.dataset.f=ta.dataset.f;v.textContent=ta.value;ta.replaceWith(v)};
 }
 function body(){
   const tb=$('#tbl tbody');let h='';
@@ -398,7 +460,15 @@ function body(){
   tb.querySelectorAll('textarea[data-note]').forEach(el=>el.oninput=()=>{notes.find(n=>n.id===el.dataset.note).text=el.value;persist();counts()});
   tb.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const n=notes.find(n=>n.id===b.dataset.del);if(n.text.trim()&&!confirm(T('removeConfirm')??'Remove this note and its text?'))return;notes=notes.filter(x=>x!==n);persist();body();counts()});
   tb.querySelectorAll('select.prio').forEach(el=>bindField(el));
-  tb.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{find(b.dataset.id).dec=b.dataset.d;persist();filters();body();counts()});
+  // Keep / Delete changes its own row in place, so the button keeps the focus (2026-12-28: the whole list was drawn
+  // again and a keyboard reviewer started from the top of the page after each decision). A row the filters now hide
+  // leaves with a redraw, and the focus goes to the same button of the row that takes its place.
+  tb.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const r=find(b.dataset.id),id=r.cur.ID,tr=b.closest('tr');r.dec=b.dataset.d;persist();chipCounts();counts();
+    if(visible(r)){const del=r.dec==='delete';tr.classList.toggle('deleted',del);tb.querySelector(`tr[data-meta="${CSS.escape(id)}"]`)?.classList.toggle('deleted',del);
+      tr.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.d===r.dec)));
+      const td=tr.querySelector('td.id');td.innerHTML=idCell(r);td.querySelectorAll('select.prio').forEach(bindField);return}
+    const all=[...tb.querySelectorAll('tr[data-row]')],i=all.indexOf(tr),next=(all[i+1]||all[i-1])?.dataset.row;body();
+    if(next)tb.querySelector(`tr[data-row="${CSS.escape(next)}"] .seg button[data-d="${b.dataset.d}"]`)?.focus()});
   // + Add case: focus the section's empty note, else open a new one
   tb.querySelectorAll('.add[data-sec]').forEach(b=>b.onclick=()=>{const sec=b.dataset.sec;let n=notes.find(n=>n.section===sec&&!n.text.trim());
     if(!n){n={id:'N'+Date.now().toString(36),section:sec,text:'',at:new Date().toISOString()};notes.push(n);persist();body();}
@@ -416,7 +486,7 @@ function saveState(){
   const saved=savedVer!=null&&(savedSig!=null?sig()===savedSig:untouched);
   const b=$('#save');b.disabled=none||saved;
   b.textContent=saved?(T('savedBtn',savedVer)??`Saved as version ${savedVer}`):(T('save')??'Save as approved table');
-  b.title=saved?(T('savedTip')??'Saved. Change something to save again.'):none?'Nothing has changed yet':'';
+  b.title=saved?(T('savedTip')??'Saved. Change something to save again.'):none?(T('nothingChanged')??'Nothing has changed yet'):'';
 }
 function counts(){
   saveState();
@@ -493,7 +563,10 @@ document.addEventListener('click',e=>{const m=e.target.closest?.('a.qmark');if(!
 // a question's row link scrolls to the row every time, also when the address already ends in that row's #ID
 document.addEventListener('click',e=>{const a=e.target.closest?.('a.qcase');if(!a)return;e.preventDefault();
   if(location.hash!=='#'+a.dataset.case)history.pushState(null,'','#'+encodeURIComponent(a.dataset.case));focusRow()});
-applyLang();header();questions();filters();body();counts();focusRow();if(/^#q-Q-\d+$/.test(location.hash))openQuestion(location.hash.slice(3));
+// the fixed footer's height, for the scroll box, the page's end and the toast above it
+const footEl=document.querySelector('footer'),footH=()=>document.documentElement.style.setProperty('--foot',footEl.offsetHeight+'px');
+if(window.ResizeObserver)new ResizeObserver(footH).observe(footEl);
+applyLang();header();questions();filters();body();counts();footH();focusRow();if(/^#q-Q-\d+$/.test(location.hash))openQuestion(location.hash.slice(3));
 // The page follows its files (user, 2026-12-18), served by scripts/pages.ts: with nothing unsaved it takes the new
 // data in place (the row being read stays where it is: SPEC_AGENT_V2.keep); with unsaved edits it answers false and
 // the tab bar shows its Reload button, as before. Its own Save coming back is not a change: a draft's rows on disk
@@ -502,10 +575,13 @@ const untouched=()=>rows.every(r=>state(r)==='kept')&&!liveNotes().length;
 const unsaved=()=>!untouched()&&!(savedVer!=null&&savedSig!=null&&sig()===savedSig);
 function applyData(d){
   const save=D.save;for(const k of Object.keys(D))delete D[k];Object.assign(D,d);D.save=save;
-  const q=QKEY;KEY=keyOf();QKEY=KEY+':answers';if(q!==QKEY&&Object.keys(qEdits).length)try{localStorage.setItem(QKEY,JSON.stringify(qEdits))}catch(e){}
+  const q=QKEY;KEY=keyOf();QKEY=KEY+':answers';if(q!==QKEY)qKeep();
   rows=D.rows.map((r,i)=>({orig:{...r},cur:{...r},dec:r.Change==='removed'?'delete':'keep',added:false,i}));notes=[];editSrc=D.src??'';
   savedSig=null;savedVer=D.saved_from_draft?D.version:null;
+  // an answer being typed keeps its place: the panel is drawn again, so the box in use gets the caret back
+  const at=document.activeElement,qa=at&&at.matches&&at.matches('textarea[data-qa]')?[at.dataset.qa,at.selectionStart,at.selectionEnd]:null;
   header();questions();filters();body();counts();
+  if(qa){const t=$('#qList').querySelector(`textarea[data-qa="${qa[0]}"]`);if(t){t.focus({preventScroll:true});try{t.setSelectionRange(qa[1],qa[2])}catch(e){}}}
 }
 if(REVIEW&&window.SPEC_AGENT_V2){
   SPEC_AGENT_V2.busy=unsaved;

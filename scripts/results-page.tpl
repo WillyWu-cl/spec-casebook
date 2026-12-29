@@ -95,6 +95,26 @@ a.bug:hover { border-color: var(--fail); color: var(--fail) }
 .steps li::before { content: '·'; position: absolute; left: 0.3em; color: var(--muted); font-weight: 700 }
 .steps li.ok { color: var(--muted) } .steps li.ok::before { content: '✓'; left: 0; color: var(--pass) }
 .steps li.bad::before { content: '✕'; left: 0; color: var(--fail) }
+.small { font-size: var(--fs-sm); color: var(--muted) }
+.empty { color: var(--muted); padding: 24px 0 }
+/* A case's screenshots: one row of small copies, scrolled sideways, each a button that opens the viewer. These rules and
+   the viewer's were dropped by mistake on 2026-11-25 and put back 2026-12-28. */
+.shots { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 4px }   /* 2px: room for a thumbnail's focus ring */
+.shots button { border: 1px solid var(--line); background: var(--chip-bg); color: inherit; padding: 0; border-radius: var(--r-sm); cursor: zoom-in; flex: none; display: grid }
+.shots img { height: 220px; width: auto; display: block; border-radius: var(--r-sm) var(--r-sm) 0 0 }
+@media (max-width: 760px) { .shots img { height: 180px } }   /* after the rule it changes: the same weight, the later one wins */
+.shots span { font: var(--fs-xs) var(--mono); color: var(--muted); padding: 2px 6px; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left }
+/* The viewer: a modal <dialog> over the whole window (2026-12-28), so the browser keeps focus inside it, closes it on
+   Esc and holds the page behind still. Dark in both themes, as a screenshot is judged against black: its colours are
+   its own, not the page's tokens. */
+dialog.lb { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 0; background: rgba(5, 10, 12, 0.94); color: #e3ecec; --focus: #9fd6da }
+dialog.lb[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) }
+.lb .bar2 { display: flex; gap: 10px; align-items: center; padding: 10px 16px; font: var(--fs-sm) var(--mono) }
+.lb .bar2 button { font: 600 var(--fs-md) var(--body); background: #2a3a3c; color: #fff; border: 0; border-radius: var(--r-md); padding: 6px 12px; cursor: pointer }
+.lb .bar2 .cap { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.lb .stage { display: grid; place-items: center; min-height: 0; padding: 0 16px 16px }
+.lb .stage img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain }
+html:has(dialog.lb[open]) { overflow: hidden }
 </style>
 </head>
 <body>
@@ -112,7 +132,7 @@ a.bug:hover { border-color: var(--fail); color: var(--fail) }
   </div>
   <div class="list" id="list"></div>
 </div>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot"><div class="bar2"><button type="button" id="lbprev">←</button><button type="button" id="lbnext">→</button><span class="cap" id="lbcap"></span><button type="button" id="lbclose">✕</button></div><div class="stage"><img id="lbimg" alt=""></div></div>
+<dialog class="lb" id="lb" aria-label="Screenshot"><div class="bar2"><button type="button" id="lbprev" aria-label="Previous screenshot">←</button><button type="button" id="lbnext" aria-label="Next screenshot">→</button><span class="cap" id="lbcap" aria-live="polite"></span><button type="button" id="lbclose" aria-label="Close">✕</button></div><div class="stage"><img id="lbimg" alt=""></div></dialog>
 <script>
 /*__SHARED_JS__*/
 let D = __DATA__;
@@ -131,6 +151,7 @@ const T = {
     shown: (n, m) => `${n} of ${m}`, pre: 'Precondition', action: 'Action', expected: 'Expected result', actual: 'What happened', why: 'Blocked because',
     files: 'Other evidence', none: 'No case matches these filters.', noRuns: 'No run has recorded results yet (runs/*/results.csv).',
     review: 'cases', plan: 'progress', runPlan: 'Progress of this run', spec: 'coverage', report: 'report.md in the run folder', at: 'recorded', prio: 'priority', needs: 'needs', shot: 'screenshots',
+    aria: { lang: 'Language', rchips: 'Result', seg: 'Segment', disp: 'Disposition', ev: 'Evidence', lb: 'Screenshot', lbprev: 'Previous screenshot', lbnext: 'Next screenshot', lbclose: 'Close' },
     problem: 'Problem', problems: 'Problems', seen: 'What the run recorded', ebug: 'eBug', kind: { filed: 'filed from this run', known: 'existing ticket', mentioned: 'named in the result' }, noBug: 'No eBug linked', held: 'PM question · not filed', withBug: 'With an eBug',
     kindT: { filed: 'Filed from this run: the eBug draft names this case as a report step.', known: 'An existing ticket this failure repeats (the batch\'s dedupe list), so no new eBug was filed.', mentioned: 'An eBug code named in the recorded result.' },
     noBugT: 'No filed batch names this case and its result names no eBug code.',
@@ -147,6 +168,7 @@ const T = {
     shown: (n, m) => `${n} / ${m}`, pre: '前置條件', action: '操作', expected: '預期結果', actual: '實際情況', why: '受阻原因',
     files: '其他證據', none: '沒有符合篩選條件的案例。', noRuns: '還沒有任何執行記錄結果（runs/*/results.csv）。',
     review: '案例', plan: '進度', runPlan: '這次執行的進度', spec: '覆蓋率', report: '執行資料夾內的 report.md', at: '記錄於', prio: '優先度', needs: '需要', shot: '張截圖',
+    aria: { lang: '語言', rchips: '結果', seg: '段落', disp: '歸類', ev: '證據', lb: '截圖', lbprev: '上一張截圖', lbnext: '下一張截圖', lbclose: '關閉' },
     problem: '問題', problems: '問題', seen: '執行紀錄', ebug: 'eBug', kind: { filed: '本次執行開立', known: '既有單', mentioned: '結果中提及' }, noBug: '未連結 eBug', held: 'PM 問題 · 未開單', withBug: '有 eBug 的',
     kindT: { filed: '本次執行開立：eBug 草稿把此案例列為報告步驟。', known: '此失敗重複的既有單（該批的去重清單），因此沒有另開新單。', mentioned: '記錄的結果中提到的 eBug 編號。' },
     noBugT: '沒有任何已開立的批次列出此案例，結果中也沒有 eBug 編號。',
@@ -241,9 +263,17 @@ const tally = cs => cs.reduce((m, c) => (m[c.result] = (m[c.result] ?? 0) + 1, m
 function tools() {
   const cs = run?.cases ?? [], c = tally(cs);
   const attn = ATTN.reduce((n, r) => n + (c[r] ?? 0), 0);
+  // what a screen reader calls each unlabelled control, in the page's language (2026-12-28)
+  for (const [id, name] of Object.entries(t('aria'))) (id === 'lang' ? document.querySelector('.lang') : $(id))?.setAttribute('aria-label', name);
+  $('q').setAttribute('aria-label', t('search'));
+  // a redraw (new results, the language) leaves keyboard focus on the chip it was on (2026-12-28)
+  const held = $('rchips').contains(document.activeElement) ? document.activeElement.dataset.r : null;
   $('rchips').innerHTML = `<button type="button" class="chip" data-r="attention" aria-pressed="${res === 'attention'}">${t('attention')} <span class="n">${attn}</span></button><button type="button" class="chip" data-r="all" aria-pressed="${res === 'all'}">${t('all')} <span class="n">${cs.length}</span></button>`
     + RES.filter(r => c[r]).map(r => `<button type="button" class="chip" data-r="${r}" aria-pressed="${res === r}"><i style="background:${COLOR(r)}"></i>${resName(r)} <span class="n">${c[r]}</span></button>`).join('');
-  $('rchips').querySelectorAll('button').forEach(b => b.onclick = () => { res = b.dataset.r; render(); });
+  // a press changes the chips in place and redraws only the list, so focus stays on the chip pressed
+  const chips = [...$('rchips').querySelectorAll('button')];
+  chips.forEach(b => b.onclick = () => { res = b.dataset.r; chips.forEach(x => x.setAttribute('aria-pressed', String(x === b))); list(); });
+  if (held != null) chips.find(b => b.dataset.r === held)?.focus({ preventScroll: true });
   const segs = [...new Set(cs.map(c => c.seg).filter(Boolean))], disps = [...new Set(cs.map(c => c.disp).filter(Boolean))].sort();
   $('seg').innerHTML = `<option value="">${t('allSeg')}</option>` + segs.map(s => `<option${s === seg ? ' selected' : ''}>${esc(s)}</option>`).join('');
   $('disp').innerHTML = `<option value="">${t('allDisp')}</option>` + disps.map(s => `<option${s === disp ? ' selected' : ''}>${esc(s)}</option>`).join('');
@@ -283,7 +313,11 @@ function list() {
   $('count').textContent = t('shown')(cs.length, run.cases.length);
   let html = '', last = null;
   for (const c of cs) { if (c.seg !== last) { html += `<h3 class="seg-h">${esc(c.seg || '—')}</h3>`; last = c.seg; } html += card(c); }
+  // a redraw leaves keyboard focus where it was (2026-12-28): the same control, by its place, in the same case's card
+  const a = document.activeElement, card0 = $('list').contains(a) ? a.closest('details.case') : null, STOPS = 'summary, a, button';
+  const held = card0 && { id: card0.id, i: [...card0.querySelectorAll(STOPS)].indexOf(a) };
   $('list').innerHTML = html || `<p class="empty">${t('none')}</p>`;
+  if (held) { const d = document.getElementById(held.id); (d?.querySelectorAll(STOPS)[held.i] ?? d?.querySelector('summary'))?.focus({ preventScroll: true }); }
   saveView();
 }
 // The view (run, filters, search) is kept in the address, so a reload or a shared link opens it again, and for this
@@ -306,18 +340,22 @@ async function loadView() {
   ev = u.has('nobug') ? 'nobug' : u.has('bugs') ? 'bug' : u.has('shots') ? 'shots' : '';
 }
 function render() { header(); tools(); list(); }
-// screenshot viewer: arrows step through the case's screenshots, Esc closes
+// screenshot viewer, a modal <dialog> (2026-12-28): arrows step through the case's screenshots, Esc or a click beside
+// the picture closes, and focus goes back to the thumbnail of the screenshot last shown
 let cap = '';
-function open(list, i, id) { shots = list; at = i; cap = id; $('lb').classList.add('on'); showShot(); $('lbclose').focus(); }
-function showShot() { const s = shots[at]; $('lbimg').src = s.src; $('lbimg').alt = s.name; $('lbcap').textContent = `${cap} · ${s.name} (${at + 1}/${shots.length})`; }
-const step = d => { if (!shots.length) return; at = (at + d + shots.length) % shots.length; showShot(); };
-const close = () => $('lb').classList.remove('on');
+function open(list, i, id) { shots = list; at = i; cap = id; if (!$('lb').open) $('lb').showModal(); showShot(); $('lbclose').focus(); }
+function showShot() { at = Math.min(at, shots.length - 1); const s = shots[at]; $('lbimg').src = s.src; $('lbimg').alt = s.name; $('lbcap').textContent = `${cap} · ${s.name} (${at + 1}/${shots.length})`; $('lbprev').hidden = $('lbnext').hidden = shots.length < 2; }
+const step = d => { if (shots.length < 2) return; at = (at + d + shots.length) % shots.length; showShot(); };
+const close = () => $('lb').close();
 $('lbprev').onclick = () => step(-1); $('lbnext').onclick = () => step(1); $('lbclose').onclick = close;
 $('lb').onclick = e => { if (e.target === $('lb') || e.target.classList.contains('stage')) close(); };
-addEventListener('keydown', e => { if (!$('lb').classList.contains('on')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+$('lb').addEventListener('close', () => [...document.querySelectorAll('.shots button')].find(b => b.dataset.c === cap && +b.dataset.i === at)?.focus());
+$('lb').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
 $('seg').onchange = e => { seg = e.target.value; list(); };
 $('disp').onchange = e => { disp = e.target.value; list(); };
-$('q').oninput = e => { q = e.target.value.trim().toLowerCase(); list(); };
+// search redraws once typing pauses, not on every key (2026-12-28: about 0.1 s a key on a 500-case run)
+let qT = 0;
+$('q').oninput = e => { q = e.target.value.trim().toLowerCase(); clearTimeout(qT); qT = setTimeout(list, 120); };
 $('ev').onchange = e => { ev = e.target.value; list(); };
 $('run').onchange = async e => { const r = ALL()[+e.target.value]; await ensure(r); run = r; seg = disp = ''; flip.clear(); render(); };
 $('list').addEventListener('toggle', e => { const d = e.target; if (!d.matches?.('details.case')) return; const id = d.dataset.id;
@@ -342,7 +380,7 @@ document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang
 if (window.SPEC_AGENT_V2) { document.querySelector('.lang')?.remove(); addEventListener('spec-agent-v2-lang', e => { L = e.detail; render(); }); }
 addEventListener('hashchange', showCase);
 // served by scripts/pages.ts: new results are drawn in place, on the same run and filters
-if (window.SPEC_AGENT_V2) SPEC_AGENT_V2.onData = d => { if (run?.cases && !run.all) loaded[run.id] = run.cases; D = d; for (const r of D.runs) if (!r.cases && loaded[r.id]) r.cases = loaded[r.id]; delete loaded.latest; run = ALL().find(r => r.id === run?.id) ?? FIRST(); if (run.all && !run.cases) { ensure(run).then(render); return; } run.cases ??= []; if (shots.length && $('lb').classList.contains('on')) shots = run?.cases.find(c => c.id === cap)?.shots ?? shots; render(); };
+if (window.SPEC_AGENT_V2) SPEC_AGENT_V2.onData = d => { if (run?.cases && !run.all) loaded[run.id] = run.cases; D = d; for (const r of D.runs) if (!r.cases && loaded[r.id]) r.cases = loaded[r.id]; delete loaded.latest; run = ALL().find(r => r.id === run?.id) ?? FIRST(); if (run.all && !run.cases) { ensure(run).then(render); return; } run.cases ??= []; if (shots.length && $('lb').open) { const now = run?.cases.find(c => c.id === cap)?.shots; if (now?.length) { shots = now; showShot(); } } render(); };
 loadView().then(() => { render(); showCase(); });
 </script>
 </body>

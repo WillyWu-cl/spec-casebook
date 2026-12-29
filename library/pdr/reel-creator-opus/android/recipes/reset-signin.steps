@@ -23,6 +23,8 @@ lbl Get Started
 # 2026-12-14 (R4-a): the Christmas Special paywall's ✕ has only the id btn_close (no content-desc)
 ?id btn_close
 ?tapif Create with AI
+# A Free account can also get the Pro paywall after these (R6-a 2026-12-10 on the A53): close it
+?tapif [AID]IAP_Back
 waitfor "Home" --timeout 10
 id tv_premium
 waitfor "User Sign in" --timeout 10

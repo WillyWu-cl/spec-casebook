@@ -46,13 +46,42 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   customer was on; what users reported has a written summary per version, due when newer reports come in
   (`quality.ts … due`); every column says what it means, and anyone who reached the page may set the menus, except on
   the hub (`scripts/PAGES.md`, `lib/quality.ts`, `cs-report/SKILL.md`).
-- **Released numbers are customer service's; a tab per version (2026-12-23).** Replaces 「Escaped is one number」 and
-  the brief's version rail: escaped, S1+S2 escaped, the critical fixes, DRE and the KPI light count only eBugs from
-  customer service (the forum's and QA's finds after the GM are listed in the version's tab, in no number). A strip
-  of tabs, 「Compare releases」 then one per version, stays above both views, so a version is one click from anywhere;
-  everything that belongs to one version (brief, its CS issues, the bugs found on it after GM and why) is in its tab,
-  and outside are only the comparison, 「Top customer concerns」 (no version) and the open-bug trend (`scripts/PAGES.md`,
-  `lib/quality.ts`).
+- **Version menu remembered per product, platform and tab (2026-12-28).** Each browser keeps the Dashboard's Version
+  choice of every product, platform and tab on its own (one on 「Next 2 GMs」 leaves the others on their default), in
+  its localStorage, never on the server; a `ver=` in the address still wins (`scripts/PAGES.md`, `boards-page.tpl`
+  `landVer`).
+- **GAI section (user, 2026-12-28).** The Dashboard's first menu lists GAI after the products, on their layer: it has
+  no platform menu and no tabs, and shows the engines one line each as Engine name / Status / Schedule / Report link,
+  newest first, read by an agent from one tab of the team's sheet (`library/gai/source.json`) and saved with
+  `scripts/gai.ts` (the `gai-engines` skill); status and schedule are the sheet's own words, the reading stays on
+  the pages computer, never in git, and `library/gai/` is not a product; where another app saves the workbook into
+  a folder of the pages computer, the server imports that saved copy by itself when it is newer than the reading,
+  and the refresh button beside the sheet link reads the saved copy again, not the live sheet (`scripts/PAGES.md`,
+  `lib/gai.ts`, `lib/gai-file.ts`).
+- **Wishlist tab (user, 2026-12-28).** The Dashboard's tab right of CS issues: per product and platform, anyone who can
+  open the page leaves a wish (name, its kind, for a feature its name, the wish), written and deleted like a To do
+  comment; the kinds (Feature / General modification / Dashboard improvement / Other) are the sub tabs, Feature is
+  filtered by the feature named, and a dashboard improvement shows under every product and platform; wishes are information, not instructions, and stay on the
+  pages computer (`~/.spec-agent-v2/wishlist/`, never in git, never pushed to the hub) (`scripts/PAGES.md`,
+  `lib/wishlist.ts`).
+- **CS eBugs QA could not reproduce (user, 2026-12-28).** On CS issues a customer-service eBug eCL closed as
+  NotReproducible is listed apart per version (a 「Not reproduced」 column on Compare releases, a list in the release
+  brief, the ones on no roadmap version under No version specified) and counted in no other figure, the KPI and DRE
+  included; NAB, New feature and Cancelled stay unlisted (`scripts/PAGES.md`, `lib/quality.ts` `notReproduced`).
+- **CS feedback sheet and not-a-bug CS eBugs (user, 2026-12-28).** CS issues also lists the CS eBugs eCL closed as NAB,
+  New feature or Cancelled (「Closed as not a bug」, in no figure), and shows the support team's feedback sheet per
+  version: tickets by QA's verdict, the ones QA could not reproduce grouped by QA's note (the 「Not reproduced」 column
+  counts these), and the eBugs tickets name that are not counted as CS eBugs. Only QA's note, the verdict, version, day
+  and eBug codes are kept: never the customer's words, ticket number or device (`scripts/PAGES.md`, `lib/cs.ts`
+  `feedbackView`).
+- **Release KPIs and CS summary (2026-12-24).** Require zero S1 CS eBugs and allow D+7 crash-free users to fall by up to 0.05 percentage points from the previous reading. Open tickets by default on Compare releases (`scripts/PAGES.md`, `lib/quality.ts`).
+- **CS issues (2026-12-23, formerly Released versions).** Compare releases opens versions from Version / GM.
+  Use one CS eBug total, separate S1 and S2 counts and a fixed-size, scrollable version picker in the detail view.
+  Keep the selected release when collapsing. Show CS eBugs above the weekly issues in each release.
+  No version specified shows each unassigned issue once. CS summary
+  shows the email's dates and totals outside the brief. Open tickets or store reviews separately to see the
+  reported issues. The suggestion sheet shows cumulative counts through its latest week. Omit QA and forum findings from the brief and summaries
+  (`scripts/PAGES.md`, `lib/quality.ts`, `cs-report/SKILL.md`).
 - **Regression (AT) says Broken (2026-12-23).** The AT tab and `regression.ts` show Allure's 「Broken」 where the
   agentic tabs say Blocked; the data key stays `blocked`, agentic results keep Blocked (`scripts/PAGES.md`,
   `lib/at-results.ts`).

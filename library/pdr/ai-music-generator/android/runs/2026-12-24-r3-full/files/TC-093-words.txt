@@ -1,0 +1,42 @@
+TC-093-1.mp3 read as id
+  0-30 Terima kasih.
+  30-36 Terima kasih kawan, kawan
+TC-093-1.mp3 read as ms (forced)
+  0-30 Terima kasih kerana menonton!
+  30-33 Terima kasih kawan
+  33-37 Kawan
+TC-093-1.mp3 read as id (forced)
+  0-30 Terima kasih.
+  30-36 Terima kasih kawan, kawan
+15 s cuts (ffmpeg -ss 0|8|16|28 -t 15), song-words.py --force ms:
+TC-093-w0.mp3 read as id
+  0-3 Kereta penuh gelak ketawa kita
+  3-7 Destinasi rahasia di hujung sana
+  7-9 Jalan lurus biru
+  9-12 Musim panas ini milik kita
+  12-15 Jom kawan-kawan kita lari jalan
+TC-093-w0.mp3 read as ms (forced)
+  0-3 Kereta penuh gelak ketawa kita
+  3-7 Destinasi rahasia di hujung sana
+  7-9 Jalan lurus biru
+  9-12 Musim panas ini milik kita
+  12-15 Jom kawan-kawan kita lari jalan
+TC-093-w16.mp3 read as en
+  0-6 Great
+  6-11 Which
+  11-15 Great
+TC-093-w16.mp3 read as ms (forced)
+  0-4 Di bawah langit perang kita bersatu
+  4-8 Gembara musim panas takkan berlalu
+  8-12 Kenangan indah kita simpan
+  12-14 Gembara ini sangat berlalu
+TC-093-w28.mp3 read as id
+  0-5 Terima kasih kawan
+  5-9 Kawan
+TC-093-w28.mp3 read as ms (forced)
+  0-5 Terima kasih kawan
+  5-9 Kawan
+TC-093-w8.mp3 read as id
+  0-30 Terima kasih.
+TC-093-w8.mp3 read as ms (forced)
+  0-30 Terima kasih kerana menonton!

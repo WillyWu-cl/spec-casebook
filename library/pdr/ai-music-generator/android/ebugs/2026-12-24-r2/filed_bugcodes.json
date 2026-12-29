@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "creator": "ETHAN_HSU",
+    "creators_read_back": [
+      "ETHAN_HSU"
+    ],
+    "token_owner": "",
+    "method": "api",
+    "tr": "TR261221-0046",
+    "server": "Stage",
+    "version": "17.1.0",
+    "build": "2612211",
+    "filed_on": "2026-12-24"
+  },
+  "bugs": [
+    {
+      "bugcode": "DRA262612P0280",
+      "short": "PDR-A 17.1.0 - [AIAgent] AI Music Generator: music resumes after nearly eight seconds of silence in a saved song",
+      "status": "BugNeedReview",
+      "severity": 2,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "ETHAN_HSU",
+      "created": "2026-12-24T14:42:24",
+      "build": "2612211",
+      "tr": "TR261221-0046",
+      "product": "PowerDirector Mobile for Android",
+      "template": "Generic v17.1",
+      "assignee": null,
+      "handler": "ALBERT_CHANG, BALLY_HSU, MIKE_LU, NICKLOUS_CHEN, SAM_CHANG, WILLY_WU",
+      "version": "17.1.0",
+      "bug_source": "QA",
+      "reproduce": "2/2",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap 「AI Magic」\n3. Scroll to 「AI Music Generator」\n4. Tap 「AI Music Generator」\n5. Enter 「A cheerful ukulele tune about a picnic」 with Vocal off\n6. Hide the keyboard\n7. Drag 「Estimated song length」 to 00:30 with 「Number of song」 at 2\n8. Tap 「Generate Song」\n9. Tap 「Go to My AI Music」\n10. Wait for both songs to finish generating\n11. Play the first song\n12. Drag the waveform left to 00:15\n13. Check the gap before the final burst in the waveform\n14. Listen to the ending of each saved MP3\n\nResult:\nBoth songs fade out, fall silent for 7.6 to 7.9 seconds, then start playing music again in the same MP3.\n摘要：兩首歌都在淡出後靜音約 7.6 至 7.9 秒，接著同一個 MP3 檔又響起音樂。\n{17.1.0_amg22_waveform.jpg} {17.1.0_amg22_settings.jpg} {17.1.0_amg22_audio_log.txt}\n\nExpect Result:\nEach song should end cleanly without extra music after several seconds of silence.\n摘要：每首歌都應自然結束，避免在靜音數秒後又出現多餘的樂段。\n\nNote:\nDevice: Samsung Galaxy A53 SM-A5360 / Android 15\nSpec Link: Design, Recent Task (My AI Music) board (song playback and waveform) -\nhttps://www.figma.com/design/800JBuZzygF16uBSMQB9wQ/AI-Music-Generator?node-id=2914-23123\nBasis: In-product — My AI Music shows each song as one playable track (R-066). The saved MP3 has the same gap.\n<GPT Reviewed>",
+      "attachments": [
+        "17.1.0_amg22_waveform.jpg",
+        "17.1.0_amg22_settings.jpg",
+        "17.1.0_amg22_audio_log.txt"
+      ],
+      "key": "AI-Music-Generator-R2-01",
+      "iss": "ISS-AMG-22",
+      "feature": "AI-Music-Generator-R2",
+      "problem_type": "Functional"
+    }
+  ],
+  "dispositions": {}
+}

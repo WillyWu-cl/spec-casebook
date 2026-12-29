@@ -1,0 +1,14 @@
+# Starts Samsung's own Screen recorder on the A55 (phone in Traditional Chinese), which records the phone's media sound
+# (Appium's recording has none). Starts: any page of the app, portrait. Ends: the same page, recording after a 3 s countdown.
+# The recorder's floating bar lies at the top right over the app's top icons. Stop: tap its square, then pull the newest
+# file of /sdcard/DCIM/Screen recordings. $1 = screenshot name.
+fingerdrag 950 15 950 1650 5
+fingerdrag 950 15 950 1650 5
+wait 1
+lbl 展開
+wait 1
+tap 197 1290 --on 螢幕錄影
+waitfor 開始錄影 --timeout 6
+shot $1
+tap 740 2080 --on 開始錄影
+wait 4

@@ -1,6 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ownWords } from '../token-usage.ts';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { localRunMessages } from '../lib/run-ledger.ts';
+import { ownWords, transcriptRuns } from '../token-usage.ts';
 
 const RUN = 'library/demo/feature/android/runs/2000-01-01-r9-full';
 
@@ -44,4 +48,75 @@ test('looking into a run does not name it; working on it does', () => {
   assert.match(said('Edit', { file_path: `/x/${RUN}/run-state.md`, old_string: 'a', new_string: 'b' }), /r9-full/);
   assert.doesNotMatch(said('Edit', { file_path: '/x/README.md', old_string: 'a', new_string: RUN }), /r9-full/);
   assert.match(said('Agent', { prompt: `Run segment R4-a of spec agent v2 run ${RUN}` }), /r9-full/);
+});
+
+test('reading a previous run in inline Python does not claim it, even beside work on a new run', () => {
+  const next = RUN.replace('r9', 'r10');
+  for (const read of [
+    `python3 - <<'PY'
+import csv, collections
+for run in ('2000-01-01-r8-full', '2000-01-01-r9-full'):
+ rows = list(csv.DictReader(open(run+'/results.csv')))
+ print(collections.Counter(r.get('Result') for r in rows))
+PY`,
+    `python3 -c "import csv; print(list(csv.DictReader(open('${RUN}/results.csv', encoding='utf-8'))))"`,
+  ]) {
+    const text = said('Bash', { command: `${read}\nnode scripts/run-log.ts ${next} next` });
+    assert.doesNotMatch(text, /r9-full/);
+    assert.match(text, /r10-full/);
+  }
+  for (const command of [
+    `python3 -c "open('${RUN}/results.csv', 'w')"`,
+    `python3 -c "open('${RUN}/results.csv', mode='r+')"`,
+    `python3 - <<'PY'\nprint(open('${RUN}/results.csv').read())\nopen('${RUN}/note', 'a')\nPY`,
+    `python3 -c "print(open('${RUN}/results.csv').read()); update()"`,
+    `python3 -c "print(open('input').read())" > ${RUN}/note`,
+  ]) assert.match(said('Bash', { command }), /r9-full/, command);
+});
+
+function session(main: unknown[], briefs: Record<string, string>) {
+  const dir = mkdtempSync(join(tmpdir(), 'claude-runs-')), sub = join(dir, 'session', 'subagents');
+  mkdirSync(sub, { recursive: true });
+  const files = [join(dir, 'session.jsonl')];
+  const answer = (id: string, content: unknown[] = []) => JSON.stringify({
+    type: 'assistant', timestamp: '2000-01-01T00:00:00Z', message: { id, content, usage: { input_tokens: 1 } },
+  }) + '\n';
+  writeFileSync(files[0], answer('parent', main));
+  for (const [id, content] of Object.entries(briefs)) {
+    const file = join(sub, id + '.jsonl');
+    writeFileSync(file, JSON.stringify({ type: 'user', message: { content } }) + '\n' + answer(id));
+    files.push(file);
+  }
+  return files;
+}
+
+test('a prior CSV read gives the other run neither the orchestrator nor the worker', () => {
+  const prior = '2000-01-01-r2-full', current = '2000-01-01-r3-full';
+  const command = `python3 -c "print(open('${prior}/results.csv').read())"`;
+  const files = session([{ type: 'tool_use', name: 'Bash', input: { command } }], { worker: `Run segment of ${current}` });
+  const selected = localRunMessages(files, new Set([prior, current]));
+  assert.equal(selected.has(prior), false);
+  assert.deepEqual(selected.get(current)?.map(m => [m.id, !!m.whole]), [['parent', false], ['worker', true]]);
+});
+
+test('identical run names on separate platforms follow explicit paths in the session and worker briefs', () => {
+  const run = '2000-01-01-r9-full', ios = RUN.replace('/android/', '/ios/'), feature = 'demo/feature';
+  const call = (prompt: string) => ({ type: 'tool_use', name: 'Agent', input: { prompt } });
+  const select = (files: string[], platform?: string) =>
+    localRunMessages(files, new Set([run]), feature, platform).get(run)?.map(m => [m.id, !!m.whole]) ?? [];
+  const android = session([call(`Run ${RUN} (${run})`)], { helper: run });
+  assert.deepEqual(transcriptRuns(android[0]).get(run), new Set([feature, '']));
+  assert.equal(transcriptRuns(android[0], 'ios').has(run), false);
+  assert.deepEqual(select(android, 'android'), [['parent', false], ['helper', true]]);
+  assert.deepEqual(select(android, 'ios'), []);
+  const mixed = session([call(ios), call(RUN)], { phone: ios, tablet: RUN, unqualified: run });
+  assert.deepEqual(select(mixed, 'ios'), [['phone', true]]);
+  assert.deepEqual(select(mixed, 'android'), [['tablet', true]]);
+  assert.equal(select(mixed).length, 4);
+  const briefOnly = session([], { worker: ios });
+  assert.deepEqual(select(briefOnly, 'ios'), [['parent', false], ['worker', true]]);
+  assert.deepEqual(select(briefOnly, 'android'), []);
+  const bare = session([call(run)], {});
+  assert.deepEqual(select(bare, 'ios'), [['parent', false]]);
+  assert.deepEqual(select(bare, 'android'), [['parent', false]]);
 });

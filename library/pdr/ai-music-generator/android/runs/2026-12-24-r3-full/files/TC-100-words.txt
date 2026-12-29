@@ -1,0 +1,33 @@
+TC-100-1.mp3 read as uk
+  0-19 Політні мрії
+  30-60 Літо живе у наших очах.
+15 s cuts (ffmpeg -ss <w> -t 15), song-words.py --force uk:
+TC-100-w0.mp3 read as en
+  0-5 This is the Aspard's final video.
+  5-7 It's an easy one.
+  7-9 The next time.
+  9-11 The next time.
+  11-12 The next time.
+  12-13 The next time.
+  13-14 The next time.
+  14-15 The next time.
+  15-15 The next time.
+  15-16 The next time.
+  16-16 The next time.
+  16-16 The next time.
+  16-17 The next time.
+  17-17 The next time.
+TC-100-w0.mp3 read as uk (forced)
+  0-2 Музика
+TC-100-w12.mp3 read as uk
+  0-2 Музика
+TC-100-w12.mp3 read as uk (forced)
+  0-2 Музика
+TC-100-w24.mp3 read as uk
+  0-15 Музика
+TC-100-w24.mp3 read as uk (forced)
+  0-15 Музика
+TC-100-w40.mp3 read as uk
+  0-9 І хвилі, і небо, наш смілий шлях, літо живе у наших очах.
+TC-100-w40.mp3 read as uk (forced)
+  0-9 І хвилі, і небо, наш смілий шлях, літо живе у наших очах.

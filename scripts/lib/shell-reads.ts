@@ -68,6 +68,25 @@ function words(cmd: string): string[] {
 
 const ASSIGN = /^[A-Za-z_][A-Za-z0-9_]*=/;
 
+// Inline Python often inspects another run's CSV before starting the next one. Recognize only simple
+// read-only calls. A write, an unknown call, or a mode we cannot place still counts as work.
+const PYTHON_READS = new Set(['in', 'print', 'list', 'len', 'sum', 'bool', 'Counter', 'DictReader', 'reader',
+  'get', 'keys', 'values', 'items', 'startswith', 'endswith', 'read', 'readlines', 'strip', 'split', 'splitlines']);
+function readsPython(args: string[]): boolean {
+  const code = args[0] === '-c' || args[0] === '-' ? args[1] : args[0];
+  if (!code) return false;
+  let opened = false;
+  for (const m of code.matchAll(/\b(\w+)\s*\(/g)) {
+    if (m[1] !== 'open') { if (!PYTHON_READS.has(m[1])) return false; continue; }
+    // Only the built-in open(path, …), with the default mode or an explicit read mode.
+    if (code[m.index - 1] === '.') return false;
+    const params = code.slice(m.index + m[0].length).match(/^([^()]*)\)/)?.[1].split(',');
+    if (!params || params.slice(1).some(p => !/^\s*(?:(?:encoding|errors|newline)\s*=|(?:mode\s*=\s*)?['"]r[bt]?['"]\s*$)/.test(p))) return false;
+    opened = true;
+  }
+  return opened;
+}
+
 /** Whether a simple command only reads (no write outside scratch, a reading program). */
 function reads(ws: string[]): boolean {
   // redirections: writing anywhere but scratch is work
@@ -88,6 +107,7 @@ function reads(ws: string[]): boolean {
   if (name === 'tee') return args.filter(a => !a.startsWith('-')).every(a => SCRATCH.test(a));
   if (name === 'xargs') { const i = args.findIndex(a => !a.startsWith('-')); return i < 0 || reads(args.slice(i)); }
   if (name === 'git') { const sub = args.find(a => !a.startsWith('-')); return !!sub && GIT_READS.has(sub); }
+  if (/^python(?:3(?:\.\d+)?)?$/.test(name)) return readsPython(args);
   if (name === 'node') {
     const file = args.find(a => !a.startsWith('-'));
     if (!file || args.some(a => a === '-e' || a === '--eval' || a === '-p')) return false;

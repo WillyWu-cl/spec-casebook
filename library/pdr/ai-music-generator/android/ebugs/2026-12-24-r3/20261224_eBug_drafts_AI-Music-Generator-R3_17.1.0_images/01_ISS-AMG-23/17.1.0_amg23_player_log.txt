@@ -1,0 +1,22 @@
+AI Music Generator | Android 17.1.0.2612232 | Samsung SM-A5560 | 2026-12-24 | Stage | times UTC+8
+
+A. Same song played again after 「Favorite」 and back to 「Generated」: the player runs, the row stays at 00:00
+17:41:58  「Favorite」 tapped
+17:42:00  「Generated」 tapped
+17:42:01  play tapped on the same song
+2026-12-24 17:42:01.429 19865  9786 V MediaPlayer-JNI: stop
+2026-12-24 17:42:01.627 19865 20085 V MediaPlayerNative: MediaPlayer::notify() prepared
+2026-12-24 17:42:01.630 19865  9786 V MediaPlayer-JNI: start
+2026-12-24 17:42:01.652 19865 10038 V MediaPlayer-JNI: getDuration: 61309 (msec)
+17:42:07  screen read after 5 s of playing: time 00:00, ring empty
+2026-12-24 17:42:09.176 19865  9786 V MediaPlayer-JNI: pause
+17:42:09  waveform position in the page source, 7.5 s after the start: 0.0
+
+B. Control: My AI Music left and opened again, the same song
+2026-12-24 17:42:36.889 19865 11726 V MediaPlayer-JNI: start
+2026-12-24 17:42:45.028 19865 11726 V MediaPlayer-JNI: pause
+17:42:45  waveform position in the page source, about 8 s after the tap on play: 6939.0
+
+C. Sound in a screen recording of the same steps (recorded 17:37 to 17:39, media sound only)
+Playing again after the tab change: sound from 113.5 s to 118.4 s of the recording, the song from its start (correlation 0.999 with its MP3).
+Every video frame in that span reads 00:00.

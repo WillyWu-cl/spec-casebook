@@ -202,7 +202,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 // the other pages, when scripts/pages.ts serves this one (window.SPEC_AGENT_V2); none for the static plan.html
 const PAGES = window.SPEC_AGENT_V2?.pages ?? {};
 const xlinks = id => (PAGES.review || PAGES.coverage || PAGES.results) ? `<div class="xl">${PAGES.review ? `<a href="${esc(PAGES.review)}#${encodeURIComponent(id)}">${tx('cases', '案例')} →</a>` : ''}${PAGES.results ? `<a href="${esc(PAGES.results)}#case=${encodeURIComponent(id)}">${tx('results', '結果')} →</a>` : ''}${PAGES.coverage ? `<a href="${esc(PAGES.coverage)}#case=${encodeURIComponent(id)}">${tx('coverage', '覆蓋率')} →</a>` : ''}</div>` : '';
-let focusCase = '';
+let focusCase = '', wantRow = '';
 // The run shown at the top: ?run=<phase id> (the run switcher, or Results' 「progress of this run」 link), else the
 // current run (phases.json "current", or the last round). The other phases are the earlier runs below it.
 let pick = '';
@@ -225,9 +225,48 @@ const cdx = s => s && s.codex && s.codex.messages ? s.codex : null;
 // shows its share of the Claude seat (user, 2026-12-15): the estimate from the run's own limit window, and the account's
 // readings at its first and last response (usage.codexPlan, lib/codex-usage.ts). Never divided by CB_SEAT.
 const isCodex = s => !!cdx(s) && (s.codexWt || 0) > (s.wt || 0);
-const codexAcct = ids => { const out = { h5: null, week: null, note: [], plan: '' };
-  for (const id of ids) for (const w of (DATA.usage.codexPlan || {})[id]?.windows || []) { const k = w.minutes <= 360 ? 'h5' : 'week'; out[k] = (out[k] ?? 0) + (w.run.pctTo - w.run.pctFrom); out.note.push(`${w.run.pctFrom}% → ${w.run.pctTo}%`); out.plan = w.plan; }
-  return out; };
+const codexWindows = id => DATA.usage.codexPlan?.[id]?.windows ?? [];
+const differentPlans = ids => new Set(ids.flatMap(codexWindows).map(w => w.plan)).size > 1;
+// Parallel phases can see the same account increase. Merge percentage ranges within a reset
+// window, keeping gaps and resets separate. Allow the same two-minute reset jitter as the ledger.
+function codexAcct(ids) {
+  const out = { h5: null, week: null, note: [] };
+  for (const k of ['h5', 'week']) {
+    const groups = ids.map(id => codexWindows(id).filter(w => (w.minutes <= 360) === (k === 'h5')));
+    if (groups.some(g => !g.length || g.some(w => !Number.isFinite(w.run.pctFrom) || !Number.isFinite(w.run.pctTo)))) continue;
+    const windows = [];
+    for (const w of groups.flat().sort((a, b) => a.run.pctFrom - b.run.pctFrom)) {
+      const prev = windows.find(x => x.minutes === w.minutes && Math.abs(x.resetsAt - w.resetsAt) <= 120);
+      const { pctFrom, pctTo } = w.run;
+      if (prev && pctFrom <= prev.to) prev.to = Math.max(prev.to, pctTo);
+      else windows.unshift({ minutes: w.minutes, resetsAt: w.resetsAt, from: pctFrom, to: pctTo });
+    }
+    for (const w of windows.sort((a, b) => a.resetsAt - b.resetsAt || a.from - b.from)) {
+      out[k] = (out[k] ?? 0) + Math.max(0, w.to - w.from);
+      out.note.push(`${w.from}% → ${w.to}%`);
+    }
+  }
+  return out;
+}
+// Recompute from the phases actually shown. A stored round can also contain phases in the other table.
+function usageTotal(ps) {
+  const counts = () => ({ input: 0, cacheWrite: 0, cacheRead: 0, output: 0, messages: 0 });
+  const z = { wall: 0, test: 0, idle: 0, gaps: 0, tokens: counts(), codex: counts(), wt: 0, codexWt: 0 };
+  const vendors = new Set();
+  for (const { stats: s } of ps) {
+    for (const k of ['wall', 'test', 'idle', 'gaps', 'wt', 'codexWt']) z[k] += s[k] ?? 0;
+    for (const k in z.tokens) { z.tokens[k] += s.tokens[k]; z.codex[k] += s.codex?.[k] ?? 0; }
+    if (s.tokens.messages || cdx(s)) vendors.add(isCodex(s));
+  }
+  const mixed = vendors.size > 1 || differentPlans(ps.filter(p => isCodex(p.stats)).map(p => p.id));
+  // Missing measurements cannot provide a zero contribution to a total.
+  const sum = (key, part = ps) => !mixed && part.length && part.every(p => p.stats[key] != null)
+    ? part.reduce((n, p) => n + p.stats[key], 0) : null;
+  const claude = ps.filter(p => p.stats.tokens.messages);
+  return { ...z, mixed, noTokens: !claude.length, est5: sum('est5', claude), estW: sum('estW', claude),
+    codexH5: sum('codexH5'), codexWeek: sum('codexWeek'), fiveHour: sum('fiveHour'), weekly: sum('weekly'),
+    approx: ps.some(p => p.stats.approx), readings: ps.some(p => p.stats.readings) };
+}
 const tokBoth = s => tokAll(s.tokens) + (cdx(s) ? tokAll(s.codex) : 0);
 const bothTitle = s => cdx(s) ? `Claude: ${tokTitle(s.tokens)}\nCodex: ${tokTitle(s.codex)}` : tokTitle(s.tokens);
 const num = n => n.toLocaleString('en-US');
@@ -237,10 +276,17 @@ const pct = (v, approx, none = tx('no readings', '無讀數')) => v == null ? `<
 // "no readings" as a small note in a row's first cell (the Seat column carried it until 2026-12-10).
 const noRead = s => s && !s.readings ? `<span class="eq">${tx('no readings', '無讀數')}</span>` : '';
 const fmtP = v => v < 9.95 ? `${v.toFixed(1)}%` : `${Math.round(v)}%`;
-// Every usage figure is a share of a 6.25× seat and nothing else (page-shared.js.tpl CB_SEAT; user 2026-12-10): the
-// stored values (plan-% × the reading's proMultiplier) are divided by CB_SEAT wherever one is shown, notes included.
+// Claude stores plan percentages multiplied by the seat size. Codex percentages are already in plan units.
 const seat5 = v => fmtP(v / CB_SEAT);
-const statLine = s => s ? `<span class="stats num">${s.wall > s.test + 60000 ? `${tx('wall', '總時長')} ${hm(s.wall)} · ` : ''}${tx('test', '測試')} ${hm(s.test)}${s.idle ? ` · ${tx('idle', '閒置')} ${hm(s.idle)}` : ''} · <span title="${esc(bothTitle(s))}">${tok(tokBoth(s))} tokens${cdx(s) ? ` (Codex ${tok(tokAll(s.codex))})` : ''}</span>${s.est5 != null ? ` · ${tx('est. 5-hour', '估計 5 小時')} ${fmtP(s.est5 / CB_SEAT)}${s.estW != null ? ` · ${tx('weekly', '每週')} ~${fmtP(s.estW / CB_SEAT)}` : ''}` : ''}${s.fiveHour != null ? ` · ${tx('account total (shared)', '帳號合計（共用）')} ${pct(s.fiveHour / CB_SEAT, s.approx)} / ${pct(s.weekly == null ? s.weekly : s.weekly / CB_SEAT, s.approx)}` : ''}${s.est5 != null || s.fiveHour != null ? ` ${tx(`of a ${CB_SEAT}× seat`, `（${CB_SEAT}× 席位）`)}` : ''}</span>` : '';
+function statLine(s, id) {
+  if (!s) return '';
+  const codex = isCodex(s), h5 = codex ? s.codexH5 : s.est5, week = codex ? s.codexWeek : s.estW;
+  const fmt = codex ? fmtP : seat5;
+  const est = (codex && differentPlans([id])) || (h5 == null && week == null) ? '' : ` · ${tx('est. 5-hour', '估計 5 小時')} ${h5 == null ? '—' : fmt(h5)} · ${tx('weekly', '每週')} ${week == null ? '—' : '~' + fmt(week)}`;
+  const acct = codex || (s.fiveHour == null && s.weekly == null) ? '' : ` · ${tx('account total (shared)', '帳號合計（共用）')} ${pct(s.fiveHour == null ? null : s.fiveHour / CB_SEAT, s.approx, '—')} / ${pct(s.weekly == null ? null : s.weekly / CB_SEAT, s.approx, '—')}`;
+  const label = codex ? tx('Codex plan', 'Codex 方案') : tx(`of a ${CB_SEAT}× Claude seat`, `（${CB_SEAT}× Claude 席位）`);
+  return `<span class="stats num">${s.wall > s.test + 60000 ? `${tx('wall', '總時長')} ${hm(s.wall)} · ` : ''}${tx('test', '測試')} ${hm(s.test)}${s.idle ? ` · ${tx('idle', '閒置')} ${hm(s.idle)}` : ''} · <span title="${esc(bothTitle(s))}">${tok(tokBoth(s))} tokens${cdx(s) ? ` (Codex ${tok(tokAll(s.codex))})` : ''}</span>${est}${acct}${est || acct ? ' ' + label : ''}</span>`;
+}
 const segBtnText = btn => { const shown = !btn.closest('.usage').classList.contains('nosegs'); btn.textContent = shown ? tx('Hide segments', '隱藏區段') : tx('Show segments', '顯示區段'); };
 function toggleSegs(btn) { const u = btn.closest('.usage'); u.classList.toggle('nosegs'); btn.setAttribute('aria-pressed', String(!u.classList.contains('nosegs'))); segBtnText(btn); }
 const utc = s => esc(cbWhen(s));
@@ -248,42 +294,49 @@ const utc = s => esc(cbWhen(s));
 function renderUsage(tableId, subset, totalLabel, emptyText) {
   const U = DATA.usage, C = U.calibration, ps = subset.filter(p => p.stats);
   if (!ps.length) { document.getElementById(tableId).innerHTML = `<tbody><tr><td class="none">${esc(emptyText)}</td></tr></tbody>`; }
-  const z = { wall: 0, test: 0, idle: 0, gaps: 0, tokens: { input: 0, cacheWrite: 0, cacheRead: 0, output: 0, messages: 0 }, codex: { input: 0, cacheWrite: 0, cacheRead: 0, output: 0, messages: 0 }, codexWt: 0 };
-  for (const p of ps) { for (const k of ['wall', 'test', 'idle', 'gaps']) z[k] += p.stats[k]; for (const k in z.tokens) { z.tokens[k] += p.stats.tokens[k]; z.codex[k] += p.stats.codex?.[k] ?? 0; } z.codexWt += p.stats.codexWt ?? 0; }
+  const z = usageTotal(ps);
   // what the Codex estimates rest on: each model's intervals and weighted tokens per point (codex-limits.json)
-  const codexBasis = () => { const seen = new Map(); for (const l of Object.values(U.codexPlan || {})) for (const w of l.windows || []) if (w.basis?.kind === 'model') seen.set(w.basis.model, w.basis);
+  const codexBasis = () => { const seen = new Map(); for (const p of ps) for (const w of codexWindows(p.id)) if (w.basis?.kind === 'model') seen.set(w.basis.model + (w.minutes <= 360 ? tx(' 5-hour', ' 5 小時') : tx(' weekly', ' 每週')), w.basis);
     return seen.size ? ` (${[...seen].map(([m, b]) => tx(`${esc(m)}: ${b.ticks} intervals, ${tok(b.perPoint)} weighted tokens per point`, `${esc(m)}：${b.ticks} 個區間，每個百分點 ${tok(b.perPoint)} 加權 token`)).join('; ')})` : ''; };
-  const codexTag = `<span class="eq">${tx('Codex plan', 'Codex 方案')}</span>`, noLimit = k => `<span class="none" title="${esc(tx(`The Codex logs show no ${k} limit for this run`, `Codex 紀錄中此執行沒有${k === '5-hour' ? ' 5 小時' : '每週'}上限`))}">—</span>`;
+  const codexTag = `<span class="eq">${tx('Codex plan', 'Codex 方案')}</span>`, noLimit = k => `<span class="none" title="${esc(tx(`The ${k} estimate is unavailable`, `無法估計${k === '5-hour' ? ' 5 小時' : '每週'}用量`))}">—</span>`;
   const codexEst = s => `<td class="n est">${s.codexH5 == null ? noLimit('5-hour') : fmtP(s.codexH5) + codexTag}</td><td class="n est">${s.codexWeek == null ? noLimit('weekly') : '~' + fmtP(s.codexWeek) + codexTag}</td>`;
-  const codexAcctCells = id => { const a = id ? codexAcct([id]) : null, c = v => v == null ? '<span class="none">—</span>' : `+${fmtP(v)}${codexTag}`; return `<td class="n acct">${a ? c(a.h5) : '<span class="none">—</span>'}</td><td class="n acct" title="${a ? esc(a.note.join(', ')) : ''}">${a ? c(a.week) : '<span class="none">—</span>'}</td>`; };
-  const estCellsClaude = s => `<td class="n est">${s.est5 == null ? `<span class="none">${s.noTokens && cdx(s) ? `<span title="${esc(tx('Made with Codex: no part of the Claude seat', '以 Codex 執行：不計入 Claude 席位'))}">—</span>` : s.noTokens ? `<span title="${esc(tx('No messages in this run folder\'s tokens.jsonl yet: the computer that ran it has to build this page and commit the file', '此執行資料夾的 tokens.jsonl 尚無訊息：需由執行它的電腦建置此頁並 commit 該檔'))}">${tx('no token data yet', '尚無 token 資料')}</span>` : tx('no calibration', '未校準')}</span>` : fmtP(s.est5 / CB_SEAT)}</td><td class="n est">${s.estW == null ? '<span class="none">—</span>' : '~' + fmtP(s.estW / CB_SEAT)}</td>`;
+  const codexAcctCells = ids => { const a = ids ? codexAcct(ids) : null, c = v => v == null ? '<span class="none">—</span>' : `+${fmtP(v)}${codexTag}`; return `<td class="n acct">${a ? c(a.h5) : '<span class="none">—</span>'}</td><td class="n acct" title="${a ? esc(a.note.join(', ')) : ''}">${a ? c(a.week) : '<span class="none">—</span>'}</td>`; };
+  const claudeTag = cdx(z) ? `<span class="eq">Claude ${CB_SEAT}×</span>` : '';
+  const estCellsClaude = s => `<td class="n est">${s.est5 == null ? `<span class="none">${s.noTokens && cdx(s) ? `<span title="${esc(tx('Made with Codex: no part of the Claude seat', '以 Codex 執行：不計入 Claude 席位'))}">—</span>` : s.noTokens ? `<span title="${esc(tx('No messages in this run folder\'s tokens.jsonl yet: the computer that ran it has to build this page and commit the file', '此執行資料夾的 tokens.jsonl 尚無訊息：需由執行它的電腦建置此頁並 commit 該檔'))}">${tx('no token data yet', '尚無 token 資料')}</span>` : tx('no calibration', '未校準')}</span>` : seat5(s.est5) + claudeTag}</td><td class="n est">${s.estW == null ? '<span class="none">—</span>' : '~' + seat5(s.estW) + claudeTag}</td>`;
   const estCells = s => isCodex(s) ? codexEst(s) : estCellsClaude(s);
-  const acctCells = (h5, wk, approx) => `<td class="n acct">${pct(h5 == null ? h5 : h5 / CB_SEAT, approx, '—')}</td><td class="n acct">${pct(wk == null ? wk : wk / CB_SEAT, approx, '—')}</td>`;
+  const acctCells = (h5, wk, approx) => [h5, wk].map(v => `<td class="n acct">${v == null ? '<span class="none">—</span>' : pct(v / CB_SEAT, approx) + claudeTag}</td>`).join('');
   const gaps = n => tx(`${n} gap${n > 1 ? 's' : ''}`, `${n} 段閒置`);
   const row = (label, note, s, cls = '') => `<tr class="${cls}"><td>${label}${note}</td><td class="n">${hm(s.wall)}</td><td class="n">${hm(s.test)}</td><td class="n">${hm(s.idle)}${s.gaps ? `<span class="eq">${gaps(s.gaps)}</span>` : ''}</td><td class="n" title="${esc(bothTitle(s))}">${tok(tokBoth(s))}${cdx(s) ? `<span class="eq">Codex ${tok(tokAll(s.codex))} · ${tx('wtd', '加權')} ${tok(s.codexWt)}</span><span class="eq">Claude ${tok(tokAll(s.tokens))} · ${tx('wtd', '加權')} ${tok(s.wt ?? 0)}</span>` : s.wt != null ? `<span class="eq">${tx('wtd', '加權')} ${tok(s.wt)}</span>` : ''}</td>`;
-  const acctFor = (s, id) => isCodex(s) ? codexAcctCells(id) : acctCells(s.fiveHour, s.weekly, s.approx);
-  const sub = (label, s) => s ? row(label, '', s, 'sub') + estCells(s) + acctFor(s) + '</tr>' : '';
+  const acctFor = (s, ids) => isCodex(s) ? codexAcctCells(ids) : acctCells(s.fiveHour, s.weekly, s.approx);
+  const splitCells = '<td class="n none">—</td>'.repeat(4);
+  const sub = (label, s, mixed) => s ? row(label, '', s, 'sub') + (mixed && isCodex(s) ? splitCells : estCells(s) + acctFor(s)) + '</tr>' : '';
   const span = s => `<span class="eq">${esc(cbSpan(s.from, s.to, LANG))}</span>`;
   const ids = new Set(ps.map(p => p.id));
   const rounds = (U.rounds || []).map(r => ({ ...r, phases: r.phases.filter(id => ids.has(id)) })).filter(r => r.phases.length);
   const allRounds = U.rounds || [];
-  const sum = k => ps.some(p => p.stats[k] != null) ? ps.reduce((a, p) => a + (p.stats[k] ?? 0), 0) : null;
-  const body = rounds.map(r => r.phases.map(id => { const p = ps.find(x => x.id === id);
-      return row(`<b>${esc(p.id)}</b> ${span(p.stats)}`, isCodex(p.stats) ? '' : noRead(p.stats), p.stats) + estCells(p.stats) + acctFor(p.stats, p.id) + '</tr>'
-        + p.segments.map(s => sub(`<span title="${esc(s.name)}">${esc(s.id)}</span>`, s.stats)).join('') + sub(tx('wrap-up', '收尾'), p.wrapUp); }).join('')
-    + (r.phases.length > 1 ? row(`${tx(`Round ${r.n} total`, `第 ${r.n} 輪合計`)} <span class="eq">${esc(r.phases.join(' + '))}</span>`, noRead(r), r, 'tot round') + estCells(r) + acctCells(r.readings ? r.fiveHour : null, r.readings ? r.weekly : null, r.approx) + '</tr>' : '')).join('');
-  const outside = U.outside5 || U.outsideW ? `<tr><td>${tx('Outside any run', '執行以外')}</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n est">—</td><td class="n est">—</td>${acctCells(U.outside5, U.outsideW, U.approx)}</tr>` : '';
-  const acctTitle = tx("Snapshot increments during the run's active time, including other users of the account", '執行期間帳號用量快照的增加量，包含帳號的其他使用者');
-  if (ps.length) document.getElementById(tableId).innerHTML = `<thead><tr><th>${tx('Phase', '階段')}</th><th class="n">${tx('Wall', '總時長')}</th><th class="n">${tx('Test', '測試')}</th><th class="n" title="${tx('Gaps over 15 minutes', '超過 15 分鐘的間隔')}">${tx('Idle', '閒置')}</th><th class="n">${tx('Tokens', 'Token')}</th><th class="n" title="${tx('Weighted tokens × the calibrated rate, % of a 6.25× seat', '加權 token × 校準後的比率，6.25× 席位的 %')}">${tx('Est. 5-hour (6.25×)', '估計 5 小時（6.25×）')}</th><th class="n" title="${tx('5-hour estimate × the weekly ÷ 5-hour ratio, % of a 6.25× seat', '5 小時估計 × 每週 ÷ 5 小時比，6.25× 席位的 %')}">${tx('Est. weekly (6.25×)', '估計每週（6.25×）')}</th><th class="n acct" title="${acctTitle}">${tx('Acct 5-hour (6.25×)', '帳號 5 小時（6.25×）')}</th><th class="n acct" title="${acctTitle}">${tx('Acct weekly (6.25×)', '帳號每週（6.25×）')}</th></tr></thead><tbody>` +
+  const usageRow = (label, phases, s = usageTotal(phases), cls = 'tot round') => {
+    const note = s.mixed ? `<span class="eq">${tx('Different plans', '不同方案')}</span>` : isCodex(s) ? '' : noRead(s);
+    return row(label, note, s, cls) + (s.mixed ? splitCells
+      : estCells(s) + acctFor(s, phases.map(p => p.id))) + '</tr>';
+  };
+  const body = rounds.map(r => r.phases.map(id => {
+      const p = ps.find(x => x.id === id), mixed = differentPlans([id]);
+      return usageRow(`<b>${esc(p.id)}</b> ${span(p.stats)}`, [p], { ...p.stats, mixed: mixed && isCodex(p.stats) }, '')
+        + p.segments.map(s => sub(`<span title="${esc(s.name)}">${esc(s.id)}</span>`, s.stats, mixed)).join('') + sub(tx('wrap-up', '收尾'), p.wrapUp, mixed); }).join('')
+    + (r.phases.length > 1 ? usageRow(`${tx(`Round ${r.n} total`, `第 ${r.n} 輪合計`)} <span class="eq">${esc(r.phases.join(' + '))}</span>`, ps.filter(p => r.phases.includes(p.id))) : '')).join('');
+  const outside = (!isCodex(z) && !z.mixed && (U.outside5 || U.outsideW)) ? `<tr><td>${tx('Outside any run', '執行以外')}</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n est">—</td><td class="n est">—</td>${acctCells(U.outside5, U.outsideW, U.approx)}</tr>` : '';
+  const acctTitle = tx('Account-wide increases, including other users', '帳號整體用量增幅，包含其他使用者');
+  const estTitle = tx('Weighted tokens multiplied by the rate for the indicated plan', '加權 token 乘以所示方案的比率');
+  const seatSuffix = cdx(z) ? '' : tx(' (6.25×)', '（6.25×）');
+  if (ps.length) document.getElementById(tableId).innerHTML = `<thead><tr><th>${tx('Phase', '階段')}</th><th class="n">${tx('Wall', '總時長')}</th><th class="n">${tx('Test', '測試')}</th><th class="n" title="${tx('Gaps over 15 minutes', '超過 15 分鐘的間隔')}">${tx('Idle', '閒置')}</th><th class="n">${tx('Tokens', 'Token')}</th><th class="n" title="${estTitle}">${tx('Est. 5-hour', '估計 5 小時')}${seatSuffix}</th><th class="n" title="${estTitle}">${tx('Est. weekly', '估計每週')}${seatSuffix}</th><th class="n acct" title="${acctTitle}">${tx('Acct 5-hour', '帳號 5 小時')}${seatSuffix}</th><th class="n acct" title="${acctTitle}">${tx('Acct weekly', '帳號每週')}${seatSuffix}</th></tr></thead><tbody>` +
     body + outside +
-    (ps.length > 1 ? row(esc(totalLabel), '', { ...z, wt: sum('wt') }, 'tot round') + estCells(ps.every(p => p.stats.noTokens) ? { est5: null, estW: null, noTokens: true } : { est5: sum('est5'), estW: sum('estW') }) + acctCells(sum('fiveHour'), sum('weekly'), ps.some(p => p.stats.approx)) + '</tr>' : '') + '</tbody>';
+    (ps.length > 1 ? usageRow(esc(totalLabel), ps, z) : '') + '</tbody>';
   if (tableId !== 'usage') return;
   const box = document.getElementById('usage-box');
   box.classList.toggle('single', ps.length <= 1);
   document.getElementById('usage-when').textContent = ps.length ? `${ps.map(p => p.id).join(' + ')} · ${cbSpan(ps[0].stats.from, ps.at(-1).stats.to, LANG)}` : '';
-  const anyAcct = k => ps.some(p => p.stats[k] != null) ? sum(k) : null;
-  document.getElementById('usage-strip').innerHTML = ps.length ? cbUsageTiles({ ...z, tokens: tokAll(z.tokens), tokensTitle: bothTitle(z), codex: cdx(z) ? { tokens: tokAll(z.codex), wt: z.codexWt, plan: isCodex({ ...z, wt: sum('wt') }) ? { h5: sum('codexH5'), week: sum('codexWeek'), acct: codexAcct(ps.map(p => p.id)) } : null } : null, wt: sum('wt'), est5: sum('est5'), estW: sum('estW'), noTokens: ps.every(p => p.stats.noTokens),
-    acct5: anyAcct('fiveHour'), acctW: anyAcct('weekly'), approx: ps.some(p => p.stats.approx), out5: U.outside5, outW: U.outsideW, outLabel: tx('outside any run', '執行以外') }, LANG) : `<span class="unone">${esc(emptyText)}</span>`;
+  document.getElementById('usage-strip').innerHTML = ps.length ? cbUsageTiles({ ...z, tokens: tokAll(z.tokens), tokensTitle: bothTitle(z), codex: cdx(z) ? { tokens: tokAll(z.codex), wt: z.codexWt, plan: !z.mixed && isCodex(z) ? { h5: z.codexH5, week: z.codexWeek, acct: codexAcct(ps.map(p => p.id)) } : null } : null,
+    acct5: z.fiveHour, acctW: z.weekly, out5: U.outside5, outW: U.outsideW, outLabel: tx('outside any run', '執行以外') }, LANG) : `<span class="unone">${esc(emptyText)}</span>`;
   const L = U.latest, w = U.weights;
   const opm = t => t.messages ? t.output / t.messages : 0;
   const basisRound = C ? allRounds.find(r => r.phases.includes(C.basis)) : null;
@@ -300,23 +353,25 @@ function renderUsage(tableId, subset, totalLabel, emptyText) {
   const ratio = C && C.weekRatio != null ? C.weekRatio.toFixed(3) : '?';
   const notes = !C ? [tx(`<span><b>No calibration.</b> Add <code>library/usage-calibration.json</code> (<code>{ "basis": "P1", "fiveHourPct": 48, "seat": 6.25, "source": "…", "weekPerFiveHour": null }</code>) to show the token-rate estimate.</span>`,
       `<span><b>尚未校準。</b>加入 <code>library/usage-calibration.json</code>（<code>{ "basis": "P1", "fiveHourPct": 48, "seat": 6.25, "source": "…", "weekPerFiveHour": null }</code>）即可顯示依 token 率的估計。</span>`)] : [
-    tx(`<span><b>Est. from token rate (the main figure).</b> Calibration (<code>library/usage-calibration.json</code>): ${esc(C.basis)}'s ${tok(C.basisWt)} weighted tokens = ${seat5(C.fiveHourPct * (C.seat || 1))} of a ${CB_SEAT}× seat's 5-hour window, so the rate is ${rateStr}% per million weighted tokens. Each row = its weighted tokens × that rate (weights: input ${w.input}, cache write ${w.cacheWrite}, cache read ${w.cacheRead}, output ${w.output}). Every figure is a share of a ${CB_SEAT}× Team seat.</span>`,
-      `<span><b>依 token 率估計（主要數字）。</b>校準（<code>library/usage-calibration.json</code>）：${esc(C.basis)} 的 ${tok(C.basisWt)} 加權 token = ${CB_SEAT}× 席位 5 小時額度的 ${seat5(C.fiveHourPct * (C.seat || 1))}，所以比率是每百萬加權 token ${rateStr}%。每一列 = 它的加權 token × 這個比率（權重：輸入 ${w.input}、快取寫入 ${w.cacheWrite}、快取讀取 ${w.cacheRead}、輸出 ${w.output}）。每個數字都是 ${CB_SEAT}× Team 席位的比例。</span>`),
+    tx(`<span><b>Claude estimates.</b> Calibration (<code>library/usage-calibration.json</code>): ${esc(C.basis)}'s ${tok(C.basisWt)} weighted tokens = ${seat5(C.fiveHourPct * (C.seat || 1))} of a ${CB_SEAT}× seat's 5-hour window, so the rate is ${rateStr}% per million weighted tokens. Each row = its weighted tokens × that rate (weights: input ${w.input}, cache write ${w.cacheWrite}, cache read ${w.cacheRead}, output ${w.output}). Each Claude figure is a share of a ${CB_SEAT}× Team seat.</span>`,
+      `<span><b>Claude 用量估計。</b>校準（<code>library/usage-calibration.json</code>）：${esc(C.basis)} 的 ${tok(C.basisWt)} 加權 token = ${CB_SEAT}× 席位 5 小時額度的 ${seat5(C.fiveHourPct * (C.seat || 1))}，所以比率是每百萬加權 token ${rateStr}%。每一列 = 它的加權 token × 這個比率（權重：輸入 ${w.input}、快取寫入 ${w.cacheWrite}、快取讀取 ${w.cacheRead}、輸出 ${w.output}）。每個 Claude 數字都是 ${CB_SEAT}× Team 席位的比例。</span>`),
     tx(`<span><b>Weekly is rough.</b> ${esc(C.basis)} has no weekly reading, so weekly = the 5-hour estimate × ${ratio}${C.weekPerFiveHour != null ? ' (weekPerFiveHour in the calibration file)' : WB ? `, the weekly ÷ 5-hour ratio in the account's paired readings (weekly +${seat5(WB.weekly)} against 5-hour +${seat5(WB.fiveHour)} of a ${CB_SEAT}× seat, ${esc(cbSpan(WB.from, WB.to, LANG))}). Those readings include other users of the account and assume the seat's weekly limit scales like its 5-hour limit` : ' (no paired readings to take a ratio from)'}.</span>`,
       `<span><b>每週只是粗估。</b>${esc(C.basis)} 沒有每週讀數，所以每週 = 5 小時估計 × ${ratio}${C.weekPerFiveHour != null ? '（校準檔的 weekPerFiveHour）' : WB ? `，取自帳號成對讀數的每週 ÷ 5 小時比（每週 +${seat5(WB.weekly)}，5 小時 +${seat5(WB.fiveHour)}，以 ${CB_SEAT}× 席位計，${esc(cbSpan(WB.from, WB.to, LANG))}）。這些讀數包含帳號其他使用者的用量，並假設席位的每週上限與 5 小時上限同比例` : '（沒有成對讀數可算比例）'}。</span>`),
     tx(`<span><b>Assumes the same model and limits throughout:</b> the rate from ${esc(C.basis)} holds for every round only if the same model ran (transcripts: ${allRounds.map(r => `round ${r.n} ${esc(models(r.models))}`).join('; ')}) and the account's limits stayed those of a ${CB_SEAT}× seat (an older reading taken on another account size is converted to it in proportion to the size).</span>`,
       `<span><b>假設全程使用相同模型與上限：</b>${esc(C.basis)} 的比率只有在每一輪都用同一個模型時才適用（對話紀錄：${allRounds.map(r => `第 ${r.n} 輪 ${esc(models(r.models))}`).join('；')}），並假設帳號的上限一直是 ${CB_SEAT}× 席位的上限（在其他大小的帳號上取得的舊讀數，依大小等比換算成它）。</span>`),
   ];
   document.getElementById('usage-notes').innerHTML = [
-    ...notes, outNotes,
+    ...(z.tokens.messages ? [...notes, outNotes,
     tx(`<span><b>Account total (shared) is muted on purpose.</b> It is the account's snapshot increments while the run was active (a 100% stop = one full window). The round-2 account was used heavily by someone else on another machine during P23 and P4 (user, 2026-10-21); their use is invisible to these transcripts, so this figure is far above this run's own use. The earlier token-ratio share (this run's tokens ÷ all tokens on this Mac) was dropped for the same reason: its denominator could not see the other user.</span>`,
       `<span><b>帳號合計（共用）刻意淡化顯示。</b>它是執行期間帳號用量快照的增加量（用到 100% 而停止 = 一整個額度）。第 2 輪的帳號在 P23 與 P4 期間被其他人在別台電腦大量使用（使用者，2026-10-21）；這些用量不在這裡的對話紀錄中，所以這個數字遠高於本次執行自己的用量。先前的 token 比例分攤（本次執行的 token ÷ 這台 Mac 的所有 token）也因同樣原因取消：分母看不到其他使用者。</span>`),
-    tx(`<span><b>All figures are shares of a ${CB_SEAT}× seat.</b> 100% = one full 5-hour window (or week) of a ${CB_SEAT}× Team seat, the seat the team works on. Each usage snapshot stores the size of the account it was read on (<code>proMultiplier</code>, ${CB_SEAT} for every new reading); an older reading taken on another account size is converted to the ${CB_SEAT}× seat. A change of account size marks an account switch and starts a new round; no window spans it.${U.seatAssumed ? " Rows without a stored size inherit the previous row's." : ''} Plan % comes from ${U.snapshots} usage reading${U.snapshots === 1 ? '' : 's'}${U.markers ? ` and ${U.markers} account marker${U.markers === 1 ? '' : 's'}` : ''} (<code>runs/usage.jsonl</code>).</span>`,
-      `<span><b>所有數字都是 ${CB_SEAT}× 席位的比例。</b>100% = ${CB_SEAT}× Team 席位（團隊使用的席位）的一整個 5 小時額度（或一週）。每筆用量快照都記錄讀取時的帳號大小（<code>proMultiplier</code>，新讀數一律為 ${CB_SEAT}）；在其他大小的帳號上取得的舊讀數會換算成 ${CB_SEAT}× 席位。帳號大小改變代表換了帳號，並開始新的一輪；額度不會跨過它。${U.seatAssumed ? '沒有記錄大小的列沿用前一列。' : ''}方案 % 來自 ${U.snapshots} 筆用量讀數${U.markers ? `與 ${U.markers} 個帳號標記` : ''}（<code>runs/usage.jsonl</code>）。</span>`),
+    tx(`<span><b>Claude figures are shares of a ${CB_SEAT}× seat.</b> 100% = one full 5-hour window (or week) of a ${CB_SEAT}× Team seat, the seat the team works on. Each usage snapshot stores the size of the account it was read on (<code>proMultiplier</code>, ${CB_SEAT} for every new reading); an older reading taken on another account size is converted to the ${CB_SEAT}× seat. A change of account size marks an account switch and starts a new round; no window spans it.${U.seatAssumed ? " Rows without a stored size inherit the previous row's." : ''} Plan % comes from ${U.snapshots} usage reading${U.snapshots === 1 ? '' : 's'}${U.markers ? ` and ${U.markers} account marker${U.markers === 1 ? '' : 's'}` : ''} (<code>runs/usage.jsonl</code>).</span>`,
+      `<span><b>Claude 數字都是 ${CB_SEAT}× 席位的比例。</b>100% = ${CB_SEAT}× Team 席位（團隊使用的席位）的一整個 5 小時額度（或一週）。每筆用量快照都記錄讀取時的帳號大小（<code>proMultiplier</code>，新讀數一律為 ${CB_SEAT}）；在其他大小的帳號上取得的舊讀數會換算成 ${CB_SEAT}× 席位。帳號大小改變代表換了帳號，並開始新的一輪；額度不會跨過它。${U.seatAssumed ? '沒有記錄大小的列沿用前一列。' : ''}方案 % 來自 ${U.snapshots} 筆用量讀數${U.markers ? `與 ${U.markers} 個帳號標記` : ''}（<code>runs/usage.jsonl</code>）。</span>`),
     L ? tx(`<span>Latest reading ${esc(cbWhenZ(L.at, LANG))} (${L.seat === CB_SEAT ? `${CB_SEAT}× seat` : 'an older reading on another account size, that account\'s own %'}): 5-hour ${L.fiveHourPct ?? '?'}%${L.fiveHourResetsAt ? ` (resets ${utc(L.fiveHourResetsAt)})` : ''} · weekly ${L.weeklyPct ?? '?'}%${L.weeklyResetsAt ? ` (resets ${utc(L.weeklyResetsAt)})` : ''} of the plan.</span>`,
-      `<span>最新讀數 ${esc(cbWhenZ(L.at, LANG))}（${L.seat === CB_SEAT ? `${CB_SEAT}× 席位` : '在其他大小帳號上取得的舊讀數，為該帳號自己的 %'}）：5 小時 ${L.fiveHourPct ?? '?'}%${L.fiveHourResetsAt ? `（${utc(L.fiveHourResetsAt)} 重設）` : ''} · 每週 ${L.weeklyPct ?? '?'}%${L.weeklyResetsAt ? `（${utc(L.weeklyResetsAt)} 重設）` : ''}（方案用量）。</span>`) : '',
-    tx(`<span>Time as <code>run-log.ts time</code> (activity points per run folder; test = gaps up to 15 min). Claude tokens = input + cache write + cache read + output of the ${U.ledgerMessages ?? 0} messages in the run folders' <code>tokens.jsonl</code>, which every computer that builds this page tops up from its own transcripts (sessions and subagents that name the run folder, inside its active spans) and which is committed with the run, so every computer shows the same figures once it has pulled; "wtd" = weighted. A phase row includes its wrap-up.${U.codexMessages ? ` <b>Codex:</b> a run made with Codex keeps its ${U.codexMessages} responses in the run folder's <code>tokens-codex.jsonl</code> (<code>run-log.ts &lt;run dir&gt; usage --write</code>; this page tops up a run active in the last 36 hours); its tokens are weighted by Codex's own price ratios (cached input 0.1, output 8, assumed) and are no part of the Claude seat. <b>A run made with Codex shows its share of the Codex plan instead:</b> Codex logs the account's limit reading with every response, so the account figure is the reading at the run's last response minus the one at its first (whole percents, anyone else on the account included), and the estimate is each response's weighted tokens × its model's rate (<code>codex-limits.json</code> in the run folder). The reading is a whole percent, so between two rises in a row the account used exactly one point: a model's rate is 1 ÷ the upper quartile of the weighted tokens this computer used in each such interval, over every Codex session on the computer that ran the run${codexBasis()}. The approval reviewer's responses are no part of the plan's reading and count for nothing here. Others' use of the account shortens an interval, which is why the longer ones are taken.` : ''}</span>`,
-      `<span>時間同 <code>run-log.ts time</code>（各執行資料夾的活動時間點；測試 = 15 分鐘以內的間隔）。Claude token = 輸入 + 快取寫入 + 快取讀取 + 輸出，取自各執行資料夾 <code>tokens.jsonl</code> 的 ${U.ledgerMessages ?? 0} 則訊息；每台建置此頁的電腦都會從自己的對話紀錄補進去（提到該執行資料夾的工作階段與子代理，在它的活動期間內），並隨執行一起 commit，所以 pull 之後每台電腦顯示的數字相同；「加權」= 加權後。階段列包含它的收尾。${U.codexMessages ? `<b>Codex：</b>以 Codex 執行的測試，其 ${U.codexMessages} 則回應記錄在執行資料夾的 <code>tokens-codex.jsonl</code>（<code>run-log.ts &lt;run dir&gt; usage --write</code>；最近 36 小時內有活動的執行會由此頁補上）；它的 token 依 Codex 自己的價格比加權（快取輸入 0.1、輸出 8，為假設值），不計入 Claude 席位。<b>以 Codex 執行的測試改顯示它占 Codex 方案的比例：</b>Codex 在每則回應都記錄帳號的上限讀數，所以帳號數字 = 執行最後一則回應時的讀數 − 第一則時的讀數（整數百分比，包含帳號上的其他人）；估計 = 每則回應的加權 token × 它的模型的比率（執行資料夾的 <code>codex-limits.json</code>）。讀數是整數百分比，所以連續兩次上升之間帳號剛好用了 1 個百分點：模型的比率 = 1 ÷ 這台電腦在每個這樣的區間內使用的加權 token 的上四分位數，取自執行此測試的電腦上所有 Codex 工作階段${codexBasis()}。核准審查者的回應不計入方案讀數，在此也不計。帳號上其他人的用量會讓區間變短，所以取較長的區間。` : ''}</span>`)
+      `<span>最新讀數 ${esc(cbWhenZ(L.at, LANG))}（${L.seat === CB_SEAT ? `${CB_SEAT}× 席位` : '在其他大小帳號上取得的舊讀數，為該帳號自己的 %'}）：5 小時 ${L.fiveHourPct ?? '?'}%${L.fiveHourResetsAt ? `（${utc(L.fiveHourResetsAt)} 重設）` : ''} · 每週 ${L.weeklyPct ?? '?'}%${L.weeklyResetsAt ? `（${utc(L.weeklyResetsAt)} 重設）` : ''}（方案用量）。</span>`) : '',] : []),
+    tx(`<span>Test time includes gaps up to 15 minutes. Each phase includes wrap-up. Token totals count input, cache writes, cache reads and output once per response. This selection includes ${num(z.tokens.messages)} Claude messages and ${num(z.codex.messages)} Codex responses.</span>`,
+      `<span>測試時間包含不超過 15 分鐘的間隔。每個階段都包含收尾。每則回應的輸入、快取寫入、快取讀取及輸出 token 各計一次。目前選取的範圍有 ${num(z.tokens.messages)} 則 Claude 訊息及 ${num(z.codex.messages)} 則 Codex 回應。</span>`),
+    cdx(z) ? tx(`<span><b>Codex estimates.</b> The run’s <code>tokens-codex.jsonl</code> records responses. Weighting assumes cached input × 0.1 and output × 8. Estimates use the rates in <code>codex-limits.json</code> and exclude approval reviews. A model’s rate uses the upper quartile of weighted tokens between one-point increases${codexBasis()}. The shared account includes other work. Overlapping increases count once per reset window.</span>`,
+      `<span><b>Codex 用量估計。</b>執行資料夾的 <code>tokens-codex.jsonl</code> 記錄回應。加權時假設快取輸入乘以 0.1，輸出乘以 8。估計值採用 <code>codex-limits.json</code> 的比率，排除核准審查。各模型的比率取自帳號讀數每增加一個百分點期間，加權 token 數的上四分位數${codexBasis()}。共用帳號包含其他工作的用量，同一重設週期內重疊的增幅只計一次。</span>`) : ''
   ].join('');
 }
 // Blocked reasons. Group keys come from plan-page.ts: need:<n> (Blocked up front: the run can't provide <n>),
@@ -385,26 +440,38 @@ document.addEventListener('click', e => { const a = e.target.closest('a[data-run
 // A case link in the Blocked panel opens its segment.
 document.addEventListener('click', e => { const a = e.target.closest('a[data-open]'); if (a) { const d = document.getElementById(a.dataset.open); if (d) { d.open = true; fillDetails(d); } } });
 // a segment's case table, drawn when the segment opens: a page holding every table of every run was 29,000 elements
-function segTable(s) {
-  const rows = s.cases.map(c => `<tr data-case="${esc(c.id)}"${c.id === focusCase ? ' class="focus"' : ''}><td class="id">${esc(c.id)}${c.origin ? ` <span class="eyebrow">${esc(c.origin)}</span>` : ''}${c.needs ? `<div class="eyebrow">${tx('needs', '需要')} ${esc(c.needs)}</div>` : ''}${xlinks(c.id)}</td><td>${esc(LANG === 'zh' && c.zh?.section || c.section)}</td><td>${esc(LANG === 'zh' && c.zh?.action || c.action)}</td><td><span class="r ${esc(c.result.replace(' ', ''))}">${esc(resName(c.result))}</span>${c.disp ? ` <span class="eyebrow">${esc(c.disp)}</span>` : ''}${c.why ? `<span class="why-row">${esc(whyLabel(c.why.group, c.disp))}</span>` : ''}${c.actual ? `<div class="actual">${esc(c.actual)}${c.at ? ` <span class="eyebrow">${esc(cbWhen(c.at))}</span>` : ''}</div>` : ''}</td></tr>`).join('');
+// Served, a round that is not current carries only each case's id and result (s.slim, plan-page.ts): its rows are
+// fetched when the segment opens (loadRows, in the live part below) and kept until the round's rows change (2026-12-28).
+const ROWS = {};
+function segRows(p, s) {
+  if (!s.slim) return s.cases;
+  const r = ROWS[`${p.id}--${s.id}`] ??= {};
+  if (r.v !== s.slim && r.asked !== s.slim) { r.asked = s.slim; loadRows(p.id, s.id, r); }
+  return r.cases;
+}
+function segTable(p, s) {
+  const cases = segRows(p, s);
+  if (!cases) return `<p class="actual">${ROWS[`${p.id}--${s.id}`].failed && !cases ? tx('These cases could not be loaded. Close and open the segment to try again.', '無法載入這些案例。請收合後再展開重試。') : tx('Loading the cases…', '正在載入案例…')}</p>`;
+  const rows = cases.map(c => `<tr data-case="${esc(c.id)}"${c.id === focusCase ? ' class="focus"' : ''}><td class="id">${esc(c.id)}${c.origin ? ` <span class="eyebrow">${esc(c.origin)}</span>` : ''}${c.needs ? `<div class="eyebrow">${tx('needs', '需要')} ${esc(c.needs)}</div>` : ''}${xlinks(c.id)}</td><td>${esc(LANG === 'zh' && c.zh?.section || c.section)}</td><td>${esc(LANG === 'zh' && c.zh?.action || c.action)}</td><td><span class="r ${esc(c.result.replace(' ', ''))}">${esc(resName(c.result))}</span>${c.disp ? ` <span class="eyebrow">${esc(c.disp)}</span>` : ''}${c.why ? `<span class="why-row">${esc(whyLabel(c.why.group, c.disp))}</span>` : ''}${c.actual ? `<div class="actual">${esc(c.actual)}${c.at ? ` <span class="eyebrow">${esc(cbWhen(c.at))}</span>` : ''}</div>` : ''}</td></tr>`).join('');
   return `<table><thead><tr><th>${tx('Case', '案例')}</th><th>${tx('Section', '分區')}</th><th>${tx('Action', '操作')}</th><th>${tx('Result', '結果')}</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 function fillDetails(d) {
-  if (d.matches('details.seg') && !d.querySelector('table')) { const [pid, sid] = d.id.split('--'), s = DATA.phases.find(p => p.id === pid)?.segments.find(x => x.id === sid); if (s) d.querySelector('.cases').innerHTML = segTable(s); }
+  if (d.matches('details.seg') && !d.querySelector('table')) { const [pid, sid] = d.id.split('--'), p = DATA.phases.find(p => p.id === pid), s = p?.segments.find(x => x.id === sid); const r = ROWS[d.id]; if (r?.failed) r.failed = r.asked = '';
+    if (s) d.querySelector('.cases').innerHTML = segTable(p, s); }
   if (d.matches('details.hist') && !d.querySelector('details.seg')) { const p = DATA.phases.find(x => x.id === d.id.slice(6)); if (p) { const had = openSegs; openSegs = new Set(); d.insertAdjacentHTML('beforeend', phaseSegs(p)); openSegs = had; } }
 }
 const phaseSegs = p => p.segments.map(s => {
   const st = tally(s.cases), left = st['Not run'];
   const ss = p.skip ? ['skip', 'Skipped'] : left === 0 ? ['done', 'Recorded'] : left < s.cases.length ? ['active', 'In progress'] : ['pending', 'Pending'];
   const isOpen = openSegs.has(`${p.id}--${s.id}`);
-  return `<details class="seg" id="${esc(p.id)}--${esc(s.id)}"${isOpen ? ' open' : ''}><summary><span class="seg-id">${esc(s.id)}</span><span class="seg-name">${esc(s.name)}${statLine(s.stats)}</span><span class="seg-count num">${s.cases.length - left}/${s.cases.length} ${tx('recorded', '已記錄')}</span><span class="bar">${bar(st)}</span><span class="state ${ss[0]}">${stateName(ss[1])}</span></summary>
-    <div class="cases">${isOpen ? segTable(s) : ''}</div></details>`;
+  return `<details class="seg" id="${esc(p.id)}--${esc(s.id)}"${isOpen ? ' open' : ''}><summary><span class="seg-id">${esc(s.id)}</span><span class="seg-name">${esc(s.name)}${statLine(s.stats, p.id)}</span><span class="seg-count num">${s.cases.length - left}/${s.cases.length} ${tx('recorded', '已記錄')}</span><span class="bar">${bar(st)}</span><span class="state ${ss[0]}">${stateName(ss[1])}</span></summary>
+    <div class="cases">${isOpen ? segTable(p, s) : ''}</div></details>`;
 }).join('');
 function phaseHtml(p, history) {
   const cs = p.segments.flatMap(s => s.cases), t = tally(cs);
   const state = p.skip ? ['skip', 'Skipped this round'] : p.hold ? ['hold', 'Deferred'] : t['Not run'] === 0 ? ['done', 'Recording complete'] : t['Not run'] < cs.length ? ['active', 'In progress'] : ['pending', 'Pending'];
   const head = `<div class="phase-head"><span class="phase-id">${esc(p.id)}</span><h2>${esc(p.name)} <span class="eyebrow num">${tx(`${cs.length} cases · ${p.segments.length} segments`, `${cs.length} 個案例 · ${p.segments.length} 個區段`)}</span></h2><span class="state ${state[0]}">${stateName(state[1])}${state[0] === 'done' && t.Blocked ? tx(` — ${t.Blocked} blocked`, ` — ${t.Blocked} 個受阻`) : ''}</span>
-    <div class="phase-note">${esc(p.skip || p.hold || p.note || '')}${p.runDir ? ` <code>${esc(p.runDir)}</code>` : ''}${history ? statLine(p.stats) : ''}${history && p.runDir ? ` <span class="run-links">${resultsLink(p)} ${DATA.phases.length > 1 ? `<a href="?run=${encodeURIComponent(p.id)}" data-run="${esc(p.id)}">${tx('Show at the top', '移到最上方')} ↑</a>` : ''}</span>` : ''}</div><div class="bar" style="grid-column:1/-1">${bar(t)}</div></div>`;
+    <div class="phase-note">${esc(p.skip || p.hold || p.note || '')}${p.runDir ? ` <code>${esc(p.runDir)}</code>` : ''}${history ? statLine(p.stats, p.id) : ''}${history && p.runDir ? ` <span class="run-links">${resultsLink(p)} ${DATA.phases.length > 1 ? `<a href="?run=${encodeURIComponent(p.id)}" data-run="${esc(p.id)}">${tx('Show at the top', '移到最上方')} ↑</a>` : ''}</span>` : ''}</div><div class="bar" style="grid-column:1/-1">${bar(t)}</div></div>`;
   const histOpen = openSegs.has(`hist--${p.id}`);
   const body = history ? `<details class="hist" id="hist--${esc(p.id)}"${histOpen ? ' open' : ''}><summary>${tx(`Show ${p.segments.length} segments and their cases`, `顯示 ${p.segments.length} 個區段與其案例`)}</summary>${histOpen ? phaseSegs(p) : ''}</details>` : phaseSegs(p);
   return `<section class="phase" aria-label="${esc(p.id)}">${head}${body}</section>`;
@@ -479,7 +546,8 @@ function showCase() {
   render();
   // render() keeps whatever segments are open, so the live refresh leaves this one open too
   for (const id of [`hist--${p.id}`, `${p.id}--${s.id}`]) { const d = document.getElementById(id); if (d) { d.open = true; fillDetails(d); } }
-  document.getElementById(`${p.id}--${s.id}`)?.querySelector(`tr[data-case="${CSS.escape(focusCase)}"]`)?.scrollIntoView({ block: 'center' });
+  const row = document.getElementById(`${p.id}--${s.id}`)?.querySelector(`tr[data-case="${CSS.escape(focusCase)}"]`);
+  if (row) row.scrollIntoView({ block: 'center' }); else wantRow = `${p.id}--${s.id}`;   // an earlier round: its rows are on the way (loadRows)
 }
 addEventListener('hashchange', showCase);
 // The open segments are kept in the address (?open=…), so a reload or a shared link opens them again, and for this
@@ -498,10 +566,33 @@ applyStatic();
   for (const id of (new URLSearchParams(s).get('open') ?? '').split(',').filter(Boolean)) { const d = document.getElementById(id); if (d) { d.open = true; fillDetails(d); } } }
 showCase();
 /*LIVE*/
+// The rows of a segment of an earlier round (segRows): fetched once per change of them, drawn if the segment is still
+// open when they arrive. A failed read is tried again when the segment is opened again (fillDetails), not by itself.
+function loadRows(pid, sid, r) {
+  const k = `${pid}--${sid}`, done = () => {
+    const d = document.getElementById(k), p = DATA.phases.find(x => x.id === pid), s = p?.segments.find(x => x.id === sid);
+    if (!d?.open || !s) return;
+    d.querySelector('.cases').innerHTML = segTable(p, s);
+    if (wantRow === k) { wantRow = ''; d.querySelector(`tr[data-case="${CSS.escape(focusCase)}"]`)?.scrollIntoView({ block: 'center' }); }
+  };
+  const want = r.asked;   // an answer to an older ask than the newest is dropped: the newest one's is on its way
+  fetch(`segment.json?phase=${encodeURIComponent(pid)}&seg=${encodeURIComponent(sid)}`, { cache: 'no-store' }).then(x => x.ok ? x.json() : Promise.reject(x.status))
+    .then(j => { if (r.asked !== want) return; r.v = j.v; r.cases = j.cases; r.failed = false; }, () => { if (r.asked === want) r.failed = true; if (wantRow === k) wantRow = ''; }).then(done);
+}
 // Served by `plan-page.ts --serve`: pick up each recorded case without a reload. Under scripts/pages.ts the tab bar
-// redraws only when the data changed and patches only what differs; the 10 s check stays for the usage figures, which
-// come from transcripts outside the library.
-if (LIVE && window.SPEC_AGENT_V2?.check) { SPEC_AGENT_V2.onData = d => { DATA = d; render(); }; setInterval(() => SPEC_AGENT_V2.check(true), 10000); }
+// redraws only when the data changed and patches only what differs; a change of the files arrives by the stamp. The
+// usage figures come from transcripts outside the library, which move no stamp, so the page asks again by itself, but
+// only while a run is going (2026-12-28: every visible Progress tab rebuilt the page every 10 s for finished tables
+// too): every 10 s while the newest run activity (recorded steps and transcript messages) is under 15 minutes old,
+// the idle gap the times use; every minute while the current run still has cases to run; else not at all.
+if (LIVE && window.SPEC_AGENT_V2?.check) {
+  let got = Date.now(), asked = Date.now();
+  SPEC_AGENT_V2.onData = d => { DATA = d; got = Date.now(); render(); };
+  // by the server's clock: how old the activity was when the data was built, plus the time since it arrived
+  const quiet = () => { const to = DATA.phases.map(p => p.stats?.to).filter(Boolean).sort().at(-1); return to ? Date.parse(DATA.generated.replace(' UTC', 'Z').replace(' ', 'T')) - Date.parse(to) + Date.now() - got : Infinity; };
+  const left = () => DATA.phases.some(p => p.current && !p.skip && !p.hold && p.segments.some(s => s.cases.some(c => c.result === 'Not run')));
+  setInterval(() => { if (quiet() < 15 * 60000 || (left() && Date.now() - asked >= 60000)) { asked = Date.now(); SPEC_AGENT_V2.check(true); } }, 10000);
+}
 else if (LIVE) setInterval(async () => {
   try { const r = await fetch('data.json', { cache: 'no-store' }); if (r.ok) { DATA = await r.json(); render(); } } catch {}
 }, 10000);

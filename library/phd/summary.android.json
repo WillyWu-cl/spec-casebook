@@ -1,225 +1,49 @@
 {
   "product": "phd",
   "platform": "android",
-  "written_at": "2026-12-23T06:42:01.127Z",
+  "written_at": "2026-12-28T06:55:35.239Z",
   "by": "Claude",
-  "fingerprint": "ab973d8434da205b",
+  "fingerprint": "b880141a2e104506",
   "facts": {
     "product": "phd",
     "product_name": "PhotoDirector",
     "platform": "android",
-    "today": "2026-12-23",
+    "today": "2026-12-28",
+    "qa_owner": "Willy",
     "versions": [
-      {
-        "version": "20.19.7",
-        "gm": "2026-12-23",
-        "stage": "next",
-        "ongoing": true,
-        "days_to_gm": 0,
-        "uncovered_items": [
-          "Log events: Uma setting adjustment for Mixpanel sunset project"
-        ],
-        "tables": []
-      },
       {
         "version": "20.20.0",
         "gm": "2027-01-13",
-        "stage": "later",
+        "stage": "next",
         "ongoing": true,
-        "days_to_gm": 21,
+        "days_to_gm": 16,
         "uncovered_items": [
+          "AI Edit Agent (Edit by Chat) Phase 3: guide users to native feature room",
           "Foldable Phone Support: Phase 1 (Google Play Requirement)",
           "AI-Generated Content Labels",
+          "Artwork: proccessing tasks should be shown in Recent category",
           "Swipe Collage: support animated thumbnails",
           "Image to Video: sample photo support localization",
           "AI Agent: I2V dialog refinement for video duration",
+          "Text: UI Refinement",
+          "Filter: UI/UX optimzation",
           "Content dialog sunset"
         ],
         "tables": [
           {
-            "feature": "phd/ai-edit-agent-feature-rooms",
-            "title": "AI Edit Agent Phase 3: Guide users to feature rooms",
-            "cases": 52,
-            "ran": 52,
-            "pass": 25,
-            "fail": 16,
-            "blocked": 11,
-            "not_run": 0,
-            "last_run": "2026-12-22",
-            "tested_on": "20.20.0",
-            "running": false,
-            "drafts": 0,
-            "questions_open": 0,
-            "answers_to_apply": 0,
-            "notes_open": 0,
-            "bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "design_bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "mui_bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "mui": "none",
-            "design": "none",
-            "at": "waiting",
-            "blocked_why": [
-              {
-                "n": 8,
-                "why": "Blocked on Q-9 (user, 2026-12-22): which request should bring this row's room chip is not known; the room chip never appeared in two reruns of 3 results each."
-              },
-              {
-                "n": 1,
-                "why": "The room has no 「‹」 to tap (TC-004): the Beautify room opened from the chip shows only ✕, undo, redo and ✓, as the Edit Room's own Beautify room."
-              },
-              {
-                "n": 1,
-                "why": "The room has no 「‹」 to tap (TC-004): the Beautify room opened from the chip has only ✕, undo, redo and ✓."
-              }
-            ],
-            "owners": [
-              "Willy Wu"
-            ]
-          },
-          {
-            "feature": "phd/artwork-recent-task-status",
-            "title": "Artwork: processing tasks shown in Recent",
-            "cases": 23,
-            "ran": 23,
-            "pass": 13,
-            "fail": 7,
-            "blocked": 3,
-            "not_run": 0,
-            "last_run": "2026-12-22",
-            "tested_on": "20.20.0",
-            "running": false,
-            "drafts": 0,
-            "questions_open": 1,
-            "answers_to_apply": 0,
-            "notes_open": 0,
-            "bugs": {
-              "filed": 3,
-              "open": 3
-            },
-            "design_bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "mui_bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "mui": "none",
-            "design": "none",
-            "at": "waiting",
-            "blocked_why": [
-              {
-                "n": 1,
-                "why": "Needs F-3 (several failed tasks among the first screen's entries): the account has one failed task (Image to Video, under 「Video」), no failed photo task."
-              },
-              {
-                "n": 1,
-                "why": "Depends on the failed-task control on a feature tab, which no feature tab has (TC-007 Fail: none of the 21 tabs shows 「Show Failed Tasks」 or the 「Failed」 switch"
-              },
-              {
-                "n": 1,
-                "why": "Depends on the failed-task control on a feature tab, which is missing (TC-007 Fail; TC-006)."
-              }
-            ],
-            "owners": [
-              "Willy Wu"
-            ]
-          },
-          {
             "feature": "phd/batch-editing-phase2",
             "title": "Batch Editing Phase 2",
             "cases": 100,
-            "ran": 100,
-            "pass": 86,
-            "fail": 14,
-            "blocked": 0,
-            "not_run": 0,
-            "last_run": "2026-12-18",
-            "tested_on": "20.20.0",
-            "running": false,
-            "drafts": 0,
-            "questions_open": 0,
-            "answers_to_apply": 0,
-            "notes_open": 0,
-            "bugs": {
-              "filed": 13,
-              "open": 13
-            },
-            "design_bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "mui_bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "mui": "none",
-            "design": "none",
-            "at": "waiting",
-            "blocked_why": [],
-            "owners": [
-              "Willy"
-            ]
-          },
-          {
-            "feature": "phd/batch-editing-ux-refinement",
-            "title": "Batch editing UX Refinement",
-            "cases": 54,
-            "ran": 54,
-            "pass": 47,
-            "fail": 7,
-            "blocked": 0,
-            "not_run": 0,
-            "last_run": "2026-12-22",
-            "tested_on": "20.20.0",
-            "running": false,
-            "drafts": 0,
-            "questions_open": 0,
-            "answers_to_apply": 0,
-            "notes_open": 0,
-            "bugs": {
-              "filed": 3,
-              "open": 3
-            },
-            "design_bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "mui_bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "mui": "none",
-            "design": "none",
-            "at": "waiting",
-            "blocked_why": [],
-            "owners": [
-              "Willy"
-            ]
-          },
-          {
-            "feature": "phd/filter-ui-ux-optimization",
-            "title": "Filter UI/UX Optimization",
-            "cases": 27,
             "ran": 0,
             "pass": 0,
             "fail": 0,
             "blocked": 0,
-            "not_run": 27,
+            "not_run": 100,
             "last_run": "",
             "tested_on": "",
             "running": false,
             "drafts": 0,
-            "questions_open": 12,
+            "questions_open": 6,
             "answers_to_apply": 0,
             "notes_open": 0,
             "bugs": {
@@ -244,21 +68,21 @@
             "feature": "phd/swipe-collage-custom",
             "title": "Swipe Collage Custom",
             "cases": 79,
-            "ran": 79,
-            "pass": 43,
-            "fail": 19,
-            "blocked": 17,
-            "not_run": 0,
-            "last_run": "2026-12-18",
-            "tested_on": "20.20.0",
+            "ran": 0,
+            "pass": 0,
+            "fail": 0,
+            "blocked": 0,
+            "not_run": 79,
+            "last_run": "",
+            "tested_on": "",
             "running": false,
             "drafts": 0,
-            "questions_open": 0,
+            "questions_open": 12,
             "answers_to_apply": 0,
             "notes_open": 0,
             "bugs": {
-              "filed": 17,
-              "open": 17
+              "filed": 0,
+              "open": 0
             },
             "design_bugs": {
               "filed": 0,
@@ -271,23 +95,8 @@
             "mui": "none",
             "design": "none",
             "at": "waiting",
-            "blocked_why": [
-              {
-                "n": 5,
-                "why": "No template with a cutout slot found on this build/server (Test server): browsed every card of the five tabs (Year-end Recap, Minimalist Aesthetic, Travel Memor"
-              },
-              {
-                "n": 3,
-                "why": "Needs the transparency dialog open (TC-090), which never appears on this build: 「Removal」 on the cut-out layer of the 「Custom my canvas」 canvas opens the Remova"
-              },
-              {
-                "n": 1,
-                "why": "No 2-page template exists on this build/server: all five tabs surveyed (Year-end Recap 1/6/9/3/7 pages; Minimalist Aesthetic 1 and 3; Travel Memories 1/5/6/7; C"
-              }
-            ],
-            "owners": [
-              "Willy Wu"
-            ]
+            "blocked_why": [],
+            "owners": []
           }
         ]
       },
@@ -296,10 +105,11 @@
         "gm": "2027-03-17",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 84,
+        "days_to_gm": 79,
         "uncovered_items": [
           "Makeup: Engine upgrade & content refinement",
           "AI Removal: Add Passerby segmentation",
+          "AI Creative Studio: support inspiration",
           "Foldable Phone Support: Phase 2 (Google Play Requirement)",
           "Image to video: new CMS type for template (action ID remote config)",
           "Settings: add option for users to clear download contents",
@@ -614,350 +424,153 @@
           "failures": []
         }
       ],
-      "suite": null,
-      "candidates": [
-        {
-          "feature": "phd/ai-edit-agent-feature-rooms",
-          "title": "AI Edit Agent Phase 3: Guide users to feature rooms",
-          "version": "20.20.0",
-          "owners": [
-            "Willy Wu"
-          ],
-          "cases": 52,
-          "fail": 16,
-          "blocked": 11
+      "suite": {
+        "name": "GenAI SFT suite + Editor SFT suite",
+        "build": 440,
+        "build_on": "2026-12-18",
+        "version": "20.19.7",
+        "tests": 3510,
+        "pass": 3237,
+        "fail": 156,
+        "skip": 31,
+        "launch": {
+          "name": "",
+          "tests": 3510,
+          "pass": 3237,
+          "fail": 156,
+          "blocked": 86,
+          "skip": 31
         },
-        {
-          "feature": "phd/ai-enhance",
-          "title": "AI Enhance",
-          "version": "20.19.5",
-          "owners": [],
-          "cases": 13,
-          "fail": 1,
-          "blocked": 0
-        },
-        {
-          "feature": "phd/artwork-recent-task-status",
-          "title": "Artwork: processing tasks shown in Recent",
-          "version": "20.20.0",
-          "owners": [
-            "Willy Wu"
-          ],
-          "cases": 23,
-          "fail": 7,
-          "blocked": 3
-        },
-        {
-          "feature": "phd/batch-editing-phase2",
-          "title": "Batch Editing Phase 2",
-          "version": "20.20.0",
-          "owners": [
-            "Willy"
-          ],
-          "cases": 100,
-          "fail": 14,
-          "blocked": 0
-        },
-        {
-          "feature": "phd/batch-editing-ux-refinement",
-          "title": "Batch editing UX Refinement",
-          "version": "20.20.0",
-          "owners": [
-            "Willy"
-          ],
-          "cases": 54,
-          "fail": 7,
-          "blocked": 0
-        },
-        {
-          "feature": "phd/event-tracking",
-          "title": "Event tracking (Mixpanel / UMA)",
-          "version": "20.19.0",
-          "owners": [
-            "Willy"
-          ],
-          "cases": 92,
-          "fail": 30,
-          "blocked": 39
-        },
-        {
-          "feature": "phd/swipe-collage-custom",
-          "title": "Swipe Collage Custom",
-          "version": "20.20.0",
-          "owners": [
-            "Willy Wu"
-          ],
-          "cases": 79,
-          "fail": 19,
-          "blocked": 17
-        }
-      ]
+        "worst": [
+          {
+            "folder": "G03_01",
+            "fail": 17,
+            "tests": 211
+          },
+          {
+            "folder": "G02_02_11",
+            "fail": 13,
+            "tests": 35
+          },
+          {
+            "folder": "G01_01_06",
+            "fail": 12,
+            "tests": 14
+          },
+          {
+            "folder": "06_01_02",
+            "fail": 12,
+            "tests": 57
+          },
+          {
+            "folder": "05_01_01",
+            "fail": 11,
+            "tests": 87
+          }
+        ]
+      },
+      "candidates": []
     }
   },
   "comments_read": [],
   "agentic": {
     "headline": {
-      "en": "20.19.7 reaches its GM today (12-23). Its one roadmap item, the Uma setting change for retiring Mixpanel, works on the 12-23 builds, but 28 event tracking checks still fail there, and whether they hold up the GM is for PM to decide. Both Android push campaigns, Christmas Image to Video and the Swipe Collage Year-end Recap, passed in all 26 languages, and their QA Reports are filed.",
-      "zh": "20.19.7 今天（12-23）GM。它唯一的路線圖項目「為停用 Mixpanel 調整 Uma 設定」在 12-23 的 build 上正常，但事件追蹤仍有 28 項檢查失敗，是否擋 GM 要由 PM 決定。Android 的兩個推播活動（聖誕節 Image to Video、Swipe Collage 年度回顧）26 種語言全部通過，QA Report 都已提交。"
+      "en": "Five things block the 20.20.0 GM on 01-13. The biggest is with Willy: the 179 written cases of Batch Editing Phase 2 and Swipe Collage Custom have never run, although a 20.20.0 build was sent to QA for testing on 12-16. Ten roadmap items still have no table, and PM has 18 open questions to answer on the two tables.",
+      "zh": "20.20.0 的 GM 在 01-13，目前有五件事會擋住 GM。最大的一件在 Willy 手上：Batch Editing Phase 2 與 Swipe Collage Custom 已寫好的 179 個案例從未執行，而 20.20.0 的 build 早在 12-16 就已送測。另外還有十個路線圖項目沒有測試表，兩張表共有 18 個問題等 PM 回覆。"
     },
     "versions": [
       {
-        "version": "20.19.7",
-        "status": {
-          "en": "GM is today, 12-23. The event tracking table ran on two 20.19.7 builds of 12-23: the Uma change itself passes on both test phones, while 28 checks still fail on the later build (18 look like app defects, 10 are questions about the expected value), none fixed since the morning build. Two push campaigns were tested on a 20.19.7 phone in all 26 languages: Christmas Image to Video (goes out 12-25) and Swipe Collage Year-end Recap (goes out 12-27). Every notification arrives with the right title and message and a tap opens the right feature; the 「Try Now」 button could not be checked because the test push sends no buttons. Both QA Reports are filed.",
-          "zh": "GM 就是今天 12-23。事件追蹤表在 12-23 的兩個 20.19.7 build 上執行：Uma 調整本身在兩支測試手機上都通過，但較新的 build 上仍有 28 項檢查失敗（18 項看起來是 app 缺陷，10 項是預期值有疑問），和早上的 build 相比沒有任何一項修好。兩個推播活動已在 20.19.7 的手機上測完全部 26 種語言：聖誕節 Image to Video（12-25 送出）與 Swipe Collage 年度回顧（12-27 送出）。每則通知都會送達、標題與內文正確，點擊後開啟正確的功能；「Try Now」按鈕無法確認，因為測試推播沒有帶按鈕。兩份 QA Report 都已提交。"
-        },
-        "next": [
-          {
-            "do": {
-              "en": "Decide whether the 28 event tracking checks that still fail on the 12-23 build of 20.19.7 hold up today's GM or can wait for 20.20.0.",
-              "zh": "決定在 20.19.7 的 12-23 build 上仍失敗的 28 項事件追蹤檢查，是否要擋今天的 GM，或可以留到 20.20.0。"
-            },
-            "why": {
-              "en": "Mixpanel stops on 12-31 and Uma must then carry every event, so an event Uma misses in 20.19.7 is lost from the data after release.",
-              "zh": "Mixpanel 在 12-31 停用，之後所有事件都要靠 Uma；20.19.7 的 Uma 漏掉的事件，上架後就不會出現在數據裡。"
-            },
-            "who": "PM",
-            "owner": "PM",
-            "gm": true,
-            "when": "now"
-          },
-          {
-            "do": {
-              "en": "Make sure each event tracking failure seen on the 20.19.7 builds has an eBug, and file the ones that do not.",
-              "zh": "確認在 20.19.7 build 上看到的每個事件追蹤失敗都有對應的 eBug，沒有的就送出。"
-            },
-            "why": {
-              "en": "PM can only decide on the GM with every failure in front of them; an unfiled one is not seen by RD at all.",
-              "zh": "PM 要看到所有失敗才能決定 GM；沒送出的失敗 RD 完全看不到。"
-            },
-            "who": "QA",
-            "owner": "Willy Wu",
-            "gm": true,
-            "when": "now"
-          },
-          {
-            "do": {
-              "en": "Ask the requesters of the two push campaigns whether the notification should show a 「Try Now」 button, which the test pushes do not send.",
-              "zh": "詢問兩個推播活動的需求方，通知是否應該顯示「Try Now」按鈕；測試推播沒有帶這個按鈕。"
-            },
-            "why": {
-              "en": "Everything else passed in all 26 languages. If the real push must show the button, it has to be checked before the first campaign goes out on 12-25.",
-              "zh": "其他項目在 26 種語言都已通過。如果正式推播要有這個按鈕，就得在第一個活動 12-25 送出前確認。"
-            },
-            "who": "QA",
-            "owner": "Willy Wu",
-            "gm": false,
-            "when": "now"
-          }
-        ]
-      },
-      {
         "version": "20.20.0",
         "status": {
-          "en": "GM is on 01-13. AI Edit Agent Phase 3 ran all 52 cases on 12-22: 25 passed and 16 failed, mostly because a room opened from the Agent does not lead back to the chat and a room chip opens the wrong screen; its eBug drafts still wait for review. 11 cases are blocked, 8 of them because nobody knows which request makes the Agent suggest a room. Artwork: processing tasks shown in Recent has three bugs with RD, Swipe Collage Custom 17 open eBugs (two S2) and 17 blocked cases, Batch Editing Phase 2 13 open eBugs, and Batch editing UX Refinement 3. Filter UI/UX Optimization now belongs to this version: 27 cases, never run, 12 questions for PM and no named tester.",
-          "zh": "GM 在 01-13。AI Edit Agent Phase 3 在 12-22 跑完全部 52 個案例：25 個通過、16 個失敗，主要是從 Agent 開啟的功能頁回不到對話，以及功能頁按鈕開到錯的畫面；eBug 草稿仍在等審查。11 個案例受阻，其中 8 個是因為不知道要怎麼問 Agent 才會建議功能頁。Artwork: processing tasks shown in Recent 有三個 bug 在 RD 手上，Swipe Collage Custom 有 17 個未解 eBug（兩個 S2）與 17 個受阻案例，Batch Editing Phase 2 有 13 個未解 eBug，Batch editing UX Refinement 有 3 個。Filter UI/UX Optimization 現在歸到這個版本：27 個案例尚未執行，12 個問題待 PM 回覆，也還沒有指定測試人員。"
+          "en": "GM is on 01-13. Two tables are written and approved and neither has been run: Batch Editing Phase 2 (100 cases, 6 open PM questions) and Swipe Collage Custom (79 cases, 12 open PM questions). A 20.20.0 build was sent for testing on 12-16; no run has yet checked whether it contains the two features. The open questions are points the spec leaves unsaid, such as what the Android Back button does and whether Reset in the Filter room clears one photo or all; the cases are written on assumptions until PM answers. Ten roadmap items have no table: AI Edit Agent (Edit by Chat) Phase 3, Foldable Phone Support Phase 1, AI-Generated Content Labels, Artwork processing tasks in the Recent category, Swipe Collage animated thumbnails, Image to Video sample photo localization, the AI Agent Image to Video dialog for video duration, Text UI Refinement, Filter UI/UX optimization and the Content dialog sunse",
+          "zh": "GM 在 01-13。兩張測試表已寫好並核准，但都還沒執行：Batch Editing Phase 2（100 個案例，6 個問題待 PM 回覆）與 Swipe Collage Custom（79 個案例，12 個問題待 PM 回覆）。20.20.0 的 build 已在 12-16 送測，但還沒有任何一次執行確認過它是否包含這兩個功能。待解問題都是 spec 沒寫清楚的地方，例如 Android 返回鍵的行為、Filter 頁的 Reset 是清除一張還是全部照片；PM 回覆前，案例只能依假設撰寫。有十個路線圖項目沒有測試表：AI Edit Agent (Edit by Chat) Phase 3、Foldable Phone Support Phase 1、AI-Generated Content Labels、Artwork 處理中的任務顯示在 Recent 分類、Swipe Collage 動態縮圖、Image to Video 範例照片在地化、AI Agent 的 Image to Video 影片長度對話框、Text UI Refinement、Filter UI/UX 優化，以及 Content dialog 停用。"
         },
         "next": [
           {
             "do": {
-              "en": "Review the eBug drafts of AI Edit Agent Phase 3 on their review page and decide which to file.",
-              "zh": "在審查頁上審查 AI Edit Agent Phase 3 的 eBug 草稿，決定哪些要送出。"
+              "en": "Run the 100 cases of Batch Editing Phase 2 for the first time, on the newest 20.20.0 build.",
+              "zh": "在最新的 20.20.0 build 上，第一次執行 Batch Editing Phase 2 的 100 個案例。"
             },
             "why": {
-              "en": "Three are S2, such as ✕ in a room opened from the Agent going to the Edit Room instead of the chat; RD cannot start fixing before they are filed.",
-              "zh": "其中三筆是 S2，例如從 Agent 開啟的功能頁按 ✕ 會跳到 Edit Room 而不是回到對話；沒送出之前 RD 無法開始修。"
+              "en": "A 20.20.0 build was sent to QA for testing on 12-16 and none of these cases has ever run. RD needs time to fix what the run finds before the GM on 01-13; if the build does not hold the feature yet, the run waits for the next one.",
+              "zh": "20.20.0 的 build 在 12-16 就已送測，這些案例卻從未執行過。RD 需要時間在 01-13 GM 前修正執行找到的問題；如果這個 build 還沒有這個功能，就等下一個 build 再跑。"
             },
-            "who": "QA",
-            "owner": "Willy Wu",
+            "who": "Agent",
+            "owner": "Willy",
             "gm": true,
             "when": "now",
-            "feature": "phd/ai-edit-agent-feature-rooms",
-            "link": "results"
+            "feature": "phd/batch-editing-phase2",
+            "link": "progress"
           },
           {
             "do": {
-              "en": "Fix the three filed bugs of Artwork: processing tasks shown in Recent, starting with the failed-task switch missing on every feature tab.",
-              "zh": "修正 Artwork: processing tasks shown in Recent 已送出的三個 bug，先處理所有功能分頁都缺少失敗任務開關的問題。"
+              "en": "Run the 79 cases of Swipe Collage Custom for the first time, on the newest 20.20.0 build.",
+              "zh": "在最新的 20.20.0 build 上，第一次執行 Swipe Collage Custom 的 79 個案例。"
             },
             "why": {
-              "en": "Two blocked cases need that switch, so the feature cannot be signed off for the GM until it is fixed (PHA262026P0317).",
-              "zh": "兩個受阻案例需要這個開關；沒修好之前，這個功能無法為 GM 簽核（PHA262026P0317）。"
+              "en": "None of these cases has ever run, so nothing is known yet about how the feature behaves on Android. A first run now leaves RD time to fix what it finds before the GM on 01-13.",
+              "zh": "這些案例從未執行過，這個功能在 Android 上的實際表現目前完全未知。現在先跑第一次，RD 才有時間在 01-13 GM 前修正找到的問題。"
             },
-            "who": "RD",
-            "owner": "RD",
-            "gm": true,
-            "when": "now",
-            "feature": "phd/artwork-recent-task-status",
-            "link": "results"
-          },
-          {
-            "do": {
-              "en": "Fix the two S2 bugs of Swipe Collage Custom: the missing warning dialog for transparent images, and Cutout opening a full-screen editor instead of its panel.",
-              "zh": "修正 Swipe Collage Custom 的兩個 S2 bug：透明圖片缺少警告對話框，以及 Cutout 開成全螢幕編輯器、而不是面板。"
-            },
-            "why": {
-              "en": "They are the most serious bugs of this version, and cases cannot run until the warning dialog exists (PHA262026P0297, PHA262026P0289).",
-              "zh": "這是本版本最嚴重的兩個 bug，警告對話框出現之前有案例無法執行（PHA262026P0297、PHA262026P0289）。"
-            },
-            "who": "RD",
-            "owner": "RD",
+            "who": "Agent",
+            "owner": "Willy",
             "gm": true,
             "when": "now",
             "feature": "phd/swipe-collage-custom",
-            "link": "results"
+            "link": "progress"
           },
           {
             "do": {
-              "en": "Name a Swipe Collage template with a cutout slot on the Test server, or have one added there.",
-              "zh": "指出 Test server 上哪個 Swipe Collage 範本含有 cutout 欄位，或請人在那裡加一個。"
+              "en": "Hand the agent the specs of the ten 20.20.0 roadmap items with no table, starting with Foldable Phone Support Phase 1 and AI-Generated Content Labels.",
+              "zh": "把 20.20.0 十個沒有測試表的路線圖項目 spec 交給 agent 建表，先從 Foldable Phone Support Phase 1 與 AI-Generated Content Labels 開始。"
             },
             "why": {
-              "en": "Five cases of the cutout slot cannot run without one; every template on all five tabs was checked (PHA262026P0300).",
-              "zh": "沒有這種範本，cutout 欄位的 5 個案例就無法執行；五個分頁的範本都已檢查過（PHA262026P0300）。"
+              "en": "These items ship in 20.20.0 with no test cases at all. Foldable Phone Support is a Google Play requirement and needs a foldable phone, so it takes the longest to prepare.",
+              "zh": "這些項目會隨 20.20.0 上架，卻完全沒有測試案例。Foldable Phone Support 是 Google Play 的要求，還需要折疊手機，準備時間最長。"
+            },
+            "who": "QA",
+            "owner": "Willy",
+            "gm": true,
+            "when": "now"
+          },
+          {
+            "do": {
+              "en": "Answer the 12 open questions of Swipe Collage Custom.",
+              "zh": "回覆 Swipe Collage Custom 的 12 個待解問題。"
+            },
+            "why": {
+              "en": "Until PM answers, those cases are judged against assumptions, for example whether a page added to a custom canvas copies the first page. An answer after the first run means running them again before the GM on 01-13.",
+              "zh": "PM 回覆前，這些案例只能依假設判定，例如自訂畫布新增的頁面是否沿用第一頁的設定。若在第一次執行後才回覆，就得在 01-13 GM 前再跑一次。"
             },
             "who": "PM",
             "owner": "PM",
             "gm": true,
             "when": "now",
             "feature": "phd/swipe-collage-custom",
-            "link": "results"
+            "link": "cases"
           },
           {
             "do": {
-              "en": "Decide the intended behaviour in the Batch Editing Phase 2 eBugs assigned to PM, such as what Reset in the Filter room clears.",
-              "zh": "決定 Batch Editing Phase 2 指派給 PM 的 eBug 應有的行為，例如 Filter 頁的 Reset 要清除哪些照片。"
+              "en": "Answer the 6 open questions of Batch Editing Phase 2.",
+              "zh": "回覆 Batch Editing Phase 2 的 6 個待解問題。"
             },
             "why": {
-              "en": "Each answer either asks RD for a change or closes the bug; RD needs them soon enough to change the app before the GM.",
-              "zh": "每個答案不是請 RD 修改，就是結案；RD 需要及早拿到答案，才能在 GM 前改好 app。"
+              "en": "The answers decide what is correct for those cases, for example whether Reset in the Filter room clears one photo or all of them, and what the Android Back button does in each room.",
+              "zh": "這些答案決定案例的正確結果，例如 Filter 頁的 Reset 是清除一張還是全部照片，以及 Android 返回鍵在各個編輯頁的行為。"
             },
             "who": "PM",
             "owner": "PM",
             "gm": true,
             "when": "now",
             "feature": "phd/batch-editing-phase2",
-            "link": "results"
-          },
-          {
-            "do": {
-              "en": "Answer the 12 open questions of Filter UI/UX Optimization.",
-              "zh": "回覆 Filter UI/UX Optimization 的 12 個待解問題。"
-            },
-            "why": {
-              "en": "The answers decide the expected results; its 27 cases have never run and must run before the GM on 01-13.",
-              "zh": "這些答案決定預期結果；它的 27 個案例還沒跑過，必須在 01-13 GM 前跑完。"
-            },
-            "who": "PM",
-            "owner": "PM",
-            "gm": true,
-            "when": "now",
-            "feature": "phd/filter-ui-ux-optimization",
             "link": "cases"
-          },
-          {
-            "do": {
-              "en": "Answer the open question of Artwork: processing tasks shown in Recent.",
-              "zh": "回覆 Artwork: processing tasks shown in Recent 的待解問題。"
-            },
-            "why": {
-              "en": "The answer decides what counts as correct; a late answer means running cases again before the GM.",
-              "zh": "答案決定什麼才算正確；答案太晚，就得在 GM 前重跑案例。"
-            },
-            "who": "PM",
-            "owner": "PM",
-            "gm": true,
-            "when": "now",
-            "feature": "phd/artwork-recent-task-status",
-            "link": "cases"
-          },
-          {
-            "do": {
-              "en": "Hand the agent the specs of the six 20.20.0 roadmap items with no table, starting with Foldable Phone Support Phase 1 and AI-Generated Content Labels.",
-              "zh": "把 20.20.0 六個沒有測試表的路線圖項目 spec 交給 agent 建表，先從 Foldable Phone Support Phase 1 與 AI-Generated Content Labels 開始。"
-            },
-            "why": {
-              "en": "These items ship in 20.20.0 with no test cases at all. Foldable Phone Support is a Google Play requirement and needs a foldable phone.",
-              "zh": "這些項目會隨 20.20.0 上架，卻完全沒有測試案例。Foldable Phone Support 是 Google Play 的要求，還需要折疊手機。"
-            },
-            "who": "QA",
-            "owner": "QA",
-            "gm": true,
-            "when": "now"
-          },
-          {
-            "do": {
-              "en": "Tell QA which request should make the AI Edit Agent suggest a feature room, and which rooms it must be able to suggest.",
-              "zh": "告訴 QA 要怎麼問 AI Edit Agent 才會建議功能頁，以及哪些功能頁一定要能被建議。"
-            },
-            "why": {
-              "en": "8 cases are blocked because the room suggestion never appeared in two reruns; they cannot be judged without this.",
-              "zh": "有 8 個案例受阻，因為重跑兩次都沒出現功能頁建議；沒有這個答案就無法判定。"
-            },
-            "who": "PM",
-            "owner": "PM",
-            "gm": true,
-            "when": "plan",
-            "by": "2026-12-30",
-            "feature": "phd/ai-edit-agent-feature-rooms",
-            "link": "results"
-          },
-          {
-            "do": {
-              "en": "Run the 27 cases of Filter UI/UX Optimization for the first time, once PM's answers are in.",
-              "zh": "PM 回覆後，第一次執行 Filter UI/UX Optimization 的 27 個案例。"
-            },
-            "why": {
-              "en": "It waits on the answers; until it runs, the feature cannot be signed off for the GM. The table has no named tester yet.",
-              "zh": "要等 PM 回覆；沒跑完，這個功能就無法為 GM 簽核。這張表目前還沒有指定的測試人員。"
-            },
-            "who": "Agent",
-            "owner": "QA",
-            "gm": true,
-            "when": "plan",
-            "by": "2027-01-06",
-            "feature": "phd/filter-ui-ux-optimization",
-            "link": "progress"
-          },
-          {
-            "do": {
-              "en": "Re-run the 11 blocked cases of AI Edit Agent Phase 3 and check the fixed bugs, on the first build with fixes.",
-              "zh": "在第一個含修正的 build 上，重跑 AI Edit Agent Phase 3 受阻的 11 個案例，並確認已修好的 bug。"
-            },
-            "why": {
-              "en": "It waits on PM's answer about room suggestions and on RD's fixes; until these cases run, the feature cannot be signed off.",
-              "zh": "要等 PM 對功能頁建議的答覆與 RD 的修正；這些案例沒跑完，這個功能就無法簽核。"
-            },
-            "who": "Agent",
-            "owner": "Willy Wu",
-            "gm": true,
-            "when": "plan",
-            "by": "2027-01-06",
-            "feature": "phd/ai-edit-agent-feature-rooms",
-            "link": "progress"
-          },
-          {
-            "do": {
-              "en": "Re-run the failed and blocked cases of Swipe Collage Custom and of Artwork: processing tasks shown in Recent on the first build that fixes their bugs.",
-              "zh": "在第一個修好相關 bug 的 build 上，重跑 Swipe Collage Custom 與 Artwork: processing tasks shown in Recent 失敗與受阻的案例。"
-            },
-            "why": {
-              "en": "It waits on RD's fixes and PM's template; until these cases run, neither feature can be signed off for the GM on 01-13.",
-              "zh": "要等 RD 的修正與 PM 提供的範本；這些案例沒跑完，兩個功能都無法為 01-13 的 GM 簽核。"
-            },
-            "who": "Agent",
-            "owner": "Willy Wu",
-            "gm": true,
-            "when": "plan",
-            "by": "2027-01-06"
           }
         ]
       },
       {
         "version": "20.21.0",
         "status": {
-          "en": "GM is on 03-17. AI Creative Studio Inspiration (26 cases, 5 open PM questions) is the only table and has not been run. Seven items have no table: the Makeup engine upgrade, AI Removal passerby segmentation, Foldable Phone Support Phase 2, the new template type for Image to Video, the Settings option to clear downloaded contents, automatic saving of Artwork video results and the AI Removal retry flow.",
-          "zh": "GM 在 03-17。這個版本只有 AI Creative Studio Inspiration 一張表（26 個案例，5 個問題待 PM 回覆），還沒執行過。另有七個項目沒有測試表：Makeup 引擎升級、AI Removal 路人分割、Foldable Phone Support Phase 2、Image to Video 的新範本類型、Settings 清除已下載內容的選項、Artwork 影片結果自動儲存，以及 AI Removal 的重試流程。"
+          "en": "GM is on 03-17. AI Creative Studio Inspiration (26 cases, 5 open PM questions) is the only table and has not been run. The roadmap corrected the spelling of its item (「AI Creative Studio: support inspiration」), so the table's link to the roadmap no longer matches and the Dashboard counts that item as having no table until the link is fixed. Seven other items really have no table: the Makeup engine upgrade, AI Removal passerby segmentation, Foldable Phone Support Phase 2, the new template type for Image to Video, the Settings option to clear downloaded contents, automatic saving of Artwork video results and the AI Removal retry flow.",
+          "zh": "GM 在 03-17。這個版本只有 AI Creative Studio Inspiration 一張測試表（26 個案例，5 個問題待 PM 回覆），還沒執行過。路線圖修正了它對應項目的拼字（「AI Creative Studio: support inspiration」），這張表與路線圖的連結因此對不上，在連結修好之前，Dashboard 會把該項目算成沒有表。另外有七個項目確實沒有測試表：Makeup 引擎升級、AI Removal 路人分割、Foldable Phone Support Phase 2、Image to Video 的新範本類型、Settings 清除已下載內容的選項、Artwork 影片結果自動儲存，以及 AI Removal 的重試流程。"
         },
         "next": [
           {
@@ -970,7 +583,7 @@
               "zh": "這些項目會隨 20.21.0 上架，卻沒有測試案例；測試表需要時間撰寫與審查，最好在第一個 20.21.0 build 出來前完成。"
             },
             "who": "QA",
-            "owner": "QA",
+            "owner": "Willy",
             "gm": true,
             "when": "plan",
             "by": "2027-02-10"
@@ -998,16 +611,32 @@
               "zh": "在包含這個功能的 20.21.0 build 上，第一次執行 AI Creative Studio Inspiration 的 26 個案例。"
             },
             "why": {
-              "en": "It waits for that build; the run and RD's fixes must fit before the GM on 03-17. The table has no named tester yet.",
-              "zh": "要等那個 build；執行與 RD 的修正都要在 03-17 GM 前完成。這張表目前還沒有指定的測試人員。"
+              "en": "It waits for that build; the run and RD's fixes must fit before the GM on 03-17.",
+              "zh": "要等那個 build；執行與 RD 的修正都要在 03-17 GM 前完成。"
             },
             "who": "Agent",
-            "owner": "QA",
+            "owner": "Willy",
             "gm": true,
             "when": "plan",
             "by": "2027-03-03",
             "feature": "phd/ai-creative-studio-inspiration",
             "link": "progress"
+          },
+          {
+            "do": {
+              "en": "Fix the roadmap link of AI Creative Studio Inspiration so it names the item as the roadmap now spells it.",
+              "zh": "修正 AI Creative Studio Inspiration 與路線圖的連結，改用路線圖現在的項目名稱。"
+            },
+            "why": {
+              "en": "Until then 20.21.0 shows one more item without a table than it really has. It does not hold up the GM.",
+              "zh": "修好之前，20.21.0 顯示的「沒有測試表的項目」會多算一項。這不影響 GM。"
+            },
+            "who": "Agent",
+            "owner": "Willy",
+            "gm": false,
+            "when": "now",
+            "feature": "phd/ai-creative-studio-inspiration",
+            "link": "cases"
           }
         ]
       }
@@ -1015,8 +644,8 @@
   },
   "at": {
     "headline": {
-      "en": "Ten tables converted on 12-17 (P1 cases only) still wait to be confirmed, and none has run on the AT phone yet; the Xmas & NY Sale tests only work on the sale's own dates, so they come first. Seven fully run tables are ready for their conversion, now including Event tracking (Mixpanel / UMA), besides AI Edit Agent Phase 3 and AI Enhance. No build of the product's own AT suite is read on this computer.",
-      "zh": "12-17 轉換的十張表（只含 P1 案例）仍在等人確認，也都還沒在 AT 手機上跑過；Xmas & NY Sale 的測試只能在特賣期間的指定日期執行，所以要最先處理。另有七張已完整執行的表可以轉換，除了 AI Edit Agent Phase 3 與 AI Enhance，現在也包括 Event tracking (Mixpanel / UMA)。這台電腦上沒有讀到產品本身 AT 套件的 build 結果。"
+      "en": "The product's own AT suite last ran build #440 on 12-18 (20.19.7): of the launch's 3510 tests, 3237 passed, 156 failed, 86 were broken and 31 skipped. The failures sit in a few features, most of all AI Background, where 12 of 14 tests failed, and 33 of the 35 subscription item tests were broken; Willy looks after these results. Ten tables converted on 12-17 (P1 cases only) still wait to be confirmed. The Xmas & NY Sale tests only work on the sale's own dates: the parts up to 12-27 can no longer run, and the New Year part runs only from 12-28 to 01-02, so that table comes first.",
+      "zh": "產品本身的 AT 套件最近一次是 12-18 跑的 build #440（20.19.7）：整次執行的 3510 個測試中，3237 個通過、156 個失敗、86 個中斷、31 個略過。失敗集中在少數幾個功能，最明顯的是 AI Background，14 個測試有 12 個失敗，另外訂閱項目的 35 個測試有 33 個中斷；這些結果由 Willy 負責。12-17 轉換的十張表（只含 P1 案例）仍在等人確認。Xmas & NY Sale 的測試只能在特賣的指定日期執行：12-27 以前的部分已經無法執行，新年特賣的部分只能在 12-28 到 01-02 之間跑，所以這張表要最先處理。"
     },
     "next": [
       {
@@ -1025,8 +654,8 @@
           "zh": "優先確認 Xmas & NY Sale 轉換後的檢查清單。"
         },
         "why": {
-          "en": "Its tests check the phone's date and skip on any other day. The Dec 11 to 24 part can still run until 12-24; after that the chance is gone for this sale.",
-          "zh": "這些測試會檢查手機日期，不在指定日期就會略過。12-11 到 12-24 的部分在 12-24 前都還能執行，過了就錯過這次特賣。"
+          "en": "Its tests check the phone's date and skip on any other day. The four parts for the days up to 12-27 have already passed unrun; the New Year sale part can run from 12-28 to 01-02 only.",
+          "zh": "這些測試會檢查手機日期，不在指定日期就會略過。12-27 以前的四個部分已經來不及執行；新年特賣的部分只能在 12-28 到 01-02 之間執行。"
         },
         "who": "QA",
         "owner": "Willy",
@@ -1036,28 +665,54 @@
       },
       {
         "do": {
-          "en": "Run the Dec 11 to 24 part of the Xmas & NY Sale tests on the AT phone.",
-          "zh": "在 AT 手機上執行 Xmas & NY Sale 測試中 12-11 到 12-24 的部分。"
+          "en": "Run the New Year sale part (12-28 to 01-02) of the Xmas & NY Sale tests on the AT phone.",
+          "zh": "在 AT 手機上執行 Xmas & NY Sale 測試中新年特賣（12-28 到 01-02）的部分。"
         },
         "why": {
-          "en": "It waits for the checklist to be confirmed and the code to be put in the AT repo.",
-          "zh": "要等檢查清單確認、程式碼放進 AT repo。"
+          "en": "It waits for the checklist to be confirmed and the code to be put in the AT repo. After 01-02 these ten tests skip, and the chance is gone for this sale.",
+          "zh": "要等檢查清單確認、程式碼放進 AT repo。過了 01-02 這十個測試就會略過，等於錯過這次特賣。"
         },
         "who": "QA",
         "owner": "Willy",
         "when": "plan",
-        "by": "2026-12-24",
+        "by": "2027-01-02",
         "feature": "phd/xmas-ny-sale",
         "link": "at"
       },
       {
         "do": {
-          "en": "Run the remaining Xmas & NY Sale parts on their own dates, from midnight of 12-24 until the sale ends on 01-05.",
-          "zh": "從 12-24 午夜到 01-05 特賣結束，依各自的日期執行 Xmas & NY Sale 其餘的部分。"
+          "en": "Find why 12 of the 14 AI Background tests failed on build #440, then sort the other failed tests by cause.",
+          "zh": "找出 AI Background 的 14 個測試在 build #440 有 12 個失敗的原因，再把其餘失敗的測試依原因分類。"
         },
         "why": {
-          "en": "Two parts must start just before midnight, on 12-24 and on 01-02. The last part checks the app after the sale and can run from 01-06.",
-          "zh": "有兩個部分必須在 12-24 與 01-02 的午夜前開始。最後一部分檢查特賣結束後的 app，01-06 起可以執行。"
+          "en": "When nearly every test of one feature fails, one shared cause is likely. The other clusters are AI Creative Studio (13 of 35 failed), My AI Artwork (17 of 211), the cutout and pen tool tests (12 of 57) and the Removal and adjustment tests (11 of 87). The build is 20.19.7, whose GM date of 12-23 has passed, so a real product bug among the 156 failures would already be in that version.",
+          "zh": "一個功能的測試幾乎全部失敗，多半是同一個原因。其他集中的地方有 AI Creative Studio（35 個中 13 個失敗）、My AI Artwork（211 個中 17 個）、去背與筆刷工具的測試（57 個中 12 個），以及 Removal 與調整工具的測試（87 個中 11 個）。這個 build 是 20.19.7，它的 GM 日期 12-23 已過，所以 156 個失敗裡若有真正的產品 bug，就已經在那個版本裡了。"
+        },
+        "who": "QA",
+        "owner": "Willy",
+        "when": "now"
+      },
+      {
+        "do": {
+          "en": "Find why 33 of the 35 subscription item tests were broken on build #440, then check the other 53 broken and the 31 skipped tests and run them again.",
+          "zh": "找出訂閱項目的 35 個測試在 build #440 有 33 個中斷的原因，再確認其餘 53 個中斷與 31 個略過的測試，並重新執行。"
+        },
+        "why": {
+          "en": "A broken or skipped test checked nothing, so those parts of the app have no result on this build. Nearly every subscription item test broke, which points to one shared cause. Others sit beside the failures: 20 broken in My AI Artwork and 7 in AI Creative Studio. Of the 31 skipped, 15 are collage tests.",
+          "zh": "中斷或略過的測試等於沒有檢查，App 的這些部分在這個 build 上沒有結果。訂閱項目的測試幾乎全部中斷，多半是同一個原因。其他中斷的測試則和失敗的在同一處：My AI Artwork 有 20 個、AI Creative Studio 有 7 個。31 個略過的測試中，有 15 個是拼貼的測試。"
+        },
+        "who": "QA",
+        "owner": "Willy",
+        "when": "now"
+      },
+      {
+        "do": {
+          "en": "Run the last Xmas & NY Sale parts on their own dates, from just before midnight of 01-02 until the sale ends on 01-05.",
+          "zh": "從 01-02 午夜前到 01-05 特賣結束，依各自的日期執行 Xmas & NY Sale 最後幾個部分。"
+        },
+        "why": {
+          "en": "The countdown part must start just before midnight of 01-02, and the paid-user part runs from 01-03 to 01-05. The last part checks the app after the sale and can run from 01-06.",
+          "zh": "倒數計時的部分必須在 01-02 午夜前開始，付費用戶的部分在 01-03 到 01-05 執行。最後一部分檢查特賣結束後的 app，01-06 起可以執行。"
         },
         "who": "QA",
         "owner": "Willy",
@@ -1072,11 +727,11 @@
           "zh": "確認轉換後的 AI Replace: Reference image UX 與 My AI Artwork: All categories。"
         },
         "why": {
-          "en": "They are short and no case failed in their last run, so they are the easiest to prove the AT code on. Neither table has a named tester yet.",
-          "zh": "這兩張表很短，上次執行也沒有失敗的案例，最適合先驗證 AT 程式碼。兩張表目前都沒有指定的測試人員。"
+          "en": "They are short and no case failed in their last run, so they are the easiest to prove the AT code on.",
+          "zh": "這兩張表很短，上次執行也沒有失敗的案例，最適合先驗證 AT 程式碼。"
         },
         "who": "QA",
-        "owner": "QA",
+        "owner": "Willy",
         "when": "now"
       },
       {
@@ -1130,7 +785,7 @@
           "zh": "要等這五張確認完成。若直接用新檔覆蓋舊檔，原有的測試就會消失。"
         },
         "who": "QA",
-        "owner": "Willy / QA",
+        "owner": "Willy",
         "when": "plan",
         "by": "2027-01-13"
       },
@@ -1144,54 +799,9 @@
           "zh": "要等確認與合併完成。程式碼目前只在電腦上檢查過，必須先實際執行一次，結果才可信。"
         },
         "who": "QA",
-        "owner": "Willy / QA",
-        "when": "plan",
-        "by": "2027-01-13"
-      },
-      {
-        "do": {
-          "en": "Convert the five fully run 20.20.0 tables to AT once their bugs are settled: AI Edit Agent Phase 3, Batch Editing Phase 2, Swipe Collage Custom, Batch editing UX Refinement and Artwork: processing tasks shown in Recent.",
-          "zh": "等 bug 處理告一段落後，把五張已完整執行的 20.20.0 表轉換成 AT：AI Edit Agent Phase 3、Batch Editing Phase 2、Swipe Collage Custom、Batch editing UX Refinement 與 Artwork: processing tasks shown in Recent。"
-        },
-        "why": {
-          "en": "All five ran in full and are ready; converting after the fixes avoids tests that only fail on known bugs.",
-          "zh": "五張表都已完整執行、可以轉換；等修正完成後再轉，可避免只因已知 bug 而失敗的測試。"
-        },
-        "who": "Agent",
-        "owner": "Willy / Willy Wu",
-        "when": "plan",
-        "by": "2027-01-13"
-      },
-      {
-        "do": {
-          "en": "Convert AI Enhance to AT; it ran in full with one failure.",
-          "zh": "把 AI Enhance 轉換成 AT；它已完整執行，只有一個失敗。"
-        },
-        "why": {
-          "en": "It is ready now and short. The table has no named tester yet.",
-          "zh": "現在就可以轉，而且表很短。這張表目前還沒有指定的測試人員。"
-        },
-        "who": "Agent",
-        "owner": "QA",
-        "when": "now",
-        "feature": "phd/ai-enhance",
-        "link": "at"
-      },
-      {
-        "do": {
-          "en": "Convert Event tracking (Mixpanel / UMA) to AT once PM has decided which of its failing checks are real bugs.",
-          "zh": "等 PM 決定事件追蹤哪些失敗檢查是真的 bug 後，把 Event tracking (Mixpanel / UMA) 轉換成 AT。"
-        },
-        "why": {
-          "en": "It ran in full on the 20.19.7 builds, but 30 cases failed and 39 were blocked; converting before the expected values are settled would turn open questions into failing tests.",
-          "zh": "它已在 20.19.7 的 build 上完整執行，但有 30 個失敗、39 個受阻；預期值還沒定案就轉換，未解的問題會變成失敗的測試。"
-        },
-        "who": "Agent",
         "owner": "Willy",
         "when": "plan",
-        "by": "2027-01-13",
-        "feature": "phd/event-tracking",
-        "link": "at"
+        "by": "2027-01-13"
       }
     ]
   }

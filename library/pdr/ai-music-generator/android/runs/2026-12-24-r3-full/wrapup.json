@@ -1,0 +1,64 @@
+{
+ "steps": {
+  "logs": {
+   "state": "done",
+   "note": "Last pull logs/R3-k-20261224-190402 (19:04, capture ended, run plan log); no logcat process of the A55 was running at the wrap-up. The phone itself was not touched by the wrap-up.",
+   "at": "2026-12-24T11:12:55.947Z"
+  },
+  "ebug-drafts": {
+   "state": "done",
+   "note": "ISS-AMG-23 from O-21, filed 2026-12-28 as DRA262612P0303 (S2 by the user's decision, RD). O-24 is S4, not filed. 216 rows and 27 observations reconciled; verify_ebug_drafts and check_ebug_format pass.",
+   "at": "2026-12-28T00:45:02.385Z"
+  },
+  "ebug-dedupe": {
+   "state": "done",
+   "note": "124 Music Generator tickets and the AI Music ones searched, 37 open on 17.1.0, nearest ones read. No duplicate of ISS-AMG-23. TC-028 and TC-154 still fail on 2612232 under DRA262612P0257 and P0272. Listed in dedupe.txt, no comment added.",
+   "at": "2026-12-24T11:12:56.240Z"
+  },
+  "ebug-review-page": {
+   "state": "done",
+   "note": "One card, two images (one boxed), log excerpt. Looked at in a browser at 600 px with every section open: no overflow. Own server on port 4877, stopped.",
+   "at": "2026-12-24T11:12:56.388Z"
+  },
+  "questions": {
+   "state": "done",
+   "note": "26 device questions: 24 determined, Q-4 and Q-15 not reached; eight notes extended with what 2612232 showed. The seven PM decisions behind the nine question failures are the same as in the R2 folder's pm-questions.md, all unsent.",
+   "at": "2026-12-24T11:12:56.534Z"
+  },
+  "coverage": {
+   "state": "done",
+   "note": "This run only, screenshots/coverage.html: 81 of 94 controls, 4 of 4 inputs, 31 of 34 arrows by linked rows, carried results included; 65 controls by rows this run ran itself. No tap proof: Android writes actions.jsonl, the page reads taps.jsonl. Opened in a browser: no broken image, no overflow at 1024 px.",
+   "at": "2026-12-24T11:14:45.070Z"
+  },
+  "knowledge": {
+   "state": "done",
+   "note": "I-415 to I-417 processed. New KF-016, KF-017, KP-318; KF-011 now names voice-check.py, KF-002 has the 100 s load; 11 other entries re-verified on 2612232. Check: 333 entries OK. Other sessions' inbox items left alone.",
+   "at": "2026-12-24T11:12:56.827Z"
+  },
+  "recipes": {
+   "state": "done",
+   "note": "25 repeats read. Written during the run: open-generator-a55, controls-pass-a55, rename-song-a55, sort-favorites-a55, samsung-record-a55, add-neon-images-a55. Left: 1-8, 10, 12, 15 are the calls of tools/row-a55.sh, desc-row-a55.sh and vocal-check-a55.sh; 9, 11, 14, 16, 25 are covered by those recipes; 13, 17-19 by credits-from-history and timed-song.sh; 20-24 are too short.",
+   "at": "2026-12-24T11:12:56.977Z"
+  },
+  "usage": {
+   "state": "done",
+   "note": "Time and AI usage in report.md; plan reading at the wrap-up logged in runs/usage.jsonl.",
+   "at": "2026-12-24T11:12:57.123Z"
+  },
+  "todo": {
+   "state": "done",
+   "note": "Saved library/pdr/summary.android.json: 2 versions (15 steps), 9 AT steps, by Claude. Read on the Dashboard in both languages, on an own server (port 4879, stopped).",
+   "at": "2026-12-24T11:14:45.220Z"
+  },
+  "hub": {
+   "state": "done",
+   "note": "hub.ts push pdr/ai-music-generator after the To do refresh; the camera view of TC-036-replay-3 covered first, here and on the hub",
+   "at": "2026-12-24T11:16:48.698Z"
+  },
+  "storage": {
+   "state": "done",
+   "note": "logs --apply: 0 MB; dedupe --apply: up to 186 MB of identical files cloned. Older runs' media not moved: R1 is the last full run without carried rows and R2 belongs to another session",
+   "at": "2026-12-24T11:16:48.428Z"
+  }
+ }
+}

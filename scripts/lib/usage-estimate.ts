@@ -6,7 +6,7 @@
 // (÷ CB_SEAT, user 2026-12-10), so rows read on another account size before that date still convert correctly.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { activityPoints } from './run-ledger.ts';
+import { activityPoints, segmentRecords } from './run-ledger.ts';
 import { addMsg, zero, type Msg, type U } from '../token-usage.ts';
 
 export const IDLE = 15 * 60_000, H5 = 5 * 3_600_000, WEEK = 7 * 24 * 3_600_000;
@@ -36,7 +36,7 @@ export function activity(dir: string, rows: Record<string, string>[], phase: str
   const pts = activityPoints(dir);   // activity.log, with evidence file times stamped into it (lib/run-ledger.ts)
   for (const r of rows) { const t = Date.parse(r['Recorded At']); if (t) pts.push(t); }
   pts.sort((a, b) => a - b);
-  const recs = rows.map(r => ({ t: Date.parse(r['Recorded At']), seg: r.Segment || '-' })).filter(r => r.t).sort((a, b) => a.t - b.t);
+  const recs = segmentRecords(rows);
   const spans: Span[] = [], idle: { a: number; b: number; seg: string }[] = [];
   let ri = 0;
   for (let i = 1; i < pts.length; i++) {
@@ -55,14 +55,17 @@ export function activity(dir: string, rows: Record<string, string>[], phase: str
 // The first reading of the file, and the first after an account switch, is a baseline only: its value holds use from
 // before the run (other work on a shared account), so it adds nothing (2026-10-27: the Android run's first reading,
 // 14 % of a 6.25× seat, showed as a whole window of a smaller account).
-export type Snap = { at: string; fiveHourPct: number | null; fiveHourResetsAt: string | null; weeklyPct: number | null; weeklyResetsAt: string | null; proMultiplier: number; note?: string };
+export type Snap = { at: string; fiveHourPct: number | null; fiveHourResetsAt: string | null; weeklyPct: number | null; weeklyResetsAt: string | null; proMultiplier: number; provider?: 'claude' | 'codex'; baseline?: boolean; note?: string };
+// The first reading during setup can arrive seconds after the first device command, but
+// a rise since the previous run (often days earlier) does not belong to that command.
+const baseline = (s: Snap) => s.baseline ?? /\bsetup (?:start|baseline)\b/i.test(s.note ?? '');
 export function increments(snaps: Snap[], key: 'fiveHour' | 'weekly', dur: number) {
   const out: { from: number; to: number; pct: number; mult: number; approx: boolean }[] = [];
   let prev: { t: number; pct: number; r?: number; mult: number } | undefined;
   let switchAt = -Infinity;
   for (let i = 0; i < snaps.length; i++) {
     const s = snaps[i];
-    if (i && s.proMultiplier !== snaps[i - 1].proMultiplier) { switchAt = Date.parse(s.at); prev = undefined; }
+    if (baseline(s) || (s.fiveHourPct == null && s.weeklyPct == null) || (i && s.proMultiplier !== snaps[i - 1].proMultiplier)) { switchAt = Date.parse(s.at); prev = undefined; }
     const pct = s[`${key}Pct`]; if (pct == null) continue;
     const t = Date.parse(s.at), r = s[`${key}ResetsAt`] ? Date.parse(s[`${key}ResetsAt`]!) : undefined;
     let same = false;
@@ -91,10 +94,16 @@ export function readCalibration(_runsDir?: string): Calibration | null {
   return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null;
 }
 
-/** The account snapshots of runs/usage.jsonl by time; a row without a seat size inherits the previous one's. */
+/** Only Claude snapshots feed the seat calculation. Codex uses codex-limits.json. A legacy
+ *  reading has no provider, but the Codex orchestrator prefixed its notes with "Codex". */
 export function readSnaps(runsDir: string) {
   const f = join(runsDir, 'usage.jsonl');
-  const snaps: Snap[] = existsSync(f) ? readFileSync(f, 'utf8').split('\n').filter(Boolean).flatMap(l => { try { return [JSON.parse(l)]; } catch { return []; } }).sort((a, b) => Date.parse(a.at) - Date.parse(b.at)) : [];
+  const snaps: Snap[] = existsSync(f) ? readFileSync(f, 'utf8').split('\n').filter(Boolean).flatMap(l => {
+    try {
+      const s: Snap = JSON.parse(l);
+      return (s.provider ? s.provider === 'claude' : !/^codex\b/i.test(s.note?.trim() ?? '')) ? [s] : [];
+    } catch { return []; }
+  }).sort((a, b) => Date.parse(a.at) - Date.parse(b.at)) : [];
   let seat = 1, seatAssumed = false;
   for (const s of snaps) if (s.proMultiplier > 0) seat = s.proMultiplier; else { s.proMultiplier = seat; seatAssumed = true; }
   return { snaps, seatAssumed, readings: snaps.filter(s => s.fiveHourPct != null || s.weeklyPct != null) };
@@ -115,7 +124,7 @@ export function weeklyRatio(cal: Calibration | null, readings: Snap[]) {
     for (let i = 1; i < ps.length; i++) {
       const p = ps[i - 1], q = ps[i];
       const dW = q.weeklyPct! - p.weeklyPct!, d5 = q.fiveHourPct! - p.fiveHourPct!;
-      if (dW < 0 || d5 < 0 || !close(p.fiveHourResetsAt, q.fiveHourResetsAt) || !close(p.weeklyResetsAt, q.weeklyResetsAt)) continue;
+      if (baseline(q) || dW < 0 || d5 < 0 || !close(p.fiveHourResetsAt, q.fiveHourResetsAt) || !close(p.weeklyResetsAt, q.weeklyResetsAt)) continue;
       wk += dW; fh += d5; a = Math.min(a, Date.parse(p.at)); b = Math.max(b, Date.parse(q.at));
     }
     if (fh > 0) { weekRatio = wk / fh; weekBasis = { seat: wSeat, weekly: wk * wSeat, fiveHour: fh * wSeat, from: new Date(a).toISOString(), to: new Date(b).toISOString() }; }

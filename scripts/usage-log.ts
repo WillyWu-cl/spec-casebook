@@ -1,6 +1,6 @@
 // Append one plan-usage snapshot (the app's usage card) to <runs dir>/usage.jsonl for the run-plan page.
 // Usage: node scripts/usage-log.ts <runs dir> <fiveHourPct> <fiveHourResetsAt ISO> <weeklyPct> <weeklyResetsAt ISO> [note]
-//        [--at <ISO>]   time of the reading (default now; use it to backfill a known reading)
+//        [--at <ISO>] [--provider claude|codex] [--baseline]   mark the first reading of a new run
 // Every reading is stamped proMultiplier 6.25 (user, 2026-12-10): the team works on 6.25× Team seats only, so there is
 // no --seat option any more (anything but `--seat 6.25` is refused) and the pages show every figure as a share of that seat.
 // Use "-" for a value the card did not show (e.g. a usage-limit stop with no reset time). The orchestrator calls this
@@ -17,8 +17,13 @@ import { SEAT } from './lib/settings.ts';
 const args = process.argv.slice(2);
 const ai = args.indexOf('--at'); const at = ai >= 0 ? args.splice(ai, 2)[1] : new Date().toISOString();
 const sti = args.indexOf('--seat'); const seatArg = sti >= 0 ? args.splice(sti, 2)[1] : undefined;
+const pi = args.indexOf('--provider');
+const provider = pi >= 0 ? args.splice(pi, 2)[1] : undefined;
+const bi = args.indexOf('--baseline');
+if (bi >= 0) args.splice(bi, 1);
 const [runsDir, fh, fhr, wk, wkr, ...note] = args;
-const usage = 'Usage: node scripts/usage-log.ts <runs dir> <fiveHourPct> <fiveHourResetsAt ISO> <weeklyPct> <weeklyResetsAt ISO> [note] [--at ISO]';
+const usage = 'Usage: node scripts/usage-log.ts <runs dir> <fiveHourPct> <fiveHourResetsAt ISO> <weeklyPct> <weeklyResetsAt ISO> [note] [--at ISO] [--provider claude|codex] [--baseline]';
+if (pi >= 0 && provider !== 'claude' && provider !== 'codex') { console.error(usage); process.exit(2); }
 if (!runsDir || fh === undefined || fhr === undefined || wk === undefined || wkr === undefined) { console.error(usage); process.exit(2); }
 if (!existsSync(runsDir)) { console.error(`No runs dir ${runsDir}`); process.exit(2); }
 const pct = (v: string) => { if (v === '-' || v === '') return null; const n = Number(v.replace('%', '')); if (!Number.isFinite(n) || n < 0) throw new Error(`Bad percent ${v}`); return n; };
@@ -27,6 +32,7 @@ const when = iso(at)!;
 const file = join(runsDir, 'usage.jsonl');
 if (seatArg !== undefined && Number(seatArg) !== SEAT) { console.error(`The team works on ${SEAT}× seats only: --seat ${seatArg} is not accepted (every reading is stamped ${SEAT}).`); process.exit(2); }
 const seat = SEAT;
-const row = { at: when, fiveHourPct: pct(fh), fiveHourResetsAt: iso(fhr), weeklyPct: pct(wk), weeklyResetsAt: iso(wkr), proMultiplier: seat, note: note.join(' ') };
+const source = provider ?? (/^codex\b/i.test(note[0] ?? '') ? 'codex' : 'claude');
+const row = { at: when, provider: source, ...(bi >= 0 ? { baseline: true } : {}), fiveHourPct: pct(fh), fiveHourResetsAt: iso(fhr), weeklyPct: pct(wk), weeklyResetsAt: iso(wkr), proMultiplier: seat, note: note.join(' ') };
 appendFileSync(file, JSON.stringify(row) + '\n');
 console.log(`usage ${row.at} (${seat}× seat): 5-hour ${row.fiveHourPct ?? '?'}% (resets ${row.fiveHourResetsAt ?? '?'}) · weekly ${row.weeklyPct ?? '?'}% (resets ${row.weeklyResetsAt ?? '?'})`);

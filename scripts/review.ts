@@ -2,7 +2,8 @@
 // Usage: node scripts/review.ts <product>/<feature> <ios|android|pc|mac> [--draft <id>] [--port 4387] [--lan]
 // Without --draft the approved table itself is opened for editing; saving creates a new version.
 // --lan binds 0.0.0.0 so other computers on the network can open the page (no auth); Save is only accepted from this
-// computer, others can read, edit in their browser and Copy. Served through scripts/pages.ts, each row links to the
+// computer, others can read, edit in their browser and Copy. Answers to Open questions are accepted from anyone
+// (user, 2026-12-28). Served through scripts/pages.ts, each row links to the
 // coverage page, which shows where in the spec the case comes from.
 // Save writes library/<product>/<feature>/<platform>/cases.csv (the approved table), archives the previous
 // version under history/, updates manifest.json, and regenerates cases.xlsx and cases.html.
@@ -26,9 +27,9 @@ import { readZhCopy } from './lib/zh.ts';
 import { exportTable } from './lib/exporter.ts';
 import { writeFeatureIndex } from './lib/feature-index.ts';
 import { autoLink } from './lib/roadmap-links.ts';
-import { kickPush } from './lib/hub.ts';
-import { isPmQuestion, parseQuestions, readAnswers, readQuestionsZh, readSettled, saveAnswers } from './lib/questions.ts';
-import { isLocal } from './lib/local.ts';
+import { inHubFolder, kickPush } from './lib/hub.ts';
+import { ANSWER_MAX, isPmQuestion, parseQuestions, readAnswers, readQuestionsZh, readSettled, saveAnswers } from './lib/questions.ts';
+import { crossSite, isLocal, sentAsJson } from './lib/local.ts';
 import { pmStatus } from './lib/pm-questions.ts';
 import { filedQuestions } from './lib/boards.ts';
 
@@ -84,7 +85,7 @@ const pageData = (local: boolean) => ({
   saved_from_draft: !!draftArg && manifest?.draft === draftId,
   spec_files: spec.spec_files, rows, previous: draftArg ? previous : {}, requirements, update_plan: plan, zh,
   questions: parseQuestions(requirements).map(q => isPmQuestion(q) ? { ...q, kc: pmStatus(table, q) } : q),
-  answers: readAnswers(feature, platform), questions_zh: qzh, question_bugs: filedQuestions(feature, platform), question_settled: draftDir ? {} : readSettled(table),
+  answers: readAnswers(feature, platform), answer_max: ANSWER_MAX, questions_zh: qzh, question_bugs: filedQuestions(feature, platform), question_settled: draftDir ? {} : readSettled(table),
 });
 const page = (local: boolean) => renderPage(pageData(local));
 
@@ -141,9 +142,13 @@ async function save(body: { rows: Record<string, string>[]; decisions: unknown[]
   return { ...out, version, src: srcNow(), cases: clean.length, csv: join(table, 'cases.csv'), notes: notes.length, notes_file: notes.length ? notesFile : '' };
 }
 
+const ANSWERS_BODY_MAX = 400_000;
 const server = createServer(async (req, res) => {
   try {
     const local = isLocal(req.socket.remoteAddress);
+    // nothing is written for a page of another site (2026-12-28; lib/local.ts › crossSite): this server answers on its
+    // own port too, beside the pages server that passes requests on to it
+    if (req.method !== 'GET' && req.method !== 'HEAD' && crossSite(req)) { res.writeHead(403, { 'content-type': 'application/json', connection: 'close' }); res.end(JSON.stringify({ error: 'This request came from another site. Use the page itself.' })); return; }
     if (req.method === 'GET' && (req.url === '/' || req.url?.startsWith('/?'))) {
       load(); res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }); res.end(page(local)); return;
     }
@@ -153,6 +158,7 @@ const server = createServer(async (req, res) => {
     }
     if (req.method === 'POST' && req.url === '/save') {
       if (!local) { res.writeHead(403, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'Save works only on the computer running scripts/review.ts.' })); return; }
+      if (!sentAsJson(req)) { res.writeHead(415, { 'content-type': 'application/json', connection: 'close' }); res.end(JSON.stringify({ error: 'A Save is sent as JSON.' })); return; }   // as the page sends it; a form on another site cannot
       const parts: Buffer[] = []; for await (const c of req) parts.push(c as Buffer); const raw = Buffer.concat(parts).toString('utf8'); // decode once: a 「 split across chunks became U+FFFD
       let result: Awaited<ReturnType<typeof save>>;
       try { result = await save(JSON.parse(raw)); }
@@ -162,11 +168,23 @@ const server = createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify(result)); return;
     }
     if (req.method === 'POST' && req.url === '/answers') {
-      if (!local) { res.writeHead(403, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'Answers are saved only on the computer running scripts/review.ts.' })); return; }
-      const parts: Buffer[] = []; for await (const c of req) parts.push(c as Buffer); const raw = Buffer.concat(parts).toString('utf8'); // decode once: a 「 split across chunks became U+FFFD
-      const result = saveAnswers(feature, platform, JSON.parse(raw));
-      console.log(`Saved question answers → ${result.file}`);
-      res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify(result)); return;
+      // from any computer (user, 2026-12-28), so the request is checked: JSON only (a form on another site cannot send
+      // it), a size limit, and a body of the expected shape
+      const bad = (code: number, error: string) => { res.writeHead(code, { 'content-type': 'application/json', connection: 'close' }); res.end(JSON.stringify({ error })); };
+      if (!sentAsJson(req)) { bad(415, 'Answers are sent as JSON.'); return; }
+      const parts: Buffer[] = []; let size = 0;
+      // read to the end even when it is too long: answering while the body still arrives breaks the connection
+      // the refusal travels on (seen through pages.ts as a 502)
+      for await (const c of req) { size += (c as Buffer).length; if (size <= ANSWERS_BODY_MAX) parts.push(c as Buffer); }
+      if (size > ANSWERS_BODY_MAX) { bad(413, 'These answers are too long to save at once.'); return; }
+      const raw = Buffer.concat(parts).toString('utf8'); // decode once: a 「 split across chunks became U+FFFD
+      let sent: any; try { sent = JSON.parse(raw); } catch { sent = null; }
+      if (!sent || typeof sent !== 'object' || !Array.isArray(sent.items)) { bad(400, 'No answers in the request.'); return; }
+      load();   // the questions the table has now: an answer is kept for those only
+      const result = saveAnswers(feature, platform, sent, { questions: Object.fromEntries(parseQuestions(requirements).map(q => [q.id, q.text])) });
+      if (!inHubFolder()) kickPush({ scope: process.argv[2], tier: 'light', gapMs: 60_000 });   // the hub's pages show the answer soon, not at the next hourly push
+      console.log(`Saved question answers → ${result.file}${result.conflicts.length ? ` (not ${result.conflicts.join(', ')}: changed by someone else meanwhile)` : ''}`);
+      res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ answers: result.answers, conflicts: result.conflicts, too_long: result.too_long, max: ANSWER_MAX })); return;   // not the file's path: any reader gets this
     }
     res.writeHead(404); res.end('Not found');
   } catch (e: any) {

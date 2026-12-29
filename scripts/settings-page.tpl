@@ -98,7 +98,7 @@ const put = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.remo
 const pills = (name, cur, list) => list.map(([v, en, zh]) => `<label><input type="radio" name="${name}" value="${v}"${cur === v ? ' checked' : ''}> ${tx(en, zh)}</label>`).join('');
 // what the pages remember about how they were last looked at; 「Forget」 clears these and nothing else (never the
 // language, the theme, your name, or answers typed and not yet saved)
-const VIEWS = [['spec-agent-v2-dash', 'Dashboard: product, platform, tab and version', 'Dashboard：產品、平台、分頁與版本'], ['spec-agent-v2-sort', 'Dashboard: sort', 'Dashboard：排序'],
+const VIEWS = [['spec-agent-v2-dash', 'Dashboard: tab, and the version chosen for each product, platform and tab', 'Dashboard：分頁，以及各產品、平台與分頁所選的版本'], ['spec-agent-v2-sort', 'Dashboard: sort', 'Dashboard：排序'],
   ['spec-agent-v2-fold', 'Dashboard: versions folded or opened', 'Dashboard：收合或展開的版本'],
   ['spec-agent-v2-seen', 'The page each feature opened on last', '每個功能上次開啟的頁面'], ['cases-wide', 'Cases: Spec Ref and Notes shown', 'Cases：顯示規格對應與備註'],
   ['results-compact', 'Results: compact list', 'Results：精簡清單'], ['design-sort', 'Design: plan order', 'Design：計畫排序'], ['design-rsort', 'Design: result order', 'Design：結果排序']];

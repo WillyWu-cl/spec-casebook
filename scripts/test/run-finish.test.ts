@@ -73,7 +73,7 @@ test('a run is finished only with its plan, its generated tables, its questions 
   const rep = readFileSync(join(dir, 'report.md'), 'utf8');
   assert.match(rep, /^# Report\n\nThe narrative\./); assert.match(rep, /\| R1-a \| 3 \| 1 \| 1 \| 1 \| 0 \| 0 \| 1 \|/); assert.match(rep, /\| TC-002 \| Fail \| DRA262612P0081 \(Assigned\) \| 2026-12-15 \| r0 \| The tile is wrong\. \|/);
   assert.match(rep, /\| Q-2 \| not-reached \|/); assert.match(rep, /\| O-1 \| finding \| TC-001 \| R1-a \| ticket: DRA262612P0081 \| The banner took the tap\. \|/);
-  assert.match(rep, /\| R1-a \| Codex \| gpt-6 \| 1 \| 0\.00 M \| 0\.00 M \| 0\.01 M \| 0\.00 M \| 0\.00 M \|/); assert.match(rep, /\| ebug-dedupe \| \*\*not done\*\* \| the dedupe command was refused \|/);
+  assert.match(rep, /\| R1-a \| Codex \| gpt-6 \| 1 \| 0\.00 M \| 0\.00 M \| 0\.01 M \| 0\.00 M \| 11,100 \| 0\.00 M \|/); assert.match(rep, /\| ebug-dedupe \| \*\*not done\*\* \| the dedupe command was refused \|/);
   const f = checkRun(dir); assert.deepEqual(f.missing, []); assert.deepEqual(f.notDone, ['ebug-dedupe: the dedupe command was refused']);
 
   // a result recorded after the tables were written makes them stale; writing again replaces them in place

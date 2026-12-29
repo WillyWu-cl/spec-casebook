@@ -1,0 +1,12 @@
+# open-generator.steps for the Samsung A55 (1080 x 2340, font scale 1.15): the card's position differs from the A53's.
+# Starts: a Launcher tab, app in English, no dialog open. Ends: the generator page with its price loaded.
+# The commands sent on 2026-12-24 (2612232, R3-b); not yet played as a recipe. The tap checks it is on the card.
+lbl AI Magic
+waitfor "Character Motion Swap" --timeout 60
+wait 2
+scrollto "AI Music Generator"
+wait 1
+# the card ends at the bottom of a fresh AI Magic tab (after a launch), or at the top when the tab was scrolled before
+?tap 290 1750 --on "AI Music Generator"
+?tap 290 560 --on "AI Music Generator"
+waitfor "Charge 5 credits per song" --timeout 60

@@ -64,7 +64,7 @@ in the preview and the export; likely EXIF orientation. Use portrait photos with
 
 ## KP-112 AI tools started from the editor leave the timeline alone
 - kind: fact · platform: android · use: analysis, run · tags: editor, entry-point, timeline, ai-task
-- source: AIGC Watermark Android run 2026-11-26-e1-entries O-12 (inbox I-007, I-011, I-014); Recent Task Model Info Android run 2026-11-26-r1-full O-13 (inbox I-029); AIGC Watermark Android run 2026-12-01-r5-full (inbox I-047, I-048, I-049, I-050); Reel Creator Opus Android run 2026-12-04-r1-full TC-090 – TC-097; Reel Creator Opus Android run 2026-12-09-r2-full TC-090, TC-092, TC-095, TC-098; Reel Creator Opus Android run 2026-12-10-r3-full TC-090 – TC-098; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-086 – TC-094; Reel Creator AI Transition Android run 2026-12-14-r3-full O-9, TC-088 – TC-094; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-088, TC-091, TC-094; Reel Creator AI Transition Android run 2026-12-16-r7-full TC-086 – TC-094; Reel Creator Opus Android run 2026-12-16-r4-full TC-090 – TC-098 (Reel Creator); Reel Creator Opus Android run 2026-12-15-r4-full; AIGC Watermark Android run 2026-12-22-r9-full TC-166 · verified: 17.0.0 build 2612161 (2026-12-22)
+- source: AIGC Watermark Android run 2026-11-26-e1-entries O-12 (inbox I-007, I-011, I-014); Recent Task Model Info Android run 2026-11-26-r1-full O-13 (inbox I-029); AIGC Watermark Android run 2026-12-01-r5-full (inbox I-047, I-048, I-049, I-050); Reel Creator Opus Android run 2026-12-04-r1-full TC-090 – TC-097; Reel Creator Opus Android run 2026-12-09-r2-full TC-090, TC-092, TC-095, TC-098; Reel Creator Opus Android run 2026-12-10-r3-full TC-090 – TC-098; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-086 – TC-094; Reel Creator AI Transition Android run 2026-12-14-r3-full O-9, TC-088 – TC-094; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-088, TC-091, TC-094; Reel Creator AI Transition Android run 2026-12-16-r7-full TC-086 – TC-094; Reel Creator Opus Android run 2026-12-16-r4-full TC-090 – TC-098 (Reel Creator); Reel Creator Opus Android run 2026-12-15-r4-full; AIGC Watermark Android run 2026-12-22-r9-full TC-166; Reel Creator AI Transition Android run 2026-12-10-r3-full TC-086 – TC-097, R9-e TC-088, TC-091 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 From the editor, Generate in AI Anime Video, Talking Avatar, AI Art, Text to Image, Cinematic Reel Creator or Video
 Edit by Chat goes to the tool's task list or result; results land there and in My Artwork, and Back returns to the
@@ -104,7 +104,7 @@ to Speech `TextToSpeechCloud/Cache/1_<ms>.mp3`, AI Voice Changer `AIAudioTools/<
 
 ## KP-171 Editor promotion entries do not take the selected clip
 - kind: decision · platform: android · use: analysis, run, ebug · tags: entry-point, editor, video-edit-by-chat, cinematic-reel
-- source: eCL DRA262611P0342 Cancelled (read 2026-12-02); AIGC Watermark Android run 2026-12-01-r5-full O-21 (inbox I-047, I-048); Reel Creator Opus Android run 2026-12-04-r1-full TC-093, TC-096 (Reel Creator); Reel Creator Opus Android run 2026-12-09-r2-full TC-093, TC-096; Reel Creator Opus Android run 2026-12-10-r3-full TC-093, TC-096; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-089 – TC-094, Reel Creator AI Transition Android run 2026-12-14-r4-full TC-089, TC-092; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-089, TC-092; Reel Creator AI Transition Android run 2026-12-16-r7-full TC-089, TC-092; Reel Creator Opus Android run 2026-12-15-r4-full; AIGC Watermark Android run 2026-12-22-r9-full TC-166, TC-173 · verified: 17.0.0 build 2612161 (2026-12-22)
+- source: eCL DRA262611P0342 Cancelled (read 2026-12-02); AIGC Watermark Android run 2026-12-01-r5-full O-21 (inbox I-047, I-048); Reel Creator Opus Android run 2026-12-04-r1-full TC-093, TC-096 (Reel Creator); Reel Creator Opus Android run 2026-12-09-r2-full TC-093, TC-096; Reel Creator Opus Android run 2026-12-10-r3-full TC-093, TC-096; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-089 – TC-094, Reel Creator AI Transition Android run 2026-12-14-r4-full TC-089, TC-092; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-089, TC-092; Reel Creator AI Transition Android run 2026-12-16-r7-full TC-089, TC-092; Reel Creator Opus Android run 2026-12-15-r4-full; AIGC Watermark Android run 2026-12-22-r9-full TC-166, TC-173; Reel Creator AI Transition Android run 2026-12-10-r3-full TC-086 – TC-097 (Reel Creator), R9-e TC-091 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 The clip-toolbar entries of Video Edit by Chat and Cinematic Reel Creator are promotion entry points only: they open the
 tool as from the Launcher and leave the selected clip and timeline alone. Expected, not a bug.
@@ -200,7 +200,7 @@ before judging its export.
 
 ## KP-312 The editor turns to landscape only by its own setting
 - kind: howto · platform: android · use: analysis, run · tags: editor, landscape, rotation, audio, search
-- source: AI Music Generator Android run 2026-12-22-r1-full O-28, O-31, TC-147, TC-185 · verified: 17.1.0 build 2612211 (2026-12-22)
+- source: AI Music Generator Android run 2026-12-22-r1-full O-28, O-31, TC-147, TC-185 / AI Music Generator Android A53 2026-12-24-r2-full TC-185 · verified: 17.1.0 build 2612211 (2026-12-24)
 
 Editor ⋯ › Preferences › 「Change UI Edit Mode」 is Portrait by default; Landscape or Auto-rotate lets the editor turn (set it back after).
 In landscape the Audio library is a panel in the editor with no search box; in portrait it is its own page, and Search Music stays
@@ -211,7 +211,7 @@ Forced this way, portrait-locked pages are letterboxed, which a turned phone doe
 
 ## KP-313 A project holding only audio shows a total time of 00:00
 - kind: quirk · platform: android · use: run, ebug · tags: editor, audio, timeline, time
-- source: AI Music Generator Android run 2026-12-22-r1-full O-33, TC-135 (checked with another mp3 at the wrap-up) · verified: 17.1.0 build 2612211 (2026-12-22)
+- source: AI Music Generator Android run 2026-12-22-r1-full O-33, TC-135 (checked with another mp3 at the wrap-up) / AI Music Generator Android A53 2026-12-24-r2-full TC-135 · verified: 17.1.0 build 2612211 (2026-12-24)
 
 With an empty main track the editor's time reads 「00:19/00:00」 while the audio plays, with any audio file, not only generated songs;
 the Project tab shows the right length. Not a defect of the tool the audio came from.

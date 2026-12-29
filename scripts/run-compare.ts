@@ -134,7 +134,8 @@ export function segmentAgents(dir: string): { msgs: AgentMsg[]; starts: Start[] 
   const root = join(import.meta.dirname, '..'), run = basename(resolve(dir));
   const feature = /library\/([a-z0-9-]+\/[a-z0-9-]+)\/(?:ios|android|pc|mac)\/runs\//.exec(resolve(dir).replace(/\\/g, '/'))?.[1];
   const files = projectTranscripts(root);
-  const own = new Set((localRunMessages(files, new Set([run]), feature).get(run) ?? []).filter(m => m.whole).map(m => m.id));
+  const platform = basename(resolve(dir, '../..'));
+  const own = new Set((localRunMessages(files, new Set([run]), feature, platform).get(run) ?? []).filter(m => m.whole).map(m => m.id));
   const msgs = new Map<string, AgentMsg>(), starts: Start[] = [];
   for (const f of files.filter(f => f.includes('/subagents/'))) {
     const mine = transcriptMessages([f]).filter(m => own.has(m.id) && !msgs.has(m.id)).sort((a, b) => a.t - b.t);

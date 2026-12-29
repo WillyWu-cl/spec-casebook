@@ -2,10 +2,10 @@
 // support reports and the suggestion sheet.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readdirSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { checkCs, csKeys, csPlatforms, csView, isoWeek, nextWeek, parseSuggestions, readCorrections, reportDue, saveCs, setCorrection, type CsConfig, type ReportConfig } from '../lib/cs.ts';
+import { checkCs, csKeys, csPlatforms, csView, feedbackView, isoWeek, parseFeedback, nextWeek, parseSuggestions, readCorrections, reportDue, saveCs, setCorrection, type CsConfig, type ReportConfig } from '../lib/cs.ts';
 import { LIBRARY, PLATFORMS } from '../lib/library.ts';
 
 // The tests bring their own report settings and name no product: readings are filed under whichever product folder the
@@ -52,6 +52,25 @@ test('an issue is listed under the version the report names, never under the new
   assert.deepEqual(v.versions[0].issues[0].counts, { cs: 8, store: 2 });   // tickets and reviews stay apart
   assert.deepEqual(v.concerns.map(i => i.key), ['subscription-complaints']);
   assert.equal(v.incidents.length, 0);
+});
+
+test('individual summaries are optional, scoped to their source and platform, and never used to infer totals', () => {
+  const d = dir();
+  const entry = (source: string, text: string, platform = 'android') => ({ source, summary: T(text), platform });
+  const entries = [entry('cs', 'Cannot export'), entry('store', 'Export stops'), entry('cs', 'Export freezes', 'ios')];
+  const group = { platform: 'all', counts: { cs: 8, store: 2 }, split: { android: 6, ios: 2 } };
+  save(d, '2026W50', [item('export', { ...group, entries }), item('existing', { counts: { cs: 5 } })]);
+  assert.deepEqual(view(d).concerns.find(i => i.key === 'export')?.entries, entries.slice(0, 2));
+  assert.deepEqual(view(d, 'ios').concerns[0].entries, entries.slice(2));
+  assert.deepEqual(view(d).concerns.find(i => i.key === 'export')?.counts, group.counts);
+  assert.equal(view(d).concerns.find(i => i.key === 'existing')?.entries, undefined);
+  const check = (over: object) => checkCs(draft('2026W50', [item('export', { ...group, entries, ...over })]), 'test', REPORT, NOW);
+  assert.throws(() => check({ counts: { cs: 1, store: 2 } }), /more cs entries/);
+  assert.throws(() => check({ split: { android: 0 } }), /exceeds split.android/);
+  assert.throws(() => check({ entries: [entry('store', 'CS123456')] }), /ticket number/);
+  assert.throws(() => check({ entries: [entry('cs', 'a@example.com')] }), /e-mail address/);
+  assert.throws(() => check({ entries: [entry('comment', 'Some text')] }), /source must be/);
+  assert.throws(() => check({ entries: [entry('store', 'Some text', 'pc')] }), /platform must match/);
 });
 
 test('an incident with no version is raised above the ranking', () => {
@@ -174,4 +193,38 @@ test('customers are never summed over weeks: a period keeps the highest week', (
   const v = view(d, 'pc'), p = v.periods.w4;
   assert.deepEqual(p.items.map(i => [i.key, i.counts, i.peak, i.in_weeks]), [['lag', {}, { customers: 12, week: '2026W48' }, 2], ['server', {}, { customers: 9, week: '2026W49' }, 1], ['crash', {}, { customers: 5, week: '2026W48' }, 1]]);
   assert.deepEqual(v.reports[0].scope, { en: 'all environments', zh: '所有環境' });   // the report's own word for what it covers
+});
+
+test('the feedback sheet: tickets by QA\'s verdict per version, the unreproduced grouped by QA\'s note, no customer detail kept (2026-12-28)', () => {
+  const csv = ['#,UX PPT,Date,Build,Version,CS Code,User\'s Description,Device,CS Comments,QA,QA Comments,Check Result,Bug Code,Bug Status',
+    ',,2026-11-20,16.8.2,Android,CS003210001,"My export, it fails",Pixel 9,,Ann,Exported 4K fine on a test clip.,Unreproducible,,',
+    ',,2026-11-22,16.8.1.2611121,Android,CS003210002,Export fails again,Pixel 9,,Ann,Exported 4K fine on a test clip.,Unreproducible,DRA262611P0001,Close',
+    ',,2026-11-23,16.8.0,Android,CS003210003,Captions wrong,,,Ann,See CS003210003 and a@b.co: steps unclear,unreproducible,,',
+    ',,2026-11-24,16.8.0,Android,CS003210004,Crash,,,Ann,Crashes on import,Reproducible,"dra262611p0002\nDRA262611P0003",Assigned',
+    ',,2026/11/25,16.8,Android,CS003210005,Refund,,,Ann,,Account/Credit issue,,',
+    ',,2026-11-26,27.0.1,Android,CS003210006,No build,,,,,HQ NMI,,',
+    ',,2026-11-26,16.8.0,iOS,CS003210007,Other platform,,,,,,,',
+    ',,2026-01-02,16.0.0,Android,CS003100000,Old,,,,,Unreproducible,,',
+    ',,,,Android,,no date,,,,,,,'].join('\n');
+  const rows = parseFeedback(csv);
+  assert.equal(rows.length, 8);
+  assert.deepEqual(rows.slice(0, 5).map(r => [r.date, r.platform, r.version, r.result]), [['2026-11-20', 'android', '16.8.2', 'unreproducible'], ['2026-11-22', 'android', '16.8.1', 'unreproducible'],
+    ['2026-11-23', 'android', '16.8.0', 'unreproducible'], ['2026-11-24', 'android', '16.8.0', 'reproducible'], ['2026-11-25', 'android', '16.8.0', 'account']]);
+  assert.deepEqual(rows[3].bugs, ['DRA262611P0002', 'DRA262611P0003']);
+  // only QA's note is kept, scrubbed of ticket numbers and addresses
+  assert.doesNotMatch(JSON.stringify(rows), /CS0032|a@b\.co|Pixel|export, it fails|Ann/);
+  assert.equal(rows[2].note, 'See … and …: steps unclear');
+  assert.throws(() => parseFeedback('Date,Build\n2026-01-01,1.0.0'), /layout changed/);
+  const dir = mkdtempSync(join(tmpdir(), 'cs-'));
+  writeFileSync(join(dir, `${PRODUCT}.feedback.json`), JSON.stringify({ read_at: '2026-12-01T00:00:00Z', rows }));
+  const config = { sheet_id: 'x'.repeat(24), gid: '1', platforms: ['android'], url: 'https://example.com/sheet' };
+  const v = feedbackView(PRODUCT, 'android', ['16.7.0', '16.8.0', '16.8.1'], { dir, config, since: '2026-11-06', now: Date.parse('2026-12-02T00:00:00Z') })!;
+  // a patch off the roadmap counts for the roadmap version of its minor below it; an OS version typed as the build is on none
+  assert.deepEqual(v.versions.map(x => [x.version, x.total, x.results.unreproducible, x.results.reproducible, x.results.account]), [['16.8.1', 2, 2, 0, 0], ['16.8.0', 3, 1, 1, 1]]);
+  assert.deepEqual(v.versions[0].unreproduced, [{ note: 'Exported 4K fine on a test clip.', n: 2, first: '2026-11-20', last: '2026-11-22', bugs: ['DRA262611P0001'] }]);
+  assert.deepEqual(v.versions[1].bugs, [{ code: 'DRA262611P0002', n: 1 }, { code: 'DRA262611P0003', n: 1 }]);
+  assert.deepEqual([v.unversioned.total, v.unversioned.results.nmi, v.total, v.older, v.last_date, v.stale], [1, 1, 6, 1, '2026-11-26', false]);
+  // each platform is its own; a product with no sheet for the platform has no view
+  assert.equal(feedbackView(PRODUCT, 'ios', ['16.8.0'], { dir, config }), null);
+  assert.equal(feedbackView(PRODUCT, 'ios', ['16.8.0'], { dir, config: { ...config, platforms: ['ios'] } })!.versions[0].results.unchecked, 1);
 });

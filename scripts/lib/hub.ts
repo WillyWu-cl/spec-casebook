@@ -18,17 +18,19 @@
 //   - The hub keeps them in its own folder (hub.json › folder, under the hub account's home), never in a working
 //     checkout: a clone of this repo whose library/ and at/ git leaves alone (sparse checkout), so git only keeps the
 //     hub's code on origin/main (pullOnce below) and rsync owns the data. The hub's pages server runs from that
-//     folder (`hub.ts serve`): network sharing (with the hub's passcode when one is chosen), on the address's port, and it saves nothing.
+//     folder (`hub.ts serve`). The hub refuses table saves and keeps its own To do feedback; answers to Open questions
+//     typed there are kept in its state folder and read back by the working computers (fetchHubAnswers).
 // SPEC_AGENT_V2_HUB_FILE overrides hub.json's path (tests); the setting follows SPEC_AGENT_V2_SETTINGS.
 import './hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { STATE_HOME } from './legacy-names.ts';
 import { ROOT } from './library.ts';
 import { settingsFile } from './settings.ts';
 import { importClosure } from './supervise.ts';
+import { RSYNC_MISSING, findRsync, rsyncEnv, sshPath } from './rsync.ts';
 import { execFileSync, spawn } from 'node:child_process';
-import { chmodSync, copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, unlinkSync, utimesSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, unlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { homedir, hostname, tmpdir, userInfo } from 'node:os';
-import { dirname, join, relative, resolve, sep } from 'node:path';
+import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 
 export const DEFAULT_PORT = 4386;
 export const hubFile = () => process.env.SPEC_AGENT_V2_HUB_FILE || join(ROOT, 'hub.json');
@@ -90,6 +92,8 @@ export function hubSetting(): HubSetting {
   return h && typeof h === 'object' ? { on: h.on === true, passcode: h.passcodeChosen === true && typeof h.passcode === 'string' ? h.passcode : undefined, since: h.since, ...(h.withPages === true ? { withPages: true } : {}) } : { on: false };
 }
 export const isHub = () => hubSetting().on;
+/** Is this process running from the hub's own folder, on the hub? (Its library/ is written by pushes, not by pages.) */
+export const inHubFolder = (): boolean => isHub() && resolvePath(ROOT) === resolvePath(hubFolder());
 
 /** Mark (or unmark) this computer as the hub. No passcode unless one is chosen (user, 2026-12-22): a given one is kept
  *  until `null` drops it. One made by the code before that date (no `passcodeChosen`) is not read. */
@@ -231,6 +235,9 @@ function pushKeyArg(from = ROOT): string {
     const to = join(stateDir(), 'hub-push-key');
     if (text(to) !== want) { mkdirSync(dirname(to), { recursive: true }); rmSync(to, { force: true }); writeFileSync(to, want, { mode: 0o600 }); }
     chmodSync(to, 0o600);
+    // Windows (2026-12-24): the ssh that comes with rsync there has its own home folder, so `~` is not this account's;
+    // the full path goes in, with forward slashes, quoted when it holds a space (lib/rsync.ts)
+    if (process.platform === 'win32') { const p = sshPath(to); return p ? ` -i ${p}` : ''; }
     // rsync splits its -e string at spaces: a path under the home folder is given as ~/…, which ssh opens itself
     const named = to.startsWith(homedir() + sep) ? `~/${relative(homedir(), to).split(sep).join('/')}` : to;
     return /\s/.test(named) ? '' : ` -i ${named}`;
@@ -276,6 +283,11 @@ const EXCLUDE = ['.DS_Store', 'node_modules/', '__pycache__/', '*.pyc', '.sessio
 const MEDIA = ['*.png', '*.jpg', '*.jpeg', '*.heic', '*.gif', '*.mp4', '*.mov', '*.m4a', '*.wav', '*.mp3', '*.zip', '*.pdf', '*.key', '*.pptx', '*.fig'];
 const LIGHT = ['--include', '.thumbs/***', '--include', 'ebugs/***', ...[...MEDIA, 'logs/', 'recordings/'].flatMap(x => ['--exclude', x]), '--max-size=4m'];
 export type Tier = 'light' | 'full';
+/** Start rsync: the one this computer has, with the ssh that belongs to it (lib/rsync.ts). */
+function rsync(args: string[], opt: { cwd?: string; timeout?: number; maxBuffer?: number; quiet?: boolean }): string {
+  const tool = findRsync(); if (!tool) throw new Error(RSYNC_MISSING);
+  return execFileSync(tool.bin, args, { cwd: opt.cwd, timeout: opt.timeout, maxBuffer: opt.maxBuffer, encoding: 'utf8', windowsHide: true, env: rsyncEnv(tool), stdio: opt.quiet ? 'ignore' : ['ignore', 'pipe', 'pipe'] }) ?? '';
+}
 export type Push = { ok: boolean; to: string; local: boolean; dryRun: boolean; tier: Tier; files?: number; bytes?: number; error?: string; busy?: boolean;
   thumbs?: number; newer?: string[]; moved?: string[] };
 
@@ -349,6 +361,7 @@ export function pushOnce(opt: { scope?: string; run?: string; tier?: Tier; dryRu
   const filters = [...EXCLUDE.flatMap(x => ['--exclude', x]), ...(tier === 'light' ? LIGHT : ['--exclude', '.thumbs/'])];
   const args = ['-a', '-u', '-R', '--stats', ...(dryRun ? ['-n'] : []), ...sshArgs, ...filters];
   const progress = !!opt.progress && process.platform !== 'win32', say = (line: string) => { if (progress) process.stderr.write(`  ${line}\n`); };
+  if (!findRsync()) return fail(RSYNC_MISSING);
   if (!dryRun && !lock()) return fail('another push from this computer is still going; this one was skipped.', true);
   try {
     // the small copies first, for the runs this push covers and that changed in the last day
@@ -366,16 +379,16 @@ export function pushOnce(opt: { scope?: string; run?: string; tier?: Tier; dryRu
       const names = sentNames(live('scan', [...args, '-n']));
       const tmp = mkdtempSync(join(tmpdir(), 'hub-push-')), list = join(tmp, 'files.tsv');
       writeFileSync(list, names.map(n => { let s = 0; try { s = statSync(join(from, n)).size; } catch {} return `${s}\t${n}\n`; }).join(''));
-      try { out = names.length ? live('send', args, list) : execFileSync('rsync', [...args, ...sources, `${to}/`], { ...run, stdio: ['ignore', 'pipe', 'pipe'] }); }
+      try { out = names.length ? live('send', args, list) : rsync([...args, ...sources, `${to}/`], run); }
       finally { rmSync(tmp, { recursive: true, force: true }); }
-    } else out = progress ? live('scan', args) : execFileSync('rsync', [...args, ...sources, `${to}/`], { ...run, stdio: ['ignore', 'pipe', 'pipe'] });
+    } else out = progress ? live('scan', args) : rsync([...args, ...sources, `${to}/`], run);
     const num = (re: RegExp) => { const m = out.match(re); return m ? Number(m[1].replace(/[,.]/g, '')) : undefined; };
     const done: Push = { ok: true, to, local, dryRun, tier, files: num(/Number of (?:regular )?files transferred: ([\d,.]+)/), bytes: num(/Total transferred file size: ([\d,.]+)/), ...(thumbs ? { thumbs } : {}) };
     if (dryRun) return done;
     // what the hub kept because its copy is newer and differs: said, never replaced (another computer sent it later)
     if (opt.check) say('checking for files that are newer on the hub...');
     if (opt.check) try {
-      const diff = execFileSync('rsync', ['-n', '-a', '-R', '-i', '--existing', ...sshArgs, ...EXCLUDE.flatMap(x => ['--exclude', x]), ...LIGHT, ...sources, `${to}/`], { cwd: from, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 256 << 20, timeout: 600_000 });
+      const diff = rsync(['-n', '-a', '-R', '-i', '--existing', ...sshArgs, ...EXCLUDE.flatMap(x => ['--exclude', x]), ...LIGHT, ...sources, `${to}/`], { cwd: from, maxBuffer: 256 << 20, timeout: 600_000 });
       const newer = diff.split('\n').map(l => l.match(/^[<>]f[.c]s\S*\s+(.+)$/)?.[1]).filter((x): x is string => !!x);
       if (newer.length) done.newer = newer;
     } catch {}
@@ -499,7 +512,7 @@ const newestIn = (dir: string): number => { let n = 0; const walk = (d: string) 
 // known-bugs and released-versions snapshots, the customer-support readings and suggestion sheets). A push leaves a copy in <hub folder>/state-in/<computer>/; the hub folds
 // them into its own state folder: per bug or TR the newest reading, per snapshot file the newest file. Never the
 // settings, a token, a passcode or the To do comments (those are typed on the hub's own pages and stay its own).
-const STATE_FILES = ['ebug-status.json', 'tr-cache.json'], STATE_DIRS = ['crash', 'known-bugs', 'quality', 'cs'];
+const STATE_FILES = ['ebug-status.json', 'tr-cache.json'], STATE_DIRS = ['crash', 'known-bugs', 'quality', 'cs', 'gai'];
 const computer = () => hostname().replace(/\.local$/i, '').replace(/[^\w.-]/g, '-');
 function sendState(to: string, sshArgs: string[], state = STATE_HOME) {
   const have = [...STATE_FILES, ...STATE_DIRS.map(d => `${d}/`)].filter(x => existsSync(join(state, x)));
@@ -508,8 +521,10 @@ function sendState(to: string, sshArgs: string[], state = STATE_HOME) {
   try {
     // through a staging folder so the path on the hub is state-in/<computer>/…
     const stage = join(tmp, 'state-in', computer()); mkdirSync(stage, { recursive: true });
-    execFileSync('rsync', ['-a', '--exclude', '.DS_Store', ...have.map(x => join(state, x).replace(/\/$/, '')), `${stage}/`], { stdio: 'ignore', timeout: 120_000 });
-    execFileSync('rsync', ['-a', '-u', '-R', ...sshArgs, 'state-in/', `${to}/`], { cwd: tmp, stdio: 'ignore', timeout: 600_000 });
+    // copied by Node, not rsync (2026-12-24): rsync reads an absolute Windows path (C:\…) as a host named C, and the
+    // readings of a Windows computer never left it. The files keep their times: the hub takes the newest by time
+    for (const x of have) cpSync(join(state, x), join(stage, x), { recursive: true, preserveTimestamps: true, filter: f => basename(f) !== '.DS_Store' });
+    rsync(['-a', '-u', '-R', ...sshArgs, 'state-in/', `${to}/`], { cwd: tmp, quiet: true, timeout: 600_000 });
   } catch {} finally { rmSync(tmp, { recursive: true, force: true }); }
 }
 /** On the hub: fold what the other computers sent into this computer's own state folder. Returns how many files changed. */
@@ -531,6 +546,44 @@ export function mergeState(folder = hubFolder(), state = STATE_HOME): number {
   return changed;
 }
 
+// ---- answers typed on the hub's pages --------------------------------------------------------------------------------
+// Anyone may save an answer to a table's Open question on the hub's Cases page (user, 2026-12-28). The hub keeps them
+// in its own state folder (answers/<product>/<feature>.json; lib/questions.ts says why and how they are merged), and
+// they are the one thing a working computer reads back from the hub: over the pages' address (GET /__answers), since
+// the push key reads no file. A computer that is the hub shares the state folder and has them already.
+const FEATURE_ID = /^[a-z0-9-]+\/[a-z0-9-]+$/;
+export const answersInbox = (feature: string, state = STATE_HOME) => join(state, 'answers', `${feature}.json`);
+/** On the hub: every inbox, by feature. */
+export function hubAnswers(state = STATE_HOME): Record<string, unknown> {
+  const out: Record<string, unknown> = {}, root = join(state, 'answers');
+  for (const product of dirsOf(root)) for (const f of (() => { try { return readdirSync(join(root, product)); } catch { return []; } })()) {
+    const feature = `${product}/${f.replace(/\.json$/, '')}`; if (!f.endsWith('.json') || !FEATURE_ID.test(feature)) continue;
+    const j = json(join(root, product, f)); if (j && typeof j === 'object') out[feature] = j;
+  }
+  return out;
+}
+/** On a working computer: bring the hub's inboxes into this computer's state folder. Never throws. */
+export async function fetchHubAnswers(state = STATE_HOME): Promise<{ ok: boolean; changed: string[]; why?: string }> {
+  const address = hubAddress();
+  if (process.env.SPEC_AGENT_V2_NO_HUB || !address) return { ok: true, changed: [] };
+  if (isHub()) return { ok: true, changed: [] };
+  try {
+    const r = await fetch(new URL('/__answers', address), { signal: AbortSignal.timeout(5_000) });
+    if (r.status === 401) return { ok: false, changed: [], why: 'the hub asks other computers for its passcode' };
+    if (r.status === 404) return { ok: false, changed: [], why: 'the hub\'s pages do not have this yet (they follow origin/main)' };
+    if (!r.ok) return { ok: false, changed: [], why: `HTTP ${r.status}` };
+    const all = await r.json() as Record<string, unknown>, changed: string[] = [];
+    for (const [feature, entries] of Object.entries(all ?? {})) {
+      if (!FEATURE_ID.test(feature) || !entries || typeof entries !== 'object' || Array.isArray(entries)) continue;
+      const clean = Object.fromEntries(Object.entries(entries).filter(([k, a]: [string, any]) => /^(?:[a-z]+:)?Q-\d+$/.test(k) && a && typeof a.answer === 'string' && typeof a.at === 'string'));
+      const f = answersInbox(feature, state), text = JSON.stringify(clean, null, 2) + '\n';
+      if ((() => { try { return readFileSync(f, 'utf8'); } catch { return ''; } })() === text) continue;
+      mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, text); changed.push(feature);
+    }
+    return { ok: true, changed };
+  } catch (e) { return { ok: false, changed: [], why: /timeout|abort/i.test(String((e as Error).name + (e as Error).message)) ? 'the hub\'s pages did not answer' : 'the hub\'s pages cannot be reached from this computer' }; }
+}
+
 // ---- asking for a push without waiting for it --------------------------------------------------------------------
 // A recorded case, a checkpoint, a Save and the pages server's timer ask; the push runs in its own process, so the
 // asker goes on. Nothing happens where there is no hub to send to, in the hub's own folder, or for a folder outside
@@ -546,7 +599,7 @@ export function kickPush(opt: { scope?: string; run?: string; tier?: Tier; gapMs
   all[key] = Date.now();
   try { mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, JSON.stringify(all)); } catch {}
   const args = [join(ROOT, 'scripts', 'hub.ts'), 'push', ...(run ? ['--run', run] : opt.scope ? [opt.scope] : []), ...(tier === 'light' ? ['--light'] : []), '--quiet'];
-  try { spawn(process.execPath, args, { cwd: ROOT, detached: true, windowsHide: true, stdio: 'ignore' }).unref(); return true; } catch { return false; }
+  try { spawn(process.execPath, args, { cwd: ROOT, detached: true, stdio: 'ignore', windowsHide: true }).unref(); return true; } catch { return false; }
 }
 /** The feature (`<product>/<feature>`) a run folder belongs to, or undefined. */
 export const featureOf = (runDir: string): string | undefined => relative(ROOT, resolve(runDir)).split(sep).join('/').match(/^library\/([a-z0-9-]+\/[a-z0-9-]+)\//)?.[1];
@@ -580,7 +633,7 @@ function mark(to: string, local: boolean, sshArgs: string[], scope: string | und
     mkdirSync(join(tmp, 'pushes'));
     writeFileSync(join(tmp, 'pushes', `${name}.json`), JSON.stringify({ computer: name, at: new Date().toISOString(), scope: scope ?? 'everything', tier: p.tier, files: p.files, bytes: p.bytes, running: runningNow(from) }, null, 1));
     if (sent) writeFileSync(join(tmp, 'pushes', `${name}.folders.json`), JSON.stringify(sent));
-    execFileSync('rsync', ['-a', '-R', ...sshArgs, 'pushes/', `${to}/`], { cwd: tmp, stdio: 'ignore', timeout: 60_000 });
+    rsync(['-a', '-R', ...sshArgs, 'pushes/', `${to}/`], { cwd: tmp, quiet: true, timeout: 60_000 });
   } catch {} finally { rmSync(tmp, { recursive: true, force: true }); }
 }
 export type PushMark = { computer: string; at: string; scope: string; tier?: Tier; files?: number; bytes?: number; running?: Running[] };

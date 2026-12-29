@@ -26,7 +26,7 @@ button { font: 600 var(--fs-md) var(--body); color: var(--bg); background: var(-
 </form>
 <script>
 let zh = false; try { zh = localStorage.getItem('spec-agent-v2-lang') === 'zh'; } catch (e) {}
-if (zh) document.querySelectorAll('[data-zh]').forEach(e => e.textContent = e.dataset.zh);
+if (zh) { document.querySelectorAll('[data-zh]').forEach(e => e.textContent = e.dataset.zh); document.documentElement.lang = 'zh-Hant'; document.querySelector('[name=passcode]').setAttribute('aria-label', '通行碼'); }
 // a link to a case or screen keeps its place through the sign-in
 document.querySelector('form').onsubmit = () => { if (location.hash) document.querySelector('[name=next]').value += location.hash; };
 </script>

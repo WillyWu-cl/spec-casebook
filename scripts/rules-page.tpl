@@ -17,7 +17,7 @@ h1 { font: 700 var(--fs-xl)/1.2 var(--display); margin: 24px 0 4px; letter-spaci
 .views { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden }
 .views button { border: 0; background: var(--panel); color: var(--ink); padding: 6px 14px; font-weight: 600 }
 .views button + button { border-left: 1px solid var(--line) }
-.views button[aria-pressed="true"] { background: var(--accent); color: #fff }
+.views button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent, #fff) }
 .bar select, .bar input { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); padding: 6px 10px }
 .bar input { flex: 1 1 200px; min-width: 0 }
 .count { color: var(--muted); font-size: var(--fs-sm); margin: 0 0 12px }

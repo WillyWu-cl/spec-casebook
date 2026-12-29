@@ -4,7 +4,8 @@ This repo turns CyberLink product feature specs (PowerDirector first, any produc
 Follow the skill in `.claude/skills/spec-agent-v2/SKILL.md` and the `references/` file it names for the task. The
 repo also carries its own `ebug-draft-generator` and `ebug-tr-filer` skills for filing failures found while running a
 table; their spec agent v2 overlay (`ebug-tr-filer/references/spec-agent-v2-overlay.md`) comes first. A finished table is turned
-into an AT checklist and AT code with the `at-conversion` skill. Edit skills only under
+into an AT checklist and AT code with the `at-conversion` skill. A program a script needs and the computer lacks
+is installed with the `install` skill (`node scripts/install.ts <part>`), not by hand. Edit skills only under
 `.claude/skills/`, then run `node scripts/sync-skills.ts` to copy them to `.codex/skills/` (`check.ts` warns when the
 two differ).
 
@@ -59,7 +60,7 @@ them all):
 | Any Figma read, the control and arrow inventory, and the design check | `preferences/figma.md` (19 rules) |
 | Planning or running any segment on a phone, a recheck, or a phase wrap-up | `preferences/runs.md` (32 rules) |
 | Verifying bugs on a TR or writing a QA Report | `preferences/qa-reports.md` (9 rules) |
-| Making an HTML page or run comparison report, changing the Dashboard, To do summaries or roadmap | `preferences/pages.md` (33 rules) |
+| Making an HTML page or run comparison report, changing the Dashboard, To do summaries or roadmap | `preferences/pages.md` (34 rules) |
 | Converting a table to AT or reading an AT repo | `preferences/at.md` (5 rules) |
 
 Add a new standing preference dated, in one line, and put the full rule in the skill or reference file that applies it:

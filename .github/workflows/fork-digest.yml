@@ -1,5 +1,5 @@
 # Weekday digest for the people who forked this repo (user, 2026-12-23).
-# At 08:00 Taipei from Monday to Friday, when main has commits the last digest did not list, a comment goes on one pinned issue: the new commits
+# Early each morning from Monday to Friday (02:17 Taipei, or later when GitHub's scheduler is busy; see `schedule`), when main has commits the last digest did not list, a comment goes on one pinned issue: the new commits
 # and an @mention of every fork's owner, so GitHub notifies them (by email where their own notification settings say
 # so). No mail account or secret: only the workflow's own token. The fork list is read fresh on every run. A day with
 # no new commit posts nothing; Monday's digest covers the weekend. Each comment ends with a hidden marker of the commit it reached; the next run starts
@@ -7,7 +7,13 @@
 name: Fork digest
 on:
   schedule:
-    - cron: '0 0 * * 1-5'   # 08:00 Taipei, Monday to Friday (00:00 UTC the same day)
+    # In the small hours, so the digest is there when the working day starts (user, 2026-12-28): asked for at 02:17
+    # Taipei, Monday to Friday (18:17 UTC the day before, hence Sunday to Thursday). It was 08:00 Taipei at first
+    # ('0 0 * * 1-5', the right time), but GitHub starts scheduled runs late when it is busy and promises no start
+    # time: the first two digests came at 13:28 and 13:12 Taipei (2026-12-24, 2026-12-25). Even five hours late, this
+    # one is posted by about 07:30. The minute is off the hour, GitHub's busiest. A commit made later in the morning
+    # is in the next day's digest.
+    - cron: '17 18 * * 0-4'
   workflow_dispatch:
 permissions:
   contents: read
@@ -59,7 +65,7 @@ jobs:
           if [ -z "$mentions" ]; then echo "No forks to notify."; exit 0; fi
 
           if [ -z "$issue" ]; then
-            url=$(gh issue create -R "$REPO" --title "$TITLE" --body "One comment each weekday morning (08:00 Taipei), on days when \`$branch\` changed, listing the new commits and mentioning everyone who forked this repo. Posted by the Fork digest workflow (\`.github/workflows/fork-digest.yml\`). To stop the notifications, unsubscribe from this issue.")
+            url=$(gh issue create -R "$REPO" --title "$TITLE" --body "One comment early each weekday morning (Taipei time), on days when \`$branch\` changed, listing the new commits and mentioning everyone who forked this repo. Posted by the Fork digest workflow (\`.github/workflows/fork-digest.yml\`). To stop the notifications, unsubscribe from this issue.")
             issue=${url##*/}
             gh issue pin "$issue" -R "$REPO" || true
           fi

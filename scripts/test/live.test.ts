@@ -6,7 +6,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { checkCrash, crashView, saveCrash } from '../lib/crash.ts';
-import { hotfixBase, markHotfixes, qualityView, refreshQuality, suggestTable, toQBug } from '../lib/quality.ts';
+import { customerSummary, hotfixBase, markHotfixes, qualityView, refreshQuality, suggestTable, toQBug } from '../lib/quality.ts';
 import { forecastAt, groupOf, importWeekly, isOlderVersion, knownBugs, knownFigures, nextRelease, projectOf, refreshKnownBugs, versionOf, weekDue, weekOf } from '../lib/known-bugs.ts';
 
 const now = new Date('2026-12-10T04:00:00Z');
@@ -147,6 +147,15 @@ test('known bugs: one point a week with the list as it stood, as the team\'s rep
   assert.deepEqual(['2026-11-23', '2026-11-30', '2026-12-07', '2027-02-08', '2027-02-15'].map(d => forecastAt(rep, d)), [null, 40, 39, 30, null]);
 });
 
+test('a release summary can only cover current customer-service eBugs', () => {
+  const saved = { en: 'Export failed', zh: '輸出失敗', codes: ['CS1'], by: 'Test', at: '2026-12-23' };
+  assert.equal(customerSummary(saved, ['CS1'])?.newer, 0);
+  assert.equal(customerSummary(saved, ['CS1', 'CS2'])?.newer, 1);
+  assert.equal(customerSummary({ ...saved, codes: ['CS1', 'forum'] }, ['CS1']), null);
+  assert.equal(customerSummary(saved, []), null);
+  assert.equal(customerSummary(undefined, ['CS1']), null);
+});
+
 test('released versions: before and after GM, DRE, shares, the KPI light, and the open bugs by create and close time', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'quality-'));
   assert.equal(suggestTable('PDR-A 16.9.0 - [AIAgent] AI Video Enhance: thumbnail shown first', ['pdr/video-enhance', 'pdr/ai-mini-drama']), 'pdr/video-enhance');
@@ -163,9 +172,43 @@ test('released versions: before and after GM, DRE, shares, the KPI light, and th
   assert.deepEqual([r.released, r.before, r.escaped, r.listed, r.qa, r.cs, r.escapes_s12, r.dre, r.s12_share, r.ai_share], [true, 2, 1, 2, 1, 1, 0, 66.7, 50, 25]);
   assert.deepEqual(r.escapes.map(e => [e.code, e.cs, e.open]), [['A3', false, true], ['C1', true, true]]);
   // customer service's one is S3 and QA's own S2 does not count: that threshold is met, the crash one cannot be judged; the next version is not judged
-  assert.deepEqual([r.light, r.checks.find(c => c.kpi === 'escapes_s12')!.met, v.rows[0].released, v.rows[0].light, v.kpi_set], ['amber', true, false, 'none', false]);
+  assert.deepEqual([r.light, r.checks.find(c => c.kpi === 'escapes_s1')!.met, v.rows[0].released, v.rows[0].light, v.kpi_set], ['amber', true, false, 'none', false]);
   // open on a Monday = filed by then and not yet closed
   assert.deepEqual(v.trend.slice(-2), [{ monday: '2026-11-30', open: 3, s12: 2 }, { monday: '2026-12-07', open: 4, s12: 3 }]);
+});
+
+test('release KPIs use only CS S1s and allow a drop of exactly 0.05 percentage points at D+7', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'release-kpi-')), crashDir = mkdtempSync(join(tmpdir(), 'release-crash-'));
+  const ticket = (severity: number) => ({ BugCode: 'C1', Status: 'Close', ProductName: 'PowerDirector Mobile for Android',
+    ShortDescription: 'PDR-A 16.9.0 - [CS] Export', EbugSeverity: severity, TemplateName: 'Generic v16.9',
+    CreateTime: '2026-12-05T10:00:00', CloseTime: '2026-12-06T10:00:00' });
+  const snapshot = (severity: number) => refreshQuality('pdr', 'android', { dir, today: '2026-12-10',
+    search: async (_c, page) => page === 1 ? [ticket(severity), { ...ticket(1), BugCode: 'QA1', ShortDescription: 'PDR-A 16.9.0 - internal' }] : [] });
+  const release = (version: string, affected: number) => ({ version, launched: '2026-12-03',
+    days: Array.from({ length: 7 }, (_, i) => ({ date: `2026-12-0${3 + i}`, users: 100000, affected_users: affected })) });
+  const view = () => qualityView('pdr', 'android', { dir, crashDir, now: now.getTime() }).rows.find(r => r.version === '16.9.0')!;
+  const read = (...releases: object[]) => {
+    saveCrash('pdr', 'android', checkCrash(draft({ releases }), 'Test', now), crashDir);
+    return view();
+  };
+  const previous = release('16.8.1', 240);
+  await snapshot(2);
+  const atLimit = read(release('16.9.0', 290), previous);
+  assert.deepEqual([atLimit.light, atLimit.escapes_s1, atLimit.escapes_s12, atLimit.crit_unsaid], ['green', 0, 1, 1]);
+  assert.deepEqual(atLimit.checks, [{ kpi: 'escapes_s1', value: 0, limit: 0, met: true },
+    { kpi: 'crash_vs_previous', value: 99.71, limit: 99.71, previous: 99.76, previous_version: '16.8.1', met: true }]);
+  assert.equal(read(release('16.9.0', 291), previous).light, 'red');
+  assert.equal(read(release('16.9.0', 289), previous).light, 'green');
+  assert.equal(read(release('16.9.0', 240), previous).light, 'green');
+  assert.equal(read(release('16.9.0', 230)).light, 'amber');
+  const partial = release('16.9.0', 230);
+  partial.days.splice(1, 1);
+  assert.equal(read(partial, previous).light, 'amber');
+  assert.equal(read(release('16.9.0', 230), previous).light, 'green');
+  await snapshot(1);
+  const failed = view();
+  assert.deepEqual([failed.light, failed.escapes_s1, failed.checks[0].met], ['red', 1, false]);
+  assert.equal(read(partial, previous).light, 'red');
 });
 
 test('a CS tag with its ticket number is still the tag (2026-12-18)', () => {
@@ -223,4 +266,32 @@ test('a customer\'s report counts for the version the customer was on, else the 
   const where = Object.fromEntries(v.rows.flatMap(r => r.escapes.filter(e => e.counted).map(e => [e.code, r.version])));
   assert.deepEqual([where.K1, where.K2, where.K4 && !where.K5], ['16.7.0', '16.8.0', true]);
   const k6 = v.rows.flatMap(r => r.escapes).find(e => e.code === 'K6')!; assert.deepEqual([k6.fix, k6.fix_version], ['later', '17.0.0']);
+});
+
+test('a customer\'s eBug eCL closed as not reproducible is listed under its version, in no figure (2026-12-28)', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'quality-'));
+  const row = (BugCode: string, ShortDescription: string, CreateTime: string, over: object = {}) => ({ BugCode, Status: 'NotReproducible', ProductName: 'PowerDirector Mobile for Android', ShortDescription, EbugSeverity: 2, CreateTime: `${CreateTime}T10:00:00`, CloseTime: '2026-12-20T10:00:00', TemplateName: 'Generic v17.0', Creator: 'QA_ONE', ...over });
+  const cs = { TemplateName: '[CS] PowerDirector for Android' };
+  const rows = [
+    // the version eCL holds for the customer: a hotfix counts for the version it followed
+    row('N1', '_CS: PDRA export fails CS003210000', '2026-11-20', { ...cs, EbugSeverity: 1 }),
+    // a QA-filed [CS…] title: the release out when its ticket was opened (a higher number was filed on 11-10)
+    row('N2', 'PDR-A 17.0.0 - [CS003200000] Captions', '2026-12-18'), row('K3', 'PDR-A 16.8.1 - [CS003200500] Audio', '2026-11-10', { Status: 'Close' }),
+    // the customer was on a version older than the roadmap: on no version
+    row('N3', '_CS: PDRA old version CS003100000', '2026-01-20', cs),
+    // not a customer's, and a customer's closed as not a bug: neither is a problem QA could not reproduce
+    row('N4', 'PDR-A 17.0.0 - Timeline: plain QA bug', '2026-12-18'), row('N5', '_CS: PDRA works as designed CS003213000', '2026-11-20', { ...cs, Status: 'NAB' }),
+    // status spelling as eCL may give it
+    row('N6', '_CS: PDRA spaced status CS003214000', '2026-11-21', { ...cs, Status: 'Not Reproducible' })];
+  const version = async (code: string) => ({ N1: '16.7.4', N3: '15.9.0', N5: '16.7.4', N6: '16.7.0' })[code] ?? '';
+  await refreshQuality('pdr', 'android', { search: async (_c, page) => page === 1 ? rows : [], today: '2026-12-21', dir, version });
+  const v = qualityView('pdr', 'android', { dir, crashDir: mkdtempSync(join(tmpdir(), 'nocrash-')), now: Date.parse('2026-12-21T04:00:00Z') });
+  const at = (ver: string) => v.rows.find(r => r.version === ver)!;
+  assert.deepEqual(at('16.7.0').not_reproduced.map(b => [b.code, b.severity, b.named, b.status]), [['N1', 1, '16.7.4', 'NotReproducible'], ['N6', 2, '16.7.0', 'Not Reproducible']]);
+  assert.deepEqual(at('16.8.0').not_reproduced.map(b => [b.code, b.named, b.reported]), [['N2', '17.0.0', '2026-11-10']]);
+  assert.deepEqual(v.not_reproduced_unversioned.map(b => [b.code, b.named]), [['N3', '15.9.0']]);
+  // in no figure: neither a CS eBug of the version nor an S1 against its KPI
+  assert.deepEqual([at('16.7.0').escaped, at('16.7.0').cs, at('16.7.0').escapes_s1, at('16.7.0').escapes.length], [0, 0, 0, 0]);
+  const listed = [...v.rows.flatMap(r => r.not_reproduced), ...v.not_reproduced_unversioned].map(b => b.code).sort();
+  assert.deepEqual(listed, ['N1', 'N2', 'N3', 'N6']);
 });

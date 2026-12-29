@@ -1,0 +1,12 @@
+# add-neon-images.steps for the Samsung A55 (1080 x 2340, font scale 1.15): the first row of Add Media is at y 780.
+# Adds the three neon night-city pictures (/sdcard/Pictures/neon-city, the newest photos) as reference images.
+# Starts: generator page with no reference image. Ends: generator page with 「Import Reference Image(3/10)」 and a screenshot $1.
+id layout_reference_image_empty
+wait 4
+# the first row of Add Media (look at the screenshot: newer photos would push the neon ones down)
+tap 198 780
+tap 540 780
+tap 880 780
+lbl Next
+waitfor "Import Reference Image(3/10)" --timeout 20
+shot $1

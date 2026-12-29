@@ -1,67 +1,39 @@
 {
   "product": "pdr",
   "platform": "ios",
-  "written_at": "2026-12-23T03:05:37.350Z",
+  "written_at": "2026-12-28T06:56:01.421Z",
   "by": "Claude",
-  "fingerprint": "4e2606905f2e9a62",
+  "fingerprint": "b88360b4970a55f6",
   "facts": {
     "product": "pdr",
     "product_name": "PowerDirector",
     "platform": "ios",
-    "today": "2026-12-23",
+    "today": "2026-12-28",
     "versions": [
       {
-        "version": "17.0.0",
-        "gm": "2026-12-30",
+        "version": "17.1.0",
+        "gm": "2027-01-18",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 7,
+        "days_to_gm": 21,
         "uncovered_items": [
-          "Switch data integration from Mixpanel to UMA"
+          "Cinematic Reel Creator supports seedance 2.0 templates",
+          "Support Photo Enhancer in Timeline",
+          "Credit security enhancement",
+          "Result video, image with AIGC Watermark (visible)",
+          "AI-Generated Content Labels",
+          "Switch data integration from Mixpanel to UMA",
+          "T2V Inspiration (10)",
+          "V2V Template: Template page (5)"
         ],
-        "tables": [
-          {
-            "feature": "pdr/recent-task-model-info",
-            "title": "Recent Task Model Info",
-            "cases": 125,
-            "ran": 0,
-            "pass": 0,
-            "fail": 0,
-            "blocked": 0,
-            "not_run": 125,
-            "last_run": "",
-            "tested_on": "",
-            "running": false,
-            "drafts": 0,
-            "questions_open": 6,
-            "answers_to_apply": 0,
-            "notes_open": 0,
-            "bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "design_bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "mui_bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "mui": "due",
-            "design": "due",
-            "at": "waiting",
-            "blocked_why": [],
-            "owners": []
-          }
-        ]
+        "tables": []
       },
       {
         "version": "17.3.0",
         "gm": "2027-04-02",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 100,
+        "days_to_gm": 95,
         "uncovered_items": [
           "AI Assistant (Entry in Timeline, assistant base)",
           "AI Transition in Reel Creator and new templates",
@@ -162,11 +134,21 @@
         "gm": "2027-05-14",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 142,
+        "days_to_gm": 137,
         "uncovered_items": [
           "Story to video",
           "Text to SFX (11Labs)",
           "Stylized Text (花字) with new templates",
+          "Make reset button style consistent",
+          "Refine Text animation duration adjustment UI",
+          "Resize the framework for the GDPR (dark/light mode) [Landscape]",
+          "Filter/Effect Overlay(Decor)/ Background support my favorite",
+          "OK/Cancel button and category list are each on a separate line in the UI",
+          "Make Tasks in My Artwork Easier to Manage (batch delete)",
+          "Cannot apply Motion for video/photo at master track",
+          "Standardize Global Trim Component across Motion Swap, Slow Motion, Upscaler, Media Picker Trim Page",
+          "Soundstripe unlock 15 songs for free user",
+          "(Beats Marker) PiP 對齊bearts marker時，要能snap/震動",
           "Credit security enhancement",
           "Title Animation: In >> Emphasis & Spinning (5)",
           "Video Effect: Motion (8)",
@@ -187,6 +169,64 @@
             "running": false,
             "drafts": 0,
             "questions_open": 25,
+            "answers_to_apply": 0,
+            "notes_open": 0,
+            "bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "design_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui": "due",
+            "design": "due",
+            "at": "waiting",
+            "blocked_why": [],
+            "owners": []
+          }
+        ]
+      },
+      {
+        "version": "17.6.0",
+        "gm": "2027-08-06",
+        "stage": "later",
+        "ongoing": true,
+        "days_to_gm": 221,
+        "uncovered_items": [
+          "Auto Edit v2",
+          "[TTS] Auto-split voiceovers & captions into editable timeline clips",
+          "[AI Mini Drama] Support batch generation for multi-episode workflows",
+          "Auto Reframe",
+          "Transition settings show floating slider should change to panel",
+          "Should auto sync. captions and video after adjusting video speed",
+          "Select the object on preview directly, even it’s covered by another object",
+          "Template page support category",
+          "Result video, image with AIGC Watermark (visible) + 掛上 meta data",
+          "Storytelling template selection relayout for better understanding (to increase user retention)",
+          "Auto Captions UIUX Revamp",
+          "Expand caption translation & to all supported UI languages",
+          "MGT: Text Color and Graphics Color panel layouts should be consistent"
+        ],
+        "tables": [
+          {
+            "feature": "pdr/recent-task-model-info",
+            "title": "Recent Task Model Info",
+            "cases": 125,
+            "ran": 0,
+            "pass": 0,
+            "fail": 0,
+            "blocked": 0,
+            "not_run": 125,
+            "last_run": "",
+            "tested_on": "",
+            "running": false,
+            "drafts": 0,
+            "questions_open": 6,
             "answers_to_apply": 0,
             "notes_open": 0,
             "bugs": {
@@ -232,57 +272,41 @@
   "comments_read": [],
   "agentic": {
     "headline": {
-      "en": "Six things block the iOS 17.0.0 GM on 12-30. The biggest: none of the 125 cases of Recent Task Model Info has run on iOS, because RD (NeoShen) is still building the feature and QA has no iOS 17.0.0 build. PM also has six open questions on it, no tester is named, and the roadmap item 「Switch data integration from Mixpanel to UMA」 has no table.",
-      "zh": "iOS 17.0.0 將於 12-30 GM，目前有 6 件事擋住 GM。最大的一件：Recent Task Model Info 的 125 個案例在 iOS 上一個都還沒跑，因為 RD（NeoShen）仍在開發，QA 還沒有 iOS 17.0.0 build。另外 PM 有 6 個待答問題、尚未指定測試負責人，路線圖項目「Switch data integration from Mixpanel to UMA」也還沒有表格。"
+      "en": "Five things block the iOS 17.1.0 GM on 2027-01-18. The biggest: the version has no test table yet. Eight of its roadmap items have no cases, and QA must decide now which get a table and ask for their specs. PM (Phoebe Chang) also needs to confirm whether Video Enhance ships in 17.1.0 or 17.4.0, because the roadmap lists it under both and its 233 cases have never run on iOS.",
+      "zh": "iOS 17.1.0 將於 2027-01-18 GM，目前有 5 件事擋住 GM。最大的一件：這個版本還沒有任何測試表格，8 個路線圖項目都沒有案例，QA 現在就要決定哪些要建表並索取 spec。另外需要 PM（Phoebe Chang）確認 Video Enhance 是在 17.1.0 還是 17.4.0 上線：路線圖在兩個版本都列了這一項，而它的 233 個案例在 iOS 上從未執行過。"
     },
     "versions": [
       {
-        "version": "17.0.0",
+        "version": "17.1.0",
         "status": {
-          "en": "GM is on 12-30. Its one table, Recent Task Model Info (125 cases), is written but has no result on iOS: its Jira ticket is still in RD's hands, and the newest iOS builds sent to QA, on 12-22, are still 16.9.0. Six PM questions are open, and the design check and the MUI test have not started. The roadmap item 「Switch data integration from Mixpanel to UMA」 has no table. Nobody is named as this table's tester on iOS yet.",
-          "zh": "GM 在 12-30。唯一的表格 Recent Task Model Info（125 個案例）已寫好，但在 iOS 上沒有任何結果：Jira 上的單仍在 RD 手上，12-22 送到 QA 的最新 iOS build 也還是 16.9.0。有 6 個 PM 待答問題，設計比對與 MUI 測試都還沒開始。路線圖項目「Switch data integration from Mixpanel to UMA」沒有表格。這個表格在 iOS 上還沒有指定測試負責人。"
+          "en": "GM is on 2027-01-18 and nothing is prepared for it on iOS yet: no table, no draft, no result. Eight roadmap items have no cases, among them Support Photo Enhancer in Timeline, the seedance 2.0 templates of Cinematic Reel Creator, the visible AI watermark and the AI-Generated Content Labels. The roadmap also lists Video Enhance (portrait) under this version and again under 17.4.0; its table is filed under 17.4.0. No tester is named for this version on iOS.",
+          "zh": "GM 在 2027-01-18，iOS 上還沒有為這個版本準備任何東西：沒有表格、沒有草稿、也沒有結果。8 個路線圖項目沒有案例，包括 Support Photo Enhancer in Timeline、Cinematic Reel Creator 的 seedance 2.0 範本、可見的 AI 浮水印，以及 AI-Generated Content Labels。路線圖同時把 Video Enhance（直向）列在這個版本和 17.4.0，而它的表格目前歸在 17.4.0。這個版本在 iOS 上還沒有指定測試負責人。"
         },
         "next": [
           {
             "do": {
-              "en": "Give QA an iOS 17.0.0 build that contains Recent Task Model Info",
-              "zh": "提供含 Recent Task Model Info 的 iOS 17.0.0 build 給 QA"
+              "en": "Confirm whether Video Enhance (portrait) ships on iOS in 17.1.0 or in 17.4.0",
+              "zh": "確認 Video Enhance（直向）在 iOS 上是 17.1.0 還是 17.4.0 上線"
             },
             "why": {
-              "en": "The first run, the design check and the MUI test all wait on it. Each day it is late leaves less time to find and fix problems before the 12-30 GM.",
-              "zh": "第一次執行、設計比對與 MUI 測試都在等這個 build。每晚一天，12-30 GM 前能找出並修正問題的時間就更少。"
-            },
-            "who": "RD",
-            "owner": "NeoShen",
-            "gm": true,
-            "when": "now",
-            "feature": "pdr/recent-task-model-info",
-            "link": "progress"
-          },
-          {
-            "do": {
-              "en": "Answer the six open questions on Recent Task Model Info",
-              "zh": "回覆 Recent Task Model Info 的 6 個待答問題"
-            },
-            "why": {
-              "en": "They decide what the cases expect, for example whether Text to Image shows its model and what older tasks show. Without them the first run judges those cases on assumptions.",
-              "zh": "這些答案決定案例的預期結果，例如 Text to Image 是否顯示模型、舊任務要顯示什麼。沒有答案，第一次執行只能依假設判定這些案例。"
+              "en": "The roadmap lists it under both versions. Its 233 cases are planned for 17.4.0 and have never run on iOS; if it ships in 17.1.0, the first run, the design check and the MUI test must all fit before 2027-01-18.",
+              "zh": "路線圖在兩個版本都列了這一項。它的 233 個案例目前排在 17.4.0，在 iOS 上從未執行過；如果是 17.1.0 上線，第一次執行、設計比對與 MUI 測試都必須趕在 2027-01-18 前完成。"
             },
             "who": "PM",
             "owner": "Phoebe Chang",
             "gm": true,
             "when": "now",
-            "feature": "pdr/recent-task-model-info",
+            "feature": "pdr/video-enhance",
             "link": "cases"
           },
           {
             "do": {
-              "en": "Decide whether 「Switch data integration from Mixpanel to UMA」 gets a test table or is tested by hand",
-              "zh": "決定「Switch data integration from Mixpanel to UMA」要建立測試表格，還是以手動測試"
+              "en": "Decide which of the eight 17.1.0 roadmap items without a table get one",
+              "zh": "決定 17.1.0 沒有表格的 8 個路線圖項目中，哪些要建立表格"
             },
             "why": {
-              "en": "No table covers it. A table needs its spec now to leave time for a run before the 12-30 GM; the Jira ticket is with Sean Kao (RD), who can say what changed.",
-              "zh": "目前沒有任何表格涵蓋。若要建表，現在就需要 spec，才來得及在 12-30 GM 前執行；Jira 上這張單由 Sean Kao（RD）負責，可以向對方確認改了什麼。"
+              "en": "None of them has cases: Support Photo Enhancer in Timeline, the seedance 2.0 templates of Cinematic Reel Creator, credit security, the visible AI watermark, AI-Generated Content Labels, the switch from Mixpanel to UMA and two content packs. The chosen ones need their spec from PM right away; an item with no table and no decision to test it by hand reaches the GM untested.",
+              "zh": "這些項目都還沒有案例：Support Photo Enhancer in Timeline、Cinematic Reel Creator 的 seedance 2.0 範本、點數安全強化、可見的 AI 浮水印、AI-Generated Content Labels、Mixpanel 改接 UMA，以及兩組內容包。決定要建表的項目必須馬上向 PM 索取 spec；既沒有表格、也沒決定改以手動測試的項目，會在沒測過的情況下進 GM。"
             },
             "who": "QA",
             "owner": "QA",
@@ -291,62 +315,57 @@
           },
           {
             "do": {
-              "en": "Run all 125 cases of Recent Task Model Info on iOS for the first time",
-              "zh": "在 iOS 上第一次執行 Recent Task Model Info 的全部 125 個案例"
+              "en": "Decide whether the visible AI watermark and the AI-Generated Content Labels reuse the rows taken out of the AIGC Watermark table",
+              "zh": "決定可見的 AI 浮水印與 AI-Generated Content Labels 是否沿用先前從 AIGC Watermark 表格移除的案例"
             },
             "why": {
-              "en": "It waits on an iOS 17.0.0 build with the feature, and on a named tester. Until it runs, the feature has no test result for the GM and RD has no time left for fixes.",
-              "zh": "要等含此功能的 iOS 17.0.0 build，也要先有人接手測試。沒跑之前，這個功能在 GM 前沒有任何測試結果，RD 也沒時間修正。"
+              "en": "On 12-21 the table went from 332 to 228 cases: the rows on the watermark switch, the AI label and its dialog were removed because the iOS 16.9.0 build has no switch and no visible label, only the signature inside the file. They are kept in the table’s history and can be the start of the 17.1.0 cases.",
+              "zh": "12-21 這個表格從 332 個案例減為 228 個：浮水印開關、AI 標籤及其對話框的案例被移除，因為 iOS 16.9.0 的 build 沒有開關、也沒有可見的標籤，只有寫在檔案裡的簽署。這些案例仍保留在表格的歷史版本中，可以作為 17.1.0 案例的起點。"
             },
-            "who": "Agent",
-            "owner": "QA",
+            "who": "QA",
+            "owner": "Ethan",
             "gm": true,
-            "when": "plan",
-            "by": "2026-12-25",
-            "feature": "pdr/recent-task-model-info",
-            "link": "progress"
-          },
-          {
-            "do": {
-              "en": "Run the design check on Recent Task Model Info",
-              "zh": "對 Recent Task Model Info 執行設計比對"
-            },
-            "why": {
-              "en": "The team requires it before the GM and it has not started on iOS; it needs the same iOS 17.0.0 build as the first run.",
-              "zh": "團隊要求在 GM 前完成，但 iOS 上還沒開始；需要和第一次執行相同的 iOS 17.0.0 build。"
-            },
-            "who": "Agent",
-            "owner": "QA",
-            "gm": true,
-            "when": "plan",
-            "by": "2026-12-28",
-            "feature": "pdr/recent-task-model-info",
-            "link": "design"
-          },
-          {
-            "do": {
-              "en": "Run the MUI test on Recent Task Model Info",
-              "zh": "對 Recent Task Model Info 執行 MUI 測試"
-            },
-            "why": {
-              "en": "The team requires it before the GM and it has not started on iOS; translation fixes need time, so it should follow the first run closely.",
-              "zh": "團隊要求在 GM 前完成，但 iOS 上還沒開始；翻譯修正需要時間，所以應該緊接在第一次執行之後。"
-            },
-            "who": "Agent",
-            "owner": "QA",
-            "gm": true,
-            "when": "plan",
-            "by": "2026-12-28",
-            "feature": "pdr/recent-task-model-info",
+            "when": "now",
+            "feature": "pdr/aigc-watermark",
             "link": "cases"
+          },
+          {
+            "do": {
+              "en": "Write and review the test tables for the 17.1.0 items chosen",
+              "zh": "為選定的 17.1.0 項目撰寫並審閱測試表格"
+            },
+            "why": {
+              "en": "It waits on the decision above and on each item's spec. Tables finished later than this leave no time for a run and for fixes before the GM on 2027-01-18.",
+              "zh": "要等上面的決定和各項目的 spec。表格若晚於這個日期完成，就來不及在 2027-01-18 GM 前執行並修正問題。"
+            },
+            "who": "Agent",
+            "owner": "QA",
+            "gm": true,
+            "when": "plan",
+            "by": "2027-01-06"
+          },
+          {
+            "do": {
+              "en": "Run the new 17.1.0 tables on iOS for the first time, with their design check and MUI test",
+              "zh": "在 iOS 上第一次執行 17.1.0 的新表格，並完成設計比對與 MUI 測試"
+            },
+            "why": {
+              "en": "It waits on the tables and on an iOS 17.1.0 build that contains the features. Until it runs, the version has no test result at all for its GM.",
+              "zh": "要等表格完成，以及含這些功能的 iOS 17.1.0 build。在執行之前，這個版本在 GM 前沒有任何測試結果。"
+            },
+            "who": "Agent",
+            "owner": "QA",
+            "gm": true,
+            "when": "plan",
+            "by": "2027-01-13"
           }
         ]
       },
       {
         "version": "17.3.0",
         "status": {
-          "en": "GM is on 2027-04-02. The two Reel Creator tables (AI Transition with 94 cases, Opus5.5 with 98) are written and have not run on iOS; 51 PM questions are open on them. Twenty-two roadmap items of this version have no table yet. Nobody is named as these tables' tester on iOS yet.",
-          "zh": "GM 在 2027-04-02。兩個 Reel Creator 表格（AI Transition 94 個案例、Opus5.5 98 個）已寫好，尚未在 iOS 上執行，共有 51 個 PM 待答問題。此版本另有 22 個路線圖項目還沒有表格。這兩個表格在 iOS 上還沒有指定測試負責人。"
+          "en": "GM is on 2027-04-02. The two Reel Creator tables (AI Transition with 94 cases, Opus5.5 with 98) are written and have not run on iOS; 51 PM questions are open on them. The roadmap reworded both items' titles, so it shows them as having no table although they do; twenty other roadmap items of this version really have none. Nobody is named as these tables' tester on iOS yet.",
+          "zh": "GM 在 2027-04-02。兩個 Reel Creator 表格（AI Transition 94 個案例、Opus5.5 98 個）已寫好，尚未在 iOS 上執行，共有 51 個 PM 待答問題。路線圖改了這兩個項目的標題，所以畫面上顯示它們沒有表格，實際上是有的；此版本另外 20 個路線圖項目則確實還沒有表格。這兩個表格在 iOS 上還沒有指定測試負責人。"
         },
         "next": [
           {
@@ -372,8 +391,8 @@
               "zh": "等 iOS build 有新範本後，在 iOS 上執行兩個 Reel Creator 表格"
             },
             "why": {
-              "en": "None of the 192 cases has a result on iOS, and the run cannot start before a build carries the templates.",
-              "zh": "192 個案例在 iOS 上都還沒有結果，而且要等 build 帶有這些範本才能開始。"
+              "en": "None of the 192 cases has a result on iOS, and the run cannot start before a build carries the templates. The design check and the MUI test follow on the same build.",
+              "zh": "192 個案例在 iOS 上都還沒有結果，而且要等 build 帶有這些範本才能開始。設計比對與 MUI 測試會接著在同一個 build 上進行。"
             },
             "who": "Agent",
             "owner": "QA",
@@ -385,8 +404,8 @@
           },
           {
             "do": {
-              "en": "Decide which of the 22 roadmap items of 17.3.0 without a table get one",
-              "zh": "決定 17.3.0 沒有表格的 22 個路線圖項目中，哪些要建立表格"
+              "en": "Decide which of the 20 other roadmap items of 17.3.0 without a table get one",
+              "zh": "決定 17.3.0 其餘 20 個沒有表格的路線圖項目中，哪些要建立表格"
             },
             "why": {
               "en": "Only the two Reel Creator items are being prepared. Each of the others needs its spec early enough for a table and a run before the GM, or a decision to test it by hand.",
@@ -403,8 +422,8 @@
       {
         "version": "17.4.0",
         "status": {
-          "en": "GM is on 2027-05-14. Video Enhance (233 cases) is written, has not run on iOS and has 25 open PM questions. Seven roadmap items of this version have no table yet. Nobody is named as this table's tester on iOS yet.",
-          "zh": "GM 在 2027-05-14。Video Enhance（233 個案例）已寫好，尚未在 iOS 上執行，有 25 個 PM 待答問題。此版本另有 7 個路線圖項目還沒有表格。這個表格在 iOS 上還沒有指定測試負責人。"
+          "en": "GM is on 2027-05-14. Video Enhance (233 cases) is written, has not run on iOS and has 25 open PM questions; the roadmap now also lists it under 17.1.0, which PM has to settle. Seventeen roadmap items of this version have no table yet. Nobody is named as this table's tester on iOS yet.",
+          "zh": "GM 在 2027-05-14。Video Enhance（233 個案例）已寫好，尚未在 iOS 上執行，有 25 個 PM 待答問題；路線圖現在也把它列在 17.1.0，需要 PM 確認。此版本另有 17 個路線圖項目還沒有表格。這個表格在 iOS 上還沒有指定測試負責人。"
         },
         "next": [
           {
@@ -413,8 +432,8 @@
               "zh": "回覆 Video Enhance 的 25 個待答問題"
             },
             "why": {
-              "en": "The answers change what the cases expect, so they are needed before its first iOS run.",
-              "zh": "答案會改變案例的預期結果，所以必須在第一次 iOS 執行前提供。"
+              "en": "The answers change what the cases expect, so they are needed before its first iOS run. They are needed far sooner if Video Enhance turns out to ship in 17.1.0.",
+              "zh": "答案會改變案例的預期結果，所以必須在第一次 iOS 執行前提供。如果 Video Enhance 確定在 17.1.0 上線，就需要更早回覆。"
             },
             "who": "PM",
             "owner": "Phoebe Chang",
@@ -430,8 +449,8 @@
               "zh": "在 iOS 上執行 Video Enhance 的 233 個案例"
             },
             "why": {
-              "en": "None of them has a result on iOS; the run waits on an iOS 17.4.0 build with the feature.",
-              "zh": "這些案例在 iOS 上都還沒有結果；要等含此功能的 iOS 17.4.0 build。"
+              "en": "None of them has a result on iOS; the run waits on an iOS build with the feature. The design check and the MUI test follow on the same build.",
+              "zh": "這些案例在 iOS 上都還沒有結果；要等含此功能的 iOS build。設計比對與 MUI 測試會接著在同一個 build 上進行。"
             },
             "who": "Agent",
             "owner": "QA",
@@ -443,12 +462,12 @@
           },
           {
             "do": {
-              "en": "Decide which of the seven 17.4.0 roadmap items without a table get one",
-              "zh": "決定 17.4.0 沒有表格的 7 個路線圖項目中，哪些要建立表格"
+              "en": "Decide which of the 17 roadmap items of 17.4.0 without a table get one",
+              "zh": "決定 17.4.0 沒有表格的 17 個路線圖項目中，哪些要建立表格"
             },
             "why": {
-              "en": "Story to video, Text to SFX, Stylized Text, credit security and the new title and video effects have no cases yet; each needs a spec in time for a table and a run, or a decision to test it by hand.",
-              "zh": "Story to video、Text to SFX、花字、點數安全強化，以及新的標題動畫與影片特效都還沒有案例；每一項都需要及時拿到 spec 以便建表並執行，否則就要決定以手動測試。"
+              "en": "Story to video, Text to SFX, Stylized Text, credit security and the new title and video effects have no cases yet, and ten interface and usability items joined the list. Each needs a spec in time for a table and a run, or a decision to test it by hand.",
+              "zh": "Story to video、Text to SFX、花字、點數安全強化，以及新的標題動畫與影片特效都還沒有案例，另外新增了 10 個介面與操作體驗的調整項目。每一項都需要及時拿到 spec 以便建表並執行，否則就要決定以手動測試。"
             },
             "who": "QA",
             "owner": "QA",
@@ -457,12 +476,70 @@
             "by": "2027-03-15"
           }
         ]
+      },
+      {
+        "version": "17.6.0",
+        "status": {
+          "en": "GM is on 2027-08-06. Recent Task Model Info (125 cases) moved here from the earlier iOS plan: its table is written, has no result on iOS, and six PM questions are open. Its design check and MUI test have not started. Thirteen other roadmap items of this version have no table yet. Nobody is named as this table's tester on iOS yet.",
+          "zh": "GM 在 2027-08-06。Recent Task Model Info（125 個案例）從原本較早的 iOS 排程移到這個版本：表格已寫好，在 iOS 上沒有任何結果，有 6 個 PM 待答問題，設計比對與 MUI 測試也還沒開始。此版本另有 13 個路線圖項目還沒有表格。這個表格在 iOS 上還沒有指定測試負責人。"
+        },
+        "next": [
+          {
+            "do": {
+              "en": "Answer the six open questions on Recent Task Model Info",
+              "zh": "回覆 Recent Task Model Info 的 6 個待答問題"
+            },
+            "why": {
+              "en": "They decide what the cases expect, for example whether Text to Image shows its model and what older tasks show. Without them the first iOS run judges those cases on assumptions.",
+              "zh": "這些答案決定案例的預期結果，例如 Text to Image 是否顯示模型、舊任務要顯示什麼。沒有答案，第一次 iOS 執行只能依假設判定這些案例。"
+            },
+            "who": "PM",
+            "owner": "Phoebe Chang",
+            "gm": true,
+            "when": "plan",
+            "by": "2027-07-07",
+            "feature": "pdr/recent-task-model-info",
+            "link": "cases"
+          },
+          {
+            "do": {
+              "en": "Run all 125 cases of Recent Task Model Info on iOS for the first time",
+              "zh": "在 iOS 上第一次執行 Recent Task Model Info 的全部 125 個案例"
+            },
+            "why": {
+              "en": "It waits on an iOS build that contains the feature and on a named tester. The design check and the MUI test follow on the same build.",
+              "zh": "要等含此功能的 iOS build，也要先有人接手測試。設計比對與 MUI 測試會接著在同一個 build 上進行。"
+            },
+            "who": "Agent",
+            "owner": "QA",
+            "gm": true,
+            "when": "plan",
+            "by": "2027-07-21",
+            "feature": "pdr/recent-task-model-info",
+            "link": "progress"
+          },
+          {
+            "do": {
+              "en": "Decide which of the 13 other roadmap items of 17.6.0 without a table get one",
+              "zh": "決定 17.6.0 其餘 13 個沒有表格的路線圖項目中，哪些要建立表格"
+            },
+            "why": {
+              "en": "Auto Edit v2, Auto Reframe, the Auto Captions revamp and batch generation for AI Mini Drama are among them. Nothing is being prepared for them yet; each needs its spec in time for a table and a run.",
+              "zh": "其中包括 Auto Edit v2、Auto Reframe、Auto Captions 改版，以及 AI Mini Drama 的批次生成。目前都還沒有開始準備；每一項都需要及時拿到 spec 以便建表並執行。"
+            },
+            "who": "QA",
+            "owner": "QA",
+            "gm": true,
+            "when": "plan",
+            "by": "2027-06-01"
+          }
+        ]
       }
     ]
   },
   "at": {
     "headline": {
-      "en": "Nothing on iOS is converted to AT yet, so there are no AT run results to look after; once there are, Angol owns them. AIGC Watermark can be the first: all 228 cases of its shortened table have now been run, and the C2PA signing it checks works. Most of its failures are cases whose wording no longer matches the app, so the table should be corrected first.",
+      "en": "Nothing on iOS is converted to AT yet, so there are no AT run results to look after; once there are, Angol owns them. AIGC Watermark can be the first: all 228 cases of its shortened table have been run, and the C2PA signing it checks works. Most of its failures are cases whose wording no longer matches the app, so the table should be corrected first.",
       "zh": "iOS 目前還沒有任何表格轉成 AT，所以也還沒有 AT 執行結果要處理；之後有結果時由 Angol 負責。AIGC Watermark 可以是第一個：精簡後的 228 個案例都已執行完，所檢查的 C2PA 簽署也正常。失敗的案例大多是案例描述與 App 現況不符，所以應先修正表格。"
     },
     "next": [
@@ -472,8 +549,8 @@
           "zh": "檢視 AIGC Watermark 測試中尚未提交的 9 個 eBug 草稿，決定哪些要提交"
         },
         "why": {
-          "en": "RD cannot fix what is not filed. The most serious of the four new ones: Text to Speech sometimes shows a price of 1 credit and takes 2. The other five are from earlier runs.",
-          "zh": "沒有提交，RD 就無法修正。4 個新草稿中最嚴重的是：Text to Speech 有時顯示 1 點，實際卻扣 2 點。另外 5 個來自先前的測試。"
+          "en": "RD cannot fix what is not filed. The three most serious: Text to Speech can show a price of 1 credit and take 2, a Text to Image that ends in an error keeps its 3 credits, and AI Storytelling and Text to Speech refuse any text containing the word 「a」.",
+          "zh": "沒有提交，RD 就無法修正。最嚴重的三個：Text to Speech 有時顯示 1 點、實際卻扣 2 點；Text to Image 生成失敗後 3 點沒有退還；AI Storytelling 與 Text to Speech 會拒絕任何含有單字「a」的文字。"
         },
         "who": "QA",
         "owner": "Ethan",

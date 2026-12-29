@@ -61,7 +61,7 @@ tr.link td { color: var(--muted) }
 .card a { color: var(--accent) }
 .card code { font: var(--fs-sm) var(--mono); overflow-wrap: anywhere }
 .empty { color: var(--muted); padding: 28px 0 }
-#confirm { font: inherit; font-weight: 650; border: 0; border-radius: var(--r-md); background: var(--accent); color: #fff; padding: 6px 14px; cursor: pointer; min-height: 32px }
+#confirm { font: inherit; font-weight: 650; border: 0; border-radius: var(--r-md); background: var(--accent); color: var(--on-accent, #fff); padding: 6px 14px; cursor: pointer; min-height: 32px }
 #confirm:disabled { opacity: .5; cursor: not-allowed }
 .card.wide { max-width: none; padding: 0; overflow: hidden }
 .block { margin: 0 0 22px }

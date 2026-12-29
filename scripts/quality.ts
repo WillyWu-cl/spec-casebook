@@ -1,7 +1,7 @@
 // Quality after release of a product on one platform (user, 2026-12-11; lib/quality.ts), as the Dashboard's
 // 「Released versions」 tab shows it: a row per version of the roadmap with the bugs found before its GM, the ones
-// found after it (escaped: by customer service, the forum or QA), where each critical one's fix went, hotfixes, DRE, the shares of S1+S2 and of agent-found bugs, crash-free users over
-// the first 7 and 30 days and the KPI light. Reading only; the bugs read stay on this computer, the reasons are in git.
+// CS eBugs that escaped, where each critical fix went, hotfixes, DRE, the shares of S1+S2 and of agent-found bugs, crash-free users over
+// the first 7 and 30 days and the KPI light. Cached readings can sync to the hub. Git keeps the reasons.
 // Usage: node scripts/quality.ts <product> <ios|android|pc|mac> [--cached] [--json]     read eCL now (or not) and print the versions
 //        node scripts/quality.ts <product> <platform> escapes [<version>]               the escaped bugs, with the reason each has, and the written summary
 //        node scripts/quality.ts <product> <platform> due                               the versions whose written summary is missing or older than their newest report
@@ -44,17 +44,23 @@ const v = qualityView(product, platform);
 if (!v.read) fail(`No reading of ${product} ${platformName(platform)} on this computer yet: run it without --cached.`);
 if (process.argv.includes('--json')) console.log(JSON.stringify(v, null, 2));   // no process.exit: a piped reader would get the output cut
 else if (cmd === 'due') {
-  const due = v.rows.filter(r => r.cs + r.forum && (!r.summary || r.summary.newer));
-  console.log(due.length ? due.map(r => `${r.version}: ${r.cs + r.forum} reported by users, ${r.summary ? `${r.summary.newer} since the summary was written` : 'no summary yet'}`).join('\n') : 'Every version users reported a bug on has an up-to-date summary.');
+  const due = v.rows.filter(r => r.cs && (!r.summary || r.summary.newer));
+  console.log(due.length ? due.map(r => `${r.version}: ${r.cs} reported by customer service, ${r.summary ? `${r.summary.newer} since the summary was written` : 'no summary yet'}`).join('\n') : 'Every version with CS eBugs has an up-to-date summary.');
 } else if (cmd === 'escapes') {
-  for (const r of v.rows.filter(r => r.released && r.escapes.length && (!a || r.version === a))) {
+  for (const r of v.rows.filter(r => r.released && (r.escapes.length || r.not_reproduced.length) && (!a || r.version === a))) {
     console.log(`${r.version} (GM ${r.gm}): ${r.escaped} escaped from customer service (also found after GM, in no number: forum ${r.forum}, QA ${r.qa}); S1+S2 escaped ${r.escapes_s12}: ${r.crit_hotfix} fixed by a hotfix, ${r.crit_later} in a later version, ${r.crit_open} not fixed, ${r.crit_unsaid} not said`);
     if (r.summary) console.log(`  Users reported: ${r.summary.en}${r.summary.newer ? ` (${r.summary.newer} reported since)` : ''}`);
     for (const e of r.escapes) console.log(`  ${e.code}  S${e.severity ?? '-'}  ${e.created || '-'.repeat(10)}  ${(e.source === 'qa' ? 'QA after GM' : e.source === 'none' ? 'left out' : e.source).padEnd(11)}  ${(e.fix ? `${e.fix}${e.fix_version ? ` ${e.fix_version}` : ''}` : 'fix not said').padEnd(15)}  ${e.tag?.reason ? `${e.tag.reason}${e.tag.table ? ` → ${e.tag.table}` : ''}` : `no reason yet${e.suggest ? ` (its title names ${e.suggest})` : ''}`}  ${e.short.slice(0, 110)}`);
+    for (const e of r.not_reproduced) console.log(`  ${e.code}  S${e.severity ?? '-'}  ${e.created || '-'.repeat(10)}  ${'not reproduced'.padEnd(11)}  in no number  ${e.short.slice(0, 80)}`);
   }
+  if (!a && v.not_reproduced_unversioned.length) { console.log('Not reproduced by QA, on no version of the roadmap (in no number):'); for (const e of v.not_reproduced_unversioned) console.log(`  ${e.code}  S${e.severity ?? '-'}  ${e.created}  names ${e.named || '-'}  ${e.short.slice(0, 80)}`); }
 } else {
   const p = (x: number | null, d = 1) => x == null ? '–' : `${x.toFixed(d)}%`;
   console.log(`${v.ecl_product}: ${v.read!.bugs} bugs filed since ${v.read!.since}, read ${new Date(v.read!.at).toISOString().slice(0, 16)}Z${v.read!.complete ? '' : ` (read back to ${v.read!.reached} only)`}`);
-  console.log(`KPI thresholds${v.kpi_set ? '' : ' (the review\'s examples; none set in product.json)'}: S1+S2 escaped at most ${v.kpi.escapes_s12_max}${v.kpi.crash_not_below_previous ? '; crash-free users over the first 7 days not below the version before' : ''}${v.kpi.dre_min != null ? `; DRE at least ${v.kpi.dre_min}%` : ''}${v.kpi.crash_free_min != null ? `; crash-free users at least ${v.kpi.crash_free_min}%` : ''}`);
-  for (const r of v.rows) console.log(`  ${r.version.padEnd(8)} GM ${r.gm}  ${(r.released ? r.light : 'next').padEnd(5)}  before ${String(r.before).padStart(4)}  escaped (CS) ${String(r.escaped).padStart(3)} (not counted: forum ${r.forum}, QA ${r.qa}; S1+S2 ${r.escapes_s12}: hotfix ${r.crit_hotfix}, later ${r.crit_later}, open ${r.crit_open})  DRE ${p(r.dre)}  S1+S2 ${p(r.s12_share, 0)}  agent ${p(r.ai_share, 0)}  D+7 ${p(r.d7, 2)}  D+30 ${p(r.d30, 2)}${r.hotfixes.length ? `  hotfix ${r.hotfixes.join(', ')}` : ''}`);
+  const k = v.kpi, thresholds = [`S1 CS eBugs ≤ ${k.escapes_s1_max}`];
+  if (k.crash_not_below_previous) thresholds.push(`D+7 crash-free users may drop at most ${k.crash_tolerance_pp} percentage points from the previous reading`);
+  if (k.dre_min != null) thresholds.push(`DRE ≥ ${k.dre_min}%`);
+  if (k.crash_free_min != null) thresholds.push(`D+7 crash-free users ≥ ${k.crash_free_min}%`);
+  console.log(`KPI thresholds  ${thresholds.join('  ·  ')}`);
+  for (const r of v.rows) console.log(`  ${r.version.padEnd(8)} GM ${r.gm}  ${(r.released ? r.light : 'next').padEnd(5)}  before ${String(r.before).padStart(4)}  escaped (CS) ${String(r.escaped).padStart(3)}  S1 ${r.escapes_s1} (not counted: forum ${r.forum}, QA ${r.qa}; S1+S2 ${r.escapes_s12}: hotfix ${r.crit_hotfix}, later ${r.crit_later}, open ${r.crit_open})  DRE ${p(r.dre)}  S1+S2 ${p(r.s12_share, 0)}  agent ${p(r.ai_share, 0)}  D+7 ${p(r.d7, 3)}  D+30 ${p(r.d30, 2)}${r.hotfixes.length ? `  hotfix ${r.hotfixes.join(', ')}` : ''}`);
 }

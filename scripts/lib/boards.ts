@@ -12,7 +12,7 @@ import { readRegression } from './regression.ts';
 import { atBugFigures, atLink, atReading, readSuites, suiteOf } from './at-results.ts';
 import { tableTr, trInfo } from './tr-info.ts';
 import { roadmapChecked, roadmapConfig } from './roadmap.ts';
-import { designSource } from './design-home.ts';
+import { designHomes, designSource as designSourceOf } from './design-home.ts';
 import { designEbugs } from './design-ebugs.ts';
 
 const NAMES: Record<string, string> = { pdr: 'PowerDirector', phd: 'PhotoDirector' };
@@ -39,6 +39,12 @@ const runCount = (feature: string, platform: string) => {
   const dir = join(tableDir(feature, platform), 'runs');
   return names(dir).filter(n => { try { return statSync(join(dir, n)).isDirectory(); } catch { return false; } }).length;
 };
+
+// One build of the list reads each product's design homes once (2026-12-28: every table with no design plan of its own
+// read every feature.json of its product again, tables x features reads per build); outside a build nothing is kept.
+let homesKept: Map<string, ReturnType<typeof designHomes>> | null = null;
+const homesOf = (product: string) => { const k = homesKept; if (!k) return designHomes(product); let h = k.get(product); if (!h) k.set(product, h = designHomes(product)); return h; };
+const designSource = (feature: string, platform: string) => designSourceOf(feature, platform, homesOf);
 
 // a file's reading, kept until the file changes: the navigation page asks on every view
 const memo = new Map<string, { key: string; value: any }>();
@@ -328,6 +334,10 @@ function atOf(feature: string, platform: string) {
 }
 
 export function listBoards() {
+  homesKept = new Map();
+  try { return listBoardsNow(); } finally { homesKept = null; }
+}
+function listBoardsNow() {
   const products = new Map<string, { id: string; name: string; releases: unknown[]; skipped: unknown; roadmap: unknown; at_suites: unknown[]; features: unknown[] }>();
   for (const id of listFeatures()) {
     const product = id.split('/')[0];

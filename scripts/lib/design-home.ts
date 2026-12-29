@@ -41,10 +41,11 @@ export function screenFilter(serves: Record<string, string>, feature: string): (
 }
 
 /** Where a feature's design check is read from on one platform: its own table, else a home that serves it. */
-export function designSource(feature: string, platform: string): DesignSource {
+export function designSource(feature: string, platform: string, homes?: (product: string) => Map<string, Record<string, string>>): DesignSource {
   const own: DesignSource = { feature, table: tableDir(feature, platform), fdir: featureDir(feature), home: false, keep: () => true };
   if (existsSync(join(own.table, 'design', 'plan.json'))) return own;
-  for (const [home, serves] of designHomes(feature.split('/')[0])) {
+  // `homes`: a caller that asks for many tables at once reads each product's homes once (lib/boards.ts, 2026-12-28)
+  for (const [home, serves] of (homes ?? designHomes)(feature.split('/')[0])) {
     if (home === feature || !(feature in serves) || !existsSync(join(tableDir(home, platform), 'design', 'plan.json'))) continue;
     return { feature: home, table: tableDir(home, platform), fdir: featureDir(home), home: true, keep: screenFilter(serves, feature) };
   }

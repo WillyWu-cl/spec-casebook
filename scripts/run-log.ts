@@ -29,8 +29,7 @@
 //                                                                  fixed, none, each with which or why. No arguments: list
 //   node scripts/run-log.ts <run dir> usage [--write]              AI usage per segment from the run's ledgers: tokens.jsonl
 //                                                                  (Claude) and tokens-codex.jsonl (Codex). --write first
-//                                                                  adds this computer's Codex sessions of the run to
-//                                                                  tokens-codex.jsonl (lib/codex-usage.ts)
+//                                                                  refreshes both ledgers from local sessions
 //   node scripts/run-log.ts <run dir> wrapup [<step> done|not-done|n/a "<note>"]
 //                                                                  record a step of the phase wrap-up in wrapup.json (no
 //                                                                  arguments: list the steps). A step that could not be
@@ -125,6 +124,7 @@ if (cmd === 'init') {
   writeFileSync(STATE, `# Run state — ${phaseName}\n\nTable: ${rest[0]}\n${pi >= 0 ? `Phases: ${rest[pi + 1]} ${rest[pi + 2]}\n` : ''}Started: ${new Date().toISOString()}\n\n` +
     `## Environment\n(build, server, device, tier, credit balance, Pink toggles, Log stage timings, Write Log)\n\n## Checkpoints\n`);
   const now = new Date().toISOString(); let pre = 0;
+  if (process.env.CODEX_THREAD_ID) (await import('./lib/run-accounting.ts')).beginCodexRun(runDir);
   save(cases.map(c => {
     const nd = needs[c.ID] ?? []; const miss = nd.filter(n => unavailable[n]);
     const row = { ID: c.ID, Phase: origin[c.ID] ?? phaseId, Segment: seg[c.ID] ?? '', Needs: nd.join(' '), Section: c.Section, Action: c.Action, 'Expected Result': c['Expected Result'], Result: 'Not run', Disposition: '', Actual: '', Evidence: '', 'Recorded At': '' };
@@ -253,13 +253,17 @@ if (cmd === 'init') {
     const f = F.checkRun(runDir, { plan, strict: rest.includes('--strict') });
     console.log(F.printFinish(f)); process.exit(f.missing.length ? 1 : 0);
   } else if (cmd === 'report-tables') {
-    if (rest.includes('--write')) { const { syncCodex } = await import('./lib/codex-usage.ts'), r0 = F.loadRun(runDir, plan); syncCodex(r0.dir, r0.feature, r0.rows); }
+    if (rest.includes('--write')) {
+      const { closeCodexRun, syncRunUsage } = await import('./lib/run-accounting.ts'), run = F.loadRun(runDir, plan);
+      closeCodexRun(run);
+      syncRunUsage(run);
+    }
     const run = F.loadRun(runDir, plan);
     if (rest.includes('--write')) { const w = F.writeBlocks(run); console.log(`${w.file}: ${[w.replaced.length && `replaced ${w.replaced.join(', ')}`, w.added.length && `added ${w.added.join(', ')} at the end (move each block where it reads best)`, w.removed.length && `removed ${w.removed.join(', ')}`].filter(Boolean).join(' · ') || 'nothing to write'}`); }
     else console.log(F.reportBlocks(run).map(b => b.text).join('\n\n'));
   } else if (cmd === 'usage') {
     const C = await import('./lib/codex-usage.ts'), run = F.loadRun(runDir, plan);
-    if (rest.includes('--write')) { const s = C.syncCodex(run.dir, run.feature, run.rows); console.log(`${C.CODEX_LEDGER}: ${s.lines} line(s), ${s.added} new from this computer's Codex sessions`); }
+    if (rest.includes('--write')) { const s = (await import('./lib/run-accounting.ts')).syncRunUsage(run); console.log(`${C.CODEX_LEDGER}: ${s.lines} line(s), ${s.added} new from this computer's Codex sessions`); }
     console.log(F.block(F.loadRun(runDir, plan), 'usage').split('\n').slice(1, -1).join('\n'));
   } else if (cmd === 'observe') {
     const opt = (n: string) => { const i = rest.indexOf(n); return i < 0 ? undefined : rest.splice(i, 2)[1]; };
