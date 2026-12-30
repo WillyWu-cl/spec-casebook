@@ -1,0 +1,56 @@
+{
+  "Q-1": {
+    "question": "How does a test build enter the sale? The spec gives dates in local time only. Assumption: turning off Settings › General › Date & Time › Set Automatically on the iPhone and setting a date inside the period puts the app in the sale (the rows give the date to set); if the app takes the time from the server, RD names a switch or a test server date and the fixtures change. R-001, R-002, R-005, R-034; every row.",
+    "answer": "跟假設一樣",
+    "by": "",
+    "at": "2026-12-17T07:24:35.884Z",
+    "platform": "ios",
+    "status": "done",
+    "resolution": "R-001 and the date precondition of every row cite REQ-007 (no row text changed). Recorded as REQ-007."
+  },
+  "Q-2": {
+    "question": "「daily launch 都會跳 Interstitial」: is it once a day (the first launch of each day) or every launch? Assumption: the first cold launch of each calendar day shows it and a second launch the same day does not. R-040; TC-040, TC-041, TC-042.",
+    "answer": "跟假設一樣",
+    "by": "",
+    "at": "2026-12-17T07:24:35.884Z",
+    "platform": "ios",
+    "status": "done",
+    "resolution": "R-040; TC-041 expected result and note (once a day, REQ-007). Recorded as REQ-007."
+  },
+  "Q-3": {
+    "question": "The countdown bubble (R-034) has no Design frame: its look, where it sits, the format (「72:00:00」 as hh:mm:ss) and what happens at 00:00:00 (the Xmas Sale ends straight into the NY Sale) are not drawn. Assumption: a bubble on the Launcher IAP icon showing hh:mm:ss, counting down each second; at the end of the Xmas Sale it is replaced by the NY icon with no bubble until 72 hours before 2027/01/05 24:00. R-034, R-035; TC-033 – TC-038.",
+    "answer": "跟假設一樣",
+    "by": "",
+    "at": "2026-12-17T07:24:35.884Z",
+    "platform": "ios",
+    "status": "done",
+    "resolution": "R-034; TC-033, TC-034, TC-035, TC-038 notes cite REQ-007. Recorded as REQ-007."
+  },
+  "Q-10": {
+    "question": "The interstitial art has English and Japanese versions only. Assumption: Japanese gets the 「_jpn」 art and every other language the English art. R-045; TC-049, TC-050.",
+    "answer": "跟假設一樣",
+    "by": "",
+    "at": "2026-12-17T07:26:14.393Z",
+    "platform": "ios",
+    "status": "done",
+    "resolution": "R-045; TC-049 note cites REQ-007. Recorded as REQ-007."
+  },
+  "Q-11": {
+    "question": "What does Cancel on the store's purchase sheet (Apple's sheet on iOS) return to (the interstitial or the Launcher)? Not drawn. Assumption: the interstitial stays open. R-052; TC-048.",
+    "answer": "跟假設一樣",
+    "by": "",
+    "at": "2026-12-17T07:26:14.393Z",
+    "platform": "ios",
+    "status": "done",
+    "resolution": "R-052; TC-048 step 3 no longer marked as an assumption. Recorded as REQ-007."
+  },
+  "Q-16": {
+    "question": "「Paid user」 on iOS: the spec has one paid user, iOS has Pro and Pro+ (KP-013). Assumption: both are paid users (no free-user icon, no countdown bubble, no interstitial; the paid credit pack); the rows use Pro+ and TC-037 uses Pro. The debug plan is turned off by a relaunch, so the paid-user launch rows (TC-054, TC-071) need an Apple account with an active subscription. R-033, R-035, R-041, R-063, R-064; TC-036, TC-037, TC-054, TC-062 – TC-064, TC-067, TC-071, TC-073.",
+    "answer": "跟假設一樣",
+    "by": "",
+    "at": "2026-12-17T07:24:40.456Z",
+    "platform": "ios",
+    "status": "done",
+    "resolution": "R-033; paid-user preconditions (TC-036, TC-037, TC-062 – TC-064, TC-067, TC-073) cite REQ-007. Recorded as REQ-007."
+  }
+}

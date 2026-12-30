@@ -1,0 +1,76 @@
+{
+ "Q-4": {
+  "state": "determined",
+  "by": "R1 (2026-12-17-r1, 20.16.7.2612161920)",
+  "at": "2026-12-18",
+  "note": "The iOS IAP page shows the PM policy text under the trial CTA, not the Design's 「Auto-renewal for …/year」: 「7 days free, then $79.99/year. Subscription renews automatically until canceled. Cancel in Apple Account at least 24 hours before the trial ends.」 (TC-014 Pass, which accepted the PM text). TC-014 should expect the PM text at the next draft; the iOS wording itself is Q-14 (ISS-XNSI-10)."
+ },
+ "Q-5": {
+  "state": "to-file",
+  "by": "R1 (2026-12-17-r1, 20.16.7.2612161920)",
+  "at": "2026-12-18",
+  "drafted": "ISS-XNSI-08 (ebugs/2026-12-18-r1, BugBelong PM; drafted, not filed: waits for the reviewer)",
+  "codes": [],
+  "note": "ISS-XNSI-08 held: the interstitial could not be seen on R30 (RC2-a, O-1); file once it is seen on R30 (first launch of 12/19)."
+ },
+ "Q-6": {
+  "state": "determined",
+  "by": "R1 (2026-12-17-r1, 20.16.7.2612161920)",
+  "at": "2026-12-18",
+  "note": "The interstitial percentage follows the formula: (20.99×12 − 79.99) ÷ (20.99×12) = 68.2% → 「68」 (TC-045 Pass, Xmas; the NY interstitial also 「68」). The rounding direction cannot be told at x.2; rows keep 「rounded down」."
+ },
+ "Q-7": {
+  "state": "determined",
+  "by": "R1 (2026-12-17-r1, 20.16.7.2612161920)",
+  "at": "2026-12-18",
+  "note": "The Yearly tag is not recomputed during the sale: 「Save 73%」 before and during the sale (vs the regular $24.99 monthly), TC-012 Pass. No row change."
+ },
+ "Q-8": {
+  "state": "not-reached",
+  "by": "R1 (2026-12-17-r1, 20.16.7.2612161920)",
+  "at": "2026-12-18",
+  "note": "Only the first-purchase branch was seen: as Pro+ the account (first purchase still open, not Auto Pass eligible) gets 「SPECIAL OFFER」 500 +500 $49.99 (TC-062, TC-063, TC-067 Blocked test-data). Needs an Auto Pass eligible account and one past its first purchase."
+ },
+ "Q-9": {
+  "state": "filed",
+  "by": "R1 (2026-12-17-r1, 20.16.7.2612161920)",
+  "at": "2026-12-18",
+  "drafted": "ISS-XNSI-06 (ebugs/2026-12-18-r1, BugBelong PM; drafted, not filed: waits for the reviewer)",
+  "codes": [
+   "PHI262612P0018"
+  ],
+  "note": "Free user's 500-credit pack: $54.99 on the card and Apple's sheet vs regular $69.99 = 21.4% off, not 20% (TC-060): filed to PM. Its product id is the spec's own phd_500_credit_freeuser_summer_sale (O-13), so the reused SKU is as stated. The 1000-credit paid pack was not reached (Q-8). Filed on TR261217-0048 after the R30 recheck (RC2-a): PHI262612P0018."
+ },
+ "Q-12": {
+  "state": "determined",
+  "by": "R1 (2026-12-17-r1, 20.16.7.2612161920)",
+  "at": "2026-12-18",
+  "note": "The NY icon animation plays as the Design annotation says (TC-032 Pass: 2.4 s loop, no jump, 10 s); the OneDrive folder was not needed for any row and stays unread."
+ },
+ "Q-13": {
+  "state": "filed",
+  "by": "R1 (2026-12-17-r1, 20.16.7.2612161920)",
+  "at": "2026-12-18",
+  "drafted": "ISS-XNSI-09 (ebugs/2026-12-18-r1, BugBelong PM; drafted, not filed: waits for the reviewer)",
+  "codes": [
+   "PHI262612P0019"
+  ],
+  "note": "Paid user (Pro+ debug plan): the Mine 「My Credits」 card has no Xmas decoration while the free user's has (TC-073 Fail question): filed to PM proposing the same decoration for paid users. The paid user's splash (TC-071) was not reached: the debug plan reverts on relaunch. Filed on TR261217-0048 after the R30 recheck (RC2-a): PHI262612P0019."
+ },
+ "Q-14": {
+  "state": "filed",
+  "by": "R1 (2026-12-17-r1, 20.16.7.2612161920)",
+  "at": "2026-12-18",
+  "drafted": "ISS-XNSI-10 (ebugs/2026-12-18-r1, BugBelong PM; drafted, not filed: waits for the reviewer)",
+  "codes": [
+   "PHI262612P0020"
+  ],
+  "note": "iOS wording recorded, never 「Google Play」, prices filled: trial 「7 days free, then $79.99/year. Subscription renews automatically until canceled. Cancel in Apple Account at least 24 hours before the trial ends.」 (TC-014, TC-046); Monthly 「$20.99/month, charged to your Apple ID account. Auto-renews unless canceled at least 24 hours before the current period ends. Manage or cancel in Apple ID Settings.」 (TC-016). Non-trial Yearly not reached. Filed to PM to confirm the iOS strings. Filed on TR261217-0048 after the R30 recheck (RC2-a): PHI262612P0020."
+ },
+ "Q-15": {
+  "state": "determined",
+  "by": "R1 (2026-12-17-r1, 20.16.7.2612161920)",
+  "at": "2026-12-18",
+  "note": "iOS product ids from the app log (Mixpanel): sale Monthly monthly_subscription_pro_plus_user_christmas_sale $20.99 (TC-018), yearly annual_subscription_pro_plus_user_202503_credit_300_credit $79.99 with a 1-week trial (TC-015), free 500-credit pack phd_500_credit_freeuser_summer_sale $54.99 (TC-060, TC-066). The paid 1000-credit pack id was not reached (TC-063 Blocked, Q-8)."
+ }
+}

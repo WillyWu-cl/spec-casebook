@@ -1,0 +1,402 @@
+﻿﻿編號,區塊,前置條件,操作步驟,預期結果,優先度,規格對應,備註,變更,變更原因
+TC-001,特賣期間,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或以免費帳號搭配「As System」）
+3. 從未使用過 PhotoDirector 免費試用的 Apple（App Store sandbox）帳號（可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/10 23:55 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）","1. 從 App 切換器關閉 App 後重新開啟
+2. 查看 Launcher 的 IAP 圖示
+3. 點 Launcher 的 IAP 圖示，查看 IAP 頁","步驟 1：不會出現特賣插頁
+步驟 2：IAP 圖示為一般圖示，沒有聖誕帽，也沒有倒數氣泡
+步驟 3：Monthly 方案顯示一般價格且沒有刪除線，第一張橫幅縮圖為一般圖片，CTA 顏色為一般顏色（不是金色）",P1,"R-001, R-002",Xmas Sale 的前一天。,新增,
+TC-002,特賣期間,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或以免費帳號搭配「As System」）
+3. 從未使用過 PhotoDirector 免費試用的 Apple（App Store sandbox）帳號（可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/11 00:01 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）","1. 從 App 切換器關閉 App 後重新開啟
+2. 點 × 關閉插頁
+3. 查看 Launcher 的 IAP 圖示","步驟 1：出現 Xmas 特賣插頁
+步驟 3：IAP 圖示為戴著聖誕帽的金色皇冠",P1,"R-001, R-030, R-040",Xmas Sale 開始後的第一分鐘。,新增,
+TC-003,特賣期間,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或以免費帳號搭配「As System」）
+3. 從未使用過 PhotoDirector 免費試用的 Apple（App Store sandbox）帳號（可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/27 23:50 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）","1. 從 App 切換器關閉 App 後重新開啟
+2. 點 × 關閉插頁
+3. 查看 Launcher 的 IAP 圖示
+4. 點該圖示，查看 Monthly 方案","步驟 1：出現 Xmas 插頁圖片（A 或 B）
+步驟 3：戴聖誕帽的皇冠圖示
+步驟 4：Monthly 方案顯示加刪除線的原價與特賣價",P2,R-001,Xmas Sale 結束前的最後幾分鐘。,新增,
+TC-004,特賣期間,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或以免費帳號搭配「As System」）
+3. 從未使用過 PhotoDirector 免費試用的 Apple（App Store sandbox）帳號（可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/28 00:01 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+5. 前一天已在 Xmas Sale 期間執行過（TC-003）","1. 從 App 切換器關閉 App 後重新開啟
+2. 點 × 關閉插頁
+3. 查看 Launcher 的 IAP 圖示
+4. 點該圖示，查看 IAP 頁","步驟 1：出現 NY 插頁（「Happy new year」），不是 Xmas 圖片
+步驟 3：圖示為香檳杯，沒有聖誕帽
+步驟 4：第一張橫幅縮圖是金色的 NY「Sale」圖片，Monthly 方案仍顯示特賣價",P1,"R-001, R-005, R-031, R-043",午夜時由 Xmas 切換為 NY。,新增,
+TC-006,特賣期間,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或以免費帳號搭配「As System」）
+3. 從未使用過 PhotoDirector 免費試用的 Apple（App Store sandbox）帳號（可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2027/01/05 23:50 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）","1. 從 App 切換器關閉 App 後重新開啟
+2. 點 × 關閉插頁
+3. 點 Launcher 的 IAP 圖示，查看 Monthly 方案","步驟 1：出現 NY 插頁
+步驟 3：Monthly 方案仍顯示加刪除線的原價與特賣價",P2,R-001,NY Sale 結束前的最後幾分鐘。,新增,
+TC-005,特賣期間,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或以免費帳號搭配「As System」）
+3. 從未使用過 PhotoDirector 免費試用的 Apple（App Store sandbox）帳號（可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2027/01/06 00:01 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）","1. 從 App 切換器關閉 App 後重新開啟
+2. 查看 Launcher 的 IAP 圖示
+3. 點該圖示，查看 IAP 頁
+4. 點 × 關閉 IAP 頁，開啟 Mine，點「My Credits」卡片上的「Buy Now」","步驟 1：不會出現特賣插頁
+步驟 2：IAP 圖示為一般圖示，沒有香檳杯，也沒有倒數氣泡
+步驟 3：Monthly 為一般價格且沒有刪除線，第一張縮圖與 CTA 顏色都是一般樣式
+步驟 4：沒有節慶橫幅，也沒有折扣組合
+步驟 4：只有一般的組合與優惠",P1,"R-001, R-002, R-060",NY Sale 結束後的隔天。,新增,
+TC-010,IAP 頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或以免費帳號搭配「As System」）
+3. 從未使用過 PhotoDirector 免費試用的 Apple（App Store sandbox）帳號（可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/15 10:00 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+5. 停在 Launcher（插頁已關閉）",點 Launcher 的 IAP 圖示（戴聖誕帽的皇冠）,"開啟 IAP 頁「PhotoDirector Premium」
+第一張橫幅縮圖是紅色的 Xmas「Sale」圖片，後面依序是「Object Removal」與「Body Reshape」
+CTA 按鈕為金色（與 Black Friday 特賣相同）
+方案列周圍有金色閃光裝飾",P1,"R-004, R-013, R-014, R-015, R-036",,新增,
+TC-011,IAP 頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或以免費帳號搭配「As System」）
+3. 從未使用過 PhotoDirector 免費試用的 Apple（App Store sandbox）帳號（可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/30 10:00 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+5. 停在 Launcher（插頁已關閉）",點 Launcher 的 IAP 圖示（香檳杯）,"開啟 IAP 頁
+第一張橫幅縮圖是金色的 NY「Sale」圖片，後面依序是「Object Removal」與「Body Reshape」
+CTA 按鈕為金色
+方案列周圍有金色閃光裝飾",P1,"R-004, R-013, R-014, R-015, R-036",,新增,
+TC-012,IAP 頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或以免費帳號搭配「As System」）
+3. 從未使用過 PhotoDirector 免費試用的 Apple（App Store sandbox）帳號（可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/15 10:00 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+5. 已從 Launcher 的 IAP 圖示開啟 IAP 頁",查看 Yearly 與 Monthly 方案列,"Monthly：一般月費加刪除線顯示在特賣價上方（mockup「$6.99/month」→「$5.99/month」）
+特賣價比一般月費低 15%（四捨五入到 App Store 的價格級距）
+Yearly：顯示一般年費（mockup「$29.99/year」）與「SAVE …%」標籤
+記下畫面上顯示的「SAVE …%」百分比（Q-7）",P1,"R-010, R-011, R-012",Design 的方案列用的是範例數值（「$125/month」、「$690/month」、「SAVE 75%」），PM mockup 的數值比較接近實際，以它為參考。價格是否正確在 TC-018 / TC-019 對照 App Store 價格表確認。,新增,
+TC-013,IAP 頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或以免費帳號搭配「As System」）
+3. 從未使用過 PhotoDirector 免費試用的 Apple（App Store sandbox）帳號（可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/15 10:00 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+5. 已從 Launcher 的 IAP 圖示開啟 IAP 頁",選 Yearly，查看 CTA 上方與 CTA 按鈕,"CTA 上方顯示「Recieve 30 credits during free trial」
+金色 CTA 顯示「Start 7-Day Free Trial」",P2,R-016,,新增,
+TC-014,IAP 頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或以免費帳號搭配「As System」）
+3. 從未使用過 PhotoDirector 免費試用的 Apple（App Store sandbox）帳號（可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/15 10:00 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+5. 已開啟 IAP 頁，並選了 Yearly",查看 CTA 下方的文字,"顯示 Design 的文字「Auto-renewal  for {yearly price}/year」，其中為實際的年費（Q-4）
+下方有「Terms of Service」、「Privacy Policy」、「Restore Purchase」
+畫面上任何地方都不會出現原樣的「{price}」
+如果顯示的是 PM 的試用說明文字：取消方式要寫 App Store 或 Apple 帳號，不能出現「Google Play」（Q-14）",P2,"R-017, R-018, R-021",Q-4：PM 頁在這裡放的是試用說明文字（R-018），內容是針對 Google Play 寫的；請在手機上確認實際顯示哪一種並記下完整文字，再決定是否提 bug（Q-14）。,新增,
+TC-015,IAP 頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或以免費帳號搭配「As System」）
+3. 已使用過 PhotoDirector 免費試用的 Apple（App Store sandbox）帳號（不可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/15 10:00 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+5. 已從 Launcher 的 IAP 圖示開啟 IAP 頁",選 Yearly，查看 CTA 與其下方的文字,"CTA 顯示「Subscribe for {yearly price}/year」，其中為實際價格
+下方顯示「{yearly price}/year, charged today. Renews yearly until canceled.」，後面接著說明在哪裡管理或取消
+取消方式要寫 App Store 或 Apple 帳號，不能出現「Google Play」（Q-14）
+不會出現原樣的「{price}」",P2,"R-019, R-021",僅 PM 有寫：Design 目前還沒有畫出不可試用用戶的狀態（Design 2026-11-17）。PM 的句子結尾是「Manage or cancel in Google Play > Subscriptions.」，請記下 iOS 上的實際文字（Q-14）。,新增,
+TC-016,IAP 頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或以免費帳號搭配「As System」）
+3. 已使用過 PhotoDirector 免費試用的 Apple（App Store sandbox）帳號（不可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/15 10:00 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+5. 已從 Launcher 的 IAP 圖示開啟 IAP 頁",選 Monthly，查看 CTA 與其下方的文字,"CTA 下方顯示「{sale monthly price}/month, charged today. Renews monthly until canceled.」，其中為特賣價（不是加刪除線的原價），後面接著說明在哪裡管理或取消
+取消方式要寫 App Store 或 Apple 帳號，不能出現「Google Play」（Q-14）
+不會出現原樣的「{price}」",P2,"R-020, R-021",僅 PM 有寫：Design 目前還沒有畫出 Monthly 的狀態。請記下 iOS 上的實際文字（Q-14）。,新增,
+TC-018,IAP 頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. Apple（App Store sandbox）帳號已使用過 PhotoDirector 免費試用（不可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/15 10:00 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+5. 已開啟 IAP 頁並選擇 Monthly
+6. 已開啟 Write Log（這列跑完後用 app-setup.ts pull-logs 取回 App log）","1. 點 CTA
+2. 查看 Apple 的購買視窗上的商品與價格
+3. 點購買視窗上的 Cancel","步驟 1：跳出 Apple 的月訂閱購買視窗
+步驟 2：視窗上的價格與 IAP 頁的特賣價相同
+步驟 2：App log 有出現特賣月訂閱的 product id（記下來，Q-15）
+步驟 3：回到 IAP 頁，沒有完成任何購買",P1,"R-010, R-022",規格只寫了 Google Play 的 SKU「monthly_subscription_2026_xmas_newyear」，沒有寫 iOS 的 product id（Q-15）。,新增,
+TC-019,IAP 頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. Apple（App Store sandbox）帳號從未使用過 PhotoDirector 免費試用（可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/15 10:00 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+5. 已開啟 IAP 頁並選擇 Yearly","1. 點「Start 7-Day Free Trial」
+2. 查看 Apple 的購買視窗
+3. 點購買視窗上的 Cancel","步驟 2：視窗為一般年訂閱，價格與頁面上顯示的年費相同，並含 1 週免費試用
+步驟 3：回到 IAP 頁",P2,R-022,,新增,
+TC-020,IAP 頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. Apple（App Store sandbox）帳號從未使用過 PhotoDirector 免費試用（可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/15 10:00 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+5. 從 Launcher 的 IAP 圖示開啟 IAP 頁","1. 點 IAP 頁左上角的 ×
+2. 查看 Launcher",步驟 2：IAP 頁已關閉，Launcher 和之前一樣，圖示仍是聖誕帽圖示,P3,R-036,iOS 沒有系統返回鍵（Android 那列的 Back 步驟拿掉）。,新增,
+TC-021,IAP 頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. Apple（App Store sandbox）帳號從未使用過 PhotoDirector 免費試用（可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/30 10:00 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+5. 位於 Launcher（插頁已關閉）","1. 開啟 Mine
+2. 點 Mine 升級卡片上的升級按鈕",開啟的 IAP 頁帶有特賣內容：第一張縮圖為 NY 圖片，CTA 為金色，Monthly 顯示特賣價且原價加刪除線,P2,"R-004, R-010, R-013, R-014",,新增,
+TC-022,IAP 頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. Apple（App Store sandbox）帳號從未使用過 PhotoDirector 免費試用（可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/15 10:00 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+5. 位於 Launcher（插頁已關閉）","1. 找一個 Premium 鎖定的功能或項目（標有皇冠的 Premium 範本或工具）
+2. 點該項目，開啟 IAP 頁",開啟的 IAP 頁帶有特賣內容：第一張縮圖為 Xmas 圖片，CTA 為金色，Monthly 顯示特賣價且原價加刪除線,P2,"R-004, R-010, R-013, R-014",,新增,
+TC-030,Launcher IAP 圖示,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. iPhone 日期與時間設為 2026/12/15 10:00 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+4. 位於 Launcher（插頁已關閉）",查看 Launcher 的右上角,"齒輪旁的 IAP 圖示是戴著聖誕帽的金色皇冠
+沒有倒數氣泡（剩餘時間超過 72 小時）",P1,"R-030, R-034",,新增,
+TC-031,Launcher IAP 圖示,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. iPhone 日期與時間設為 2026/12/30 10:00 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+4. 位於 Launcher（插頁已關閉）",查看 Launcher 的右上角,"IAP 圖示是兩個帶有閃光的香檳杯
+沒有倒數氣泡（剩餘時間超過 72 小時）",P1,"R-031, R-034",,新增,
+TC-032,Launcher IAP 圖示,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. iPhone 日期與時間設為 2026/12/30 10:00 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+4. 位於 Launcher（插頁已關閉）
+5. 已開始螢幕錄影",觀察 IAP 圖示 10 秒,"兩個杯子碰杯、閃光移動，約 2.4 秒為一個循環
+循環重新開始時不會跳一下，並且整整 10 秒都持續播放",P3,R-032,佐證：螢幕錄影。Design 標註：42 × 46、60 fps、144 格、無縫循環；標註裡的資源名稱（`@raw/ny_ani_cheers`、`lottie_loop`、`lottie_autoPlay`）是 Android 的。,新增,
+TC-033,Launcher IAP 圖示,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. iPhone 日期與時間設為 2026/12/24 23:58:00 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）","1. 開啟 App 並關閉插頁
+2. 持續觀察 Launcher 的 IAP 圖示，直到時鐘走過 2026/12/25 00:00:00","00:00:00 之前：圖示上沒有倒數氣泡
+從 2026/12/25 00:00:00 起（Xmas Sale 結束前 72 小時）：出現倒數氣泡，顯示「72:00:00」或稍少一點",P1,R-034,僅 PM 有寫：Design 沒有畫出這個氣泡，位置和格式依回答（REQ-007）。Xmas Sale 的結束時間以 2026/12/27 24:00 當地時間計。,新增,
+TC-034,Launcher IAP 圖示,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. iPhone 日期與時間設為 2026/12/26 09:00 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）","1. 開啟 App 並關閉插頁
+2. 觀察倒數氣泡 5 秒
+3. 從 App 切換器關閉 App 後再重新開啟，查看氣泡","步驟 2：氣泡顯示距離 2026/12/27 24:00 的剩餘時間（約 38:59:xx），並且每秒倒數
+步驟 3：重新開啟後顯示的是同樣的剩餘時間，不會重新從 72:00:00 開始",P2,R-034,僅 PM 有寫（REQ-007）。,新增,
+TC-035,Launcher IAP 圖示,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. iPhone 日期與時間設為 2027/01/02 23:58:00 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）","1. 開啟 App 並關閉插頁
+2. 觀察 NY 圖示，直到時鐘走過 2027/01/03 00:00:00","00:00:00 之前：香檳杯圖示，沒有氣泡
+從 2027/01/03 00:00:00 起（NY Sale 結束前 72 小時）：出現倒數氣泡，從「72:00:00」開始倒數",P1,R-034,僅 PM 有寫（REQ-007）。,新增,
+TC-038,Launcher IAP 圖示,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. iPhone 日期與時間設為 2026/12/27 23:59:30 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+4. 位於 Launcher，且倒數氣泡正在顯示",觀察 IAP 圖示，直到時鐘走過 2026/12/28 00:00:10,"氣泡倒數到 00:00:00
+接著圖示換成香檳杯（NY），沒有氣泡
+氣泡任何時候都不會顯示負的時間",P2,"R-034, R-005",僅 PM 有寫；00:00:00 時的行為依回答（REQ-007）。,新增,
+TC-036,Launcher IAP 圖示,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. iPhone 日期與時間設為 2026/12/26 09:00 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+3. 已開啟 Launcher，插頁已關閉（免費用戶）","1. 將 Develop Info › 「Debug Subscription Plan」設為 Pro+，並確認設定值
+2. 用 Back 和 ‹ 依序離開 Develop Info、About 和 Settings（不要重新開啟 App）
+3. 查看 Launcher 的右上角","步驟 1：方案顯示為 Pro+
+步驟 3：顯示付費用戶的一般 IAP 圖示，沒有聖誕帽，也沒有倒數氣泡（即使剩不到 72 小時）",P1,"R-033, R-035",付費用戶開啟 App 時不出現插頁的情況見 TC-054。若 Launcher 要重新開啟 App 才換掉免費用戶的圖示，請記錄下來，並在 TC-054 的訂閱帳號上再確認一次。,新增,
+TC-037,Launcher IAP 圖示,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. iPhone 日期與時間設為 2027/01/04 09:00 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+3. 已開啟 Launcher，插頁已關閉（免費用戶）","1. 將 Develop Info › 「Debug Subscription Plan」設為 Pro，並確認設定值
+2. 用 Back 和 ‹ 依序離開 Develop Info、About 和 Settings（不要重新開啟 App）
+3. 查看 Launcher 的右上角","步驟 1：方案顯示為 Pro
+步驟 3：顯示付費用戶的一般 IAP 圖示，沒有香檳杯，也沒有倒數氣泡",P1,"R-033, R-035",Pro 是 iOS 的另一種付費模式（KP-013，REQ-007）。,新增,
+TC-040,插頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. Apple（App Store sandbox）帳號從未使用過 PhotoDirector 免費試用（可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/16 09:00 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+5. 2026/12/16 當天還沒開啟過 App",從 App 切換器關閉 App 後再開啟,Launcher 上方出現特賣插頁（Xmas 圖片）,P1,R-040,,新增,
+TC-041,插頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. Apple（App Store sandbox）帳號從未使用過 PhotoDirector 免費試用（可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/16 09:10 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+5. 已完成 TC-040：今天已出現過插頁並已關閉",從 App 切換器關閉 App 後再重新開啟,"這次不會出現特賣插頁
+直接進入 Launcher",P2,R-040,一天一次（REQ-007）。,新增,
+TC-042,插頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. Apple（App Store sandbox）帳號從未使用過 PhotoDirector 免費試用（可試用用戶，fixtures.md）
+4. 已完成 TC-041
+5. iPhone 日期與時間設為 2026/12/17 09:00 當地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）",從 App 切換器關閉 App 後再開啟,新的一天第一次開啟時，特賣插頁會再次出現,P2,R-040,,新增,
+TC-043,插頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info ›「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. 從未使用過 PhotoDirector 免費試用的 Apple（App Store sandbox）帳號（可試用用戶，fixtures.md）
+4. App 語言為英文
+5. iPhone 日期與時間設為 2026/12/18 09:00 當地時間（設定 › 一般 › 日期與時間，關閉自動設定，REQ-007）","1. 從 App 切換器關閉 App 後重新開啟，記下顯示的圖片，再點 × 關閉
+2. 把日期往後調一天，從 App 切換器關閉 App 後重新開啟，記下圖片後關閉
+3. 日期再往後調一天，再次關閉並重新開啟 App，記下圖片","圖片輪流出現：A、B、A（或 B、A、B），不會連續兩次相同
+圖片 A：紅金色房間，有禮物和聖誕樹
+圖片 B：綠色背景，有雪花球
+兩張都寫著「Merry Christmas」",P1,"R-042, R-044, R-045",,新增,
+TC-044,插頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info ›「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. 從未使用過 PhotoDirector 免費試用的 Apple（App Store sandbox）帳號（可試用用戶，fixtures.md）
+4. App 語言為英文
+5. iPhone 日期與時間設為 2026/12/29 09:00 當地時間（設定 › 一般 › 日期與時間，關閉自動設定，REQ-007）","1. 從 App 切換器關閉 App 後重新開啟，記下圖片後關閉
+2. 把日期往後調一天，再次關閉並重新開啟 App，記下圖片","兩次都是同一張 NY 圖片：奶油色加金色，有氣球和禮物
+標題寫著「Happy new year」",P1,"R-043, R-044, R-045",,新增,
+TC-045,插頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info ›「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. 從未使用過 PhotoDirector 免費試用的 Apple（App Store sandbox）帳號（可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/15 10:00 當地時間（設定 › 一般 › 日期與時間，關閉自動設定，REQ-007）
+5. 已從 TC-018 / TC-019 的 Apple 的購買視窗得知促銷月費與一般年費",查看標題下方的文字,"「SAVE」，接著是大字數字加「%」，數值等於 [(促銷月費 × 12) − 年費] ÷ (促銷月費 × 12) 無條件捨去（以 $5.99 和 $29.99 計算為「58」，Q-6）
+「vs. paying {sale monthly price}/month × 12」，其中帶入促銷月費
+年費「{price}/year」，等於一般年費",P1,"R-046, R-047",Design 以「57」、PM 備註以「70%」作為範例；以公式計算結果為準。,新增,
+TC-046,插頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info ›「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. 從未使用過 PhotoDirector 免費試用的 Apple（App Store sandbox）帳號（可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/15 10:00 當地時間（設定 › 一般 › 日期與時間，關閉自動設定，REQ-007）
+5. 已顯示特賣插頁",查看 CTA 按鈕及其下方的文字,"CTA 按鈕寫著「Get 7-Day Free Trial」
+按鈕下方為「7 days free, then {yearly price}/year. Auto-renews yearly until canceled.」，帶入實際年費，後面接著說明須在試用結束前至少 24 小時取消
+取消方式寫的是 App Store 或 Apple 帳號，不會出現「Google Play」（Q-14）
+不會直接顯示「{price}」字樣",P2,"R-048, R-050, R-021",Q-5：PM 備註和 mockup 寫的是「Start 7-Day Free Trial」，以 Design（2026-11-17）為準。PM 的句子寫的是「Google Play > Subscriptions」，請記錄 iOS 實際的文字（Q-14）。,新增,
+TC-047,插頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info ›「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. 已使用過 PhotoDirector 免費試用的 Apple（App Store sandbox）帳號（不可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/15 10:00 當地時間（設定 › 一般 › 日期與時間，關閉自動設定，REQ-007）
+5. 已顯示特賣插頁",查看 CTA 按鈕及其下方的文字,"CTA 按鈕寫著「Subscribe for {yearly price}/year」，帶入一般年費
+按鈕下方為「{yearly price}/year, charged today. Renews yearly until canceled.」，後面接著說明到哪裡管理或取消訂閱
+取消方式寫的是 App Store 或 Apple 帳號，不會出現「Google Play」（Q-14）
+不會直接顯示「{price}」字樣",P2,"R-049, R-051, R-021",PM-only：目前沒有 Design frame 畫出不可試用用戶的插頁。請記錄 iOS 實際的文字（Q-14）。,新增,
+TC-048,插頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info ›「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. 從未使用過 PhotoDirector 免費試用的 Apple（App Store sandbox）帳號（可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/15 10:00 當地時間（設定 › 一般 › 日期與時間，關閉自動設定，REQ-007）
+5. 已顯示特賣插頁","1. 點 CTA 按鈕
+2. 查看 Apple 的購買視窗內容
+3. 點購買視窗上的 Cancel","步驟 1：跳出 Apple 的購買視窗
+步驟 2：顯示一般年訂閱，價格與插頁上的年費相同，並附 1 週免費試用
+步驟 3：回到插頁",P1,R-052,,新增,
+TC-049,插頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info ›「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. 從未使用過 PhotoDirector 免費試用的 Apple（App Store sandbox）帳號（可試用用戶，fixtures.md）
+4. App 語言為日文（iPhone 設定 › PhotoDirector › 語言）
+5. iPhone 日期與時間設為 2026/12/15 10:00 當地時間（設定 › 一般 › 日期與時間，關閉自動設定，REQ-007）",從 App 切換器關閉 App 後重新開啟，且當天尚未顯示過插頁,"Xmas 插頁使用日文圖片：標題寫著「メリー クリスマス」
+頁面其餘部分（百分比、價格、CTA、頁尾）維持 app 目前的日文或英文顯示，文字沒有被截掉",P2,"R-045, R-044",REQ-007：日文以外的語言使用英文圖片。,新增,
+TC-050,插頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info ›「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. 從未使用過 PhotoDirector 免費試用的 Apple（App Store sandbox）帳號（可試用用戶，fixtures.md）
+4. App 語言為日文（iPhone 設定 › PhotoDirector › 語言）
+5. iPhone 日期與時間設為 2026/12/30 10:00 當地時間（設定 › 一般 › 日期與時間，關閉自動設定，REQ-007）",從 App 切換器關閉 App 後重新開啟，且當天尚未顯示過插頁,NY 插頁使用日文圖片：標題寫著「あけまして おめでとう」,P2,R-045,,新增,
+TC-051,插頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info ›「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. 從未使用過 PhotoDirector 免費試用的 Apple（App Store sandbox）帳號（可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/15 10:00 當地時間（設定 › 一般 › 日期與時間，關閉自動設定，REQ-007）
+5. 已顯示特賣插頁",點左上角的 ×,插頁關閉，Launcher 和之前一樣顯示，IAP 圖示戴著聖誕帽,P1,R-053,,新增,
+TC-053,插頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info ›「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. 從未使用過 PhotoDirector 免費試用的 Apple（App Store sandbox）帳號（可試用用戶，fixtures.md）
+4. iPhone 日期與時間設為 2026/12/15 10:00 當地時間（設定 › 一般 › 日期與時間，關閉自動設定，REQ-007）
+5. 已顯示特賣插頁","1. 點「Terms of Service」，查看頁面後關閉
+2. 點「Privacy Policy」，查看頁面後關閉
+3. 點「Restore purchase」","步驟 1–2：兩個連結都會開啟各自的頁面，關閉後回到插頁
+步驟 3：開始回復購買，結束時跳出訊息（免費帳號沒有可回復的購買項目）",P3,R-054,,新增,
+TC-054,插頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 有效訂閱 PhotoDirector Pro+ 的 Apple 帳號（fixtures.md）：這個案例需要重新開啟 App，而 debug 方案在重開後不會保留
+3. iPhone 日期與時間設為 2026/12/16 09:00 當地時間（設定 › 一般 › 日期與時間，關閉自動設定，REQ-007）
+4. 2026/12/16 當天尚未開啟過 App","1. 從 App 切換器關閉 App 後重新開啟
+2. 查看 Launcher 右上角
+3. 把日期設為 2026/12/30 09:00，再次關閉並重新開啟 App","步驟 1：不會出現特賣插頁
+步驟 2：顯示付費用戶的一般 IAP 圖示，沒有聖誕帽，也沒有倒數氣泡
+步驟 3：不會出現特賣插頁",P1,"R-041, R-033",暫緩執行，等提供有訂閱的 Apple 帳號：Develop Info 的 debug 方案在重開 App 後會失效，而 iOS 測試不會真的完成訂閱（產品 profile）。,新增,
+TC-058,Credit IAP 頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info ›「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. iPhone 日期與時間設為 2026/12/15 10:00 當地時間（設定 › 一般 › 日期與時間，關閉自動設定，REQ-007）
+4. 停在 Launcher（插頁已關閉）","1. 開啟 Mine
+2. 點「My Credits」卡片上的「Buy Now」","開啟 Credit IAP 頁
+頁面頂端在「My credit」和餘額後方顯示 Xmas 節慶橫幅圖片（可能寫著「SALE」）",P2,"R-060, R-061, R-072",,新增,
+TC-059,Credit IAP 頁,"1. iPhone、PhotoDirector（測試版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info ›「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. iPhone 日期與時間設為 2026/12/30 10:00 當地時間（設定 › 一般 › 日期與時間，關閉自動設定，REQ-007）
+4. 停在 Launcher（插頁已關閉）","1. 開啟 Mine
+2. 點「My Credits」卡片上的「Buy Now」",Credit IAP 頁頂端顯示 NY 節慶橫幅圖片，不是 Xmas 的,P2,"R-060, R-061",,新增,
+TC-060,Credit IAP 頁,"1. iPhone、PhotoDirector（待測版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. iPhone 日期與時間設為 2026/12/15 10:00 本地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+4. 已開啟 Credit IAP 頁
+5. 已開啟 Write Log（本列結束後用 app-setup.ts pull-logs 取出 App log）","1. 查看「Get more free bonus credits!」下方的優惠卡片
+2. 點優惠卡片
+3. 點底部的購買按鈕（「Get … credits for …!」），查看 Apple 的購買視窗
+4. 在購買畫面上點 Cancel","步驟 1：500 credits 的折扣組合，樣式與首購組合相同，帶有「SANTA BONUS OFFER」標籤（名稱「santa bonus pack」）
+步驟 1：卡片右上角有聖誕裝飾
+步驟 2：購買按鈕寫出 500 credits 及卡片上的價格
+步驟 3：購買畫面的價格與卡片價格相同，比一般 500 credits 組合便宜 20%
+步驟 3：App log 中出現 500 credits 促銷商品的 product id（記錄下來，Q-15）
+步驟 4：回到 Credit IAP 頁",P1,"R-062, R-065, R-066",Q-9：mockup 上的價格「$49.99」只是範例，以商品實際價格為準。規格只寫了 Google Play 的 SKU「phd_500_credit_freeuser_summer_sale」（Q-15）。,新增,
+TC-061,Credit IAP 頁,"1. iPhone、PhotoDirector（待測版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. iPhone 日期與時間設為 2026/12/30 10:00 本地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+4. 已開啟 Credit IAP 頁",查看「Get more free bonus credits!」下方的優惠卡片,"500 credits 的折扣組合，價格與 Xmas Sale 時相同
+標籤和名稱是 NY 版本（「year-end sale」），不是「SANTA BONUS OFFER」
+卡片上沒有聖誕裝飾",P1,"R-062, R-065, R-066",,新增,
+TC-062,Credit IAP 頁,"1. iPhone、PhotoDirector（待測版本）、伺服器依 fixtures.md 設定
+2. 符合 Credit Auto Pass 資格的帳號（fixtures.md）
+3. iPhone 日期與時間設為 2026/12/15 10:00 本地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+4. 付費用戶：在本列中將 Develop Info › 「Debug Subscription Plan」設為 Pro+，之後未重新開啟 App（KP-013，REQ-007）
+5. 已開啟 Credit IAP 頁",查看「Get more free bonus credits!」下方的優惠卡片,顯示 Credit Auto Pass 優惠，而不是折扣組合（Q-8）,P2,R-064,Q-8：PM 備註和 mockup 說明對「以哪個資格為準」的說法不一致。,新增,
+TC-063,Credit IAP 頁,"1. iPhone、PhotoDirector（待測版本）、伺服器依 fixtures.md 設定
+2. 既不符合 Credit Auto Pass、也不符合首購優惠資格的帳號（fixtures.md）
+3. iPhone 日期與時間設為 2026/12/15 10:00 本地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+4. 付費用戶：在本列中將 Develop Info › 「Debug Subscription Plan」設為 Pro+，之後未重新開啟 App（KP-013，REQ-007）
+5. 已開啟 Credit IAP 頁
+6. 已開啟 Write Log（本列結束後用 app-setup.ts pull-logs 取出 App log）","1. 查看優惠卡片
+2. 點卡片
+3. 點底部的購買按鈕，查看 Apple 的購買視窗
+4. 在購買畫面上點 Cancel","步驟 1：1000 credits 的折扣組合，帶有促銷標籤和聖誕裝飾
+步驟 3：購買畫面的價格與卡片價格相同，比一般 1000 credits 組合便宜 20%
+步驟 3：App log 中出現 1000 credits 促銷商品的 product id（記錄下來，Q-15）
+步驟 4：回到 Credit IAP 頁",P1,"R-063, R-064, R-066",Q-9。規格只寫了 Google Play 的 SKU「phd_1000_credit_paiduser_summer_sale」（Q-15）。,新增,
+TC-064,Credit IAP 頁,"1. iPhone、PhotoDirector（待測版本）、伺服器依 fixtures.md 設定
+2. 還能進行首次 credit 購買、且不符合 Auto Pass 資格的帳號（fixtures.md）
+3. iPhone 日期與時間設為 2026/12/15 10:00 本地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+4. 付費用戶：在本列中將 Develop Info › 「Debug Subscription Plan」設為 Pro+，之後未重新開啟 App（KP-013，REQ-007）
+5. 已開啟 Credit IAP 頁",查看優惠卡片,顯示首購優惠（「SPECIAL OFFER」，500 +500），而不是折扣組合（Q-8）,P2,R-064,,新增,
+TC-065,Credit IAP 頁,"1. iPhone、PhotoDirector（待測版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. iPhone 日期與時間設為 2026/12/15 10:00 本地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+4. 從 Mine 的「Buy Now」開啟 Credit IAP 頁","1. 點 Credit IAP 頁左上角的 ‹
+2. 再點一次「Buy Now」
+3. 從螢幕左緣往右滑","步驟 1：Credit IAP 頁關閉，回到 Mine
+步驟 3：結果與步驟 1 相同",P3,R-060,iOS 用邊緣右滑取代 Android 那列的系統返回鍵。,新增,
+TC-068,Credit IAP 頁,"1. iPhone、PhotoDirector（待測版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. iPhone 日期與時間設為 2026/12/15 10:00 本地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+4. 已開啟 Credit IAP 頁
+5. 已記下促銷前的一般組合價格（TC-001 當天）",查看六個一般組合,50 / 100 / 200 / 500 / 1000 / 2000 credits 組合的價格與促銷前相同,P2,R-068,,新增,
+TC-069,Credit IAP 頁,"1. iPhone、PhotoDirector（待測版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. iPhone 日期與時間設為 2026/12/30 10:00 本地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+4. 已開啟顯示藍色 credit 按鈕的 AI 功能",點藍色 credit 按鈕,開啟 Credit IAP 頁，顯示 NY 橫幅和 500 credits 折扣組合,P2,"R-060, R-061, R-062",R-060：credit 促銷的入口和訂閱促銷相同。,新增,
+TC-066,Credit IAP 頁,"1. iPhone、PhotoDirector（待測版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. iPhone 日期與時間設為 2026/12/15 10:00 本地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+4. App Store sandbox 帳號（fixtures.md）
+5. 最後一次點按前，已和使用者確認品項與價格
+6. 已開啟 Credit IAP 頁
+7. 已記下 credit 餘額","1. 點 500 credits 折扣組合，再點購買按鈕
+2. 在 Apple 的購買視窗上確認購買
+3. 查看「My credit」，開啟「Detail」","步驟 2：以組合價格完成購買
+步驟 3：餘額增加 500，Detail 中列出這筆購買",P1,R-067,iOS 上可以購買 credits（產品設定檔），最後一次點按前先確認品項與價格。,新增,
+TC-067,Credit IAP 頁,"1. iPhone、PhotoDirector（待測版本）、伺服器依 fixtures.md 設定
+2. 既不符合 Auto Pass、也不符合首購資格的帳號（fixtures.md）
+3. iPhone 日期與時間設為 2026/12/15 10:00 本地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+4. 付費用戶：在本列中將 Develop Info › 「Debug Subscription Plan」設為 Pro+，之後未重新開啟 App（KP-013，REQ-007）
+5. App Store sandbox 帳號（fixtures.md）
+6. 最後一次點按前，已和使用者確認品項與價格
+7. 已開啟 Credit IAP 頁
+8. 已記下 credit 餘額","1. 點 1000 credits 折扣組合，再點購買按鈕
+2. 在 Apple 的購買視窗上確認購買
+3. 查看「My credit」，開啟「Detail」","步驟 2：以組合價格完成購買
+步驟 3：餘額增加 1000，Detail 中列出這筆購買",P1,R-067,iOS 上可以購買 credits（產品設定檔），最後一次點按前先確認品項與價格。,新增,
+TC-070,啟動頁與 Mine,"1. iPhone、PhotoDirector（待測版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. iPhone 日期與時間設為 2026/12/15 10:00 本地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）",從 App 切換器關閉 App 後重新開啟，查看啟動頁,啟動頁在「PhotoDirector」上方顯示聖誕版 app 圖示（Logo 上有一隻戴聖誕帽的馴鹿）,P2,R-070,佐證：錄下開啟過程的螢幕錄影（啟動頁停留時間很短）。,新增,
+TC-071,啟動頁與 Mine,"1. iPhone、PhotoDirector（待測版本）、伺服器依 fixtures.md 設定
+2. 有效 PhotoDirector Pro+ 訂閱的 Apple 帳號（fixtures.md）：本列需要重新開啟 App，debug 方案撐不過重新開啟
+3. iPhone 日期與時間設為 2026/12/15 10:00 本地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）",從 App 切換器關閉 App 後重新開啟，查看啟動頁,啟動頁顯示聖誕版 app 圖示，和免費用戶相同（Q-13）,P3,R-070,佐證：錄下開啟過程的螢幕錄影。在拿到有訂閱的 Apple 帳號前先暫緩（見 TC-054）。,新增,
+TC-072,啟動頁與 Mine,"1. iPhone、PhotoDirector（待測版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. iPhone 日期與時間設為 2026/12/15 10:00 本地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+4. 在 Launcher（插頁已關閉）",開啟 Mine，查看「My Credits」卡片,"卡片上有聖誕裝飾（雪人、松枝、禮物）
+「My Credits」、餘額和「Buy Now」都清楚可讀，沒有被裝飾蓋住",P2,"R-071, R-072",,新增,
+TC-073,啟動頁與 Mine,"1. iPhone、PhotoDirector（待測版本）、伺服器依 fixtures.md 設定
+2. iPhone 日期與時間設為 2026/12/15 10:00 本地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+3. 付費用戶：在本列中將 Develop Info › 「Debug Subscription Plan」設為 Pro+，之後未重新開啟 App（KP-013，REQ-007）",開啟 Mine，查看「My Credits」卡片,卡片上有聖誕裝飾，和免費用戶相同（Q-13）,P3,R-071,,新增,
+TC-074,啟動頁與 Mine,"1. iPhone、PhotoDirector（待測版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. iPhone 日期與時間設為 2026/12/30 10:00 本地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）","1. 從 App 切換器關閉 App 後重新開啟，查看啟動頁
+2. 關閉插頁，開啟 Mine，查看「My Credits」卡片","步驟 1：啟動頁顯示一般的 app 圖示
+步驟 2：卡片上沒有聖誕裝飾",P2,"R-070, R-071, R-005",,新增,
+TC-075,啟動頁與 Mine,"1. iPhone、PhotoDirector（待測版本）、伺服器依 fixtures.md 設定
+2. 免費用戶（Develop Info › 「Debug Subscription Plan」設為 Free，或用免費帳號搭配「As System」）
+3. iPhone 日期與時間設為 2026/12/15 10:00 本地時間（設定 › 一般 › 日期與時間 › 關閉自動設定，REQ-007）
+4. 已開啟 Mine",點有聖誕裝飾的「My Credits」卡片上的「Buy Now」,開啟 Credit IAP 頁，顯示 Xmas 橫幅和折扣組合,P2,"R-072, R-060",,新增,

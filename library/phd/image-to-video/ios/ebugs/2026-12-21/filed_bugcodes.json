@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "creator": "WILLY_WU",
+    "creators_read_back": [
+      "WILLY_WU"
+    ],
+    "token_owner": "",
+    "method": "api",
+    "tr": "TR261218-0023",
+    "server": "",
+    "version": "20.16.7",
+    "build": "2612181114",
+    "filed_on": "2026-12-21"
+  },
+  "bugs": [
+    {
+      "bugcode": "PHI262612P0023",
+      "short": "PHD-i 20.16.7 - [AIAgent] Image to Video: Seedance 2.0/2.5 (Pro+ models) show no Pro+ mark, Free user can generate",
+      "status": "NewCreated",
+      "severity": 2,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "created": "2026-12-21T14:12:42",
+      "build": "2612181114",
+      "tr": "TR261218-0023",
+      "product": "PhotoDirector Mobile for iOS",
+      "template": "PhotoDirector iOS 20.16",
+      "assignee": null,
+      "handler": "SYSTEM",
+      "version": "20.16.7",
+      "bug_source": "QA",
+      "reproduce": "1/1",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap AI Videos on the Launcher\n3. Tap Image to Video\n4. Tap Custom\n5. Tap a photo\n6. Tap Model\n7. Look at the Seedance 2.0 and Seedance 2.5 rows\n8. Tap Seedance 2.0\n9. Type a prompt in Prompts\n10. Tap Generate\n11. Check the result\n\nResult:\nSeedance 2.0 and 2.5 show no Pro+ mark, and a Free user generates with Seedance 2.0 for 40 credits; no Pro+ paywall.\n摘要：Seedance 2.0／2.5 無 Pro+ 標示，Free 使用者可扣 40 點直接生成，無付費牆。\n{20.16.7_seedance_model_list_no_proplus_mark.jpg} {20.16.7_seedance_free_user_generating.jpg} {20.16.7_seedance_free_user_mine.jpg}\n\nExpect Result:\nSeedance 2.0 and 2.5 show the Pro+ mark, and a Free user gets the Pro+ upgrade page instead of a generation.\n摘要：Seedance 2.0／2.5 為 proplus，應有 Pro+ 標示，Free 使用者應導到 Pro+ 升級頁。\n\nNote:\nDevice: iPhone 16 / iOS 26, Demo Server, Free account (Mine shows Upgrade to Pro+!); found on 20.16.7.2612171822 (R30), not rechecked on R31\nSpec Link: TR261217-0049 PhD iOS UI Settings & Order sheet (I2V model list; TR test 3: Seedance 2.0/2.5 are proplus) -\nhttps://docs.google.com/spreadsheets/d/1qLePMmIn0jMTqDMpQH_XyiBSbCoGoHzpwCcSo4oCYXA/edit?gid=1162858109#gid=1162858109\n<Claude Reviewed>",
+      "attachments": [
+        "20.16.7_seedance_model_list_no_proplus_mark.jpg",
+        "20.16.7_seedance_free_user_generating.jpg",
+        "20.16.7_seedance_free_user_mine.jpg"
+      ],
+      "key": "Image-to-Video-01",
+      "iss": "I2V-06",
+      "feature": "Image-to-Video",
+      "problem_type": "Functional"
+    }
+  ],
+  "dispositions": {}
+}

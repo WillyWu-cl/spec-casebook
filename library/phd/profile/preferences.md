@@ -8,7 +8,8 @@ this file.
 - **PHD-A QRs (user, 2026-11-13).** On PhotoDirector Android TRs only: verify every bug on the verify list whoever
   created it, and write the QR exactly like the team template QR261102-0081 (TR's Short Description, Details = the
   Test Result line, `Verified OK with <build> build.` + one sentence + `Risk test: n/a`, text only); `library/phd/profile/qa-report.md`, draft `"style": "phd-a"`. Every other TR keeps *Evidence on each eBug* (REQ-099): the 2026-11-13
-  text-only QR rule was not adopted outside PHD-A (user, 2026-11-26).
+  text-only QR rule was not adopted outside PHD-A (user, 2026-11-26). **PHD-i (user, 2026-12-11):** iOS TRs use the
+  same template with Test Result `PHD-i - Bug verification [OK=n, Fail=n]` (model QR261125-0009).
 - **RD's resolve note on PHD-A bugs (user, 2026-11-25).** Before verifying a PhotoDirector Android bug, read RD's
   newest resolve note (RootCause, Solution / Workaround, might-impact area, Changeset; `ecl_query.py resolve`), test
   what its Solution says and check its impact area for side effects; a Solution that changes the expectation is what
@@ -26,3 +27,6 @@ this file.
 - **[UX], never [UI]; [AIAgent][UX] any owner (user, 2026-12-17).** On PhotoDirector eBugs the [UI] tag is never
   used: what would be [UI] is tagged [UX], so [AIAgent][UX] is an ordinary spec-driven tag (any owner, RD usually),
   not the PowerDirector PM-decision tag; [UI] is an error (`product.json` › `ebug`, `library/phd/profile/ebug-tr-filer.md`).
+- **PHD iOS subscriber by the backdoor (user, 2026-12-07).** A PhotoDirector iOS run sets the tier itself in Develop
+  Info › 「Debug Subscription Plan」 (Free / Pro / Pro+), then closes the page with Back and **never relaunches the
+  app**: a relaunch turns the plan back off. Steps: `library/phd/profile/spec-agent-v2.md` › *Runs on iOS*.

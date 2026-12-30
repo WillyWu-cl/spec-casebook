@@ -1,0 +1,63 @@
+{
+ "msr": "MSR-PUSH-261221-001",
+ "url": "https://ecl.cyberlink.com/IF3/msr/BPM/FormView/MSR-PUSH-261221-001",
+ "reason": "PHDM : Image to Video - Christmas feature",
+ "status": "QA Testing",
+ "publish_twn": "2026/12/25 19:00",
+ "platform": "ios",
+ "sub_msr": "MSR-PUSH-261221-001_0002",
+ "tr": "TR261222-0060",
+ "deeplink": "clphd://navigate/page?name=image_to_video",
+ "image": null,
+ "phone": {
+  "model": "iPhone 16",
+  "serial": "00008140-00166480346B001C",
+  "app": "20.16.7 (2612171822)",
+  "server": "Demo Server"
+ },
+ "content": {
+  "ENG": {
+   "name": "English",
+   "title": "Santa’s Got Plans for You 🎅",
+   "message": "Turn your photo into Christmas videos! Watch yourself ride Santa’s sleigh or join the Christmas party.",
+   "action": "Try Now"
+  },
+  "CHT": {
+   "name": "Traditional Chinese",
+   "title": "聖誕老人約你一起狂歡 🎅",
+   "message": "讓照片變身聖誕影片，搭上聖誕老人的雪橇，或加入熱鬧聖誕派對，瞬間照片動起來！",
+   "action": "立即試用"
+  },
+  "CHS": {
+   "name": "Simplified Chinese",
+   "title": "圣诞老人约你一起狂欢 🎅",
+   "message": "让照片变身圣诞影片，搭上圣诞老人的雪橇，或加入热闹圣诞派对，瞬间照片动起来！",
+   "action": "立即试用"
+  },
+  "JPN": {
+   "name": "Japanese",
+   "title": "サンタからのお誘いだよ 🎅",
+   "message": "写真をクリスマス動画に変身させよう！サンタのそりに乗ったり、クリスマスパーティーに参加したりする自分の姿を楽しめます。",
+   "action": "試してみる"
+  },
+  "ESP": {
+   "name": "Spanish",
+   "title": "¡Santa tiene planes para ti! 🎅",
+   "message": "¡Convierte tu foto en videos navideños! Mírate montando en el trineo de Santa o únete a la fiesta de Navidad.",
+   "action": "Prueba Ahora"
+  },
+  "KOR": {
+   "name": "Korean",
+   "title": "산타가 당신을 위한 계획을 세웠어요 🎅",
+   "message": "당신의 사진을 크리스마스 비디오로 변환하세요! 산타의 썰매를 타거나 크리스마스 파티에 참여하는 모습을 지켜보세요.",
+   "action": "지금 시도하기"
+  },
+  "DEU": {
+   "name": "German",
+   "title": "Der Weihnachtsmann hat Pläne für dich 🎅",
+   "message": "Verwandle dein Foto in Weihnachtsvideos! Sieh dir an, wie du mit dem Schlitten des Weihnachtsmanns fährst oder an der Weihnachtsfeier teilnimmst.",
+   "action": "Jetzt Ausprobieren"
+  }
+ },
+ "languages_tested": "all (user, 2026-12-23; ENG/CHT/JPN first, the other 23 added the same day)"
+}

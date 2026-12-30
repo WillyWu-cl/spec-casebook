@@ -1,0 +1,62 @@
+
+5 of 11 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+1 candidate(s) were declined (NAB / Won't Fix / Not Reproducible). Resolve each before filing.
+
+[Xmas-NY-Sale-R1-01] PHD-i 20.16.7 - [AIAgent] Xmas_NY_Sale: Sale interstitial not shown at cold launch, only after closing IAP page
+      feature='Xmas_NY_Sale'  terms=['Xmas_NY_Sale']  searched 8 candidate(s)
+    ! 22%  closed    PHI242411-0085  PHD-i 19.9.0 - Launcher/IAP-Xmas/NY_sale: discount info between launcher bubble and IAP 
+              shares phrase "iap page"
+              why Close: old ASP ticket, no comment API — `bug PHI242411-0085 --log`
+
+[Xmas-NY-Sale-R1-02] PHD-i 20.16.7 - [AIAgent][UI] Xmas_NY_Sale: Splash shows regular app icon during Xmas Sale
+      feature='Xmas_NY_Sale'  terms=['Xmas_NY_Sale']  searched 8 candidate(s)
+    ! 38%  REJECTED  PHI242411-0082  PHD-i 19.9.0 - Launcher-Xmas/NY_sale: No content promotion dialog at 2nd time launching 
+              shares phrase "during xmas"
+              ⚠ NAB — RD/PM already declined this. Filing again re-raises that decision: read its status log, and only refile with new grounds (e.g. a newer spec) cited against PHI242411-0082.
+              why NAB: old ASP ticket, no comment API — `bug PHI242411-0082 --log`
+    ! 38%  OPEN      PHI242411-0081  PHD-i 19.9.0 -  Launcher-Xmas/NY_sale: No promotion dialog at 1st time launching during 
+              shares phrase "during xmas"
+
+[Xmas-NY-Sale-R1-03] PHD-i 20.16.7 - [AIAgent][UI] Xmas_NY_Sale: IAP page: Sale banner followed by AI Edit Agent, not Object Removal / Body Reshape
+      feature='Xmas_NY_Sale'  terms=['Xmas_NY_Sale']  searched 8 candidate(s)
+    ! 18%  closed    PHI242411-0085  PHD-i 19.9.0 - Launcher/IAP-Xmas/NY_sale: discount info between launcher bubble and IAP 
+              shares phrase "iap page"
+              why Close: old ASP ticket, no comment API — `bug PHI242411-0085 --log`
+
+[Xmas-NY-Sale-R1-04] PHD-i 20.16.7 - [AIAgent][UI] Xmas_NY_Sale: IAP page: no gold sparkles around plan rows during sale
+      feature='Xmas_NY_Sale'  terms=['Xmas_NY_Sale']  searched 8 candidate(s)
+    ! 22%  closed    PHI242411-0085  PHD-i 19.9.0 - Launcher/IAP-Xmas/NY_sale: discount info between launcher bubble and IAP 
+              shares phrase "iap page"
+              why Close: old ASP ticket, no comment API — `bug PHI242411-0085 --log`
+
+[Xmas-NY-Sale-R1-05] PHD-i 20.16.7 - [AIAgent][UI] Xmas_NY_Sale: Credit IAP: sale pack has header bar, not SANTA BONUS OFFER tag
+      feature='Xmas_NY_Sale'  terms=['Xmas_NY_Sale']  searched 8 candidate(s)
+      no likely duplicate
+
+[Xmas-NY-Sale-R1-06] PHD-i 20.16.7 - [AIAgent] Xmas_NY_Sale: Credit IAP: 500 pack $54.99 is 21.4% off $69.99, not 20% — PM to confirm
+      feature='Xmas_NY_Sale'  terms=['Xmas_NY_Sale']  searched 8 candidate(s)
+      no likely duplicate
+
+[Xmas-NY-Sale-R1-07] PHD-i 20.16.7 - [AIAgent] Xmas_NY_Sale: Launcher: countdown bubble not shown at 72:00:00 until relaunch
+      feature='Xmas_NY_Sale'  terms=['Xmas_NY_Sale']  searched 8 candidate(s)
+      no likely duplicate
+
+[Xmas-NY-Sale-R1-08] PHD-i 20.16.7 - [AIAgent][UI] Xmas_NY_Sale: Interstitial CTA Start vs Design Get 7-Day Free Trial — PM to confirm
+      feature='Xmas_NY_Sale'  terms=['Xmas_NY_Sale']  searched 8 candidate(s)
+      no likely duplicate
+
+[Xmas-NY-Sale-R1-09] PHD-i 20.16.7 - [AIAgent][UX] Xmas_NY_Sale: Mine: paid user My Credits card has no Xmas decoration — PM to confirm
+      feature='Xmas_NY_Sale'  terms=['Xmas_NY_Sale']  searched 8 candidate(s)
+      no likely duplicate
+
+[Xmas-NY-Sale-R1-10] PHD-i 20.16.7 - [AIAgent][UI] Xmas_NY_Sale: IAP page: iOS policy text under CTA vs PM sentences — PM to confirm
+      feature='Xmas_NY_Sale'  terms=['Xmas_NY_Sale']  searched 8 candidate(s)
+    ! 22%  closed    PHI242411-0085  PHD-i 19.9.0 - Launcher/IAP-Xmas/NY_sale: discount info between launcher bubble and IAP 
+              shares phrase "iap page"
+              why Close: old ASP ticket, no comment API — `bug PHI242411-0085 --log`
+
+[Xmas-NY-Sale-R1-11] PHD-i 20.16.7 - [AIAgent][UX] Xmas_NY_Sale: Credit IAP: edge swipe does not close page — PM to confirm
+      feature='Xmas_NY_Sale'  terms=['Xmas_NY_Sale']  searched 8 candidate(s)
+      no likely duplicate
+
+== Open in the pool on 20.16.7: 0 ticket(s) of 8 searched. Judge every entry against each one; the ranking above misses rewordings.

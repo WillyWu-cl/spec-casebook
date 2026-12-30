@@ -1,0 +1,15 @@
+{
+  "tr": "TR261217-0048",
+  "build": "2612171822",
+  "trNote": "TR261217-0048 is R30 (20.16.7.2612171822). Entries 2–6 and 9–11 were rechecked on it (RC2-a, 2026-12-18); entries 1, 7 and 8 were not and are on hold.",
+  "lede": "R1 drafts rechecked on R30 (RC2-a, 2026-12-18): 8 entries reproduce and go on TR261217-0048 (entry 3 in part: its first-banner half is fixed). Entries 1, 7 and 8 are on hold until they can be seen on R30.",
+  "why": {
+    "ISS-XNSI-01": "ON HOLD: every showing came after closing the IAP page, but only with the iPhone clock moved; recheck on the first cold launch of the real 12/19 (RC1 could not set it up).",
+    "ISS-XNSI-06": "Q-9: $54.99 vs $69.99 is 21.4% off; PM to confirm the price.",
+    "ISS-XNSI-10": "Q-14: no row fails, but the iOS strings are PM's to decide.",
+    "ISS-XNSI-11": "Team's iOS stand-in for system Back; drop if full-screen with ‹ only is intended.",
+    "ISS-XNSI-07": "ON HOLD: not rechecked on R30 (real clock 12/25 00:00). RC1: the bubble ignores the deeplink date.",
+    "ISS-XNSI-03": "R30: the first banner is fixed; the slides after it are still AI Edit Agent / Smart AI Removal.",
+    "ISS-XNSI-08": "ON HOLD: the interstitial could not be brought up on R30 on 12/18."
+  }
+}

@@ -1,0 +1,268 @@
+{
+ "draft": "20261217-150135",
+ "current": [
+  "RC1"
+ ],
+ "needs": {
+  "TC-066": [
+   "purchase"
+  ],
+  "TC-067": [
+   "purchase",
+   "credit-account-state"
+  ],
+  "TC-062": [
+   "credit-account-state"
+  ],
+  "TC-063": [
+   "credit-account-state"
+  ],
+  "TC-064": [
+   "credit-account-state"
+  ],
+  "TC-049": [
+   "app-language"
+  ],
+  "TC-050": [
+   "app-language"
+  ]
+ },
+ "unavailable": {},
+ "notes": "iPhone 15 run (REQ-008). Purchases released by REQ-009 (sandbox only). Trial rows run before any subscription (R1-a..R1-d); R1-e subscribes in the sandbox (fixture setup, not a row) for TC-071 / TC-054 and the non-trial rows TC-015 / TC-016 / TC-018 (Free by the debug plan, no relaunch). Credit account states (Q-8): run each row on the account as it is and record which offer it is eligible for; Blocked (test-data) when the state does not match.",
+ "phases": [
+  {
+   "id": "R1",
+   "name": "Full run of v1 on the iPhone 15 (first iOS run of the table)",
+   "round": true,
+   "note": "iPhone 15 00008120-000628103452201E, iOS 17.6.1, PhotoDirector 20.16.7 (2612161920). Clock set in Settings per row (REQ-008).",
+   "origin": {
+    "TC-001": "R1",
+    "TC-002": "R1",
+    "TC-070": "R1",
+    "TC-030": "R1",
+    "TC-010": "R1",
+    "TC-012": "R1",
+    "TC-013": "R1",
+    "TC-014": "R1",
+    "TC-019": "R1",
+    "TC-020": "R1",
+    "TC-022": "R1",
+    "TC-045": "R1",
+    "TC-046": "R1",
+    "TC-048": "R1",
+    "TC-051": "R1",
+    "TC-053": "R1",
+    "TC-072": "R1",
+    "TC-075": "R1",
+    "TC-058": "R1",
+    "TC-060": "R1",
+    "TC-065": "R1",
+    "TC-068": "R1",
+    "TC-040": "R1",
+    "TC-041": "R1",
+    "TC-042": "R1",
+    "TC-043": "R1",
+    "TC-047": "R1",
+    "TC-049": "R1",
+    "TC-033": "R1",
+    "TC-034": "R1",
+    "TC-003": "R1",
+    "TC-038": "R1",
+    "TC-004": "R1",
+    "TC-036": "R1",
+    "TC-073": "R1",
+    "TC-062": "R1",
+    "TC-063": "R1",
+    "TC-064": "R1",
+    "TC-031": "R1",
+    "TC-032": "R1",
+    "TC-011": "R1",
+    "TC-021": "R1",
+    "TC-044": "R1",
+    "TC-059": "R1",
+    "TC-061": "R1",
+    "TC-069": "R1",
+    "TC-074": "R1",
+    "TC-050": "R1",
+    "TC-035": "R1",
+    "TC-037": "R1",
+    "TC-006": "R1",
+    "TC-005": "R1",
+    "TC-066": "R1",
+    "TC-071": "R1",
+    "TC-054": "R1",
+    "TC-015": "R1",
+    "TC-016": "R1",
+    "TC-018": "R1",
+    "TC-067": "R1"
+   },
+   "segments": [
+    {
+     "id": "R1-a",
+     "name": "Before the sale and Xmas start, trial user: IAP page, interstitial, Credit IAP, splash, Mine (clock 12/10 → 12/15)",
+     "cases": [
+      "TC-001",
+      "TC-002",
+      "TC-070",
+      "TC-030",
+      "TC-010",
+      "TC-012",
+      "TC-013",
+      "TC-014",
+      "TC-019",
+      "TC-020",
+      "TC-022",
+      "TC-045",
+      "TC-046",
+      "TC-048",
+      "TC-051",
+      "TC-053",
+      "TC-072",
+      "TC-075",
+      "TC-058",
+      "TC-060",
+      "TC-065",
+      "TC-068"
+     ]
+    },
+    {
+     "id": "R1-b",
+     "name": "Interstitial days and A/B, Japanese art (clock 12/15 → 12/18)",
+     "cases": [
+      "TC-040",
+      "TC-041",
+      "TC-042",
+      "TC-043",
+      "TC-047",
+      "TC-049"
+     ]
+    },
+    {
+     "id": "R1-c",
+     "name": "Xmas countdown and end, paid user by the debug plan, Xmas → NY switch, paid credit offers (clock 12/24 → 12/28)",
+     "cases": [
+      "TC-033",
+      "TC-034",
+      "TC-003",
+      "TC-038",
+      "TC-004",
+      "TC-036",
+      "TC-073",
+      "TC-062",
+      "TC-063",
+      "TC-064"
+     ]
+    },
+    {
+     "id": "R1-d",
+     "name": "NY Sale: icon, IAP, interstitial, Credit IAP, splash / Mine, NY countdown and end (clock 12/29 → 2027/01/06)",
+     "cases": [
+      "TC-031",
+      "TC-032",
+      "TC-011",
+      "TC-021",
+      "TC-044",
+      "TC-059",
+      "TC-061",
+      "TC-069",
+      "TC-074",
+      "TC-050",
+      "TC-035",
+      "TC-037",
+      "TC-006",
+      "TC-005"
+     ]
+    },
+    {
+     "id": "R1-e",
+     "name": "Purchases and the subscribed account (REQ-009): 500 pack as Free, then a sandbox subscription for the subscribed and non-trial rows, 1000 pack",
+     "cases": [
+      "TC-066",
+      "TC-071",
+      "TC-054",
+      "TC-015",
+      "TC-016",
+      "TC-018",
+      "TC-067"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "RC1",
+   "name": "Recheck with RD's date deeplink (interstitial and countdown rows of R1)",
+   "round": true,
+   "note": "iPhone 15, 20.16.7 (2612161920). Date set by clphd://uiTest?date=… (KP from I-121/I-122), never the iPhone clock (REQ-012).",
+   "origin": {
+    "TC-003": "R1",
+    "TC-040": "R1",
+    "TC-041": "R1",
+    "TC-042": "R1",
+    "TC-043": "R1",
+    "TC-044": "R1",
+    "TC-047": "R1",
+    "TC-049": "R1",
+    "TC-050": "R1",
+    "TC-033": "R1",
+    "TC-035": "R1"
+   },
+   "segments": [
+    {
+     "id": "RC1-a",
+     "name": "Xmas: interstitial days, countdown (deeplink dates 12/15 → 12/25)",
+     "cases": [
+      "TC-040",
+      "TC-041",
+      "TC-042",
+      "TC-043",
+      "TC-047",
+      "TC-049",
+      "TC-003",
+      "TC-033"
+     ]
+    },
+    {
+     "id": "RC1-b",
+     "name": "NY: interstitial, countdown (deeplink dates 12/29 → 2027/01/03)",
+     "cases": [
+      "TC-044",
+      "TC-050",
+      "TC-035"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "RC2",
+   "name": "Recheck of the R1 eBug drafts on R30 before filing",
+   "round": true,
+   "note": "iPhone 15, 20.16.7 R30 (2612171822, TR261217-0048), REQ-014. Real date (Xmas sale live); NY by RD's date deeplink applied after launch, never the iPhone clock. ISS-XNSI-01 (first cold launch of 12/19) and ISS-XNSI-07 (real clock 12/25) are out of this recheck.",
+   "origin": {
+    "TC-070": "R1",
+    "TC-010": "R1",
+    "TC-014": "R1",
+    "TC-046": "R1",
+    "TC-060": "R1",
+    "TC-065": "R1",
+    "TC-073": "R1",
+    "TC-011": "R1"
+   },
+   "segments": [
+    {
+     "id": "RC2-a",
+     "name": "Xmas then NY: splash, IAP page, interstitial, Credit IAP, Mine paid",
+     "cases": [
+      "TC-070",
+      "TC-010",
+      "TC-014",
+      "TC-046",
+      "TC-060",
+      "TC-065",
+      "TC-073",
+      "TC-011"
+     ]
+    }
+   ]
+  }
+ ]
+}
