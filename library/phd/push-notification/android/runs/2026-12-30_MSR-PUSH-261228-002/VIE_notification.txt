@@ -1,0 +1,51 @@
+NotificationRecord(0x06705b8a: pkg=com.cyberlink.photodirector user=UserHandle{0} id=18 tag=null importance=4 key=0|com.cyberlink.photodirector|18|null|13133: Notification(channel=default channel shortcut=null contentView=null vibrate=null sound=null tick defaults=0 flags=AUTO_CANCEL color=0xffffbe98 vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0 semScenarioType=0))
+      uid=13133 userId=0
+      opPkg=com.cyberlink.photodirector
+      icon=Icon(typ=RESOURCE pkg=com.cyberlink.photodirector id=0x7f08083c)
+      flags=AUTO_CANCEL
+      originalFlags=AUTO_CANCEL
+      pri=0
+      key=0|com.cyberlink.photodirector|18|null|13133
+      seen=false
+      groupKey=0|com.cyberlink.photodirector|18|null|13133
+      notification=
+            fullscreenIntent=null
+            contentIntent=PendingIntent{7735fb: PendingIntentRecord{e35f832 com.cyberlink.photodirector startActivity (allowlist: b3b89d0:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+            deleteIntent=null
+            number=0
+            groupAlertBehavior=0
+            when=1798595037339/1798595037339
+            tickerText=Từ khóa của bạn cho năm 2027 đang chờ đón 🎊
+            vis=0
+            contentView=null
+            bigContentView=null
+            headsUpContentView=null
+            color=0xffffbe98
+            timeout=PT72H
+            parcelDataSize=5264
+            mAllowSystemGeneratedContextualActions=true
+            extras={
+                android.title=String (Từ khóa của bạn cho năm 2027 đang chờ đón 🎊)
+                android.reduced.images=Boolean (true)
+                android.subText=null
+                android.template=String (android.app.Notification$BigTextStyle)
+                android.showChronometer=Boolean (false)
+                android.text=String (Thêm một bức ảnh và để vũ trụ tiết lộ từ khóa của bạn cho năm nay!)
+                android.progress=Integer (0)
+                androidx.core.app.extra.COMPAT_TEMPLATE=String (androidx.core.app.NotificationCompat$BigTextStyle)
+                android.progressMax=Integer (0)
+                android.appInfo=ApplicationInfo (ApplicationInfo{56a618 com.cyberlink.photodirector})
+                android.showWhen=Boolean (true)
+                android.largeIcon=Icon (Icon(typ=BITMAP size=101x101))
+                android.bigText=String (Thêm một bức ảnh và để vũ trụ tiết lộ từ khóa của bạn cho năm nay!)
+                android.infoText=null
+                android.progressIndeterminate=Boolean (false)
+                android.remoteInputHistory=null
+                android.shortCriticalText=null
+            }
+      publicNotification=
+            None
+      stats=SingleNotificationStats{posttimeElapsedMs=-1, posttimeToFirstClickMs=-1, posttimeToDismissMs=-1, airtimeCount=0, airtimeMs=0, currentAirtimeStartElapsedMs=-1, airtimeExpandedMs=0, posttimeToFirstVisibleExpansionMs=-1, currentAirtimeExpandedStartElapsedMs=-1, requestedImportance=3, naturalImportance=4, isNoisy=true}
+      mContactAffinity=0.0
+      mPackagePriority=0
+      
