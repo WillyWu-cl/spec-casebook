@@ -1,8 +1,7 @@
 {
  "draft": "20261222-104217",
  "current": [
-  "R2",
-  "R3"
+  "MUI"
  ],
  "needs": {
   "TC-049": [
@@ -1810,36 +1809,65 @@
   },
   {
    "id": "MUI",
-   "name": "MUI: translations and truncation walk per language",
-   "note": "REQ-002. Run on request only, never in a full run (references/mui.md).",
-   "hold": "run on request",
+   "name": "MUI: translations from the APK, then a truncation walk per language",
+   "note": "REQ-002, REQ-009 (user 2026-12-29: \"Run the MUI cases\"). Its own phase, never in a full run (references/mui.md). The walks reuse the fixture songs MUI-CHT-KOR makes before its first language.",
    "segments": [
     {
-     "id": "MUI-1",
-     "name": "MUI rows (cut into walks when asked)",
+     "id": "MUI-apk",
+     "name": "Translations from the APK (no phone)",
      "cases": [
-      "TC-217",
+      "TC-217"
+     ]
+    },
+    {
+     "id": "MUI-CHT-KOR",
+     "name": "Truncation walks CHT, CHS, JPN, ESP, KOR",
+     "cases": [
       "TC-218",
       "TC-219",
       "TC-220",
       "TC-221",
-      "TC-222",
+      "TC-222"
+     ]
+    },
+    {
+     "id": "MUI-DEU-PTB",
+     "name": "Truncation walks DEU, FRA, ITA, RUS, PTB",
+     "cases": [
       "TC-223",
       "TC-224",
       "TC-225",
       "TC-226",
-      "TC-227",
+      "TC-227"
+     ]
+    },
+    {
+     "id": "MUI-NLD-ESM",
+     "name": "Truncation walks NLD, IND, THA, MAY, HIN, ESM",
+     "cases": [
       "TC-228",
       "TC-229",
       "TC-230",
       "TC-231",
       "TC-232",
-      "TC-233",
+      "TC-233"
+     ]
+    },
+    {
+     "id": "MUI-ARA-FAR",
+     "name": "Truncation walks ARA, VIT, PLK, TRK, FAR",
+     "cases": [
       "TC-234",
       "TC-235",
       "TC-236",
       "TC-237",
-      "TC-238",
+      "TC-238"
+     ]
+    },
+    {
+     "id": "MUI-HEB-UKR",
+     "name": "Truncation walks HEB, SVE, DAN, NOR, UKR",
+     "cases": [
       "TC-239",
       "TC-240",
       "TC-241",

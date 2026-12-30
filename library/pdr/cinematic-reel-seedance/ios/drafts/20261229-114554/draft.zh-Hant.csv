@@ -1,0 +1,69 @@
+﻿﻿編號,區塊,前置條件,操作步驟,預期結果,優先度,規格對應,備註,變更,變更原因
+TC-001,範本卡片,已從 Launcher › 「Cinematic Reel Creator」開啟範本頁,"1. 看第一張卡片
+2. 滑過所有卡片","步驟 1：第一張卡片是「Horror Movie」
+步驟 1：說明是「Eerie lights and a scary atmosphere. One photo becomes a horror movie moment.」
+步驟 1：範本影片會播放，卡片上有範例照片和「Import a Photo」
+步驟 2：原本的五個範本都還在：Micro Cinema、Fast Cut、One-Take Shot、Time Lapse、Handheld Camera",P1,"R-001, R-002",沒有 Horror Movie 卡片時，看 App log 裡 Cinestory_Template 請求的 contentVer：CMS 只在內容版本 2.0 以上提供這個範本。,新增,新表格（REQ-001）
+TC-002,範本卡片,已從 Launcher › 「Cinematic Reel Creator」開啟範本頁,"1. 點「Horror Movie」卡片上的「View photo tips」
+2. 點「Got it」","步驟 1：「Recommendation」顯示「People in Frame」和「Layered Depth」
+步驟 1：「Avoid」顯示「Flat Composition」、「Visible Text or Logos」和「Extreme Close-up」
+步驟 2：回到「Horror Movie」卡片",P2,R-003,,新增,新表格（REQ-001）
+TC-003,範本卡片,"1. 可以在啟動時切換 App 語言（`launch --lang <tag>`）
+2. 這列做完後，用不帶參數的 `launch` 還原","1. 用繁體中文（zh-Hant-TW）開啟範本頁，看第一張卡片
+2. 用日文（ja-JP）再做一次
+3. 用阿拉伯文（ar-SA）再做一次","步驟 1：「恐怖電影」、「詭異燈光與陰森氛圍，一張照片化身恐怖電影場景。」
+步驟 2：「ホラー映画」、「不気味な光と恐ろしい雰囲気。1枚の写真がホラー映画のワンシーンに。」
+步驟 3：「فيلم رعب」、「أنوار مخيفة وأجواء مرعبة. تتحول صورة واحدة إلى مشهد من فيلم رعب.」
+步驟 1–3：名稱和說明在卡片上都完整顯示",P3,R-004,抽三個語言檢查；卡片文字來自 CMS。,新增,新表格（REQ-001）
+TC-004,生成,"1. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+2. 點數足夠生成一支影片
+3. 已記下 Mine 裡的餘額
+4. 一張 9:16 直式人物照，有前景和背景
+5. 已從 Launcher › 「Cinematic Reel Creator」開啟範本頁","1. 點「Horror Movie」卡片上的「Import a Photo」
+2. 選那張照片
+3. 看預覽頁","步驟 1：開啟「Add Media」，顯示照片
+步驟 3：顯示選的照片和名稱「Horror Movie」
+步驟 3：「Generate」顯示點數價格而且可以按：Free 沒有 Pro 鎖",P1,"R-005, R-006",記下價格：由伺服器設定，Android 17.0.0 是 70。Q-1：Free 要不要鎖住還沒定案。,新增,新表格（REQ-001）
+TC-005,生成,TC-004 的預覽頁,"1. 點「Generate」
+2. 等三個階段跑完
+3. 在任務列表等到影片完成","步驟 1：依序跑「Analyzing your photo」、「Planning cinematic motion」、「Adding the finishing touches」，並有「View later」和「Create another one」
+步驟 2：開啟任務列表，「Horror Movie」卡片顯示「Processing...」
+步驟 3：卡片變成「View」，長度顯示 0:10",P1,"R-007, R-008",記下開始和結束時間，給 TC-013 用。,新增,新表格（REQ-001）
+TC-006,結果,TC-005 的影片已完成,"1. 點「View」
+2. 開聲音從頭播到尾","播放約 10 秒，有聲音，沒有卡住或黑畫面
+從選的照片開始：同一個人、同一個場景
+變成恐怖片場景：詭異的燈光、陰森的氣氛
+臉和身體沒有變形，也沒有多出來的文字或 logo",P1,"R-008, R-009",畫面用眼睛判斷，影片留作證據。,新增,新表格（REQ-001）
+TC-007,結果,TC-006 的結果頁已開啟,"1. 點「Save」
+2. 查看存下來的檔案的尺寸、長度和聲音","步驟 1：出現「Saved to Photos」
+步驟 2：720 × 1280、約 10 秒、有音軌",P1,R-008,,新增,新表格（REQ-001）
+TC-008,結果,"1. TC-005 的影片已完成
+2. TC-004 記下的餘額和價格",開啟 Mine › 點數紀錄,"這支影片只扣一次，金額和「Generate」上的價格一樣
+餘額等於原本的餘額減掉這個價格",P1,R-006,,新增,新表格（REQ-001）
+TC-009,結果,"1. TC-005 的影片已完成
+2. 已從手機取出 App log",在 log 裡找這支影片的生成請求,"Vendor 是 BytePlus，model 是 dreamina-seedance-2-0-260128
+Style 是 Style_006_CineStory_HorrorMovie
+Action 是 genvideo_1_sec_bytedance_seedance2.0std_enable_720p，數量 10",P1,R-010,這是確認它真的用 Seedance 2.0 的一列。log 沒寫的欄位記下來就好，不算 Fail。,新增,新表格（REQ-001）
+TC-010,結果,"1. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+2. 點數足夠生成一支影片
+3. 一張 16:9 橫式人物照","1. 用這張照片生成「Horror Movie」影片
+2. 點「View」並播放","影片生成成功，長度約 10 秒
+影片是 9:16 直式，人物還在畫面裡，沒有被拉長或壓扁",P2,"R-008, R-009",Q-2：規格沒寫橫式照片怎麼放進畫面；記下這個版本的做法。,新增,新表格（REQ-001）
+TC-011,錯誤處理,"1. 點數足夠生成一支影片
+2. 已記下 Mine 裡的餘額
+3. 已開啟「Horror Movie」的預覽頁","1. 關掉 Wi-Fi 和行動數據
+2. 點「Generate」，等 60 秒
+3. 打開 Wi-Fi
+4. 點任務卡片上的「Retry」；沒有卡片就再點一次「Generate」","步驟 2：沒有生成影片，也沒有扣點
+步驟 2：如果有失敗的卡片，上面有「Retry」
+步驟 4：影片生成成功，只扣一次點數",P2,R-011,,新增,新表格（REQ-001）
+TC-012,錯誤處理,"1. 點數足夠生成一支影片
+2. 已記下 Mine 裡的餘額
+3. 一張供應商會拒絕的照片","1. 用這張照片生成「Horror Movie」影片
+2. 點失敗卡片上的「View Details」
+3. 看點數紀錄","步驟 1：卡片顯示「View Details」，不會一直停在「Processing...」
+步驟 2：訊息說明失敗原因
+步驟 3：點數已退回",P2,R-012,Android 的 Image to Video 用 Seedance 2.0 時拒絕過一張人像照，所以先試人像照。沒有照片被拒絕時記為 Blocked（測試資料）。如果 TC-005 的一般人物照被拒絕，就要回報：拍照建議本來就要求有人物。,新增,新表格（REQ-001）
+TC-013,速度,"1. 已完成五支「Horror Movie」影片，其他列生成的也算
+2. 穩定的 Wi-Fi",算出平均上傳和處理時間,"照片平均上傳時間少於 30 秒
+平均處理時間少於 5 分鐘",P3,R-013,不到五支時只記下時間、先不判定，不用為了這列買點數。,新增,新表格（REQ-001）

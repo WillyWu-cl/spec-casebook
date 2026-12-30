@@ -68,7 +68,9 @@ function read(file: string, strict = false): Store {
 // Anyone who opens the page may save an answer (user, 2026-12-28), on the hub too. The hub's library/ is written by
 // the working computers' pushes (rsync, whole files, the newer one wins), so an answer typed on the hub does not go
 // into question-answers.json there: it goes to the hub's own inbox, <state folder>/answers/<product>/<feature>.json,
-// which no push reaches. Every reader sees the two merged: per answer the entry saved later wins, the library's on a
+// which no push reaches. (Since 2026-12-29 the hub's pages do save into its library, the table's Save and the marks, and
+// the working computers fetch those as whole entries, lib/hub-saves.ts; answers keep this way of their own, which
+// merges answer by answer and needs nobody to choose.) Every reader sees the two merged: per answer the entry saved later wins, the library's on a
 // tie (it is the one the agent marks done). A working computer fetches the hub's inbox into its own state folder
 // (lib/hub.ts fetchHubAnswers) and folds it into question-answers.json when the agent takes the answers
 // (scripts/questions.ts), keeping each entry's time, so the pushed file then stands for the inbox entry on the hub.

@@ -217,6 +217,7 @@ Source order (pass 7): the Design wins over the PM, except where the PM item is 
 - Q-24 The landscape frame with a description draws 「Generate Song」 grey. Is that a drawing mistake? Assumption: yes, it is enabled. R-090, TC-170.
 - Q-25 When the description and the settings disagree, which one should win? The PM asks QA to check 14 cases and states no result. Assumption: any finished song passes and the winner is recorded. R-057, TC-106.
 - Q-26 What are the rules for a song name: empty, longest, same as another? Assumption: never empty. R-069, TC-131.
+- Q-27 [PM] In AI Music Generator, which song language should 「Language」 start with when the app is in Simplified Chinese? The PM update of 0819 says it follows the app language, and is English when that language is not offered. The list offers Traditional Chinese (「CHT」 in one place, 「Chinese」 in another) and no Simplified Chinese. 17.1.0 (2612281) starts with Traditional Chinese (「繁体中文」). Options: (a) Traditional Chinese, as the nearest language; (b) English, as for any language not offered; (c) add Simplified Chinese to the list. Spec: https://www.figma.com/design/wOkaeCz5YYpjBQtUlUZy75/Music-Generator--Lyria-3-?node-id=438-4347 . R-039, R-040.
 
 ## Added 2026-12-22 — coverage passes and standing inputs
 

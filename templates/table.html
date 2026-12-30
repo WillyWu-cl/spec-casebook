@@ -99,9 +99,17 @@ tr.newcase .nh b{color:var(--new)} tr.newcase .nh button{margin-left:auto}
 tr.newcase td>*{position:sticky;left:12px;max-width:calc(100vw - 72px)}
 footer{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px var(--gutter);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;z-index:5}
 footer .counts{font-size:var(--fs-sm);color:var(--muted)} footer .counts b{color:var(--fg)}
-footer .acts{display:flex;gap:8px;flex-wrap:wrap}
-/* a phone: the three buttons share one row under a smaller counts line (2026-12-28: the footer was three lines, 150px) */
-@media (max-width:600px){footer{padding-block:6px;gap:6px} footer .counts{flex-basis:100%;font-size:var(--fs-xs)} footer .acts{flex:1 1 100%;flex-wrap:nowrap;gap:6px} footer .acts .btn{flex:1 1 0;min-width:0;padding:6px;font-size:var(--fs-xs)}}
+footer .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+/* why Save is off here, as text beside the button (2026-12-29: it was only the title of a disabled button) */
+footer .why{flex:1 1 100%;max-width:70ch;margin-left:auto;font-size:var(--fs-xs);color:var(--muted);text-align:right} footer .why[hidden]{display:none}
+/* a Save from another computer or on the hub goes under a name (2026-12-29): the field sits before the buttons */
+footer .why.warn{color:var(--rem)}
+/* what became of a save on the hub: a row of its own above the buttons, however long the list of computers */
+footer #hubLine{max-width:100%}
+/* a phone: the three buttons share one row under a smaller counts line (2026-12-28: the footer was three lines, 150px).
+   The reason is not repeated there (2026-12-29: a phone always reads a page that cannot save, and the line made the
+   footer 145px again); the note under the table says it */
+@media (max-width:600px){footer{padding-block:6px;gap:6px} footer .counts{flex-basis:100%;font-size:var(--fs-xs)} footer .acts{flex:1 1 100%;flex-wrap:wrap;gap:6px} footer .why{display:none} footer .acts .btn{flex:1 1 0;min-width:0;padding:6px;font-size:var(--fs-xs)}}
 .btn{border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:8px 14px;border-radius:var(--r-md);font:600 var(--fs-sm) var(--body);cursor:pointer}
 .btn.primary{background:var(--edit);color:var(--on-accent,#fff);border-color:var(--edit)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
@@ -167,6 +175,8 @@ header .lang button[aria-pressed="true"]{background:var(--fg);color:var(--surfac
 <footer>
   <span class="counts" id="counts"></span>
   <span class="acts">
+    <span class="why" id="saveWhy" role="note" hidden></span>
+    <span class="why" id="hubLine" role="status" hidden></span>
     <button class="btn" id="copyCsv" data-i="copyCsv">Copy final CSV</button>
     <button class="btn" id="copyDec" data-i="copyDec">Copy decisions</button>
     <button class="btn primary" id="save" data-i="save">Save as approved table</button>
@@ -204,7 +214,15 @@ const I18N={zh:{plan:'更新計畫',req:'從規格整理出的需求',ID:'編號
   counts:(f,k,e,a,d,n)=>`最終表格 <b>${f}</b> 筆 · 保留 ${k} · 已修改 ${e} · 已新增 ${a} · 已刪除 ${d}${n?` · 下一版草稿有 <b>${n}</b> 則新案例說明`:''}`,countsView:n=>`<b>${n}</b> 筆案例`,
   copied:l=>`已複製${l}。`,copyFail:'複製失敗，請手動選取文字。',csvLabel:'最終 CSV',decLabel:'審查決定',csvNotes:'已複製最終 CSV。新案例說明還不是正式的列：請用「複製審查決定」或「儲存」交給 agent。',
   fillFirst:ids=>`儲存前請先填寫 ${ids} 的操作步驟與預期結果。`,staleAsk:'確定：捨棄我的修改並顯示目前的案例。\n取消：保留我的修改（可用「複製審查決定」交給 agent）。',saved:(v,c,p)=>`已儲存為核准版本 ${v}：${c} 筆案例。${p}`,savedNotes:(n,f)=>` · ${n} 則新案例說明已存到 ${f}：請 agent 把它們寫進下一版草稿。`,saveFail:'儲存失敗：',
-  noSave:'請透過 scripts/review.ts 開啟這個頁面才能儲存。',nothingChanged:'尚未有任何修改',
+  noSave:'這是從磁碟開啟的檔案，沒有可以儲存的伺服器。請從頁面伺服器（node scripts/pages.ts）開啟這份表格再儲存。',nothingChanged:'尚未有任何修改',
+  saveNameAsk:'您的名字（這次儲存會記在這個名字下，並保存在「設定」）：',saveNameNeed:'未儲存：這次儲存需要您的名字，請到「設定」填寫。',
+  footHub:'修改與新案例說明會暫存在這個瀏覽器，直到儲存為止。這是 Hub 的頁面：儲存會把核准的表格寫進 Hub，所有人立刻看得到；各台工作電腦下次同步時會取回，「儲存」旁會顯示哪些電腦已取回。中文是對照用的翻譯，表格內容以英文為準，請在英文欄位修改。',
+  savedHub:(v,c)=>`已在 Hub 儲存為核准版本 ${v}：${c} 筆案例。各台工作電腦下次同步時會取回，「儲存」旁會顯示哪些電腦已取回。`,
+  hubSaved:(t,by)=>`${t} 已在 Hub 儲存${by?`（${by}）`:''}`,hubTaken:(n,names)=>`${n} 台電腦已取回（${names}）`,hubWaiting:names=>`尚未取回：${names}`,hubConflict:(c,w)=>`${c} 有衝突，保留了自己的版本（${w}）`,hubNobody:'還沒有工作電腦來取',
+  hubKeptOwn:'保留自己的版本',
+  hereConflict:(t,by)=>`${t} 在 Hub 儲存的版本${by?`（${by}）`:''}沒有套用到這台電腦：這台電腦的表格和那次儲存的起點不同，所以保留了自己的版本。要選擇其中一邊，請在這台電腦執行 node scripts/hub.ts saves。`,
+  footNoSave:'修改與新案例說明只會暫存在這個瀏覽器，這個頁面無法儲存它們：',footNoSaveEnd:'可用「複製審查決定」把它們交給 agent。中文是對照用的翻譯，表格內容以英文為準，請在英文欄位修改。',
+  saveGone:'這份草稿或表格已經不在了，請重新載入頁面。',saveNoAnswer:s=>`頁面伺服器沒有給出可讀的回應（HTTP ${s}）。請重新載入頁面確認是否已儲存，再儲存一次。`,
   covTip:'涵蓋範圍：這個案例對應規格的哪裡，以及它會操作的控制項',progTip:'進度：執行這個案例的區段與最新結果',resTip:'結果：每次執行的發現與截圖',qmOpen:'這一列依據一個待回答問題的假設：點這裡閱讀或回答',qmDone:'已回答並已套用',qmWait:'已回答，等待 agent 處理',
   qTitle:'給團隊的問題',qOpen:'待回答',qAnswered:'已回答',qHint:'規格不清楚的地方，表格先依假設撰寫。知道答案的請填寫，其他的可以先跳過。',qName:'您的名字',qOpt:'選填',
   qRows:'相關案例：',qAssume:'目前表格的假設：',qPh:'如果您知道答案，請填在這裡',qStOpen:'待回答',qStDone:'已套用',qStWait:'已回答 · 等待 agent 處理',qSaveBtn:'儲存回答',qUnsaved:n=>`${n} 則未儲存`,qNoZh:'這題還沒有中文翻譯。',
@@ -339,6 +357,35 @@ function questions(){
 }
 function openQuestion(id){const el=document.getElementById('q-'+id);if(!el)return;$('#qBox').open=true;if(el.closest('.qsettled'))el.closest('.qsettled').open=true;
   document.querySelectorAll('.qitem.hit,.qdone.hit').forEach(x=>x.classList.remove('hit'));el.classList.add('hit');el.scrollIntoView({block:'center'});(el.querySelector('textarea')||el.querySelector('[data-qedit]'))?.focus({preventScroll:true})}
+// Save works wherever the page is served (user, 2026-12-29: from any computer, and on the hub, where the table is
+// saved in the hub's folder and the working computers fetch it). Only a copy opened as a file from disk has no server
+// to send to, and says so. (Until that day the hub and other computers were refused, with the reason in the data.)
+const CANSAVE=REVIEW&&D.save!==false&&location.protocol!=='file:';
+const whyNoSave=()=>T('noSave')??'This is a file opened from disk, with no server to save to. Open the table from the pages server (node scripts/pages.ts) to save.';
+// Who saves (2026-12-29). The owner at the pages computer saves under no name, as always; a reader on another
+// computer (D.remote) or anyone on the hub (D.hub) saves under the one set on Settings, and the Save is recorded under it (manifest.json ›
+// approved_by), never as the owner's. It is the name the answers remember (spec-agent-v2-q-by): one name per browser.
+const NAMED=()=>CANSAVE&&(!!D.remote||!!D.hub);
+const whoKept=()=>{try{return localStorage.getItem('spec-agent-v2-q-by')||''}catch(e){return''}};
+// What became of a Save made on the hub (D.hub_state, from pages.ts; lib/hub-saves.ts). On the hub: the newest save
+// of this table and the computers that took it, have not yet, or kept their own. On a working computer: a save made
+// on the hub that could not be applied here, because this computer's table is not the one that save started from.
+function hubLine(){
+  const h=D.hub_state||{},when=a=>cbWhenZ(a,L);
+  if(h.hub){const v=(h.saves||[])[0];if(!v)return{text:''};
+    const head=T('hubSaved',when(v.at),v.by)??`Saved on the hub ${when(v.at)}${v.by?' by '+v.by:''}`,parts=[];
+    if(v.taken.length)parts.push(T('hubTaken',v.taken.length,v.taken.join(', '))??`taken by ${v.taken.length} computer${v.taken.length>1?'s':''} (${v.taken.join(', ')})`);
+    // (a hub that asks other computers for its passcode: none of them can fetch it; cbHubClosed, cbHubReplaced: page-shared.js.tpl)
+    if(h.closed)parts.push(cbHubClosed(L));
+    else if(v.waiting.length)parts.push(T('hubWaiting',v.waiting.join(', '))??`not yet taken by ${v.waiting.join(', ')}`);
+    for(const c of v.conflicts)parts.push(T('hubConflict',c.computer,c.why==='kept its own'?T('hubKeptOwn')??c.why:c.why)??`conflict on ${c.computer}, which keeps its own (${c.why})`);
+    const back=(v.replaced||[]).length>0;if(back)parts.push(cbHubReplaced(v,L));
+    if(!parts.length)parts.push(T('hubNobody')??'no working computer has asked for it yet');
+    // one sentence (it is also the end of the note under the table): what happened, then where it stands
+    return{text:head+(L==='zh'?'：':': ')+parts.join(L==='zh'?'；':'; '),warn:v.conflicts.length>0||back}}
+  const c=(h.conflicts||[])[0];
+  return c?{text:T('hereConflict',when(c.at),c.by)??`A save made on the hub ${when(c.at)}${c.by?' by '+c.by:''} was not applied to this computer: its table is not the one that save started from, so it keeps its own. To choose one of the two, run node scripts/hub.ts saves on this computer.`,warn:true}:{text:''};
+}
 function header(){
   const plat=PLAT[D.platform]||D.platform;
   $('#h').textContent=`${D.title} · ${plat} · ${REVIEW?T('cases')??'Cases':T('approvedCases')??'Approved test cases'}`;
@@ -350,8 +397,14 @@ function header(){
   if(D.update_plan){$('#planBox').hidden=false;$('#planBox').open=true;$('#plan').innerHTML=md(D.update_plan)}
   if(D.requirements){$('#reqBox').hidden=false;$('#req').innerHTML=md(D.requirements)}
   if(!REVIEW){document.body.classList.add('view');$('#decHead').hidden=true;$('#copyDec').hidden=true;$('#save').hidden=true}
-  if(REVIEW&&!D.save){$('#save').disabled=true;$('#save').title=T('noSave')??'Open this page through scripts/review.ts to save.'}
-  $('#foot').textContent=(REVIEW?T('foot')??'Edits and new-case notes are kept in this browser until you save. Save writes the approved CSV, keeps the previous version in history/, regenerates the Excel and HTML views, and hands new-case notes to the agent for the next draft.':T('footView')??'Read-only view generated from cases.csv.')+(L==='zh'&&!Object.keys(ZH).length?' '+T('noZh'):'');
+  // a page that cannot save (a file from disk) says why beside the button and in the note under the table, which no
+  // longer describes a Save it does not have (2026-12-29)
+  if(REVIEW&&!CANSAVE){const w=whyNoSave();$('#save').disabled=true;$('#save').title=w;$('#saveWhy').textContent=w;$('#saveWhy').hidden=false}
+  if(REVIEW){const h=hubLine(),el=$('#hubLine');el.textContent=h.text;el.hidden=!h.text;el.classList.toggle('warn',!!h.warn)}
+  const hl=REVIEW?hubLine().text:'';
+  $('#foot').textContent=(!REVIEW?T('footView')??'Read-only view generated from cases.csv.':!CANSAVE?(T('footNoSave')??'Edits and new-case notes are kept in this browser only; this page cannot save them: ')+whyNoSave()+(L==='zh'?'':' ')+(T('footNoSaveEnd')??'Copy decisions hands them to the agent.')
+    :D.hub?T('footHub')??'Edits and new-case notes are kept in this browser until you save. These are the hub\'s pages: Save writes the approved table on the hub, where everyone sees it at once; each working computer takes it the next time it syncs, and the line beside Save says which have.'
+    :T('foot')??'Edits and new-case notes are kept in this browser until you save. Save writes the approved CSV, keeps the previous version in history/, regenerates the Excel and HTML views, and hands new-case notes to the agent for the next draft.')+(hl?(L==='zh'?'':' ')+hl+(L==='zh'?'。':'.'):'')+(L==='zh'&&!Object.keys(ZH).length?T('noZh'):'');
 }
 let wide=false;try{wide=!!localStorage.getItem('cases-wide')}catch(e){}
 const cnt=(k,v)=>rows.filter(r=>k==='change'?(r.cur.Change||'')===v:k==='prio'?(r.cur.Priority||'none')===v:state(r)===v).length;
@@ -479,13 +532,15 @@ function body(){
 let savedSig=null,savedVer=D.saved_from_draft?D.version:null;
 const sig=()=>JSON.stringify([finalRows(),liveNotes()]);
 function saveState(){
-  if(!REVIEW||!D.save)return;
+  if(!REVIEW)return;
   const untouched=rows.every(r=>state(r)==='kept')&&!liveNotes().length;
   // a working copy of the approved table: nothing to save until something changed (a real draft can be approved as it is)
   const none=/^edit-/.test(D.draft)&&untouched;
   const saved=savedVer!=null&&(savedSig!=null?sig()===savedSig:untouched);
-  const b=$('#save');b.disabled=none||saved;
+  const b=$('#save');b.disabled=none||saved||!CANSAVE;
   b.textContent=saved?(T('savedBtn',savedVer)??`Saved as version ${savedVer}`):(T('save')??'Save as approved table');
+  // a page that cannot save still says a draft is the approved version; its title stays the reason (header, 2026-12-29)
+  if(!CANSAVE)return;
   b.title=saved?(T('savedTip')??'Saved. Change something to save again.'):none?(T('nothingChanged')??'Nothing has changed yet'):'';
 }
 function counts(){
@@ -524,22 +579,36 @@ function decisionText(){
 async function copy(text,label){const ok=()=>toast(T('copied',label)??label+' copied.');try{await navigator.clipboard.writeText(text);ok()}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(_){toast(T('copyFail')??'Copy failed; select the text manually.')}ta.remove()}}
 $('#copyCsv').onclick=()=>{copy(csv(),T('csvLabel')??'Final CSV');if(liveNotes().length)setTimeout(()=>toast(T('csvNotes')??'Final CSV copied. New-case notes are not rows yet: use Copy decisions or Save to hand them over.'),50)};
 $('#copyDec').onclick=()=>copy(decisionText(),T('decLabel')??'Decisions');
+// What a Save was answered (2026-12-29): the server's JSON, or for an answer that is not JSON (the draft's folder gone:
+// an HTML 404; the page's process stopped or cut off) a sentence that says what to do, not the parser's error.
+function saveReply(status,text){
+  let j={};try{j=JSON.parse(text)||{}}catch(e){}
+  if(status===409&&j.stale)return{j};
+  if(status>=200&&status<300&&j.version!=null)return{j};
+  return{j,error:j.error||(status===404?T('saveGone')??'this draft or table is no longer there. Reload the page.':T('saveNoAnswer',status)??`the page's server gave no answer that can be read (HTTP ${status}). Reload the page to see whether it was saved, then save again.`)};
+}
 $('#save').onclick=async()=>{
   const empty=finalRows().filter(r=>!r.Action||!r['Expected Result']);
   if(empty.length){const ids=empty.map(r=>r.ID).join(', ');toast(T('fillFirst',ids)??`Fill in Action and Expected Result for ${ids} before saving.`);return}
+  // from another computer or on the hub the Save goes under the name set on Settings; with none set
+  // it is asked for once, here (no field on the page: user, 2026-12-30), and not given, nothing is saved
+  let by=NAMED()?whoKept().trim():'';
+  if(NAMED()&&!by){by=(prompt(T('saveNameAsk')??'Your name (this Save is recorded under it; kept in Settings):','')||'').replace(/\s+/g,' ').trim().slice(0,60);if(!by){toast(T('saveNameNeed')??'Not saved: this Save needs your name. Set it in Settings.');return}try{localStorage.setItem('spec-agent-v2-q-by',by)}catch(x){}const q=$('#qBy');if(q)q.value=by}
   $('#save').disabled=true;
-  try{const res=await fetch('save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({rows:finalRows(),decisions:decisions(),summary:decisionText(),notes:liveNotes(),base:{version:D.version??null,src:editSrc}})});
-    const j=await res.json();
+  try{const res=await fetch('save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({rows:finalRows(),decisions:decisions(),summary:decisionText(),notes:liveNotes(),base:{version:D.version??null,src:editSrc},...(by?{by}:{})})});
+    const {j,error}=saveReply(res.status,await res.text());
     // the table moved on since this page was opened: nothing was written. When the rows themselves changed the edits
     // cannot be saved over them: they stay here for Copy decisions, or are dropped for the current table
     if(res.status===409&&j.stale){toast(j.error);
       if(j.rows_changed)setTimeout(()=>{if(confirm(j.error+'\n\n'+(T('staleAsk')??'OK: drop my edits and show the current cases.\nCancel: keep my edits here (Copy decisions hands them to the agent).'))){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}},50);
       return}
-    if(!res.ok)throw new Error(j.error||res.statusText);
+    if(error)throw new Error(error);
     try{localStorage.removeItem(KEY)}catch(e){}
-    D.version=j.version;if(j.src){D.src=j.src;editSrc=j.src}
-    const nn=liveNotes().length;notes=[];body();savedVer=j.version;savedSig=sig();counts();
-    toast((T('saved',j.version,j.cases,j.csv)??`Saved as approved version ${j.version}: ${j.cases} cases. ${j.csv}`)+(nn?T('savedNotes',nn,j.notes_file)??` · ${nn} new-case note${nn>1?'s':''} saved to ${j.notes_file}: ask the agent to turn them into the next draft.`:''));
+    // rekey: an approved table's working copy keeps its edits per version, and this is the next one (2026-12-29: an
+    // edit made right after a Save went under the old version's key and was gone after a reload)
+    D.version=j.version;if(j.src){D.src=j.src;editSrc=j.src}rekey();
+    const nn=liveNotes().length;notes=[];rebase();body();savedVer=j.version;savedSig=sig();counts();
+    toast((j.hub?T('savedHub',j.version,j.cases)??`Saved on the hub as approved version ${j.version}: ${j.cases} cases. Each working computer takes it the next time it syncs; the line beside Save says which have.`:T('saved',j.version,j.cases,j.csv)??`Saved as approved version ${j.version}: ${j.cases} cases. ${j.csv}`)+(nn?T('savedNotes',nn,j.notes_file)??` · ${nn} new-case note${nn>1?'s':''} saved to ${j.notes_file}: ask the agent to turn them into the next draft.`:''));
   }catch(e){toast((T('saveFail')??'Save failed: ')+e.message)}finally{$('#save').disabled=false;saveState()}
 };
 // #TC-012 (a link from the coverage page): show that row, clearing filters that hide it
@@ -573,9 +642,22 @@ applyLang();header();questions();filters();body();counts();footH();focusRow();if
 // are not rewritten by a Save, so then only the version shown moves on.
 const untouched=()=>rows.every(r=>state(r)==='kept')&&!liveNotes().length;
 const unsaved=()=>!untouched()&&!(savedVer!=null&&savedSig!=null&&sig()===savedSig);
+// the keys this browser keeps edits and typed answers under follow the version shown (applyData, and the page's own Save)
+const rekey=()=>{const q=QKEY;KEY=keyOf();QKEY=KEY+':answers';if(q!==QKEY)qKeep()};
+// A working copy's Save wrote the page's rows as the approved table, so they are what later edits are measured from
+// (2026-12-29: the rows kept what they were before the Save, and after one more edit and a reload the row saved just
+// before counted as edited again). A draft's rows are not rebased: its file is not rewritten by a Save.
+const rebase=()=>{if(/^edit-/.test(D.draft))rows=rows.filter(r=>r.dec!=='delete').map((r,i)=>{const c={...r.cur};for(const k of COLS)c[k]=(c[k]??'').trim();return{orig:{...c},cur:c,dec:'keep',added:false,i}})};
+// An in-place update for a page that saved (2026-12-29). Its own Save coming back keeps the version it saved and the
+// rows file it was built from: a draft's Save does not rewrite draft.csv, so the rows on disk differ from the page's
+// while src is the same, and only the version shown moves on ('version'); a working copy's Save wrote the page's rows
+// ('rows'). Anything else is a change made on disk since (false): the Reload button shows and editSrc stays, so a
+// Save over the newer rows is refused (409) instead of taking the new src for the page's old rows.
+const diskRows=d=>JSON.stringify(d.rows.map(r=>Object.fromEntries(COLS.map(c=>[c,(r[c]??'').trim()]))));
+const ownSave=(d,ver,src,mine)=>d.version!==ver?false:diskRows(d)===mine?'rows':(d.src??'')===src?'version':false;
 function applyData(d){
-  const save=D.save;for(const k of Object.keys(D))delete D[k];Object.assign(D,d);D.save=save;
-  const q=QKEY;KEY=keyOf();QKEY=KEY+':answers';if(q!==QKEY)qKeep();
+  for(const k of Object.keys(D))delete D[k];Object.assign(D,d);   // who may save is not kept apart any more (2026-12-29): every served page can, and the data says who is asking
+  rekey();
   rows=D.rows.map((r,i)=>({orig:{...r},cur:{...r},dec:r.Change==='removed'?'delete':'keep',added:false,i}));notes=[];editSrc=D.src??'';
   savedSig=null;savedVer=D.saved_from_draft?D.version:null;
   // an answer being typed keeps its place: the panel is drawn again, so the box in use gets the caret back
@@ -588,12 +670,13 @@ if(REVIEW&&window.SPEC_AGENT_V2){
   SPEC_AGENT_V2.onData=d=>{
     if(unsaved())return false;
     if(!untouched()){   // saved from this page
-      if(d.version!==savedVer)return false;
-      if(JSON.stringify(d.rows.map(r=>Object.fromEntries(COLS.map(c=>[c,(r[c]??'').trim()]))))!==JSON.stringify(finalRows())){
-        Object.assign(D,{version:d.version,based_on_version:d.based_on_version,approved_at:d.approved_at,src:d.src});editSrc=D.src??'';header();return}
+      const own=ownSave(d,savedVer,D.src??'',JSON.stringify(finalRows()));
+      if(!own)return false;
+      if(own==='version'){Object.assign(D,{version:d.version,based_on_version:d.based_on_version,approved_at:d.approved_at});header();return}
     }
-    // its own Save, now the table on disk: the button goes on saying which version it saved (user, 2026-11-12)
-    const mine=!untouched();
+    // its own Save, now the table on disk: the button goes on saying which version it saved (user, 2026-11-12); a
+    // working copy's rows were rebased at its Save, so it is known by the version and the rows it wrote
+    const mine=!untouched()||(savedSig!=null&&d.version===savedVer&&diskRows(d)===JSON.stringify(finalRows()));
     SPEC_AGENT_V2.keep(()=>{applyData(d);if(mine){savedVer=d.version;savedSig=sig();saveState()}},'#tbl tr');
   };
 }

@@ -117,7 +117,8 @@ test('the script reads the tab named, cell text and links', () => {
 test('the Dashboard lists GAI on the products\' layer, with no platform and no tabs', () => {
   const tpl = readFileSync(join(import.meta.dirname, '..', 'boards-page.tpl'), 'utf8');
   assert.match(tpl, /\[GAI, 'GAI'\]\];/, 'GAI is in the product menu');
-  assert.match(tpl, /\$\('plats'\)\.closest\('\.crumb'\)\.hidden = gai; document\.querySelector\('\.nav2'\)\.hidden = gai;/);
+  // (To do is the other section with no platform and no tabs, since 2026-12-29)
+  assert.match(tpl, /\$\('plats'\)\.closest\('\.crumb'\)\.hidden = gai \|\| todo; document\.querySelector\('\.nav2'\)\.hidden = gai \|\| todo;/);
   for (const head of ['Engine name', 'Schedule', 'Report link']) assert.ok(tpl.includes(`tx('${head}'`), `column ${head}`);
   // the page's script still parses (2026-12-28: a comment typed mid-line cut a handler short and the Dashboard drew nothing)
   const js = /<script>([\s\S]*?)<\/script>/.exec(tpl)![1].replace('__DATA__', '{}').replace('__LIVE__', '{}');

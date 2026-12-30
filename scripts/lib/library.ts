@@ -29,10 +29,14 @@ export const PLATFORM_RE = PLATFORMS.join('|');
 export const RESERVED = ['knowledge', 'profile'];
 
 export type SpecFile = { name: string; sha256: string; bytes: number };
-export type HistoryEntry = { version: number; approved_at: string; spec_set_sha256: string; draft: string; cases: number; csv: string; requirements: string };
+export type HistoryEntry = { version: number; approved_at: string; approved_by?: string; spec_set_sha256: string; draft: string; cases: number; csv: string; requirements: string };
 export type Manifest = {
   feature: string; platform: string; title: string;
   version: number; approved_at: string; draft: string;
+  /** The hash of the draft's rows file at its Save, line ends folded to LF (review.ts, 2026-12-29); absent in older manifests and after a working copy's Save. */
+  draft_src?: string;
+  /** Who saved this version, when the Save came from another computer or was made on the hub (2026-12-29); absent for the owner's own Save. */
+  approved_by?: string;
   spec_folder?: string; spec_files: SpecFile[]; spec_set_sha256: string;
   cases: number; history: HistoryEntry[];
 };
@@ -93,8 +97,8 @@ export function writeJson(path: string, data: unknown) {
 
 // Large generated lists (inventory, control trace, overrides): one record per line keeps the file small and its git
 // diffs line-sized; nested objects (e.g. inventory "files") stay on one line each.
-export function writeJsonRows(path: string, data: Record<string, unknown>) {
-  mkdirSync(dirname(path), { recursive: true });
+/** The text writeJsonRows writes (2026-12-29: lib/hub-saves.ts writes a file merged from a hub save in the same shape). */
+export function jsonRowsText(data: Record<string, unknown>): string {
   const keys = Object.keys(data).filter(k => data[k] !== undefined); // as JSON.stringify: undefined keys are left out
   const body = keys.map((k, i) => {
     const v = data[k], comma = i < keys.length - 1 ? ',' : '';
@@ -105,7 +109,11 @@ export function writeJsonRows(path: string, data: Record<string, unknown>) {
     }
     return `  ${JSON.stringify(k)}: ${JSON.stringify(v)}${comma}`;
   });
-  writeFileSync(path, `{\n${body.join('\n')}\n}\n`);
+  return `{\n${body.join('\n')}\n}\n`;
+}
+export function writeJsonRows(path: string, data: Record<string, unknown>) {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, jsonRowsText(data));
 }
 
 export function readTable(path: string) {

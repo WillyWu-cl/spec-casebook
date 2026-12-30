@@ -1,0 +1,2202 @@
+{
+ "_note": "The GM date of each app version per platform and its roadmap items (priority, category, title as on the sheet), read from the Kanban roadmap by scripts/roadmap.ts (user, 2026-12-02; the pages server re-reads it every few hours). Items are kept for releases whose GM is at most 90 days past, releases up to a year past; a priority the sheet writes 「P1」 is kept as 1. A release marked gm_from \"fcs\" has no GM date on its sheet: gm is its FCS date. sources: the tab each platform is read from (user, 2026-12-29). Do not edit by hand: the next read replaces it.",
+ "source": "Kanban roadmap (Google Sheets 125YKSjlJHrdyP2rj_IJR3wzLOf0V6psiG8jwLnxZ_nQ)",
+ "tab": "MyEdit Biz Kanban",
+ "sources": [
+  {
+   "platforms": [
+    "pc",
+    "mac"
+   ],
+   "sheet_id": "125YKSjlJHrdyP2rj_IJR3wzLOf0V6psiG8jwLnxZ_nQ",
+   "tab": "MyEdit Biz Kanban"
+  }
+ ],
+ "read": "2026-12-29",
+ "releases": [
+  {
+   "platform": "mac",
+   "version": "1.0.0",
+   "gm": "2025-12-31"
+  },
+  {
+   "platform": "mac",
+   "version": "1.1.0",
+   "gm": "2026-01-31"
+  },
+  {
+   "platform": "mac",
+   "version": "1.2.0",
+   "gm": "2026-02-28"
+  },
+  {
+   "platform": "mac",
+   "version": "1.3.0",
+   "gm": "2026-03-27"
+  },
+  {
+   "platform": "mac",
+   "version": "1.4.0",
+   "gm": "2026-04-27"
+  },
+  {
+   "platform": "mac",
+   "version": "1.5.0",
+   "gm": "2026-05-26"
+  },
+  {
+   "platform": "mac",
+   "version": "1.6.0",
+   "gm": "2026-06-26"
+  },
+  {
+   "platform": "mac",
+   "version": "1.7.0",
+   "gm": "2026-07-28"
+  },
+  {
+   "platform": "mac",
+   "version": "1.8.0",
+   "gm": "2026-08-27"
+  },
+  {
+   "platform": "mac",
+   "version": "1.9.0",
+   "gm": "2026-09-24"
+  },
+  {
+   "platform": "mac",
+   "version": "1.10.0",
+   "gm": "2026-10-27",
+   "items": [
+    {
+     "category": "Product",
+     "title": "Product Showcase: Upgrade to Flux2 Klein"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Design Studio - Image Phase 2 (Release version)"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Video Ad Studio: Support Export to Video Editor Capability"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Video Ad Studio: Add Blurred Background Fill"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Drop Shadow"
+    },
+    {
+     "category": "AI Image",
+     "title": "Image tools: Open in Editor"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Removal: GAI version update to FLUX.2 Klein"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Image Generator: Add Nano Banana 2.1"
+    },
+    {
+     "category": "AI Video",
+     "title": "AI Video Generator: Add more resolution options for Gemini Omni 1.1 Flash"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Edit by Chat: Support Reference Image Replacement"
+    },
+    {
+     "category": "AI Video",
+     "title": "Image to Video: Add Vidu Q4"
+    },
+    {
+     "category": "AI Video",
+     "title": "AI Video Generator: Add Minimax H3, FLUX 3"
+    },
+    {
+     "category": "AI Video",
+     "title": "Image to Video: Add Minimax H3, FLUX 3"
+    },
+    {
+     "category": "AI Video",
+     "title": "AI Video Generator: Add Kling 4.0"
+    },
+    {
+     "category": "AI Video",
+     "title": "Image to Video: Add Kling 4.0"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Support Background Blur Effect"
+    },
+    {
+     "category": "UX",
+     "title": "AI Video Generator: Support typing to filter and insert a tag"
+    },
+    {
+     "category": "UX",
+     "title": "Video Edit by Chat: Support typing to filter and insert a tag"
+    },
+    {
+     "category": "UX",
+     "title": "AI Product Modeling: Rename to AI Virtual Model"
+    },
+    {
+     "category": "UX",
+     "title": "Support symbols and text input in slider value field"
+    },
+    {
+     "category": "UX",
+     "title": "Video Trimmer Popup sync Video Editor engine"
+    },
+    {
+     "category": "UX",
+     "title": "Video Trimmer Popup: Restore original length"
+    },
+    {
+     "category": "MX",
+     "title": "What's New: AI Design Studio / Video Editor"
+    },
+    {
+     "category": "MX",
+     "title": "Monetization Update v1.10"
+    },
+    {
+     "category": "Cloud",
+     "title": "My Generated Assets: support recent creation"
+    },
+    {
+     "category": "Content",
+     "title": "Video Editor: Add Stock Videos * 24"
+    },
+    {
+     "category": "Content",
+     "title": "AI Image Generator: Add Inspiration *54"
+    },
+    {
+     "category": "Content",
+     "title": "Image to Video: Add Inspiration *4"
+    },
+    {
+     "category": "Content",
+     "title": "Ai Video Generator: Add inspiration *9"
+    }
+   ]
+  },
+  {
+   "platform": "mac",
+   "version": "1.11.0",
+   "gm": "2026-11-26",
+   "items": [
+    {
+     "category": "Product",
+     "title": "Product Beautifier"
+    },
+    {
+     "category": "Product",
+     "title": "Ghost Mannequin"
+    },
+    {
+     "category": "Product",
+     "title": "Flat Lay"
+    },
+    {
+     "category": "Product",
+     "title": "Marketing Post V3: Renamed to AI Product Post"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Marketing Video (Remotion)"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Video Ad Studio Rename to Promotion Video"
+    },
+    {
+     "category": "Agent",
+     "title": "Launcher: MyEdit Business Agent"
+    },
+    {
+     "category": "Agent",
+     "title": "AI Agent: Add GPT Image 2.6, Seedream 5.5"
+    },
+    {
+     "category": "Agent",
+     "title": "Business Agent: Add Seedance 2.5 Flash, Seedance 2.5 4K, Kling 4.0, Kling 4.0 Flash, Kling 4.0 4K, Kling 4.0 R2V, Gemini Omni 1.2 Flash"
+    },
+    {
+     "category": "AI Image",
+     "title": "Batch Editing: Crop / Rotate"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Image Generator: Add GPT Image 2.6, Seedream 5.5"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Product Beautifier"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Ghost Mannequin"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Flat Lay"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Add Dialogue when Opening Top Menu Features"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Replace: Upgrade to GPT Image 2"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Image Generator: Sunset GPT Image 1.5"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Font order change by locale"
+    },
+    {
+     "category": "AI Video",
+     "title": "AI Video Generator: Add Gemini Omni 1.2 Flash, Seedance 2.5 Flash, Seedance 2.5 4K, Kling 4.0 Flash, Kling 4.0 4K, Kling 4.0 R2V"
+    },
+    {
+     "category": "AI Video",
+     "title": "Image to Video: Add Kling 4.0 Flash, Gemini Omni 1.2 Flash, Seedance 2.5 Flash"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video tools: Open in Editor"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Font order change by locale"
+    },
+    {
+     "category": "UX",
+     "title": "Launcher UI Revamp: Home"
+    },
+    {
+     "category": "UX",
+     "title": "AI Image Generator: Auto-resize reference images"
+    },
+    {
+     "category": "UX",
+     "title": "My Projects: Keep Projects in Their Original Order When Renamed"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor V2: Adjust spacing between fonts"
+    },
+    {
+     "category": "UX",
+     "title": "Video Editor: Adjust spacing between fonts"
+    },
+    {
+     "category": "UX",
+     "title": "My Generated Assets: Failed image & video long task delete capability"
+    },
+    {
+     "category": "MX",
+     "title": "What's New: AI Marketing Video / Product Beautifier / Business Agent / Batch Editor"
+    },
+    {
+     "category": "MX",
+     "title": "Monetization Update v1.11"
+    },
+    {
+     "category": "MX",
+     "title": "Free Trial Mechanism: Update all tools free trial API - Phase 1"
+    },
+    {
+     "category": "MX",
+     "title": "Daily Credit Bonus: Change expiry from 1 month to 7 days"
+    },
+    {
+     "category": "Dev",
+     "title": "Image Tools, Editor, Agent: Add C2PA metadata"
+    },
+    {
+     "category": "Dev",
+     "title": "Video Tools, Editor, Agent: Add C2PA metadata"
+    }
+   ]
+  },
+  {
+   "platform": "mac",
+   "version": "1.12.0",
+   "gm": "2026-12-28",
+   "items": [
+    {
+     "category": "Agent",
+     "title": "MyEdit Business Agent Harness for new features"
+    },
+    {
+     "category": "Agent",
+     "title": "AI Agent: Add Nano Banana 3, Kling Image 4.0"
+    },
+    {
+     "category": "Product",
+     "title": "Product Fixer"
+    },
+    {
+     "category": "Product",
+     "title": "Ironing"
+    },
+    {
+     "category": "Product",
+     "title": "AI Shot List (Product Shot List)"
+    },
+    {
+     "category": "AI Image",
+     "title": "Batch Editing: Add Text"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Product Fixer"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Ironing"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: AI Shot List (Product Shot List)"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Image Generator: Add Nano Banana 3, Kling Image 4.0, FLUX 3.1 image"
+    },
+    {
+     "category": "UX",
+     "title": "Add 'Open in Editor' to Creations & Uploads"
+    },
+    {
+     "category": "UX",
+     "title": "Launcher: Remove 'Earn Free Credits' and 'Feedback' from left panel"
+    },
+    {
+     "category": "UX",
+     "title": "Keep focus on the prompt text box and search field after clearing input"
+    },
+    {
+     "category": "UX",
+     "title": "AI Marketing Advisor: Update Close Control Layout for View All Popup"
+    },
+    {
+     "category": "UX",
+     "title": "AI Try On: Display generated results in left-to-right order"
+    },
+    {
+     "category": "MX",
+     "title": "What's New: Product Fixer / AI Shot List / Video Share URL / Batch Text"
+    },
+    {
+     "category": "MX",
+     "title": "Monetization Update v1.12"
+    },
+    {
+     "category": "MX",
+     "title": "Launcher: Refine Start with AI to show use cases"
+    },
+    {
+     "category": "SEO",
+     "title": "Fix /edit page SEO: canonical + og:url to main URL"
+    },
+    {
+     "category": "SEO",
+     "title": "Fix /edit page SEO: remove hreflang"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Speech to Text Change to Elevenlabs"
+    },
+    {
+     "category": "AI Video",
+     "title": "AI Video Generator: Add Vidu Q4"
+    },
+    {
+     "category": "AI Video",
+     "title": "Image to Video: Show result video on start / end frame inspirations"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Marketing Video (Promotion Video): Speech to Text Change to Elevenlabs"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Marketing Video (Promotion Video): Voice Clone Upgrade to ElevenLabs V4"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Marketing Video (Promotion Video): Support More Durations"
+    },
+    {
+     "category": "MX",
+     "title": "MyEdit: Microsoft Ads & Yahoo Ads conversion tracking"
+    },
+    {
+     "category": "AI Agent",
+     "title": "AI Agent: Support HappyWan, HappyWan Prime, Kling 4.5 Preview, Seedance 2.6, Pixverse V7, FLUX 3.1 video"
+    },
+    {
+     "category": "AI Video",
+     "title": "AI Video Generator: Support HappyWan, HappyWan Prime, Kling 4.5 Preview, Seedance 2.6, Pixverse V7, FLUX 3.1 video"
+    },
+    {
+     "category": "AI Video",
+     "title": "Image to Video: Support HappyWan, HappyWan Prime, Kling 4.5 Preview, Seedance 2.6, Pixverse V7, FLUX 3.1 video"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Edit by Chat: Support HappyWan, HappyWan Prime, Seedance 2.6, FLUX 3.1 video"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Marketing Video (Showcase video): Support IRIS"
+    },
+    {
+     "category": "Agent",
+     "title": "AI Agent: Add AI Marketing Video (Showcase video)"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Main Video Track: Adjust"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Photo as PiP (Adjust)"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Photo as PiP (Mask)"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Split Video Hotkey"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Edit by Chat: Show Video duration on preview"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Projects: Support Blur Background Thumbnail"
+    },
+    {
+     "category": "UX",
+     "title": "AI Marketing Video (Showcase Video): Support zooming in and out on the timeline"
+    },
+    {
+     "category": "UX",
+     "title": "Video Editor: Keep Imported or Merged Subtitles Within Video Frame"
+    },
+    {
+     "category": "UX",
+     "title": "Video Editor: Allow drag audio clip to empty space on timeline"
+    },
+    {
+     "category": "MX",
+     "title": "Open in Editor: Remove 'Continue with Watermark' Option"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Share URL"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Photo as PiP (Crop, Rotate)"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: AI Image Generator (incl. Ref image capability)"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Background add 'Color'"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: AI Replace Support Reference Image"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Text Underline"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Text Strikethrough"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Text Bullet Points"
+    },
+    {
+     "category": "AI Image",
+     "title": "Image Enhancer: GAI Enhance Upgrade to GPT 2.5 Sunburst"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Add GAI Enhance (GPT Image 2.5 Sunburst)"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Photo PiP support corner rounding"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: AI Replace upgrade to GPT Image 2"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Image Generator: Add @ reference image tag"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Image Generator: Support reference image inspirations"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Extender: Update to PF Qwen Image API"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor: Update AI Extender to PF Qwen Image AP"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor: Add opacity setting for text"
+    },
+    {
+     "category": "UX",
+     "title": "Launcher: Support Opening Tool in New Tab"
+    },
+    {
+     "category": "UX",
+     "title": "Feedback: Auto-fill email for logged-in users"
+    },
+    {
+     "category": "UX",
+     "title": "Support “Clear All” action in prompt field"
+    },
+    {
+     "category": "UX",
+     "title": "Recent Gen: Support mouse wheel scrolling"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor: Improve Undo/Redo Behavior After Multi-Digit Input"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor: Support zoom in/out with ctrl + scroll wheel or keyboard shortcuts"
+    },
+    {
+     "category": "UX",
+     "title": "My Projects: Keep sorting order after page refresh"
+    },
+    {
+     "category": "UX",
+     "title": "Rounded Seconds in Video and Audio Results"
+    },
+    {
+     "category": "UX",
+     "title": "Add asterisk(*) for all required fields"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor: Support opening the context menu by right-clicking on objects"
+    },
+    {
+     "category": "UX",
+     "title": "Video Editor: Support opening the context menu by right-clicking on objects"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor: Update Crop Handle Cursor"
+    },
+    {
+     "category": "UX",
+     "title": "AI Video Generator: Support uploading media when typing '@'"
+    },
+    {
+     "category": "UX",
+     "title": "Video Edit by Chat: Support uploading media when typing '@'"
+    },
+    {
+     "category": "UX",
+     "title": "AI Image Generator: Support uploading media when typing '@'"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor V2: Import photo to canvas set to 70% of min. width"
+    },
+    {
+     "category": "UX",
+     "title": "Product Background: Rotate display angle degree value"
+    },
+    {
+     "category": "MX",
+     "title": "Update sign-in dialog (sync Strapi)"
+    },
+    {
+     "category": "MX",
+     "title": "Free Trial Mechanism: Update all tools free trial API - Phase 2"
+    },
+    {
+     "category": "MX",
+     "title": "Daily Bonus Credit Control by Server (Valid Day, Count)"
+    }
+   ]
+  },
+  {
+   "platform": "mac",
+   "version": "2.1.0",
+   "gm": "2027-01-26",
+   "items": [
+    {
+     "category": "AI Image",
+     "title": "Batch Editing: Resize"
+    },
+    {
+     "category": "UX",
+     "title": "Launcher: Guest access (view Launcher without login)"
+    },
+    {
+     "category": "UX",
+     "title": "Launcher: 'Creations' UI Revamp"
+    },
+    {
+     "category": "UX",
+     "title": "Launcher: 'Uploads' UI Revamp"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor V2: Add 'Creations' UI on editing page left panel"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor V2: 'Uploads' UI Revamp"
+    },
+    {
+     "category": "UX",
+     "title": "Image to Video: Remove 'Create with AI'"
+    },
+    {
+     "category": "Cloud",
+     "title": "Import source from 'Creations' & 'Uploads' to all tools"
+    },
+    {
+     "category": "UX",
+     "title": "Support Recent Files in import area to all tools"
+    },
+    {
+     "category": "UX",
+     "title": "Creations, Uploads: Enable multi-select and batch download"
+    },
+    {
+     "category": "UX",
+     "title": "EU AI Act: Add AI labels to CL-provided content (templates, examples, banners)"
+    },
+    {
+     "category": "MX",
+     "title": "What's New: Photo Edit by Chat / Batch Resize / Video Enhancer"
+    },
+    {
+     "category": "MX",
+     "title": "Monetization Update v2.1"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Marketing Video (Promotion Video): Add AI Voice Designer"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Enhancer V2"
+    },
+    {
+     "category": "UX",
+     "title": "Video Tools: Auto-resize reference images"
+    },
+    {
+     "category": "MX",
+     "title": "AI Marketing Video (Promotion Video): AI Voice Clone: Remove Premium-Only Access"
+    },
+    {
+     "category": "UX",
+     "title": "Video Editor: Add 'Creations' UI on editing page left panel"
+    },
+    {
+     "category": "UX",
+     "title": "Video Editor: Add 'Upload' UI on editing page left panel"
+    },
+    {
+     "category": "UX",
+     "title": "Video Editor: 'Stock' UI Revamp"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor V2: 'Stock' UI Revamp"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Timeline Transitions - Advanced Transition Phase 6"
+    },
+    {
+     "category": "UX",
+     "title": "Launcher: Add Global Search"
+    },
+    {
+     "category": "UX",
+     "title": "Launcher: Add Pinned Tools section"
+    },
+    {
+     "category": "UX",
+     "title": "Projects: Add search bar"
+    },
+    {
+     "category": "UX",
+     "title": "Project: Support batch delete"
+    },
+    {
+     "category": "UX",
+     "title": "Creations & Uploads: Refine preview dialogue info display"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Photo edit by chat"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Border"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Elements support Graphic (SVG)"
+    },
+    {
+     "category": "Content",
+     "title": "Product Video: add motion control section for Template"
+    },
+    {
+     "category": "Agent",
+     "title": "Agent: Update harness model to GPT Terra"
+    },
+    {
+     "category": "Dev",
+     "title": "MyEdit Business: integrate VLM API"
+    },
+    {
+     "category": "UX",
+     "title": "AI Image Generator: Refine Reference Image UI"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Image Generator: PNG support alpha"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Edit by Chat: PNG support alpha"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Image Generator: Setting support output format option"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Image Generator: GPT Image models support quality option"
+    },
+    {
+     "category": "Product",
+     "title": "AI Product Background: Upgrade to GPT Image 2.5 flare"
+    },
+    {
+     "category": "Marketing",
+     "title": "Marketing Post: Style options (product bg) upgrade to GPT Image 2.5 flare"
+    },
+    {
+     "category": "Marketing",
+     "title": "Marketing Advisor: Background options (product bg) upgrade to GPT Image 2.5 flare"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Product Post: Auto keywords recommendation"
+    },
+    {
+     "category": "Agent",
+     "title": "AI Agent: Handle Cloud Storage Limitations"
+    },
+    {
+     "category": "UX",
+     "title": "Launcher: Preserve left panel category state when entering features"
+    },
+    {
+     "category": "MX",
+     "title": "Pricing page footer"
+    },
+    {
+     "category": "SEO",
+     "title": "Fix /edit page SEO: server-side 301 to main URL, keep query string"
+    },
+    {
+     "category": "MX",
+     "title": "AI Image Generator: Support deeplink to selected model"
+    },
+    {
+     "category": "UX",
+     "title": "Model List: Show Full Model Descriptions in Tooltips on Hover"
+    },
+    {
+     "category": "AI Video",
+     "title": "AI Video Generator: Support Inspiration with Reference Videos"
+    },
+    {
+     "category": "UX",
+     "title": "Video Edit by Chat: Refine Inspirations UI"
+    },
+    {
+     "category": "UX",
+     "title": "Video Edit by Chat: Refine Chatbox UI & Add Prompt Tags"
+    },
+    {
+     "category": "UX",
+     "title": "Video Edit by Chat: Show videos in the correct aspect ratio in the Replace Video dialog"
+    },
+    {
+     "category": "UX",
+     "title": "Inspiration: Unify Hover Style"
+    },
+    {
+     "category": "UX",
+     "title": "Image to Video: Inspiration and Template display enlarge"
+    },
+    {
+     "category": "UX",
+     "title": "AI Video Generator: Inspiration Displaying [+N] when Having 4+ Reference Images"
+    },
+    {
+     "category": "MX",
+     "title": "AI Video Generator: Support deeplink to selected model"
+    },
+    {
+     "category": "MX",
+     "title": "Video Edit by Chat: Support deeplink to selected model"
+    },
+    {
+     "category": "UX",
+     "title": "Video Editor: Grey out muted audio clip in timeline UI"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Add opacity setting for text"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Support multi-element selection (range select, move, rotate, resize)"
+    },
+    {
+     "category": "AI Image",
+     "title": "Design from Scratch: Customize Size"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Elements: Support More Shapes: Phase 2"
+    },
+    {
+     "category": "UX",
+     "title": "Background Removal: Cutout engine update from AP"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor V2: Align 'Apply' button position"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor V2: Add 'Video Tools' Entrance in AI Tools"
+    },
+    {
+     "category": "UX",
+     "title": "Add zoom in & out percentage"
+    },
+    {
+     "category": "UX",
+     "title": "AI Replace: Support cropping the reference image"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor V2: AI Replace support cropping the reference image"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor: Static Stickers AI Search capability"
+    },
+    {
+     "category": "Dev",
+     "title": "Image to Video: Template Action ID from build to CMS"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Auto line-break when text exceeds the bounding box"
+    },
+    {
+     "category": "MX",
+     "title": "Credit Pack: Adjust Credit Pack Pricing (lower down Free Credit Pack)"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Support 'Upgrade to Download'"
+    },
+    {
+     "category": "Dev",
+     "title": "MyEdit Business MCP - Phase 1"
+    }
+   ]
+  },
+  {
+   "platform": "mac",
+   "version": "2.2.0",
+   "gm": "2027-02-23",
+   "items": [
+    {
+     "category": "UX",
+     "title": "Brand Kit Infrastructure - develop, no release"
+    },
+    {
+     "category": "AI Image",
+     "title": "Batch Editing: Add Stickers"
+    },
+    {
+     "category": "AI Image",
+     "title": "Batch Editing: GAI Enhance"
+    },
+    {
+     "category": "UX",
+     "title": "Support Mobile Media Import via QR Code"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Marketing Video (Promotion Video): Support 1:1 & 4:5 aspect ratio"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Video Enhancer V2"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Video Effect"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: PiP BG Tools"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Title Template"
+    },
+    {
+     "category": "Dev",
+     "title": "MyEdit Business MCP"
+    },
+    {
+     "category": "UX",
+     "title": "Video Edit by Chat: Improve the generation progress animation"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor: SVG Stickers AI Search capability"
+    }
+   ]
+  },
+  {
+   "platform": "mac",
+   "version": "2.3.0",
+   "gm": "2027-03-29",
+   "items": [
+    {
+     "category": "Agent",
+     "title": "AI Agent: Save chat history"
+    },
+    {
+     "category": "AI Image",
+     "title": "Brand Kit - release version"
+    },
+    {
+     "category": "AI Video",
+     "title": "Photo Editor V2: Add Brand Kit"
+    },
+    {
+     "category": "AI Image",
+     "title": "Batch Editing: Position"
+    },
+    {
+     "category": "UX",
+     "title": "AI Try-On: Support Saving Uploaded Model Photos"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Studio Shot"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Ad Maker"
+    },
+    {
+     "category": "Product",
+     "title": "Product Lighting"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Product Lighting"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Cowriter"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Add Brand Kit"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Change Aspect Ratio"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor V2: Text Underline"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor V2: Text Strikethrough"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor V2: Text Bullet Points"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Video Edit by Chat"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Object Removal"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Translation"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Text Effect 'Gradient'"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: PiP BG Tools add Product/People BG entry"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "1.0.0",
+   "gm": "2025-12-31"
+  },
+  {
+   "platform": "pc",
+   "version": "1.1.0",
+   "gm": "2026-01-31"
+  },
+  {
+   "platform": "pc",
+   "version": "1.2.0",
+   "gm": "2026-02-28"
+  },
+  {
+   "platform": "pc",
+   "version": "1.3.0",
+   "gm": "2026-03-27"
+  },
+  {
+   "platform": "pc",
+   "version": "1.4.0",
+   "gm": "2026-04-27"
+  },
+  {
+   "platform": "pc",
+   "version": "1.5.0",
+   "gm": "2026-05-26"
+  },
+  {
+   "platform": "pc",
+   "version": "1.6.0",
+   "gm": "2026-06-26"
+  },
+  {
+   "platform": "pc",
+   "version": "1.7.0",
+   "gm": "2026-07-28"
+  },
+  {
+   "platform": "pc",
+   "version": "1.8.0",
+   "gm": "2026-08-27"
+  },
+  {
+   "platform": "pc",
+   "version": "1.9.0",
+   "gm": "2026-09-24"
+  },
+  {
+   "platform": "pc",
+   "version": "1.10.0",
+   "gm": "2026-10-27",
+   "items": [
+    {
+     "category": "Product",
+     "title": "Product Showcase: Upgrade to Flux2 Klein"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Design Studio - Image Phase 2 (Release version)"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Video Ad Studio: Support Export to Video Editor Capability"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Video Ad Studio: Add Blurred Background Fill"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Drop Shadow"
+    },
+    {
+     "category": "AI Image",
+     "title": "Image tools: Open in Editor"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Removal: GAI version update to FLUX.2 Klein"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Image Generator: Add Nano Banana 2.1"
+    },
+    {
+     "category": "AI Video",
+     "title": "AI Video Generator: Add more resolution options for Gemini Omni 1.1 Flash"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Edit by Chat: Support Reference Image Replacement"
+    },
+    {
+     "category": "AI Video",
+     "title": "Image to Video: Add Vidu Q4"
+    },
+    {
+     "category": "AI Video",
+     "title": "AI Video Generator: Add Minimax H3, FLUX 3"
+    },
+    {
+     "category": "AI Video",
+     "title": "Image to Video: Add Minimax H3, FLUX 3"
+    },
+    {
+     "category": "AI Video",
+     "title": "AI Video Generator: Add Kling 4.0"
+    },
+    {
+     "category": "AI Video",
+     "title": "Image to Video: Add Kling 4.0"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Support Background Blur Effect"
+    },
+    {
+     "category": "UX",
+     "title": "AI Video Generator: Support typing to filter and insert a tag"
+    },
+    {
+     "category": "UX",
+     "title": "Video Edit by Chat: Support typing to filter and insert a tag"
+    },
+    {
+     "category": "UX",
+     "title": "AI Product Modeling: Rename to AI Virtual Model"
+    },
+    {
+     "category": "UX",
+     "title": "Support symbols and text input in slider value field"
+    },
+    {
+     "category": "UX",
+     "title": "Video Trimmer Popup sync Video Editor engine"
+    },
+    {
+     "category": "UX",
+     "title": "Video Trimmer Popup: Restore original length"
+    },
+    {
+     "category": "MX",
+     "title": "What's New: AI Design Studio / Video Editor"
+    },
+    {
+     "category": "MX",
+     "title": "Monetization Update v1.10"
+    },
+    {
+     "category": "Cloud",
+     "title": "My Generated Assets: support recent creation"
+    },
+    {
+     "category": "Content",
+     "title": "Video Editor: Add Stock Videos * 24"
+    },
+    {
+     "category": "Content",
+     "title": "AI Image Generator: Add Inspiration *54"
+    },
+    {
+     "category": "Content",
+     "title": "Image to Video: Add Inspiration *4"
+    },
+    {
+     "category": "Content",
+     "title": "Ai Video Generator: Add inspiration *9"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "1.11.0",
+   "gm": "2026-11-26",
+   "items": [
+    {
+     "category": "Product",
+     "title": "Product Beautifier"
+    },
+    {
+     "category": "Product",
+     "title": "Ghost Mannequin"
+    },
+    {
+     "category": "Product",
+     "title": "Flat Lay"
+    },
+    {
+     "category": "Product",
+     "title": "Marketing Post V3: Renamed to AI Product Post"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Marketing Video (Remotion)"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Video Ad Studio Rename to Promotion Video"
+    },
+    {
+     "category": "Agent",
+     "title": "Launcher: MyEdit Business Agent"
+    },
+    {
+     "category": "Agent",
+     "title": "AI Agent: Add GPT Image 2.6, Seedream 5.5"
+    },
+    {
+     "category": "Agent",
+     "title": "Business Agent: Add Seedance 2.5 Flash, Seedance 2.5 4K, Kling 4.0, Kling 4.0 Flash, Kling 4.0 4K, Kling 4.0 R2V, Gemini Omni 1.2 Flash"
+    },
+    {
+     "category": "AI Image",
+     "title": "Batch Editing: Crop / Rotate"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Image Generator: Add GPT Image 2.6, Seedream 5.5"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Product Beautifier"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Ghost Mannequin"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Flat Lay"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Add Dialogue when Opening Top Menu Features"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Replace: Upgrade to GPT Image 2"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Image Generator: Sunset GPT Image 1.5"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Font order change by locale"
+    },
+    {
+     "category": "AI Video",
+     "title": "AI Video Generator: Add Gemini Omni 1.2 Flash, Seedance 2.5 Flash, Seedance 2.5 4K, Kling 4.0 Flash, Kling 4.0 4K, Kling 4.0 R2V"
+    },
+    {
+     "category": "AI Video",
+     "title": "Image to Video: Add Kling 4.0 Flash, Gemini Omni 1.2 Flash, Seedance 2.5 Flash"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video tools: Open in Editor"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Font order change by locale"
+    },
+    {
+     "category": "UX",
+     "title": "Launcher UI Revamp: Home"
+    },
+    {
+     "category": "UX",
+     "title": "AI Image Generator: Auto-resize reference images"
+    },
+    {
+     "category": "UX",
+     "title": "My Projects: Keep Projects in Their Original Order When Renamed"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor V2: Adjust spacing between fonts"
+    },
+    {
+     "category": "UX",
+     "title": "Video Editor: Adjust spacing between fonts"
+    },
+    {
+     "category": "UX",
+     "title": "My Generated Assets: Failed image & video long task delete capability"
+    },
+    {
+     "category": "MX",
+     "title": "What's New: AI Marketing Video / Product Beautifier / Business Agent / Batch Editor"
+    },
+    {
+     "category": "MX",
+     "title": "Monetization Update v1.11"
+    },
+    {
+     "category": "MX",
+     "title": "Free Trial Mechanism: Update all tools free trial API - Phase 1"
+    },
+    {
+     "category": "MX",
+     "title": "Daily Credit Bonus: Change expiry from 1 month to 7 days"
+    },
+    {
+     "category": "Dev",
+     "title": "Image Tools, Editor, Agent: Add C2PA metadata"
+    },
+    {
+     "category": "Dev",
+     "title": "Video Tools, Editor, Agent: Add C2PA metadata"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "1.12.0",
+   "gm": "2026-12-28",
+   "items": [
+    {
+     "category": "Agent",
+     "title": "MyEdit Business Agent Harness for new features"
+    },
+    {
+     "category": "Agent",
+     "title": "AI Agent: Add Nano Banana 3, Kling Image 4.0"
+    },
+    {
+     "category": "Product",
+     "title": "Product Fixer"
+    },
+    {
+     "category": "Product",
+     "title": "Ironing"
+    },
+    {
+     "category": "Product",
+     "title": "AI Shot List (Product Shot List)"
+    },
+    {
+     "category": "AI Image",
+     "title": "Batch Editing: Add Text"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Product Fixer"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Ironing"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: AI Shot List (Product Shot List)"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Image Generator: Add Nano Banana 3, Kling Image 4.0, FLUX 3.1 image"
+    },
+    {
+     "category": "UX",
+     "title": "Add 'Open in Editor' to Creations & Uploads"
+    },
+    {
+     "category": "UX",
+     "title": "Launcher: Remove 'Earn Free Credits' and 'Feedback' from left panel"
+    },
+    {
+     "category": "UX",
+     "title": "Keep focus on the prompt text box and search field after clearing input"
+    },
+    {
+     "category": "UX",
+     "title": "AI Marketing Advisor: Update Close Control Layout for View All Popup"
+    },
+    {
+     "category": "UX",
+     "title": "AI Try On: Display generated results in left-to-right order"
+    },
+    {
+     "category": "MX",
+     "title": "What's New: Product Fixer / AI Shot List / Video Share URL / Batch Text"
+    },
+    {
+     "category": "MX",
+     "title": "Monetization Update v1.12"
+    },
+    {
+     "category": "MX",
+     "title": "Launcher: Refine Start with AI to show use cases"
+    },
+    {
+     "category": "SEO",
+     "title": "Fix /edit page SEO: canonical + og:url to main URL"
+    },
+    {
+     "category": "SEO",
+     "title": "Fix /edit page SEO: remove hreflang"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Speech to Text Change to Elevenlabs"
+    },
+    {
+     "category": "AI Video",
+     "title": "AI Video Generator: Add Vidu Q4"
+    },
+    {
+     "category": "AI Video",
+     "title": "Image to Video: Show result video on start / end frame inspirations"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Marketing Video (Promotion Video): Speech to Text Change to Elevenlabs"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Marketing Video (Promotion Video): Voice Clone Upgrade to ElevenLabs V4"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Marketing Video (Promotion Video): Support More Durations"
+    },
+    {
+     "category": "MX",
+     "title": "MyEdit: Microsoft Ads & Yahoo Ads conversion tracking"
+    },
+    {
+     "category": "AI Agent",
+     "title": "AI Agent: Support HappyWan, HappyWan Prime, Kling 4.5 Preview, Seedance 2.6, Pixverse V7, FLUX 3.1 video"
+    },
+    {
+     "category": "AI Video",
+     "title": "AI Video Generator: Support HappyWan, HappyWan Prime, Kling 4.5 Preview, Seedance 2.6, Pixverse V7, FLUX 3.1 video"
+    },
+    {
+     "category": "AI Video",
+     "title": "Image to Video: Support HappyWan, HappyWan Prime, Kling 4.5 Preview, Seedance 2.6, Pixverse V7, FLUX 3.1 video"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Edit by Chat: Support HappyWan, HappyWan Prime, Seedance 2.6, FLUX 3.1 video"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Marketing Video (Showcase video): Support IRIS"
+    },
+    {
+     "category": "Agent",
+     "title": "AI Agent: Add AI Marketing Video (Showcase video)"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Main Video Track: Adjust"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Photo as PiP (Adjust)"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Photo as PiP (Mask)"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Split Video Hotkey"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Edit by Chat: Show Video duration on preview"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Projects: Support Blur Background Thumbnail"
+    },
+    {
+     "category": "UX",
+     "title": "AI Marketing Video (Showcase Video): Support zooming in and out on the timeline"
+    },
+    {
+     "category": "UX",
+     "title": "Video Editor: Keep Imported or Merged Subtitles Within Video Frame"
+    },
+    {
+     "category": "UX",
+     "title": "Video Editor: Allow drag audio clip to empty space on timeline"
+    },
+    {
+     "category": "MX",
+     "title": "Open in Editor: Remove 'Continue with Watermark' Option"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Share URL"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Photo as PiP (Crop, Rotate)"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: AI Image Generator (incl. Ref image capability)"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Background add 'Color'"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: AI Replace Support Reference Image"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Text Underline"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Text Strikethrough"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Text Bullet Points"
+    },
+    {
+     "category": "AI Image",
+     "title": "Image Enhancer: GAI Enhance Upgrade to GPT 2.5 Sunburst"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Add GAI Enhance (GPT Image 2.5 Sunburst)"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Photo PiP support corner rounding"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: AI Replace upgrade to GPT Image 2"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Image Generator: Add @ reference image tag"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Image Generator: Support reference image inspirations"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Extender: Update to PF Qwen Image API"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor: Update AI Extender to PF Qwen Image AP"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor: Add opacity setting for text"
+    },
+    {
+     "category": "UX",
+     "title": "Launcher: Support Opening Tool in New Tab"
+    },
+    {
+     "category": "UX",
+     "title": "Feedback: Auto-fill email for logged-in users"
+    },
+    {
+     "category": "UX",
+     "title": "Support “Clear All” action in prompt field"
+    },
+    {
+     "category": "UX",
+     "title": "Recent Gen: Support mouse wheel scrolling"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor: Improve Undo/Redo Behavior After Multi-Digit Input"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor: Support zoom in/out with ctrl + scroll wheel or keyboard shortcuts"
+    },
+    {
+     "category": "UX",
+     "title": "My Projects: Keep sorting order after page refresh"
+    },
+    {
+     "category": "UX",
+     "title": "Rounded Seconds in Video and Audio Results"
+    },
+    {
+     "category": "UX",
+     "title": "Add asterisk(*) for all required fields"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor: Support opening the context menu by right-clicking on objects"
+    },
+    {
+     "category": "UX",
+     "title": "Video Editor: Support opening the context menu by right-clicking on objects"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor: Update Crop Handle Cursor"
+    },
+    {
+     "category": "UX",
+     "title": "AI Video Generator: Support uploading media when typing '@'"
+    },
+    {
+     "category": "UX",
+     "title": "Video Edit by Chat: Support uploading media when typing '@'"
+    },
+    {
+     "category": "UX",
+     "title": "AI Image Generator: Support uploading media when typing '@'"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor V2: Import photo to canvas set to 70% of min. width"
+    },
+    {
+     "category": "UX",
+     "title": "Product Background: Rotate display angle degree value"
+    },
+    {
+     "category": "MX",
+     "title": "Update sign-in dialog (sync Strapi)"
+    },
+    {
+     "category": "MX",
+     "title": "Free Trial Mechanism: Update all tools free trial API - Phase 2"
+    },
+    {
+     "category": "MX",
+     "title": "Daily Bonus Credit Control by Server (Valid Day, Count)"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "2.1.0",
+   "gm": "2027-01-26",
+   "items": [
+    {
+     "category": "AI Image",
+     "title": "Batch Editing: Resize"
+    },
+    {
+     "category": "UX",
+     "title": "Launcher: Guest access (view Launcher without login)"
+    },
+    {
+     "category": "UX",
+     "title": "Launcher: 'Creations' UI Revamp"
+    },
+    {
+     "category": "UX",
+     "title": "Launcher: 'Uploads' UI Revamp"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor V2: Add 'Creations' UI on editing page left panel"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor V2: 'Uploads' UI Revamp"
+    },
+    {
+     "category": "UX",
+     "title": "Image to Video: Remove 'Create with AI'"
+    },
+    {
+     "category": "Cloud",
+     "title": "Import source from 'Creations' & 'Uploads' to all tools"
+    },
+    {
+     "category": "UX",
+     "title": "Support Recent Files in import area to all tools"
+    },
+    {
+     "category": "UX",
+     "title": "Creations, Uploads: Enable multi-select and batch download"
+    },
+    {
+     "category": "UX",
+     "title": "EU AI Act: Add AI labels to CL-provided content (templates, examples, banners)"
+    },
+    {
+     "category": "MX",
+     "title": "What's New: Photo Edit by Chat / Batch Resize / Video Enhancer"
+    },
+    {
+     "category": "MX",
+     "title": "Monetization Update v2.1"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Marketing Video (Promotion Video): Add AI Voice Designer"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Enhancer V2"
+    },
+    {
+     "category": "UX",
+     "title": "Video Tools: Auto-resize reference images"
+    },
+    {
+     "category": "MX",
+     "title": "AI Marketing Video (Promotion Video): AI Voice Clone: Remove Premium-Only Access"
+    },
+    {
+     "category": "UX",
+     "title": "Video Editor: Add 'Creations' UI on editing page left panel"
+    },
+    {
+     "category": "UX",
+     "title": "Video Editor: Add 'Upload' UI on editing page left panel"
+    },
+    {
+     "category": "UX",
+     "title": "Video Editor: 'Stock' UI Revamp"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor V2: 'Stock' UI Revamp"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Timeline Transitions - Advanced Transition Phase 6"
+    },
+    {
+     "category": "UX",
+     "title": "Launcher: Add Global Search"
+    },
+    {
+     "category": "UX",
+     "title": "Launcher: Add Pinned Tools section"
+    },
+    {
+     "category": "UX",
+     "title": "Projects: Add search bar"
+    },
+    {
+     "category": "UX",
+     "title": "Project: Support batch delete"
+    },
+    {
+     "category": "UX",
+     "title": "Creations & Uploads: Refine preview dialogue info display"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Photo edit by chat"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Border"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Elements support Graphic (SVG)"
+    },
+    {
+     "category": "Content",
+     "title": "Product Video: add motion control section for Template"
+    },
+    {
+     "category": "Agent",
+     "title": "Agent: Update harness model to GPT Terra"
+    },
+    {
+     "category": "Dev",
+     "title": "MyEdit Business: integrate VLM API"
+    },
+    {
+     "category": "UX",
+     "title": "AI Image Generator: Refine Reference Image UI"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Image Generator: PNG support alpha"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Edit by Chat: PNG support alpha"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Image Generator: Setting support output format option"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Image Generator: GPT Image models support quality option"
+    },
+    {
+     "category": "Product",
+     "title": "AI Product Background: Upgrade to GPT Image 2.5 flare"
+    },
+    {
+     "category": "Marketing",
+     "title": "Marketing Post: Style options (product bg) upgrade to GPT Image 2.5 flare"
+    },
+    {
+     "category": "Marketing",
+     "title": "Marketing Advisor: Background options (product bg) upgrade to GPT Image 2.5 flare"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Product Post: Auto keywords recommendation"
+    },
+    {
+     "category": "Agent",
+     "title": "AI Agent: Handle Cloud Storage Limitations"
+    },
+    {
+     "category": "UX",
+     "title": "Launcher: Preserve left panel category state when entering features"
+    },
+    {
+     "category": "MX",
+     "title": "Pricing page footer"
+    },
+    {
+     "category": "SEO",
+     "title": "Fix /edit page SEO: server-side 301 to main URL, keep query string"
+    },
+    {
+     "category": "MX",
+     "title": "AI Image Generator: Support deeplink to selected model"
+    },
+    {
+     "category": "UX",
+     "title": "Model List: Show Full Model Descriptions in Tooltips on Hover"
+    },
+    {
+     "category": "AI Video",
+     "title": "AI Video Generator: Support Inspiration with Reference Videos"
+    },
+    {
+     "category": "UX",
+     "title": "Video Edit by Chat: Refine Inspirations UI"
+    },
+    {
+     "category": "UX",
+     "title": "Video Edit by Chat: Refine Chatbox UI & Add Prompt Tags"
+    },
+    {
+     "category": "UX",
+     "title": "Video Edit by Chat: Show videos in the correct aspect ratio in the Replace Video dialog"
+    },
+    {
+     "category": "UX",
+     "title": "Inspiration: Unify Hover Style"
+    },
+    {
+     "category": "UX",
+     "title": "Image to Video: Inspiration and Template display enlarge"
+    },
+    {
+     "category": "UX",
+     "title": "AI Video Generator: Inspiration Displaying [+N] when Having 4+ Reference Images"
+    },
+    {
+     "category": "MX",
+     "title": "AI Video Generator: Support deeplink to selected model"
+    },
+    {
+     "category": "MX",
+     "title": "Video Edit by Chat: Support deeplink to selected model"
+    },
+    {
+     "category": "UX",
+     "title": "Video Editor: Grey out muted audio clip in timeline UI"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Add opacity setting for text"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Support multi-element selection (range select, move, rotate, resize)"
+    },
+    {
+     "category": "AI Image",
+     "title": "Design from Scratch: Customize Size"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Elements: Support More Shapes: Phase 2"
+    },
+    {
+     "category": "UX",
+     "title": "Background Removal: Cutout engine update from AP"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor V2: Align 'Apply' button position"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor V2: Add 'Video Tools' Entrance in AI Tools"
+    },
+    {
+     "category": "UX",
+     "title": "Add zoom in & out percentage"
+    },
+    {
+     "category": "UX",
+     "title": "AI Replace: Support cropping the reference image"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor V2: AI Replace support cropping the reference image"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor: Static Stickers AI Search capability"
+    },
+    {
+     "category": "Dev",
+     "title": "Image to Video: Template Action ID from build to CMS"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Auto line-break when text exceeds the bounding box"
+    },
+    {
+     "category": "MX",
+     "title": "Credit Pack: Adjust Credit Pack Pricing (lower down Free Credit Pack)"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Support 'Upgrade to Download'"
+    },
+    {
+     "category": "Dev",
+     "title": "MyEdit Business MCP - Phase 1"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "2.2.0",
+   "gm": "2027-02-23",
+   "items": [
+    {
+     "category": "UX",
+     "title": "Brand Kit Infrastructure - develop, no release"
+    },
+    {
+     "category": "AI Image",
+     "title": "Batch Editing: Add Stickers"
+    },
+    {
+     "category": "AI Image",
+     "title": "Batch Editing: GAI Enhance"
+    },
+    {
+     "category": "UX",
+     "title": "Support Mobile Media Import via QR Code"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Marketing Video (Promotion Video): Support 1:1 & 4:5 aspect ratio"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Video Enhancer V2"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Video Effect"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: PiP BG Tools"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Title Template"
+    },
+    {
+     "category": "Dev",
+     "title": "MyEdit Business MCP"
+    },
+    {
+     "category": "UX",
+     "title": "Video Edit by Chat: Improve the generation progress animation"
+    },
+    {
+     "category": "UX",
+     "title": "Photo Editor: SVG Stickers AI Search capability"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "2.3.0",
+   "gm": "2027-03-29",
+   "items": [
+    {
+     "category": "Agent",
+     "title": "AI Agent: Save chat history"
+    },
+    {
+     "category": "AI Image",
+     "title": "Brand Kit - release version"
+    },
+    {
+     "category": "AI Video",
+     "title": "Photo Editor V2: Add Brand Kit"
+    },
+    {
+     "category": "AI Image",
+     "title": "Batch Editing: Position"
+    },
+    {
+     "category": "UX",
+     "title": "AI Try-On: Support Saving Uploaded Model Photos"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Studio Shot"
+    },
+    {
+     "category": "Marketing",
+     "title": "AI Ad Maker"
+    },
+    {
+     "category": "Product",
+     "title": "Product Lighting"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Product Lighting"
+    },
+    {
+     "category": "AI Image",
+     "title": "AI Cowriter"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Add Brand Kit"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Change Aspect Ratio"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor V2: Text Underline"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor V2: Text Strikethrough"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor V2: Text Bullet Points"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Editor: Video Edit by Chat"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Object Removal"
+    },
+    {
+     "category": "AI Video",
+     "title": "Video Translation"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: Text Effect 'Gradient'"
+    },
+    {
+     "category": "AI Image",
+     "title": "Photo Editor V2: PiP BG Tools add Product/People BG entry"
+    }
+   ]
+  }
+ ]
+}

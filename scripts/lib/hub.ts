@@ -18,8 +18,19 @@
 //   - The hub keeps them in its own folder (hub.json › folder, under the hub account's home), never in a working
 //     checkout: a clone of this repo whose library/ and at/ git leaves alone (sparse checkout), so git only keeps the
 //     hub's code on origin/main (pullOnce below) and rsync owns the data. The hub's pages server runs from that
-//     folder (`hub.ts serve`). The hub refuses table saves and keeps its own To do feedback; answers to Open questions
-//     typed there are kept in its state folder and read back by the working computers (fetchHubAnswers).
+//     folder (`hub.ts serve`). The hub keeps its own To do feedback; answers to Open questions typed there are kept
+//     in its state folder and read back by the working computers (fetchHubAnswers).
+//   - What a page saves on the hub is saved there, in the hub's folder, and travels back (user, 2026-12-29): the hub
+//     keeps a journal of those saves and every working computer fetches and applies what is new before it pushes
+//     (lib/hub-saves.ts). A file of a hub save that a computer holds another version of is left out of that
+//     computer's pushes (pushOnce › exclude) until a person chooses, so rsync's 「the newer file wins」 never puts
+//     half of one table over half of another; and a push that could not read the hub's journal first leaves every
+//     file a hub save could own out (pushOnce › hold).
+//   - A file git wrote is sent only over a copy git knows (2026-12-30; PULLED below). A pull, a checkout, a stash or a
+//     fresh clone gives committed content the time git wrote it, so rsync's 「the newer file wins」 would put it over
+//     what another computer sent to the hub after that content was made. A tracked file with no local change whose
+//     time is later than its last commit replaces a copy on the hub only when that copy is an earlier committed
+//     version of the file; any other copy is work git never had: it stays, and the push's line names the file.
 // SPEC_AGENT_V2_HUB_FILE overrides hub.json's path (tests); the setting follows SPEC_AGENT_V2_SETTINGS.
 import './hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { STATE_HOME } from './legacy-names.ts';
@@ -27,8 +38,9 @@ import { ROOT } from './library.ts';
 import { settingsFile } from './settings.ts';
 import { importClosure } from './supervise.ts';
 import { RSYNC_MISSING, findRsync, rsyncEnv, sshPath } from './rsync.ts';
-import { execFileSync, spawn } from 'node:child_process';
-import { chmodSync, copyFileSync, cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, unlinkSync, utimesSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { chmodSync, copyFileSync, cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, unlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { homedir, hostname, tmpdir, userInfo } from 'node:os';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 
@@ -277,19 +289,23 @@ export const pushKeyPrint = (from = ROOT): string | undefined => { try { return 
 // rsync -a -u: what the hub lacks or has older, under library/ and at/, git-ignored or not. Left out always: what is
 // only this computer's (session and pid files, app builds, caches) and what is built again from other files (EXCLUDE).
 const EXCLUDE = ['.DS_Store', 'node_modules/', '__pycache__/', '*.pyc', '.session', '.case', '.window', '.devices.json', '.serial', '.uia2-started',
-  'server.log', '*.apk', '*.xapk', '*.aab', '*.ipa', '*_evidence.zip', 'full_logs/', 'upload_filing/', '*_eBug_review_*.html*', 'briefs/', '.live/'];
+  'server.log', '*.hubsave.tmp', '*.apk', '*.xapk', '*.aab', '*.ipa', '*_evidence.zip', 'full_logs/', 'upload_filing/', '*_eBug_review_*.html*', 'briefs/', '.live/'];
 // TIERS (2026-12-17). light: no original screenshot, recording, log, spec original or other large file; the 480 px
 // copies under .thumbs/ and an eBug batch's own images do go. full: everything EXCLUDE does not name.
 const MEDIA = ['*.png', '*.jpg', '*.jpeg', '*.heic', '*.gif', '*.mp4', '*.mov', '*.m4a', '*.wav', '*.mp3', '*.zip', '*.pdf', '*.key', '*.pptx', '*.fig'];
 const LIGHT = ['--include', '.thumbs/***', '--include', 'ebugs/***', ...[...MEDIA, 'logs/', 'recordings/'].flatMap(x => ['--exclude', x]), '--max-size=4m'];
 export type Tier = 'light' | 'full';
 /** Start rsync: the one this computer has, with the ssh that belongs to it (lib/rsync.ts). */
-function rsync(args: string[], opt: { cwd?: string; timeout?: number; maxBuffer?: number; quiet?: boolean }): string {
+function rsync(args: string[], opt: { cwd?: string; timeout?: number; maxBuffer?: number; quiet?: boolean; input?: string }): string {
   const tool = findRsync(); if (!tool) throw new Error(RSYNC_MISSING);
-  return execFileSync(tool.bin, args, { cwd: opt.cwd, timeout: opt.timeout, maxBuffer: opt.maxBuffer, encoding: 'utf8', windowsHide: true, env: rsyncEnv(tool), stdio: opt.quiet ? 'ignore' : ['ignore', 'pipe', 'pipe'] }) ?? '';
+  return execFileSync(tool.bin, args, { cwd: opt.cwd, timeout: opt.timeout, maxBuffer: opt.maxBuffer, encoding: 'utf8', windowsHide: true, env: rsyncEnv(tool),
+    ...(opt.input !== undefined ? { input: opt.input, stdio: ['pipe', 'pipe', 'pipe'] as const } : { stdio: opt.quiet ? 'ignore' as const : ['ignore', 'pipe', 'pipe'] as const }) }) ?? '';
 }
 export type Push = { ok: boolean; to: string; local: boolean; dryRun: boolean; tier: Tier; files?: number; bytes?: number; error?: string; busy?: boolean;
-  thumbs?: number; newer?: string[]; moved?: string[] };
+  thumbs?: number; newer?: string[]; moved?: string[];
+  /** PULLED: files git wrote here that were left out, the hub's copy being work git never had; `pulledRoadmap`: how
+   *  many more of them are the roadmap's own output; `pulledWhy`: the hub could not be asked what it holds. */
+  pulled?: string[]; pulledRoadmap?: number; pulledWhy?: string };
 
 // One push at a time on a computer (a timer, a recorded case and a wrap-up may all ask): the second one is told `busy`.
 const stateDir = () => process.env.SPEC_AGENT_V2_SETTINGS ? dirname(settingsFile()) : STATE_HOME;
@@ -335,9 +351,136 @@ END { if (mode == "send") { doneB = totB; draw("") ; printf "\\n" > "/dev/fd/3" 
 /** The files a dry run's verbose output names (no folders, no rsync headers or figures). */
 const sentNames = (out: string) => { const names: string[] = []; for (const l of out.split('\n')) { if (/^Number of files/.test(l) || l === '') break; if (!l.endsWith('/') && !/^(Transfer starting|sending incremental|building file list)/.test(l)) names.push(l); } return names; };
 
+// ---- PULLED: files git wrote here (2026-12-30) ---------------------------------------------------------------------
+// rsync -u believes a file's time, and git gives every file it writes the time it wrote it. After a pull (a checkout,
+// a stash, a reset, a fresh clone or worktree) committed content looks newer than what another computer sent to the
+// hub after that content was made. Found on the hub computer itself: a push after a pull of 7 commits would have put
+// the committed library/pdr/summary.android.json and knowledge/inbox.md (committed 09:52 UTC the day before) over
+// the hub's copies, written by another computer at 10:48 and 10:27 and holding work git never had.
+//   - GIT WROTE IT: a tracked file with no change against HEAD whose time is later than the commit that last changed
+//     it (GIT_WROTE_MS of slack: a commit's time is in whole seconds). A file written before its commit was made is
+//     this checkout's own work (written and then committed here, or the result of a merge or rebase made here) and,
+//     like an untracked or changed file, goes by its time as before.
+//   - Such a file is sent where the hub has no copy, the same content, or AN EARLIER COMMITTED VERSION of that file
+//     (one of the versions in this checkout's history of the path: this checkout's is then the later one, whatever
+//     the two times say). Any other copy on the hub is work git never had, another computer's or this one's from
+//     before: it stays, the file is left out of this push, and the push's line names it (Push.pulled).
+//   - The commit's time does not choose (the other rule weighed, not taken). This repo commits a day's files in one
+//     commit, so content written at 08:00 and committed at 11:00 would still go over another computer's work of
+//     09:00; and a copy the hub got from a pull before this rule carries that pull's time, later than the commit of
+//     the version that should replace it.
+//   - What the hub holds is read in its folder on the hub computer and asked of its pages from any other (POST
+//     /__copies: each file's content as git names it; the push key reads no file). A hub that cannot be asked (pages
+//     off, older than this, or asking other computers for a passcode): the files stay out, the line says why, and
+//     they go with the next push that can ask.
+//   - Cost: one rsync dry run of the push (which files would it put over a copy on the hub?); only when it names
+//     some, one `git ls-files`, one `git diff` and one `git log` for those. Never a git call per file, and no git at
+//     all in a checkout that pulled nothing new.
+//   - The roadmap's own output (ROADMAP_FILE) is held the same way and counted apart: the hub reads the sheet itself,
+//     so there is nothing for a person to decide.
+//   - A person's way through: `hub.ts push … --git-over-hub` sends them all the same (pushOnce › pulled: 'send'), and
+//     the files of a hub save a person chose to keep (`hub.ts saves keep`) are sent (pushOnce › keep).
+const GIT_WROTE_MS = 2_000, COPIES_MAX = 2_000;
+/** A file's content as git names it (the id of its blob), and with CRLF folded to LF where that is another id. */
+export type Copy = { blob: string; lf?: string } | null;
+function blobIds(bytes: Buffer): { blob: string; lf?: string } {
+  const id = (b: Buffer) => createHash('sha1').update(`blob ${b.length}\0`).update(b).digest('hex'), blob = id(bytes);
+  return bytes.includes('\r\n') ? { blob, lf: id(Buffer.from(bytes.toString('latin1').replace(/\r\n/g, '\n'), 'latin1')) } : { blob };
+}
+/** What a hub folder holds of the files named (paths under library/ and at/): null where it has no such file, a blob
+ *  id that is none where the file cannot be read as one (a folder, a link, a path that leaves the folder). */
+export function copiesAt(folder: string, paths: unknown): Record<string, Copy> {
+  const out: Record<string, Copy> = {}, real = (p: string) => { try { return realpathSync(p); } catch { return ''; } };
+  if (!Array.isArray(paths)) return out;
+  for (const p of paths.slice(0, COPIES_MAX)) {
+    if (typeof p !== 'string' || p.length > 1_000 || !/^(library|at)\/[^\0\n\\]+$/.test(p) || p.split('/').some(x => !x || x === '.' || x === '..')) continue;
+    const f = join(folder, p), top = real(join(folder, p.split('/')[0]));
+    try {
+      const st = lstatSync(f);
+      out[p] = st.isFile() && st.size <= 64 << 20 && !!top && real(f).startsWith(top + sep) ? blobIds(readFileSync(f)) : { blob: 'not a file to read' };
+    } catch (e) { out[p] = (e as NodeJS.ErrnoException).code === 'ENOENT' ? null : { blob: 'not a file to read' }; }
+  }
+  return out;
+}
+// asked in a process of its own, so a push stays one call that returns when it is done
+const ASK_COPIES = `let s = ''; for await (const c of process.stdin) s += c; const { url, paths } = JSON.parse(s);
+try {
+  const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ paths }), signal: AbortSignal.timeout(10000) });
+  console.log(JSON.stringify(r.ok ? { copies: await r.json() } : { why: r.status === 401 ? 'the hub asks other computers for its passcode' : r.status === 404 || r.status === 405 ? "the hub's pages do not have this yet (they follow origin/main)" : 'HTTP ' + r.status }));
+} catch (e) { console.log(JSON.stringify({ why: /timeout|abort/i.test(String(e && e.name) + String(e && e.message)) ? "the hub's pages did not answer" : "the hub's pages cannot be reached from this computer" })); }`;
+/** From a working computer: what the hub holds of the files named, asked of its pages. `why` when it could not be asked. */
+export function askCopies(paths: string[], address = hubAddress()): { copies?: Record<string, Copy>; why?: string } {
+  if (process.env.SPEC_AGENT_V2_NO_HUB || !address) return { why: 'no hub\'s pages to ask' };
+  const copies: Record<string, Copy> = {};
+  for (let i = 0; i < paths.length; i += 400) {
+    const r = spawnSync(process.execPath, ['--input-type=module', '-e', ASK_COPIES], { input: JSON.stringify({ url: String(new URL('/__copies', address)), paths: paths.slice(i, i + 400) }), encoding: 'utf8', timeout: 30_000, windowsHide: true });
+    let j: any; try { j = JSON.parse(r.stdout); } catch {}
+    if (!j?.copies || typeof j.copies !== 'object' || Array.isArray(j.copies)) return { why: typeof j?.why === 'string' ? j.why : 'the hub\'s pages did not answer' };
+    Object.assign(copies, j.copies);
+  }
+  return { copies };
+}
+/** The files of this push that git wrote here and that it must not put over the hub's copy (PULLED). `filters`: the
+ *  push's own, so a file it would not send anyway is not looked at; `keep`: files a person chose to send. */
+function pulledHeld(from: string, to: string, local: boolean, sources: string[], sshArgs: string[], filters: string[], keep: Set<string>): { held: string[]; why?: string } {
+  const git = (...a: string[]) => execFileSync('git', ['--literal-pathspecs', '--no-optional-locks', '-c', 'core.quotePath=false', ...a], { cwd: from, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 512 << 20, timeout: 300_000, windowsHide: true });
+  // which files would this push put over a copy the hub has? One dry run of the push itself, and in a checkout that
+  // pulled nothing new it is all this costs. (Asked over the whole push, not for a list of the tracked files: macOS's
+  // rsync takes ten times as long to read 12,000 names from a list as to walk the folders. A byte rsync cannot print
+  // comes as \#ooo.)
+  const would = rsync(['-n', '-a', '-u', '-R', '-i', '--existing', ...sshArgs, ...filters, ...sources, `${to}/`], { cwd: from, maxBuffer: 256 << 20, timeout: 3_600_000 })
+    .split(/\r?\n/).map(l => l.match(/^[<>]f\S* (.+)$/)?.[1]).filter((x): x is string => !!x)
+    .map(x => x.includes('\\#') ? Buffer.from(x.replace(/\\#(\d{3})/g, (_, o) => String.fromCharCode(parseInt(o, 8))), 'latin1').toString('utf8') : x);
+  if (!would.length) return { held: [] };
+  // of those, the tracked ones, with their times here
+  const spec = (list: string[]) => list.length <= 100 ? list : sources;
+  const mine = new Map<string, number>(), asked = new Set(would);
+  try { for (const p of git('ls-files', '-z', '--', ...spec(would)).split('\0')) { if (!asked.has(p)) continue; try { const st = lstatSync(join(from, p)); if (st.isFile()) mine.set(p, st.mtimeMs); } catch {} } }
+  catch { return { held: [] }; }   // no git here: every file is this folder's own
+  const over = [...mine.keys()];
+  if (!over.length) return { held: [] };
+  // of those, the ones with no change against HEAD, the commit that last changed each and every version git has of it
+  // (git failing from here on stops the push with its error: tracked files would go over the hub's with nothing known)
+  try { git('rev-parse', '--verify', '--quiet', 'HEAD'); } catch { return { held: [] }; }   // nothing committed yet: every file is this checkout's own
+  const changed = new Set(git('diff', '--name-only', '-z', '--no-renames', 'HEAD', '--', ...spec(over)).split('\0'));
+  const clean = new Set(over.filter(p => !changed.has(p)));
+  if (!clean.size) return { held: [] };
+  const last = new Map<string, number>(), versions = new Map<string, Set<string>>();
+  for (const block of git('log', '-c', '--raw', '--no-abbrev', '--no-renames', '-z', '--format=%x01%ct', 'HEAD', '--', ...spec([...clean])).split('\x01').slice(1)) {
+    const parts = block.split('\0'), at = Number(parts[0]) * 1000;
+    for (let i = 1; i < parts.length; i++) {
+      const meta = parts[i].replace(/^\n+/, ''); if (!meta.startsWith(':')) continue;
+      const path = parts[++i]; if (!clean.has(path)) continue;
+      if (!last.has(path)) last.set(path, at);
+      const v = versions.get(path) ?? versions.set(path, new Set()).get(path)!;
+      for (const id of meta.match(/\b[0-9a-f]{40,64}\b/g) ?? []) v.add(id);
+    }
+  }
+  const wrote = [...clean].filter(p => !keep.has(p) && mine.get(p)! > (last.get(p) ?? 0) + GIT_WROTE_MS);
+  if (!wrote.length) return { held: [] };
+  // and what the hub holds of them
+  const read = (): { copies?: Record<string, Copy>; why?: string } => { const copies: Record<string, Copy> = {}; for (let i = 0; i < wrote.length; i += COPIES_MAX) Object.assign(copies, copiesAt(to, wrote.slice(i, i + COPIES_MAX))); return { copies }; };
+  const hub = local ? read() : askCopies(wrote);
+  if (!hub.copies) return { held: wrote, why: hub.why };
+  return { held: wrote.filter(p => {
+    const there = hub.copies![p];
+    if (there === null) return false;                                    // gone from the hub meanwhile
+    if (!there || typeof there.blob !== 'string') return true;           // the hub did not say
+    let here: { blob: string; lf?: string }; try { here = blobIds(readFileSync(join(from, p))); } catch { return false; }
+    if (there.blob === here.blob || (there.lf ?? there.blob) === (here.lf ?? here.blob)) return false;   // the same content: only the time differs
+    const v = versions.get(p);
+    return !(v && (v.has(there.blob) || (!!there.lf && v.has(there.lf))));
+  }) };
+}
+
 /** `scope` narrows the push to one product or feature (`pdr`, `pdr/video-enhance`), `run` to one run folder; without
  *  them, everything. `tier` light sends the small files and the screenshots' small copies (made first), full the rest too. */
-export function pushOnce(opt: { scope?: string; run?: string; tier?: Tier; dryRun?: boolean; from?: string; to?: string; check?: boolean; state?: string; progress?: boolean; tokens?: boolean } = {}): Push {
+/** `exclude`: files (paths under the checkout) this push leaves on both sides as they are: the ones of a hub save this
+ *  computer is in conflict with (lib/hub-saves.ts › conflictPaths). `hold`: rsync patterns left out the same way: the
+ *  files a hub save could own, for a push that could not read the hub's journal first (lib/hub-saves.ts › SAVE_GLOBS). */
+/** `pulled: 'send'`: the files git wrote here go over the hub's copies all the same (PULLED; a person's choice, never
+ *  a background push's). `keep`: files a person chose to send (lib/hub-saves.ts › keptPaths). */
+export function pushOnce(opt: { scope?: string; run?: string; tier?: Tier; dryRun?: boolean; from?: string; to?: string; check?: boolean; state?: string; progress?: boolean; tokens?: boolean; exclude?: string[]; hold?: string[]; pulled?: 'send'; keep?: string[] } = {}): Push {
   const from = opt.from ?? ROOT, dryRun = !!opt.dryRun, tier: Tier = opt.tier ?? 'full';
   const local = opt.to !== undefined || isHub(), ssh = hubSsh();
   const to = opt.to ?? (local ? hubFolder() : ssh ? `${ssh}:${hubFolderName()}` : '');
@@ -358,8 +501,10 @@ export function pushOnce(opt: { scope?: string; run?: string; tier?: Tier; dryRu
   const sources = (runRel ? [`${runRel}/`, ...plans(runRel)] : opt.scope ? [`library/${opt.scope}/`, ...PLATFORM_DIRS.map(p => `at/${p}/${opt.scope}/`)] : SYNCED.map(d => `${d}/`)).filter(d => existsSync(join(from, d)));
   if (!sources.length) return fail(`nothing to send: ${opt.scope ? `library/${opt.scope}` : 'library/'} is not in this checkout.`);
   const sshArgs = local ? [] : ['-z', '-e', `ssh -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=accept-new${pushKeyArg(from)}`];
-  const filters = [...EXCLUDE.flatMap(x => ['--exclude', x]), ...(tier === 'light' ? LIGHT : ['--exclude', '.thumbs/'])];
-  const args = ['-a', '-u', '-R', '--stats', ...(dryRun ? ['-n'] : []), ...sshArgs, ...filters];
+  // a path with a / in it is matched against the whole path, so it names that one file (no pattern characters: [ * ? are escaped)
+  const held = [...(opt.exclude ?? []).filter(x => /^(library|at)\/[^\n]+$/.test(x)).flatMap(x => ['--exclude', x.replace(/[\[\]*?\\]/g, '\\$&')]),
+    ...(opt.hold ?? []).filter(x => /^(library|at)\/[\w.*\/-]+$/.test(x)).flatMap(x => ['--exclude', x])];
+  const filters = [...held, ...EXCLUDE.flatMap(x => ['--exclude', x]), ...(tier === 'light' ? LIGHT : ['--exclude', '.thumbs/'])];
   const progress = !!opt.progress && process.platform !== 'win32', say = (line: string) => { if (progress) process.stderr.write(`  ${line}\n`); };
   if (!findRsync()) return fail(RSYNC_MISSING);
   if (!dryRun && !lock()) return fail('another push from this computer is still going; this one was skipped.', true);
@@ -369,10 +514,18 @@ export function pushOnce(opt: { scope?: string; run?: string; tier?: Tier; dryRu
     const thumbs = tier === 'light' && !dryRun ? recentRuns(from, sources, 24 * 3_600_000).reduce((n, r) => n + makeThumbs(join(from, r)), 0) : 0;
     if (!dryRun && opt.tokens !== false) { const going = recentRuns(from, sources, 24 * 3_600_000); if (going.length) { say('reading the token usage of the runs of the last day...'); topUpTokens(from, going); } }
     if (local) mkdirSync(to, { recursive: true });
+    // the files git wrote here stay out where the hub's copy is work git never had (PULLED); first of the filters,
+    // before the ones that let a folder in whole
+    if (opt.pulled !== 'send') say('looking at the files git wrote here...');
+    const back = opt.pulled === 'send' ? { held: [] as string[] } : pulledHeld(from, to, local, sources, sshArgs, filters, new Set(opt.keep ?? []));
+    // (given to rsync as a list on its standard input: a fresh clone's first push can hold back hundreds of files,
+    // more than a command line carries on Windows)
+    const args = ['-a', '-u', '-R', '--stats', ...(dryRun ? ['-n'] : []), ...sshArgs, ...(back.held.length ? ['--exclude-from=-'] : []), ...filters];
+    const left = back.held.length ? { input: back.held.map(x => x.replace(/[\[\]*?\\]/g, '\\$&')).join('\n') + '\n' } : {};
     say(`${dryRun ? 'comparing with' : 'sending to'} ${local ? to : `the hub (${to})`}: ${sources.join(' ')}`);
-    const run = { cwd: from, encoding: 'utf8' as const, maxBuffer: 256 << 20, timeout: 6 * 3_600_000 };
+    const run = { cwd: from, encoding: 'utf8' as const, maxBuffer: 256 << 20, timeout: 6 * 3_600_000, ...left };
     const live = (mode: 'scan' | 'send', a: string[], list = '') => execFileSync('bash', ['-c', PROGRESS, 'bash', '-v', ...a, ...sources, `${to}/`],
-      { ...run, stdio: ['ignore', 'pipe', 'pipe', 2], env: { ...process.env, MODE: mode, LIST: list, COLS: String(process.stderr.columns ?? 80) } });
+      { ...run, stdio: [back.held.length ? 'pipe' : 'ignore', 'pipe', 'pipe', 2], env: { ...process.env, MODE: mode, LIST: list, COLS: String(process.stderr.columns ?? 80) } });
     let out: string;
     if (progress && !dryRun) {
       // what will be sent, with each file's size, for the bar
@@ -384,12 +537,16 @@ export function pushOnce(opt: { scope?: string; run?: string; tier?: Tier; dryRu
     } else out = progress ? live('scan', args) : rsync([...args, ...sources, `${to}/`], run);
     const num = (re: RegExp) => { const m = out.match(re); return m ? Number(m[1].replace(/[,.]/g, '')) : undefined; };
     const done: Push = { ok: true, to, local, dryRun, tier, files: num(/Number of (?:regular )?files transferred: ([\d,.]+)/), bytes: num(/Total transferred file size: ([\d,.]+)/), ...(thumbs ? { thumbs } : {}) };
+    const named = back.held.filter(p => !ROADMAP_FILE.test(p)).sort();
+    if (named.length) done.pulled = named;
+    if (back.held.length > named.length) done.pulledRoadmap = back.held.length - named.length;
+    if (back.held.length && back.why) done.pulledWhy = back.why;
     if (dryRun) return done;
     // what the hub kept because its copy is newer and differs: said, never replaced (another computer sent it later)
     if (opt.check) say('checking for files that are newer on the hub...');
     if (opt.check) try {
       const diff = rsync(['-n', '-a', '-R', '-i', '--existing', ...sshArgs, ...EXCLUDE.flatMap(x => ['--exclude', x]), ...LIGHT, ...sources, `${to}/`], { cwd: from, maxBuffer: 256 << 20, timeout: 600_000 });
-      const newer = diff.split('\n').map(l => l.match(/^[<>]f[.c]s\S*\s+(.+)$/)?.[1]).filter((x): x is string => !!x);
+      const newer = diff.split('\n').map(l => l.match(/^[<>]f[.c]s\S*\s+(.+)$/)?.[1]).filter((x): x is string => !!x && !back.held.includes(x));
       if (newer.length) done.newer = newer;
     } catch {}
     const sent = noteFolders(from, sources, runRel);
@@ -513,7 +670,9 @@ const newestIn = (dir: string): number => { let n = 0; const walk = (d: string) 
 // them into its own state folder: per bug or TR the newest reading, per snapshot file the newest file. Never the
 // settings, a token, a passcode or the To do comments (those are typed on the hub's own pages and stay its own).
 const STATE_FILES = ['ebug-status.json', 'tr-cache.json'], STATE_DIRS = ['crash', 'known-bugs', 'quality', 'cs', 'gai'];
-const computer = () => hostname().replace(/\.local$/i, '').replace(/[^\w.-]/g, '-');
+// (SPEC_AGENT_V2_COMPUTER names it otherwise: two checkouts on one computer that are to count as two, as the tests' are)
+export const computerName = () => (process.env.SPEC_AGENT_V2_COMPUTER || hostname().replace(/\.local$/i, '')).replace(/[^\w.-]/g, '-').slice(0, 64);
+const computer = computerName;
 function sendState(to: string, sshArgs: string[], state = STATE_HOME) {
   const have = [...STATE_FILES, ...STATE_DIRS.map(d => `${d}/`)].filter(x => existsSync(join(state, x)));
   if (!have.length) return;
@@ -641,11 +800,19 @@ export function pushMarks(folder = hubFolder()): PushMark[] {
   try { return readdirSync(join(folder, 'pushes')).filter(f => f.endsWith('.json') && !f.endsWith('.folders.json')).map(f => json(join(folder, 'pushes', f))).filter(Boolean).sort((a: PushMark, b: PushMark) => b.at.localeCompare(a.at)); } catch { return []; }
 }
 export const size = (bytes = 0) => bytes >= 1e9 ? `${(bytes / 1e9).toFixed(1)} GB` : bytes >= 1e6 ? `${Math.round(bytes / 1e6)} MB` : `${Math.max(bytes ? 1 : 0, Math.round(bytes / 1e3))} KB`;
+/** The part of a push's line about the files git wrote here that were held back (PULLED); '' when there are none. */
+function pulledPart(p: Push): string {
+  const n = p.pulled?.length ?? 0, r = p.pulledRoadmap ?? 0; if (!n && !r) return '';
+  const all = n + r, one = all === 1, names = n ? ` (${p.pulled!.slice(0, 3).join(', ')}${n > 3 ? ', …' : ''}${r ? `; and ${r} roadmap file${r === 1 ? '' : 's'}, which the hub reads itself` : ''})` : ' (the roadmap\'s own output, which the hub reads itself)';
+  return `; ${all} file${one ? '' : 's'} that git wrote here (a pull or a checkout, not this computer's own work) ${p.dryRun ? 'would be' : one ? 'was' : 'were'} held back, `
+    + (p.pulledWhy ? `because the hub could not be asked what it holds of ${one ? 'it' : 'them'} (${p.pulledWhy})` : `the hub's ${one ? 'copy holds' : 'copies hold'} work git never had and ${p.dryRun ? 'would stay' : one ? 'stays' : 'stay'} as ${one ? 'it is' : 'they are'}`) + names;
+}
 export function pushLine(p: Push): string {
   if (!p.ok) return `not sent: ${p.error}`;
   return `${p.dryRun ? 'would send' : 'sent'} ${p.files ?? '?'} file${p.files === 1 ? '' : 's'}${p.bytes !== undefined ? ` (${size(p.bytes)})` : ''} to ${p.local ? p.to : `the hub (${p.to})`}`
     + (p.tier === 'light' ? ', small files and small copies of the screenshots only' : '')
     + (p.newer?.length ? `; ${p.newer.length} file${p.newer.length === 1 ? ' is' : 's are'} newer on the hub and kept as they are there (${p.newer.slice(0, 3).join(', ')}${p.newer.length > 3 ? ', …' : ''})` : '')
+    + pulledPart(p)
     + (p.moved?.length ? `; moved aside on the hub (removed here): ${p.moved.join(', ')}` : '');
 }
 

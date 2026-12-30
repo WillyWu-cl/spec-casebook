@@ -1,0 +1,567 @@
+[
+  {
+    "bug": "DRA262610P0355",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "After a scene update finished, nothing recorded it, so the video card showed no status line.",
+      "Solution": "The video card now shows \"Your video has been updated.\" after a Full Edit scene update, until the video is played or the chat is left.",
+      "Function": "AI Mini Drama chat video card. An edit typed in the chat still adds a new card, as in the PM spec.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4326"
+    },
+    "resolveCount": 1,
+    "comments": [
+      {
+        "by": "MIKA_WANG",
+        "time": "2026-11-26T15:38",
+        "text": "RD checked this on develop: after Regenerate in Full Edit and Back to chat, the existing video card shows \"Updating 1 scene... Your video will refresh when it's done.\" and refreshes in place; no new card is added. This is the designed behavior (PM spec §13.2 ⑤, R-129, R-130), so no code change was made. QA: please re-check on the latest build; if a new card is still appended, or the old card shows no Updating line, reopen with the build number."
+      },
+      {
+        "by": "ECYBERLINK",
+        "time": "2026-12-01T17:38",
+        "text": "Moved from - Generic v16.8"
+      },
+      {
+        "by": "ECYBERLINK",
+        "time": "2026-12-04T18:23",
+        "text": "Moved from - Generic v16.9"
+      }
+    ]
+  },
+  {
+    "bug": "DRA262610P0356",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "16.9.0.2611161",
+      "2612011",
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "The download check saw a video update only about a minute after Generate, so an earlier tap saved the old clips.",
+      "Solution": "Download is now blocked with the still-updating message from the Generate tap until the update ends.",
+      "Function": "AI Mini Drama downloads: chat video card and video room scenes.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4319"
+    },
+    "resolveCount": 3,
+    "comments": [
+      {
+        "by": "ECYBERLINK",
+        "time": "2026-12-01T17:38",
+        "text": "Moved from - Generic v16.8"
+      },
+      {
+        "by": "ECYBERLINK",
+        "time": "2026-12-04T18:30",
+        "text": "Moved from - Generic v16.9"
+      }
+    ]
+  },
+  {
+    "bug": "DRA262611P0117",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "16.9.0.2611271",
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "The preview total on the Setup page was rounded down, while Selected Length was rounded up.",
+      "Solution": "The preview total now rounds up in the same way as Selected Length.",
+      "Function": "AI Video Enhance Setup page: total time of the inline preview. The editor full-screen preview and the Result page are unchanged.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4341"
+    },
+    "resolveCount": 2,
+    "comments": [
+      {
+        "by": "ECYBERLINK",
+        "time": "2026-12-04T18:23",
+        "text": "Moved from - Generic v16.9"
+      }
+    ]
+  },
+  {
+    "bug": "DRA262611P0273",
+    "status": "TRCreated",
+    "creator": "ANGOL_HUANG",
+    "resolvedIn": [
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "On short screens the banner is lower than the two-line 40dp title, so the last line was cut off.",
+      "Solution": "The title now shrinks to fit the banner, up to 40dp, and the gold gradient follows the text.",
+      "Function": "Portrait IAP page: Christmas and New Year banner title. Normal-height screens keep the 40dp title.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4342"
+    },
+    "resolveCount": 1,
+    "comments": [
+      {
+        "by": "ECYBERLINK",
+        "time": "2026-12-04T18:23",
+        "text": "Moved from - Generic v16.9"
+      }
+    ]
+  },
+  {
+    "bug": "DRA262611P0433",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "The no-network message was a system toast, and Android 12 and later cut text toasts to two lines.",
+      "Solution": "The message now uses the page's own toast, which has no line limit. The wording is unchanged.",
+      "Function": "AI Video Enhance Setup page: tapping Enhance while offline. The other messages on the page are unchanged. Tested on Android 10 only, please verify on Android 12 or later.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4356"
+    },
+    "resolveCount": 1,
+    "comments": [
+      {
+        "by": "ECYBERLINK",
+        "time": "2026-12-04T18:30",
+        "text": "Moved from - Generic v16.9"
+      }
+    ]
+  },
+  {
+    "bug": "DRA262612P0007",
+    "status": "TRCreated",
+    "creator": "ALLENCW_CHEN",
+    "resolvedIn": [
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "On large screens the Join an Organization Back button's touch area was only as big as its small icon, and the Next button was shorter than 48dp, because no minimum touch size was set.",
+      "Solution": "The Back button now has a 48x48dp touch area centered on the unchanged icon, and the Next button is 48dp high.",
+      "Function": "Join an Organization flow: the Back button on all its screens and the Next button on the \"Choose a way to log in\" screen.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4476"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262612P0008",
+    "status": "TRCreated",
+    "creator": "ALLENCW_CHEN",
+    "resolvedIn": [
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "The landscape Send Feedback layouts let the text fields fill the whole window width with no maximum, so on wide screens they stretched almost edge to edge.",
+      "Solution": "The text fields in landscape are now limited to 600dp wide and aligned with their labels.",
+      "Function": "Send Feedback screen in landscape, on the General, AI Issues and Order Problems tabs.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4477"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262612P0012",
+    "status": "TRCreated",
+    "creator": "ALLENCW_CHEN",
+    "resolvedIn": [
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "In the portrait edit layout the Home button received the default keyboard focus, so Space or Enter pressed Home before the play/pause hotkey could run.",
+      "Solution": "The default keyboard focus now starts on an invisible, non-clickable view instead of Home, so Space plays and pauses. Enter no longer leaves the editor.",
+      "Function": "Hardware keyboard use in the portrait edit layout of the editor. Reaching Home by keyboard now takes one more key press. Touch use and landscape edit mode are unchanged. Tested on a foldable emulator and a phone with injected keys, please verify on a Galaxy Z Fold with a physical keyboard.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4457"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262612P0015",
+    "status": "TRCreated",
+    "creator": "ALLENCW_CHEN",
+    "resolvedIn": [
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "On the unfolded inner screen the fixed toolbar item width is narrower than the longest word at the normal label font size, so the label broke inside the word.",
+      "Solution": "A toolbar label now uses a smaller font only when one of its words does not fit the item width, so words stay whole.",
+      "Function": "Editor clip toolbar, option toolbars such as Skin Smoother, and the Speed, Fade and Volume style toolbars, on all screen sizes. A shrunk label is slightly smaller than its neighbours, and very long words in some languages can become small in inner landscape. Tested in English on a foldable emulator, please verify on a Galaxy Z Fold and in other languages.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4459"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262612P0019",
+    "status": "TRCreated",
+    "creator": "ALLENCW_CHEN",
+    "resolvedIn": [
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "The editor did not check the fold posture, so the centred preview and play button stayed on the hinge when the device was half-folded.",
+      "Solution": "While the device is half-folded, the editor moves the preview and play button to one side of the hinge. Opening the device flat restores the normal layout.",
+      "Function": "Main editor on foldables in book and tabletop posture, in both edit layouts. This is not a full two-pane layout: the timeline, toolbar and top bar can still cross the hinge, and full screen preview and the other editors are unchanged. Tested on a foldable emulator, please verify on a Galaxy Z Fold.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4463"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262612P0028",
+    "status": "TRCreated",
+    "creator": "ALLENCW_CHEN",
+    "resolvedIn": [
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "The Edit Text panel always spans the full window width above the keyboard. In a wide landscape window little height is left, so the panel covers most of the preview.",
+      "Solution": "In landscape windows at least 680dp wide, the text input now takes the right half and the preview moves to the left half above the keyboard. The preview returns to its place when the input closes.",
+      "Function": "Edit Text in the editor on unfolded foldables and other wide landscape windows. Motion graphics titles, TTS text, auto captions, Auto Edit and the intro editor share this panel and were not tested in this layout. Landscape edit mode and Storyteller text edit are unchanged. Tested on a foldable emulator, please verify on a Galaxy Z Fold.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4466"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262612P0031",
+    "status": "TRCreated",
+    "creator": "ALLENCW_CHEN",
+    "resolvedIn": [
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "The controls on these AI pages were laid out to the window edges with no maximum width, so they stretched across large screens.",
+      "Solution": "The page content and the bottom controls are now kept in a centred column with a maximum width of 640dp. Windows of 640dp or less are unchanged.",
+      "Function": "Text to Image, Edit by Chat and Motion Swap on unfolded foldables, tablets and other wide windows. Text to Video, Image to Video, Image to Image, AI Talking Avatar and AI Music Generator are not changed and may still stretch. Tested on a foldable emulator, please verify on a Galaxy Z Fold.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4467"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262612P0033",
+    "status": "TRCreated",
+    "creator": "ALLENCW_CHEN",
+    "resolvedIn": [
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "On large screens the resolution options and the file name field were only as high as their text.",
+      "Solution": "Both are now at least 48dp high on foldable inner screens and tablets (sw540dp and up).",
+      "Function": "Produce page in landscape on large screens: Produce and Share card, and the YouTube, Facebook, Instagram and TikTok cards. Phones are unchanged. Tested on a Pixel Fold virtual device, please verify on a Galaxy Z Fold.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4454"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262612P0035",
+    "status": "TRCreated",
+    "creator": "ALLENCW_CHEN",
+    "resolvedIn": [
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "The template preview was sized from the full window width with no height limit. On a wide window it became taller than the screen and pushed the start button off screen.",
+      "Solution": "The preview is now the largest 9:16 area that fits above the timeline, so the \"Use\" button and the timeline stay on screen. The fix is on the Template Preview page that replaced the 16.9.0 carousel page (\"Import a Photo\"). The 16.9.0 release branch still has the old page and is not changed.",
+      "Function": "Cinematic Reel Creator template preview on unfolded foldables (landscape and portrait), short cover screens and tablets. Normal phone screens are unchanged. Tested on a foldable emulator, please verify on a Galaxy Z Fold.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4468"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262612P0036",
+    "status": "TRCreated",
+    "creator": "ALLENCW_CHEN",
+    "resolvedIn": [
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "Same cause as DRA262612P0035. The template preview was sized from the full window width with no height limit, so in unfolded portrait it ran past the bottom of the screen together with the start button.",
+      "Solution": "Same change as DRA262612P0035 (PR #4468). The preview is now the largest 9:16 area that fits above the timeline, so the \"Use\" button stays on screen. The fix is on the Template Preview page that replaced the 16.9.0 carousel page (\"Import a Photo\"). The 16.9.0 release branch is not changed.",
+      "Function": "Cinematic Reel Creator template preview on unfolded foldables (portrait and landscape), short cover screens and tablets. Normal phone screens are unchanged. Tested on a foldable emulator, please verify on a Galaxy Z Fold.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4469"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262612P0038",
+    "status": "TRCreated",
+    "creator": "ALLENCW_CHEN",
+    "resolvedIn": [
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "Tapping \"Not now\" only closed the sign-in dialog and was not remembered, so every AI feature checked the account again and showed the dialog again.",
+      "Solution": "\"Not now\" is now remembered until the app restarts, the user signs out or a sign in fails. AI features no longer show the dialog on entry during that time. Generate and buying credits still ask for sign in.",
+      "Function": "The sign-in prompt on entering Text to Image, Image to Video, Motion Swap, Talking Avatar, AI Anime Video, Super Slow Motion, Video Enhancer and Trim Video Enhance. The last three were not run on a device, please verify them. The My Credits page is unchanged and still asks.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4470"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262612P0059",
+    "status": "TRCreated",
+    "creator": "ALLENCW_CHEN",
+    "resolvedIn": [
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "The portrait Audio Ducking panel had a fixed height, so on a short window such as the foldable cover screen the panel and timeline left the preview only about 120dp high.",
+      "Solution": "While the portrait Audio Ducking panel is open, it now shrinks by the height the preview lacks so the preview keeps at least a quarter of the window, and its default height is restored on close.",
+      "Function": "Portrait Audio Ducking panel and preview on phones and foldable cover and inner screens; landscape and other panels are unchanged.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4528"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262612P0063",
+    "status": "TRCreated",
+    "creator": "ALLENCW_CHEN",
+    "resolvedIn": [
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "The Voice Changer and Color Enhancer shortcut titles contain a line break for the two-line Home tiles, and that line break was copied into the default project name, so those names wrapped on the Project page.",
+      "Solution": "Line breaks in the name prefix are now replaced with a single space when the default project name is created, so new projects show on one line.",
+      "Function": "Default project names for projects created from shortcuts, demo and sample projects, and their display on the Project page.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4530"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262612P0081",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [],
+    "resolve": null,
+    "resolveCount": 0,
+    "comments": [
+      {
+        "by": "SAM_CHANG",
+        "time": "2026-12-07T10:37",
+        "text": "Update:\nCMS issue"
+      },
+      {
+        "by": "JASMINE_HUANG",
+        "time": "2026-12-15T16:15",
+        "text": "update cms data"
+      },
+      {
+        "by": "ANGOL_HUANG",
+        "time": "2026-12-16T16:41",
+        "text": "Verify Fail with build (v17.0.0.2612151) on Samsung Galaxy A51 (SM-A516B) / Android 13\n\nResult:\nThe AI Magic > AI Creation card still reads 「Cinematic Reel Creator」 (5/5); its name in the Launcher sheet (tab AI Creation, D6) is also unchanged.\nThe Launcher shortcut is fixed: 「Reel Creator」 with a NEW badge.\n\nExpected Result:\nThe AI Magic card also reads 「Reel Creator」, the same as the Launcher shortcut.\n\nEvidence: {17.0.0.2612151_DRA262612P0081_ai_magic_still_cinematic.jpg} {17.0.0.2612151_DRA262612P0081_launcher_reel_creator_fixed.jpg}"
+      },
+      {
+        "by": "SAM_CHANG",
+        "time": "2026-12-16T19:28",
+        "text": "Update:\n2026/12/16 19:28 Verified OK"
+      },
+      {
+        "by": "CLAIRE_LIU",
+        "time": "2026-12-18T11:22",
+        "text": "bug fixed"
+      }
+    ]
+  },
+  {
+    "bug": "DRA262612P0118",
+    "status": "TRCreated",
+    "creator": "ALLENCW_CHEN",
+    "resolvedIn": [],
+    "resolve": null,
+    "resolveCount": 0,
+    "comments": [
+      {
+        "by": "CLAIRE_LIU",
+        "time": "2026-12-23T11:20",
+        "text": "Bug Resolved"
+      }
+    ]
+  },
+  {
+    "bug": "DRA262612P0144",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "The template name was limited to one line with an ellipsis, so long translated names were cut.",
+      "Solution": "The name now wraps to two lines before an ellipsis, without moving the buttons below it.",
+      "Function": "Reel Creator template preview, template name.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4386"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262612P0173",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "17.0.0.2612151",
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "[Why ]String updates and translation maintenance.",
+      "Solution": "[How ]Updated as below\n\n    <string name=\"premiumIAPDlg_price_difference\">خصم\\n%s</string>\n    <string name=\"premiumIAPDlg_price_promotion_html\"><![CDATA[خصم <big>%s</big>]]></string>\n    <string name=\"open_intro_newbie_plan\">خصم %s%%، ثم %s/سنة</string>",
+      "Function": "Please help check if the fixing matches the expectation. Thanks a lot!\nAffected language(s): ara",
+      "Changeset": ""
+    },
+    "resolveCount": 2,
+    "comments": []
+  },
+  {
+    "bug": "DRA262612P0176",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "17.0.0.2612151",
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "[What]DRA262612P0176\n[Why ]String updates and translation maintenance.",
+      "Solution": "[How ]Updated TRK:\n\n    <string name=\"summer_discount\">%%%d</string>",
+      "Function": "Please help check if the fixing matches the expectation. Thanks a lot!\nAffected language(s): trk",
+      "Changeset": ""
+    },
+    "resolveCount": 2,
+    "comments": []
+  },
+  {
+    "bug": "DRA262612P0179",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "17.0.0.2612151",
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "[What]DRA262612P0179\n[Why ]String updates and translation maintenance.",
+      "Solution": "[How ]Fixed NOR\n\n    <string name=\"summer_discount\">%d %%</string>",
+      "Function": "Please help check if the fixing matches the expectation. Thanks a lot!\nAffected language(s): nor",
+      "Changeset": ""
+    },
+    "resolveCount": 2,
+    "comments": []
+  },
+  {
+    "bug": "DRA262612P0184",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "On the PowerDirector Pro page (portrait), the footer links Terms of Service, Privacy Policy and Restore Purchase get their column widths from the footer fitting added for DRA262612P0181/P0182/P0183/P0185. For text without spaces, that fitting allowed a line break at every break point of Android's line breaker. Android's Thai line breaker splits words that readers see as one word (ใช้งาน into ใช้ / งาน, ส่วนตัว into ส่วน / ตัว), so the Thai Terms of Service and Privacy Policy links wrapped in the middle of these words.",
+      "Solution": "Footer links in Thai (and Lao, Khmer and Myanmar) text without spaces are no longer allowed to wrap. The footer gives each of them the width it needs to show on one line, and the other links share the remaining width. If the three links cannot all fit on one line, for example with a very large system font size, the footer keeps the equal split as before. Added a Thai unit test and a Thai UI test.",
+      "Function": "PowerDirector Pro page (portrait), footer links in Thai. Other languages are unchanged: the Japanese, German, Norwegian and all-languages footer tests pass on a Pixel 9a. The Russian footer test fails the same way on develop (the labels stay in the device language), unrelated to this change.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4390"
+    },
+    "resolveCount": 2,
+    "comments": []
+  },
+  {
+    "bug": "DRA262612P0188",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "Template pages kept in the swipe cache came back on screen without being refreshed, and a mute change only updated the pages on screen at that moment, so a page could show the muted icon while sound was playing.",
+      "Solution": "Each template page now sets its volume icon from the shared mute state every time it comes back on screen; the sound logic is unchanged.",
+      "Function": "Reel Creator template preview: volume icon when swiping between templates and tapping mute or unmute.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4497"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262612P0221",
+    "status": "TRCreated",
+    "creator": "ANGOL_HUANG",
+    "resolvedIn": [
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "Kling 4.0／Seedance 2.5 新增 Flash 品質，CMS mode_UI_guid 為 I2V_3rd_party_flash；按鈕文字依 CMS 設計應到 AppCMS「I2V_UI_Translation」依 guid 取 name（iOS 已這樣做），但 Android 從未接這個 type，只用內建對照表（Standard／Pro）。\nI2V 內建表不認得 flash，直接顯示原始 guid「I2V_3rd_party_flash」；TTV（Seedance 2.5 也有 flash）不認得的 guid 一律退回「Standard」，畫面顯示錯字但不易察覺。\nQuality／Mode 旁 ⓘ 的說明同樣應依 modeInfo 的 tooltip_guid 到 I2V_UI_Translation 取字，Android 也未接，只用 quality_tooltip；TTV 部分 model（如 Seedance 2.5）quality_tooltip 為空，ⓘ 不顯示。\nTTI 沒有 mode／mode_UI_guid，不受影響。",
+      "Solution": "CMS 抓取，照 Launcher template user（UGC_User）的結構新增：\n> VideoModeUiTranslationMetadata／VideoModeUiTranslationListMetadata：只取 guid、name（name 為 server 依 lang 回傳的翻譯字）。\n> GetVideoModeUiTranslationResponse／GetVideoModeUiTranslationTask：type I2V_UI_Translation，單頁；ETag 存 PreferenceHelper（新增 VideoModeUiTranslationETag、VideoModeUiTranslationQueriedLanguage）。\n> core/aigc/data/remote/VideoModeUiTranslationRemoteSource、core/aigc/data/local/VideoModeUiTranslationLocalSource（cache 記錄查詢語言，語言不同即刪除）、core/aigc/VideoModeUiTranslationRepository（StateFlow，首次存取時載入；連線時抓取，內容非空才寫 cache 避免空回應蓋掉既有 cache；失敗／304／空內容或離線讀 cache）。\n> 因 I2V 與 TTV 共用，放在 core/aigc；core 不能依賴 feature 的 AIResult，故 StateFlow 直接提供 guid → name 的 map，失敗即為空 map。\n> 對照原則：guid 在 I2V_UI_Translation 查得到就顯示其 name（即使 CMS 上為空字串也照顯示，讓 CMS 發現並修正）；查不到才用內建。\n\nI2V：\n> ImageToVideoModelViewModel 新增 modeUiTranslationLiveData（Factory 傳入 Repository，onCleared release）。\n> ImageToVideoCustomTabFragment 觀察後原地更新 Video Quality 按鈕文字（不重建按鈕，保留使用者的品質選擇）；qualityLabel() 先用 CMS 字，查不到用內建 Standard／Pro，最後顯示 guid。\n> Quality ⓘ：qualityTooltipLines() 對每個 mode 的 tooltip_guid 查得到就列一行「按鈕文字: tooltip」，查不到的 mode 不列；全部查不到才沿用 quality_tooltip，再沒有用內建說明。\n\nTTV：\n> TextToVideoViewModel 在第一次 onModelSelected 時才開始收集 map（多個畫面建立此 ViewModel 但不顯示 Mode 按鈕，避免多餘請求），Factory 傳入 Repository，onCleared release。\n> rebuildSettings 依 modeInfo 把 CMS 字填入 Mode 選項的 label、tooltip_guid 的字填入 tooltip（TextToVideoSettingOption 新增 label、tooltip）。\n> textToVideoSettingOptionTitle() 先用 label，沒有才用 ttvModeLabel()；ttvModeLabel() 不認得的 guid 改為顯示 guid 本身（同 I2V，原本一律顯示 Standard 會掩蓋 CMS 缺資料）。\n> Mode ⓘ：新增 textToVideoSettingInfoMessage()，規則同 I2V（查得到的 mode 列「按鈕文字: tooltip」，全部查不到才用 quality_tooltip）；TextToVideoSettingsGroupViewHolder 的 ⓘ 顯示與 TextToVideoSettingsSheetFragment 的說明泡泡都改用它。\n> TextToVideoModelMetadata.modeInfoMessage()、TextToVideoModeLabel 更新註解。\n\n只影響顯示文字；送 server 的參數、扣點 action id、Mixpanel 皆依選取的 modeInfo／id，不讀按鈕文字。",
+      "Function": "- Prod 的 CMS I2V_UI_Translation 目前 0 筆：CMS 在 Prod 的 I2V_3rd_Party_AI_Model／TTV_3rd_Party_AI_Model 加 flash mode 時，要同時上架 I2V_UI_Translation，否則按鈕顯示 guid。 \n- Prod 的 I2V_UI_Translation 上架後，TTV 用 I2V_3rd_party_pro 的 model（如 Kling O3、Seedance  2.5）按鈕由「Pro」變「Professional」。     \n- ⓘ 說明改以 tooltip_guid 為主，部分 model 內容會變；Stage I2V Kling 4.0／Seedance 2.5 按鈕是 Standard 但 quality_tooltip 寫 Flash，需 CMS 確認。",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4458"
+    },
+    "resolveCount": 1,
+    "comments": [
+      {
+        "by": "JANEWC_LEE",
+        "time": "2026-12-16T11:19",
+        "text": "kling-4.0 的mode 沒有flash (截圖 2026-12-16 上午11.12.17.png http://35.78.20.103/docs/redocly/external/et-video-generation.html#parameter-table-mode), 應該跟其他model一樣cms \"mode_UI_guid\"用 \"I2V_3rd_party_std\" or \"I2V_3rd_party_pro_VAI\" (請依照該model對應的mode填寫）\n同理seedance也是，請修正cms \"mode_UI_guid\"，謝謝"
+      },
+      {
+        "by": "JASMINE_HUANG",
+        "time": "2026-12-16T18:37",
+        "text": "DRA262612P0221：Kling 4.0／Seedance 2.5 的 Flash 按鈕顯示成代號「I2V_3rd_party_flash」。\n\n原因：Flash 的按鈕字串在 AppCMS 的 I2V_UI_Translation type，但 PDRA 的 App 看起來沒有讀這個 type（Standard、Pro 等舊的按鈕是內建的字，Flash 是 11/18 才新增的 key，內建沒有，所以顯示代號）。這個 type 在 PDRA 的 Prod 是 0 筆，從來沒上過線。\n\nCMS 已處理：12/16 18:30 重送 Stage，I2V_3rd_party_flash、I2V_3rd_party_tooltip_Flash 已在 Stage 上（共 20 筆）。\n\n請 RD 確認：App 是否有接 I2V_UI_Translation？沒接的話，請改成依 mode_UI_guid、tooltip_guid 到這個 type 找字，找不到再用內建。\n\nStage 連結（不用帳密，瀏覽器直接開）：\n\nUI 字串（20 筆）：https://genesis-test.cyberlink.com/service/PowerDirector%20Mobile%20for%20Android/1.0/DE/Android/I2V_UI_Translation/contents?sindex=1&eindex=20&lang=en_US&contentVer=50.0"
+      },
+      {
+        "by": "REMUS_CHIANG",
+        "time": "2026-12-17T10:21",
+        "text": "我們未來Image to video的inspiration (template) 的機制會有一個變動，到那時候再一起改。"
+      },
+      {
+        "by": "JANEWC_LEE",
+        "time": "2026-12-17T14:50",
+        "text": "App 此次有修正為使用 I2V_UI_Translation，以下有幾點需注意：\n- 影響範圍除了i2v, TTV也有影響\n- Prod 的 CMS I2V_UI_Translation 目前 0 筆：CMS 在 Prod 的 I2V_3rd_Party_AI_Model／TTV_3rd_Party_AI_Model 加 flash mode 時，要同時上架 I2V_UI_Translation，否則按鈕顯示 guid。\n- Prod 的 I2V_UI_Translation 上架後，TTV 用 I2V_3rd_party_pro 的 model（如 Kling O3、Seedance 2.5）按鈕由「Pro」變「Professional」。\n- ⓘ 說明改以 tooltip_guid 為主，部分 model 內容會變；Stage I2V Kling 4.0／Seedance 2.5 按鈕是 Standard 但 quality_tooltip 寫 Flash，需 CMS 確認。"
+      }
+    ]
+  },
+  {
+    "bug": "DRA262612P0222",
+    "status": "TRCreated",
+    "creator": "ANGOL_HUANG",
+    "resolvedIn": [
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "I2V 模型 New 標籤讀 CMS 的 isNew 欄位，但 STAGE 的 I2V_3rd_Party_AI_Model 沒有 isNew，只在 tags 標 PDRM_new_tag，所以全部模型都不顯示 New；PM（Remus）確認改用 PDRM_new_tag",
+      "Solution": "ImageToVideoModelMetadata 移除 isNew、改 map tags（新增 ImageToVideoModelTag DTO），isNewModel() 改判斷 tags 是否含 PDRM_new_tag（與 TTV/TTI 一致）；更新 unit tests",
+      "Function": "驗證提醒：(1) Pro 優先於 New，未訂閱時 Seedance 2.5 仍只顯示 Pro，訂閱者才看到 New；(2) 模型清單有 ETag 快取，舊版寫的快取沒有 tags，若 CMS 回 304 會讀舊快取而不顯示 New，驗證前請重裝新 APK 或清除 app 資料（升級使用者要等 CMS 清單有更新後才會出現 New）",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4441"
+    },
+    "resolveCount": 1,
+    "comments": [
+      {
+        "by": "JANEWC_LEE",
+        "time": "2026-12-16T11:58",
+        "text": "App 判斷 I2V 模型是否顯示 New 標籤，是讀 CMS（I2V_3rd_Party_AI_Model）每個模型的 isNew 欄位（值為 \"true\"  就顯示）。這跟正式版 CMS 和 I2V 規格寫的一致。\n目前 STAGE 的 I2V 模型資料完全沒有 isNew 這個欄位，New 只標在 tags 裡（guid PDRM_new_tag）。App 讀不到 isNew，所以 STAGE 上所有模型都不顯示 New。\n請確認 I2V 的 New tag以後要以哪個欄位為準？"
+      },
+      {
+        "by": "REMUS_CHIANG",
+        "time": "2026-12-16T17:38",
+        "text": "請改用PDRM_new_tag這個欄位"
+      }
+    ]
+  },
+  {
+    "bug": "DRA262612P0233",
+    "status": "TRCreated",
+    "creator": "SAM_CHANG",
+    "resolvedIn": [
+      "17.1.0.2612211"
+    ],
+    "resolve": {
+      "RootCause": "The welcome video is 1080x1560 but the view still used the old 1080:1670 ratio, so the video was stretched. The bottom panel's top followed its content, so the large title pushed the panel up over the video.",
+      "Solution": "Show the video at full width with its real ratio, aligned to the top, and draw it into the camera-cutout area. Start the panel at the video's bottom edge (20dp overlap for the rounded corners), auto-size the title to fit the panel, and keep the \"Get Started\" button size.",
+      "Function": "First-launch welcome (GDPR) screen only, portrait layout. On very short screens the panel overlaps the video so the button stays visible.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4453"
+    },
+    "resolveCount": 1,
+    "comments": []
+  }
+]

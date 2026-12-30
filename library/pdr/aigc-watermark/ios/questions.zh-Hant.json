@@ -1,5 +1,5 @@
 {
-  "Q-1": "全新安裝後「Remove AIGC Watermark」預設是開還是關？重開 App 後會保留嗎？兩份 mockup 都畫成 On，但兩個對話框都寫結果「will include an AIGC watermark」。假設：全新安裝預設 Off（結果會帶浮水印），重開 App 後維持原值。觀察的案例：TC-008（全新安裝：QA iPhone 不能重裝，記為 Blocked）、TC-007（重開 App）。",
+  "Q-1": "全新安裝後「Remove AIGC Watermark」預設是開還是關？重開 App 後會保留嗎？兩份 mockup 都畫成 On，但兩個對話框都寫結果「will include an AIGC watermark」。假設：全新安裝預設 Off（結果會帶浮水印），重開 App 後維持原值。觀察的案例：TC-008（全新安裝）、TC-007（重開 App）。",
   "Q-2": "這個開關是否所有方案都能用？免費（Essential）使用者的 mockup 把它畫成 On，旁邊是付費的「Remove Watermark」。假設：所有方案都可免費開關，不會跳付費牆。觀察的案例：TC-006。",
   "Q-3": "12% 規則寫的是圖片（「img 短邊」）。假設：影片的 AI 標記同樣是畫面短邊的 12%，位置在左上角，除了素材本身的 padding 外沒有額外邊距。觀察的案例：TC-012, TC-013。",
   "Q-4": "PM 只在影片類列出 Save / Share；圖片類只列縮圖、View、Full Editor。假設：圖片的儲存與分享同樣依開關決定（Global Rule 與 Jira 的「consistently across export/share/save」）。觀察的案例：TC-047, TC-048, TC-050 – TC-053。",

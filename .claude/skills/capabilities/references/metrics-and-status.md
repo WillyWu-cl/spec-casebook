@@ -32,6 +32,10 @@ different causes. Check the [coverage rules](../../../../scripts/coverage-page.t
   `release.json` against the product's `releases.json` and `skipped.json`. Past GMs and skipped items
   leave the work list. See [roadmap links](../../../../scripts/lib/roadmap-links.ts).
 - `node scripts/summary.ts <product> <platform> owner <feature>` shows where the owner came from.
+- One person listed under two names on To do: add the other spelling to `library/people.json` › `aliases`. The
+  page and the next saved summary then use the team's name.
+- `node scripts/summary.ts all show` gives the overview across products. It is out of date once a summary it was
+  written from has been saved again, not when figures move.
   A manual assignment wins over eBug filers. Unassigned QA work and AT build results can have separate
   [platform owners](../../../../scripts/lib/summary.ts). Passing names changes the assignment.
 

@@ -1,9 +1,9 @@
 {
   "Q-1": {
     "state": "determined",
-    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53)",
-    "at": "2026-12-24",
-    "note": "TC-041 showed 19 languages, including Traditional Chinese. Arabic and Russian were absent."
+    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53); MUI (2026-12-29-mui, 17.1.0.2612281, A53)",
+    "at": "2026-12-29",
+    "note": "TC-041 showed 19 languages, including Traditional Chinese. Arabic and Russian were absent. The MUI walk (TC-219, TC-234, TC-226) shows the same 19 on 2612281: English, Japanese, Traditional Chinese, German, Spanish, Persian, French, Hebrew, Hindi, Indonesian, Italian, Korean, Malay, Dutch, Polish, Thai, Ukrainian, Vietnamese, Portuguese. There is no Simplified Chinese. With the app in Simplified Chinese the default is 「繁体中文」 (Traditional Chinese), not English; which default is meant is Q-27 for PM. Russian, Arabic, Turkish, Swedish, Danish and Norwegian fall back to English."
   },
   "Q-2": {
     "state": "determined",
@@ -87,7 +87,7 @@
     "state": "not-reached",
     "by": "R1 (2026-12-22-r1-full, 17.1.0)",
     "at": "2026-12-22",
-    "note": "「Report」 is missing from the menu (ISS-AMG-13), so what it opens was not seen (TC-134 Blocked)."
+    "note": "「Report」 is missing from the menu (ISS-AMG-13), so what it opens was not seen (TC-134 Blocked). MUI run 2026-12-29 (2612281): 「Report」 is back in the menu. It was not pressed, so what it opens is still not seen."
   },
   "Q-16": {
     "state": "determined",

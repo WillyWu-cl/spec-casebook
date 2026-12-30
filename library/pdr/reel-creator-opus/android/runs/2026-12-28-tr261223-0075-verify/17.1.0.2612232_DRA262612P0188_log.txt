@@ -1,0 +1,26 @@
+P0188: state after each step (tp = tap volume icon, up / dn = swipe). gain = the app's AudioTrack in dumpsys media.audio_flinger: 0 dB = sound, -inf = muted. Media volume 1.
+15:42:25 | 01_enter | Walking Shift /| track 1253 gain 0 dB, L vol 1.000000;
+15:42:29 | 02_tp | Walking Shift /| track 1253 gain -inf dB, L vol 0.000000;
+15:42:35 | 03_up | Snap & Sway /| track 1254 gain -inf dB, L vol 0.000000;
+15:42:38 | 04_tp | Snap & Sway /| track 1254 gain 0 dB, L vol 1.000000;
+15:42:45 | 05_dn | Walking Shift /| track 1255 gain 0 dB, L vol 1.000000;
+15:42:49 | 06_tp | Walking Shift /| track 1255 gain -inf dB, L vol 0.000000;
+15:42:55 | 07_dn | One Shot Flow /| track 1256 gain -inf dB, L vol 0.000000;
+15:42:59 | 08_tp | One Shot Flow /| track 1256 gain 0 dB, L vol 1.000000;
+15:43:03 | 09_tp | One Shot Flow /| track 1256 gain -inf dB, L vol 0.000000;
+15:43:09 | 10_up | Walking Shift /| track 1257 gain -inf dB, L vol 0.000000;
+15:43:16 | 11_up | Snap & Sway /| track 1258 gain -inf dB, L vol 0.000000;
+15:43:22 | 12_dn | Walking Shift /| track 1259 gain -inf dB, L vol 0.000000;
+15:43:26 | 13_tp | Walking Shift /| track 1259 gain 0 dB, L vol 1.000000;
+15:43:33 | 14_up | Snap & Sway /| track 1260 gain 0 dB, L vol 1.000000;
+15:43:39 | 15_dn | Walking Shift /| track 1261 gain 0 dB, L vol 1.000000;
+15:43:46 | 16_dn | One Shot Flow /| track 1262 gain 0 dB, L vol 1.000000;
+15:43:49 | 17_tp | One Shot Flow /| track 1262 gain -inf dB, L vol 0.000000;
+15:44:04 | 18_tap | One Shot Flow /| track 1262 gain 0 dB, L vol 1.000000;
+15:44:11 | 19_up | Walking Shift /| track 1263 gain 0 dB, L vol 1.000000;
+15:44:15 | 20_tap | Walking Shift /| track 1263 gain -inf dB, L vol 0.000000;
+Add Media/Photo/All/Select 6 photos (0/6)/15:44:24 | 21_use_page |/| 
+15:44:31 | 22_back_from_use | Walking Shift /| track 1263 gain -inf dB, L vol 0.000000;
+15:44:42 | 23_home_and_return | Walking Shift /| track 1263 gain -inf dB, L vol 0.000000;
+15:44:45 | 24_tap | Walking Shift /| track 1263 gain 0 dB, L vol 1.000000;
+15:44:56 | 25_reenter | Walking Shift /| track 1264 gain 0 dB, L vol 1.000000;

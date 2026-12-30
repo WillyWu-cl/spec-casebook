@@ -1,0 +1,298 @@
+
+16 of 37 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+6 candidate(s) were declined (NAB / Won't Fix / Not Reproducible). Resolve each before filing.
+
+[AI-Music-Generator-MUI-01] PDR-A 17.1.0 - [AIAgent][MUI] AI Music Generator: 「Generate Song」, 「Vocal」, 「Sort By」, hints and dialogs are not translated
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+    ! 29%  OPEN      DRA262612P0262  PDR-A 17.1.0 - [AIAgent] AI Music Generator: 「Generate Song」 does nothing and shows no m
+              shares phrase "generate song"
+
+[AI-Music-Generator-MUI-02] PDR-A 17.1.0 - [AIAgent][MUI] AI Music Generator: My AI Music dates keep the English order (「12月 29」, 「Dez. 29」)
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+    ! 17%  closed    DRA252505-0042  PDR-A 15.3.0 - Auto Edit (Music): Tapping "AI Music Generator" enters "My AI Music" page
+              shares label "my ai music"
+              why Close: old ASP ticket, no comment API — `bug DRA252505-0042 --log`
+    ! 17%  REJECTED  DRA252503-0292  PDR-A 15.1.0 - AI Creation (AI Music Generator): Show "My AI Music" page directly
+              shares label "my ai music"
+              ⚠ NotReproducible — RD/PM already declined this. Filing again re-raises that decision: read its status log, and only refile with new grounds (e.g. a newer spec) cited against DRA252503-0292.
+              why NotReproducible: old ASP ticket, no comment API — `bug DRA252503-0292 --log`
+
+[AI-Music-Generator-MUI-03] PDR-A 17.1.0 - [AIAgent][RUS] AI Music Generator: 「Китайский (традиц…」 is cut, and 「Далее」 covers the photo count
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-MUI-04] PDR-A 17.1.0 - [AIAgent][NLD] AI Music Generator: landscape page title shows only 「AI-muziek」, 「generator」 is missing
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+    ! 25%  OPEN      DRA262612P0273  PDR-A 17.1.0 - [AIAgent] AI Music Generator: [Landscape] each tag box shows only its fir
+              shares phrase "shows only"
+      38%  REJECTED  DRA252512-0231  PDR-A 16.0.0 - [Google everywhere] [Landscape] Timeline: Landscape mode shows "AI Music 
+              ⚠ NAB — RD/PM already declined this. Filing again re-raises that decision: read its status log, and only refile with new grounds (e.g. a newer spec) cited against DRA252512-0231.
+              why NAB: old ASP ticket, no comment API — `bug DRA252512-0231 --log`
+      38%  closed    DRA252508-0041  PDR-A 15.6.0 - [Landscape] Edit room (AI Music Generator): Unable to scroll page after s
+              why Close: old ASP ticket, no comment API — `bug DRA252508-0041 --log`
+      38%  closed    DRA252502-0126  PDR-A 14.9.0 - [UX] [SPEC] [Landscape] Shortcut (AI Music Generator): Show "Portrait mod
+              why Close: old ASP ticket, no comment API — `bug DRA252502-0126 --log`
+
+[AI-Music-Generator-MUI-05] PDR-A 17.1.0 - [AIAgent][IND] AI Music Generator: 「Bahasa Tionghoa Tr…」 is truncated in the Language menu
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-MUI-06] PDR-A 17.1.0 - [AIAgent][THA] AI Music Generator: Music page heading 「ไลบรารี่ส่วนตัว」 is cut off at the top
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+    ! 33%  closed    DRA252505-0042  PDR-A 15.3.0 - Auto Edit (Music): Tapping "AI Music Generator" enters "My AI Music" page
+              shares phrase "music page"
+              why Close: old ASP ticket, no comment API — `bug DRA252505-0042 --log`
+    ! 33%  REJECTED  DRA252503-0292  PDR-A 15.1.0 - AI Creation (AI Music Generator): Show "My AI Music" page directly
+              shares phrase "music page"
+              ⚠ NotReproducible — RD/PM already declined this. Filing again re-raises that decision: read its status log, and only refile with new grounds (e.g. a newer spec) cited against DRA252503-0292.
+              why NotReproducible: old ASP ticket, no comment API — `bug DRA252503-0292 --log`
+
+[AI-Music-Generator-MUI-07] PDR-A 17.1.0 - [AIAgent][MAY] AI Music Generator: 「Bahasa Cina Tradisi…」 is truncated in the Language menu
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-MUI-08] PDR-A 17.1.0 - [AIAgent][HIN] AI Music Generator: Music page heading 「निजी लाइब्रेरी」 is cut off at the top
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+    ! 33%  closed    DRA252505-0042  PDR-A 15.3.0 - Auto Edit (Music): Tapping "AI Music Generator" enters "My AI Music" page
+              shares phrase "music page"
+              why Close: old ASP ticket, no comment API — `bug DRA252505-0042 --log`
+    ! 33%  REJECTED  DRA252503-0292  PDR-A 15.1.0 - AI Creation (AI Music Generator): Show "My AI Music" page directly
+              shares phrase "music page"
+              ⚠ NotReproducible — RD/PM already declined this. Filing again re-raises that decision: read its status log, and only refile with new grounds (e.g. a newer spec) cited against DRA252503-0292.
+              why NotReproducible: old ASP ticket, no comment API — `bug DRA252503-0292 --log`
+
+[AI-Music-Generator-MUI-09] PDR-A 17.1.0 - [AIAgent][ARA] AI Music Generator: Music page titles By Theme and By Mood are cut off at the bottom
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+    ! 25%  closed    DRA252505-0042  PDR-A 15.3.0 - Auto Edit (Music): Tapping "AI Music Generator" enters "My AI Music" page
+              shares phrase "music page"
+              why Close: old ASP ticket, no comment API — `bug DRA252505-0042 --log`
+    ! 25%  REJECTED  DRA252503-0292  PDR-A 15.1.0 - AI Creation (AI Music Generator): Show "My AI Music" page directly
+              shares phrase "music page"
+              ⚠ NotReproducible — RD/PM already declined this. Filing again re-raises that decision: read its status log, and only refile with new grounds (e.g. a newer spec) cited against DRA252503-0292.
+              why NotReproducible: old ASP ticket, no comment API — `bug DRA252503-0292 --log`
+    ! 25%  closed    DRA252503-0239  PDR-A 15.0.0 - [UI][Landscape] AI Music Generator(Generated) :  After selecting multiple
+              shares label "mood", label "theme"
+              why Close: old ASP ticket, no comment API — `bug DRA252503-0239 --log`
+    ! 25%  closed    DRA242412-0080  PDR-A 14.7.0 - [UX]AI Music Generator : When entering, "Genre," "Mood," and "Theme" do n
+              shares label "mood", label "theme"
+              why Close: old ASP ticket, no comment API — `bug DRA242412-0080 --log`
+
+[AI-Music-Generator-MUI-10] PDR-A 17.1.0 - [AIAgent][VIT] AI Music Generator: 「Tiếng Trung Phồn T…」 is truncated in the Language menu
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-MUI-11] PDR-A 17.1.0 - [AIAgent][FAR] AI Music Generator: Music page titles By Theme and By Mood are cut off at the bottom
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+    ! 25%  closed    DRA252505-0042  PDR-A 15.3.0 - Auto Edit (Music): Tapping "AI Music Generator" enters "My AI Music" page
+              shares phrase "music page"
+              why Close: old ASP ticket, no comment API — `bug DRA252505-0042 --log`
+    ! 25%  REJECTED  DRA252503-0292  PDR-A 15.1.0 - AI Creation (AI Music Generator): Show "My AI Music" page directly
+              shares phrase "music page"
+              ⚠ NotReproducible — RD/PM already declined this. Filing again re-raises that decision: read its status log, and only refile with new grounds (e.g. a newer spec) cited against DRA252503-0292.
+              why NotReproducible: old ASP ticket, no comment API — `bug DRA252503-0292 --log`
+    ! 25%  closed    DRA252503-0239  PDR-A 15.0.0 - [UI][Landscape] AI Music Generator(Generated) :  After selecting multiple
+              shares label "mood", label "theme"
+              why Close: old ASP ticket, no comment API — `bug DRA252503-0239 --log`
+    ! 25%  closed    DRA242412-0080  PDR-A 14.7.0 - [UX]AI Music Generator : When entering, "Genre," "Mood," and "Theme" do n
+              shares label "mood", label "theme"
+              why Close: old ASP ticket, no comment API — `bug DRA242412-0080 --log`
+
+[AI-Music-Generator-MUI-12] PDR-A 17.1.0 - [AIAgent][UKR] AI Music Generator: 「Традиційна китайс…」 is truncated in the Language menu
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-MUI-13] PDR-A 17.1.0 - [AIAgent][CHS] AI Music Generator: 「英文」, 「法文」 and 「你」 differ from the wording around them
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-MUI-14] PDR-A 17.1.0 - [AIAgent][JPN] AI Music Generator: 「推定曲の長さ」 reads as length of the estimated song
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+    ! 75%  OPEN      DRA262612P0259  PDR-A 17.1.0 - [AIAgent] AI Music Generator: 「Estimated song length」 cannot go below 00:
+              shares phrase "estimated song"
+    ! 75%  closed    DRA242412-0114  PDR-A 14.7.0 - [P1]AI Music Generator : The default value of Estimated song length is 10
+              shares phrase "estimated song"
+              why Close: old ASP ticket, no comment API — `bug DRA242412-0114 --log`
+
+[AI-Music-Generator-MUI-15] PDR-A 17.1.0 - [AIAgent][ESP] AI Music Generator: 「Quitar todo」, 「Sentimientos」 and 「Informe」 have the wrong meaning
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-MUI-16] PDR-A 17.1.0 - [AIAgent][KOR] AI Music Generator: 「키보드로 검색」, 「국가」 and 「보고서」 have the wrong meaning
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+      50%  closed    DRA252512-0069  PDR-A 16.0.0 - AI Music Generator (Generated): Wrong background color on Generate tab
+              why Close: old ASP ticket, no comment API — `bug DRA252512-0069 --log`
+      50%  closed    DRA252511-0145  PDR-A 15.9.0 - Trending (Winter Wish): Winter Wish opens wrong feature "AI Music Generat
+              why Close: old ASP ticket, no comment API — `bug DRA252511-0145 --log`
+
+[AI-Music-Generator-MUI-17] PDR-A 17.1.0 - [AIAgent][DEU] AI Music Generator: 「Freigeben」, 「Neuestes」 and 「Bericht」 are wrong for these actions
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-MUI-18] PDR-A 17.1.0 - [AIAgent][FRA] AI Music Generator: 「Rapport」 and the genre 「Batterie et Basse」 are wrong
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+    ! 20%  closed    DRA252503-0239  PDR-A 15.0.0 - [UI][Landscape] AI Music Generator(Generated) :  After selecting multiple
+              shares label "genre"
+              why Close: old ASP ticket, no comment API — `bug DRA252503-0239 --log`
+    ! 20%  closed    DRA242412-0080  PDR-A 14.7.0 - [UX]AI Music Generator : When entering, "Genre," "Mood," and "Theme" do n
+              shares label "genre"
+              why Close: old ASP ticket, no comment API — `bug DRA242412-0080 --log`
+
+[AI-Music-Generator-MUI-19] PDR-A 17.1.0 - [AIAgent][ITA] AI Music Generator: genre 「Trapano」 is the power tool, and five more wrong texts
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+    ! 12%  closed    DRA252503-0239  PDR-A 15.0.0 - [UI][Landscape] AI Music Generator(Generated) :  After selecting multiple
+              shares label "genre"
+              why Close: old ASP ticket, no comment API — `bug DRA252503-0239 --log`
+    ! 12%  closed    DRA242412-0080  PDR-A 14.7.0 - [UX]AI Music Generator : When entering, "Genre," "Mood," and "Theme" do n
+              shares label "genre"
+              why Close: old ASP ticket, no comment API — `bug DRA242412-0080 --log`
+
+[AI-Music-Generator-MUI-20] PDR-A 17.1.0 - [AIAgent][RUS] AI Music Generator: 「Отменить все」, 「Управляйте」 and three more texts are wrong
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-MUI-21] PDR-A 17.1.0 - [AIAgent][PTB] AI Music Generator: 「Relatório」, 「Bateria e baixo」 and 「Temporada de férias」 are wrong
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-MUI-22] PDR-A 17.1.0 - [AIAgent][NLD] AI Music Generator: genre tag Drill reads 「Inzoomen」 (zoom in)
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+    ! 33%  OPEN      DRA262612P0257  PDR-A 17.1.0 - [AIAgent] AI Music Generator: unselecting tag 「Drill」 also breaks 「Sexy D
+              shares phrase "tag drill"
+    ! 17%  closed    DRA252503-0239  PDR-A 15.0.0 - [UI][Landscape] AI Music Generator(Generated) :  After selecting multiple
+              shares label "genre"
+              why Close: old ASP ticket, no comment API — `bug DRA252503-0239 --log`
+    ! 17%  closed    DRA242412-0080  PDR-A 14.7.0 - [UX]AI Music Generator : When entering, "Genre," "Mood," and "Theme" do n
+              shares label "genre"
+              why Close: old ASP ticket, no comment API — `bug DRA242412-0080 --log`
+
+[AI-Music-Generator-MUI-23] PDR-A 17.1.0 - [AIAgent][IND] AI Music Generator: 「Bagi」 (divide) for Share and 「Laporan」 for Report
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-MUI-24] PDR-A 17.1.0 - [AIAgent][THA] AI Music Generator: photo limit, error title and 「ผู้สร้างเพลง」 are mistranslated
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-MUI-25] PDR-A 17.1.0 - [AIAgent][MAY] AI Music Generator: 「Desa」, 「Seram sejuk」 and three more tags or names are wrong
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-MUI-26] PDR-A 17.1.0 - [AIAgent][HIN] AI Music Generator: 「सभी का चयन रद्द क」 stops mid-word, and five more texts are wrong
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-MUI-27] PDR-A 17.1.0 - [AIAgent][ESM] AI Music Generator: 「Comparte」, 「Copia y genera」, 「País」 and 「Informe」 are wrong
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-MUI-28] PDR-A 17.1.0 - [AIAgent][ARA] AI Music Generator: language Polish, theme and genre names have the wrong meaning
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+    ! 29%  closed    DRA252503-0239  PDR-A 15.0.0 - [UI][Landscape] AI Music Generator(Generated) :  After selecting multiple
+              shares label "genre", label "theme"
+              why Close: old ASP ticket, no comment API — `bug DRA252503-0239 --log`
+    ! 29%  closed    DRA252501-0079  PDR-A 14.8.0 - [CHT] AI Music Generator: Some Genre names are not localized
+              shares phrase "genre names"
+              why Close: old ASP ticket, no comment API — `bug DRA252501-0079 --log`
+    ! 29%  closed    DRA242412-0080  PDR-A 14.7.0 - [UX]AI Music Generator : When entering, "Genre," "Mood," and "Theme" do n
+              shares label "genre", label "theme"
+              why Close: old ASP ticket, no comment API — `bug DRA242412-0080 --log`
+      43%  closed    DRA252502-0109  PDR-A 14.9.0 - [MUI] AI Music Generator : Some Genre(Classic)/Mood(Relax)/Theme(Kids, Me
+              why Close: old ASP ticket, no comment API — `bug DRA252502-0109 --log`
+
+[AI-Music-Generator-MUI-29] PDR-A 17.1.0 - [AIAgent][VIT] AI Music Generator: language names 「Chỉnh」 and 「ởdonesia」, 「Chia」 and more texts are wrong
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-MUI-30] PDR-A 17.1.0 - [AIAgent][PLK] AI Music Generator: Pop reads 「Usuń」 (delete), wrong plurals and title case
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-MUI-31] PDR-A 17.1.0 - [AIAgent][TRK] AI Music Generator: Polish reads 「Son dokunuşu uygula」, tab 「Favorilere ekle」, wrong tags
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-MUI-32] PDR-A 17.1.0 - [AIAgent][FAR] AI Music Generator: Theme reads 「پوسته」 (app skin); mood and genre names are wrong
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+    ! 38%  closed    DRA252503-0239  PDR-A 15.0.0 - [UI][Landscape] AI Music Generator(Generated) :  After selecting multiple
+              shares label "genre", label "mood", label "theme"
+              why Close: old ASP ticket, no comment API — `bug DRA252503-0239 --log`
+    ! 38%  closed    DRA242412-0080  PDR-A 14.7.0 - [UX]AI Music Generator : When entering, "Genre," "Mood," and "Theme" do n
+              shares label "genre", label "mood", label "theme"
+              why Close: old ASP ticket, no comment API — `bug DRA242412-0080 --log`
+    ! 25%  closed    DRA252501-0079  PDR-A 14.8.0 - [CHT] AI Music Generator: Some Genre names are not localized
+              shares phrase "genre names"
+              why Close: old ASP ticket, no comment API — `bug DRA252501-0079 --log`
+      50%  closed    DRA252502-0109  PDR-A 14.9.0 - [MUI] AI Music Generator : Some Genre(Classic)/Mood(Relax)/Theme(Kids, Me
+              why Close: old ASP ticket, no comment API — `bug DRA252502-0109 --log`
+
+[AI-Music-Generator-MUI-33] PDR-A 17.1.0 - [AIAgent][HEB] AI Music Generator: Theme reads 「מראה」 (look), and genre and mood tags are wrong
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+    ! 43%  closed    DRA252503-0239  PDR-A 15.0.0 - [UI][Landscape] AI Music Generator(Generated) :  After selecting multiple
+              shares label "genre", label "mood", label "theme"
+              why Close: old ASP ticket, no comment API — `bug DRA252503-0239 --log`
+    ! 43%  closed    DRA242412-0080  PDR-A 14.7.0 - [UX]AI Music Generator : When entering, "Genre," "Mood," and "Theme" do n
+              shares label "genre", label "mood", label "theme"
+              why Close: old ASP ticket, no comment API — `bug DRA242412-0080 --log`
+      43%  closed    DRA252502-0109  PDR-A 14.9.0 - [MUI] AI Music Generator : Some Genre(Classic)/Mood(Relax)/Theme(Kids, Me
+              why Close: old ASP ticket, no comment API — `bug DRA252502-0109 --log`
+
+[AI-Music-Generator-MUI-34] PDR-A 17.1.0 - [AIAgent][SVE] AI Music Generator: 「Humör」, 「Rapport」 and genre and mood tags are wrong; 「Ai-」 for 「AI-」
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+    ! 33%  closed    DRA252503-0239  PDR-A 15.0.0 - [UI][Landscape] AI Music Generator(Generated) :  After selecting multiple
+              shares label "genre", label "mood"
+              why Close: old ASP ticket, no comment API — `bug DRA252503-0239 --log`
+    ! 33%  closed    DRA242412-0080  PDR-A 14.7.0 - [UX]AI Music Generator : When entering, "Genre," "Mood," and "Theme" do n
+              shares label "genre", label "mood"
+              why Close: old ASP ticket, no comment API — `bug DRA242412-0080 --log`
+
+[AI-Music-Generator-MUI-35] PDR-A 17.1.0 - [AIAgent][DAN] AI Music Generator: Pop reads 「Fjern」 (remove), 「Humør」, 「Godkend」 and more are wrong
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-MUI-36] PDR-A 17.1.0 - [AIAgent][NOR] AI Music Generator: 「Humør」, 「Rapport」, 「AI musikkgenerator」 and four tags are wrong
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-MUI-37] PDR-A 17.1.0 - [AIAgent][UKR] AI Music Generator: Pop reads 「Видалити」 (delete), Report 「Звіт」, wrong plural and capitals
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 125 candidate(s)
+      no likely duplicate
+
+== Open in the pool on 17.1.0: 38 ticket(s) of 125 searched. Judge every entry against each one; the ranking above misses rewordings.
+      DRA262612P0254  BuildResolve RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: demo page never opens, every entry goes straight to the generator page
+      DRA262612P0255  BuildResolve RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: leaving the page opened from AI Magic lands in an empty video editor
+      DRA262612P0256  BuildResolve RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: system Back closes the whole page instead of the open menu, sheet or dialog
+      DRA262612P0257  TRCreated    RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: unselecting tag 「Drill」 also breaks 「Sexy Drill」 into 「Sexy」
+      DRA262612P0258  BuildResolve RD   2612211  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: picked reference photos are numbered 「1」 「2」 instead of 「01」 「02」
+      DRA262612P0259  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: 「Estimated song length」 cannot go below 00:30, spec says 10 seconds
+      DRA262612P0260  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: a song set to 00:30 comes out up to 02:24 long
+      DRA262612P0261  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: one task returns the same song twice and charges both
+      DRA262612P0262  BuildResolve RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: 「Generate Song」 does nothing and shows no message while offline
+      DRA262612P0263  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: song failed by a network loss is not refunded
+      DRA262612P0264  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent][UX] AI Music Generator: refused content shows 「Server error. Try again」, not 「Try Different Content」
+      DRA262612P0265  Propose Wont RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: 「My AI Music」 is empty after clearing app data and signing in again
+      DRA262612P0266  BuildResolve RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: 「Report」 is missing from the ⋮ menu of a song in My AI Music
+      DRA262612P0267  BuildResolve RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: renamed song is shared and added to the timeline under its old name
+      DRA262612P0268  BuildResolve RD   2612211  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: 「Permanently Delete」 dialog text differs from the spec
+      DRA262612P0269  BuildResolve RD   2612211  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: 「Manage」 is missing, not dimmed, when My AI Music is empty
+      DRA262612P0270  BuildResolve RD   2612211  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: empty 「Favorite」 tab shows the headphones picture and a hint without quotes
+      DRA262612P0271  BuildResolve RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: 「Copy & Generate」 stays active in 「Manage」 and leaves the selection
+      DRA262612P0272  BuildResolve RD   2612211  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: sort icon of 「Favorite」 disappears in 「Manage」 instead of being dimmed
+      DRA262612P0273  BuildResolve RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: [Landscape] each tag box shows only its first tag, the rest are lost
+      DRA262612P0274  BuildResolve RD   2612211  PDR-A 17.1.0 - [AIAgent] Music (AI Music Generator): bubble 「Start creating with Lyria 3」 stays open on a tap elsewhere
+      DRA262612P0280  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: music resumes after nearly eight seconds of silence in a saved song
+      DRA262612P0282  NeedCodeRevi RD   2612232  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: 「Select All」 and 「Cancel」 in 「Manage」 are Regular, not Semibold
+      DRA262612P0283  Assigned     RD   2612232  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: divider between 「Select All」 and 「Cancel」 in 「Manage」 is missing
+      DRA262612P0284  BuildResolve RD   2612232  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: ticked checkbox in 「Manage」 is dark blue with a white border
+      DRA262612P0285  Assigned     RD   2612232  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: disabled trash icon in 「Manage」 is almost invisible
+      DRA262612P0286  Assigned     RD   2612232  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: 「- Generating...」 and 「- Failed」 are as bold as the date
+      DRA262612P0287  NeedCodeRevi RD   2612232  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: play button of a generating song is almost invisible
+      DRA262612P0288  Assigned     RD   2612232  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: waveform is a stronger purple than the Design
+      DRA262612P0289  Assigned     RD   2612232  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: empty 「Favorite」 picture and text sit below the middle
+      DRA262612P0290  Assigned     RD   2612232  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: page behind dialogs and sheets is dimmed almost to black
+      DRA262612P0291  Assigned     RD   2612232  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: knob of the switched-off 「Vocal」 is grey and looks disabled
+      DRA262612P0292  BuildResolve RD   2612232  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: menu fill sticks out of its rounded corners
+      DRA262612P0293  Assigned     RD   2612232  PDR-A 17.1.0 - [AIAgent][UI] Music (AI Music Generator): heading 「Personal Library」 is larger and bolder than Design
+      DRA262612P0294  Assigned     RD   2612232  PDR-A 17.1.0 - [AIAgent][UI] Music (AI Music Generator): unselected tabs are neutral grey, not blue-grey
+      DRA262612P0295  NeedCodeRevi RD   2612232  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: warning icon of a failed song is red, not the Design's grey-blue
+      DRA262612P0296  Assigned     RD   2612232  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: 「View Details」 of a failed song is Medium, not Regular
+      DRA262612P0303  BuildResolve RD   2612232  PDR-A 17.1.0 - [AIAgent] AI Music Generator: playing time stays at 00:00 when a song is replayed after switching tabs

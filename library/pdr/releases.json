@@ -1,8 +1,32 @@
 {
- "_note": "The GM date of each app version per platform and its roadmap items (priority, category, title as on the sheet), read from the Kanban roadmap by scripts/roadmap.ts (user, 2026-12-02; the pages server re-reads it every few hours). Items are kept for releases whose GM is at most 90 days past, releases up to a year past. Do not edit by hand: the next read replaces it.",
- "source": "Kanban App Compiled Roadmap (Google Sheets 17ohWkcbvz9qhg-ZoYImtGWFcAxti4myKib4ePd1b74Q)",
+ "_note": "The GM date of each app version per platform and its roadmap items (priority, category, title as on the sheet), read from the Kanban roadmap by scripts/roadmap.ts (user, 2026-12-02; the pages server re-reads it every few hours). Items are kept for releases whose GM is at most 90 days past, releases up to a year past; a priority the sheet writes 「P1」 is kept as 1. A release marked gm_from \"fcs\" has no GM date on its sheet: gm is its FCS date. sources: the tab each platform is read from (user, 2026-12-29). Do not edit by hand: the next read replaces it.",
+ "source": "Kanban roadmap (Google Sheets 17ohWkcbvz9qhg-ZoYImtGWFcAxti4myKib4ePd1b74Q)",
  "tab": "PDRM Roadmap",
- "read": "2026-12-28",
+ "sources": [
+  {
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "sheet_id": "17ohWkcbvz9qhg-ZoYImtGWFcAxti4myKib4ePd1b74Q",
+   "tab": "PDRM Roadmap"
+  },
+  {
+   "platforms": [
+    "pc"
+   ],
+   "sheet_id": "1mU3Py2uR3scQZ9k2vvJm-QKIQy-NA5BnRqAElIU4J7E",
+   "tab": "PDR PC"
+  },
+  {
+   "platforms": [
+    "mac"
+   ],
+   "sheet_id": "1mU3Py2uR3scQZ9k2vvJm-QKIQy-NA5BnRqAElIU4J7E",
+   "tab": "PDR Mac"
+  }
+ ],
+ "read": "2026-12-29",
  "releases": [
   {
    "platform": "android",
@@ -300,6 +324,14 @@
      "title": "(Mini Drama) Update engine to Terra/Luna"
     },
     {
+     "category": "Feature",
+     "title": "AI Music generator - 要能從server把user gen過的music download回來"
+    },
+    {
+     "category": "UI",
+     "title": "Drop Talking Avatar"
+    },
+    {
      "category": "MX",
      "title": "Launcher data跟AI Magic的data在cms上分開"
     },
@@ -342,10 +374,6 @@
     {
      "category": "Content",
      "title": "Video Effect: Highlight (8)"
-    },
-    {
-     "category": "Content",
-     "title": "Title Animation: Loop >> Basic (1)"
     }
    ]
   },
@@ -373,10 +401,6 @@
     {
      "category": "Feature",
      "title": "Support foldable UI (EX: Samsung Fold) - Internal develop"
-    },
-    {
-     "category": "Server",
-     "title": "Image to Video Template改走新的 AppCMS type（I2V_Template）"
     },
     {
      "category": "UX",
@@ -425,6 +449,10 @@
     {
      "category": "MX",
      "title": "IAP Page Refinement: Price Cache"
+    },
+    {
+     "category": "Server",
+     "title": "Image to Video Template改走新的 AppCMS type（I2V_Template）"
     },
     {
      "category": "Content",
@@ -558,10 +586,6 @@
     },
     {
      "category": "UX",
-     "title": "The default should enable “Swap master clips by dragging thumbnails.”"
-    },
-    {
-     "category": "UX",
      "title": "Add Trim hint for first creating project"
     },
     {
@@ -630,33 +654,12 @@
     },
     {
      "priority": "1",
-     "category": "UI",
-     "title": "Template page support category"
-    },
-    {
-     "priority": "1",
-     "category": "UI",
-     "title": "Add model information in recent task (I2V/T2V/TTI)"
-    },
-    {
-     "priority": "1",
-     "category": "UI",
-     "title": "Result video, image with AIGC Watermark (visible) + 掛上 meta data"
-    },
-    {
-     "priority": "1",
-     "category": "UI",
-     "title": "Storytelling template selection relayout for better understanding (to increase user retention)"
-    },
-    {
-     "priority": "1",
-     "category": "UX",
-     "title": "Auto Captions UIUX Revamp"
-    },
-    {
-     "priority": "1",
      "category": "UX",
      "title": "Expand caption translation & to all supported UI languages"
+    },
+    {
+     "category": "UX",
+     "title": "Auto Captions UIUX Revamp"
     },
     {
      "category": "UX",
@@ -712,10 +715,6 @@
     },
     {
      "category": "UX",
-     "title": "Add Trim hint for first creating project"
-    },
-    {
-     "category": "UX",
      "title": "Support user to adjust detailed position/scale/rotate of object"
     },
     {
@@ -724,43 +723,14 @@
     },
     {
      "category": "UI",
-     "title": "Transition settings show floating slider should change to panel"
-    },
-    {
-     "category": "UI",
      "title": "Add + after credit number for better CTA"
-    },
-    {
-     "category": "Feature",
-     "title": "Support Podcast Enhancer: Pro Speech Enhancement (Cloud)"
-    },
-    {
-     "category": "Feature",
-     "title": "HeyGen: Photo-based virtual anchor"
-    },
-    {
-     "category": "Feature",
-     "title": "Auto Edit - add two categories Retro & Natural vibe"
-    },
-    {
-     "category": "UI",
-     "title": "Credit Shop & My Credit page refinement (Hide small credit package, each pack per credit $, wording refine) <dark&light mode> [landscape]"
-    },
-    {
-     "priority": "1",
-     "category": "MX",
-     "title": "Image to Video: set up free/paid style (only US)"
-    },
-    {
-     "category": "MX",
-     "title": "T2 Pricing ab test"
-    },
-    {
-     "priority": "1",
-     "category": "MX",
-     "title": "Timeline Export CTA directs to IAP (Pro)"
     }
    ]
+  },
+  {
+   "platform": "android",
+   "version": "17.7.0",
+   "gm": "2027-09-22"
   },
   {
    "platform": "ios",
@@ -948,7 +918,7 @@
   },
   {
    "platform": "ios",
-   "version": "17.1.0",
+   "version": "16.9.5",
    "gm": "2027-01-18",
    "items": [
     {
@@ -966,8 +936,8 @@
      "title": "Support Photo Enhancer in Timeline"
     },
     {
-     "category": "RD excellent",
-     "title": "Credit security enhancement"
+     "category": "UI",
+     "title": "Drop Talking Avatar"
     },
     {
      "category": "UI",
@@ -982,6 +952,10 @@
      "title": "Switch data integration from Mixpanel to UMA"
     },
     {
+     "category": "RD excellent",
+     "title": "Credit security enhancement"
+    },
+    {
      "category": "Content",
      "title": "T2V Inspiration (10)"
     },
@@ -993,8 +967,94 @@
   },
   {
    "platform": "ios",
+   "version": "17.1.0",
+   "gm": "2027-03-01",
+   "items": [
+    {
+     "category": "Feature",
+     "title": "AI Transition in Reel Creator and new templates"
+    },
+    {
+     "category": "Feature",
+     "title": "Opus5.5 in Reel Creator and new templates"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "AI Mini-drama Edit by Chat (Luna)"
+    },
+    {
+     "category": "Feature",
+     "title": "Mini Drama support Seedance 2.0, 2.5, mini"
+    },
+    {
+     "category": "Feature",
+     "title": "Mini Drama support changing character look by chatting"
+    },
+    {
+     "category": "Feature",
+     "title": "Mini Drama support TTS Gemini Flash 3.8 for better voice quality"
+    },
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "Template page support category"
+    },
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "Add model information in recent task (I2V/T2V/TTI)"
+    },
+    {
+     "category": "UI",
+     "title": "Storytelling template selection relayout for better understanding (to increase user retention)"
+    },
+    {
+     "category": "UX",
+     "title": "Title template panel支援拉滿全螢幕 (sync. Sticker)"
+    },
+    {
+     "category": "UX",
+     "title": "Support motion title template thumbnail"
+    },
+    {
+     "category": "UX",
+     "title": "(Mask) Sync invert behavior and button position with Capcut"
+    },
+    {
+     "category": "UX",
+     "title": "(Mask) Support on preview adjust feather (Sync. Capcut)"
+    },
+    {
+     "category": "UX",
+     "title": "(Mask) Rectangle and Parallel default mask size不要放滿全螢幕 (Invert會全黑，看起來像bug)"
+    },
+    {
+     "category": "UX",
+     "title": "(Mask) Add Heart and Star shapes"
+    },
+    {
+     "category": "UX",
+     "title": "Support add material from AI Creations"
+    },
+    {
+     "category": "MX",
+     "title": "Launcher data跟AI Magic的data在cms上分開"
+    },
+    {
+     "category": "Content",
+     "title": "Title Animation: In >> Emphasis & Spinning (5)"
+    },
+    {
+     "category": "Content",
+     "title": "Video Effect: Highlight (8)"
+    }
+   ]
+  },
+  {
+   "platform": "ios",
    "version": "17.2.0",
-   "gm": "2027-02-19",
+   "gm": "2027-04-12",
    "items": [
     {
      "category": "Feature",
@@ -1035,45 +1095,22 @@
     {
      "category": "MX",
      "title": "IAP Page Refinement: Price Cache"
-    }
-   ]
-  },
-  {
-   "platform": "ios",
-   "version": "17.3.0",
-   "gm": "2027-04-02",
-   "items": [
-    {
-     "category": "Feature",
-     "title": "AI Assistant (Entry in Timeline, assistant base)"
     },
     {
      "category": "Feature",
-     "title": "AI Transition in Reel Creator and new templates"
+     "title": "Image to Video (model list) [Landscape]"
     },
     {
      "category": "Feature",
-     "title": "Opus5.5 in Reel Creator and new templates"
-    },
-    {
-     "category": "Feature",
-     "title": "Cinematic Reel Creator supports seedance 2.0 templates"
+     "title": "Image to Video (custom support start end frame) [Portrait]"
     },
     {
      "category": "Feature",
      "title": "Mini Drama support 道具圖及人物定裝照"
     },
     {
-     "category": "Engine",
-     "title": "(STT) Model change to 11Labs"
-    },
-    {
-     "category": "UI",
-     "title": "統一功能面板設計"
-    },
-    {
-     "category": "UX",
-     "title": "Motion Tracking quality improvement"
+     "category": "Server",
+     "title": "Image to Video Template改走新的 AppCMS type（I2V_Template）"
     },
     {
      "category": "UX",
@@ -1089,7 +1126,7 @@
     },
     {
      "category": "UX",
-     "title": "Support switch music category by left, right swipe"
+     "title": "(Storytelling) 支援在大量素材中能夠指出哪些video/image含有名人畫面"
     },
     {
      "category": "UX",
@@ -1098,10 +1135,6 @@
     {
      "category": "UX",
      "title": "Enable Transition Room to expand upward and display more template styles"
-    },
-    {
-     "category": "UX",
-     "title": "Support Mosaic to choose \"auto\" & \"manual\""
     },
     {
      "category": "UX",
@@ -1116,45 +1149,40 @@
      "title": "AI Voice Changer: Support My Favorites"
     },
     {
-     "category": "MX",
-     "title": "IAP Page Refinement: Price Cache"
-    },
-    {
      "priority": "3",
      "category": "MX",
      "title": "Inapp-to-Appstore Review Guide"
     },
     {
      "category": "Content",
-     "title": "V2V Template (10)"
+     "title": "Video Effect: Motion (8)"
     },
     {
      "category": "Content",
-     "title": "Title Animation: Loop >> Basic (1)"
+     "title": "Title Animation: Out >> Bounce & Drop, Glow & Glitter (8)"
+    },
+    {
+     "category": "Content",
+     "title": "Video Effect: Light (7)"
     }
    ]
   },
   {
    "platform": "ios",
-   "version": "17.4.0",
-   "gm": "2027-05-14",
+   "version": "17.3.0",
+   "gm": "2027-05-24",
    "items": [
     {
-     "priority": "1",
      "category": "Feature",
-     "title": "Video Enhance add BytePlus solution + UIUX revamp [Portrait]"
+     "title": "AI Assistant (Entry in Timeline, assistant base)"
     },
     {
-     "category": "Feature",
-     "title": "Story to video"
+     "category": "Engine",
+     "title": "(STT) Model change to 11Labs"
     },
     {
-     "category": "Feature",
-     "title": "Text to SFX (11Labs)"
-    },
-    {
-     "category": "Feature",
-     "title": "Stylized Text (花字) with new templates"
+     "category": "UI",
+     "title": "統一功能面板設計"
     },
     {
      "category": "UI",
@@ -1170,6 +1198,10 @@
     },
     {
      "category": "UX",
+     "title": "Motion Tracking quality improvement"
+    },
+    {
+     "category": "UX",
      "title": "Filter/Effect Overlay(Decor)/ Background support my favorite"
     },
     {
@@ -1178,15 +1210,7 @@
     },
     {
      "category": "UX",
-     "title": "Make Tasks in My Artwork Easier to Manage (batch delete)"
-    },
-    {
-     "category": "UX",
      "title": "Cannot apply Motion for video/photo at master track"
-    },
-    {
-     "category": "UX",
-     "title": "Standardize Global Trim Component across Motion Swap, Slow Motion, Upscaler, Media Picker Trim Page"
     },
     {
      "category": "UX",
@@ -1197,17 +1221,8 @@
      "title": "(Beats Marker) PiP 對齊bearts marker時，要能snap/震動"
     },
     {
-     "priority": "1",
-     "category": "RD excellent",
-     "title": "Credit security enhancement"
-    },
-    {
      "category": "Content",
-     "title": "Title Animation: In >> Emphasis & Spinning (5)"
-    },
-    {
-     "category": "Content",
-     "title": "Video Effect: Motion (8)"
+     "title": "V2V Template (10)"
     },
     {
      "category": "Content",
@@ -1217,24 +1232,24 @@
   },
   {
    "platform": "ios",
-   "version": "17.5.0",
-   "gm": "2027-06-25",
+   "version": "17.4.0",
+   "gm": "2027-07-05",
    "items": [
     {
      "category": "Feature",
-     "title": "Cover Designer (Youtube Video Thumbnail)"
+     "title": "Story to video"
     },
     {
      "category": "Feature",
-     "title": "Effect search"
+     "title": "Stylized Text (花字) with new templates"
     },
     {
      "category": "Feature",
-     "title": "Transition search"
+     "title": "Text to SFX (11Labs)"
     },
     {
-     "category": "Feature",
-     "title": "AI Video Generator (Video Extend)(Makes video longer)"
+     "category": "UI",
+     "title": "local project list refinement & My Artwork tab in AI Magic"
     },
     {
      "category": "UX",
@@ -1251,10 +1266,6 @@
     {
      "category": "UX",
      "title": "Linked behavior for multi-layered content(fire)"
-    },
-    {
-     "category": "UI",
-     "title": "local project list refinement & My Artwork tab in AI Magic"
     },
     {
      "category": "UX",
@@ -1274,18 +1285,59 @@
     },
     {
      "category": "UX",
-     "title": "(Timeline) Master support Opacity"
-    },
-    {
-     "category": "UX",
      "title": "Support adjusting single character for a text (Static only)"
     }
    ]
   },
   {
    "platform": "ios",
+   "version": "17.5.0",
+   "gm": "2027-08-16",
+   "items": [
+    {
+     "category": "Feature",
+     "title": "Cover Designer (Youtube Video Thumbnail)"
+    },
+    {
+     "category": "Feature",
+     "title": "Effect search"
+    },
+    {
+     "category": "Feature",
+     "title": "Transition search"
+    },
+    {
+     "category": "Feature",
+     "title": "AI Video Generator (Video Extend)(Makes video longer)"
+    },
+    {
+     "category": "UI",
+     "title": "Transition settings show floating slider should change to panel"
+    },
+    {
+     "category": "UX",
+     "title": "Select the object on preview directly, even it’s covered by another object"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Auto Captions UIUX Revamp"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Expand caption translation & to all supported UI languages"
+    },
+    {
+     "category": "UX",
+     "title": "MGT: Text Color and Graphics Color panel layouts should be consistent"
+    }
+   ]
+  },
+  {
+   "platform": "ios",
    "version": "17.6.0",
-   "gm": "2027-08-06",
+   "gm": "2027-09-27",
    "items": [
     {
      "category": "Feature",
@@ -1306,50 +1358,2133 @@
     },
     {
      "category": "UI",
-     "title": "Transition settings show floating slider should change to panel"
+     "title": "Add + after credit number for better CTA"
+    },
+    {
+     "category": "UX",
+     "title": "Support title template can save custom title setting"
+    },
+    {
+     "category": "UX",
+     "title": "Give more space to the content panel"
+    },
+    {
+     "category": "UX",
+     "title": "Support Live Photo imported (May ask video or photo)"
+    },
+    {
+     "category": "UX",
+     "title": "Support user to adjust detailed position/scale/rotate of object"
+    },
+    {
+     "category": "UX",
+     "title": "Text (In/Out/Overall Animation): The animation cannot be applied to all text at once"
+    },
+    {
+     "category": "Feature",
+     "title": "Support Podcast Enhancer: Pro Speech Enhancement (Cloud)"
+    },
+    {
+     "category": "Feature",
+     "title": "HeyGen: Photo-based virtual anchor"
+    },
+    {
+     "category": "Feature",
+     "title": "Auto Edit - add two categories Retro & Natural vibe"
+    },
+    {
+     "category": "MX",
+     "title": "User Onboarding Questionnaire & GDPR page refinement ?"
+    },
+    {
+     "category": "MX",
+     "title": "T2 Pricing ab test"
+    },
+    {
+     "priority": "1",
+     "category": "MX",
+     "title": "Timeline Export CTA directs to IAP (Pro)"
+    }
+   ]
+  },
+  {
+   "platform": "mac",
+   "version": "24.0.12",
+   "gm": "2025-12-30"
+  },
+  {
+   "platform": "mac",
+   "version": "24.2.0",
+   "gm": "2026-02-13"
+  },
+  {
+   "platform": "mac",
+   "version": "24.3.0",
+   "gm": "2026-03-27"
+  },
+  {
+   "platform": "mac",
+   "version": "24.5.0",
+   "gm": "2026-05-25"
+  },
+  {
+   "platform": "mac",
+   "version": "25.0.7",
+   "gm": "2026-07-28"
+  },
+  {
+   "platform": "mac",
+   "version": "25.0.9",
+   "gm": "2026-09-24"
+  },
+  {
+   "platform": "mac",
+   "version": "25.0.11",
+   "gm": "2026-12-03",
+   "items": [
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "Text-2-Video (Include Reference Images)"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Cinematic Shorts"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "AI Search Sticker"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "AI Search Title"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "AI Search BGM (CL + Soundstripe) & SoundFX"
+    },
+    {
+     "priority": "2",
+     "category": "Engine",
+     "title": "AIGC Watermark: C2PA metadata signing service"
+    },
+    {
+     "priority": "3",
+     "category": "Others",
+     "title": "MyEdit Backend API: Account-Level Rate Limit for AI Feature"
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "GenAI feature error message refinement for credits return cases"
+    },
+    {
+     "priority": "1",
+     "category": "CEIP",
+     "title": "CEIP for 25.0.11 Scope"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] Title Animation: In (42) + Out (42) + Loop (42)"
+    }
+   ]
+  },
+  {
+   "platform": "mac",
+   "version": "25.1.0",
+   "gm": "2027-01-25",
+   "items": [
+    {
+     "priority": "0",
+     "category": "UI",
+     "title": "Subtitle Editing (UI Revamp)"
+    },
+    {
+     "priority": "0",
+     "category": "GAI",
+     "title": "AI Video Enhancement: Upgrade to the BytePlus Solution with Batch Processing Support"
+    },
+    {
+     "priority": "0",
+     "category": "GAI",
+     "title": "Video Edit by Chat (Include Reference Images + Chat-based)"
+    },
+    {
+     "priority": "0",
+     "category": "GAI",
+     "title": "Character Motion Swap: Support AI model list (Include Wan 2.2, Kling3.0, SCAIL-2 models)"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Video Enhancement (V3): New Fast Mode at Lower Cost"
+    },
+    {
+     "priority": "0",
+     "category": "GAI",
+     "title": "AI Video Object Removal"
+    },
+    {
+     "priority": "0",
+     "category": "GAI",
+     "title": "Text-to-Speech (Include Voice Clone)"
+    },
+    {
+     "priority": "0",
+     "category": "Cool AI",
+     "title": "Auto Reframe (Single File + Batch Edit)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "New Audio Room"
+    },
+    {
+     "priority": "0",
+     "category": "Others",
+     "title": "AI Mini Drama (Redirect to MyEdit; add entry point in Launcher only) (MyEdit: 12/30 FCS)"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "AI Video Enhancement: Frame rate max 2x source fps"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "AI-Generated Content Labels (In-app Disclosure)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Sync category structure and search behavior with the PC version across Media, Titles, Transitions, Effects, Stickers, and Particles"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "Add \"My Favorites\" & \"Recent\" for Font, BGM, SFX, color board"
+    },
+    {
+     "priority": "2",
+     "category": "Engine",
+     "title": "Speech-2-Text: Switch to 11Labs v3 Solution (Replacing Azure)"
+    },
+    {
+     "priority": "2",
+     "category": "Engine",
+     "title": "Subtitle Editing: Automatically applied to all when change position in preview window, should add \"Apply to all\" checkbox in subtitle room main page to let user choose"
+    },
+    {
+     "priority": "2",
+     "category": "Engine",
+     "title": "Transition with Sound"
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "GenAI and Tools Menu Sync with PC"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "CL BGM Re-classification"
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "[Subtitles Editing Efficiency] Support \"Save as custom preset\" to reuse subtitle styles across projects"
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "Support touchpad zoom in/out in the timeline track area"
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "[Transition] Transition with SFX with New UI"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "BGM Search Behavior Change (Find music in all libraries with one search)"
+    },
+    {
+     "priority": "3",
+     "category": "Others",
+     "title": "Remove Outdated Feature: AI Anime Video Effect"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] Title Template: Plain Text, Social Media, Love (145+)"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] Transition with sound (12)"
+    },
+    {
+     "priority": "1",
+     "category": "CEIP",
+     "title": "CEIP for 25.1 Scope"
+    }
+   ]
+  },
+  {
+   "platform": "mac",
+   "version": "25.3.0",
+   "gm": "2027-03-08",
+   "items": [
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "Agentic Editor (Phase 1): 3rd-Party MCP Integration (Claude Desktop & ChatGPT Desktop)"
+    },
+    {
+     "priority": "0",
+     "category": "GAI",
+     "title": "AI Storytelling (Include allowing AI to analyze the user's footage and automatically generate 3 story directions)"
+    },
+    {
+     "priority": "0",
+     "category": "GAI",
+     "title": "Cover Designer"
+    },
+    {
+     "priority": "0",
+     "category": "Cool AI",
+     "title": "Text-based Editing (Includes Filler Word Removal)"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "Image-2-Video/Text-2-Video: Support output resolution settings"
+    },
+    {
+     "priority": "1",
+     "category": "Cool AI",
+     "title": "AI Search (Transition)"
+    },
+    {
+     "priority": "1",
+     "category": "Cool AI",
+     "title": "AI Search (Video Effect)"
+    },
+    {
+     "priority": "0",
+     "category": "Feature",
+     "title": "Support “Background Fill” settings for videos and images"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "Portrait Preview Setting"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "2 Columns UI"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Feature Lab"
+    },
+    {
+     "priority": "0",
+     "category": "Feature",
+     "title": "AI Storytelling: Automatically apply \"Background Fill\" to media with different aspect ratios"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "Title/PiP animation cloud control order, free/paid, new"
+    },
+    {
+     "priority": "2",
+     "category": "Engine",
+     "title": "Video effect with Sound"
+    },
+    {
+     "priority": "1",
+     "category": "UI/UX",
+     "title": "Animation add favorites"
+    },
+    {
+     "priority": "2",
+     "category": "MX",
+     "title": "Direct link to relevant learning center tutorial from each feature"
+    },
+    {
+     "priority": "1",
+     "category": "CEIP",
+     "title": "CEIP for 25.3 Scope"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] Video Effect with sound (30)"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] Video Effect: Nature (10) + Border (10) + Atmosphere (10) + Light (15)"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] Title Template: YouTuber, Holidays (156+)"
+    }
+   ]
+  },
+  {
+   "platform": "mac",
+   "version": "25.4.0",
+   "gm": "2027-04-19",
+   "items": [
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "Agentic Editor (Phase 2): 3rd-Party MCP Integration (Claude Desktop & ChatGPT Desktop)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Agentic Editor (Phase 3): Iris + Luna on launcher"
+    },
+    {
+     "priority": "0",
+     "category": "Feature",
+     "title": "Support Quick Editing: Motion Tracking Improvement"
+    },
+    {
+     "priority": "0",
+     "category": "Feature",
+     "title": "Video Effect support motion tracking"
+    },
+    {
+     "priority": "0",
+     "category": "GAI",
+     "title": "Long Video to Shorts"
+    },
+    {
+     "priority": "0",
+     "category": "Feature",
+     "title": "Support Quick Editing: Effect Settings & UI Revamp"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Music Generator (Lyria 3 + UI revamp)"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "Face Tracking Effects (Sync PC) (Support Apple M-series chips only)"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "Restoration Assistant (AI Denoise)"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "Support Quick Editing: Speed Presets"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "Noise Reduction in AI Audio Denoise (Music mode)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Stylized Text (花字) with new templates (Support AI search)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Auto Cutout (Support \"Edge Thickness\", \"Edge Feather\")"
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "AI Face Blur - click the analyzed face then seek to target timecode"
+    },
+    {
+     "priority": "1",
+     "category": "CEIP",
+     "title": "CEIP for 25.4 Scope"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] Video Effect: TBD"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] Title Template: Stylize, Travel (160+)"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] Stylized Text Templates (362)"
+    }
+   ]
+  },
+  {
+   "platform": "mac",
+   "version": "25.6.0",
+   "gm": "2027-05-31",
+   "items": [
+    {
+     "priority": "0",
+     "category": "Cool AI",
+     "title": "Video Quick Actions (AI-detected video/audio quality issues)"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Sound Effect Generator (11 Labs)"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "Text-to-Image (Include AI model list)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Color Adjustment Regrouping"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Color Adjustment (Re-group for WB)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Color Adjustment new controls (4 Tone)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Color Adjustment (HSLx8 sliders)"
+    },
+    {
+     "priority": "2",
+     "category": "Cool AI",
+     "title": "AI Library Search (Edge) (Visual)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Customize toolbar"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Auto Beat Detection with markers"
+    },
+    {
+     "priority": "2",
+     "category": "Cool AI",
+     "title": "Subtitle: Word Animation (Animated highlight on characters)"
+    },
+    {
+     "priority": "2",
+     "category": "Cool AI",
+     "title": "Subtitle: Custom Vocabulary"
+    },
+    {
+     "priority": "3",
+     "category": "Feature",
+     "title": "Agentic Editor (Phase 2): Iris + Luna (Timeline clip-level editing)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Support previewing selected Transition templates over the current timeline clip"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Support real-time preview effect result on the current selected clip"
+    },
+    {
+     "priority": "1",
+     "category": "UI/UX",
+     "title": "[Timeline] Lack of [x] button to clear gap in timeline"
+    },
+    {
+     "priority": "1",
+     "category": "CEIP",
+     "title": "CEIP for 25.6 Scope"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] Video Effect: TBD"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] Title Template: Pointer, Colorful (100+)"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "TBD"
+    }
+   ]
+  },
+  {
+   "platform": "mac",
+   "version": "25.7.0",
+   "gm": "2027-07-12",
+   "items": [
+    {
+     "priority": "3",
+     "category": "GAI",
+     "title": "Lyrics to Song (Lyria 3)"
+    },
+    {
+     "priority": "3",
+     "category": "GAI",
+     "title": "AI Replace support reference image"
+    },
+    {
+     "priority": "3",
+     "category": "GAI",
+     "title": "AI Video Generator (First & End Frames)"
+    },
+    {
+     "priority": "3",
+     "category": "GAI",
+     "title": "Talking Avatar"
+    },
+    {
+     "priority": "3",
+     "category": "Feature",
+     "title": "Adjustment Clip"
+    },
+    {
+     "priority": "3",
+     "category": "GAI",
+     "title": "AI Voice Translator (Speech-2-Speech)(Voice Cloning)(AI Dubbing)"
+    },
+    {
+     "priority": "3",
+     "category": "UI",
+     "title": "Preferences (UI Revamp)"
+    },
+    {
+     "priority": "3",
+     "category": "Cool AI",
+     "title": "AI Recommend (BGM) (Based on media in the current project/timeline)"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "Content browsing UX: Improve cross category browsing UX (連續滾動)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Ripple Editing Optimization - Phase 1 (Default behavior, Add option in preference..)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Ripple Editing Optimization - Phase 2 (Supports extending the beginning of the first clip)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Support emoji for 2D title/subtitle editing"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "Support Quick Editing: Chroma Key"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Import: Support webp format"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Support special trim mode..."
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "Launcher: Enable multi-selection for batch deletion"
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "Display a clickable breadcrumb path in the Media Room for quick navigation between folder levels"
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "[Category] Transition re-grouping and update A/B image"
+    },
+    {
+     "priority": "2",
+     "category": "UI",
+     "title": "[Category] Remove “Details view” for all rooms (Except media room)"
+    },
+    {
+     "priority": "1",
+     "category": "UI/UX",
+     "title": "[Category] Refine Effect Room Category"
     },
     {
      "priority": "1",
      "category": "UX",
-     "title": "Should auto sync. captions and video after adjusting video speed"
+     "title": "[Category] Video Effects Reclassification"
     },
     {
+     "priority": "1",
      "category": "UX",
-     "title": "Select the object on preview directly, even it’s covered by another object"
+     "title": "[Timeline] Refining Dynamic Timeline Duration Behavior"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "[Timeline] Auto-scroll to right/left for continuously selected clips on the timeline"
+    },
+    {
+     "priority": "1",
+     "category": "CEIP",
+     "title": "CEIP for 25.7 Scope"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "TBD"
+    }
+   ]
+  },
+  {
+   "platform": "mac",
+   "version": "26.0.8",
+   "gm": "2027-08-23",
+   "items": [
+    {
+     "priority": "4",
+     "category": "Feature",
+     "title": "265 10bit HDR/SDR encode (together with SDR to HDR conversion)"
+    },
+    {
+     "priority": "4",
+     "category": "Feature",
+     "title": "265 10bit HDR/SDR decode (HEIC jpeg support)"
+    },
+    {
+     "priority": "4",
+     "category": "Feature",
+     "title": "HEVC 10-bit 422 support for HW/SW decode"
+    },
+    {
+     "priority": "4",
+     "category": "Engine",
+     "title": "Snapshot supports HDR color space"
+    },
+    {
+     "priority": "4",
+     "category": "Engine",
+     "title": "SDR to HDR conversion"
+    },
+    {
+     "priority": "5",
+     "category": "UI",
+     "title": "Advanced PiP Editing (UI Revamp)"
+    },
+    {
+     "priority": "3",
+     "category": "GAI",
+     "title": "AI Multi-Angle"
+    },
+    {
+     "priority": "2",
+     "category": "Engine",
+     "title": "Supoort real-time preview in \"Trim mode\""
+    },
+    {
+     "priority": "3",
+     "category": "Feature",
+     "title": "Replacing video effect thumbnails with modern visuals can improve user engagement"
+    },
+    {
+     "priority": "1",
+     "category": "CEIP",
+     "title": "CEIP for 26.0.8 Scope"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "TBD"
+    }
+   ]
+  },
+  {
+   "platform": "mac",
+   "version": "26.0.10",
+   "gm": "2027-10-04",
+   "items": [
+    {
+     "priority": "5",
+     "category": "GAI",
+     "title": "AI Video Generator (Video Extend)(Makes video longer)"
+    },
+    {
+     "priority": "5",
+     "category": "Feature",
+     "title": "Agentic Editor (Phase 3): Integrates with PDR Copilot to answer user Q&A"
+    },
+    {
+     "priority": "5",
+     "category": "Feature",
+     "title": "AI Color Match (Person segmentation as protection mask)"
+    },
+    {
+     "priority": "5",
+     "category": "Feature",
+     "title": "Auto Color Correction (Auto Tone)(Edge)"
+    },
+    {
+     "priority": "5",
+     "category": "Feature",
+     "title": "Stroke (After auto cutout)"
+    },
+    {
+     "priority": "5",
+     "category": "Feature",
+     "title": "YouTube Chapters: Auto-generate chapter timestamps from Chapter Room and add them to the YouTube description on upload"
+    },
+    {
+     "priority": "5",
+     "category": "UI",
+     "title": "Advanced Mask Editing (UI Revamp)"
+    },
+    {
+     "priority": "1",
+     "category": "UI/UX",
+     "title": "Ripple Editing: Default menu item hit and menu location improvement"
+    },
+    {
+     "priority": "1",
+     "category": "UI/UX",
+     "title": "[Timeline] Ripple Editing Optimization (Preview Issues)"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "[Transition] Browse transition with animated preview when mouse hover"
+    },
+    {
+     "priority": "1",
+     "category": "UI/UX",
+     "title": "[Title Editing] New MGT implementation (Bigger text area, can change font size, alignment)"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "TBD"
+    }
+   ]
+  },
+  {
+   "platform": "mac",
+   "version": "26.0.11",
+   "gm": "2027-11-15",
+   "items": [
+    {
+     "priority": "5",
+     "category": "Feature",
+     "title": "Light/Dark Mode (Formal Release)"
+    },
+    {
+     "priority": "1",
+     "category": "UI/UX",
+     "title": "[Title Editing] Refine title set & single title move/resize/rotate behavior"
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "[Title Editing] Able to apply text setting to partial selected text in text input box"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "[Title Editing] Auto download fonts for title templates"
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "[Title Editing] Title Quick Editing provides \"Backdrop\" setting"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "TBD"
+    }
+   ]
+  },
+  {
+   "platform": "mac",
+   "version": "26.0.12",
+   "gm": "2027-12-27",
+   "items": [
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "LUT on Effect Track (auto add effect track)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Adds a top/bottom dual monitor layout for a wider timeline"
+    },
+    {
+     "priority": "2",
+     "category": "Engine",
+     "title": "MGT support Border"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "[Category] CL BGM Re-classification"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "[Timeline] Video/LUT effect doesn't apply when dragged to any track gap"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "[Timeline] Auto-put the first dragged clip to the beginning of the corresponding track when the timeline is empty."
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "[Timeline] Support moving Playhead not only in timecode header"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "[Timeline] Seperate options (Video+Audio, Audio Only) in Track manager"
+    },
+    {
+     "priority": "2",
+     "category": "UI",
+     "title": "[Timeline] Display a color board style instead of showing the names of the missing files"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "[Timeline] Support dragging transition to different position / different clip on timeline"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "[Timeline] Support adjusting transition length without selection"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "[Subtitle] Support right-click menu (copy/paste/cut/delete) for subtitle editing"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "[Subtitle] Add an option in the right-click menu when clicking on subtitle/track to select/delete all subtitles easily"
+    },
+    {
+     "priority": "1",
+     "category": "UI/UX",
+     "title": "[Subtitle] Use different text background color to represent selected status as CapCut"
+    },
+    {
+     "priority": "1",
+     "category": "UI/UX",
+     "title": "[Subtitle] Apply higher-contrast button text color as in Media Room to improve Replace button visibility on hover"
+    },
+    {
+     "priority": "1",
+     "category": "UI/UX",
+     "title": "[Subtitle] Rubber band to select multiple subtitles as CapCut"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "[Subtitle] Support real-time Subtitle preview for text format adjustment"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "25.0.7",
+   "gm": "2026-07-21"
+  },
+  {
+   "platform": "pc",
+   "version": "25.0.8",
+   "gm": "2026-08-28"
+  },
+  {
+   "platform": "pc",
+   "version": "25.0.8.1",
+   "gm": "2026-09-08",
+   "gm_from": "fcs"
+  },
+  {
+   "platform": "pc",
+   "version": "25.0.10",
+   "gm": "2026-10-05",
+   "items": [
+    {
+     "priority": "0",
+     "category": "Feature",
+     "title": "Agentic Editor (Phase 2): Iris + Gemini (Timeline clip-level editing)"
+    },
+    {
+     "priority": "0",
+     "category": "Feature",
+     "title": "Agentic Editor (Phase 2): Integrates with PDR Copilot to answer user Q&A"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "Lyrics to Song (Lyria 3)"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "Video Edit By Chat: Add \"Wan 3.0\", \"Gemini Omni 1.1\" model"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "Image-2-Video/Text-2-Video: Support output resolution settings"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Storytelling: Output duration supports 5-second intervals starting from 15s (15s, 20s, 25s...)"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "My GenAI Creations: Add a \"Recents\" row supporting sort-by-time and filter-by-feature/media"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "AI Search Title"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Add a [+] button on the preview thumbnail to quickly add items to the timeline"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Speech-2-Text: Support more languages (Ukrainian, Romanian, Czech, Hungarian, Malay)"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "New Qt Framework (Timeline Phase-2) (Internal Release)"
+    },
+    {
+     "priority": "2",
+     "category": "Engine",
+     "title": "Video effect with sound"
+    },
+    {
+     "priority": "2",
+     "category": "Engine",
+     "title": "Update to OpenVINO 2026.2 for NVL support"
+    },
+    {
+     "priority": "2",
+     "category": "Engine",
+     "title": "Update engine for Intel NVL support"
+    },
+    {
+     "priority": "2",
+     "category": "Engine",
+     "title": "TTColor support D3D"
+    },
+    {
+     "priority": "2",
+     "category": "Engine",
+     "title": "TTLighting support D3D"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "TTI: Gemini 2.5 & GPT-Image-1 & GPT-Image-1.5 sunset"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "[Timeline Editing Efficiency] Refining Dynamic Timeline Duration Behavior"
     },
     {
      "priority": "1",
      "category": "UI",
-     "title": "Template page support category"
+     "title": "Increase the subtitle font size and brightness to improve readability"
+    },
+    {
+     "priority": "2",
+     "category": "MX",
+     "title": "Refine blue bubble style and add CMS support queries (Phase 2)"
     },
     {
      "priority": "1",
-     "category": "UI",
-     "title": "Add model information in recent task (I2V/T2V/TTI)"
+     "category": "CEIP",
+     "title": "CEIP for 25.0.10 Scope"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] Video Effect: Light (4) + Split (9) + Halloween (3)"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] PiP Animation: In (19)"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] Video Effect with sound (30)"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "25.0.10.4",
+   "gm": "2026-10-27",
+   "items": [
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Video Enhancement: Upgrade to the BytePlus Solution (Phase 1: Single File)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Add \"Library Preview\" back"
+    },
+    {
+     "priority": "2",
+     "category": "Engine",
+     "title": "Speech-2-Text: Switch to 11Labs Solution (Replacing Azure)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Filter specific AI models from the model list and remove \"Character Motion Swap\"/\"Video Edit by Chat\"/\"AI model lab\" + \"Image-2-Video's Template Tab\"entries (Separate Build)"
+    },
+    {
+     "priority": "0",
+     "category": "UI/UX",
+     "title": "First-Time Timeline Track Order Dialog for All Users"
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "Add a blue bubble to inform users about the Dark/Light Mode setting"
+    },
+    {
+     "priority": "3",
+     "category": "Others",
+     "title": "MyEdit Backend API: Account-Level Rate Limit for AI Feature"
+    },
+    {
+     "priority": "2",
+     "category": "MX",
+     "title": "CLToaster Optimization"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "25.0.11",
+   "gm": "2026-11-24",
+   "items": [
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Video Enhancement: Upgrade to the BytePlus Solution (Phase 2: Batch Processing Support)"
     },
     {
      "priority": "1",
-     "category": "UI",
-     "title": "Result video, image with AIGC Watermark (visible) + 掛上 meta data"
+     "category": "GAI",
+     "title": "Agentic Editor (Phase 3): Interop PhD via MCP"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Music Generator (Lyria 3 + UI revamp)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Support “Background Fill” settings for videos and images"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Storytelling: Allowing AI to analyze the user's footage and automatically generate 3 story directions"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Storytelling: Support Ita, Ptb, Nld, Chs languages"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "AI Storytelling: Automatically apply \"Background Fill\" to media with different aspect ratios"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Import: Support webp format"
     },
     {
      "priority": "1",
-     "category": "UI",
-     "title": "Storytelling template selection relayout for better understanding (to increase user retention)"
+     "category": "Feature",
+     "title": "Support Quick Editing: Chroma Key"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Support emoji for 2D title/subtitle editing"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Agentic Editor: MCP Support (Intel CES Demo)"
     },
     {
      "priority": "1",
+     "category": "Feature",
+     "title": "UI Revamp: Speech Enhancement, AI Audio Denoise, AI Wind Removal, AI DeReverb"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "[Timeline Editing Efficiency] Support real-time preview when dragging the Timeline / Clip Marker"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "[Timeline Editing Efficiency] Support real-time preview when moving the In/Out marker in Range Selection"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "AIGC Watermark: C2PA metadata signing service"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "New Qt Framework (Timeline) (Formal Release)"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Voice Cloning: Update to eleven_v4"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Education Version: Filter specific AI models from the model list and remove \"Character Motion Swap\" + \"AI model lab\" + \"Image-2-Video's Template Tab\" + \"Voice Clone\" entries + NSFW (Prompt/Image/Video Input)"
+    },
+    {
+     "priority": "2",
+     "category": "Engine",
+     "title": "Stabilizer support D3D"
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "[Subtitles Editing Efficiency] Support \"Save as custom preset\" to reuse subtitle styles across projects"
+    },
+    {
+     "priority": "2",
      "category": "UX",
-     "title": "Auto Captions UIUX Revamp"
+     "title": "[Timeline Editing Efficiency] Support adjusting volume without selection"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "[Timeline Editing Efficiency] Support \"Del\" hotkey for deleting selected keyframe(s) in Keyframe/Designer/Pan&Zoom Room"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Preview Object Selection (Move the Selected Object Even When Covered)"
+    },
+    {
+     "priority": "2",
+     "category": "MX",
+     "title": "Essential 1st-time Experience Improvement"
+    },
+    {
+     "priority": "2",
+     "category": "MX",
+     "title": "Refine motion tracking blue bubble"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Refine CEIP structure to reduce project file size"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Verify the digital signatures of downloaded transition/effect DLLs to reduce potential security risks"
+    },
+    {
+     "priority": "3",
+     "category": "Others",
+     "title": "PDStyleAgent: launch on demand instead of at logon"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Essential Build: Use inhouse AAC encode/decode"
+    },
+    {
+     "priority": "3",
+     "category": "Others",
+     "title": "One-Time Free Trial Mechanism Refinement"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Agentic Editor Command"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Copilot Update"
     },
     {
      "priority": "1",
-     "category": "UX",
-     "title": "Expand caption translation & to all supported UI languages"
+     "category": "CEIP",
+     "title": "CEIP for 25.0.11 Scope"
     },
     {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] PiP Animation: Out (7) + Video Effect (57)"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "25.1.0",
+   "gm": "2027-01-04",
+   "items": [
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "Agentic Editor (Phase 4): 3rd-Party MCP Integration (Claude Desktop, ChatGPT Desktop, Hermes Desktop)"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "Cover Designer"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "AI Mini Drama (Redirect to MyEdit; add entry point in Launcher only) (MyEdit: 12/30 FCS)"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "AI-Generated Content Labels (In-app Disclosure)"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "AI Video Enhancement: Frame rate max 2x source fps"
+    },
+    {
+     "priority": "2",
+     "category": "MX",
+     "title": "Onboarding Survey (validate TA, guide planning)"
+    },
+    {
+     "priority": "2",
+     "category": "MX",
+     "title": "Direct link to relevant learning center tutorial from each feature"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "UI Revamp: Set Alias Dialog"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "[Back-2-Basic] Support shuttling playback with J/K/L (Internal Release)"
+    },
+    {
+     "priority": "2",
+     "category": "Engine",
+     "title": "Agentic Editor (Iris): Replace Gemini with Luna"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Mariana Project: Peek-Message Refine (Phase 1)"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Mariana Project: Improve Unit Test Code Coverage"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Mariana Project: Save/Load Project Performance Tuning"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Mariana Project: PDR Project File Format Upgrade"
+    },
+    {
+     "priority": "3",
+     "category": "Others",
+     "title": "Remove Outdated Feature: AI Anime Video Effect"
+    },
+    {
+     "priority": "1",
+     "category": "CEIP",
+     "title": "CEIP for 25.1 Scope"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] Cover Designer Templates (78)"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "25.2.0",
+   "gm": "2027-02-02",
+   "items": [
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "Long Video to Shorts"
+    },
+    {
+     "priority": "1",
+     "category": "Cool AI",
+     "title": "Text-based Editing (Phase 2) (Remove Filler Words)"
+    },
+    {
+     "priority": "1",
+     "category": "Cool AI",
+     "title": "Subtitle: Word Animation (Animated highlight on characters)"
+    },
+    {
+     "priority": "1",
+     "category": "Cool AI",
+     "title": "Subtitle: Custom Vocabulary"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Adjustment Clip"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Stylized Text (花字) with new templates (Support AI search)"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Sound Effect Generator (11 Labs)"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Replace support reference image"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Video Enhancement (V3): New Fast Mode at Lower Cost"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Feature Lab"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "AI Color Match (Person segmentation as protection mask)"
+    },
+    {
+     "priority": "2",
+     "category": "Cool AI",
+     "title": "Auto Beat Detection with markers"
+    },
+    {
+     "priority": "2",
+     "category": "Cool AI",
+     "title": "AI Search (Video Effect)"
+    },
+    {
+     "priority": "2",
+     "category": "Cool AI",
+     "title": "AI Search (Transition)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "ITV Template Action ID & Style ID from build to CMS"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "UI Revamp: Brand-New Standalone Webcam Dialog"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "UI Revamp: Crop/Rotate, Pan/Zoom"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "UI Revamp: Video Trim, Audio Trim, Track Manager"
+    },
+    {
+     "priority": "2",
+     "category": "Engine",
+     "title": "Denoise support D3D"
+    },
+    {
+     "priority": "2",
+     "category": "Engine",
+     "title": "Speech-2-Text: Upgrade to 11Labs v3"
+    },
+    {
+     "priority": "2",
+     "category": "Engine",
+     "title": "MGT: Support exporting thumbnails and WebP files with alpha transparency"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Mariana Project: Peek-Message Refine (Phase 2)"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Mariana Project: Improve Unit Test Code Coverage"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Mariana Project: Code Quality Improvement"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Agentic Editor Command"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Copilot Update"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Boomerang: Support reporting ap hangs"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "One-click log and DxDiag collection via support link"
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "Launcher: Enable multi-selection for batch deletion"
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "Display a clickable breadcrumb path in the Media Room for quick navigation between folder levels"
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "Relocate Missing Files support display missing files with warning icons for relocation in Library"
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "Keyframe: Support cut/copy/paste/select all keyframes by context menu and hotkeys"
+    },
+    {
+     "priority": "2",
      "category": "UX",
-     "title": "MGT: Text Color and Graphics Color panel layouts should be consistent"
+     "title": "LUT: Add a Popular category and sync category structure with PDRM"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "BGM Search Behavior Change (Find music in all libraries with one search)"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Media Room: Refine Category Structure"
+    },
+    {
+     "priority": "1",
+     "category": "CEIP",
+     "title": "CEIP for 25.2 Scope"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] Stylized Text Templates (362)"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] Video Effect (51)"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] LUT (254)"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "25.3.0",
+   "gm": "2027-03-25",
+   "items": [
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Video Generator (First & End Frames)"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Extend (Makes video longer)"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "Travel Map"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "Auto Edit (v2): AI Editing Templates & Media Matching"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "Agentic Editor: MCP Phase 2 (Media Search, Normalize Audio, Color Match, etc.)"
+    },
+    {
+     "priority": "1",
+     "category": "Cool AI",
+     "title": "AI Recommend (BGM) (Based on media in the current project/timeline)"
+    },
+    {
+     "priority": "2",
+     "category": "Cool AI",
+     "title": "AI Search (Title Animation)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Stroke (After auto cutout)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "YouTube Chapters: Import chapters into the YouTube description when uploading"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Hover Preview in Media Library"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "[Back-2-Basic] Support shuttling playback with J/K/L"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "[Back-2-Basic] Support syncing user settings and customizations across devices (e.g. My Favorites, Custom Templates, Keyboard hotkey, Preferences...)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "[Timeline Editing Efficiency] Multiple-selection for Title"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "UI Revamp: Try-Before-Buy, gettyimages, Audio Setup, Quality Profile Setup, Recording Preferences, Audio Ducking, Brand Kits"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Title Designer & Title Quick Editing: Support \"Glow\" setting (type, color, intensity, range, angle)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "BGM (Soundstripe) Re-categories"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Dual SID Mechanism"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Agentic Editor Command"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Copilot Update"
+    },
+    {
+     "priority": "1",
+     "category": "CEIP",
+     "title": "CEIP for 25.3 Scope"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Subtitles Room: Support auto-saving the setting"
+    },
+    {
+     "priority": "2",
+     "category": "UI",
+     "title": "Title/MGT/Sticker thumbnail style update (replace old sky BG with alpha BG and apply custom color code from CMS settings)"
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "Customize Keyboard Hotkeys Dialog Revamp"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Media Library Undo/Redo Behavior"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] Title Animation: ? + Remove Outdated Animation: ?"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] TBD"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "25.5.0",
+   "gm": "2027-05-06",
+   "items": [
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "Subtitle: Bilingual/Translation"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Auto Color Correction (Auto Tone) (Edge)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Auto White Balance"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "Chart Animation (Excel to chart)"
+    },
+    {
+     "priority": "3",
+     "category": "GAI",
+     "title": "Image Reflection Removal"
+    },
+    {
+     "priority": "2",
+     "category": "Cool AI",
+     "title": "AI Object Removal (Image) (Edge)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Support 360° 8K with GPU acceleration and AI main object detection"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "[Timeline Editing Efficiency] Multiple-selection for PiP Quick Editing (Video/Image/Audio)"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "[Back-2-Basic] Support quick preview mode (hover over timeline to preview without playback)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "[Back-2-Basic] Split via Blade / Single Click / Ctrl+B"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "[Back-2-Basic] Support quickly split and delete clip by [Delete Left] / [Delete Right] button and hotkey"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "[Back-2-Basic] Support \"Select Range\" dialog when dragging media from library to replace a timeline clip without affecting timeline structure"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "SoundFX support free/paid setting via CMS (Separate CMS link for 365/essential)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Import: Support SVG format"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Agentic Editor Command"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Copilot Update"
+    },
+    {
+     "priority": "2",
+     "category": "UI",
+     "title": "Sticker thumbnail style update (apply custom color code from CMS settings)"
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "Refine the current notification flow for import unsupported files"
+    },
+    {
+     "priority": "2",
+     "category": "MX",
+     "title": "GettyImages: Reduce monthly downloads to 10 with BB upsell at 5 and 0 remaining"
+    },
+    {
+     "priority": "1",
+     "category": "CEIP",
+     "title": "CEIP for 25.5 Scope"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] TBD"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "25.6.0",
+   "gm": "2027-06-17",
+   "items": [
+    {
+     "priority": "4",
+     "category": "Feature",
+     "title": "Face Retouch (Skin Smooth, Eye Brighten, Eye bag, Conceal) (Video)"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Curve text"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Multi-Cam UI Revamp & UX Optimization"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Keyframe Room UI Revamp & UX Optimization"
+    },
+    {
+     "priority": "3",
+     "category": "Feature",
+     "title": "Music Auto-fit: 配樂自動符合影片長度"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Extender (Image) (cloud)"
+    },
+    {
+     "priority": "3",
+     "category": "Feature",
+     "title": "UI Revamp: Audio Editor"
+    },
+    {
+     "priority": "3",
+     "category": "Feature",
+     "title": "Auto-group Footage by Date / GPS Location"
+    },
+    {
+     "priority": "3",
+     "category": "Feature",
+     "title": "[Back-2-Basic] Slideshow Revamp & Support more templates"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "[Back-2-Basic] Support personal media library with cloud storage for reusable assets across projects"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "[Back-2-Basic] Support project version history to allow reverting to previous edit states"
+    },
+    {
+     "priority": "3",
+     "category": "Feature",
+     "title": "[Back-2-Basic] Supports exporting selected clips in the timeline"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Add \"Feather\" option to Face Blur effects"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Agentic Editor Command"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Copilot Update"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "[Subtitle] Refine the subtitle default position for 9:16 apect ratio"
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "[Timeline] The audio part of missing video and missing audio disappears from the timeline after clicking [Cancel] in the \"Locate Media Files\" dialog"
+    },
+    {
+     "priority": "1",
+     "category": "CEIP",
+     "title": "CEIP for 25.6 Scope"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] TBD"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "26.0.8",
+   "gm": "2027-07-29",
+   "items": [
+    {
+     "priority": "3",
+     "category": "Feature",
+     "title": "Text-based Editing (Phase 3) (Speaker identification)"
+    },
+    {
+     "priority": "3",
+     "category": "Feature",
+     "title": "[Back-2-Basic] Multiple timeline for complex edits"
+    },
+    {
+     "priority": "3",
+     "category": "Feature",
+     "title": "[Back-2-Basic] Support compound clip"
+    },
+    {
+     "priority": "3",
+     "category": "Feature",
+     "title": "[Back-2-Basic] Support Slide Edit to adjust clip content without affecting timeline structure"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Agentic Editor Command"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Copilot Update"
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "Voice Over Room Revamp"
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "[Subtitle] Suppport safe zoom area to help the user easily setting the subtitle position"
+    },
+    {
+     "priority": "1",
+     "category": "CEIP",
+     "title": "CEIP for 26.0.8 Scope"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] TBD"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "26.0.9",
+   "gm": "2027-09-09",
+   "items": [
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "[Timeline Editing Efficiency] Support cut/copy/paste/select all subtitle by context menu and hotkeys"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "[Tile Advanced Editing] Dropper tool only picks colors from Video Preview, not the entire UI"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Multiple-selection for Adv. Title/PiP Quick Editing"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Support direct selection of smaller objects overlapped by larger ones in the Preview"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Support font face color adjustment with applied gradient preset in Title Quick Editing"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "[Title Quick Editing / Adv. Title Editing] Support syncing the partial selection between text field and preview"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Support country-based content prioritization for Stickers (CCJK mechanism)"
+    },
+    {
+     "priority": "2",
+     "category": "UI/UX",
+     "title": "[Storytelling] Support trim/select range for imported audio"
+    },
+    {
+     "priority": "2",
+     "category": "MX",
+     "title": "Add holiday icons to seasonal category labels"
+    },
+    {
+     "priority": "2",
+     "category": "MX",
+     "title": "I2V, TTI, TTV: Support \"Enhance Current Prompt\" feature for custom prompt"
+    },
+    {
+     "priority": "2",
+     "category": "MX",
+     "title": "Image-2-Video: Add Inspiration Gallery"
+    },
+    {
+     "priority": "2",
+     "category": "MX",
+     "title": "Text-2-Image: Add Inspiration Gallery"
+    },
+    {
+     "priority": "2",
+     "category": "Others",
+     "title": "Agentic Editor Command & Copilot Update"
+    },
+    {
+     "priority": "1",
+     "category": "CEIP",
+     "title": "CEIP for 26.0.9 Scope"
+    },
+    {
+     "priority": "2",
+     "category": "Content",
+     "title": "[New] TBD"
     }
    ]
   }

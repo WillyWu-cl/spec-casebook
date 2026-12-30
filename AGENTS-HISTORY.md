@@ -661,6 +661,46 @@ belongs to no skill.
   originals at checkpoints; the hub keeps every original (no limit yet); removed folders are moved aside, never
   deleted. Found on the way: this Mac's hub setting was gone and its folder followed the old repository address.
   Left to the user: Remote Login, starting the shared server, `--with-pages` and `autostart`.
+- **Saves from any computer and on the hub (2026-12-29).** User, the day the pages had been made to say why they
+  could not save on the hub and from another computer: "save should be made to work on any computer like the pm
+  question save, same for other buttons". Asked where a Save made on the hub should go (the hub's folder, or passed
+  on to a working computer): "save it on the hub, is it possible to send a https package back or something to the
+  related device to mark them saved?". Asked which of the buttons the hub refused should work there too (AT mark, Not
+  AT-capable, Confirm AT, Skip, Link job, a CS issue's version and category, the escaped bugs' tags, Design
+  decisions and scope): "All of them". Agreed with the user: the other protections stay (pages of another site, JSON
+  only, the passcode session, size limits); a write from another computer carries the name its reader typed and is
+  never silently the owner's; the hub saves at once in its own folder; since the hub cannot reach a working computer,
+  the working computers ask it, as they do for answers (same address from `hub.json`, plain http on the office
+  network, same passcode rule), apply a save whole or not at all, never over their own newer work (a conflict a
+  person can see and settles with `hub.ts saves take|keep`), and tell the hub, whose pages show which computers have
+  taken a save; a fetched save may write only the files that kind of save writes, inside `library/` and `at/`. This
+  reverses "the table's Save stays with the computer running the server" (2026-12-28), "table saves are refused
+  there" (the hub, 2026-12-11), "The hub saves nothing" for the library's marks (2026-12-28) and the `save_off`
+  reasons added earlier the same day. The agent's calls: one journal for every kind of write, made by comparing the
+  files before and after; marks merged one by one in files that hold many; a conflict's files left out of that
+  computer's pushes until it is settled. After three reviews the same day (work was being lost on the way back):
+  a taken save is checked again at every fetch (git puts old files back with new times); a table's AT mark and
+  its job link are one mark, not fields; a push that could not ask leaves tables and marks out (it went on
+  before); taking never puts an older save over a newer; a checkout that is behind is told so and cannot `keep`;
+  one page's Saves by different writers are different versions; a failed write on the hub is put back, not
+  journaled; a Design block names a run by name only; 「Link job」 from another computer takes only a Jenkins the
+  checkout already names, and the environment's Jenkins sign-in goes only there. Left open: computers fetching
+  from a hub that asks for a passcode (until then its pages say so, pushes to it go on, and the hub names and
+  restores a saved file a push replaced), the journal's English labels, and whether To do comments, step marks
+  and wishes (the state folder's own) should travel too.
+- **A file git wrote goes only over a copy git knows (2026-12-30).** Found by the agent on the hub computer, not
+  asked for by anyone: after a `git pull` of 7 commits in the working checkout, `node scripts/hub.ts push pdr --light`
+  would have replaced the hub's `library/pdr/summary.android.json` (written 10:48 UTC on 2026-12-29 by another
+  computer; git's copy was committed 09:52 UTC) and `library/pdr/knowledge/inbox.md` (8 entries on the hub that git
+  never had), because git gives a file it writes the time of the pull and `rsync -u` sends the newer file. That day
+  it was stopped by hand (the two local files' times set just before the hub's). The rule was then built in a
+  session of its own, which weighed 「use the commit's time instead of the file's」 against 「never send over a copy
+  git never had」 and took the second: the repo commits a day's files in one commit, so a commit's time is later
+  than much of the work it could replace. Measured before building, read only: a fresh checkout against the hub's
+  folder would have replaced 52 files there that were never committed (most of them `library/phd/` knowledge,
+  requests and one table, on the hub since 2026-12-23). Added without being asked, and said so: `--git-over-hub`
+  (a held file otherwise has no way through) and `POST /__copies` on the hub's pages (the push key reads no file).
+  User, on the report: "commit and push, then merge to main" (`scripts/PAGES.md` › *The hub*, `lib/hub.ts` › PULLED).
 - **The pages server restarts itself (2026-12-18).** User: "some parts of the pages can refresh without reloading
   the entire page, some parts require reloading the entire page, and some parts require stopping and starting the
   pages/hub again … is it possible to make it so that the page can refresh without reloading the entire page or
@@ -834,3 +874,99 @@ belongs to no skill.
   it should not only have feature, it should also have "general modification" or "dashboard improvement" etc.
   putting these as separate sub tabs also works」. Built as a kind on each wish and the kinds as the chips above the
   list. The agent's calls: a fourth kind 「Other」, and a dashboard improvement shown under every product and platform.
+- **To do is global (user, 2026-12-29).** 「for the todo tab, how feasible is it to make it a global thing and no longer
+  a per product/platform combination thing? provide a breakdown and a plan for changing it」. The breakdown found the
+  page already receives every product's and platform's summary (`allSummaries`) and only its rendering picked one, so
+  a global view is a change to `renderNext`; one merged summary was advised against: every run would rewrite
+  products it never looked at, one file would conflict between computers, it would be out of date whenever anything
+  anywhere moved, and it would undo 「each product and platform is its own」 (2026-12-07). The plan had five phases;
+  the user chose 「Build phase 1」: the global view over the summaries as they are. Not built: a list of what blocks
+  a GM across products with a filter by person (owner names are written several ways, 「Ethan」 / 「Ethan Hsu」, and
+  PowerDirector names no `qa_owner`), and an agent-written headline across products. Decided by the agent and open
+  to change: sections in the menus' order, the AT card and comments folded inside a section, one comment thread per
+  product and platform, the filter kept in the address and not remembered by the browser.
+- **To do: GM blockers across products, whose steps (user, 2026-12-29, 「Build phase 2」).** The second phase of the plan
+  above: a list of what blocks a GM across products ordered by GM date, with a filter by person. The summaries named
+  one person two ways (「Ethan」 on three tables, 「Ethan Hsu」 on one named by hand), so `library/people.json` got
+  `aliases` and the page, `save` and the facts go through it; only that pair was merged, because the repo already
+  reads the login ETHAN_HSU as 「Ethan」. The plan also said to name a `qa_owner` for PowerDirector: not done, since
+  the user had ruled on 2026-12-22 「for now leave them as QA, there is jira tickets that could be checked」; those
+  steps are listed under 「No one named yet」. Decided by the agent and open to change: the filter is a menu beside
+  Version and narrows the whole tab, not the list alone; the list follows the Version menu (the next GMs by
+  default); it shows a step without its why and its marks; the person chosen is kept in the address only.
+- **To do: the overview across products (user, 2026-12-29, 「continue to the next phase」).** The plan's last phase, set
+  down as optional (「only if the computed digest is not enough」); its phases 3 and 4, rules and checks, had been
+  done with each build, so this was the one left. One merged summary had been advised against, so the overview is not
+  one: it is a headline made of the saved summaries and of nothing else, in a file of its own, written after them.
+  Decided by the agent and open to change: it is out of date when a summary is saved again, not when figures move;
+  at a run's wrap-up it is written with the other summaries as they stand (their versions and listed steps, not
+  their headlines); it shows only with no filter; it takes no comments. The first one was left to be written with
+  the next refresh of the four summaries, all out of date that day.
+- **To do: one concise page, key points per combination (user, 2026-12-29, after the three phases above).** 「I guess I
+  wasn't clear enough? I meant that making a page that includes all products and platforms together, so they're all
+  on one page and is more concise and only include key points for each combination」. The agent had read 「global」 as
+  every product's and platform's full list on one tab, stacked as sections (phase 1), and built two more phases on
+  it without once showing a sketch of the page. Changed the same day: the page of every product and platform is a
+  grid of compact cards (headline, next GM, how many steps block it and who has them, the figures that are not zero,
+  one line for AT); the full list is one click away and unchanged; the cross-product list of GM blockers moved under
+  the cards and starts folded; the name in the top bar leads to this page. Kept from the phases: the menus as
+  filters, the by-person menu, one spelling per person, the overview across products. The skill now holds the
+  headline to about 45 words, since a card shows it. Lesson kept as a page rule: a page that gathers several
+  products shows key points, and its shape is agreed before it is built.
+- **To do is a section of its own, like GAI (user, 2026-12-29).** After keeping the concise page (「Yes, keep it」),
+  the user asked: 「would it be better to just remove todo tab from all the combinations and make it its own thing
+  like the GAI one?」. The agent's answer was yes: on the To do tab the two top menus were a filter (「All products」,
+  「All platforms」) and on every other tab they picked one product and platform, so changing tabs changed what the
+  menus showed; a section on the products' layer, as GAI is, ends that, makes To do the page the name leads to and
+  keeps one pattern. Named as its costs: one more click from a product's tabs to its list, no product or platform
+  filter, and new addresses. The user: 「Yes, build it」. Built the same day: To do is the first choice of the first
+  menu with no platform menu and no tab row; a product's row has five tabs and ends with a 「To do」 link to that
+  product's and platform's full list; a full list opens with the way back and its product and platform; addresses
+  from when it was a tab still open the same view. Decided by the agent and open to change: the link and its
+  one-word label, the larger name on a full list, no product filter on the page of every product, and that To do
+  chosen in the menu always opens that page.
+  **The checkout was 15 commits behind main, where the GAI section lives.** The To do work was committed locally,
+  replayed on the newest main in a scratch copy (conflicts in the Dashboard template, `pages.ts`, the four
+  summaries and five rule and doc files), tested there, and this checkout was then moved to it in one step, since
+  other sessions had uncommitted files here. Four ledgers of theirs had rows that main had also added to: their rows
+  went back after main's, and where main had taken the same number they were renumbered after main's last, with
+  every citation (README › *Bring your branch up to date with main*): AI Music Generator's REQ-008 and REQ-009 became
+  REQ-009 and REQ-010, Reel Creator Opus's REQ-056 to REQ-064 became REQ-057 to REQ-065, and the PowerDirector
+  knowledge inbox's I-419 to I-427 became I-421 to I-429. The PowerDirector Android summary was written again for
+  the 15 design eBugs the update brought in, then the overview.
+- **Roadmaps of the desktop and web products on the Dashboard (user, 2026-12-29).** 「for the dashboard for the other
+  features」, with three Kanban workbooks pasted and labelled 「PDR / PHD　PC」, 「MyEdit / BIz」 and 「Promeo PC」. Until
+  then only PowerDirector and PhotoDirector on iOS and Android had a roadmap; every other product and platform of
+  the menus was dimmed or showed customer support only. Built as: a product's roadmap may name several tabs
+  (`product.json` › `roadmap.sources`), each giving only its own platforms into the one `releases.json`; the reader
+  (`lib/roadmap.ts`) takes the four layouts those workbooks use beside the mobile one; a product or platform with a
+  roadmap and no table is offered in the menus and shows its versions and items; Promeo and MyEdit Biz are new
+  product folders holding only that setting. The two mobile tabs read byte for byte as before (checked against the
+  live sheets, old reader against new), and every new tab was checked row by row against a count made apart from
+  the reader.
+  The agent's calls, not the user's, each a line of `product.json` or of the reader to change: **Mac too**
+  (the PC workbook holds 「PDR Mac」, and PhotoDirector's one tab is 「PhD PC_Mac」), though the message said PC;
+  **MyEdit Web and MyEdit Biz under PC and Mac**, the same releases on both, since the repo has no web platform and
+  the product's support data already calls it 「web on PC and Mac」; **MyEdit Biz as a product of its own**, not a
+  platform of MyEdit Web (its own tab and version line); **not read**: MyEdit App Kanban (its 2027 rows repeat old
+  version numbers, so the next iOS release cannot be told from a past one) and Promeo's iOS and Android Kanbans (no
+  version on any row since 2025); **a dated row with no version number is left out with its items**, as on mobile,
+  which drops the server-side model and content updates of the desktop tabs and PowerDirector Mac's 「Dec.」 content
+  release (GM 2026-12-29); **an FCS date where the sheet has no GM date**, labelled FCS on the page (all of Promeo);
+  **two-part versions padded to three** (Promeo 「8.26」 shows as 8.26.0), as mobile versions always were, and a
+  four-part one kept as written; **no To do card** for a platform with a roadmap and no table (under way needs a
+  table or a draft, 2026-12-07).
+  **Built apart from the checkout.** The checkout had another session's uncommitted edits in the same Dashboard
+  files and was three commits behind main (the To do section), so this was built in a worktree on a branch cut from
+  main (`roadmap-other-products`), its servers and reads run with a scratch state folder so nothing was pushed to
+  the hub and the shared `roadmap-checked.json` was not touched. Main moved seven commits on while it was built
+  (the saves from any computer); the branch was moved onto it before hand-over, with two small conflicts.
+  **Two reviewers, apart from the builder, found what the builder had not:** a search on a platform with no table
+  looked only in the version shown; a product without the reader's platform changed the reader's choice for good
+  (PowerDirector opened on its PC roadmap after a visit to Promeo); a tab shared by two platforms could lose one
+  of them without a word. All three were fixed; the last two are pinned by tests, the search by driving the page's
+  own script over every view. A third pass, on the finished branch, found the platform choice lost again after a
+  reload or Back (the address now carries it), and four ways a sheet one edit away from today's would be misread
+  with no error (a dated row with no OS joining the release above once a broken head cell is mended; an item naming
+  a release with no date yet filed under the one above; a half-filled row ending a release; a stop word matching
+  the start of a title): each fixed with its test, the eight live tabs reading the same before and after.

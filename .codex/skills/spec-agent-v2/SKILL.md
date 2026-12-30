@@ -229,7 +229,10 @@ page, `…/cases/`), **Progress** (the run plan, `…/progress/`), **Results** a
 (the design check, figma skill), with one
 shared tab bar holding the only English / 中文 switch; each row's **Coverage →** opens the coverage page on that case
 (its requirements, their spec boards and the controls it presses), **Results →** its run records with the screenshots
-and the pass / fail / block reason, and Save works only on this computer:
+and the pass / fail / block reason. Save works from any computer that has the page open and on the hub (user,
+2026-12-29), recorded under the name a reader on another computer or on the hub types (`manifest.json ›
+approved_by`; the owner's own Save carries none); a Save made on the hub reaches this checkout by itself (`node
+scripts/hub.ts saves`; `scripts/PAGES.md` › *Saves from any computer and on the hub*):
 
 - Each row: edit any text inline, change Priority, **Keep** or **Delete**. Rows marked `removed` default to Delete.
   `+ Add case` opens a free-text box under that section's header (user, 2026-10-28), not a blank row: the reviewer

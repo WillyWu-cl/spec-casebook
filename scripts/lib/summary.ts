@@ -1,4 +1,4 @@
-// The Dashboard's 「To do」 tab (user, 2026-12-07): per product and platform, a summary of what is to be done
+// The Dashboard's 「To do」 (user, 2026-12-07; its first tab then, a section of its own since 2026-12-29): per product and platform, a summary of what is to be done
 // next for the agentic versions still under way and for the AT side, written by an agent (Claude or Codex), with
 // comments from anyone who can open the pages.
 //
@@ -90,11 +90,24 @@ function byFile<V>(file: string, read: () => V): V | null {
 
 /** The name the team uses for an eCL login: library/people.json › names where it has one (「ALLENCW_CHEN」: 「Allen」),
  *  else the login's first part (「ETHAN_HSU」 → 「Ethan」). */
+// (people.json is read whole and kept once: `names` and `aliases` are picked from the same kept read)
+const people = (): { names?: Record<string, string>; aliases?: Record<string, string> } => { const file = join(LIBRARY, 'people.json'); return byFile(file, () => json(file)) ?? {}; };
 export function personName(login: string): string {
-  const file = join(LIBRARY, 'people.json'), named = byFile(file, () => json(file)?.names)?.[login.toUpperCase()];
+  const named = people().names?.[login.toUpperCase()];
   const first = login.split(/[_.\s]/)[0] ?? '';
   return text(named, 30) || (first ? first[0].toUpperCase() + first.slice(1).toLowerCase() : '');
 }
+/** One spelling per person (user, 2026-12-29: To do lists a person's steps across products, and one person
+ *  was 「Ethan」 on some tables and 「Ethan Hsu」 on another): library/people.json › aliases gives the name the team
+ *  uses for another spelling, whatever its case; a name it does not list stays as written. */
+export function teamName(name: unknown): string {
+  const n = text(name, 30), a = people().aliases ?? {}, k = n && Object.keys(a).find(x => x.toLowerCase() === n.toLowerCase());
+  return (k && text(a[k], 30)) || n;
+}
+/** The people an `owner` names (「Ethan Hsu / Allen」), each by the team's spelling, each once. */
+export const ownerNames = (owner: unknown): string[] => [...new Set(String(owner ?? '').split(/\s*[\/,、，]\s*/).map(teamName).filter(Boolean))];
+/** An `owner` with every name in the team's spelling: what a saved step holds and what the page shows. */
+export const teamOwner = (owner: unknown): string => ownerNames(owner).join(' / ');
 /** Who filed the table's eBugs (user, 2026-12-16: the eBug filing of a run says who owns the table): the Creator of
  *  every ticket in its batches' filed_bugcodes.json, the one with the most tickets first. */
 export function filersOf(feature: string, platform: string): string[] {
@@ -109,7 +122,7 @@ export function filersOf(feature: string, platform: string): string[] {
  *  <platform>; they win), else the people who filed its eBugs, else nobody yet. */
 export function ownersFrom(feature: string, platform: string): { names: string[]; from: 'named' | 'filed' | 'none' } {
   const file = join(LIBRARY, feature, 'feature.json'), o = byFile(file, () => json(file))?.owners?.[platform];
-  const named = Array.isArray(o) ? o.map(n => text(n, 30)).filter(Boolean) : [];
+  const named = Array.isArray(o) ? [...new Set(o.map(teamName).filter(Boolean))] : [];
   if (named.length) return { names: named, from: 'named' };
   const filed = filersOf(feature, platform); return { names: filed, from: filed.length ? 'filed' : 'none' };
 }
@@ -117,7 +130,7 @@ export const ownersOf = (feature: string, platform: string): string[] => ownersF
 /** Name who tests a table on one platform (kept in git, in the feature's feature.json); no names clears it. */
 export function setOwners(feature: string, platform: string, names: string[]): string[] {
   if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(feature) || !PLATFORMS.includes(platform) || !existsSync(tableDir(feature, platform))) throw new Error(`No table ${feature} on ${platform}`);
-  const file = join(LIBRARY, feature, 'feature.json'), cur = json(file) ?? {}, clean = [...new Set(names.map(n => text(n, 30)).filter(Boolean))].slice(0, 6);
+  const file = join(LIBRARY, feature, 'feature.json'), cur = json(file) ?? {}, clean = [...new Set(names.map(teamName).filter(Boolean))].slice(0, 6);
   const owners = { ...(cur.owners ?? {}) }; if (clean.length) owners[platform] = clean; else delete owners[platform];
   const { owners: _was, ...rest } = cur; writeJson(file, { ...rest, ...(Object.keys(owners).length ? { owners } : {}) });
   return clean;
@@ -127,7 +140,7 @@ export function setOwners(feature: string, platform: string, names: string[]): s
  *  qa_owner › <platform>; '' when the product names nobody, and the step then says 「QA」. */
 export function qaOwner(product: string, platform: string): string {
   const file = join(LIBRARY, product, 'product.json');
-  return text(byFile(file, () => json(file))?.qa_owner?.[platform], 30);
+  return teamName(byFile(file, () => json(file))?.qa_owner?.[platform]);
 }
 
 /** Who looks after the AT code's run results of a product on one platform (user, 2026-12-17: a To do step about the
@@ -135,20 +148,24 @@ export function qaOwner(product: string, platform: string): string {
  *  results_owner › <platform>; '' when the product names nobody. */
 export function atResultsOwner(product: string, platform: string): string {
   const file = join(LIBRARY, product, 'product.json');
-  return text(byFile(file, () => json(file))?.at?.results_owner?.[platform], 30);
+  return teamName(byFile(file, () => json(file))?.at?.results_owner?.[platform]);
 }
 
-/** Why the table's cases are blocked: each case at its newest result, the blocked ones grouped by the first sentence
- *  recorded, the three largest groups. */
+/** Why the table's cases are blocked: each case the table holds at its newest result, the blocked ones grouped by the
+ *  first sentence recorded, the three largest groups. */
 function blockedWhy(feature: string, platform: string): { n: number; why: string }[] {
   const dir = join(tableDir(feature, platform), 'runs'), best = new Map<string, { at: number; result: string; why: string }>();
+  // only the cases the table holds now, as the Dashboard counts them (lib/boards.ts latestTally). Found 2026-12-29: a
+  // row taken out of a table kept its old Blocked result here, so the groups added up to more than the card's
+  // Blocked (82 against 32 on one table) and the largest group was of cases that no longer exist.
+  const csv = join(tableDir(feature, platform), 'cases.csv'), ids = byFile(csv, () => new Set(readRecords(readFileSync(csv, 'utf8')).filter(r => r.ID && r.Section !== 'MUI').map(r => r.ID)));
   let names: string[] = []; try { names = readdirSync(dir).sort(); } catch { return []; }
   for (const n of names) {
     if (n.startsWith('_')) continue;
     const c = join(dir, n, 'results.csv');
     const recs = byFile(c, () => readRecords(readFileSync(c, 'utf8')).filter(r => r.ID && r.Section !== 'MUI' && r.Result && !/^not run/i.test(r.Result))
       .map(r => ({ id: r.ID, at: Date.parse(r['Recorded At']) || 0, result: r.Result, why: String(r.Actual ?? '').split(/(?<=[.。])\s|\n/)[0].trim().slice(0, 160) }))) ?? [];
-    for (const r of recs) if ((best.get(r.id)?.at ?? -1) <= r.at) best.set(r.id, r);
+    for (const r of recs) if ((!ids || ids.has(r.id)) && (best.get(r.id)?.at ?? -1) <= r.at) best.set(r.id, r);
   }
   // cases stopped by the same earlier case (「Upstream TC-019: …」) are one group, shown with its first wording
   const groups = new Map<string, { n: number; why: string }>();
@@ -328,7 +345,8 @@ export const checkSteps = (list: unknown, what: string, features: Set<string>, t
     if (s.when === 'now' && s.by != null) throw new Error(`${at}: a "now" step has no "by"; a step with a date to meet is "plan"`);
     if (s.when === 'plan' && (!/^\d{4}-\d\d-\d\d$/.test(String(s.by ?? '')) || isNaN(Date.parse(s.by)))) throw new Error(`${at}: a "plan" step needs "by", the date it must be done by (YYYY-MM-DD)`);
     if (s.when === 'plan' && s.by < today) throw new Error(`${at}: "by" ${s.by} is already past; a step that is late is "now"`);
-    const owner = text(s.owner, 60);
+    // every name in the team's spelling (2026-12-29), so the page's list by person finds all of a person's steps
+    const owner = teamOwner(text(s.owner, 60));
     if (strict && !owner) throw new Error(`${at}: "owner" is missing: the person or people who do it, by name (the table's "owners" in the facts; the PM, RD or designer the files name); the team's name only when the files name nobody`);
     if (s.gm != null && typeof s.gm !== 'boolean') throw new Error(`${at}: "gm" is true (the version cannot reach its GM with this undone) or false`);
     if (strict === 'version' && s.gm == null) throw new Error(`${at}: "gm" is missing: true when the version cannot reach its GM with this undone, false when it can wait`);
@@ -382,6 +400,10 @@ export function saveSummary(product: string, platform: string, draft: any, by: s
 // ---- comments (anyone who can open the pages; user, 2026-12-07)
 const keyOf = (token: string) => createHash('sha256').update(token).digest('hex').slice(0, 20);
 const goodToken = (t: unknown): t is string => typeof t === 'string' && /^[\w-]{16,80}$/.test(t);
+/** The keys of the comments just deleted, kept here (never sent to a page) so an Undo gives each back to its writer
+ *  (2026-12-29, as lib/wishlist.ts does: an Undo pressed on the pages computer stored that browser's key, and the
+ *  writer on another computer could no longer delete their own comment). */
+const gone = new Map<string, string>();
 /** Add a comment. `token`: the browser's own secret, kept (hashed) so only that browser, or this computer, can delete it. */
 export function addComment(product: string, platform: string, body: { by?: unknown; text?: unknown; token?: unknown; restore?: any }): Comment {
   ok(product, platform);
@@ -391,9 +413,10 @@ export function addComment(product: string, platform: string, body: { by?: unkno
   if (t.comments.length >= 500) throw new Error('This thread is full (500 comments).');
   // an undone delete puts the comment back as it was (same id and time), for the browser that wrote it
   // (an id is a string, 2026-12-28 review: one sent as a one-item list passed the check and doubled another writer's id)
-  const r = body.restore, back = typeof r?.id === 'string' && /^[\w-]{6,40}$/.test(r.id) && !t.comments.some(c => c.id === r.id) && !Number.isNaN(Date.parse(r.at));
+  const r = body.restore, back = typeof r?.id === 'string' && /^[\w-]{6,40}$/.test(r.id) && !t.comments.some(c => c.id === r.id) && !Number.isNaN(Date.parse(r.at)), gk = `${product}.${platform}.${back ? r.id : ''}`;
   const c: Comment = { id: back ? String(r.id) : randomBytes(6).toString('hex'), at: back ? new Date(r.at).toISOString() : new Date().toISOString(), by: text(body.by, 60), text: words,
-    on: back && typeof r.on === 'string' ? r.on.slice(0, 40) : readSummary(product, platform)?.written_at ?? '', k: keyOf(body.token) };
+    on: back && typeof r.on === 'string' ? r.on.slice(0, 40) : readSummary(product, platform)?.written_at ?? '', k: (back && gone.get(gk)) || keyOf(body.token) };
+  if (back) gone.delete(gk);
   writeThread(product, platform, { ...t, comments: [...t.comments, c].sort((a, b) => a.at.localeCompare(b.at)) });
   return c;
 }
@@ -403,6 +426,7 @@ export function deleteComment(product: string, platform: string, id: string, tok
   if (!c) throw new Error('That comment is already gone.');
   if (!local && !(goodToken(token) && c.k === keyOf(token))) throw new Error('Only the browser that wrote a comment, or the computer running the pages, can delete it.');
   writeThread(product, platform, { ...t, comments: t.comments.filter(x => x !== c) });
+  if (c.k) { gone.set(`${product}.${platform}.${id}`, c.k); if (gone.size > 200) gone.delete(gone.keys().next().value!); }
   return c;
 }
 /** A reader asks for a new summary: kept until one is saved, and listed by `summary.ts due`. */
@@ -435,9 +459,10 @@ export function markStep(product: string, platform: string, key: unknown, mark: 
 export function summaryView(product: string, platform: string, products?: any[]) {
   const facts = summaryFacts(product, platform, products); if (!facts) return null;
   const s = readSummary(product, platform), t = readThread(product, platform), stale = !!s && isStale(s, facts);
-  // each step carries its key and a reader's mark; each comment says whether the summary shown was written with it in
+  // each step carries its key and a reader's mark, and its owner in the team's spelling whatever the saved summary
+  // wrote (one saved before 2026-12-29 may name a person two ways); each comment says whether the summary shown was written with it in
   // view (a summary from before 2026-12-07 has no list: then whatever is older than it)
-  const marks = s && t.marks_on === s.written_at ? t.marks ?? {} : {}, keyed = (scope: string, list: Step[]) => list.map(x => { const key = stepKey(scope, x); return { ...x, key, ...(marks[key] ? { mark: marks[key] } : {}) }; });
+  const marks = s && t.marks_on === s.written_at ? t.marks ?? {} : {}, keyed = (scope: string, list: Step[]) => list.map(x => { const key = stepKey(scope, x); return { ...x, ...(x.owner ? { owner: teamOwner(x.owner) } : {}), key, ...(marks[key] ? { mark: marks[key] } : {}) }; });
   const read = (c: Comment) => !!s && (s.comments_read ? s.comments_read.includes(c.id) : c.at < s.written_at);
   return { facts, summary: s ? { written_at: s.written_at, by: s.by, agentic: { ...s.agentic, versions: s.agentic.versions.map(v => ({ ...v, next: keyed(v.version, v.next) })) }, at: { ...s.at, next: keyed('at', s.at.next) } } : null,
     stale, changes: stale ? changesSince(s!.facts, facts).slice(0, 40) : [],
@@ -456,4 +481,67 @@ export function dueSummaries(products: any[] = listBoards()) {
     const why = [!v.summary ? 'not written yet' : '', v.stale ? `out of date (${v.changes.length} ${v.changes.length === 1 ? 'change' : 'changes'})` : '', v.asked ? `asked by ${v.asked.by || 'a reader'} ${v.asked.at.slice(0, 10)}` : '', v.summary && newComments ? `${newComments} new ${newComments === 1 ? 'comment' : 'comments'}` : ''].filter(Boolean);
     return { product, platform, why, ongoing: v.facts.versions.filter(x => x.ongoing).map(x => x.version) };
   })).filter(x => x.why.length);
+}
+
+// ---- the overview across products (user, 2026-12-29: the last phase of the global To do). Two or three sentences
+// over every product and platform, written by an agent from the summaries as saved: it sums up what they say, so it
+// is written after them and never from the library's facts. Kept in library/summary.json (committed). Out of date
+// when a summary it was written from has been saved again since, or one was added or dropped; a summary whose own
+// figures moved on is that summary's matter until it is written again.
+export type OverviewPart = { product: string; platform: string; written_at: string };
+export type Overview = { written_at: string; by: string; fingerprint: string; from: OverviewPart[]; headline: T };
+type Views = ReturnType<typeof allSummaries>;
+export const overviewFile = () => join(LIBRARY, 'summary.json');
+export const readOverview = (): Overview | null => byFile(overviewFile(), () => json(overviewFile()));
+/** The summaries an overview stands on: which ones, and when each was saved. */
+export const overviewFingerprint = (parts: OverviewPart[]) => createHash('sha256').update(JSON.stringify(parts.map(p => [p.product, p.platform, p.written_at]))).digest('hex').slice(0, 16);
+const partsOf = (all: Views): OverviewPart[] => Object.entries(all).flatMap(([product, byPlat]) => Object.entries(byPlat).map(([platform, v]) => ({ product, platform, written_at: v.summary?.written_at ?? '' })));
+
+/** What the overview is written from: per product and platform, what its saved summary says (its headlines, and per
+ *  version under way the steps that block the GM with who has each), whether its own figures moved on since, and
+ *  the GM dates from today's roadmap. */
+export function overviewFacts(all: Views = allSummaries()) {
+  return Object.entries(all).flatMap(([product, byPlat]) => Object.entries(byPlat).map(([platform, v]) => {
+    const said = new Map((v.summary?.agentic.versions ?? []).map(x => [x.version, x]));
+    return { product, product_name: v.facts.product_name, platform, written_at: v.summary?.written_at ?? '', out_of_date: v.stale,
+      headline: v.summary?.agentic.headline ?? null, at_headline: v.summary?.at.headline ?? null,
+      versions: v.facts.versions.filter(x => x.ongoing).map(x => ({ version: x.version, gm: x.gm, stage: x.stage,
+        blocks_gm: (said.get(x.version)?.next ?? []).filter(s => s.gm).map(s => ({ do: s.do.en, owner: s.owner ?? s.who, when: s.when ?? 'now', ...(s.by ? { by: s.by } : {}) })) })) };
+  }));
+}
+/** Check an agent's draft of the overview: it names the fingerprint `all facts` printed (so 「Up to date」 means the
+ *  summaries its writer read), and its headline is in both languages, in the words the summaries are held to. */
+export function checkOverview(draft: any, fp: string): T {
+  const from = String(draft?.written_from ?? '');
+  if (!from) throw new Error('the draft needs "written_from": the "fingerprint" that `all facts` printed when you read them');
+  if (from !== fp) throw new Error('a summary was saved since this draft was written: run `all facts` again, revise the headline where they differ, set "written_from" to the new fingerprint and save');
+  const headline = both(draft.headline, 'overview "headline"', 600);
+  const code = `${headline.en} ${headline.zh}`.match(/\b\d\d_\d\d_\d\d\b/)?.[0];
+  if (code) throw new Error(`"${code}" is an AT folder code nobody outside the AT repo can read: say what the folder tests`);
+  return headline;
+}
+/** Save the overview. Every product and platform listed must have its summary first: the overview is made of them. */
+export function saveOverview(draft: any, by: string): Overview {
+  const all = allSummaries(), from = partsOf(all);
+  if (!from.length) throw new Error('no product has a table yet: there is nothing to sum up');
+  const none = from.filter(p => !p.written_at).map(p => `${p.product} ${p.platform}`);
+  if (none.length) throw new Error(`the overview is written from the saved summaries, and ${none.join(', ')} ${none.length === 1 ? 'has' : 'have'} none yet: write ${none.length === 1 ? 'it' : 'them'} first (node scripts/summary.ts due)`);
+  const fp = overviewFingerprint(from), o: Overview = { written_at: new Date().toISOString(), by: text(by, 60) || 'Agent', fingerprint: fp, from, headline: checkOverview(draft, fp) };
+  writeJson(overviewFile(), o);
+  return o;
+}
+/** What the page of every product and platform opens with: the overview, whether the summaries it stands on are still the ones saved,
+ *  and which were saved again, added or dropped since (「pdr android」). */
+export function overviewView(all: Views = allSummaries()) {
+  const o = readOverview(), now = partsOf(all);
+  if (!o || !o.headline) return { overview: null, stale: false, since: [] as string[] };
+  const k = (p: OverviewPart) => `${p.product} ${p.platform}`, was = new Map((o.from ?? []).map(p => [k(p), p.written_at])), has = new Set(now.map(k));
+  const since = [...now.filter(p => was.get(k(p)) !== p.written_at).map(k), ...(o.from ?? []).filter(p => !has.has(k(p))).map(k)];
+  return { overview: { written_at: o.written_at, by: o.by, headline: o.headline }, stale: o.fingerprint !== overviewFingerprint(now), since };
+}
+/** Why the overview is to be written, or '' when it stands: none yet, or a summary saved again since. */
+export function dueOverview(all: Views = allSummaries()): string {
+  if (!partsOf(all).length) return '';
+  const v = overviewView(all);
+  return !v.overview ? 'not written yet' : v.stale ? `out of date (${v.since.join(', ') || 'the summaries'} saved since)` : '';
 }

@@ -1,0 +1,1768 @@
+## ai-magic-music-card-any-language
+clicked id layout_ai_magic
+waited 6
+finger-dragged 12 steps
+waited 3
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-232-card.png
+✓ 5 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/ai-magic-music-card-any-language.steps)
+## mui-walk-1-form
+tapped 290 1570
+found after 2 s: btn_try_it_now | btn_try_it_now | 158,2013,764,152
+waited 2
+AI म्यूज़िक जनरेटर
+स्क्रैच से नया गीत बनाएँ, और उसे स्वतंत्र रूप से अनुकूलित करें
+AI
+[CheckBox] यह संदेश मुझे फिर न दिखाएं
+अभी इसे आज़माएँ 
+→ screenshots/TC-232-demo.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | full_screen_container |  |  | 0,88,1080,2177
+ImageView | iv_back |  |  | 23,127,135,135
+LinearLayout | title_area |  |  | 68,362,944,238
+TextView | tv_title | AI म्यूज़िक जनरेटर |  | 287,362,506,103
+TextView | tv_sub_title | स्क्रैच से नया गीत बनाएँ, और उसे स्वतंत्र रूप से अनुकूलित करें |  | 68,476,944,124
+ViewPager | vp_preview |  |  | 158,757,764,956
+FrameLayout | cv_background |  |  | 158,757,764,956
+FrameLayout | playerView |  |  | 158,757,764,956
+FrameLayout | exo_ad_overlay |  |  | 158,757,764,956
+FrameLayout | exo_overlay |  |  | 158,757,764,956
+FrameLayout | exo_content_frame |  |  | 158,757,764,956
+FrameLayout | exo_subtitles |  |  | 158,757,764,956
+TextView | demo_shortcut_ai_tag | AI |  | 181,780,68,45
+ViewGroup | button_area |  |  | 158,1870,764,295
+CheckBox | dont_show_again_checkbox | यह संदेश मुझे फिर न दिखाएं |  | 158,1870,541,135 | unchecked
+LinearLayout | btn_try_it_now |  |  | 158,2013,764,152
+TextView | tv_try_it_now | अभी इसे आज़माएँ  |  | 158,2013,764,152
+clicked id btn_try_it_now
+found after 11 s: tv_credit_hint | Charge 5 credits per song | 113,2125,854,46
+waited 2
+24656
+अपने आइडिया का वर्णन करें
+[EditText] Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction
+Vocal
+0/5000
+शैली
+मूड
+थीम
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+सेटिंग्स
+अनुमानित गीत की लंबाई
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-232-form.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,1604
+LinearLayout | layout_content |  |  | 45,257,990,1570
+LinearLayout | prompt_section |  |  | 45,257,990,747
+TextView | tv_prompt_title | अपने आइडिया का वर्णन करें |  | 45,257,990,63
+LinearLayout | layout_prompt_card |  |  | 45,343,990,661
+ViewGroup | layout_prompt_text |  |  | 79,377,922,338
+EditText | et_prompt | Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction |  | 79,377,922,338
+ViewGroup | layout_prompt_control |  |  | 79,749,922,59
+TextView | tv_vocal | Vocal |  | 79,752,98,53
+Switch | switch_vocal |  |  | 200,749,112,59 | unchecked
+TextView | tv_word_count | 0/5000 |  | 802,756,109,46
+ImageView | iv_trash |  |  | 945,751,56,56 | disabled
+View | view_prompt_divider |  |  | 79,842,922,3
+LinearLayout | category_pills |  |  | 79,879,574,80
+LinearLayout | layout_genre_pill |  |  | 79,879,182,80
+TextView | tv_genre_pill | शैली |  | 113,890,64,58
+ImageView | iv_genre_chevron |  |  | 188,896,45,45
+LinearLayout | layout_mood_pill |  |  | 284,879,169,80
+TextView | tv_mood_pill | मूड |  | 320,890,47,58
+ImageView | iv_mood_chevron |  |  | 378,896,45,45
+LinearLayout | layout_theme_pill |  |  | 476,879,177,80
+TextView | tv_theme_pill | थीम |  | 510,890,59,58
+ImageView | iv_theme_chevron |  |  | 580,896,45,45
+LinearLayout | reference_image_section |  |  | 45,1060,990,226
+LinearLayout | layout_reference_image_title |  |  | 45,1060,990,57
+TextView | tv_reference_image_title | Import Reference Image(0/10) |  | 45,1060,577,57
+TextView | tv_reference_image_optional | (Optional) |  | 633,1063,163,51
+LinearLayout | layout_reference_image_empty |  |  | 45,1140,990,146
+ImageView | iv_reference_image_empty_add |  |  | 79,1179,68,68
+TextView | tv_reference_image_empty_hint | Add images to shape your music’s style and mood. |  | 170,1192,831,42
+LinearLayout | settings_section |  |  | 45,1342,990,485
+TextView | tv_settings_title | सेटिंग्स |  | 45,1342,990,63
+LinearLayout | layout_settings_card |  |  | 45,1428,990,399
+LinearLayout | layout_length_row |  |  | 79,1473,922,129
+ViewGroup | layout_length_header |  |  | 79,1473,922,56
+TextView | tv_length_title | अनुमानित गीत की लंबाई |  | 79,1473,829,56
+TextView | tv_length_value | 01:30 |  | 908,1473,93,51
+SeekBar | slider_length | 60.0 |  | 79,1532,922,70
+LinearLayout | layout_song_count_row |  |  | 79,1658,922,124
+ViewGroup | layout_song_count_header |  |  | 79,1658,922,51
+TextView | tv_song_count_title | Number of song |  | 79,1658,901,51
+TextView | tv_song_count_value | 2 |  | 980,1658,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,1712,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124 | disabled
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+clicked id layout_genre_pill
+found after 0 s: tv_tag_chip | अकूस्टिक | 146,1007,118,50
+waited 1
+24656
+अपने आइडिया का वर्णन करें
+[EditText] Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction
+Vocal
+0/5000
+शैली
+मूड
+थीम
+अकूस्टिक
+ऐम्बिएंट
+क्रिसमस
+देश
+ड्रिल
+ड्रम और बेस
+इलेक्ट्रॉनिका
+हिप हॉप
+जर्सी क्लब
+लोफ़ी हिप हॉप
+पॉप
+आरएंडबी
+रेगेटन
+टेक हाउस
+टोक्यो नाइट पॉप
+यू.के. गराज
+वेस्ट कोस्ट
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+सेटिंग्स
+अनुमानित गीत की लंबाई
+01:30
+Generate Song
+10
+60.0
+Charge 5 credits per song
+Number of song
+2
+1.0
+→ screenshots/TC-232-genre.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,2042
+LinearLayout | layout_content |  |  | 45,257,990,2008
+LinearLayout | prompt_section |  |  | 45,257,990,1225
+TextView | tv_prompt_title | अपने आइडिया का वर्णन करें |  | 45,257,990,63
+LinearLayout | layout_prompt_card |  |  | 45,343,990,1139
+ViewGroup | layout_prompt_text |  |  | 79,377,922,338
+EditText | et_prompt | Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction |  | 79,377,922,338
+ViewGroup | layout_prompt_control |  |  | 79,749,922,59
+TextView | tv_vocal | Vocal |  | 79,752,98,53
+Switch | switch_vocal |  |  | 200,749,112,59 | unchecked
+TextView | tv_word_count | 0/5000 |  | 802,756,109,46
+ImageView | iv_trash |  |  | 945,751,56,56 | disabled
+View | view_prompt_divider |  |  | 79,842,922,3
+LinearLayout | category_pills |  |  | 79,879,574,80
+LinearLayout | layout_genre_pill |  |  | 79,879,182,80 | selected
+TextView | tv_genre_pill | शैली |  | 113,890,64,58 | selected
+ImageView | iv_genre_chevron |  |  | 188,896,45,45 | selected
+LinearLayout | layout_mood_pill |  |  | 284,879,169,80
+TextView | tv_mood_pill | मूड |  | 320,890,47,58
+ImageView | iv_mood_chevron |  |  | 378,896,45,45
+LinearLayout | layout_theme_pill |  |  | 476,879,177,80
+TextView | tv_theme_pill | थीम |  | 510,890,59,58
+ImageView | iv_theme_chevron |  |  | 580,896,45,45
+ScrollView | scroll_tag_chips |  |  | 79,993,922,444
+ViewGroup | layout_tag_chips |  |  | 79,993,922,444
+LinearLayout | layout_tag_chip |  |  | 79,993,219,79
+ImageView | iv_tag_chip_add |  |  | 101,1015,34,34
+TextView | tv_tag_chip | अकूस्टिक |  | 146,1007,118,50
+LinearLayout | layout_tag_chip |  |  | 321,993,197,79
+ImageView | iv_tag_chip_add |  |  | 343,1015,34,34
+TextView | tv_tag_chip | ऐम्बिएंट |  | 388,1007,96,50
+LinearLayout | layout_tag_chip |  |  | 541,993,203,79
+ImageView | iv_tag_chip_add |  |  | 563,1015,34,34
+TextView | tv_tag_chip | क्रिसमस |  | 608,1007,102,50
+LinearLayout | layout_tag_chip |  |  | 767,993,143,79
+ImageView | iv_tag_chip_add |  |  | 789,1015,34,34
+TextView | tv_tag_chip | देश |  | 834,1007,42,50
+LinearLayout | layout_tag_chip |  |  | 79,1095,154,79
+ImageView | iv_tag_chip_add |  |  | 101,1117,34,34
+TextView | tv_tag_chip | ड्रिल |  | 146,1109,53,50
+LinearLayout | layout_tag_chip |  |  | 256,1095,249,79
+ImageView | iv_tag_chip_add |  |  | 278,1117,34,34
+TextView | tv_tag_chip | ड्रम और बेस |  | 323,1109,148,50
+LinearLayout | layout_tag_chip |  |  | 528,1095,250,79
+ImageView | iv_tag_chip_add |  |  | 550,1117,34,34
+TextView | tv_tag_chip | इलेक्ट्रॉनिका |  | 595,1109,149,50
+LinearLayout | layout_tag_chip |  |  | 79,1197,202,79
+ImageView | iv_tag_chip_add |  |  | 101,1219,34,34
+TextView | tv_tag_chip | हिप हॉप |  | 146,1211,101,50
+LinearLayout | layout_tag_chip |  |  | 304,1197,228,79
+ImageView | iv_tag_chip_add |  |  | 326,1219,34,34
+TextView | tv_tag_chip | जर्सी क्लब |  | 371,1211,127,50
+LinearLayout | layout_tag_chip |  |  | 555,1197,277,79
+ImageView | iv_tag_chip_add |  |  | 577,1219,34,34
+TextView | tv_tag_chip | लोफ़ी हिप हॉप |  | 622,1211,176,50
+LinearLayout | layout_tag_chip |  |  | 79,1299,149,79
+ImageView | iv_tag_chip_add |  |  | 101,1321,34,34
+TextView | tv_tag_chip | पॉप |  | 146,1313,48,50
+LinearLayout | layout_tag_chip |  |  | 251,1299,218,79
+ImageView | iv_tag_chip_add |  |  | 273,1321,34,34
+TextView | tv_tag_chip | आरएंडबी |  | 318,1313,117,50
+LinearLayout | layout_tag_chip |  |  | 492,1299,171,79
+ImageView | iv_tag_chip_add |  |  | 514,1321,34,34
+TextView | tv_tag_chip | रेगेटन |  | 559,1313,70,50
+LinearLayout | layout_tag_chip |  |  | 686,1299,222,79
+ImageView | iv_tag_chip_add |  |  | 708,1321,34,34
+TextView | tv_tag_chip | टेक हाउस |  | 753,1313,121,50
+LinearLayout | layout_tag_chip |  |  | 79,1401,301,36
+ImageView | iv_tag_chip_add |  |  | 101,1423,34,14
+TextView | tv_tag_chip | टोक्यो नाइट पॉप |  | 146,1415,200,22
+LinearLayout | layout_tag_chip |  |  | 403,1401,241,36
+ImageView | iv_tag_chip_add |  |  | 425,1423,34,14
+TextView | tv_tag_chip | यू.के. गराज |  | 470,1415,140,22
+LinearLayout | layout_tag_chip |  |  | 667,1401,224,36
+ImageView | iv_tag_chip_add |  |  | 689,1423,34,14
+TextView | tv_tag_chip | वेस्ट कोस्ट |  | 734,1415,123,22
+LinearLayout | reference_image_section |  |  | 45,1538,990,226
+LinearLayout | layout_reference_image_title |  |  | 45,1538,990,57
+TextView | tv_reference_image_title | Import Reference Image(0/10) |  | 45,1538,577,57
+TextView | tv_reference_image_optional | (Optional) |  | 633,1541,163,51
+LinearLayout | layout_reference_image_empty |  |  | 45,1618,990,146
+ImageView | iv_reference_image_empty_add |  |  | 79,1657,68,68
+TextView | tv_reference_image_empty_hint | Add images to shape your music’s style and mood. |  | 170,1670,831,42
+LinearLayout | settings_section |  |  | 45,1820,990,445
+TextView | tv_settings_title | सेटिंग्स |  | 45,1820,990,63
+LinearLayout | layout_settings_card |  |  | 45,1906,990,359
+LinearLayout | layout_length_row |  |  | 79,1951,922,129
+ViewGroup | layout_length_header |  |  | 79,1951,922,56
+TextView | tv_length_title | अनुमानित गीत की लंबाई |  | 79,1951,829,56
+TextView | tv_length_value | 01:30 |  | 908,1951,93,51
+SeekBar | slider_length | 60.0 |  | 79,2010,922,70
+LinearLayout | layout_song_count_row |  |  | 79,2136,922,124
+ViewGroup | layout_song_count_header |  |  | 79,2136,922,51
+TextView | tv_song_count_title | Number of song |  | 79,2136,901,51
+TextView | tv_song_count_value | 2 |  | 980,2136,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,2190,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124 | disabled
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+tapped 190 1020
+waited 1
+24656
+अपने आइडिया का वर्णन करें
+[EditText] अकूस्टिक
+Vocal
+8/5000
+शैली
+मूड
+थीम
+ऐम्बिएंट
+क्रिसमस
+देश
+ड्रिल
+ड्रम और बेस
+इलेक्ट्रॉनिका
+हिप हॉप
+जर्सी क्लब
+लोफ़ी हिप हॉप
+पॉप
+आरएंडबी
+रेगेटन
+टेक हाउस
+टोक्यो नाइट पॉप
+यू.के. गराज
+वेस्ट कोस्ट
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+सेटिंग्स
+अनुमानित गीत की लंबाई
+01:30
+Generate Song
+10
+60.0
+Charge 5 credits per song
+Number of song
+2
+1.0
+→ screenshots/TC-232-genre-on.png/.txt
+clicked id layout_mood_pill
+waited 2
+24656
+अपने आइडिया का वर्णन करें
+[EditText] अकूस्टिक
+Vocal
+8/5000
+शैली
+मूड
+थीम
+नाराज़
+डार्क
+शिष्ट
+उल्लासमय
+मज़ेदार & अजीब
+खुश
+आशावादी
+चिंतामुक्त
+शांत
+रोमांटिक
+दुखद
+डरावना
+सेक्सी
+सस्पेंस
+व्यस्त & उन्मत्त
+काल्पनिक
+एपिक
+डर
+ग्लैमरस
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+सेटिंग्स
+अनुमानित गीत की लंबाई
+01:30
+Generate Song
+10
+60.0
+Charge 5 credits per song
+Number of song
+2
+1.0
+→ screenshots/TC-232-mood.png/.txt
+ScrollView | scroll_tag_chips |  |  | 79,993,922,444
+ViewGroup | layout_tag_chips |  |  | 79,993,922,444
+LinearLayout | layout_tag_chip |  |  | 79,993,178,79
+ImageView | iv_tag_chip_add |  |  | 101,1015,34,34
+TextView | tv_tag_chip | नाराज़ |  | 146,1007,77,50
+LinearLayout | layout_tag_chip |  |  | 280,993,157,79
+ImageView | iv_tag_chip_add |  |  | 302,1015,34,34
+TextView | tv_tag_chip | डार्क |  | 347,1007,56,50
+LinearLayout | layout_tag_chip |  |  | 460,993,154,79
+ImageView | iv_tag_chip_add |  |  | 482,1015,34,34
+TextView | tv_tag_chip | शिष्ट |  | 527,1007,53,50
+LinearLayout | layout_tag_chip |  |  | 637,993,232,79
+ImageView | iv_tag_chip_add |  |  | 659,1015,34,34
+TextView | tv_tag_chip | उल्लासमय |  | 704,1007,131,50
+LinearLayout | layout_tag_chip |  |  | 79,1095,304,79
+ImageView | iv_tag_chip_add |  |  | 101,1117,34,34
+TextView | tv_tag_chip | मज़ेदार & अजीब |  | 146,1109,203,50
+LinearLayout | layout_tag_chip |  |  | 406,1095,153,79
+ImageView | iv_tag_chip_add |  |  | 428,1117,34,34
+TextView | tv_tag_chip | खुश |  | 473,1109,52,50
+LinearLayout | layout_tag_chip |  |  | 582,1095,224,79
+ImageView | iv_tag_chip_add |  |  | 604,1117,34,34
+TextView | tv_tag_chip | आशावादी |  | 649,1109,123,50
+LinearLayout | layout_tag_chip |  |  | 79,1197,210,79
+ImageView | iv_tag_chip_add |  |  | 101,1219,34,34
+TextView | tv_tag_chip | चिंतामुक्त |  | 146,1211,109,50
+LinearLayout | layout_tag_chip |  |  | 312,1197,153,79
+ImageView | iv_tag_chip_add |  |  | 334,1219,34,34
+TextView | tv_tag_chip | शांत |  | 379,1211,52,50
+LinearLayout | layout_tag_chip |  |  | 488,1197,206,79
+ImageView | iv_tag_chip_add |  |  | 510,1219,34,34
+TextView | tv_tag_chip | रोमांटिक |  | 555,1211,105,50
+LinearLayout | layout_tag_chip |  |  | 717,1197,166,79
+ImageView | iv_tag_chip_add |  |  | 739,1219,34,34
+TextView | tv_tag_chip | दुखद |  | 784,1211,65,50
+LinearLayout | layout_tag_chip |  |  | 79,1299,192,79
+ImageView | iv_tag_chip_add |  |  | 101,1321,34,34
+TextView | tv_tag_chip | डरावना |  | 146,1313,91,50
+LinearLayout | layout_tag_chip |  |  | 294,1299,176,79
+ImageView | iv_tag_chip_add |  |  | 316,1321,34,34
+TextView | tv_tag_chip | सेक्सी |  | 361,1313,75,50
+LinearLayout | layout_tag_chip |  |  | 493,1299,182,79
+ImageView | iv_tag_chip_add |  |  | 515,1321,34,34
+TextView | tv_tag_chip | सस्पेंस |  | 560,1313,81,50
+LinearLayout | layout_tag_chip |  |  | 698,1299,275,79
+ImageView | iv_tag_chip_add |  |  | 720,1321,34,34
+TextView | tv_tag_chip | व्यस्त & उन्मत्त |  | 765,1313,174,50
+LinearLayout | layout_tag_chip |  |  | 79,1401,225,36
+ImageView | iv_tag_chip_add |  |  | 101,1423,34,14
+TextView | tv_tag_chip | काल्पनिक |  | 146,1415,124,22
+LinearLayout | layout_tag_chip |  |  | 327,1401,175,36
+ImageView | iv_tag_chip_add |  |  | 349,1423,34,14
+TextView | tv_tag_chip | एपिक |  | 394,1415,74,22
+LinearLayout | layout_tag_chip |  |  | 525,1401,136,36
+ImageView | iv_tag_chip_add |  |  | 547,1423,34,14
+TextView | tv_tag_chip | डर |  | 592,1415,35,22
+LinearLayout | layout_tag_chip |  |  | 684,1401,192,36
+ImageView | iv_tag_chip_add |  |  | 706,1423,34,14
+TextView | tv_tag_chip | ग्लैमरस |  | 751,1415,91,22
+clicked id layout_theme_pill
+waited 2
+24656
+अपने आइडिया का वर्णन करें
+[EditText] अकूस्टिक
+Vocal
+8/5000
+शैली
+मूड
+थीम
+विज्ञापन & ट्रेलर
+कॉमेडी
+कुकिंग
+डॉक्यूमेंटरी
+गेमिंग
+हॉलिडे सीज़न
+शिशु 
+प्रेरक & प्रेरणादायक
+खेल & एक्शन
+यात्रा
+व्लॉग
+शादी और रोमांस
+प्रसारण
+सिनेमैटिक
+कॉर्पोरेट
+ड्रामा
+फ़ैशन & ब्यूटी
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+सेटिंग्स
+अनुमानित गीत की लंबाई
+01:30
+Generate Song
+10
+60.0
+Charge 5 credits per song
+Number of song
+2
+1.0
+→ screenshots/TC-232-theme.png/.txt
+ScrollView | scroll_tag_chips |  |  | 79,993,922,444
+ViewGroup | layout_tag_chips |  |  | 79,993,922,444
+LinearLayout | layout_tag_chip |  |  | 79,993,290,79
+ImageView | iv_tag_chip_add |  |  | 101,1015,34,34
+TextView | tv_tag_chip | विज्ञापन & ट्रेलर |  | 146,1007,189,50
+LinearLayout | layout_tag_chip |  |  | 392,993,186,79
+ImageView | iv_tag_chip_add |  |  | 414,1015,34,34
+TextView | tv_tag_chip | कॉमेडी |  | 459,1007,85,50
+LinearLayout | layout_tag_chip |  |  | 601,993,182,79
+ImageView | iv_tag_chip_add |  |  | 623,1015,34,34
+TextView | tv_tag_chip | कुकिंग |  | 668,1007,81,50
+LinearLayout | layout_tag_chip |  |  | 79,1095,230,79
+ImageView | iv_tag_chip_add |  |  | 101,1117,34,34
+TextView | tv_tag_chip | डॉक्यूमेंटरी |  | 146,1109,129,50
+LinearLayout | layout_tag_chip |  |  | 332,1095,169,79
+ImageView | iv_tag_chip_add |  |  | 354,1117,34,34
+TextView | tv_tag_chip | गेमिंग |  | 399,1109,68,50
+LinearLayout | layout_tag_chip |  |  | 524,1095,265,79
+ImageView | iv_tag_chip_add |  |  | 546,1117,34,34
+TextView | tv_tag_chip | हॉलिडे सीज़न |  | 591,1109,164,50
+LinearLayout | layout_tag_chip |  |  | 812,1095,165,79
+ImageView | iv_tag_chip_add |  |  | 834,1117,34,34
+TextView | tv_tag_chip | शिशु  |  | 879,1109,64,50
+LinearLayout | layout_tag_chip |  |  | 79,1197,338,79
+ImageView | iv_tag_chip_add |  |  | 101,1219,34,34
+TextView | tv_tag_chip | प्रेरक & प्रेरणादायक |  | 146,1211,237,50
+LinearLayout | layout_tag_chip |  |  | 440,1197,270,79
+ImageView | iv_tag_chip_add |  |  | 462,1219,34,34
+TextView | tv_tag_chip | खेल & एक्शन |  | 507,1211,169,50
+LinearLayout | layout_tag_chip |  |  | 733,1197,159,79
+ImageView | iv_tag_chip_add |  |  | 755,1219,34,34
+TextView | tv_tag_chip | यात्रा |  | 800,1211,58,50
+LinearLayout | layout_tag_chip |  |  | 79,1299,165,79
+ImageView | iv_tag_chip_add |  |  | 101,1321,34,34
+TextView | tv_tag_chip | व्लॉग |  | 146,1313,64,50
+LinearLayout | layout_tag_chip |  |  | 267,1299,301,79
+ImageView | iv_tag_chip_add |  |  | 289,1321,34,34
+TextView | tv_tag_chip | शादी और रोमांस |  | 334,1313,200,50
+LinearLayout | layout_tag_chip |  |  | 591,1299,192,79
+ImageView | iv_tag_chip_add |  |  | 613,1321,34,34
+TextView | tv_tag_chip | प्रसारण |  | 658,1313,91,50
+LinearLayout | layout_tag_chip |  |  | 79,1401,225,36
+ImageView | iv_tag_chip_add |  |  | 101,1423,34,14
+TextView | tv_tag_chip | सिनेमैटिक |  | 146,1415,124,22
+LinearLayout | layout_tag_chip |  |  | 327,1401,196,36
+ImageView | iv_tag_chip_add |  |  | 349,1423,34,14
+TextView | tv_tag_chip | कॉर्पोरेट |  | 394,1415,95,22
+LinearLayout | layout_tag_chip |  |  | 546,1401,160,36
+ImageView | iv_tag_chip_add |  |  | 568,1423,34,14
+TextView | tv_tag_chip | ड्रामा |  | 613,1415,59,22
+LinearLayout | layout_tag_chip |  |  | 729,1401,265,36
+ImageView | iv_tag_chip_add |  |  | 751,1423,34,14
+TextView | tv_tag_chip | फ़ैशन & ब्यूटी |  | 796,1415,164,22
+clicked id layout_theme_pill
+waited 1
+clicked id switch_vocal
+found after 0 s: layout_language_dropdown | layout_language_dropdown | 842,1596,159,67
+waited 1
+24656
+अपने आइडिया का वर्णन करें
+[EditText] अकूस्टिक
+Vocal
+8/5000
+शैली
+मूड
+थीम
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+सेटिंग्स
+Vocal Gender
+महिला
+Language
+हिंदी
+अनुमानित गीत की लंबाई
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-232-vocal.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,1850
+LinearLayout | layout_content |  |  | 45,257,990,1816
+LinearLayout | prompt_section |  |  | 45,257,990,747
+TextView | tv_prompt_title | अपने आइडिया का वर्णन करें |  | 45,257,990,63
+LinearLayout | layout_prompt_card |  |  | 45,343,990,661
+ViewGroup | layout_prompt_text |  |  | 79,377,922,338
+EditText | et_prompt | अकूस्टिक |  | 79,377,922,338
+ViewGroup | layout_prompt_control |  |  | 79,749,922,59
+TextView | tv_vocal | Vocal |  | 79,752,98,53
+Switch | switch_vocal |  |  | 200,749,112,59 | checked
+TextView | tv_word_count | 8/5000 |  | 802,756,109,46
+ImageView | iv_trash |  |  | 945,751,56,56
+View | view_prompt_divider |  |  | 79,842,922,3
+LinearLayout | category_pills |  |  | 79,879,574,80
+LinearLayout | layout_genre_pill |  |  | 79,879,182,80
+TextView | tv_genre_pill | शैली |  | 113,890,64,58
+ImageView | iv_genre_chevron |  |  | 188,896,45,45
+LinearLayout | layout_mood_pill |  |  | 284,879,169,80
+TextView | tv_mood_pill | मूड |  | 320,890,47,58
+ImageView | iv_mood_chevron |  |  | 378,896,45,45
+LinearLayout | layout_theme_pill |  |  | 476,879,177,80
+TextView | tv_theme_pill | थीम |  | 510,890,59,58
+ImageView | iv_theme_chevron |  |  | 580,896,45,45
+LinearLayout | reference_image_section |  |  | 45,1060,990,226
+LinearLayout | layout_reference_image_title |  |  | 45,1060,990,57
+TextView | tv_reference_image_title | Import Reference Image(0/10) |  | 45,1060,577,57
+TextView | tv_reference_image_optional | (Optional) |  | 633,1063,163,51
+LinearLayout | layout_reference_image_empty |  |  | 45,1140,990,146
+ImageView | iv_reference_image_empty_add |  |  | 79,1179,68,68
+TextView | tv_reference_image_empty_hint | Add images to shape your music’s style and mood. |  | 170,1192,831,42
+LinearLayout | settings_section |  |  | 45,1342,990,731
+TextView | tv_settings_title | सेटिंग्स |  | 45,1342,990,63
+LinearLayout | layout_settings_card |  |  | 45,1428,990,645
+ViewGroup | layout_vocal_gender_row |  |  | 79,1473,922,67
+TextView | tv_vocal_gender | Vocal Gender |  | 79,1481,221,51
+ImageView | iv_vocal_gender_info |  |  | 311,1484,45,45
+LinearLayout | layout_vocal_gender_dropdown |  |  | 821,1473,180,67
+TextView | tv_vocal_gender_value | महिला |  | 849,1485,67,42
+ImageView | iv_vocal_gender_chevron |  |  | 939,1484,45,45
+ViewGroup | layout_language_row |  |  | 79,1596,922,67
+TextView | tv_language | Language |  | 79,1604,162,51
+ImageView | iv_language_info |  |  | 252,1607,45,45
+LinearLayout | layout_language_dropdown |  |  | 842,1596,159,67
+TextView | tv_language_value | हिंदी |  | 870,1608,46,42
+ImageView | iv_language_chevron |  |  | 939,1607,45,45
+LinearLayout | layout_length_row |  |  | 79,1719,922,129
+ViewGroup | layout_length_header |  |  | 79,1719,922,56
+TextView | tv_length_title | अनुमानित गीत की लंबाई |  | 79,1719,829,56
+TextView | tv_length_value | 01:30 |  | 908,1719,93,51
+SeekBar | slider_length | 60.0 |  | 79,1778,922,70
+LinearLayout | layout_song_count_row |  |  | 79,1904,922,124
+ViewGroup | layout_song_count_header |  |  | 79,1904,922,51
+TextView | tv_song_count_title | Number of song |  | 79,1904,901,51
+TextView | tv_song_count_value | 2 |  | 980,1904,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,1958,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+clicked id layout_vocal_gender_dropdown
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-232-menu-gender.png
+tapped 540 160
+waited 1
+clicked id layout_language_dropdown
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-232-menu-language.png
+finger-dragged 12 steps
+waited 1
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-232-menu-language-2.png
+finger-dragged 12 steps
+waited 1
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-232-menu-language-3.png
+finger-dragged 12 steps
+waited 1
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-232-menu-language-4.png
+tapped 540 160
+waited 1
+clicked id iv_vocal_gender_info
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-232-hint-gender.png
+tapped 540 160
+waited 1
+clicked id iv_language_info
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-232-hint-language.png
+tapped 540 160
+waited 1
+expect ok: switch_vocal
+✓ 63 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-1-form.steps)
+## mui-walk-2-images
+clicked id layout_reference_image_empty
+found after 2 s: source_image_view | source_image_view | 40,599,317,317
+waited 2
+मीडिया जोड़ें
+फ़ोटो
+सभी
+→ screenshots/TC-232-addmedia.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+RelativeLayout | picker_area |  |  | 0,88,1080,2177
+ViewGroup | toolbarTop |  |  | 0,88,1080,155
+ImageView | top_toolbar_back |  |  | 23,98,135,135
+TextView | top_toolbar_title | मीडिया जोड़ें |  | 195,124,267,83
+ImageView | btn_camera |  |  | 914,88,135,155
+View | divider |  |  | 0,243,1080,2
+LinearLayout | appBar |  |  | 0,245,1080,341
+LinearLayout | pickerTabs |  |  | 28,268,1024,318
+RelativeLayout | media_tag_container |  |  | 28,268,1024,149
+ViewGroup | switcher_view |  |  | 28,268,1024,149
+LinearLayoutCompat | media_switcher_button_row |  |  | 28,268,1024,149
+LinearLayoutCompat | photo_switch |  |  | 34,274,871,137 | selected
+ImageView | library_menu_photo_icon |  |  | 427,279,84,84 | selected
+TextView | library_menu_photo_text | फ़ोटो |  | 444,363,51,42 | selected
+LinearLayoutCompat | sort_button |  |  | 917,268,135,149
+ImageView | iv_sort_button |  |  | 917,275,135,135
+ViewGroup | pickerCategoryTabs |  |  | 28,417,1024,169
+HorizontalScrollView | category_scroll_view |  |  | 28,417,1024,169
+LinearLayout | tabsContainer |  |  | 42,417,1010,169
+ViewGroup | select_album_area |  |  | 65,434,142,135 | selected
+TextView | album_text | सभी |  | 76,465,75,67 | selected
+ImageView | album_arrow |  |  | 168,496,28,14 | selected
+LinearLayout | thirdPartyMediaTabsArea |  |  | 263,417,789,169
+ViewGroup | pickerGetty |  |  | 263,434,528,135
+ImageView | icon_try_gettyimages |  |  | 274,445,70,34
+ImageView | pickerGettyTitle |  |  | 274,450,506,98
+ViewGroup | pickerPexels |  |  | 791,434,261,135
+ImageView | pickerPexelsTitle |  |  | 802,450,250,98
+View | pexelsWebsiteBtn |  |  | 971,435,81,134
+View | fade_mask |  |  | 968,417,84,169
+RelativeLayout | album_area |  |  | 0,566,1080,1699
+GridView | pickerDeviceLibrary |  |  | 17,586,1046,1679
+ImageView | select_view |  |  | 39,598,319,319
+ViewGroup | btn_play_container |  |  | 39,598,319,316
+ImageView | source_image_view |  |  | 40,599,317,317
+ImageView | btn_preview |  |  | 257,598,101,101
+ImageView | ratio_image |  |  | 50,861,45,45
+ImageView | select_view |  |  | 380,598,319,319
+ViewGroup | btn_play_container |  |  | 380,598,319,316
+ImageView | source_image_view |  |  | 381,599,317,317
+ImageView | btn_preview |  |  | 598,598,101,101
+ImageView | ratio_image |  |  | 391,861,45,45
+ImageView | select_view |  |  | 721,597,320,320
+ViewGroup | btn_play_container |  |  | 721,597,320,317
+ImageView | source_image_view |  |  | 722,598,318,318
+ImageView | btn_preview |  |  | 940,597,101,101
+ImageView | ratio_image |  |  | 732,861,45,45
+ImageView | select_view |  |  | 39,940,319,319
+ViewGroup | btn_play_container |  |  | 39,940,319,316
+ImageView | source_image_view |  |  | 40,941,317,317
+ImageView | btn_preview |  |  | 257,940,101,101
+ImageView | ratio_image |  |  | 50,1203,45,45
+ImageView | select_view |  |  | 380,940,319,319
+ViewGroup | btn_play_container |  |  | 380,940,319,316
+ImageView | source_image_view |  |  | 381,941,317,317
+ImageView | btn_preview |  |  | 598,940,101,101
+ImageView | ratio_image |  |  | 391,1203,45,45
+ImageView | select_view |  |  | 721,939,320,320
+ViewGroup | btn_play_container |  |  | 721,939,320,317
+ImageView | source_image_view |  |  | 722,940,318,318
+ImageView | btn_preview |  |  | 940,939,101,101
+ImageView | ratio_image |  |  | 732,1203,45,45
+ImageView | select_view |  |  | 39,1282,319,319
+ViewGroup | btn_play_container |  |  | 39,1282,319,316
+ImageView | source_image_view |  |  | 40,1283,317,317
+ImageView | btn_preview |  |  | 257,1282,101,101
+ImageView | ratio_image |  |  | 50,1545,45,45
+ImageView | select_view |  |  | 380,1282,319,319
+ViewGroup | btn_play_container |  |  | 380,1282,319,316
+ImageView | source_image_view |  |  | 381,1283,317,317
+ImageView | btn_preview |  |  | 598,1282,101,101
+ImageView | ratio_image |  |  | 391,1545,45,45
+ImageView | select_view |  |  | 721,1281,320,320
+ViewGroup | btn_play_container |  |  | 721,1281,320,317
+ImageView | source_image_view |  |  | 722,1282,318,318
+ImageView | btn_preview |  |  | 940,1281,101,101
+ImageView | ratio_image |  |  | 732,1545,45,45
+ImageView | select_view |  |  | 39,1624,319,319
+ViewGroup | btn_play_container |  |  | 39,1624,319,316
+ImageView | source_image_view |  |  | 40,1625,317,317
+ImageView | btn_preview |  |  | 257,1624,101,101
+ImageView | ratio_image |  |  | 50,1887,45,45
+ImageView | select_view |  |  | 380,1624,319,319
+ViewGroup | btn_play_container |  |  | 380,1624,319,316
+ImageView | source_image_view |  |  | 381,1625,317,317
+ImageView | btn_preview |  |  | 598,1624,101,101
+ImageView | ratio_image |  |  | 391,1887,45,45
+ImageView | select_view |  |  | 721,1623,320,320
+ViewGroup | btn_play_container |  |  | 721,1623,320,317
+ImageView | source_image_view |  |  | 722,1624,318,318
+ImageView | btn_preview |  |  | 940,1623,101,101
+ImageView | ratio_image |  |  | 732,1887,45,45
+ImageView | select_view |  |  | 39,1966,319,299
+ViewGroup | btn_play_container |  |  | 39,1966,319,299
+ImageView | source_image_view |  |  | 40,1967,317,298
+ImageView | btn_preview |  |  | 257,1966,101,101
+ImageView | ratio_image |  |  | 50,2229,45,36
+ImageView | select_view |  |  | 380,1966,319,299
+ViewGroup | btn_play_container |  |  | 380,1966,319,299
+ImageView | source_image_view |  |  | 381,1967,317,298
+ImageView | btn_preview |  |  | 598,1966,101,101
+ImageView | ratio_image |  |  | 391,2229,45,36
+ImageView | select_view |  |  | 721,1965,320,300
+ViewGroup | btn_play_container |  |  | 721,1965,320,300
+ImageView | source_image_view |  |  | 722,1966,318,299
+ImageView | btn_preview |  |  | 940,1965,101,101
+ImageView | ratio_image |  |  | 732,2229,45,36
+tapped 150 800
+waited 1
+tapped 540 800
+tapped 880 800
+tapped 150 1140
+tapped 540 1140
+tapped 880 1140
+tapped 150 1480
+tapped 540 1480
+tapped 880 1480
+tapped 150 1740
+waited 1
+मीडिया जोड़ें
+फ़ोटो
+सभी
+अगला
+अधिकतम 10 फ़ोटो अपलोड करें (10/10)
+→ screenshots/TC-232-addmedia-10.png/.txt
+ViewGroup | mediaPickerStoryboardArea |  |  | 0,1850,1080,415
+ViewGroup | mediaPickerStoryboardToolbar |  |  | 0,1850,1080,415
+TextView | mediaPickerStoryboardTip | अधिकतम 10 फ़ोटो अपलोड करें (10/10) |  | 68,1895,633,79
+TextView | mediaPickerStoryboardOK | अगला |  | 872,1853,152,135
+RecyclerView | mediaPickerStoryboard |  |  | 42,1993,996,253
+tapped 540 1740
+waited 0.6
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-232-addmedia-11.png
+clicked id mediaPickerStoryboardOK
+found after 2 s: tv_reference_image_hint | Shapes your music’s style and mood. | 79,1174,922,42
+waited 1
+24656
+अपने आइडिया का वर्णन करें
+[EditText] अकूस्टिक
+Vocal
+8/5000
+शैली
+मूड
+थीम
+Import Reference Image(10/10)
+(Optional)
+Shapes your music’s style and mood.
+सेटिंग्स
+Vocal Gender
+महिला
+Language
+हिंदी
+अनुमानित गीत की लंबाई
+01:30
+60.0
+Generate Song
+10
+Number of song
+2
+Charge 5 credits per song
+1.0
+→ screenshots/TC-232-images.png/.txt
+LinearLayout | reference_image_section |  |  | 45,1060,990,404
+LinearLayout | layout_reference_image_title |  |  | 45,1060,990,57
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 45,1060,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 657,1063,163,51
+LinearLayout | layout_reference_image_expanded |  |  | 45,1140,990,324
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 79,1174,922,42
+FrameLayout | layout_reference_image_close |  |  | 222,1236,51,51
+ImageView | iv_reference_image_close |  |  | 230,1244,34,34
+FrameLayout | layout_reference_image_close |  |  | 424,1236,51,51
+ImageView | iv_reference_image_close |  |  | 432,1244,34,34
+FrameLayout | layout_reference_image_close |  |  | 626,1236,51,51
+ImageView | iv_reference_image_close |  |  | 634,1244,34,34
+FrameLayout | layout_reference_image_close |  |  | 828,1236,51,51
+ImageView | iv_reference_image_close |  |  | 836,1244,34,34
+finger-dragged 10 steps
+waited 1
+24656
+[EditText] अकूस्टिक
+Vocal
+8/5000
+शैली
+मूड
+थीम
+Import Reference Image(10/10)
+(Optional)
+Shapes your music’s style and mood.
+सेटिंग्स
+Vocal Gender
+महिला
+Language
+हिंदी
+अनुमानित गीत की लंबाई
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-232-form-bottom.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,1676
+LinearLayout | layout_content |  |  | 45,223,990,1676
+LinearLayout | prompt_section |  |  | 45,223,990,429
+LinearLayout | layout_prompt_card |  |  | 45,223,990,429
+ViewGroup | layout_prompt_text |  |  | 79,223,922,140
+EditText | et_prompt | अकूस्टिक |  | 79,223,922,140
+ViewGroup | layout_prompt_control |  |  | 79,397,922,59
+TextView | tv_vocal | Vocal |  | 79,400,98,53
+Switch | switch_vocal |  |  | 200,397,112,59 | checked
+TextView | tv_word_count | 8/5000 |  | 802,404,109,46
+ImageView | iv_trash |  |  | 945,399,56,56
+View | view_prompt_divider |  |  | 79,490,922,3
+LinearLayout | category_pills |  |  | 79,527,574,80
+LinearLayout | layout_genre_pill |  |  | 79,527,182,80
+TextView | tv_genre_pill | शैली |  | 113,538,64,58
+ImageView | iv_genre_chevron |  |  | 188,544,45,45
+LinearLayout | layout_mood_pill |  |  | 284,527,169,80
+TextView | tv_mood_pill | मूड |  | 320,538,47,58
+ImageView | iv_mood_chevron |  |  | 378,544,45,45
+LinearLayout | layout_theme_pill |  |  | 476,527,177,80
+TextView | tv_theme_pill | थीम |  | 510,538,59,58
+ImageView | iv_theme_chevron |  |  | 580,544,45,45
+LinearLayout | reference_image_section |  |  | 45,708,990,404
+LinearLayout | layout_reference_image_title |  |  | 45,708,990,57
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 45,708,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 657,711,163,51
+LinearLayout | layout_reference_image_expanded |  |  | 45,788,990,324
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 79,822,922,42
+HorizontalScrollView | scroll_reference_images |  |  | 79,884,922,194
+LinearLayout | layout_reference_images |  |  | 79,884,922,194
+ImageView | iv_reference_image |  |  | 79,909,169,169
+FrameLayout | layout_reference_image_close |  |  | 222,884,51,51
+ImageView | iv_reference_image_close |  |  | 230,892,34,34
+ImageView | iv_reference_image |  |  | 281,909,169,169
+FrameLayout | layout_reference_image_close |  |  | 424,884,51,51
+ImageView | iv_reference_image_close |  |  | 432,892,34,34
+ImageView | iv_reference_image |  |  | 483,909,169,169
+FrameLayout | layout_reference_image_close |  |  | 626,884,51,51
+ImageView | iv_reference_image_close |  |  | 634,892,34,34
+ImageView | iv_reference_image |  |  | 685,909,169,169
+FrameLayout | layout_reference_image_close |  |  | 828,884,51,51
+ImageView | iv_reference_image_close |  |  | 836,892,34,34
+ImageView | iv_reference_image |  |  | 887,909,114,169
+LinearLayout | settings_section |  |  | 45,1168,990,731
+TextView | tv_settings_title | सेटिंग्स |  | 45,1168,990,63
+LinearLayout | layout_settings_card |  |  | 45,1254,990,645
+ViewGroup | layout_vocal_gender_row |  |  | 79,1299,922,67
+TextView | tv_vocal_gender | Vocal Gender |  | 79,1307,221,51
+ImageView | iv_vocal_gender_info |  |  | 311,1310,45,45
+LinearLayout | layout_vocal_gender_dropdown |  |  | 821,1299,180,67
+TextView | tv_vocal_gender_value | महिला |  | 849,1311,67,42
+ImageView | iv_vocal_gender_chevron |  |  | 939,1310,45,45
+ViewGroup | layout_language_row |  |  | 79,1422,922,67
+TextView | tv_language | Language |  | 79,1430,162,51
+ImageView | iv_language_info |  |  | 252,1433,45,45
+LinearLayout | layout_language_dropdown |  |  | 842,1422,159,67
+TextView | tv_language_value | हिंदी |  | 870,1434,46,42
+ImageView | iv_language_chevron |  |  | 939,1433,45,45
+LinearLayout | layout_length_row |  |  | 79,1545,922,129
+ViewGroup | layout_length_header |  |  | 79,1545,922,56
+TextView | tv_length_title | अनुमानित गीत की लंबाई |  | 79,1545,829,56
+TextView | tv_length_value | 01:30 |  | 908,1545,93,51
+SeekBar | slider_length | 60.0 |  | 79,1604,922,70
+LinearLayout | layout_song_count_row |  |  | 79,1730,922,124
+ViewGroup | layout_song_count_header |  |  | 79,1730,922,51
+TextView | tv_song_count_title | Number of song |  | 79,1730,901,51
+TextView | tv_song_count_value | 2 |  | 980,1730,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,1784,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+✓ 31 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-2-images.steps)
+## mui-walk-3-my-music
+clicked id iv_history
+found after 0 s: iv_my_music_song_more | iv_my_music_song_more | 978,1169,68,68
+waited 2
+मेरा AI म्यूज़िक
+कार्य 1 वर्ष के लिए क्लाउड पर संग्रहीत किए जाते हैं। जो भी आप स्थानीय स्टोरेज में रखना चाहते हैं, उन्हें डाउनलोड करें।
+मैनेज करें
+पसंदीदा
+जनरेट हो चुका
+दिसं 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+विवरण देखें
+00:30
+2. Failed song sample, short acoustic guitar tune
+दिसं 29
+कॉपी करें और जनरेट करें
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+→ screenshots/TC-232-generated.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | मेरा AI म्यूज़िक |  | 147,118,786,75
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,248
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,124
+TextView | tv_my_music_storage_note | कार्य 1 वर्ष के लिए क्लाउड पर संग्रहीत किए जाते हैं। जो भी आप स्थानीय स्टोरेज में रखना चाहते हैं, उन्हें डाउनलोड करें। |  | 45,234,825,102
+TextView | tv_my_music_manage | मैनेज करें |  | 904,234,131,58
+ViewGroup | layout_my_music_tabs |  |  | 0,347,1080,124
+TextView | tv_my_music_tab_favorite | पसंदीदा |  | 45,347,152,124
+TextView | tv_my_music_tab_generated | जनरेट हो चुका |  | 231,347,259,124 | selected
+RecyclerView | recycler_my_music |  |  | 0,505,1080,1760
+ViewGroup | layout_my_music_header_root |  |  | 0,505,1080,85
+TextView | tv_my_music_header_date | दिसं 29 - Failed |  | 45,516,269,63
+ImageView | iv_my_music_header_info |  |  | 325,525,45,45
+ViewGroup | layout_my_music_song_root |  |  | 0,590,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,639,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,647,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 174,629,628,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,688,628,45
+TextView | tv_my_music_song_view_details | विवरण देखें |  | 836,639,210,84
+ViewGroup | layout_my_music_song_root |  |  | 0,772,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,821,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,829,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 174,811,628,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,870,628,45
+TextView | tv_my_music_song_view_details | विवरण देखें |  | 836,821,210,84
+ViewGroup | layout_my_music_header_root |  |  | 0,1010,1080,102
+TextView | tv_my_music_header_date | दिसं 29 |  | 45,1030,120,63
+LinearLayout | layout_my_music_copy_generate |  |  | 199,1021,363,80
+TextView | tv_my_music_copy_generate | कॉपी करें और जनरेट करें |  | 216,1038,279,46
+ImageView | iv_my_music_copy_generate |  |  | 506,1041,39,39
+ViewGroup | layout_my_music_song_root |  |  | 0,1112,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1161,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1161,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1151,566,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,1210,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,1169,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,1169,68,68
+ImageView | iv_my_music_song_add |  |  | 876,1169,68,68
+ImageView | iv_my_music_song_more |  |  | 978,1169,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,1294,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1343,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1343,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1333,566,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,1392,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,1351,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,1351,68,68
+ImageView | iv_my_music_song_add |  |  | 876,1351,68,68
+ImageView | iv_my_music_song_more |  |  | 978,1351,68,68
+clicked id iv_my_music_header_info
+found after 2 s: btn_message_positive | ठीक | 161,1242,759,124
+waited 1
+एक त्रुटि हुई है
+सर्वर त्रुटि। आगे बढ़ने के लिए पुनः प्रयास करें।
+ठीक
+→ screenshots/TC-232-failinfo.png/.txt
+expect-not ok
+clicked id btn_message_positive
+waited 1
+clicked id tv_my_music_song_view_details
+found after 2 s: btn_message_positive | ठीक | 161,1242,759,124
+waited 1
+एक त्रुटि हुई है
+सर्वर त्रुटि। आगे बढ़ने के लिए पुनः प्रयास करें।
+ठीक
+→ screenshots/TC-232-viewdetails.png/.txt
+ViewGroup | layout_message_mask |  |  | 0,88,1080,2177
+ViewGroup | layout_message_panel |  |  | 161,987,759,379
+TextView | tv_message_title | एक त्रुटि हुई है |  | 206,1043,669,71
+TextView | tv_message_description | सर्वर त्रुटि। आगे बढ़ने के लिए पुनः प्रयास करें। |  | 206,1125,669,58
+View | divider_message_horizontal |  |  | 161,1239,759,3
+TextView | btn_message_positive | ठीक |  | 161,1242,759,124
+expect-not ok
+clicked id btn_message_positive
+waited 1
+clicked id iv_my_music_song_more
+found after 2 s: layout_more_rename | layout_more_rename | 0,1764,1080,135
+waited 1
+साझा करें
+नाम बदलें
+हटाएँ 
+रिपोर्ट करें
+→ screenshots/TC-232-more.png/.txt
+TextView | tv_more_share | साझा करें |  | 147,1663,888,67
+TextView | tv_more_rename | नाम बदलें |  | 147,1798,888,67
+TextView | tv_more_delete | हटाएँ  |  | 147,1933,888,67
+TextView | tv_more_report | रिपोर्ट करें |  | 147,2068,888,67
+clicked id layout_more_rename
+found after 2 s: btn_rename_cancel | रद्द करें | 161,1287,378,124
+waited 1
+नाम बदलें
+[EditText] 1. A calm instrumental piano tune with soft strings, slow and warm
+रद्द करें
+ठीक
+→ screenshots/TC-232-rename.png/.txt
+ViewGroup | layout_rename_mask |  |  | 0,88,1080,2177
+ViewGroup | layout_rename_panel |  |  | 161,943,759,468
+TextView | tv_rename_title | नाम बदलें |  | 456,999,170,71
+EditText | et_rename_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 206,1104,669,124 | focused
+View | divider_rename_horizontal |  |  | 161,1284,759,3
+TextView | btn_rename_cancel | रद्द करें |  | 161,1287,378,124
+View | divider_rename_vertical |  |  | 539,1287,3,124
+TextView | btn_rename_ok | ठीक |  | 542,1287,378,124
+clicked id btn_rename_cancel
+waited 1
+clicked id iv_my_music_song_more
+found after 2 s: layout_more_delete | layout_more_delete | 0,1899,1080,135
+waited 1
+clicked id layout_more_delete
+found after 2 s: btn_message_negative | रद्द करें | 161,1286,378,124
+waited 1
+स्थाई रूप से हटाएँ 
+You will not be able to retrieve the music once deleted. Please make sure you have saved a copy.
+रद्द करें
+हटाएँ 
+→ screenshots/TC-232-delete.png/.txt
+ViewGroup | layout_message_mask |  |  | 0,88,1080,2177
+ViewGroup | layout_message_panel |  |  | 161,944,759,466
+TextView | tv_message_title | स्थाई रूप से हटाएँ  |  | 206,1000,669,71
+TextView | tv_message_description | You will not be able to retrieve the music once deleted. Please make sure you have saved a copy. |  | 206,1082,669,145
+View | divider_message_horizontal |  |  | 161,1283,759,3
+TextView | btn_message_negative | रद्द करें |  | 161,1286,378,124
+View | divider_message_vertical |  |  | 539,1286,3,124
+TextView | btn_message_positive | हटाएँ  |  | 542,1286,378,124
+clicked id btn_message_negative
+waited 1
+clicked id tv_my_music_manage
+found after 0 s: tv_my_music_select_all | सभी चुनें | 786,234,121,58
+waited 1
+मेरा AI म्यूज़िक
+सभी चुनें
+रद्द करें
+पसंदीदा
+जनरेट हो चुका
+दिसं 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+दिसं 29
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+गाने चुनें
+→ screenshots/TC-232-manage.png/.txt
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | मेरा AI म्यूज़िक |  | 147,118,786,75
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,248
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,124
+TextView | tv_my_music_select_all | सभी चुनें |  | 786,234,121,58
+TextView | tv_my_music_cancel | रद्द करें |  | 941,234,94,58
+ViewGroup | layout_my_music_tabs |  |  | 0,347,1080,124
+TextView | tv_my_music_tab_favorite | पसंदीदा |  | 45,347,152,124 | disabled
+TextView | tv_my_music_tab_generated | जनरेट हो चुका |  | 231,347,259,124 | selected disabled
+RecyclerView | recycler_my_music |  |  | 0,505,1080,1608
+ViewGroup | layout_my_music_header_root |  |  | 0,505,1080,85
+TextView | tv_my_music_header_date | दिसं 29 - Failed |  | 45,516,269,63
+ImageView | iv_my_music_header_info |  |  | 325,525,45,45
+ViewGroup | layout_my_music_song_root |  |  | 0,590,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,639,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,647,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 174,629,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,688,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,647,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,772,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,821,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,829,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 174,811,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,870,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,829,68,68
+ViewGroup | layout_my_music_header_root |  |  | 0,1010,1080,85
+TextView | tv_my_music_header_date | दिसं 29 |  | 45,1021,120,63
+ViewGroup | layout_my_music_song_root |  |  | 0,1095,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1144,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1144,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1134,759,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,1193,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1152,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,1277,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1326,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1326,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1316,759,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,1375,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1334,68,68
+ViewGroup | layout_my_music_manage_bottom |  |  | 0,2113,1080,152
+ImageView | iv_my_music_manage_delete |  |  | 45,2155,68,68 | disabled
+TextView | tv_my_music_manage_count | गाने चुनें |  | 484,2160,112,58
+ImageView | iv_my_music_manage_share |  |  | 967,2155,68,68 | disabled
+clicked id iv_my_music_song_checkbox
+waited 1
+मेरा AI म्यूज़िक
+सभी चुनें
+रद्द करें
+पसंदीदा
+जनरेट हो चुका
+दिसं 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+दिसं 29
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+1 गाना चुना गया
+→ screenshots/TC-232-manage-1.png/.txt
+TextView | tv_my_music_manage_count | 1 गाना चुना गया |  | 426,2160,229,58
+clicked id tv_my_music_select_all
+waited 1
+मेरा AI म्यूज़िक
+सभी का चयन रद्द क
+रद्द करें
+पसंदीदा
+जनरेट हो चुका
+दिसं 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+दिसं 29
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+4 गाने चुने गए
+→ screenshots/TC-232-manage-all.png/.txt
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | मेरा AI म्यूज़िक |  | 147,118,786,75
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,248
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,124
+TextView | tv_my_music_select_all | सभी का चयन रद्द क |  | 626,234,281,58
+TextView | tv_my_music_cancel | रद्द करें |  | 941,234,94,58
+ViewGroup | layout_my_music_tabs |  |  | 0,347,1080,124
+TextView | tv_my_music_tab_favorite | पसंदीदा |  | 45,347,152,124 | disabled
+TextView | tv_my_music_tab_generated | जनरेट हो चुका |  | 231,347,259,124 | selected disabled
+ViewGroup | layout_my_music_header_root |  |  | 0,505,1080,85
+TextView | tv_my_music_header_date | दिसं 29 - Failed |  | 45,516,269,63
+ImageView | iv_my_music_header_info |  |  | 325,525,45,45
+ViewGroup | layout_my_music_song_root |  |  | 0,590,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,639,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,647,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 174,629,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,688,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,647,68,68 | selected
+ViewGroup | layout_my_music_song_root |  |  | 0,772,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,821,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,829,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 174,811,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,870,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,829,68,68 | selected
+ViewGroup | layout_my_music_header_root |  |  | 0,1010,1080,85
+TextView | tv_my_music_header_date | दिसं 29 |  | 45,1021,120,63
+ViewGroup | layout_my_music_song_root |  |  | 0,1095,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1144,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1144,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1134,759,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,1193,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1152,68,68 | selected
+ViewGroup | layout_my_music_song_root |  |  | 0,1277,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1326,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1326,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1316,759,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,1375,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1334,68,68 | selected
+ViewGroup | layout_my_music_manage_bottom |  |  | 0,2113,1080,152
+ImageView | iv_my_music_manage_delete |  |  | 45,2155,68,68
+TextView | tv_my_music_manage_count | 4 गाने चुने गए |  | 441,2160,198,58
+ImageView | iv_my_music_manage_share |  |  | 967,2155,68,68 | disabled
+clicked id tv_my_music_cancel
+waited 1
+clicked id tv_my_music_tab_favorite
+found after 0 s: iv_my_music_sort | iv_my_music_sort | 967,375,68,68
+waited 1
+मेरा AI म्यूज़िक
+कार्य 1 वर्ष के लिए क्लाउड पर संग्रहीत किए जाते हैं। जो भी आप स्थानीय स्टोरेज में रखना चाहते हैं, उन्हें डाउनलोड करें।
+मैनेज करें
+पसंदीदा
+जनरेट हो चुका
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+→ screenshots/TC-232-favorite.png/.txt
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | मेरा AI म्यूज़िक |  | 147,118,786,75
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,248
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,124
+TextView | tv_my_music_storage_note | कार्य 1 वर्ष के लिए क्लाउड पर संग्रहीत किए जाते हैं। जो भी आप स्थानीय स्टोरेज में रखना चाहते हैं, उन्हें डाउनलोड करें। |  | 45,234,825,102
+TextView | tv_my_music_manage | मैनेज करें |  | 904,234,131,58
+ViewGroup | layout_my_music_tabs |  |  | 0,347,1080,124
+TextView | tv_my_music_tab_favorite | पसंदीदा |  | 45,347,152,124 | selected
+TextView | tv_my_music_tab_generated | जनरेट हो चुका |  | 231,347,259,124
+ImageView | iv_my_music_sort |  |  | 967,375,68,68
+RecyclerView | recycler_my_music |  |  | 0,505,1080,1760
+ViewGroup | layout_my_music_song_root |  |  | 0,505,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,554,84,84
+ImageView | iv_my_music_song_play |  |  | 45,554,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,544,566,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,603,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,562,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,562,68,68
+ImageView | iv_my_music_song_add |  |  | 876,562,68,68
+ImageView | iv_my_music_song_more |  |  | 978,562,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,687,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,736,84,84
+ImageView | iv_my_music_song_play |  |  | 45,736,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,726,566,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,785,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,744,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,744,68,68
+ImageView | iv_my_music_song_add |  |  | 876,744,68,68
+ImageView | iv_my_music_song_more |  |  | 978,744,68,68
+clicked id iv_my_music_sort
+found after 2 s: iv_sort_confirm | iv_sort_confirm | 967,1518,68,68
+waited 1
+Sort By
+नवीनतम
+Oldest
+Name (A → Z)
+Name (Z → A)
+→ screenshots/TC-232-sort.png/.txt
+TextView | tv_sort_title | Sort By |  | 478,1522,147,61
+TextView | tv_sort_newest | नवीनतम |  | 147,1654,888,67
+TextView | tv_sort_oldest | Oldest |  | 147,1795,888,61
+TextView | tv_sort_name_ascending | Name (A → Z) |  | 147,1930,888,66
+TextView | tv_sort_name_descending | Name (Z → A) |  | 147,2068,888,66
+clicked id iv_sort_confirm
+waited 1
+clicked id tv_my_music_tab_generated
+waited 1
+expect ok: tv_my_music_manage
+✓ 72 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-3-my-music.steps)
+## mui-walk-4-landscape
+waited 1
+मेरा AI म्यूज़िक
+कार्य 1 वर्ष के लिए क्लाउड पर संग्रहीत किए जाते हैं। जो भी आप स्थानीय स्टोरेज में रखना चाहते हैं, उन्हें डाउनलोड करें।
+मैनेज करें
+पसंदीदा
+जनरेट हो चुका
+दिसं 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+विवरण देखें
+00:30
+2. Failed song sample, short acoustic guitar tune
+दिसं 29
+कॉपी करें और जनरेट करें
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+→ screenshots/TC-232-land-generated.png/.txt
+ViewGroup | layout_my_music_root |  |  | 88,0,2177,1080
+ViewGroup | layout_my_music_top_bar |  |  | 88,0,2177,135
+ImageView | iv_my_music_back |  |  | 156,34,68,68
+TextView | tv_my_music_title | मेरा AI म्यूज़िक |  | 258,30,1837,75
+ImageView | iv_my_music_home |  |  | 2129,34,68,68
+ViewGroup | layout_my_music_header |  |  | 88,135,2177,204
+ViewGroup | layout_my_music_manage_row |  |  | 88,135,2177,80
+TextView | tv_my_music_storage_note | कार्य 1 वर्ष के लिए क्लाउड पर संग्रहीत किए जाते हैं। जो भी आप स्थानीय स्टोरेज में रखना चाहते हैं, उन्हें डाउनलोड करें। |  | 257,146,1775,50
+TextView | tv_my_music_manage | मैनेज करें |  | 2066,146,131,58
+ViewGroup | layout_my_music_tabs |  |  | 88,215,2177,124
+TextView | tv_my_music_tab_favorite | पसंदीदा |  | 257,215,152,124
+TextView | tv_my_music_tab_generated | जनरेट हो चुका |  | 443,215,259,124 | selected
+RecyclerView | recycler_my_music |  |  | 88,373,2177,707
+ViewGroup | layout_my_music_header_root |  |  | 223,373,1974,85
+TextView | tv_my_music_header_date | दिसं 29 - Failed |  | 268,384,269,63
+ImageView | iv_my_music_header_info |  |  | 548,393,45,45
+ViewGroup | layout_my_music_song_root |  |  | 223,458,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,507,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,515,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 397,497,1522,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,556,1522,45
+TextView | tv_my_music_song_view_details | विवरण देखें |  | 1953,507,210,84
+ViewGroup | layout_my_music_song_root |  |  | 223,640,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,689,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,697,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 397,679,1522,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,738,1522,45
+TextView | tv_my_music_song_view_details | विवरण देखें |  | 1953,689,210,84
+ViewGroup | layout_my_music_header_root |  |  | 223,878,1974,102
+TextView | tv_my_music_header_date | दिसं 29 |  | 268,898,120,63
+LinearLayout | layout_my_music_copy_generate |  |  | 422,889,363,80
+TextView | tv_my_music_copy_generate | कॉपी करें और जनरेट करें |  | 439,906,279,46
+ImageView | iv_my_music_copy_generate |  |  | 729,909,39,39
+ViewGroup | layout_my_music_song_root |  |  | 223,980,1974,100
+FrameLayout | layout_my_music_song_leading |  |  | 268,1029,84,51
+ImageView | iv_my_music_song_play |  |  | 268,1029,84,51
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 397,1019,1460,53
+TextView | tv_my_music_song_duration | 01:02 |  | 397,1078,1460,2
+LinearLayout | layout_my_music_song_buttons |  |  | 1891,1037,272,43
+ImageView | iv_my_music_song_favorite |  |  | 1891,1037,68,43
+ImageView | iv_my_music_song_add |  |  | 1993,1037,68,43
+ImageView | iv_my_music_song_more |  |  | 2095,1037,68,43
+clicked id tv_my_music_manage
+waited 1.5
+मेरा AI म्यूज़िक
+सभी चुनें
+रद्द करें
+पसंदीदा
+जनरेट हो चुका
+दिसं 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+दिसं 29
+गाने चुनें
+→ screenshots/TC-232-land-manage.png/.txt
+ViewGroup | layout_my_music_root |  |  | 88,0,2177,1080
+ViewGroup | layout_my_music_top_bar |  |  | 88,0,2177,135
+ImageView | iv_my_music_back |  |  | 156,34,68,68
+TextView | tv_my_music_title | मेरा AI म्यूज़िक |  | 258,30,1837,75
+ImageView | iv_my_music_home |  |  | 2129,34,68,68
+ViewGroup | layout_my_music_header |  |  | 88,135,2177,204
+ViewGroup | layout_my_music_manage_row |  |  | 88,135,2177,80
+TextView | tv_my_music_select_all | सभी चुनें |  | 1948,146,121,58
+TextView | tv_my_music_cancel | रद्द करें |  | 2103,146,94,58
+ViewGroup | layout_my_music_tabs |  |  | 88,215,2177,124
+TextView | tv_my_music_tab_favorite | पसंदीदा |  | 257,215,152,124 | disabled
+TextView | tv_my_music_tab_generated | जनरेट हो चुका |  | 443,215,259,124 | selected disabled
+RecyclerView | recycler_my_music |  |  | 88,373,2177,560
+ViewGroup | layout_my_music_header_root |  |  | 223,373,1974,85
+TextView | tv_my_music_header_date | दिसं 29 - Failed |  | 268,384,269,63
+ImageView | iv_my_music_header_info |  |  | 548,393,45,45
+ViewGroup | layout_my_music_song_root |  |  | 223,458,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,507,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,515,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 397,497,1653,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,556,1653,45
+ImageView | iv_my_music_song_checkbox |  |  | 2084,515,68,68
+ViewGroup | layout_my_music_song_root |  |  | 223,640,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,689,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,697,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 397,679,1653,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,738,1653,45
+ImageView | iv_my_music_song_checkbox |  |  | 2084,697,68,68
+ViewGroup | layout_my_music_header_root |  |  | 223,878,1974,55
+TextView | tv_my_music_header_date | दिसं 29 |  | 268,889,120,44
+ViewGroup | layout_my_music_manage_bottom |  |  | 88,933,2177,147
+ImageView | iv_my_music_manage_delete |  |  | 257,956,68,68 | disabled
+TextView | tv_my_music_manage_count | गाने चुनें |  | 1149,961,112,58
+ImageView | iv_my_music_manage_share |  |  | 2084,956,68,68 | disabled
+clicked id tv_my_music_cancel
+waited 1
+clicked id iv_my_music_back
+found after 0 s: tv_credit_hint | Charge 5 credits per song | 474,979,1406,46
+waited 1
+finger-dragged 8 steps
+finger-dragged 8 steps
+finger-dragged 8 steps
+waited 1
+AI म्यूज़िक जनरेटर
+24656
+सेटिंग्स
+Vocal Gender
+महिला
+Language
+हिंदी
+अनुमानित गीत की लंबाई
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-232-land-bottom.png/.txt
+TextView | tv_title | AI म्यूज़िक जनरेटर |  | 258,30,1558,75
+TextView | tv_credit | 24656 |  | 1940,41,110,53
+TextView | tv_settings_title | सेटिंग्स |  | 257,135,1935,7
+TextView | tv_vocal_gender | Vocal Gender |  | 291,218,221,51
+TextView | tv_vocal_gender_value | महिला |  | 2006,222,67,42
+TextView | tv_language | Language |  | 291,341,162,51
+TextView | tv_language_value | हिंदी |  | 2027,345,46,42
+TextView | tv_length_title | अनुमानित गीत की लंबाई |  | 291,456,1774,56
+TextView | tv_length_value | 01:30 |  | 2065,456,93,51
+TextView | tv_song_count_title | Number of song |  | 291,641,1846,51
+TextView | tv_song_count_value | 2 |  | 2137,641,21,51
+TextView | tv_generate | Generate Song |  | 951,873,319,65
+TextView | tv_generate_credit | 10 |  | 1348,873,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 474,979,1406,46
+clicked id iv_language_info
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-232-land-hint.png
+tapped 230 600
+waited 1
+finger-dragged 8 steps
+finger-dragged 8 steps
+finger-dragged 8 steps
+waited 1
+AI म्यूज़िक जनरेटर
+24656
+अपने आइडिया का वर्णन करें
+[EditText] अकूस्टिक
+Vocal
+8/5000
+शैली
+मूड
+थीम
+Import Reference Image(10/10)
+(Optional)
+Shapes your music’s style and mood.
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-232-land-top.png/.txt
+TextView | tv_title | AI म्यूज़िक जनरेटर |  | 258,30,1558,75
+TextView | tv_credit | 24656 |  | 1940,41,110,53
+TextView | tv_prompt_title | अपने आइडिया का वर्णन करें |  | 257,135,1935,63
+TextView | tv_vocal | Vocal |  | 291,427,98,53
+TextView | tv_word_count | 8/5000 |  | 1959,431,109,46
+TextView | tv_genre_pill | शैली |  | 325,565,64,58
+TextView | tv_mood_pill | मूड |  | 532,565,47,58
+TextView | tv_theme_pill | थीम |  | 722,565,59,58
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 257,724,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 869,727,163,51
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 291,838,1867,42
+TextView | tv_generate | Generate Song |  | 951,873,319,65
+TextView | tv_generate_credit | 10 |  | 1348,873,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 474,979,1406,46
+clicked id layout_genre_pill
+waited 1.5
+AI म्यूज़िक जनरेटर
+24656
+अपने आइडिया का वर्णन करें
+[EditText] अकूस्टिक
+Vocal
+8/5000
+शैली
+मूड
+थीम
+ऐम्बिएंट
+क्रिसमस
+देश
+ड्रिल
+ड्रम और बेस
+इलेक्ट्रॉनिका
+हिप हॉप
+जर्सी क्लब
+Import Reference Image(10/10)
+(Optional)
+Generate Song
+10
+Shapes your music’s style and mood.
+Charge 5 credits per song
+→ screenshots/TC-232-land-genre.png/.txt
+TextView | tv_title | AI म्यूज़िक जनरेटर |  | 258,30,1558,75
+TextView | tv_credit | 24656 |  | 1940,41,110,53
+TextView | tv_prompt_title | अपने आइडिया का वर्णन करें |  | 257,135,1935,63
+TextView | tv_vocal | Vocal |  | 291,427,98,53
+TextView | tv_word_count | 8/5000 |  | 1959,431,109,46
+TextView | tv_genre_pill | शैली |  | 325,565,64,58 | selected
+TextView | tv_mood_pill | मूड |  | 532,565,47,58
+TextView | tv_theme_pill | थीम |  | 722,565,59,58
+TextView | tv_tag_chip | अकूस्टिक |  | 324,682,118,50 | selected
+TextView | tv_tag_chip | ऐम्बिएंट |  | 566,682,96,50
+TextView | tv_tag_chip | क्रिसमस |  | 786,682,102,50
+TextView | tv_tag_chip | देश |  | 1012,682,42,50
+TextView | tv_tag_chip | ड्रिल |  | 1178,682,53,50
+TextView | tv_tag_chip | ड्रम और बेस |  | 1355,682,148,50
+TextView | tv_tag_chip | इलेक्ट्रॉनिका |  | 1627,682,149,50
+TextView | tv_tag_chip | हिप हॉप |  | 1900,682,101,50
+TextView | tv_tag_chip | जर्सी क्लब |  | 2125,682,33,50
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 257,837,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 869,840,163,51
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 291,951,1867,42
+TextView | tv_generate | Generate Song |  | 951,873,319,65
+TextView | tv_generate_credit | 10 |  | 1348,873,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 474,979,1406,46
+clicked id layout_genre_pill
+waited 1
+✓ 35 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-4-landscape.steps)
+## mui-walk-4-search-notice
+tapped 199 849
+found after 3 s: top_toolbar_back | top_toolbar_back | 23,98,135,135
+clicked id top_toolbar_back
+found after 2 s: empty_project_tips | empty_project_tips | 0,248,1080,1141
+waited 1
+tapped 650 1857
+found after 2 s: first_title | थीम के अनुसार | 113,562,251,56
+waited 2
+संगीत
+की-वर्ड द्वारा खोजें
+क्रिएटर म्यूज़िक
+AI म्यूज़िक जनरेटर
+थीम के अनुसार
+सभी देखें
+यात्रा
+महाकाव्य
+दैनिक जीवन
+पार्टी
+रोमांस
+खेल
+मूड के अनुसार
+खुश
+मस्ती भरा
+सुखद
+प्रभावशाली
+किसी की याद में उदास
+चंचल
+निजी लाइब्रेरी
+मेरे ऑडियो स्रोत
+पसंदीदा
+हाल में चलाया गया
+→ screenshots/TC-232-music.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | full_screen_container |  |  | 0,88,1080,2177
+ImageView | action_back |  |  | 11,88,135,135
+TextView | title_music | संगीत |  | 146,88,788,135
+LinearLayout | creatorMusicSearchArea |  |  | 45,234,990,113
+ImageView | creatorMusicSearchIcon |  |  | 73,263,56,56
+TextView | creatorMusicSearchText | की-वर्ड द्वारा खोजें |  | 152,263,883,56
+HorizontalScrollView | tab_scroll_view |  |  | 0,347,1080,147
+LinearLayout | tab_container |  |  | 0,381,1080,113
+ViewGroup | tab_creator_music_sound_clip |  |  | 45,381,238,113 | selected
+TextView | creator_music | क्रिएटर म्यूज़िक |  | 45,384,238,107 | selected
+ViewGroup | tab_meta_sound |  |  | 317,381,287,113
+ImageView | icon_meta_sound_try |  |  | 317,406,65,31
+ImageView | tab_meta_sound_text |  |  | 396,415,152,45
+ImageView | tab_meta_sound_info |  |  | 559,415,45,45
+ViewGroup | tab_ai_music |  |  | 638,381,335,113
+ImageView | tab_ai_music_icon |  |  | 638,415,45,45
+TextView | tab_ai_music_text | AI म्यूज़िक जनरेटर |  | 694,412,279,52
+ImageView | bottom_line_ai |  |  | 638,488,335,6
+ViewGroup | tab_sound_stripe |  |  | 1007,381,73,113
+ImageView | tab_sound_stripe_text |  |  | 1007,412,73,51
+LinearLayout | library_message_area |  |  | 0,494,1080,1771
+ViewGroup | album_area |  |  | 0,494,1080,1771
+FrameLayout | fragment_container |  |  | 0,562,1080,1203
+ImageView | first_icon |  |  | 46,562,56,56
+TextView | first_title | थीम के अनुसार |  | 113,562,251,56
+TextView | first_see_all | सभी देखें |  | 914,562,120,56
+GridView | first_recycler_view |  |  | 46,652,988,414
+FrameLayout | library_unit_card_view |  |  | 46,652,306,173
+ImageView | library_unit_background |  |  | 46,652,306,173
+ImageView | library_unit_thumbnail |  |  | 46,652,306,173
+TextView | library_unit_caption | यात्रा |  | 69,668,58,50
+FrameLayout | library_unit_card_view |  |  | 386,652,306,173
+ImageView | library_unit_background |  |  | 386,652,306,173
+ImageView | library_unit_thumbnail |  |  | 386,652,306,173
+TextView | library_unit_caption | महाकाव्य |  | 409,668,117,50
+FrameLayout | library_unit_card_view |  |  | 726,652,306,173
+ImageView | library_unit_background |  |  | 726,652,306,173
+ImageView | library_unit_thumbnail |  |  | 726,652,306,173
+TextView | library_unit_caption | दैनिक जीवन |  | 749,668,156,50
+FrameLayout | library_unit_card_view |  |  | 46,859,306,173
+ImageView | library_unit_background |  |  | 46,859,306,173
+ImageView | library_unit_thumbnail |  |  | 46,859,306,173
+TextView | library_unit_caption | पार्टी |  | 69,875,58,50
+FrameLayout | library_unit_card_view |  |  | 386,859,306,173
+ImageView | library_unit_background |  |  | 386,859,306,173
+ImageView | library_unit_thumbnail |  |  | 386,859,306,173
+TextView | library_unit_caption | रोमांस |  | 409,875,78,50
+FrameLayout | library_unit_card_view |  |  | 726,859,306,173
+ImageView | library_unit_background |  |  | 726,859,306,173
+ImageView | library_unit_thumbnail |  |  | 726,859,306,173
+TextView | library_unit_caption | खेल |  | 749,875,54,50
+ImageView | second_icon |  |  | 46,1100,56,56
+TextView | second_title | मूड के अनुसार |  | 113,1100,236,56
+TextView | second_see_all | सभी देखें |  | 914,1100,120,56
+GridView | second_recycler_view |  |  | 46,1190,988,414
+FrameLayout | library_unit_card_view |  |  | 46,1190,306,173
+ImageView | library_unit_background |  |  | 46,1190,306,173
+ImageView | library_unit_thumbnail |  |  | 46,1190,306,173
+TextView | library_unit_caption | खुश |  | 69,1206,54,50
+FrameLayout | library_unit_card_view |  |  | 386,1190,306,173
+ImageView | library_unit_background |  |  | 386,1190,306,173
+ImageView | library_unit_thumbnail |  |  | 386,1190,306,173
+TextView | library_unit_caption | मस्ती भरा |  | 409,1206,121,50
+FrameLayout | library_unit_card_view |  |  | 726,1190,306,173
+ImageView | library_unit_background |  |  | 726,1190,306,173
+ImageView | library_unit_thumbnail |  |  | 726,1190,306,173
+TextView | library_unit_caption | सुखद |  | 749,1206,72,50
+FrameLayout | library_unit_card_view |  |  | 46,1397,306,173
+ImageView | library_unit_background |  |  | 46,1397,306,173
+ImageView | library_unit_thumbnail |  |  | 46,1397,306,173
+TextView | library_unit_caption | प्रभावशाली |  | 69,1413,140,50
+FrameLayout | library_unit_card_view |  |  | 386,1397,306,173
+ImageView | library_unit_background |  |  | 386,1397,306,173
+ImageView | library_unit_thumbnail |  |  | 386,1397,306,173
+TextView | library_unit_caption | किसी की याद में उदास |  | 409,1413,260,96
+FrameLayout | library_unit_card_view |  |  | 726,1397,306,173
+ImageView | library_unit_background |  |  | 726,1397,306,173
+ImageView | library_unit_thumbnail |  |  | 726,1397,306,173
+TextView | library_unit_caption | चंचल |  | 749,1413,69,50
+ViewGroup | personal_area |  |  | 0,1765,1080,500
+ImageView | icon_profile |  |  | 45,1810,56,56
+TextView | tv_personal_library | निजी लाइब्रेरी |  | 124,1801,266,75
+ViewGroup | audio_source_area |  |  | 45,1932,307,242
+ViewGroup | card_audio_source |  |  | 45,1932,307,170
+ImageView | icon_audio_source |  |  | 165,1983,68,68
+TextView | tv_audio | मेरे ऑडियो स्रोत |  | 92,2125,213,49
+ViewGroup | favorite_area |  |  | 386,1932,308,249
+ViewGroup | card_favorite |  |  | 386,1932,308,170
+ImageView | icon_favorite |  |  | 506,1983,68,68
+TextView | tv_favorite | पसंदीदा |  | 488,2125,105,56
+ViewGroup | recent_area |  |  | 728,1932,307,249
+ViewGroup | card_recent |  |  | 728,1932,307,170
+ImageView | icon_recent |  |  | 848,1983,68,68
+TextView | tv_recent | हाल में चलाया गया |  | 759,2125,246,56
+clicked id creatorMusicSearchArea
+waited 4
+संगीत खोजें
+Back
+Filter
+की-वर्ड द्वारा खोजें
+Search
+की-वर्ड जोडें (बहु-विकल्प)
+थीम
+यात्रा
+रोमांस
+दैनिक जीवन
+जन्मदिन
+Add
+पार्टी
+महाकाव्य
+खेल
+परिवार
+मूड
+Can't find the right music?
+Generate one with Google Lyria 3.
+खुश
+मस्ती भरा
+सुखद
+चंचल
+बंद करें
+Try it
+प्रभावशाली
+किसी की याद में उदास
+दुखद
+→ screenshots/TC-232-search.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | full_screen_container |  |  | 0,88,1080,2177
+ImageView |  |  | Search | 73,263,56,56
+TextView |  | की-वर्ड द्वारा खोजें |  | 152,253,241,75
+TextView |  | की-वर्ड जोडें (बहु-विकल्प) |  | 45,426,409,76
+TextView |  | थीम |  | 45,547,75,74
+View |  |  | Add | 79,684,45,45
+TextView |  | यात्रा |  | 135,668,72,76
+View |  |  | Add | 79,808,45,45
+TextView |  | पार्टी |  | 135,792,69,76
+View |  |  | Add | 295,808,45,45
+TextView |  | महाकाव्य |  | 351,792,145,76
+View |  |  | Add | 298,684,45,45
+TextView |  | रोमांस |  | 354,668,96,76
+View |  |  | Add | 541,684,45,45
+TextView |  | दैनिक जीवन |  | 597,668,195,76
+View |  |  | Add | 587,808,45,45
+TextView |  | खेल |  | 643,792,65,76
+View |  |  | Add | 799,808,45,45
+TextView |  | परिवार |  | 855,792,107,76
+View |  |  | Add | 883,684,45,45
+TextView |  | जन्मदिन |  | 939,668,130,76
+View |  |  | Add | 1053,808,27,45
+TextView |  | मूड |  | 45,948,58,74
+TextView |  | खुश |  | 135,1069,65,11
+View |  |  | Add | 79,1215,45,39
+TextView |  | प्रभावशाली |  | 135,1193,170,76
+View |  |  | Add | 291,1085,45,45
+TextView |  | मस्ती भरा |  | 347,1069,152,76
+View |  |  | Add | 396,1209,45,45
+TextView |  | किसी की याद में उदास |  | 452,1193,350,76
+View |  |  | Add | 590,1085,45,45
+TextView |  | सुखद |  | 646,1069,87,76
+View |  |  | Add | 824,1085,8,45
+TextView |  | चंचल |  | 880,1069,84,11
+View |  |  | Add | 893,1215,45,39
+TextView |  | दुखद |  | 949,1193,80,76
+View |  |  | Add | 1055,1085,25,45
+TextView |  | Can't find the right music? |  | 192,974,431,43
+TextView |  | Generate one with Google Lyria 3. |  | 192,1017,557,43
+TextView |  | बंद करें |  | 65,1080,135,135
+TextView |  | Try it |  | 874,1126,85,43
+View |  |  | Back | 45,122,68,68
+TextView |  | संगीत खोजें |  | 146,119,788,73
+View |  |  | Filter | 968,122,68,68
+back
+waited 2
+back
+waited 2
+✓ 18 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-4-search-notice.steps)

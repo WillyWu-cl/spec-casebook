@@ -43,10 +43,11 @@ holds one. 19 finished songs ticked together (82 on R3) keep it enabled; delete 
 
 ## KF-006 Menus and sheets missing from the page source
 - kind: quirk · platform: android · use: run · tags: page-source, menu, sheet, back, tools
-- source: AI Music Generator Android run 2026-12-22-r1-full O-21, O-25, TC-190, TC-194, TC-196, TC-199; run-state.md R1-b, R1-d, R1-g · verified: 17.1.0 build 2612211 (2026-12-22)
+- source: AI Music Generator Android run 2026-12-22-r1-full O-21, O-25, TC-190, TC-194, TC-196, TC-199; run-state.md R1-b, R1-d, R1-g / AI Music Generator Android A53 2026-12-29-mui O-9 · verified: 17.1.0 build 2612281 (2026-12-29)
 
-The Vocal Gender and Language menus, the ⋮ sheet and the 「Permanently Delete」 dialog are not in UiAutomator's page source: tap by position
-from a screenshot; the 「Rename」 dialog is there. Close any of them with a tap outside, never system Back, which also leaves the page and
+The Vocal Gender and Language menus and their two hints are not in UiAutomator's page source: tap by position from a screenshot. On 2612281 the
+⋮ sheet (`layout_more_*`), the delete dialog (`btn_message_*`) and the Sort By panel (`layout_sort_*`) are there with ids; on 2612211 the ⋮ sheet and the
+delete dialog were not. `btn_message_positive` is 「OK」 in the error dialog and 「Delete」 in the delete dialog. The 「Rename」 dialog is always there. Close any of them with a tap outside, never system Back, which also leaves the page and
 loses the form (drafted ISS-AMG-03).
 
 ## KF-007 The expand icon needs about 330 characters on the A53 and A55
@@ -92,3 +93,32 @@ it; pause and play does not. Not checked before R3. In a run, read the time befo
 
 Going back from 「Favorite」 scrolls 「Generated」 to the song on top of 「Favorite」, not to the top or to where it was left. No spec covers it:
 S4, not filed in R1 and R3. Scroll to the top before reading the order or tapping by position.
+
+## KF-018 Making a failed song without paying
+- kind: howto · platform: android · use: run · tags: failed, network, credits, fixtures
+- source: AI Music Generator Android A53 2026-12-29-mui O-6 (inbox I-427) · verified: 17.1.0 build 2612281 (2026-12-29)
+
+Turn Wi-Fi off about 1 s after 「Generate Song」: every song of the task becomes Failed with 「View Details」, nothing is charged (balance and
+ledger unchanged), and the songs stay after a relaunch. Tried once, with a two-song task.
+
+## KF-019 The eleventh reference photo is stopped in Add Media
+- kind: fact · platform: android · use: analysis, run, ebug · tags: reference-image, add-media, limit, mui, strings
+- source: AI Music Generator Android A53 2026-12-29-mui O-11 · verified: 17.1.0 build 2612281 (2026-12-29)
+
+「You can add up to 10 reference photos.」 cannot be brought up: Add Media refuses an eleventh photo with its own message (KP-311), and the form
+has no add button once it holds 10. Judge that string from the APK only.
+
+## KF-020 Which texts of the feature come from the CMS
+- kind: fact · platform: android · use: run, ebug · tags: mui, cms, tags, music-page, stage
+- source: AI Music Generator Android A53 2026-12-29-mui O-24, O-25, O-29, TC-234 – TC-243 · verified: 17.1.0 build 2612281 on Stage (2026-12-29)
+
+The Genre / Mood / Theme names, the Music page tiles and the Search Music keywords are CMS texts, not in the APK. On Stage the generator's tags are
+translated in ARA, VIT, PLK, TRK, FAR, HEB, SVE, DAN, NOR and UKR; the tiles and keywords are translated in VIT but English in the other nine. Some tags show the raw
+code 「&amp;」 (one each in ARA, PLK, HEB). A wrong tag name is a data fix, with no new build.
+
+## KF-021 The Language menu cuts long names for Traditional Chinese
+- kind: risk · platform: android · use: analysis, run, ebug · tags: mui, truncation, vocal, language
+- source: AI Music Generator Android A53 2026-12-29-mui O-15, O-19, O-23, O-27 (ISS-AMG-26, 28, 30, 33, 35; DRA262612P0310, P0312, P0314, P0317, P0319) · verified: 17.1.0 build 2612281 (2026-12-29)
+
+The menu's width is fixed, so the name ends in 「…」 in RUS, IND, MAY, VIT and UKR (A53, font scale 1.1); the other 21 languages are whole. The menu
+is not in the page source (KF-006): judge it from a screenshot. With 「Vocal」 on, Simplified Chinese starts with Traditional Chinese (Q-27).

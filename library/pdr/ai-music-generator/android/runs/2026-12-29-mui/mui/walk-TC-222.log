@@ -1,0 +1,1773 @@
+## ai-magic-music-card-any-language
+clicked id layout_ai_magic
+waited 6
+finger-dragged 12 steps
+waited 3
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-222-card.png
+✓ 5 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/ai-magic-music-card-any-language.steps)
+## mui-walk-1-form
+tapped 290 1570
+found after 2 s: btn_try_it_now | btn_try_it_now | 158,2010,764,152
+waited 2
+AI 음악 생성기
+새 노래를 처음부터 만들고, 자유롭게 사용자 지정합니다
+AI
+[CheckBox] 이 메시지를 다시 표시하지 않습니다
+사용해 보기
+→ screenshots/TC-222-demo.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | full_screen_container |  |  | 0,88,1080,2177
+ImageView | iv_back |  |  | 23,127,135,135
+LinearLayout | title_area |  |  | 68,365,944,227
+TextView | tv_title | AI 음악 생성기 |  | 339,365,401,96
+TextView | tv_sub_title | 새 노래를 처음부터 만들고, 자유롭게 사용자 지정합니다 |  | 68,472,944,120
+ViewPager | vp_preview |  |  | 158,751,764,957
+FrameLayout | cv_background |  |  | 158,751,764,957
+FrameLayout | playerView |  |  | 158,751,764,957
+FrameLayout | exo_ad_overlay |  |  | 158,751,764,957
+FrameLayout | exo_overlay |  |  | 158,751,764,957
+FrameLayout | exo_content_frame |  |  | 158,751,764,957
+FrameLayout | exo_subtitles |  |  | 158,751,764,957
+TextView | demo_shortcut_ai_tag | AI |  | 181,774,68,45
+ViewGroup | button_area |  |  | 158,1867,764,295
+CheckBox | dont_show_again_checkbox | 이 메시지를 다시 표시하지 않습니다 |  | 158,1867,704,135 | unchecked
+LinearLayout | btn_try_it_now |  |  | 158,2010,764,152
+TextView | tv_try_it_now | 사용해 보기 |  | 158,2010,764,152
+clicked id btn_try_it_now
+found after 15 s: tv_credit_hint | Charge 5 credits per song | 113,2125,854,46
+waited 2
+24656
+아이디어를 설명하세요.
+[EditText] Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction
+Vocal
+0/5000
+장르
+분위기
+테마
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+설정
+예상 곡 길이
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-222-form.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,1589
+LinearLayout | layout_content |  |  | 45,257,990,1555
+LinearLayout | prompt_section |  |  | 45,257,990,740
+TextView | tv_prompt_title | 아이디어를 설명하세요. |  | 45,257,990,59
+LinearLayout | layout_prompt_card |  |  | 45,339,990,658
+ViewGroup | layout_prompt_text |  |  | 79,373,922,338
+EditText | et_prompt | Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction |  | 79,373,922,338
+ViewGroup | layout_prompt_control |  |  | 79,745,922,59
+TextView | tv_vocal | Vocal |  | 79,748,98,53
+Switch | switch_vocal |  |  | 200,745,112,59 | unchecked
+TextView | tv_word_count | 0/5000 |  | 802,752,109,46
+ImageView | iv_trash |  |  | 945,747,56,56 | disabled
+View | view_prompt_divider |  |  | 79,838,922,3
+LinearLayout | category_pills |  |  | 79,875,638,77
+LinearLayout | layout_genre_pill |  |  | 79,875,186,77
+TextView | tv_genre_pill | 장르 |  | 113,886,68,55
+ImageView | iv_genre_chevron |  |  | 192,891,45,45
+LinearLayout | layout_mood_pill |  |  | 288,875,220,77
+TextView | tv_mood_pill | 분위기 |  | 322,886,102,55
+ImageView | iv_mood_chevron |  |  | 435,891,45,45
+LinearLayout | layout_theme_pill |  |  | 531,875,186,77
+TextView | tv_theme_pill | 테마 |  | 565,886,68,55
+ImageView | iv_theme_chevron |  |  | 644,891,45,45
+LinearLayout | reference_image_section |  |  | 45,1053,990,226
+LinearLayout | layout_reference_image_title |  |  | 45,1053,990,57
+TextView | tv_reference_image_title | Import Reference Image(0/10) |  | 45,1053,577,57
+TextView | tv_reference_image_optional | (Optional) |  | 633,1056,163,51
+LinearLayout | layout_reference_image_empty |  |  | 45,1133,990,146
+ImageView | iv_reference_image_empty_add |  |  | 79,1172,68,68
+TextView | tv_reference_image_empty_hint | Add images to shape your music’s style and mood. |  | 170,1185,831,42
+LinearLayout | settings_section |  |  | 45,1335,990,477
+TextView | tv_settings_title | 설정 |  | 45,1335,990,59
+LinearLayout | layout_settings_card |  |  | 45,1417,990,395
+LinearLayout | layout_length_row |  |  | 79,1462,922,125
+ViewGroup | layout_length_header |  |  | 79,1462,922,52
+TextView | tv_length_title | 예상 곡 길이 |  | 79,1462,829,52
+TextView | tv_length_value | 01:30 |  | 908,1462,93,51
+SeekBar | slider_length | 60.0 |  | 79,1517,922,70
+LinearLayout | layout_song_count_row |  |  | 79,1643,922,124
+ViewGroup | layout_song_count_header |  |  | 79,1643,922,51
+TextView | tv_song_count_title | Number of song |  | 79,1643,901,51
+TextView | tv_song_count_value | 2 |  | 980,1643,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,1697,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124 | disabled
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+clicked id layout_genre_pill
+found after 0 s: tv_tag_chip | 어쿠스틱 | 146,1002,116,47
+waited 1
+24656
+아이디어를 설명하세요.
+[EditText] Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction
+Vocal
+0/5000
+장르
+분위기
+테마
+어쿠스틱
+잔잔함
+크리스마스
+국가
+드릴
+드럼 앤 베이스
+일렉트로니카
+힙합
+저지 클럽
+로파이 힙합
+팝
+R&B
+레게톤
+테크 하우스
+도쿄 나이트 팝
+UK 개러지
+웨스트 코스트
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+설정
+예상 곡 길이
+01:30
+60.0
+Generate Song
+10
+Number of song
+2
+Charge 5 credits per song
+1.0
+→ screenshots/TC-222-genre.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,2042
+LinearLayout | layout_content |  |  | 45,257,990,2008
+LinearLayout | prompt_section |  |  | 45,257,990,1218
+TextView | tv_prompt_title | 아이디어를 설명하세요. |  | 45,257,990,59
+LinearLayout | layout_prompt_card |  |  | 45,339,990,1136
+ViewGroup | layout_prompt_text |  |  | 79,373,922,338
+EditText | et_prompt | Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction |  | 79,373,922,338
+ViewGroup | layout_prompt_control |  |  | 79,745,922,59
+TextView | tv_vocal | Vocal |  | 79,748,98,53
+Switch | switch_vocal |  |  | 200,745,112,59 | unchecked
+TextView | tv_word_count | 0/5000 |  | 802,752,109,46
+ImageView | iv_trash |  |  | 945,747,56,56 | disabled
+View | view_prompt_divider |  |  | 79,838,922,3
+LinearLayout | category_pills |  |  | 79,875,638,77
+LinearLayout | layout_genre_pill |  |  | 79,875,186,77 | selected
+TextView | tv_genre_pill | 장르 |  | 113,886,68,55 | selected
+ImageView | iv_genre_chevron |  |  | 192,891,45,45 | selected
+LinearLayout | layout_mood_pill |  |  | 288,875,220,77
+TextView | tv_mood_pill | 분위기 |  | 322,886,102,55
+ImageView | iv_mood_chevron |  |  | 435,891,45,45
+LinearLayout | layout_theme_pill |  |  | 531,875,186,77
+TextView | tv_theme_pill | 테마 |  | 565,886,68,55
+ImageView | iv_theme_chevron |  |  | 644,891,45,45
+ScrollView | scroll_tag_chips |  |  | 79,986,922,444
+ViewGroup | layout_tag_chips |  |  | 79,986,922,444
+LinearLayout | layout_tag_chip |  |  | 79,986,217,79
+ImageView | iv_tag_chip_add |  |  | 101,1008,34,34
+TextView | tv_tag_chip | 어쿠스틱 |  | 146,1002,116,47
+LinearLayout | layout_tag_chip |  |  | 319,986,188,79
+ImageView | iv_tag_chip_add |  |  | 341,1008,34,34
+TextView | tv_tag_chip | 잔잔함 |  | 386,1002,87,47
+LinearLayout | layout_tag_chip |  |  | 530,986,246,79
+ImageView | iv_tag_chip_add |  |  | 552,1008,34,34
+TextView | tv_tag_chip | 크리스마스 |  | 597,1002,145,47
+LinearLayout | layout_tag_chip |  |  | 799,986,159,79
+ImageView | iv_tag_chip_add |  |  | 821,1008,34,34
+TextView | tv_tag_chip | 국가 |  | 866,1002,58,47
+LinearLayout | layout_tag_chip |  |  | 79,1088,159,79
+ImageView | iv_tag_chip_add |  |  | 101,1110,34,34
+TextView | tv_tag_chip | 드릴 |  | 146,1104,58,47
+LinearLayout | layout_tag_chip |  |  | 261,1088,291,79
+ImageView | iv_tag_chip_add |  |  | 283,1110,34,34
+TextView | tv_tag_chip | 드럼 앤 베이스 |  | 328,1104,190,47
+LinearLayout | layout_tag_chip |  |  | 575,1088,275,79
+ImageView | iv_tag_chip_add |  |  | 597,1110,34,34
+TextView | tv_tag_chip | 일렉트로니카 |  | 642,1104,174,47
+LinearLayout | layout_tag_chip |  |  | 79,1190,159,79
+ImageView | iv_tag_chip_add |  |  | 101,1212,34,34
+TextView | tv_tag_chip | 힙합 |  | 146,1206,58,47
+LinearLayout | layout_tag_chip |  |  | 261,1190,225,79
+ImageView | iv_tag_chip_add |  |  | 283,1212,34,34
+TextView | tv_tag_chip | 저지 클럽 |  | 328,1206,124,47
+LinearLayout | layout_tag_chip |  |  | 509,1190,254,79
+ImageView | iv_tag_chip_add |  |  | 531,1212,34,34
+TextView | tv_tag_chip | 로파이 힙합 |  | 576,1206,153,47
+LinearLayout | layout_tag_chip |  |  | 786,1190,130,79
+ImageView | iv_tag_chip_add |  |  | 808,1212,34,34
+TextView | tv_tag_chip | 팝 |  | 853,1206,29,47
+LinearLayout | layout_tag_chip |  |  | 79,1292,164,79
+ImageView | iv_tag_chip_add |  |  | 101,1314,34,34
+TextView | tv_tag_chip | R&B |  | 146,1308,63,46
+LinearLayout | layout_tag_chip |  |  | 266,1292,188,79
+ImageView | iv_tag_chip_add |  |  | 288,1314,34,34
+TextView | tv_tag_chip | 레게톤 |  | 333,1308,87,47
+LinearLayout | layout_tag_chip |  |  | 477,1292,254,79
+ImageView | iv_tag_chip_add |  |  | 499,1314,34,34
+TextView | tv_tag_chip | 테크 하우스 |  | 544,1308,153,47
+LinearLayout | layout_tag_chip |  |  | 79,1394,291,36
+ImageView | iv_tag_chip_add |  |  | 101,1416,34,14
+TextView | tv_tag_chip | 도쿄 나이트 팝 |  | 146,1410,190,20
+LinearLayout | layout_tag_chip |  |  | 393,1394,239,36
+ImageView | iv_tag_chip_add |  |  | 415,1416,34,14
+TextView | tv_tag_chip | UK 개러지 |  | 460,1410,138,20
+LinearLayout | layout_tag_chip |  |  | 655,1394,283,36
+ImageView | iv_tag_chip_add |  |  | 677,1416,34,14
+TextView | tv_tag_chip | 웨스트 코스트 |  | 722,1410,182,20
+LinearLayout | reference_image_section |  |  | 45,1531,990,226
+LinearLayout | layout_reference_image_title |  |  | 45,1531,990,57
+TextView | tv_reference_image_title | Import Reference Image(0/10) |  | 45,1531,577,57
+TextView | tv_reference_image_optional | (Optional) |  | 633,1534,163,51
+LinearLayout | layout_reference_image_empty |  |  | 45,1611,990,146
+ImageView | iv_reference_image_empty_add |  |  | 79,1650,68,68
+TextView | tv_reference_image_empty_hint | Add images to shape your music’s style and mood. |  | 170,1663,831,42
+LinearLayout | settings_section |  |  | 45,1813,990,452
+TextView | tv_settings_title | 설정 |  | 45,1813,990,59
+LinearLayout | layout_settings_card |  |  | 45,1895,990,370
+LinearLayout | layout_length_row |  |  | 79,1940,922,125
+ViewGroup | layout_length_header |  |  | 79,1940,922,52
+TextView | tv_length_title | 예상 곡 길이 |  | 79,1940,829,52
+TextView | tv_length_value | 01:30 |  | 908,1940,93,51
+SeekBar | slider_length | 60.0 |  | 79,1995,922,70
+LinearLayout | layout_song_count_row |  |  | 79,2121,922,124
+ViewGroup | layout_song_count_header |  |  | 79,2121,922,51
+TextView | tv_song_count_title | Number of song |  | 79,2121,901,51
+TextView | tv_song_count_value | 2 |  | 980,2121,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,2175,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124 | disabled
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+tapped 190 1020
+waited 1
+24656
+아이디어를 설명하세요.
+[EditText] 어쿠스틱
+Vocal
+4/5000
+장르
+분위기
+테마
+잔잔함
+크리스마스
+국가
+드릴
+드럼 앤 베이스
+일렉트로니카
+힙합
+저지 클럽
+로파이 힙합
+팝
+R&B
+레게톤
+테크 하우스
+도쿄 나이트 팝
+UK 개러지
+웨스트 코스트
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+설정
+예상 곡 길이
+01:30
+60.0
+Generate Song
+10
+Number of song
+2
+Charge 5 credits per song
+1.0
+→ screenshots/TC-222-genre-on.png/.txt
+clicked id layout_mood_pill
+waited 2
+24656
+아이디어를 설명하세요.
+[EditText] 어쿠스틱
+Vocal
+4/5000
+장르
+분위기
+테마
+분노
+어둠
+우아함
+유포릭
+재미있음 & 이상함
+행복
+희망
+느긋함
+평화로움
+로맨틱
+슬픔
+불안
+섹시
+서스펜스
+바쁨 & 정신없음
+몽환
+서사적
+두려움
+화려
+무거움 & 엄숙함
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+설정
+예상 곡 길이
+01:30
+60.0
+Generate Song
+10
+Number of song
+2
+Charge 5 credits per song
+1.0
+→ screenshots/TC-222-mood.png/.txt
+ScrollView | scroll_tag_chips |  |  | 79,986,922,444
+ViewGroup | layout_tag_chips |  |  | 79,986,922,444
+LinearLayout | layout_tag_chip |  |  | 79,986,159,79
+ImageView | iv_tag_chip_add |  |  | 101,1008,34,34
+TextView | tv_tag_chip | 분노 |  | 146,1002,58,47
+LinearLayout | layout_tag_chip |  |  | 261,986,159,79
+ImageView | iv_tag_chip_add |  |  | 283,1008,34,34
+TextView | tv_tag_chip | 어둠 |  | 328,1002,58,47
+LinearLayout | layout_tag_chip |  |  | 443,986,188,79
+ImageView | iv_tag_chip_add |  |  | 465,1008,34,34
+TextView | tv_tag_chip | 우아함 |  | 510,1002,87,47
+LinearLayout | layout_tag_chip |  |  | 654,986,188,79
+ImageView | iv_tag_chip_add |  |  | 676,1008,34,34
+TextView | tv_tag_chip | 유포릭 |  | 721,1002,87,47
+LinearLayout | layout_tag_chip |  |  | 79,1088,341,79
+ImageView | iv_tag_chip_add |  |  | 101,1110,34,34
+TextView | tv_tag_chip | 재미있음 & 이상함 |  | 146,1104,240,47
+LinearLayout | layout_tag_chip |  |  | 443,1088,159,79
+ImageView | iv_tag_chip_add |  |  | 465,1110,34,34
+TextView | tv_tag_chip | 행복 |  | 510,1104,58,47
+LinearLayout | layout_tag_chip |  |  | 625,1088,159,79
+ImageView | iv_tag_chip_add |  |  | 647,1110,34,34
+TextView | tv_tag_chip | 희망 |  | 692,1104,58,47
+LinearLayout | layout_tag_chip |  |  | 807,1088,188,79
+ImageView | iv_tag_chip_add |  |  | 829,1110,34,34
+TextView | tv_tag_chip | 느긋함 |  | 874,1104,87,47
+LinearLayout | layout_tag_chip |  |  | 79,1190,217,79
+ImageView | iv_tag_chip_add |  |  | 101,1212,34,34
+TextView | tv_tag_chip | 평화로움 |  | 146,1206,116,47
+LinearLayout | layout_tag_chip |  |  | 319,1190,188,79
+ImageView | iv_tag_chip_add |  |  | 341,1212,34,34
+TextView | tv_tag_chip | 로맨틱 |  | 386,1206,87,47
+LinearLayout | layout_tag_chip |  |  | 530,1190,159,79
+ImageView | iv_tag_chip_add |  |  | 552,1212,34,34
+TextView | tv_tag_chip | 슬픔 |  | 597,1206,58,47
+LinearLayout | layout_tag_chip |  |  | 712,1190,159,79
+ImageView | iv_tag_chip_add |  |  | 734,1212,34,34
+TextView | tv_tag_chip | 불안 |  | 779,1206,58,47
+LinearLayout | layout_tag_chip |  |  | 79,1292,159,79
+ImageView | iv_tag_chip_add |  |  | 101,1314,34,34
+TextView | tv_tag_chip | 섹시 |  | 146,1308,58,47
+LinearLayout | layout_tag_chip |  |  | 261,1292,217,79
+ImageView | iv_tag_chip_add |  |  | 283,1314,34,34
+TextView | tv_tag_chip | 서스펜스 |  | 328,1308,116,47
+LinearLayout | layout_tag_chip |  |  | 501,1292,312,79
+ImageView | iv_tag_chip_add |  |  | 523,1314,34,34
+TextView | tv_tag_chip | 바쁨 & 정신없음 |  | 568,1308,211,47
+LinearLayout | layout_tag_chip |  |  | 836,1292,159,79
+ImageView | iv_tag_chip_add |  |  | 858,1314,34,34
+TextView | tv_tag_chip | 몽환 |  | 903,1308,58,47
+LinearLayout | layout_tag_chip |  |  | 79,1394,188,36
+ImageView | iv_tag_chip_add |  |  | 101,1416,34,14
+TextView | tv_tag_chip | 서사적 |  | 146,1410,87,20
+LinearLayout | layout_tag_chip |  |  | 290,1394,188,36
+ImageView | iv_tag_chip_add |  |  | 312,1416,34,14
+TextView | tv_tag_chip | 두려움 |  | 357,1410,87,20
+LinearLayout | layout_tag_chip |  |  | 501,1394,159,36
+ImageView | iv_tag_chip_add |  |  | 523,1416,34,14
+TextView | tv_tag_chip | 화려 |  | 568,1410,58,20
+LinearLayout | layout_tag_chip |  |  | 683,1394,312,36
+ImageView | iv_tag_chip_add |  |  | 705,1416,34,14
+TextView | tv_tag_chip | 무거움 & 엄숙함 |  | 750,1410,211,20
+clicked id layout_theme_pill
+waited 2
+24656
+아이디어를 설명하세요.
+[EditText] 어쿠스틱
+Vocal
+4/5000
+장르
+분위기
+테마
+애드 & 트레일러
+코믹 & 유머
+요리
+다큐멘터리
+게임
+휴가철
+키즈
+동기부여 & 영감
+스포츠 & 액션
+여행
+브이로그
+웨딩 & 로맨스
+방송
+시네마틱
+코퍼레이트
+드라마
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+설정
+예상 곡 길이
+01:30
+60.0
+Generate Song
+10
+Number of song
+2
+Charge 5 credits per song
+1.0
+→ screenshots/TC-222-theme.png/.txt
+ScrollView | scroll_tag_chips |  |  | 79,986,922,444
+ViewGroup | layout_tag_chips |  |  | 79,986,922,444
+LinearLayout | layout_tag_chip |  |  | 79,986,312,79
+ImageView | iv_tag_chip_add |  |  | 101,1008,34,34
+TextView | tv_tag_chip | 애드 & 트레일러 |  | 146,1002,211,47
+LinearLayout | layout_tag_chip |  |  | 414,986,254,79
+ImageView | iv_tag_chip_add |  |  | 436,1008,34,34
+TextView | tv_tag_chip | 코믹 & 유머 |  | 481,1002,153,47
+LinearLayout | layout_tag_chip |  |  | 691,986,159,79
+ImageView | iv_tag_chip_add |  |  | 713,1008,34,34
+TextView | tv_tag_chip | 요리 |  | 758,1002,58,47
+LinearLayout | layout_tag_chip |  |  | 79,1088,246,79
+ImageView | iv_tag_chip_add |  |  | 101,1110,34,34
+TextView | tv_tag_chip | 다큐멘터리 |  | 146,1104,145,47
+LinearLayout | layout_tag_chip |  |  | 348,1088,159,79
+ImageView | iv_tag_chip_add |  |  | 370,1110,34,34
+TextView | tv_tag_chip | 게임 |  | 415,1104,58,47
+LinearLayout | layout_tag_chip |  |  | 530,1088,188,79
+ImageView | iv_tag_chip_add |  |  | 552,1110,34,34
+TextView | tv_tag_chip | 휴가철 |  | 597,1104,87,47
+LinearLayout | layout_tag_chip |  |  | 741,1088,159,79
+ImageView | iv_tag_chip_add |  |  | 763,1110,34,34
+TextView | tv_tag_chip | 키즈 |  | 808,1104,58,47
+LinearLayout | layout_tag_chip |  |  | 79,1190,312,79
+ImageView | iv_tag_chip_add |  |  | 101,1212,34,34
+TextView | tv_tag_chip | 동기부여 & 영감 |  | 146,1206,211,47
+LinearLayout | layout_tag_chip |  |  | 414,1190,283,79
+ImageView | iv_tag_chip_add |  |  | 436,1212,34,34
+TextView | tv_tag_chip | 스포츠 & 액션 |  | 481,1206,182,47
+LinearLayout | layout_tag_chip |  |  | 720,1190,159,79
+ImageView | iv_tag_chip_add |  |  | 742,1212,34,34
+TextView | tv_tag_chip | 여행 |  | 787,1206,58,47
+LinearLayout | layout_tag_chip |  |  | 79,1292,217,79
+ImageView | iv_tag_chip_add |  |  | 101,1314,34,34
+TextView | tv_tag_chip | 브이로그 |  | 146,1308,116,47
+LinearLayout | layout_tag_chip |  |  | 319,1292,283,79
+ImageView | iv_tag_chip_add |  |  | 341,1314,34,34
+TextView | tv_tag_chip | 웨딩 & 로맨스 |  | 386,1308,182,47
+LinearLayout | layout_tag_chip |  |  | 625,1292,159,79
+ImageView | iv_tag_chip_add |  |  | 647,1314,34,34
+TextView | tv_tag_chip | 방송 |  | 692,1308,58,47
+LinearLayout | layout_tag_chip |  |  | 79,1394,217,36
+ImageView | iv_tag_chip_add |  |  | 101,1416,34,14
+TextView | tv_tag_chip | 시네마틱 |  | 146,1410,116,20
+LinearLayout | layout_tag_chip |  |  | 319,1394,246,36
+ImageView | iv_tag_chip_add |  |  | 341,1416,34,14
+TextView | tv_tag_chip | 코퍼레이트 |  | 386,1410,145,20
+LinearLayout | layout_tag_chip |  |  | 588,1394,188,36
+ImageView | iv_tag_chip_add |  |  | 610,1416,34,14
+TextView | tv_tag_chip | 드라마 |  | 655,1410,87,20
+clicked id layout_theme_pill
+waited 1
+clicked id switch_vocal
+found after 0 s: layout_language_dropdown | layout_language_dropdown | 816,1585,185,67
+waited 1
+24656
+아이디어를 설명하세요.
+[EditText] 어쿠스틱
+Vocal
+4/5000
+장르
+분위기
+테마
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+설정
+Vocal Gender
+여자
+Language
+한국어
+예상 곡 길이
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-222-vocal.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,1835
+LinearLayout | layout_content |  |  | 45,257,990,1801
+LinearLayout | prompt_section |  |  | 45,257,990,740
+TextView | tv_prompt_title | 아이디어를 설명하세요. |  | 45,257,990,59
+LinearLayout | layout_prompt_card |  |  | 45,339,990,658
+ViewGroup | layout_prompt_text |  |  | 79,373,922,338
+EditText | et_prompt | 어쿠스틱 |  | 79,373,922,338
+ViewGroup | layout_prompt_control |  |  | 79,745,922,59
+TextView | tv_vocal | Vocal |  | 79,748,98,53
+Switch | switch_vocal |  |  | 200,745,112,59 | checked
+TextView | tv_word_count | 4/5000 |  | 802,752,109,46
+ImageView | iv_trash |  |  | 945,747,56,56
+View | view_prompt_divider |  |  | 79,838,922,3
+LinearLayout | category_pills |  |  | 79,875,638,77
+LinearLayout | layout_genre_pill |  |  | 79,875,186,77
+TextView | tv_genre_pill | 장르 |  | 113,886,68,55
+ImageView | iv_genre_chevron |  |  | 192,891,45,45
+LinearLayout | layout_mood_pill |  |  | 288,875,220,77
+TextView | tv_mood_pill | 분위기 |  | 322,886,102,55
+ImageView | iv_mood_chevron |  |  | 435,891,45,45
+LinearLayout | layout_theme_pill |  |  | 531,875,186,77
+TextView | tv_theme_pill | 테마 |  | 565,886,68,55
+ImageView | iv_theme_chevron |  |  | 644,891,45,45
+LinearLayout | reference_image_section |  |  | 45,1053,990,226
+LinearLayout | layout_reference_image_title |  |  | 45,1053,990,57
+TextView | tv_reference_image_title | Import Reference Image(0/10) |  | 45,1053,577,57
+TextView | tv_reference_image_optional | (Optional) |  | 633,1056,163,51
+LinearLayout | layout_reference_image_empty |  |  | 45,1133,990,146
+ImageView | iv_reference_image_empty_add |  |  | 79,1172,68,68
+TextView | tv_reference_image_empty_hint | Add images to shape your music’s style and mood. |  | 170,1185,831,42
+LinearLayout | settings_section |  |  | 45,1335,990,723
+TextView | tv_settings_title | 설정 |  | 45,1335,990,59
+LinearLayout | layout_settings_card |  |  | 45,1417,990,641
+ViewGroup | layout_vocal_gender_row |  |  | 79,1462,922,67
+TextView | tv_vocal_gender | Vocal Gender |  | 79,1470,221,51
+ImageView | iv_vocal_gender_info |  |  | 311,1473,45,45
+LinearLayout | layout_vocal_gender_dropdown |  |  | 840,1462,161,67
+TextView | tv_vocal_gender_value | 여자 |  | 868,1476,48,39
+ImageView | iv_vocal_gender_chevron |  |  | 939,1473,45,45
+ViewGroup | layout_language_row |  |  | 79,1585,922,67
+TextView | tv_language | Language |  | 79,1593,162,51
+ImageView | iv_language_info |  |  | 252,1596,45,45
+LinearLayout | layout_language_dropdown |  |  | 816,1585,185,67
+TextView | tv_language_value | 한국어 |  | 844,1599,72,39
+ImageView | iv_language_chevron |  |  | 939,1596,45,45
+LinearLayout | layout_length_row |  |  | 79,1708,922,125
+ViewGroup | layout_length_header |  |  | 79,1708,922,52
+TextView | tv_length_title | 예상 곡 길이 |  | 79,1708,829,52
+TextView | tv_length_value | 01:30 |  | 908,1708,93,51
+SeekBar | slider_length | 60.0 |  | 79,1763,922,70
+LinearLayout | layout_song_count_row |  |  | 79,1889,922,124
+ViewGroup | layout_song_count_header |  |  | 79,1889,922,51
+TextView | tv_song_count_title | Number of song |  | 79,1889,901,51
+TextView | tv_song_count_value | 2 |  | 980,1889,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,1943,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+clicked id layout_vocal_gender_dropdown
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-222-menu-gender.png
+tapped 540 160
+waited 1
+clicked id layout_language_dropdown
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-222-menu-language.png
+finger-dragged 12 steps
+waited 1
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-222-menu-language-2.png
+finger-dragged 12 steps
+waited 1
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-222-menu-language-3.png
+tapped 540 160
+waited 1
+clicked id iv_vocal_gender_info
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-222-hint-gender.png
+tapped 540 160
+waited 1
+clicked id iv_language_info
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-222-hint-language.png
+tapped 540 160
+waited 1
+expect ok: switch_vocal
+✓ 60 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-1-form.steps)
+## mui-walk-2-images
+clicked id layout_reference_image_empty
+found after 2 s: source_image_view | source_image_view | 40,599,317,317
+waited 2
+미디어 추가
+사진
+모두
+→ screenshots/TC-222-addmedia.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+RelativeLayout | picker_area |  |  | 0,88,1080,2177
+ViewGroup | toolbarTop |  |  | 0,88,1080,155
+ImageView | top_toolbar_back |  |  | 23,98,135,135
+TextView | top_toolbar_title | 미디어 추가 |  | 195,127,254,78
+ImageView | btn_camera |  |  | 914,88,135,155
+View | divider |  |  | 0,243,1080,2
+LinearLayout | appBar |  |  | 0,245,1080,341
+LinearLayout | pickerTabs |  |  | 28,268,1024,318
+RelativeLayout | media_tag_container |  |  | 28,268,1024,149
+ViewGroup | switcher_view |  |  | 28,268,1024,149
+LinearLayoutCompat | media_switcher_button_row |  |  | 28,268,1024,149
+LinearLayoutCompat | photo_switch |  |  | 34,274,871,137 | selected
+ImageView | library_menu_photo_icon |  |  | 427,281,84,84 | selected
+TextView | library_menu_photo_text | 사진 |  | 445,365,48,39 | selected
+LinearLayoutCompat | sort_button |  |  | 917,268,135,149
+ImageView | iv_sort_button |  |  | 917,275,135,135
+ViewGroup | pickerCategoryTabs |  |  | 28,417,1024,169
+HorizontalScrollView | category_scroll_view |  |  | 28,417,1024,169
+LinearLayout | tabsContainer |  |  | 42,417,1010,169
+ViewGroup | select_album_area |  |  | 65,434,145,135 | selected
+TextView | album_text | 모두 |  | 76,467,78,63 | selected
+ImageView | album_arrow |  |  | 171,496,28,14 | selected
+LinearLayout | thirdPartyMediaTabsArea |  |  | 266,417,786,169
+ViewGroup | pickerGetty |  |  | 266,434,528,135
+ImageView | icon_try_gettyimages |  |  | 277,445,70,34
+ImageView | pickerGettyTitle |  |  | 277,450,506,98
+ViewGroup | pickerPexels |  |  | 794,434,258,135
+ImageView | pickerPexelsTitle |  |  | 805,450,247,98
+View | pexelsWebsiteBtn |  |  | 974,435,78,134
+View | fade_mask |  |  | 968,417,84,169
+RelativeLayout | album_area |  |  | 0,566,1080,1699
+GridView | pickerDeviceLibrary |  |  | 17,586,1046,1679
+ImageView | select_view |  |  | 39,598,319,319
+ViewGroup | btn_play_container |  |  | 39,598,319,316
+ImageView | source_image_view |  |  | 40,599,317,317
+ImageView | btn_preview |  |  | 257,598,101,101
+ImageView | ratio_image |  |  | 50,861,45,45
+ImageView | select_view |  |  | 380,598,319,319
+ViewGroup | btn_play_container |  |  | 380,598,319,316
+ImageView | source_image_view |  |  | 381,599,317,317
+ImageView | btn_preview |  |  | 598,598,101,101
+ImageView | ratio_image |  |  | 391,861,45,45
+ImageView | select_view |  |  | 721,597,320,320
+ViewGroup | btn_play_container |  |  | 721,597,320,317
+ImageView | source_image_view |  |  | 722,598,318,318
+ImageView | btn_preview |  |  | 940,597,101,101
+ImageView | ratio_image |  |  | 732,861,45,45
+ImageView | select_view |  |  | 39,940,319,319
+ViewGroup | btn_play_container |  |  | 39,940,319,316
+ImageView | source_image_view |  |  | 40,941,317,317
+ImageView | btn_preview |  |  | 257,940,101,101
+ImageView | ratio_image |  |  | 50,1203,45,45
+ImageView | select_view |  |  | 380,940,319,319
+ViewGroup | btn_play_container |  |  | 380,940,319,316
+ImageView | source_image_view |  |  | 381,941,317,317
+ImageView | btn_preview |  |  | 598,940,101,101
+ImageView | ratio_image |  |  | 391,1203,45,45
+ImageView | select_view |  |  | 721,939,320,320
+ViewGroup | btn_play_container |  |  | 721,939,320,317
+ImageView | source_image_view |  |  | 722,940,318,318
+ImageView | btn_preview |  |  | 940,939,101,101
+ImageView | ratio_image |  |  | 732,1203,45,45
+ImageView | select_view |  |  | 39,1282,319,319
+ViewGroup | btn_play_container |  |  | 39,1282,319,316
+ImageView | source_image_view |  |  | 40,1283,317,317
+ImageView | btn_preview |  |  | 257,1282,101,101
+ImageView | ratio_image |  |  | 50,1545,45,45
+ImageView | select_view |  |  | 380,1282,319,319
+ViewGroup | btn_play_container |  |  | 380,1282,319,316
+ImageView | source_image_view |  |  | 381,1283,317,317
+ImageView | btn_preview |  |  | 598,1282,101,101
+ImageView | ratio_image |  |  | 391,1545,45,45
+ImageView | select_view |  |  | 721,1281,320,320
+ViewGroup | btn_play_container |  |  | 721,1281,320,317
+ImageView | source_image_view |  |  | 722,1282,318,318
+ImageView | btn_preview |  |  | 940,1281,101,101
+ImageView | ratio_image |  |  | 732,1545,45,45
+ImageView | select_view |  |  | 39,1624,319,319
+ViewGroup | btn_play_container |  |  | 39,1624,319,316
+ImageView | source_image_view |  |  | 40,1625,317,317
+ImageView | btn_preview |  |  | 257,1624,101,101
+ImageView | ratio_image |  |  | 50,1887,45,45
+ImageView | select_view |  |  | 380,1624,319,319
+ViewGroup | btn_play_container |  |  | 380,1624,319,316
+ImageView | source_image_view |  |  | 381,1625,317,317
+ImageView | btn_preview |  |  | 598,1624,101,101
+ImageView | ratio_image |  |  | 391,1887,45,45
+ImageView | select_view |  |  | 721,1623,320,320
+ViewGroup | btn_play_container |  |  | 721,1623,320,317
+ImageView | source_image_view |  |  | 722,1624,318,318
+ImageView | btn_preview |  |  | 940,1623,101,101
+ImageView | ratio_image |  |  | 732,1887,45,45
+ImageView | select_view |  |  | 39,1966,319,299
+ViewGroup | btn_play_container |  |  | 39,1966,319,299
+ImageView | source_image_view |  |  | 40,1967,317,298
+ImageView | btn_preview |  |  | 257,1966,101,101
+ImageView | ratio_image |  |  | 50,2229,45,36
+ImageView | select_view |  |  | 380,1966,319,299
+ViewGroup | btn_play_container |  |  | 380,1966,319,299
+ImageView | source_image_view |  |  | 381,1967,317,298
+ImageView | btn_preview |  |  | 598,1966,101,101
+ImageView | ratio_image |  |  | 391,2229,45,36
+ImageView | select_view |  |  | 721,1965,320,300
+ViewGroup | btn_play_container |  |  | 721,1965,320,300
+ImageView | source_image_view |  |  | 722,1966,318,299
+ImageView | btn_preview |  |  | 940,1965,101,101
+ImageView | ratio_image |  |  | 732,2229,45,36
+tapped 150 800
+waited 1
+tapped 540 800
+tapped 880 800
+tapped 150 1140
+tapped 540 1140
+tapped 880 1140
+tapped 150 1480
+tapped 540 1480
+tapped 880 1480
+tapped 150 1740
+waited 1
+미디어 추가
+사진
+모두
+다음
+최대 10장의 사진 업로드(10/10)
+→ screenshots/TC-222-addmedia-10.png/.txt
+ViewGroup | mediaPickerStoryboardArea |  |  | 0,1854,1080,411
+ViewGroup | mediaPickerStoryboardToolbar |  |  | 0,1854,1080,411
+TextView | mediaPickerStoryboardTip | 최대 10장의 사진 업로드(10/10) |  | 68,1899,544,75
+TextView | mediaPickerStoryboardOK | 다음 |  | 896,1857,128,135
+RecyclerView | mediaPickerStoryboard |  |  | 42,1993,996,253
+tapped 540 1740
+waited 0.6
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-222-addmedia-11.png
+clicked id mediaPickerStoryboardOK
+found after 2 s: tv_reference_image_hint | Shapes your music’s style and mood. | 79,1167,922,42
+waited 1
+24656
+아이디어를 설명하세요.
+[EditText] 어쿠스틱
+Vocal
+4/5000
+장르
+분위기
+테마
+Import Reference Image(10/10)
+(Optional)
+Shapes your music’s style and mood.
+설정
+Vocal Gender
+여자
+Language
+한국어
+예상 곡 길이
+01:30
+60.0
+Generate Song
+10
+Number of song
+2
+1.0
+Charge 5 credits per song
+→ screenshots/TC-222-images.png/.txt
+LinearLayout | reference_image_section |  |  | 45,1053,990,404
+LinearLayout | layout_reference_image_title |  |  | 45,1053,990,57
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 45,1053,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 657,1056,163,51
+LinearLayout | layout_reference_image_expanded |  |  | 45,1133,990,324
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 79,1167,922,42
+FrameLayout | layout_reference_image_close |  |  | 222,1229,51,51
+ImageView | iv_reference_image_close |  |  | 230,1237,34,34
+FrameLayout | layout_reference_image_close |  |  | 424,1229,51,51
+ImageView | iv_reference_image_close |  |  | 432,1237,34,34
+FrameLayout | layout_reference_image_close |  |  | 626,1229,51,51
+ImageView | iv_reference_image_close |  |  | 634,1237,34,34
+FrameLayout | layout_reference_image_close |  |  | 828,1229,51,51
+ImageView | iv_reference_image_close |  |  | 836,1237,34,34
+finger-dragged 10 steps
+waited 1
+24656
+[EditText] 어쿠스틱
+Vocal
+4/5000
+장르
+분위기
+테마
+Import Reference Image(10/10)
+(Optional)
+Shapes your music’s style and mood.
+설정
+Vocal Gender
+여자
+Language
+한국어
+예상 곡 길이
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-222-form-bottom.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,1676
+LinearLayout | layout_content |  |  | 45,223,990,1676
+LinearLayout | prompt_section |  |  | 45,223,990,437
+LinearLayout | layout_prompt_card |  |  | 45,223,990,437
+ViewGroup | layout_prompt_text |  |  | 79,223,922,151
+EditText | et_prompt | 어쿠스틱 |  | 79,223,922,151
+ViewGroup | layout_prompt_control |  |  | 79,408,922,59
+TextView | tv_vocal | Vocal |  | 79,411,98,53
+Switch | switch_vocal |  |  | 200,408,112,59 | checked
+TextView | tv_word_count | 4/5000 |  | 802,415,109,46
+ImageView | iv_trash |  |  | 945,410,56,56
+View | view_prompt_divider |  |  | 79,501,922,3
+LinearLayout | category_pills |  |  | 79,538,638,77
+LinearLayout | layout_genre_pill |  |  | 79,538,186,77
+TextView | tv_genre_pill | 장르 |  | 113,549,68,55
+ImageView | iv_genre_chevron |  |  | 192,554,45,45
+LinearLayout | layout_mood_pill |  |  | 288,538,220,77
+TextView | tv_mood_pill | 분위기 |  | 322,549,102,55
+ImageView | iv_mood_chevron |  |  | 435,554,45,45
+LinearLayout | layout_theme_pill |  |  | 531,538,186,77
+TextView | tv_theme_pill | 테마 |  | 565,549,68,55
+ImageView | iv_theme_chevron |  |  | 644,554,45,45
+LinearLayout | reference_image_section |  |  | 45,716,990,404
+LinearLayout | layout_reference_image_title |  |  | 45,716,990,57
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 45,716,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 657,719,163,51
+LinearLayout | layout_reference_image_expanded |  |  | 45,796,990,324
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 79,830,922,42
+HorizontalScrollView | scroll_reference_images |  |  | 79,892,922,194
+LinearLayout | layout_reference_images |  |  | 79,892,922,194
+ImageView | iv_reference_image |  |  | 79,917,169,169
+FrameLayout | layout_reference_image_close |  |  | 222,892,51,51
+ImageView | iv_reference_image_close |  |  | 230,900,34,34
+ImageView | iv_reference_image |  |  | 281,917,169,169
+FrameLayout | layout_reference_image_close |  |  | 424,892,51,51
+ImageView | iv_reference_image_close |  |  | 432,900,34,34
+ImageView | iv_reference_image |  |  | 483,917,169,169
+FrameLayout | layout_reference_image_close |  |  | 626,892,51,51
+ImageView | iv_reference_image_close |  |  | 634,900,34,34
+ImageView | iv_reference_image |  |  | 685,917,169,169
+FrameLayout | layout_reference_image_close |  |  | 828,892,51,51
+ImageView | iv_reference_image_close |  |  | 836,900,34,34
+ImageView | iv_reference_image |  |  | 887,917,114,169
+LinearLayout | settings_section |  |  | 45,1176,990,723
+TextView | tv_settings_title | 설정 |  | 45,1176,990,59
+LinearLayout | layout_settings_card |  |  | 45,1258,990,641
+ViewGroup | layout_vocal_gender_row |  |  | 79,1303,922,67
+TextView | tv_vocal_gender | Vocal Gender |  | 79,1311,221,51
+ImageView | iv_vocal_gender_info |  |  | 311,1314,45,45
+LinearLayout | layout_vocal_gender_dropdown |  |  | 840,1303,161,67
+TextView | tv_vocal_gender_value | 여자 |  | 868,1317,48,39
+ImageView | iv_vocal_gender_chevron |  |  | 939,1314,45,45
+ViewGroup | layout_language_row |  |  | 79,1426,922,67
+TextView | tv_language | Language |  | 79,1434,162,51
+ImageView | iv_language_info |  |  | 252,1437,45,45
+LinearLayout | layout_language_dropdown |  |  | 816,1426,185,67
+TextView | tv_language_value | 한국어 |  | 844,1440,72,39
+ImageView | iv_language_chevron |  |  | 939,1437,45,45
+LinearLayout | layout_length_row |  |  | 79,1549,922,125
+ViewGroup | layout_length_header |  |  | 79,1549,922,52
+TextView | tv_length_title | 예상 곡 길이 |  | 79,1549,829,52
+TextView | tv_length_value | 01:30 |  | 908,1549,93,51
+SeekBar | slider_length | 60.0 |  | 79,1604,922,70
+LinearLayout | layout_song_count_row |  |  | 79,1730,922,124
+ViewGroup | layout_song_count_header |  |  | 79,1730,922,51
+TextView | tv_song_count_title | Number of song |  | 79,1730,901,51
+TextView | tv_song_count_value | 2 |  | 980,1730,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,1784,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+✓ 31 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-2-images.steps)
+## mui-walk-3-my-music
+clicked id iv_history
+found after 0 s: iv_my_music_song_more | iv_my_music_song_more | 978,1159,68,68
+waited 2
+내 AI 음악
+작업은 클라우드에 1년 동안 저장됩니다. 로컬 저장소에 보관하고 싶은 항목을 다운로드하십시오.
+관리
+즐겨찾기
+생성됨
+12월 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+세부 사항 보기
+00:30
+2. Failed song sample, short acoustic guitar tune
+12월 29
+복사 및 생성
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+→ screenshots/TC-222-generated.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | 내 AI 음악 |  | 147,121,786,70
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,245
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,121
+TextView | tv_my_music_storage_note | 작업은 클라우드에 1년 동안 저장됩니다. 로컬 저장소에 보관하고 싶은 항목을 다운로드하십시오. |  | 45,234,888,99
+TextView | tv_my_music_manage | 관리 |  | 967,234,68,55
+ViewGroup | layout_my_music_tabs |  |  | 0,344,1080,124
+TextView | tv_my_music_tab_favorite | 즐겨찾기 |  | 45,344,178,124
+TextView | tv_my_music_tab_generated | 생성됨 |  | 257,344,139,124 | selected
+RecyclerView | recycler_my_music |  |  | 0,502,1080,1763
+ViewGroup | layout_my_music_header_root |  |  | 0,502,1080,81
+TextView | tv_my_music_header_date | 12월 29 - Failed |  | 45,513,291,59
+ImageView | iv_my_music_header_info |  |  | 347,520,45,45
+ViewGroup | layout_my_music_song_root |  |  | 0,583,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,632,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,640,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 174,622,580,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,681,580,45
+TextView | tv_my_music_song_view_details | 세부 사항 보기 |  | 788,632,258,84
+ViewGroup | layout_my_music_song_root |  |  | 0,765,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,814,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,822,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 174,804,580,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,863,580,45
+TextView | tv_my_music_song_view_details | 세부 사항 보기 |  | 788,814,258,84
+ViewGroup | layout_my_music_header_root |  |  | 0,1003,1080,99
+TextView | tv_my_music_header_date | 12월 29 |  | 45,1023,142,59
+LinearLayout | layout_my_music_copy_generate |  |  | 221,1014,235,77
+TextView | tv_my_music_copy_generate | 복사 및 생성 |  | 238,1031,151,43
+ImageView | iv_my_music_copy_generate |  |  | 400,1033,39,39
+ViewGroup | layout_my_music_song_root |  |  | 0,1102,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1151,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1151,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1141,566,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,1200,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,1159,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,1159,68,68
+ImageView | iv_my_music_song_add |  |  | 876,1159,68,68
+ImageView | iv_my_music_song_more |  |  | 978,1159,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,1284,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1333,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1333,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1323,566,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,1382,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,1341,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,1341,68,68
+ImageView | iv_my_music_song_add |  |  | 876,1341,68,68
+ImageView | iv_my_music_song_more |  |  | 978,1341,68,68
+clicked id iv_my_music_header_info
+found after 2 s: btn_message_positive | 확인 | 161,1264,759,124
+waited 1
+오류가 발생했습니다
+서버 오류입니다. 계속하려면 다시 시도하세요.
+확인
+→ screenshots/TC-222-failinfo.png/.txt
+expect-not ok
+clicked id btn_message_positive
+waited 1
+clicked id tv_my_music_song_view_details
+found after 2 s: btn_message_positive | 확인 | 161,1264,759,124
+waited 1
+오류가 발생했습니다
+서버 오류입니다. 계속하려면 다시 시도하세요.
+확인
+→ screenshots/TC-222-viewdetails.png/.txt
+ViewGroup | layout_message_mask |  |  | 0,88,1080,2177
+ViewGroup | layout_message_panel |  |  | 161,966,759,422
+TextView | tv_message_title | 오류가 발생했습니다 |  | 206,1022,669,66
+TextView | tv_message_description | 서버 오류입니다. 계속하려면 다시 시도하세요. |  | 206,1099,669,106
+View | divider_message_horizontal |  |  | 161,1261,759,3
+TextView | btn_message_positive | 확인 |  | 161,1264,759,124
+expect-not ok
+clicked id btn_message_positive
+waited 1
+clicked id iv_my_music_song_more
+found after 2 s: layout_more_rename | layout_more_rename | 0,1764,1080,135
+waited 1
+공유하기
+이름 바꾸기
+삭제
+보고서
+→ screenshots/TC-222-more.png/.txt
+TextView | tv_more_share | 공유하기 |  | 147,1665,888,63
+TextView | tv_more_rename | 이름 바꾸기 |  | 147,1800,888,63
+TextView | tv_more_delete | 삭제 |  | 147,1935,888,63
+TextView | tv_more_report | 보고서 |  | 147,2070,888,63
+clicked id layout_more_rename
+found after 2 s: btn_rename_cancel | 취소 | 161,1284,378,124
+waited 1
+이름 바꾸기
+[EditText] 1. A calm instrumental piano tune with soft strings, slow and warm
+취소
+확인
+→ screenshots/TC-222-rename.png/.txt
+ViewGroup | layout_rename_mask |  |  | 0,88,1080,2177
+ViewGroup | layout_rename_panel |  |  | 161,945,759,463
+TextView | tv_rename_title | 이름 바꾸기 |  | 432,1001,217,66
+EditText | et_rename_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 206,1101,669,124 | focused
+View | divider_rename_horizontal |  |  | 161,1281,759,3
+TextView | btn_rename_cancel | 취소 |  | 161,1284,378,124
+View | divider_rename_vertical |  |  | 539,1284,3,124
+TextView | btn_rename_ok | 확인 |  | 542,1284,378,124
+clicked id btn_rename_cancel
+waited 1
+clicked id iv_my_music_song_more
+found after 2 s: layout_more_delete | layout_more_delete | 0,1899,1080,135
+waited 1
+clicked id layout_more_delete
+found after 2 s: btn_message_negative | 취소 | 161,1283,378,124
+waited 1
+영구 삭제
+You will not be able to retrieve the music once deleted. Please make sure you have saved a copy.
+취소
+삭제
+→ screenshots/TC-222-delete.png/.txt
+ViewGroup | layout_message_mask |  |  | 0,88,1080,2177
+ViewGroup | layout_message_panel |  |  | 161,946,759,461
+TextView | tv_message_title | 영구 삭제 |  | 206,1002,669,66
+TextView | tv_message_description | You will not be able to retrieve the music once deleted. Please make sure you have saved a copy. |  | 206,1079,669,145
+View | divider_message_horizontal |  |  | 161,1280,759,3
+TextView | btn_message_negative | 취소 |  | 161,1283,378,124
+View | divider_message_vertical |  |  | 539,1283,3,124
+TextView | btn_message_positive | 삭제 |  | 542,1283,378,124
+clicked id btn_message_negative
+waited 1
+clicked id tv_my_music_manage
+found after 0 s: tv_my_music_select_all | 모두 선택 | 787,234,146,55
+waited 1
+내 AI 음악
+모두 선택
+취소
+즐겨찾기
+생성됨
+12월 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+12월 29
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+노래 선택
+→ screenshots/TC-222-manage.png/.txt
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | 내 AI 음악 |  | 147,121,786,70
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,245
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,121
+TextView | tv_my_music_select_all | 모두 선택 |  | 787,234,146,55
+TextView | tv_my_music_cancel | 취소 |  | 967,234,68,55
+ViewGroup | layout_my_music_tabs |  |  | 0,344,1080,124
+TextView | tv_my_music_tab_favorite | 즐겨찾기 |  | 45,344,178,124 | disabled
+TextView | tv_my_music_tab_generated | 생성됨 |  | 257,344,139,124 | selected disabled
+RecyclerView | recycler_my_music |  |  | 0,502,1080,1611
+ViewGroup | layout_my_music_header_root |  |  | 0,502,1080,81
+TextView | tv_my_music_header_date | 12월 29 - Failed |  | 45,513,291,59
+ImageView | iv_my_music_header_info |  |  | 347,520,45,45
+ViewGroup | layout_my_music_song_root |  |  | 0,583,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,632,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,640,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 174,622,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,681,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,640,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,765,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,814,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,822,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 174,804,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,863,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,822,68,68
+ViewGroup | layout_my_music_header_root |  |  | 0,1003,1080,81
+TextView | tv_my_music_header_date | 12월 29 |  | 45,1014,142,59
+ViewGroup | layout_my_music_song_root |  |  | 0,1084,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1133,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1133,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1123,759,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,1182,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1141,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,1266,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1315,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1315,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1305,759,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,1364,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1323,68,68
+ViewGroup | layout_my_music_manage_bottom |  |  | 0,2113,1080,152
+ImageView | iv_my_music_manage_delete |  |  | 45,2155,68,68 | disabled
+TextView | tv_my_music_manage_count | 노래 선택 |  | 467,2162,146,55
+ImageView | iv_my_music_manage_share |  |  | 967,2155,68,68 | disabled
+clicked id iv_my_music_song_checkbox
+waited 1
+내 AI 음악
+모두 선택
+취소
+즐겨찾기
+생성됨
+12월 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+12월 29
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+1 곡 선택됨
+→ screenshots/TC-222-manage-1.png/.txt
+TextView | tv_my_music_manage_count | 1 곡 선택됨 |  | 451,2162,178,55
+clicked id tv_my_music_select_all
+waited 1
+내 AI 음악
+모두 선택 해제
+취소
+즐겨찾기
+생성됨
+12월 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+12월 29
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+4 곡 선택됨
+→ screenshots/TC-222-manage-all.png/.txt
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | 내 AI 음악 |  | 147,121,786,70
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,245
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,121
+TextView | tv_my_music_select_all | 모두 선택 해제 |  | 709,234,224,55
+TextView | tv_my_music_cancel | 취소 |  | 967,234,68,55
+ViewGroup | layout_my_music_tabs |  |  | 0,344,1080,124
+TextView | tv_my_music_tab_favorite | 즐겨찾기 |  | 45,344,178,124 | disabled
+TextView | tv_my_music_tab_generated | 생성됨 |  | 257,344,139,124 | selected disabled
+ViewGroup | layout_my_music_header_root |  |  | 0,502,1080,81
+TextView | tv_my_music_header_date | 12월 29 - Failed |  | 45,513,291,59
+ImageView | iv_my_music_header_info |  |  | 347,520,45,45
+ViewGroup | layout_my_music_song_root |  |  | 0,583,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,632,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,640,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 174,622,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,681,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,640,68,68 | selected
+ViewGroup | layout_my_music_song_root |  |  | 0,765,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,814,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,822,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 174,804,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,863,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,822,68,68 | selected
+ViewGroup | layout_my_music_header_root |  |  | 0,1003,1080,81
+TextView | tv_my_music_header_date | 12월 29 |  | 45,1014,142,59
+ViewGroup | layout_my_music_song_root |  |  | 0,1084,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1133,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1133,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1123,759,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,1182,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1141,68,68 | selected
+ViewGroup | layout_my_music_song_root |  |  | 0,1266,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1315,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1315,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1305,759,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,1364,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1323,68,68 | selected
+ViewGroup | layout_my_music_manage_bottom |  |  | 0,2113,1080,152
+ImageView | iv_my_music_manage_delete |  |  | 45,2155,68,68
+TextView | tv_my_music_manage_count | 4 곡 선택됨 |  | 451,2162,178,55
+ImageView | iv_my_music_manage_share |  |  | 967,2155,68,68 | disabled
+clicked id tv_my_music_cancel
+waited 1
+clicked id tv_my_music_tab_favorite
+found after 0 s: iv_my_music_sort | iv_my_music_sort | 967,372,68,68
+waited 1
+내 AI 음악
+작업은 클라우드에 1년 동안 저장됩니다. 로컬 저장소에 보관하고 싶은 항목을 다운로드하십시오.
+관리
+즐겨찾기
+생성됨
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+→ screenshots/TC-222-favorite.png/.txt
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | 내 AI 음악 |  | 147,121,786,70
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,245
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,121
+TextView | tv_my_music_storage_note | 작업은 클라우드에 1년 동안 저장됩니다. 로컬 저장소에 보관하고 싶은 항목을 다운로드하십시오. |  | 45,234,888,99
+TextView | tv_my_music_manage | 관리 |  | 967,234,68,55
+ViewGroup | layout_my_music_tabs |  |  | 0,344,1080,124
+TextView | tv_my_music_tab_favorite | 즐겨찾기 |  | 45,344,178,124 | selected
+TextView | tv_my_music_tab_generated | 생성됨 |  | 257,344,139,124
+ImageView | iv_my_music_sort |  |  | 967,372,68,68
+RecyclerView | recycler_my_music |  |  | 0,502,1080,1763
+ViewGroup | layout_my_music_song_root |  |  | 0,502,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,551,84,84
+ImageView | iv_my_music_song_play |  |  | 45,551,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,541,566,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,600,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,559,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,559,68,68
+ImageView | iv_my_music_song_add |  |  | 876,559,68,68
+ImageView | iv_my_music_song_more |  |  | 978,559,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,684,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,733,84,84
+ImageView | iv_my_music_song_play |  |  | 45,733,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,723,566,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,782,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,741,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,741,68,68
+ImageView | iv_my_music_song_add |  |  | 876,741,68,68
+ImageView | iv_my_music_song_more |  |  | 978,741,68,68
+clicked id iv_my_music_sort
+found after 2 s: iv_sort_confirm | iv_sort_confirm | 967,1518,68,68
+waited 1
+Sort By
+최신순
+Oldest
+Name (A → Z)
+Name (Z → A)
+→ screenshots/TC-222-sort.png/.txt
+TextView | tv_sort_title | Sort By |  | 478,1522,147,61
+TextView | tv_sort_newest | 최신순 |  | 147,1656,888,63
+TextView | tv_sort_oldest | Oldest |  | 147,1795,888,61
+TextView | tv_sort_name_ascending | Name (A → Z) |  | 147,1930,888,66
+TextView | tv_sort_name_descending | Name (Z → A) |  | 147,2068,888,66
+clicked id iv_sort_confirm
+waited 1
+clicked id tv_my_music_tab_generated
+waited 1
+expect ok: tv_my_music_manage
+✓ 72 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-3-my-music.steps)
+## mui-walk-4-landscape
+waited 1
+내 AI 음악
+작업은 클라우드에 1년 동안 저장됩니다. 로컬 저장소에 보관하고 싶은 항목을 다운로드하십시오.
+관리
+즐겨찾기
+생성됨
+12월 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+세부 사항 보기
+00:30
+2. Failed song sample, short acoustic guitar tune
+12월 29
+복사 및 생성
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+→ screenshots/TC-222-land-generated.png/.txt
+ViewGroup | layout_my_music_root |  |  | 88,0,2177,1080
+ViewGroup | layout_my_music_top_bar |  |  | 88,0,2177,135
+ImageView | iv_my_music_back |  |  | 156,34,68,68
+TextView | tv_my_music_title | 내 AI 음악 |  | 258,33,1837,70
+ImageView | iv_my_music_home |  |  | 2129,34,68,68
+ViewGroup | layout_my_music_header |  |  | 88,135,2177,201
+ViewGroup | layout_my_music_manage_row |  |  | 88,135,2177,77
+TextView | tv_my_music_storage_note | 작업은 클라우드에 1년 동안 저장됩니다. 로컬 저장소에 보관하고 싶은 항목을 다운로드하십시오. |  | 257,146,1838,47
+TextView | tv_my_music_manage | 관리 |  | 2129,146,68,55
+ViewGroup | layout_my_music_tabs |  |  | 88,212,2177,124
+TextView | tv_my_music_tab_favorite | 즐겨찾기 |  | 257,212,178,124
+TextView | tv_my_music_tab_generated | 생성됨 |  | 469,212,139,124 | selected
+RecyclerView | recycler_my_music |  |  | 88,370,2177,710
+ViewGroup | layout_my_music_header_root |  |  | 223,370,1974,81
+TextView | tv_my_music_header_date | 12월 29 - Failed |  | 268,381,291,59
+ImageView | iv_my_music_header_info |  |  | 570,388,45,45
+ViewGroup | layout_my_music_song_root |  |  | 223,451,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,500,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,508,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 397,490,1474,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,549,1474,45
+TextView | tv_my_music_song_view_details | 세부 사항 보기 |  | 1905,500,258,84
+ViewGroup | layout_my_music_song_root |  |  | 223,633,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,682,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,690,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 397,672,1474,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,731,1474,45
+TextView | tv_my_music_song_view_details | 세부 사항 보기 |  | 1905,682,258,84
+ViewGroup | layout_my_music_header_root |  |  | 223,871,1974,99
+TextView | tv_my_music_header_date | 12월 29 |  | 268,891,142,59
+LinearLayout | layout_my_music_copy_generate |  |  | 444,882,235,77
+TextView | tv_my_music_copy_generate | 복사 및 생성 |  | 461,899,151,43
+ImageView | iv_my_music_copy_generate |  |  | 623,901,39,39
+ViewGroup | layout_my_music_song_root |  |  | 223,970,1974,110
+FrameLayout | layout_my_music_song_leading |  |  | 268,1019,84,61
+ImageView | iv_my_music_song_play |  |  | 268,1019,84,61
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 397,1009,1460,53
+TextView | tv_my_music_song_duration | 01:02 |  | 397,1068,1460,12
+LinearLayout | layout_my_music_song_buttons |  |  | 1891,1027,272,53
+ImageView | iv_my_music_song_favorite |  |  | 1891,1027,68,53
+ImageView | iv_my_music_song_add |  |  | 1993,1027,68,53
+ImageView | iv_my_music_song_more |  |  | 2095,1027,68,53
+clicked id tv_my_music_manage
+waited 1.5
+내 AI 음악
+모두 선택
+취소
+즐겨찾기
+생성됨
+12월 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+12월 29
+노래 선택
+→ screenshots/TC-222-land-manage.png/.txt
+ViewGroup | layout_my_music_root |  |  | 88,0,2177,1080
+ViewGroup | layout_my_music_top_bar |  |  | 88,0,2177,135
+ImageView | iv_my_music_back |  |  | 156,34,68,68
+TextView | tv_my_music_title | 내 AI 음악 |  | 258,33,1837,70
+ImageView | iv_my_music_home |  |  | 2129,34,68,68
+ViewGroup | layout_my_music_header |  |  | 88,135,2177,201
+ViewGroup | layout_my_music_manage_row |  |  | 88,135,2177,77
+TextView | tv_my_music_select_all | 모두 선택 |  | 1949,146,146,55
+TextView | tv_my_music_cancel | 취소 |  | 2129,146,68,55
+ViewGroup | layout_my_music_tabs |  |  | 88,212,2177,124
+TextView | tv_my_music_tab_favorite | 즐겨찾기 |  | 257,212,178,124 | disabled
+TextView | tv_my_music_tab_generated | 생성됨 |  | 469,212,139,124 | selected disabled
+RecyclerView | recycler_my_music |  |  | 88,370,2177,563
+ViewGroup | layout_my_music_header_root |  |  | 223,370,1974,81
+TextView | tv_my_music_header_date | 12월 29 - Failed |  | 268,381,291,59
+ImageView | iv_my_music_header_info |  |  | 570,388,45,45
+ViewGroup | layout_my_music_song_root |  |  | 223,451,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,500,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,508,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 397,490,1653,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,549,1653,45
+ImageView | iv_my_music_song_checkbox |  |  | 2084,508,68,68
+ViewGroup | layout_my_music_song_root |  |  | 223,633,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,682,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,690,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 397,672,1653,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,731,1653,45
+ImageView | iv_my_music_song_checkbox |  |  | 2084,690,68,68
+ViewGroup | layout_my_music_header_root |  |  | 223,871,1974,62
+TextView | tv_my_music_header_date | 12월 29 |  | 268,882,142,51
+ViewGroup | layout_my_music_manage_bottom |  |  | 88,933,2177,147
+ImageView | iv_my_music_manage_delete |  |  | 257,956,68,68 | disabled
+TextView | tv_my_music_manage_count | 노래 선택 |  | 1132,963,146,55
+ImageView | iv_my_music_manage_share |  |  | 2084,956,68,68 | disabled
+clicked id tv_my_music_cancel
+waited 1
+clicked id iv_my_music_back
+found after 0 s: tv_credit_hint | Charge 5 credits per song | 474,979,1406,46
+waited 1
+finger-dragged 8 steps
+finger-dragged 8 steps
+finger-dragged 8 steps
+waited 1
+AI 음악 생성기
+24656
+설정
+Vocal Gender
+여자
+Language
+한국어
+예상 곡 길이
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-222-land-bottom.png/.txt
+TextView | tv_title | AI 음악 생성기 |  | 258,33,1558,70
+TextView | tv_credit | 24656 |  | 1940,41,110,53
+TextView | tv_settings_title | 설정 |  | 257,135,1935,11
+TextView | tv_vocal_gender | Vocal Gender |  | 291,222,221,51
+TextView | tv_vocal_gender_value | 여자 |  | 2025,228,48,39
+TextView | tv_language | Language |  | 291,345,162,51
+TextView | tv_language_value | 한국어 |  | 2001,351,72,39
+TextView | tv_length_title | 예상 곡 길이 |  | 291,460,1774,52
+TextView | tv_length_value | 01:30 |  | 2065,460,93,51
+TextView | tv_song_count_title | Number of song |  | 291,641,1846,51
+TextView | tv_song_count_value | 2 |  | 2137,641,21,51
+TextView | tv_generate | Generate Song |  | 951,873,319,65
+TextView | tv_generate_credit | 10 |  | 1348,873,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 474,979,1406,46
+clicked id iv_language_info
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-222-land-hint.png
+tapped 230 600
+waited 1
+finger-dragged 8 steps
+finger-dragged 8 steps
+finger-dragged 8 steps
+waited 1
+AI 음악 생성기
+24656
+아이디어를 설명하세요.
+[EditText] 어쿠스틱
+Vocal
+4/5000
+장르
+분위기
+테마
+Import Reference Image(10/10)
+(Optional)
+Shapes your music’s style and mood.
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-222-land-top.png/.txt
+TextView | tv_title | AI 음악 생성기 |  | 258,33,1558,70
+TextView | tv_credit | 24656 |  | 1940,41,110,53
+TextView | tv_prompt_title | 아이디어를 설명하세요. |  | 257,135,1935,59
+TextView | tv_vocal | Vocal |  | 291,423,98,53
+TextView | tv_word_count | 4/5000 |  | 1959,427,109,46
+TextView | tv_genre_pill | 장르 |  | 325,561,68,55
+TextView | tv_mood_pill | 분위기 |  | 534,561,102,55
+TextView | tv_theme_pill | 테마 |  | 777,561,68,55
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 257,717,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 869,720,163,51
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 291,831,1867,42
+TextView | tv_generate | Generate Song |  | 951,873,319,65
+TextView | tv_generate_credit | 10 |  | 1348,873,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 474,979,1406,46
+clicked id layout_genre_pill
+waited 1.5
+AI 음악 생성기
+24656
+아이디어를 설명하세요.
+[EditText] 어쿠스틱
+Vocal
+4/5000
+장르
+분위기
+테마
+잔잔함
+크리스마스
+국가
+드릴
+드럼 앤 베이스
+일렉트로니카
+힙합
+Import Reference Image(10/10)
+(Optional)
+Generate Song
+10
+Shapes your music’s style and mood.
+Charge 5 credits per song
+→ screenshots/TC-222-land-genre.png/.txt
+TextView | tv_title | AI 음악 생성기 |  | 258,33,1558,70
+TextView | tv_credit | 24656 |  | 1940,41,110,53
+TextView | tv_prompt_title | 아이디어를 설명하세요. |  | 257,135,1935,59
+TextView | tv_vocal | Vocal |  | 291,423,98,53
+TextView | tv_word_count | 4/5000 |  | 1959,427,109,46
+TextView | tv_genre_pill | 장르 |  | 325,561,68,55 | selected
+TextView | tv_mood_pill | 분위기 |  | 534,561,102,55
+TextView | tv_theme_pill | 테마 |  | 777,561,68,55
+TextView | tv_tag_chip | 어쿠스틱 |  | 324,677,116,47 | selected
+TextView | tv_tag_chip | 잔잔함 |  | 564,677,87,47
+TextView | tv_tag_chip | 크리스마스 |  | 775,677,145,47
+TextView | tv_tag_chip | 국가 |  | 1044,677,58,47
+TextView | tv_tag_chip | 드릴 |  | 1226,677,58,47
+TextView | tv_tag_chip | 드럼 앤 베이스 |  | 1408,677,190,47
+TextView | tv_tag_chip | 일렉트로니카 |  | 1722,677,174,47
+TextView | tv_tag_chip | 힙합 |  | 2020,677,58,47
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 257,830,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 869,833,163,51
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 291,944,1867,42
+TextView | tv_generate | Generate Song |  | 951,873,319,65
+TextView | tv_generate_credit | 10 |  | 1348,873,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 474,979,1406,46
+clicked id layout_genre_pill
+waited 1
+✓ 35 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-4-landscape.steps)
+## mui-walk-4-search-notice
+tapped 199 849
+found after 3 s: top_toolbar_back | top_toolbar_back | 23,98,135,135
+clicked id top_toolbar_back
+found after 2 s: empty_project_tips | empty_project_tips | 0,248,1080,1141
+waited 1
+tapped 650 1857
+found after 2 s: first_title | 테마별 | 113,562,117,56
+waited 2
+음악
+키보드로 검색
+크리에이터 음악
+AI 음악 생성기
+테마별
+모두 보기
+여행
+서사적
+일상 생활
+파티
+로맨스
+스포츠
+분위기별
+행복
+차분함
+따뜻함
+활기참
+향수
+장난기
+개인 라이브러리
+내 오디오 소스
+즐겨찾기
+최근 재생한 항목
+→ screenshots/TC-222-music.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | full_screen_container |  |  | 0,88,1080,2177
+ImageView | action_back |  |  | 11,88,135,135
+TextView | title_music | 음악 |  | 146,88,788,135
+LinearLayout | creatorMusicSearchArea |  |  | 45,234,990,113
+ImageView | creatorMusicSearchIcon |  |  | 73,263,56,56
+TextView | creatorMusicSearchText | 키보드로 검색 |  | 152,265,883,52
+HorizontalScrollView | tab_scroll_view |  |  | 0,347,1080,147
+LinearLayout | tab_container |  |  | 0,381,1080,113
+ViewGroup | tab_creator_music_sound_clip |  |  | 45,381,270,113 | selected
+TextView | creator_music | 크리에이터 음악 |  | 45,384,270,107 | selected
+ViewGroup | tab_meta_sound |  |  | 349,381,287,113
+ImageView | icon_meta_sound_try |  |  | 349,406,65,31
+ImageView | tab_meta_sound_text |  |  | 428,415,152,45
+ImageView | tab_meta_sound_info |  |  | 591,415,45,45
+ViewGroup | tab_ai_music |  |  | 670,381,294,113
+ImageView | tab_ai_music_icon |  |  | 670,415,45,45
+TextView | tab_ai_music_text | AI 음악 생성기 |  | 726,412,238,52
+ImageView | bottom_line_ai |  |  | 670,488,294,6
+ViewGroup | tab_sound_stripe |  |  | 998,381,82,113
+ImageView | tab_sound_stripe_text |  |  | 998,412,82,51
+LinearLayout | library_message_area |  |  | 0,494,1080,1771
+ViewGroup | album_area |  |  | 0,494,1080,1771
+FrameLayout | fragment_container |  |  | 0,562,1080,1210
+ImageView | first_icon |  |  | 46,562,56,56
+TextView | first_title | 테마별 |  | 113,562,117,56
+TextView | first_see_all | 모두 보기 |  | 897,564,137,52
+GridView | first_recycler_view |  |  | 46,652,988,414
+FrameLayout | library_unit_card_view |  |  | 46,652,306,173
+ImageView | library_unit_background |  |  | 46,652,306,173
+ImageView | library_unit_thumbnail |  |  | 46,652,306,173
+TextView | library_unit_caption | 여행 |  | 69,668,58,47
+FrameLayout | library_unit_card_view |  |  | 386,652,306,173
+ImageView | library_unit_background |  |  | 386,652,306,173
+ImageView | library_unit_thumbnail |  |  | 386,652,306,173
+TextView | library_unit_caption | 서사적 |  | 409,668,87,47
+FrameLayout | library_unit_card_view |  |  | 726,652,306,173
+ImageView | library_unit_background |  |  | 726,652,306,173
+ImageView | library_unit_thumbnail |  |  | 726,652,306,173
+TextView | library_unit_caption | 일상 생활 |  | 749,668,124,47
+FrameLayout | library_unit_card_view |  |  | 46,859,306,173
+ImageView | library_unit_background |  |  | 46,859,306,173
+ImageView | library_unit_thumbnail |  |  | 46,859,306,173
+TextView | library_unit_caption | 파티 |  | 69,875,58,47
+FrameLayout | library_unit_card_view |  |  | 386,859,306,173
+ImageView | library_unit_background |  |  | 386,859,306,173
+ImageView | library_unit_thumbnail |  |  | 386,859,306,173
+TextView | library_unit_caption | 로맨스 |  | 409,875,87,47
+FrameLayout | library_unit_card_view |  |  | 726,859,306,173
+ImageView | library_unit_background |  |  | 726,859,306,173
+ImageView | library_unit_thumbnail |  |  | 726,859,306,173
+TextView | library_unit_caption | 스포츠 |  | 749,875,87,47
+ImageView | second_icon |  |  | 46,1100,56,56
+TextView | second_title | 분위기별 |  | 113,1100,156,56
+TextView | second_see_all | 모두 보기 |  | 897,1102,137,52
+GridView | second_recycler_view |  |  | 46,1190,988,414
+FrameLayout | library_unit_card_view |  |  | 46,1190,306,173
+ImageView | library_unit_background |  |  | 46,1190,306,173
+ImageView | library_unit_thumbnail |  |  | 46,1190,306,173
+TextView | library_unit_caption | 행복 |  | 69,1206,58,47
+FrameLayout | library_unit_card_view |  |  | 386,1190,306,173
+ImageView | library_unit_background |  |  | 386,1190,306,173
+ImageView | library_unit_thumbnail |  |  | 386,1190,306,173
+TextView | library_unit_caption | 차분함 |  | 409,1206,87,47
+FrameLayout | library_unit_card_view |  |  | 726,1190,306,173
+ImageView | library_unit_background |  |  | 726,1190,306,173
+ImageView | library_unit_thumbnail |  |  | 726,1190,306,173
+TextView | library_unit_caption | 따뜻함 |  | 749,1206,87,47
+FrameLayout | library_unit_card_view |  |  | 46,1397,306,173
+ImageView | library_unit_background |  |  | 46,1397,306,173
+ImageView | library_unit_thumbnail |  |  | 46,1397,306,173
+TextView | library_unit_caption | 활기참 |  | 69,1413,87,47
+FrameLayout | library_unit_card_view |  |  | 386,1397,306,173
+ImageView | library_unit_background |  |  | 386,1397,306,173
+ImageView | library_unit_thumbnail |  |  | 386,1397,306,173
+TextView | library_unit_caption | 향수 |  | 409,1413,58,47
+FrameLayout | library_unit_card_view |  |  | 726,1397,306,173
+ImageView | library_unit_background |  |  | 726,1397,306,173
+ImageView | library_unit_thumbnail |  |  | 726,1397,306,173
+TextView | library_unit_caption | 장난기 |  | 749,1413,87,47
+ViewGroup | personal_area |  |  | 0,1772,1080,493
+ImageView | icon_profile |  |  | 45,1817,56,56
+TextView | tv_personal_library | 개인 라이브러리 |  | 124,1811,321,69
+ViewGroup | audio_source_area |  |  | 45,1936,307,243
+ViewGroup | card_audio_source |  |  | 45,1936,307,170
+ImageView | icon_audio_source |  |  | 165,1987,68,68
+TextView | tv_audio | 내 오디오 소스 |  | 94,2129,210,50
+ViewGroup | favorite_area |  |  | 386,1936,308,245
+ViewGroup | card_favorite |  |  | 386,1936,308,170
+ImageView | icon_favorite |  |  | 506,1987,68,68
+TextView | tv_favorite | 즐겨찾기 |  | 476,2129,128,52
+ViewGroup | recent_area |  |  | 728,1936,307,245
+ViewGroup | card_recent |  |  | 728,1936,307,170
+ImageView | icon_recent |  |  | 848,1987,68,68
+TextView | tv_recent | 최근 재생한 항목 |  | 761,2129,242,52
+clicked id creatorMusicSearchArea
+waited 4
+음악 검색
+Back
+Filter
+키보드로 검색
+Search
+키워드 추가(다중 선택)
+테마
+여행
+서사적
+일상 생활
+생일
+Add
+파티
+로맨스
+스포츠
+가족
+분위기
+Can't find the right music?
+Generate one with Google Lyria 3.
+행복
+차분함
+따뜻함
+슬픔
+닫기
+Try it
+활기참
+향수
+장난기
+긴장감
+→ screenshots/TC-222-search.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | full_screen_container |  |  | 0,88,1080,2177
+ImageView |  |  | Search | 73,263,56,56
+TextView |  | 키보드로 검색 |  | 152,253,212,75
+TextView |  | 키워드 추가(다중 선택) |  | 45,426,405,76
+TextView |  | 테마 |  | 45,547,85,74
+View |  |  | Add | 79,684,45,45
+TextView |  | 여행 |  | 135,668,77,76
+View |  |  | Add | 79,808,45,45
+TextView |  | 파티 |  | 135,792,77,76
+View |  |  | Add | 303,684,45,45
+TextView |  | 서사적 |  | 359,668,116,76
+View |  |  | Add | 303,808,45,45
+TextView |  | 로맨스 |  | 359,792,116,76
+View |  |  | Add | 566,684,45,45
+TextView |  | 일상 생활 |  | 622,668,167,76
+View |  |  | Add | 566,808,45,45
+TextView |  | 스포츠 |  | 622,792,116,76
+View |  |  | Add | 829,808,45,45
+TextView |  | 가족 |  | 885,792,77,76
+View |  |  | Add | 880,684,45,45
+TextView |  | 생일 |  | 936,668,77,76
+View |  |  | Add | 1053,808,27,45
+TextView |  | 분위기 |  | 45,948,128,74
+TextView |  | 행복 |  | 135,1069,77,76
+View |  |  | Add | 79,1215,45,39
+TextView |  | 활기참 |  | 135,1193,116,76
+View |  |  | Add | 303,1085,45,45
+TextView |  | 차분함 |  | 359,1069,116,76
+View |  |  | Add | 342,1209,45,45
+TextView |  | 향수 |  | 398,1193,77,76
+View |  |  | Add | 566,1085,45,45
+TextView |  | 따뜻함 |  | 622,1069,116,76
+View |  |  | Add | 566,1209,45,45
+TextView |  | 장난기 |  | 622,1193,116,76
+View |  |  | Add | 829,1085,3,45
+TextView |  | 슬픔 |  | 885,1069,77,11
+View |  |  | Add | 829,1209,45,45
+TextView |  | 긴장감 |  | 885,1215,116,54
+View |  |  | Add | 1053,1085,27,45
+TextView |  | Can't find the right music? |  | 192,974,431,43
+TextView |  | Generate one with Google Lyria 3. |  | 192,1017,557,43
+TextView |  | 닫기 |  | 50,1080,135,135
+TextView |  | Try it |  | 874,1126,85,43
+View |  |  | Back | 45,122,68,68
+TextView |  | 음악 검색 |  | 146,119,788,73
+View |  |  | Filter | 968,122,68,68
+back
+waited 2
+back
+waited 2
+✓ 18 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-4-search-notice.steps)
+## ai-magic-music-card-any-language
+clicked id layout_ai_magic
+waited 6
+finger-dragged 12 steps
+waited 3
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-222-card.png
+✓ 5 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/ai-magic-music-card-any-language.steps)

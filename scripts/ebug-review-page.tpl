@@ -114,6 +114,12 @@ th{font:500 var(--fs-xs) var(--mono);letter-spacing:.06em;text-transform:upperca
 .lb .cap{color:#e9eef2;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;text-align:center}
 .lb .cap button{background:#26323b;color:#e9eef2;border-color:#3a4852}
 small.from{color:var(--ok);font-weight:600}
+/* a proposal that changed under the reviewer's choice (2026-12-29) */
+.chg{border:1px solid var(--warn);background:var(--warn-bg);border-radius:var(--r-md);padding:8px 12px;font-size:var(--fs-md);display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;min-width:0;overflow-wrap:anywhere}
+.chg[hidden]{display:none}
+.chg span{flex:1 1 280px;min-width:0}
+.chg button{padding:4px 10px}
+small.chg{display:block;margin-top:4px;padding:4px 8px;font-weight:400}
 a.chip.filed{color:var(--ok);text-decoration:none;border-color:currentColor}
 .filedbar{border:1px solid var(--ok);border-radius:var(--r-lg);padding:10px 12px;color:var(--ok)}
 @media (max-width:560px){.strip img{height:130px}.head h3{flex-basis:100%}}
@@ -141,6 +147,8 @@ table{max-width:100%}
 
   <section class="panel" aria-labelledby="bd">
     <h2 id="bd">Batch decisions</h2>
+    <div class="chg" id="g-old" role="status" hidden></div>
+    <div class="chg" id="g-top" role="status" hidden></div>
     <div class="decisions">
       <label for="acct">Filing account (Creator)
         <input type="text" id="acct" class="pending" placeholder="ECL login, e.g. ETHAN_HSU">
@@ -207,7 +215,8 @@ table{max-width:100%}
 
 <script>
 const DATA = /*DATA*/;;
-const KEY = "ebug-review-" + DATA.meta.key + "-v1";
+// -v2 (2026-12-29): only what the reviewer changed is kept (see restore below); KEY1 is what the page kept before.
+const KEY = "ebug-review-" + DATA.meta.key + "-v2", KEY1 = "ebug-review-" + DATA.meta.key + "-v1";
 const SEVC = {1:"var(--s1)",2:"var(--s2)",3:"var(--s3)",4:"var(--s4)",5:"var(--s5)"};
 const BELONGS = ["RD","PM","PC-Doc","PC-Art","Setup Kit","Marketing","RD-ECL"];
 const TYPES = ["Functional","UI","UX"];
@@ -218,10 +227,77 @@ const DEF = (DATA.defaults && DATA.defaults.found) ? DATA.defaults : null;
 const FILED = DATA.filed || null;
 const seed = FILED ? FILED.meta : DEF;
 // The TR box starts with the TR of the build these cards were run on (user, 2026-12-07), never an earlier batch's TR.
-let st = {td: {}, d: proposal(), acct: seed ? seed.creator : "", tag: seed ? (seed.tag || "AIAgent") : "AIAgent", tr: FILED ? FILED.meta.tr : (DATA.meta.tr || (DEF && DEF.tr) || ""), method: seed ? seed.method : "API"};
-try { const s = JSON.parse(localStorage.getItem(KEY) || "null");
-  if (s && s.d) st = {...st, ...Object.fromEntries(Object.entries(s).filter(([k, v]) => k !== "d" && k !== "td" && v !== "" && v != null)), d:{...st.d, ...s.d}, td:{...(s.td || {})}}; } catch(e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
+const PROP = proposal(), TOP = {acct: seed ? seed.creator : "", tag: seed ? (seed.tag || "AIAgent") : "AIAgent", tr: FILED ? FILED.meta.tr : (DATA.meta.tr || (DEF && DEF.tr) || ""), method: seed ? seed.method : "API"};
+const TDSIG = Object.fromEntries((DATA.doubts || []).map(d => [d.id, [d.lang, d.screen, d.en, d.app, d.better].join("\n")]));
+// <review-state> tried by scripts/test/fix-ebug-review.test.ts, which runs this whole script on stand-in elements.
+// What this browser keeps (2026-12-29): only the fields the reviewer changed, each beside the proposal it was changed
+// from ({v: theirs, p: proposal then}). The page used to keep every control from its first render on (key -v1), so a
+// page rebuilt after the drafts changed showed the old severity, owner, type and TR as if the reviewer had chosen them.
+// On a rebuilt page, per field: proposal unchanged -> the reviewer's value; proposal changed -> THE NEW PROPOSAL IS
+// SHOWN and the reviewer's value is set aside (`stale`, named on the card with 「Use my choice」) until they choose
+// again; their value equal to the new proposal -> nothing to say. A translation doubt whose wording changed is to be
+// decided again. Of the -v1 state only notes and translation decisions are taken (no proposal lies under them); its
+// other values that differ from this page's are listed once (`old`), not applied.
+const DF = ["action","sev","belong","type","note"], TF = ["acct","tag","tr","method"];
+const same = (a, b) => String(a ?? "") === String(b ?? "");
+function restore(raw, raw1, prop, top, tdSig){
+  const st = {...top, td:{}, d:Object.fromEntries(Object.entries(prop).map(([k, v]) => [k, {...v}]))}, stale = {top:{}, d:{}, td:{}}; let old = [];
+  const read = r => { try { return JSON.parse(r || "null"); } catch(e) { return null; } };
+  const take = (r, p, set, flag) => { if (!r || typeof r !== "object" || !("v" in r)) return; if (same(r.p, p)) set(r.v); else if (!same(r.v, p)) flag(r); };
+  const s = read(raw);
+  if (s && s.v === 2) {
+    for (const k of TF) take((s.top || {})[k], top[k], v => { st[k] = v; }, r => { stale.top[k] = r; });
+    for (const iss of Object.keys(prop)) for (const k of DF) take(((s.d || {})[iss] || {})[k], prop[iss][k], v => { st.d[iss][k] = v; }, r => { (stale.d[iss] = stale.d[iss] || {})[k] = r; });
+    for (const id of Object.keys(tdSig)) { const r = (s.td || {})[id]; if (!r || !(r.dec || r.note)) continue; if (r.p === tdSig[id]) st.td[id] = {dec:r.dec || "", note:r.note || ""}; else stale.td[id] = r; }
+    // a leftover that names a card this build no longer has is dropped (it read 「F-undefined Severity 2」)
+    if (Array.isArray(s.old)) old = s.old.filter(x => x && (!x.iss || prop[x.iss]));
+  } else { const o = read(raw1);
+    if (o && o.d) {
+      for (const iss of Object.keys(prop)) { const x = o.d[iss]; if (!x) continue; if (x.note) st.d[iss].note = String(x.note);
+        for (const k of DF) if (k !== "note" && x[k] != null && !same(x[k], prop[iss][k])) old.push({iss, k, v:x[k]}); }
+      for (const k of TF) if (o[k] != null && o[k] !== "" && !same(o[k], top[k])) old.push({k, v:o[k]});
+      for (const id of Object.keys(tdSig)) { const x = (o.td || {})[id]; if (x && (x.dec || x.note)) st.td[id] = {dec:x.dec || "", note:x.note || ""}; }
+    } }
+  return {st, stale, old};
+}
+// What to store for `st`. A field the reviewer has since set to something else is no longer stale (removed from `stale` here).
+function keep(st, prop, top, tdSig, stale, old){
+  const rec = {v:2, top:{}, d:{}, td:{}};
+  for (const k of TF) { if (!same(st[k], top[k])) { rec.top[k] = {v:st[k], p:top[k]}; delete stale.top[k]; } else if (stale.top[k]) rec.top[k] = stale.top[k]; }
+  for (const iss of Object.keys(prop)) { const o = {}, sl = stale.d[iss] || {};
+    for (const k of DF) { if (!same(st.d[iss][k], prop[iss][k])) { o[k] = {v:st.d[iss][k], p:prop[iss][k]}; delete sl[k]; } else if (sl[k]) o[k] = sl[k]; }
+    if (!Object.keys(sl).length) delete stale.d[iss];
+    if (Object.keys(o).length) rec.d[iss] = o; }
+  for (const id of Object.keys(tdSig)) { const s = st.td[id]; if (s && (s.dec || s.note)) { rec.td[id] = {dec:s.dec, note:s.note, p:tdSig[id]}; delete stale.td[id]; } else if (stale.td[id]) rec.td[id] = stale.td[id]; }
+  if (old && old.length) rec.old = old;
+  return rec;
+}
+// </review-state>
+const LS = k => { try { return localStorage.getItem(k); } catch(e) { return null; } };
+let {st, stale, old} = restore(LS(KEY), LS(KEY1), PROP, TOP, TDSIG);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(keep(st, PROP, TOP, TDSIG, stale, old))); } catch(e) {} };
+// The lines that say a proposal changed under the reviewer's choice, and what the earlier page kept (2026-12-29).
+const FL = {action:"File", sev:"Severity", belong:"Owner", type:"Type", acct:"Filing account", tag:"Source tag", tr:"TRCode", method:"Filing method"};
+const shown = v => v === "" || v == null ? "(empty)" : String(v);
+function changed(){
+  const box = (el, o, p, id) => { if (!el) return; const ks = Object.keys(o || {}); el.hidden = !ks.length;
+    el.innerHTML = ks.length ? `<span><b>The proposal changed after your choice.</b> ${esc(ks.map(k => `${FL[k]}: was ${shown(o[k].p)}, now ${shown(p[k])}; you chose ${shown(o[k].v)}`).join(". "))}. The new proposal is shown.</span> <button type="button" data-mine="${esc(id)}">Use my choice</button> <button type="button" data-new="${esc(id)}">Keep the new proposal</button>` : ""; };
+  box(document.getElementById("g-top"), stale.top, TOP, "");
+  DATA.entries.forEach(e => box(document.getElementById("g-" + e.n), stale.d[e.iss], PROP[e.iss], e.iss));
+  const el = document.getElementById("g-old"), n = Object.fromEntries(DATA.entries.map(e => [e.iss, e.n]));
+  el.hidden = !old.length;
+  el.innerHTML = old.length ? `<span><b>This page starts from its own proposals.</b> An earlier version of the page kept every control, so what you chose could not be told from what it proposed. Kept then and different now, not applied: ${esc(old.map(x => `${x.iss ? "F-" + n[x.iss] + " " : ""}${FL[x.k]} ${shown(x.v)}`).join("; "))}. Your notes and translation decisions are kept.</span> <button type="button" id="oldok">OK</button>` : "";
+}
+function syncTop(){
+  for (const k of ["acct","tag","tr"]) document.getElementById(k).value = st[k] ?? "";
+  document.querySelectorAll('input[name="method"]').forEach(r => { r.checked = r.value === st.method; });
+}
+document.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest("[data-mine],[data-new],#oldok"); if (!b) return;
+  if (b.id === "oldok") { old = []; upd(); return; }
+  const mine = b.dataset.mine != null, id = mine ? b.dataset.mine : b.dataset.new, o = id ? stale.d[id] : stale.top, t = id ? st.d[id] : st;
+  if (mine) for (const [k, r] of Object.entries(o || {})) t[k] = r.v;
+  if (id) delete stale.d[id]; else stale.top = {};
+  syncTop(); render(); });
 
 function tally(){
   const c = DATA.counts, d = Object.values(st.d);
@@ -256,6 +332,7 @@ function card(e){
     ${e.dup ? `<div class="dupbox"><b>Already in ECL:</b> ${esc(e.dup.code)} (${esc(e.dup.status)}). ${esc(e.dup.text)}</div>` : ""}
     ${e.related ? `<div class="dupbox">${esc(e.related)}</div>` : ""}
     <div class="myread"><b>My read</b> ${esc(e.note)}</div>
+    <div class="chg" id="g-${e.n}" role="status" hidden></div>
     <div class="bar">
       <label class="file"><input type="checkbox" id="f-${e.n}" ${s.action === "file" ? "checked" : ""}> File</label>
       <div class="seg" role="group" aria-label="Severity">${[1,2,3,4,5].map(n => `<button type="button" data-sev="${n}" aria-pressed="${+s.sev === n}">${n}</button>`).join("")}</div>
@@ -297,13 +374,14 @@ function decisions(){
   }
   return L.join("\n");
 }
-function upd(){ tally(); document.getElementById("out").value = decisions(); save(); }
+function upd(){ tally(); document.getElementById("out").value = decisions(); save(); changed(); }
 
 for (const [id, k] of [["acct","acct"],["tag","tag"],["tr","tr"]]) {
-  const el = document.getElementById(id); el.value = st[k] ?? el.value;
+  const el = document.getElementById(id);
   el.addEventListener("input", () => { st[k] = el.value.trim(); upd(); });
 }
-document.querySelectorAll('input[name="method"]').forEach(r => { r.checked = r.value === st.method; r.addEventListener("change", () => { st.method = r.value; upd(); }); });
+document.querySelectorAll('input[name="method"]').forEach(r => { r.addEventListener("change", () => { st.method = r.value; upd(); }); });
+syncTop();
 (function prefillNotes(){
   const add = (el, txt) => { if (!el) return; const sm = document.createElement("small"); sm.className = "from"; sm.textContent = txt; el.appendChild(sm); };
   const fA = document.getElementById("f-acct"), fT = document.getElementById("f-tr");
@@ -331,7 +409,7 @@ document.querySelectorAll('input[name="method"]').forEach(r => { r.checked = r.v
 })();
 document.getElementById("fileAll").addEventListener("click", () => { DATA.entries.forEach(e => st.d[e.iss].action = e.dup ? "hold" : "file"); render(); });
 document.getElementById("holdAll").addEventListener("click", () => { DATA.entries.forEach(e => st.d[e.iss].action = "hold"); render(); });
-document.getElementById("reset").addEventListener("click", () => { st.d = proposal(); render(); });
+document.getElementById("reset").addEventListener("click", () => { st.d = proposal(); stale.d = {}; render(); });
 document.getElementById("copy").addEventListener("click", () => {
   const t = document.getElementById("out"), msg = document.getElementById("copied");
   const ok = () => { msg.textContent = "Copied. Paste it back in the chat."; };
@@ -354,8 +432,11 @@ DATA.fixes.forEach(([c, w]) => ftb.insertAdjacentHTML("beforeend", `<tr><td clas
       `<input type="text" placeholder="Note" aria-label="Note for ${esc(d.id)}" style="margin-top:4px;width:100%"></div></td>`;
     const [sel, inp] = [tr.querySelector("select"), tr.querySelector("input")];
     sel.value = s.dec; inp.value = s.note;
-    sel.addEventListener("change", () => { s.dec = sel.value; upd(); });
-    inp.addEventListener("input", () => { s.note = inp.value; upd(); });
+    // a doubt reworded since the reviewer decided it is decided again; what they said is shown until they do (2026-12-29)
+    const was = stale.td[d.id]; if (was) tr.querySelector("div").insertAdjacentHTML("beforeend", `<small class="chg">This doubt changed after your decision (${esc([was.dec, was.note].filter(Boolean).join(": "))}). Decide again.</small>`);
+    const gone = () => { const g = tr.querySelector("small.chg"); if (g && (s.dec || s.note)) g.remove(); };
+    sel.addEventListener("change", () => { s.dec = sel.value; gone(); upd(); });
+    inp.addEventListener("input", () => { s.note = inp.value; gone(); upd(); });
     tb.appendChild(tr);
   });
   upd();

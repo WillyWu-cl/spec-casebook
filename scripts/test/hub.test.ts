@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path';
 const tmp = mkdtempSync(join(tmpdir(), 'hub-test-'));
 process.env.SPEC_AGENT_V2_SETTINGS = join(tmp, 'state', 'settings.json');
 process.env.SPEC_AGENT_V2_HUB_FILE = join(tmp, 'hub.json');
-const { cleanAddress, hubAddress, hubFolderName, hubPort, hubSetting, hubSsh, isHub, isOwnAddress, kickPush, mergeState, ownAddress, pullOnce, pushOnce, pushLine, pushMarks, setHub, setupHubFolder, thumbOf, tidy, writeHubAddress } = await import('../lib/hub.ts');
+const { askCopies, cleanAddress, copiesAt, hubAddress, hubFolderName, hubPort, hubSetting, hubSsh, isHub, isOwnAddress, kickPush, mergeState, ownAddress, pullOnce, pushOnce, pushLine, pushMarks, setHub, setupHubFolder, thumbOf, tidy, writeHubAddress } = await import('../lib/hub.ts');
 
 test('an address is kept as scheme, host and port only', () => {
   assert.equal(cleanAddress('my-mac.local'), 'http://my-mac.local:4386/');
@@ -295,4 +295,106 @@ test('the gate lets a push through and nothing else', async () => {
   assert.match(p, /\(deny file-write\*\)\(allow file-write\* /);
   for (const d of ['library', 'at', 'pushes', 'state-in']) assert.ok(p.includes(`(subpath "${join(folder, d)}")`));
   assert.ok(!p.includes(`"${join(folder, 'scripts')}"`));
+});
+
+// ---- 2026-12-30: a file git wrote is sent only over a copy git knows (lib/hub.ts › PULLED) ----------------------------
+// As found on the hub computer: a checkout pulls a commit whose files were written earlier in the day, and the hub
+// holds what another computer wrote since. The pulled files have the time of the pull, the newest of all.
+const ago = (min: number) => new Date(Date.now() - min * 60_000);
+const gitAt = (cwd: string, at: Date, ...a: string[]) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...a],
+  { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, GIT_AUTHOR_DATE: at.toISOString(), GIT_COMMITTER_DATE: at.toISOString() } }).trim();
+/** Files written in `work` at one time and committed there at a later one, then pushed to origin. */
+const commitAt = (written: Date, committed: Date, files: Record<string, string>) => {
+  for (const [f, text] of Object.entries(files)) { put(work, f, text); utimesSync(join(work, f), written, written); }
+  gitAt(work, committed, 'add', '-A'); gitAt(work, committed, 'commit', '-q', '-m', 'a day\'s files'); git(work, 'push', '-q', 'origin', 'main');
+};
+const onHub = (f: string, text: string, at: Date) => { put(folder, f, text); utimesSync(join(folder, f), at, at); };
+const hubHas = (f: string) => readFileSync(join(folder, f), 'utf8');
+const Y = 'library/y', SUMMARY = `${Y}/summary.android.json`, INBOX = `${Y}/knowledge/inbox.md`, REQUESTS = `${Y}/one/requests.md`, CASES = `${Y}/one/android/cases.csv`,
+  MANIFEST = `${Y}/one/android/manifest.json`, README = `${Y}/one/README.md`, ROADMAP = `${Y}/releases.json`, PRODUCT = `${Y}/product.json`;
+const puller = join(tmp, 'puller');
+
+test('after a pull, a committed file never replaces work on the hub that git never had; over an earlier committed version it is sent', () => {
+  // version 1 of a table, committed three hours ago; then the day's files, written 130 minutes ago and committed 120 minutes ago
+  commitAt(ago(200), ago(180), { [CASES]: 'ID\nTC-001\n', [MANIFEST]: '{"version":1}\n', [PRODUCT]: '{"name":"Y"}\n' });
+  commitAt(ago(130), ago(120), { [SUMMARY]: '{"written":"08:11"}\n', [INBOX]: '- entry 1\n- entry 2\n', [REQUESTS]: 'REQ-001\n', [ROADMAP]: '{"read":"committed"}\n',
+    [CASES]: 'ID\nTC-001\nTC-002\n', [MANIFEST]: '{"version":2}\n', [README]: '# One\n' });
+  // the hub meanwhile: another computer's summary and inbox, written an hour ago, after that commit ...
+  onHub(SUMMARY, '{"written":"10:48, by another computer"}\n', ago(60)); onHub(INBOX, '- entry 1\n- entry 2\n- eight more from another computer\n', ago(60));
+  // ... a requests ledger another computer wrote BEFORE the commit was made (125 minutes ago, after the committed one was written) ...
+  onHub(REQUESTS, 'REQ-001\nREQ-002 from another computer\n', ago(125));
+  // ... the hub's own roadmap read, version 1 of the table (one copy with the time of a pull made after version 2 was
+  // committed, as every push before this rule left it), and a file that is the same on both sides
+  onHub(ROADMAP, '{"read":"the hub\'s own"}\n', ago(10)); onHub(CASES, 'ID\nTC-001\n', ago(30)); onHub(MANIFEST, '{"version":1}\n', ago(170)); onHub(PRODUCT, '{"name":"Y"}\n', ago(100));
+  // a checkout pulls now: every file is as committed and has the time git wrote it
+  git(tmp, 'clone', '-q', origin, puller);
+  const held = [INBOX, REQUESTS, SUMMARY];
+
+  // --dry-run says it and moves nothing
+  const dry = pushOnce({ from: puller, to: folder, scope: 'y', dryRun: true });
+  assert.equal(dry.ok, true); assert.deepEqual([...dry.pulled ?? []].sort(), held); assert.equal(dry.pulledRoadmap, 1);
+  assert.match(pushLine(dry), /would send \d+ files?.*; 4 files that git wrote here \(a pull or a checkout, not this computer's own work\) would be held back, the hub's copies hold work git never had and would stay as they are \(library\/y\/knowledge\/inbox\.md, library\/y\/one\/requests\.md, library\/y\/summary\.android\.json; and 1 roadmap file, which the hub reads itself\)/);
+  assert.equal(hubHas(CASES), 'ID\nTC-001\n'); assert.equal(existsSync(join(folder, README)), false);
+
+  const p = pushOnce({ from: puller, to: folder, scope: 'y', check: true });
+  assert.equal(p.ok, true); assert.deepEqual([...p.pulled ?? []].sort(), held); assert.equal(p.pulledRoadmap, 1);
+  assert.match(pushLine(p), /; 4 files that git wrote here .* were held back, the hub's copies hold work git never had and stay as they are \(/);
+  assert.equal(p.newer, undefined, 'held back is not 「newer on the hub」: said once');
+  // the hub's copies stand, with their times
+  assert.equal(hubHas(SUMMARY), '{"written":"10:48, by another computer"}\n'); assert.match(hubHas(INBOX), /eight more/);
+  assert.match(hubHas(REQUESTS), /REQ-002 from another computer/, 'also when the commit was made after the hub\'s copy was written');
+  assert.match(hubHas(ROADMAP), /the hub's own/);
+  assert.ok(Math.abs(lstatSync(join(folder, SUMMARY)).mtimeMs - ago(60).getTime()) < 5_000);
+  // the opposite: the hub held an earlier committed version, so the pulled one is the later and goes, whatever the times
+  assert.equal(hubHas(CASES), 'ID\nTC-001\nTC-002\n'); assert.equal(hubHas(MANIFEST), '{"version":2}\n');
+  assert.equal(hubHas(README), '# One\n', 'and a file the hub did not have');
+  // again: the same answer, and nothing more to send
+  const again = pushOnce({ from: puller, to: folder, scope: 'y' });
+  assert.deepEqual([[...again.pulled ?? []].sort(), again.pulledRoadmap, again.files], [held, 1, 0]);
+  // a push of one file's feature names only that feature's
+  assert.deepEqual(pushOnce({ from: puller, to: folder, scope: 'y/one', dryRun: true }).pulled, [REQUESTS]);
+});
+
+test('this checkout\'s own work goes by its time as before: changed, committed here, or chosen by a person', () => {
+  // changed here and not committed: the newer file wins, as it always did
+  put(puller, SUMMARY, '{"written":"now, on this computer"}\n');
+  let p = pushOnce({ from: puller, to: folder, scope: 'y' });
+  assert.deepEqual([...p.pulled ?? []].sort(), [INBOX, REQUESTS]); assert.match(hubHas(SUMMARY), /on this computer/);
+  // written and then committed here: the file is older than its commit, so its time is its own
+  put(puller, INBOX, '- entry 1\n- entry 2\n- merged here\n'); git(puller, 'add', INBOX); git(puller, 'commit', '-q', '-m', 'merged here');
+  p = pushOnce({ from: puller, to: folder, scope: 'y' });
+  assert.deepEqual(p.pulled, [REQUESTS]); assert.match(hubHas(INBOX), /merged here/);
+  // a file a person chose this checkout's version of (hub.ts saves keep) is sent; the others stay held
+  p = pushOnce({ from: puller, to: folder, scope: 'y', keep: [REQUESTS] });
+  assert.deepEqual([p.pulled, p.pulledRoadmap], [undefined, 1]); assert.equal(hubHas(REQUESTS), 'REQ-001\n');
+  assert.match(pushLine(p), /; 1 file that git wrote here .* was held back, the hub's copy holds work git never had and stays as it is \(the roadmap's own output, which the hub reads itself\)/);
+  // --git-over-hub: a person looked at both and sends git's
+  p = pushOnce({ from: puller, to: folder, scope: 'y', pulled: 'send' });
+  assert.deepEqual([p.pulled, p.pulledRoadmap], [undefined, undefined]); assert.equal(hubHas(ROADMAP), '{"read":"committed"}\n');
+  // git puts a changed file back (checkout, stash, reset): the old content with a new time is git's again, and held
+  onHub(SUMMARY, '{"written":"later, by another computer"}\n', ago(5));
+  git(puller, 'checkout', '--', SUMMARY); utimesSync(join(puller, SUMMARY), new Date(), new Date());
+  p = pushOnce({ from: puller, to: folder, scope: 'y' });
+  assert.deepEqual(p.pulled, [SUMMARY]); assert.match(hubHas(SUMMARY), /later, by another computer/);
+  // a folder that is no git checkout sends by time, as before
+  const plain = join(tmp, 'plain'); put(plain, SUMMARY, '{"written":"a copy with no git"}\n');
+  p = pushOnce({ from: plain, to: folder, scope: 'y' });
+  assert.deepEqual([p.ok, p.pulled], [true, undefined]); assert.match(hubHas(SUMMARY), /no git/);
+});
+
+test('what a hub holds is told by content, for files under library/ and at/ only; a hub that cannot be asked holds the files back', () => {
+  const blob = (f: string) => git(puller, 'hash-object', '--no-filters', join(folder, f));
+  put(folder, `${Y}/crlf.md`, 'a\r\nb\r\n'); put(puller, 'lf.md', 'a\nb\n'); symlinkSync(join(folder, 'scripts', 's.ts'), join(folder, `${Y}/link.md`));
+  const c = copiesAt(folder, [README, `${Y}/none.md`, `${Y}/crlf.md`, `${Y}/link.md`, `${Y}/one`, 'scripts/s.ts', '../hub.json', 'library/../scripts/s.ts', '/etc/hosts', 42]);
+  assert.deepEqual(Object.keys(c).sort(), [`${Y}/crlf.md`, `${Y}/link.md`, `${Y}/none.md`, `${Y}/one`, README].sort());
+  assert.deepEqual(c[README], { blob: blob(README) }); assert.equal(c[`${Y}/none.md`], null);
+  assert.deepEqual(c[`${Y}/crlf.md`], { blob: blob(`${Y}/crlf.md`), lf: git(puller, 'hash-object', '--no-filters', 'lf.md') });
+  assert.equal(c[`${Y}/link.md`]?.blob, 'not a file to read'); assert.equal(c[`${Y}/one`]?.blob, 'not a file to read');
+  assert.deepEqual(copiesAt(folder, 'library'), {});
+  // from another computer the hub's pages are asked; where nothing answers, the reason comes back and the files stay out
+  const off = process.env.SPEC_AGENT_V2_NO_HUB; delete process.env.SPEC_AGENT_V2_NO_HUB;
+  try { assert.match(askCopies([README], 'http://127.0.0.1:9/').why ?? '', /cannot be reached|did not answer/); }
+  finally { if (off !== undefined) process.env.SPEC_AGENT_V2_NO_HUB = off; }
+  const line = pushLine({ ok: true, to: 'qa@hub:spec-agent-v2-hub', local: false, dryRun: false, tier: 'light', files: 3, bytes: 10, pulled: [README], pulledWhy: 'the hub asks other computers for its passcode' });
+  assert.match(line, /; 1 file that git wrote here .* was held back, because the hub could not be asked what it holds of it \(the hub asks other computers for its passcode\) \(library\/y\/one\/README\.md\)/);
 });

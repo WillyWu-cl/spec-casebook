@@ -1,0 +1,37 @@
+{
+  "feature": "pdr/photo-enhancer-timeline",
+  "folder": "2026-12-29",
+  "received_at": "2026-12-29T03:29:21.972Z",
+  "spec_set_sha256": "06bff23288686e1560cfa75f6350087c0a102dd71de78670038967ac895cd3e1",
+  "files": [
+    {
+      "name": "Photo Enhancer in Timeline - Design Figma 89-21160.md",
+      "sha256": "0dba1e13e49d1f5bad08cfec67013fb10cdec8f3862381dba0ad048c260d8aa9",
+      "bytes": 4897
+    },
+    {
+      "name": "PDRIOS-103 + PDRIOS-760 Jira description.md",
+      "sha256": "46f9f4e2fc1036593de2caf137756d575616351f0e9cc08bcc9aeee1fbda172f",
+      "bytes": 2838
+    },
+    {
+      "name": "Photo Enhancer in Timeline - PM Figma 65-3761.md",
+      "sha256": "5686373aa80116b807173e8e3bfd9d787405e9b65671db57123d07927dde43b2",
+      "bytes": 3751
+    }
+  ],
+  "source_priority": [
+    "design",
+    "pm"
+  ],
+  "figma": {
+    "pm": "https://www.figma.com/design/mzJYPdS0vyHdprWGYdzDAp/Support-Photo-Enhancer?node-id=65-3761",
+    "design": "https://www.figma.com/design/wCClEctqeejSEDpy0Jpa8Q/Photo-Enhance?node-id=89-11980"
+  },
+  "figma_only": true,
+  "jira": [
+    "PDRIOS-103",
+    "PDRIOS-760"
+  ],
+  "note": "Figma-only spec set from Jira PDRIOS-103 / PDRIOS-760, both named by PDRIOS-804 (user, 2026-12-29, REQ-001)."
+}

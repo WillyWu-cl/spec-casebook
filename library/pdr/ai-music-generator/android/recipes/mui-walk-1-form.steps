@@ -1,0 +1,70 @@
+# MUI walk 1 of 4: demo page, generator page, tag boxes, Vocal with both menus and both hints. No label is used, so it holds in every app language.
+# Starts: AI Magic tab with the AI Music Generator card in view (ai-magic-music-card-any-language.steps). Ends: generator page, one Genre tag, Vocal on.
+# $1 = screenshot prefix (TC-218), $2 $3 = x y of the card's picture (290 1570 after that recipe; look first). positions are the A53's (1080 x 2400, font scale 1.1).
+# Never ticks 「Don't show again」, never presses 「Generate Song」. 540 160 is the empty middle of the top bar: it closes menus and hints.
+tap $2 $3
+waitfor btn_try_it_now --timeout 30
+wait 2
+texts $1-demo
+els
+id btn_try_it_now
+waitfor tv_credit_hint --timeout 120
+wait 2
+texts $1-form
+els
+id layout_genre_pill
+waitfor tv_tag_chip --timeout 30
+wait 1
+texts $1-genre
+els
+# the first tag of the box
+tap 190 1020 --on layout_tag_chip|tv_tag_chip|iv_tag_chip_add
+wait 1
+texts $1-genre-on
+id layout_mood_pill
+wait 2
+texts $1-mood
+els tag_chip
+id layout_theme_pill
+wait 2
+texts $1-theme
+els tag_chip
+id layout_theme_pill
+wait 1
+# Vocal just turned on: the Language field's default (R-040)
+id switch_vocal
+waitfor layout_language_dropdown --timeout 10
+wait 1
+texts $1-vocal
+els
+id layout_vocal_gender_dropdown
+wait 1.5
+shot $1-menu-gender
+tap 540 160
+wait 1
+id layout_language_dropdown
+wait 1.5
+shot $1-menu-language
+fingerdrag 900 1500 900 920 12
+wait 1
+shot $1-menu-language-2
+fingerdrag 900 1500 900 920 12
+wait 1
+shot $1-menu-language-3
+fingerdrag 900 1500 900 920 12
+wait 1
+# the end of the list: 19 song languages in all
+shot $1-menu-language-4
+tap 540 160
+wait 1
+id iv_vocal_gender_info
+wait 1.5
+shot $1-hint-gender
+tap 540 160
+wait 1
+id iv_language_info
+wait 1.5
+shot $1-hint-language
+tap 540 160
+wait 1
+expect switch_vocal

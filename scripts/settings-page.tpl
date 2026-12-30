@@ -113,7 +113,7 @@ function browser() {
   $('lg').setAttribute('aria-label', tx('Language', '語言'));
   $('lg').innerHTML = pills('lang', L, [['en', 'English', 'English'], ['zh', '中文 (Traditional Chinese)', '中文']]);
   $('by-h').textContent = tx('Your name', '你的名字');
-  $('by-why').textContent = tx('Signed under the answers you give to the Open questions on a Cases page, so the team sees who ruled. Optional; the Cases page has the same box.', '在 Cases 頁回答待答問題時署名，讓團隊知道是誰決定的。選填；Cases 頁也有同一個欄位。');
+  $('by-why').textContent = tx('Kept with what you save from another computer or on the hub: tables, design decisions, AT and CS marks. Also signs your comments and your answers to Open questions, so the team sees who ruled.', '從其他電腦或在 Hub 上儲存時，會與儲存的內容一起保存：表格、設計決定、AT 與 CS 標記。留言與待答問題的回答也用它署名，讓團隊知道是誰決定的。');
   $('qby').placeholder = tx('Optional', '選填');
   if (document.activeElement !== $('qby')) $('qby').value = get('spec-agent-v2-q-by');
   $('rv-h').textContent = tx('Remembered views', '記住的檢視');

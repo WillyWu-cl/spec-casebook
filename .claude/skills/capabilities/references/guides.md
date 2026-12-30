@@ -284,7 +284,7 @@ below). For one capability's software: `node scripts/install.ts <its id> --apply
   1. "Convert the <feature> <platform> table to AT, P1" (P1, P2, P3 or a mix; failed cases always go in).
   2. You get a checklist in the team's sheet format and pytest code in the AT repo's shape, in
      `at/<platform>/<product>/<feature>/`.
-  3. You confirm the checklist (**Confirm AT** on the Dashboard, on the computer running the pages) and say when to
+  3. You confirm the checklist (**Confirm AT** on the Dashboard or the AT pages, from any computer that has them open) and say when to
      export into the AT repo. Nothing is copied there before.
 
 ## knowledge: domain knowledge (`domain-knowledge`, `knowledge.ts`)
@@ -307,6 +307,11 @@ below). For one capability's software: `node scripts/install.ts <its id> --apply
 
 - **Pick it when** you want the agent to update a stale To do summary. The server displays the last saved
   text alongside the current figures. For the triggering events see [automation](automation-and-schedules.md).
+- **What To do shows** (the first choice of the Dashboard's first menu, not a tab): one concise page, a card per
+  product and platform with its key points; a card's name, or the 「To do」 link at the end of a product's tab row,
+  opens that one's full list. A folded list gathers what blocks a GM across products, and a menu beside Version
+  keeps the page to one person's steps. A summary is
+  still written per product and platform; the overview across products is written from them, after them.
 - **Set up once**: the base set-up only.
 - **Use**: "Refresh the dashboard summary." A reader can also press 「Ask for an update」 on the page; the next
   session picks it up.
@@ -408,6 +413,10 @@ below). For one capability's software: `node scripts/install.ts <its id> --apply
 - **Use**:
   - Send: `node scripts/hub.ts push [<product>[/<feature>]]` (`--dry-run` shows what would go). It also happens by
     itself during a run and while the pages are open.
+  - After a `git pull`: a file git wrote here (tracked, unchanged, newer than its commit) is held back where the
+    hub's copy is work git never had; the push's line counts and names those files (`--dry-run` lists them all).
+    Nothing to do when the hub's copies are the newer work. To put this checkout's committed versions over them
+    after looking at both: `node scripts/hub.ts push [<product>[/<feature>]] --git-over-hub`.
   - Look: `node scripts/hub.ts` shows the hub, whether it answers and the last push; open the address it prints.
   - Save table edits on the working computer and then push. The hub accepts To do comments, step marks,
     update requests and wishes. Keep passcodes private. Older server output may include credentials.
@@ -446,7 +455,8 @@ below). For one capability's software: `node scripts/install.ts <its id> --apply
   should leave the To do list.
 - **Set up once**: the base set-up only (the team's sheets are read from their public exports).
 - **Use**: "Refresh the roadmap" (`node scripts/roadmap.ts all fetch`; the pages server also re-reads it every 6
-  hours). "Skip <roadmap item> on <platform>: we test it by hand" marks it skipped; `--off` undoes it.
+  hours). A product is read from every tab its `product.json` › `roadmap` names (`sources`: one per platform or
+  pair); the output names a tab that could not be read, and that tab's platforms keep their last reading. "Skip <roadmap item> on <platform>: we test it by hand" marks it skipped; `--off` undoes it.
 
 ## upkeep: disk, checks before a push, keeping the skills
 

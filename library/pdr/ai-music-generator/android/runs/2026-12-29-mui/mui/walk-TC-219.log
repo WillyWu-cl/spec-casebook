@@ -1,0 +1,1775 @@
+## ai-magic-music-card-any-language
+clicked id layout_ai_magic
+waited 6
+finger-dragged 12 steps
+waited 3
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-219-card.png
+✓ 5 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/ai-magic-music-card-any-language.steps)
+## mui-walk-1-form
+tapped 290 1570
+found after 2 s: btn_try_it_now | btn_try_it_now | 158,1998,764,152
+waited 2
+AI 音乐生成器
+从头开始创作一首新歌曲，并自由订制曲风
+AI
+[CheckBox] 不再显示此信息
+立即试用
+→ screenshots/TC-219-demo.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | full_screen_container |  |  | 0,88,1080,2177
+ImageView | iv_back |  |  | 23,127,135,135
+LinearLayout | title_area |  |  | 68,377,944,179
+TextView | tv_title | AI 音乐生成器 |  | 330,377,420,103
+TextView | tv_sub_title | 从头开始创作一首新歌曲，并自由订制曲风 |  | 68,491,944,65
+ViewPager | vp_preview |  |  | 158,727,764,957
+FrameLayout | cv_background |  |  | 158,727,764,957
+FrameLayout | playerView |  |  | 158,727,764,957
+FrameLayout | exo_ad_overlay |  |  | 158,727,764,957
+FrameLayout | exo_overlay |  |  | 158,727,764,957
+FrameLayout | exo_content_frame |  |  | 158,727,764,957
+FrameLayout | exo_subtitles |  |  | 158,727,764,957
+TextView | demo_shortcut_ai_tag | AI |  | 181,750,68,45
+ViewGroup | button_area |  |  | 158,1855,764,295
+CheckBox | dont_show_again_checkbox | 不再显示此信息 |  | 158,1855,384,135 | unchecked
+LinearLayout | btn_try_it_now |  |  | 158,1998,764,152
+TextView | tv_try_it_now | 立即试用 |  | 158,1998,764,152
+clicked id btn_try_it_now
+found after 15 s: tv_credit_hint | Charge 5 credits per song | 113,2125,854,46
+waited 2
+24656
+描述你的想法
+[EditText] Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction
+Vocal
+0/5000
+类型
+心情
+主题
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+设置
+预计歌曲长度
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-219-form.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,1600
+LinearLayout | layout_content |  |  | 45,257,990,1566
+LinearLayout | prompt_section |  |  | 45,257,990,746
+TextView | tv_prompt_title | 描述你的想法 |  | 45,257,990,62
+LinearLayout | layout_prompt_card |  |  | 45,342,990,661
+ViewGroup | layout_prompt_text |  |  | 79,376,922,338
+EditText | et_prompt | Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction |  | 79,376,922,338
+ViewGroup | layout_prompt_control |  |  | 79,748,922,59
+TextView | tv_vocal | Vocal |  | 79,751,98,53
+Switch | switch_vocal |  |  | 200,748,112,59 | unchecked
+TextView | tv_word_count | 0/5000 |  | 802,755,109,46
+ImageView | iv_trash |  |  | 945,750,56,56 | disabled
+View | view_prompt_divider |  |  | 79,841,922,3
+LinearLayout | category_pills |  |  | 79,878,622,80
+LinearLayout | layout_genre_pill |  |  | 79,878,192,80
+TextView | tv_genre_pill | 类型 |  | 113,889,74,58
+ImageView | iv_genre_chevron |  |  | 198,895,45,45
+LinearLayout | layout_mood_pill |  |  | 294,878,192,80
+TextView | tv_mood_pill | 心情 |  | 328,889,74,58
+ImageView | iv_mood_chevron |  |  | 413,895,45,45
+LinearLayout | layout_theme_pill |  |  | 509,878,192,80
+TextView | tv_theme_pill | 主题 |  | 543,889,74,58
+ImageView | iv_theme_chevron |  |  | 628,895,45,45
+LinearLayout | reference_image_section |  |  | 45,1059,990,226
+LinearLayout | layout_reference_image_title |  |  | 45,1059,990,57
+TextView | tv_reference_image_title | Import Reference Image(0/10) |  | 45,1059,577,57
+TextView | tv_reference_image_optional | (Optional) |  | 633,1062,163,51
+LinearLayout | layout_reference_image_empty |  |  | 45,1139,990,146
+ImageView | iv_reference_image_empty_add |  |  | 79,1178,68,68
+TextView | tv_reference_image_empty_hint | Add images to shape your music’s style and mood. |  | 170,1191,831,42
+LinearLayout | settings_section |  |  | 45,1341,990,482
+TextView | tv_settings_title | 设置 |  | 45,1341,990,62
+LinearLayout | layout_settings_card |  |  | 45,1426,990,397
+LinearLayout | layout_length_row |  |  | 79,1471,922,127
+ViewGroup | layout_length_header |  |  | 79,1471,922,54
+TextView | tv_length_title | 预计歌曲长度 |  | 79,1471,829,54
+TextView | tv_length_value | 01:30 |  | 908,1471,93,51
+SeekBar | slider_length | 60.0 |  | 79,1528,922,70
+LinearLayout | layout_song_count_row |  |  | 79,1654,922,124
+ViewGroup | layout_song_count_header |  |  | 79,1654,922,51
+TextView | tv_song_count_title | Number of song |  | 79,1654,901,51
+TextView | tv_song_count_value | 2 |  | 980,1654,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,1708,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124 | disabled
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+clicked id layout_genre_pill
+found after 0 s: tv_tag_chip | 原声 | 146,1006,64,50
+waited 1
+24656
+描述你的想法
+[EditText] Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction
+Vocal
+0/5000
+类型
+心情
+主题
+原声
+氛围
+圣诞节
+乡村音乐
+钻击音乐
+鼓与低音
+电子音乐
+嘻哈乐
+泽西俱乐部
+洛菲嘻哈
+流行乐
+雷鬼动
+科技浩室
+R&B
+东京夜流行
+英国车库音乐
+西海岸
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+设置
+预计歌曲长度
+01:30
+60.0
+Generate Song
+10
+Charge 5 credits per song
+Number of song
+2
+1.0
+→ screenshots/TC-219-genre.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,2042
+LinearLayout | layout_content |  |  | 45,257,990,2008
+LinearLayout | prompt_section |  |  | 45,257,990,1224
+TextView | tv_prompt_title | 描述你的想法 |  | 45,257,990,62
+LinearLayout | layout_prompt_card |  |  | 45,342,990,1139
+ViewGroup | layout_prompt_text |  |  | 79,376,922,338
+EditText | et_prompt | Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction |  | 79,376,922,338
+ViewGroup | layout_prompt_control |  |  | 79,748,922,59
+TextView | tv_vocal | Vocal |  | 79,751,98,53
+Switch | switch_vocal |  |  | 200,748,112,59 | unchecked
+TextView | tv_word_count | 0/5000 |  | 802,755,109,46
+ImageView | iv_trash |  |  | 945,750,56,56 | disabled
+View | view_prompt_divider |  |  | 79,841,922,3
+LinearLayout | category_pills |  |  | 79,878,622,80
+LinearLayout | layout_genre_pill |  |  | 79,878,192,80 | selected
+TextView | tv_genre_pill | 类型 |  | 113,889,74,58 | selected
+ImageView | iv_genre_chevron |  |  | 198,895,45,45 | selected
+LinearLayout | layout_mood_pill |  |  | 294,878,192,80
+TextView | tv_mood_pill | 心情 |  | 328,889,74,58
+ImageView | iv_mood_chevron |  |  | 413,895,45,45
+LinearLayout | layout_theme_pill |  |  | 509,878,192,80
+TextView | tv_theme_pill | 主题 |  | 543,889,74,58
+ImageView | iv_theme_chevron |  |  | 628,895,45,45
+ScrollView | scroll_tag_chips |  |  | 79,992,922,444
+ViewGroup | layout_tag_chips |  |  | 79,992,922,444
+LinearLayout | layout_tag_chip |  |  | 79,992,165,79
+ImageView | iv_tag_chip_add |  |  | 101,1014,34,34
+TextView | tv_tag_chip | 原声 |  | 146,1006,64,50
+LinearLayout | layout_tag_chip |  |  | 267,992,165,79
+ImageView | iv_tag_chip_add |  |  | 289,1014,34,34
+TextView | tv_tag_chip | 氛围 |  | 334,1006,64,50
+LinearLayout | layout_tag_chip |  |  | 455,992,197,79
+ImageView | iv_tag_chip_add |  |  | 477,1014,34,34
+TextView | tv_tag_chip | 圣诞节 |  | 522,1006,96,50
+LinearLayout | layout_tag_chip |  |  | 675,992,229,79
+ImageView | iv_tag_chip_add |  |  | 697,1014,34,34
+TextView | tv_tag_chip | 乡村音乐 |  | 742,1006,128,50
+LinearLayout | layout_tag_chip |  |  | 79,1094,229,79
+ImageView | iv_tag_chip_add |  |  | 101,1116,34,34
+TextView | tv_tag_chip | 钻击音乐 |  | 146,1108,128,50
+LinearLayout | layout_tag_chip |  |  | 331,1094,229,79
+ImageView | iv_tag_chip_add |  |  | 353,1116,34,34
+TextView | tv_tag_chip | 鼓与低音 |  | 398,1108,128,50
+LinearLayout | layout_tag_chip |  |  | 583,1094,229,79
+ImageView | iv_tag_chip_add |  |  | 605,1116,34,34
+TextView | tv_tag_chip | 电子音乐 |  | 650,1108,128,50
+LinearLayout | layout_tag_chip |  |  | 79,1196,197,79
+ImageView | iv_tag_chip_add |  |  | 101,1218,34,34
+TextView | tv_tag_chip | 嘻哈乐 |  | 146,1210,96,50
+LinearLayout | layout_tag_chip |  |  | 299,1196,261,79
+ImageView | iv_tag_chip_add |  |  | 321,1218,34,34
+TextView | tv_tag_chip | 泽西俱乐部 |  | 366,1210,160,50
+LinearLayout | layout_tag_chip |  |  | 583,1196,229,79
+ImageView | iv_tag_chip_add |  |  | 605,1218,34,34
+TextView | tv_tag_chip | 洛菲嘻哈 |  | 650,1210,128,50
+LinearLayout | layout_tag_chip |  |  | 79,1298,197,79
+ImageView | iv_tag_chip_add |  |  | 101,1320,34,34
+TextView | tv_tag_chip | 流行乐 |  | 146,1312,96,50
+LinearLayout | layout_tag_chip |  |  | 299,1298,164,79
+ImageView | iv_tag_chip_add |  |  | 321,1320,34,34
+TextView | tv_tag_chip | R&B |  | 366,1314,63,46
+LinearLayout | layout_tag_chip |  |  | 486,1298,197,79
+ImageView | iv_tag_chip_add |  |  | 508,1320,34,34
+TextView | tv_tag_chip | 雷鬼动 |  | 553,1312,96,50
+LinearLayout | layout_tag_chip |  |  | 706,1298,229,79
+ImageView | iv_tag_chip_add |  |  | 728,1320,34,34
+TextView | tv_tag_chip | 科技浩室 |  | 773,1312,128,50
+LinearLayout | layout_tag_chip |  |  | 79,1400,261,36
+ImageView | iv_tag_chip_add |  |  | 101,1422,34,14
+TextView | tv_tag_chip | 东京夜流行 |  | 146,1414,160,22
+LinearLayout | layout_tag_chip |  |  | 363,1400,293,36
+ImageView | iv_tag_chip_add |  |  | 385,1422,34,14
+TextView | tv_tag_chip | 英国车库音乐 |  | 430,1414,192,22
+LinearLayout | layout_tag_chip |  |  | 679,1400,197,36
+ImageView | iv_tag_chip_add |  |  | 701,1422,34,14
+TextView | tv_tag_chip | 西海岸 |  | 746,1414,96,22
+LinearLayout | reference_image_section |  |  | 45,1537,990,226
+LinearLayout | layout_reference_image_title |  |  | 45,1537,990,57
+TextView | tv_reference_image_title | Import Reference Image(0/10) |  | 45,1537,577,57
+TextView | tv_reference_image_optional | (Optional) |  | 633,1540,163,51
+LinearLayout | layout_reference_image_empty |  |  | 45,1617,990,146
+ImageView | iv_reference_image_empty_add |  |  | 79,1656,68,68
+TextView | tv_reference_image_empty_hint | Add images to shape your music’s style and mood. |  | 170,1669,831,42
+LinearLayout | settings_section |  |  | 45,1819,990,446
+TextView | tv_settings_title | 设置 |  | 45,1819,990,62
+LinearLayout | layout_settings_card |  |  | 45,1904,990,361
+LinearLayout | layout_length_row |  |  | 79,1949,922,127
+ViewGroup | layout_length_header |  |  | 79,1949,922,54
+TextView | tv_length_title | 预计歌曲长度 |  | 79,1949,829,54
+TextView | tv_length_value | 01:30 |  | 908,1949,93,51
+SeekBar | slider_length | 60.0 |  | 79,2006,922,70
+LinearLayout | layout_song_count_row |  |  | 79,2132,922,124
+ViewGroup | layout_song_count_header |  |  | 79,2132,922,51
+TextView | tv_song_count_title | Number of song |  | 79,2132,901,51
+TextView | tv_song_count_value | 2 |  | 980,2132,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,2186,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124 | disabled
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+tapped 190 1020
+waited 1
+24656
+描述你的想法
+[EditText] 原声
+Vocal
+2/5000
+类型
+心情
+主题
+氛围
+圣诞节
+乡村音乐
+钻击音乐
+鼓与低音
+电子音乐
+嘻哈乐
+泽西俱乐部
+洛菲嘻哈
+流行乐
+雷鬼动
+科技浩室
+R&B
+东京夜流行
+英国车库音乐
+西海岸
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+设置
+预计歌曲长度
+01:30
+60.0
+Generate Song
+10
+Charge 5 credits per song
+Number of song
+2
+1.0
+→ screenshots/TC-219-genre-on.png/.txt
+clicked id layout_mood_pill
+waited 2
+24656
+描述你的想法
+[EditText] 原声
+Vocal
+2/5000
+类型
+心情
+主题
+愤怒
+忧郁
+典雅
+欣快感
+搞笑与奇怪
+开心
+满怀希望
+轻松惬意
+平和
+浪漫
+悲伤
+紧张
+性感
+悬疑
+忙碌与紧张
+梦幻
+史诗音乐
+恐惧
+迷人
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+设置
+预计歌曲长度
+01:30
+60.0
+Generate Song
+10
+Charge 5 credits per song
+Number of song
+2
+1.0
+→ screenshots/TC-219-mood.png/.txt
+ScrollView | scroll_tag_chips |  |  | 79,992,922,444
+ViewGroup | layout_tag_chips |  |  | 79,992,922,444
+LinearLayout | layout_tag_chip |  |  | 79,992,165,79
+ImageView | iv_tag_chip_add |  |  | 101,1014,34,34
+TextView | tv_tag_chip | 愤怒 |  | 146,1006,64,50
+LinearLayout | layout_tag_chip |  |  | 267,992,165,79
+ImageView | iv_tag_chip_add |  |  | 289,1014,34,34
+TextView | tv_tag_chip | 忧郁 |  | 334,1006,64,50
+LinearLayout | layout_tag_chip |  |  | 455,992,165,79
+ImageView | iv_tag_chip_add |  |  | 477,1014,34,34
+TextView | tv_tag_chip | 典雅 |  | 522,1006,64,50
+LinearLayout | layout_tag_chip |  |  | 643,992,197,79
+ImageView | iv_tag_chip_add |  |  | 665,1014,34,34
+TextView | tv_tag_chip | 欣快感 |  | 710,1006,96,50
+LinearLayout | layout_tag_chip |  |  | 79,1094,261,79
+ImageView | iv_tag_chip_add |  |  | 101,1116,34,34
+TextView | tv_tag_chip | 搞笑与奇怪 |  | 146,1108,160,50
+LinearLayout | layout_tag_chip |  |  | 363,1094,165,79
+ImageView | iv_tag_chip_add |  |  | 385,1116,34,34
+TextView | tv_tag_chip | 开心 |  | 430,1108,64,50
+LinearLayout | layout_tag_chip |  |  | 551,1094,229,79
+ImageView | iv_tag_chip_add |  |  | 573,1116,34,34
+TextView | tv_tag_chip | 满怀希望 |  | 618,1108,128,50
+LinearLayout | layout_tag_chip |  |  | 79,1196,229,79
+ImageView | iv_tag_chip_add |  |  | 101,1218,34,34
+TextView | tv_tag_chip | 轻松惬意 |  | 146,1210,128,50
+LinearLayout | layout_tag_chip |  |  | 331,1196,165,79
+ImageView | iv_tag_chip_add |  |  | 353,1218,34,34
+TextView | tv_tag_chip | 平和 |  | 398,1210,64,50
+LinearLayout | layout_tag_chip |  |  | 519,1196,165,79
+ImageView | iv_tag_chip_add |  |  | 541,1218,34,34
+TextView | tv_tag_chip | 浪漫 |  | 586,1210,64,50
+LinearLayout | layout_tag_chip |  |  | 707,1196,165,79
+ImageView | iv_tag_chip_add |  |  | 729,1218,34,34
+TextView | tv_tag_chip | 悲伤 |  | 774,1210,64,50
+LinearLayout | layout_tag_chip |  |  | 79,1298,165,79
+ImageView | iv_tag_chip_add |  |  | 101,1320,34,34
+TextView | tv_tag_chip | 紧张 |  | 146,1312,64,50
+LinearLayout | layout_tag_chip |  |  | 267,1298,165,79
+ImageView | iv_tag_chip_add |  |  | 289,1320,34,34
+TextView | tv_tag_chip | 性感 |  | 334,1312,64,50
+LinearLayout | layout_tag_chip |  |  | 455,1298,165,79
+ImageView | iv_tag_chip_add |  |  | 477,1320,34,34
+TextView | tv_tag_chip | 悬疑 |  | 522,1312,64,50
+LinearLayout | layout_tag_chip |  |  | 643,1298,261,79
+ImageView | iv_tag_chip_add |  |  | 665,1320,34,34
+TextView | tv_tag_chip | 忙碌与紧张 |  | 710,1312,160,50
+LinearLayout | layout_tag_chip |  |  | 79,1400,165,36
+ImageView | iv_tag_chip_add |  |  | 101,1422,34,14
+TextView | tv_tag_chip | 梦幻 |  | 146,1414,64,22
+LinearLayout | layout_tag_chip |  |  | 267,1400,229,36
+ImageView | iv_tag_chip_add |  |  | 289,1422,34,14
+TextView | tv_tag_chip | 史诗音乐 |  | 334,1414,128,22
+LinearLayout | layout_tag_chip |  |  | 519,1400,165,36
+ImageView | iv_tag_chip_add |  |  | 541,1422,34,14
+TextView | tv_tag_chip | 恐惧 |  | 586,1414,64,22
+LinearLayout | layout_tag_chip |  |  | 707,1400,165,36
+ImageView | iv_tag_chip_add |  |  | 729,1422,34,14
+TextView | tv_tag_chip | 迷人 |  | 774,1414,64,22
+clicked id layout_theme_pill
+waited 2
+24656
+描述你的想法
+[EditText] 原声
+Vocal
+2/5000
+类型
+心情
+主题
+广告与预告片
+喜剧
+烹饪
+纪录片
+游戏
+节日季节
+儿童
+激励与鼓舞人心
+运动与动作
+旅游
+视频博客
+婚礼与浪漫
+广播
+电影配乐
+企业音乐
+剧情
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+设置
+预计歌曲长度
+01:30
+60.0
+Generate Song
+10
+Charge 5 credits per song
+Number of song
+2
+1.0
+→ screenshots/TC-219-theme.png/.txt
+ScrollView | scroll_tag_chips |  |  | 79,992,922,444
+ViewGroup | layout_tag_chips |  |  | 79,992,922,444
+LinearLayout | layout_tag_chip |  |  | 79,992,293,79
+ImageView | iv_tag_chip_add |  |  | 101,1014,34,34
+TextView | tv_tag_chip | 广告与预告片 |  | 146,1006,192,50
+LinearLayout | layout_tag_chip |  |  | 395,992,165,79
+ImageView | iv_tag_chip_add |  |  | 417,1014,34,34
+TextView | tv_tag_chip | 喜剧 |  | 462,1006,64,50
+LinearLayout | layout_tag_chip |  |  | 583,992,165,79
+ImageView | iv_tag_chip_add |  |  | 605,1014,34,34
+TextView | tv_tag_chip | 烹饪 |  | 650,1006,64,50
+LinearLayout | layout_tag_chip |  |  | 771,992,197,79
+ImageView | iv_tag_chip_add |  |  | 793,1014,34,34
+TextView | tv_tag_chip | 纪录片 |  | 838,1006,96,50
+LinearLayout | layout_tag_chip |  |  | 79,1094,165,79
+ImageView | iv_tag_chip_add |  |  | 101,1116,34,34
+TextView | tv_tag_chip | 游戏 |  | 146,1108,64,50
+LinearLayout | layout_tag_chip |  |  | 267,1094,229,79
+ImageView | iv_tag_chip_add |  |  | 289,1116,34,34
+TextView | tv_tag_chip | 节日季节 |  | 334,1108,128,50
+LinearLayout | layout_tag_chip |  |  | 519,1094,165,79
+ImageView | iv_tag_chip_add |  |  | 541,1116,34,34
+TextView | tv_tag_chip | 儿童 |  | 586,1108,64,50
+LinearLayout | layout_tag_chip |  |  | 79,1196,325,79
+ImageView | iv_tag_chip_add |  |  | 101,1218,34,34
+TextView | tv_tag_chip | 激励与鼓舞人心 |  | 146,1210,224,50
+LinearLayout | layout_tag_chip |  |  | 427,1196,261,79
+ImageView | iv_tag_chip_add |  |  | 449,1218,34,34
+TextView | tv_tag_chip | 运动与动作 |  | 494,1210,160,50
+LinearLayout | layout_tag_chip |  |  | 711,1196,165,79
+ImageView | iv_tag_chip_add |  |  | 733,1218,34,34
+TextView | tv_tag_chip | 旅游 |  | 778,1210,64,50
+LinearLayout | layout_tag_chip |  |  | 79,1298,229,79
+ImageView | iv_tag_chip_add |  |  | 101,1320,34,34
+TextView | tv_tag_chip | 视频博客 |  | 146,1312,128,50
+LinearLayout | layout_tag_chip |  |  | 331,1298,261,79
+ImageView | iv_tag_chip_add |  |  | 353,1320,34,34
+TextView | tv_tag_chip | 婚礼与浪漫 |  | 398,1312,160,50
+LinearLayout | layout_tag_chip |  |  | 615,1298,165,79
+ImageView | iv_tag_chip_add |  |  | 637,1320,34,34
+TextView | tv_tag_chip | 广播 |  | 682,1312,64,50
+LinearLayout | layout_tag_chip |  |  | 79,1400,229,36
+ImageView | iv_tag_chip_add |  |  | 101,1422,34,14
+TextView | tv_tag_chip | 电影配乐 |  | 146,1414,128,22
+LinearLayout | layout_tag_chip |  |  | 331,1400,229,36
+ImageView | iv_tag_chip_add |  |  | 353,1422,34,14
+TextView | tv_tag_chip | 企业音乐 |  | 398,1414,128,22
+LinearLayout | layout_tag_chip |  |  | 583,1400,165,36
+ImageView | iv_tag_chip_add |  |  | 605,1422,34,14
+TextView | tv_tag_chip | 剧情 |  | 650,1414,64,22
+clicked id layout_theme_pill
+waited 1
+clicked id switch_vocal
+found after 0 s: layout_language_dropdown | layout_language_dropdown | 780,1594,221,67
+waited 1
+24656
+描述你的想法
+[EditText] 原声
+Vocal
+2/5000
+类型
+心情
+主题
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+设置
+Vocal Gender
+女性
+Language
+繁体中文
+预计歌曲长度
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-219-vocal.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,1846
+LinearLayout | layout_content |  |  | 45,257,990,1812
+LinearLayout | prompt_section |  |  | 45,257,990,746
+TextView | tv_prompt_title | 描述你的想法 |  | 45,257,990,62
+LinearLayout | layout_prompt_card |  |  | 45,342,990,661
+ViewGroup | layout_prompt_text |  |  | 79,376,922,338
+EditText | et_prompt | 原声 |  | 79,376,922,338
+ViewGroup | layout_prompt_control |  |  | 79,748,922,59
+TextView | tv_vocal | Vocal |  | 79,751,98,53
+Switch | switch_vocal |  |  | 200,748,112,59 | checked
+TextView | tv_word_count | 2/5000 |  | 802,755,109,46
+ImageView | iv_trash |  |  | 945,750,56,56
+View | view_prompt_divider |  |  | 79,841,922,3
+LinearLayout | category_pills |  |  | 79,878,622,80
+LinearLayout | layout_genre_pill |  |  | 79,878,192,80
+TextView | tv_genre_pill | 类型 |  | 113,889,74,58
+ImageView | iv_genre_chevron |  |  | 198,895,45,45
+LinearLayout | layout_mood_pill |  |  | 294,878,192,80
+TextView | tv_mood_pill | 心情 |  | 328,889,74,58
+ImageView | iv_mood_chevron |  |  | 413,895,45,45
+LinearLayout | layout_theme_pill |  |  | 509,878,192,80
+TextView | tv_theme_pill | 主题 |  | 543,889,74,58
+ImageView | iv_theme_chevron |  |  | 628,895,45,45
+LinearLayout | reference_image_section |  |  | 45,1059,990,226
+LinearLayout | layout_reference_image_title |  |  | 45,1059,990,57
+TextView | tv_reference_image_title | Import Reference Image(0/10) |  | 45,1059,577,57
+TextView | tv_reference_image_optional | (Optional) |  | 633,1062,163,51
+LinearLayout | layout_reference_image_empty |  |  | 45,1139,990,146
+ImageView | iv_reference_image_empty_add |  |  | 79,1178,68,68
+TextView | tv_reference_image_empty_hint | Add images to shape your music’s style and mood. |  | 170,1191,831,42
+LinearLayout | settings_section |  |  | 45,1341,990,728
+TextView | tv_settings_title | 设置 |  | 45,1341,990,62
+LinearLayout | layout_settings_card |  |  | 45,1426,990,643
+ViewGroup | layout_vocal_gender_row |  |  | 79,1471,922,67
+TextView | tv_vocal_gender | Vocal Gender |  | 79,1479,221,51
+ImageView | iv_vocal_gender_info |  |  | 311,1482,45,45
+LinearLayout | layout_vocal_gender_dropdown |  |  | 834,1471,167,67
+TextView | tv_vocal_gender_value | 女性 |  | 862,1483,54,42
+ImageView | iv_vocal_gender_chevron |  |  | 939,1482,45,45
+ViewGroup | layout_language_row |  |  | 79,1594,922,67
+TextView | tv_language | Language |  | 79,1602,162,51
+ImageView | iv_language_info |  |  | 252,1605,45,45
+LinearLayout | layout_language_dropdown |  |  | 780,1594,221,67
+TextView | tv_language_value | 繁体中文 |  | 808,1606,108,42
+ImageView | iv_language_chevron |  |  | 939,1605,45,45
+LinearLayout | layout_length_row |  |  | 79,1717,922,127
+ViewGroup | layout_length_header |  |  | 79,1717,922,54
+TextView | tv_length_title | 预计歌曲长度 |  | 79,1717,829,54
+TextView | tv_length_value | 01:30 |  | 908,1717,93,51
+SeekBar | slider_length | 60.0 |  | 79,1774,922,70
+LinearLayout | layout_song_count_row |  |  | 79,1900,922,124
+ViewGroup | layout_song_count_header |  |  | 79,1900,922,51
+TextView | tv_song_count_title | Number of song |  | 79,1900,901,51
+TextView | tv_song_count_value | 2 |  | 980,1900,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,1954,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+clicked id layout_vocal_gender_dropdown
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-219-menu-gender.png
+tapped 540 160
+waited 1
+clicked id layout_language_dropdown
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-219-menu-language.png
+finger-dragged 12 steps
+waited 1
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-219-menu-language-2.png
+finger-dragged 12 steps
+waited 1
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-219-menu-language-3.png
+tapped 540 160
+waited 1
+clicked id iv_vocal_gender_info
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-219-hint-gender.png
+tapped 540 160
+waited 1
+clicked id iv_language_info
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-219-hint-language.png
+tapped 540 160
+waited 1
+expect ok: switch_vocal
+✓ 60 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-1-form.steps)
+## mui-walk-2-images
+clicked id layout_reference_image_empty
+found after 2 s: source_image_view | source_image_view | 40,599,317,317
+waited 2
+添加媒体
+照片
+全部
+→ screenshots/TC-219-addmedia.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+RelativeLayout | picker_area |  |  | 0,88,1080,2177
+ViewGroup | toolbarTop |  |  | 0,88,1080,155
+ImageView | top_toolbar_back |  |  | 23,98,135,135
+TextView | top_toolbar_title | 添加媒体 |  | 195,125,213,82
+ImageView | btn_camera |  |  | 914,88,135,155
+View | divider |  |  | 0,243,1080,2
+LinearLayout | appBar |  |  | 0,245,1080,341
+LinearLayout | pickerTabs |  |  | 28,268,1024,318
+RelativeLayout | media_tag_container |  |  | 28,268,1024,149
+ViewGroup | switcher_view |  |  | 28,268,1024,149
+LinearLayoutCompat | media_switcher_button_row |  |  | 28,268,1024,149
+LinearLayoutCompat | photo_switch |  |  | 34,274,871,137 | selected
+ImageView | library_menu_photo_icon |  |  | 427,279,84,84 | selected
+TextView | library_menu_photo_text | 照片 |  | 442,363,54,42 | selected
+LinearLayoutCompat | sort_button |  |  | 917,268,135,149
+ImageView | iv_sort_button |  |  | 917,275,135,135
+ViewGroup | pickerCategoryTabs |  |  | 28,417,1024,169
+HorizontalScrollView | category_scroll_view |  |  | 28,417,1024,169
+LinearLayout | tabsContainer |  |  | 42,417,1010,169
+ViewGroup | select_album_area |  |  | 65,434,153,135 | selected
+TextView | album_text | 全部 |  | 76,466,86,66 | selected
+ImageView | album_arrow |  |  | 179,496,28,14 | selected
+LinearLayout | thirdPartyMediaTabsArea |  |  | 274,417,778,169
+ViewGroup | pickerGetty |  |  | 274,434,528,135
+ImageView | icon_try_gettyimages |  |  | 285,445,70,34
+ImageView | pickerGettyTitle |  |  | 285,450,506,98
+ViewGroup | pickerPexels |  |  | 802,434,250,135
+ImageView | pickerPexelsTitle |  |  | 813,450,239,98
+View | pexelsWebsiteBtn |  |  | 982,435,70,134
+View | fade_mask |  |  | 968,417,84,169
+RelativeLayout | album_area |  |  | 0,566,1080,1699
+GridView | pickerDeviceLibrary |  |  | 17,586,1046,1679
+ImageView | select_view |  |  | 39,598,319,319
+ViewGroup | btn_play_container |  |  | 39,598,319,316
+ImageView | source_image_view |  |  | 40,599,317,317
+ImageView | btn_preview |  |  | 257,598,101,101
+ImageView | ratio_image |  |  | 50,861,45,45
+ImageView | select_view |  |  | 380,598,319,319
+ViewGroup | btn_play_container |  |  | 380,598,319,316
+ImageView | source_image_view |  |  | 381,599,317,317
+ImageView | btn_preview |  |  | 598,598,101,101
+ImageView | ratio_image |  |  | 391,861,45,45
+ImageView | select_view |  |  | 721,597,320,320
+ViewGroup | btn_play_container |  |  | 721,597,320,317
+ImageView | source_image_view |  |  | 722,598,318,318
+ImageView | btn_preview |  |  | 940,597,101,101
+ImageView | ratio_image |  |  | 732,861,45,45
+ImageView | select_view |  |  | 39,940,319,319
+ViewGroup | btn_play_container |  |  | 39,940,319,316
+ImageView | source_image_view |  |  | 40,941,317,317
+ImageView | btn_preview |  |  | 257,940,101,101
+ImageView | ratio_image |  |  | 50,1203,45,45
+ImageView | select_view |  |  | 380,940,319,319
+ViewGroup | btn_play_container |  |  | 380,940,319,316
+ImageView | source_image_view |  |  | 381,941,317,317
+ImageView | btn_preview |  |  | 598,940,101,101
+ImageView | ratio_image |  |  | 391,1203,45,45
+ImageView | select_view |  |  | 721,939,320,320
+ViewGroup | btn_play_container |  |  | 721,939,320,317
+ImageView | source_image_view |  |  | 722,940,318,318
+ImageView | btn_preview |  |  | 940,939,101,101
+ImageView | ratio_image |  |  | 732,1203,45,45
+ImageView | select_view |  |  | 39,1282,319,319
+ViewGroup | btn_play_container |  |  | 39,1282,319,316
+ImageView | source_image_view |  |  | 40,1283,317,317
+ImageView | btn_preview |  |  | 257,1282,101,101
+ImageView | ratio_image |  |  | 50,1545,45,45
+ImageView | select_view |  |  | 380,1282,319,319
+ViewGroup | btn_play_container |  |  | 380,1282,319,316
+ImageView | source_image_view |  |  | 381,1283,317,317
+ImageView | btn_preview |  |  | 598,1282,101,101
+ImageView | ratio_image |  |  | 391,1545,45,45
+ImageView | select_view |  |  | 721,1281,320,320
+ViewGroup | btn_play_container |  |  | 721,1281,320,317
+ImageView | source_image_view |  |  | 722,1282,318,318
+ImageView | btn_preview |  |  | 940,1281,101,101
+ImageView | ratio_image |  |  | 732,1545,45,45
+ImageView | select_view |  |  | 39,1624,319,319
+ViewGroup | btn_play_container |  |  | 39,1624,319,316
+ImageView | source_image_view |  |  | 40,1625,317,317
+ImageView | btn_preview |  |  | 257,1624,101,101
+ImageView | ratio_image |  |  | 50,1887,45,45
+ImageView | select_view |  |  | 380,1624,319,319
+ViewGroup | btn_play_container |  |  | 380,1624,319,316
+ImageView | source_image_view |  |  | 381,1625,317,317
+ImageView | btn_preview |  |  | 598,1624,101,101
+ImageView | ratio_image |  |  | 391,1887,45,45
+ImageView | select_view |  |  | 721,1623,320,320
+ViewGroup | btn_play_container |  |  | 721,1623,320,317
+ImageView | source_image_view |  |  | 722,1624,318,318
+ImageView | btn_preview |  |  | 940,1623,101,101
+ImageView | ratio_image |  |  | 732,1887,45,45
+ImageView | select_view |  |  | 39,1966,319,299
+ViewGroup | btn_play_container |  |  | 39,1966,319,299
+ImageView | source_image_view |  |  | 40,1967,317,298
+ImageView | btn_preview |  |  | 257,1966,101,101
+ImageView | ratio_image |  |  | 50,2229,45,36
+ImageView | select_view |  |  | 380,1966,319,299
+ViewGroup | btn_play_container |  |  | 380,1966,319,299
+ImageView | source_image_view |  |  | 381,1967,317,298
+ImageView | btn_preview |  |  | 598,1966,101,101
+ImageView | ratio_image |  |  | 391,2229,45,36
+ImageView | select_view |  |  | 721,1965,320,300
+ViewGroup | btn_play_container |  |  | 721,1965,320,300
+ImageView | source_image_view |  |  | 722,1966,318,299
+ImageView | btn_preview |  |  | 940,1965,101,101
+ImageView | ratio_image |  |  | 732,2229,45,36
+tapped 150 800
+waited 1
+tapped 540 800
+tapped 880 800
+tapped 150 1140
+tapped 540 1140
+tapped 880 1140
+tapped 150 1480
+tapped 540 1480
+tapped 880 1480
+tapped 150 1740
+waited 1
+添加媒体
+照片
+全部
+下一步
+最多上传 10 张照片 (10/10)
+→ screenshots/TC-219-addmedia-10.png/.txt
+ViewGroup | mediaPickerStoryboardArea |  |  | 0,1851,1080,414
+ViewGroup | mediaPickerStoryboardToolbar |  |  | 0,1851,1080,414
+TextView | mediaPickerStoryboardTip | 最多上传 10 张照片 (10/10) |  | 68,1896,500,78
+TextView | mediaPickerStoryboardOK | 下一步 |  | 848,1854,176,135
+RecyclerView | mediaPickerStoryboard |  |  | 42,1993,996,253
+tapped 540 1740
+waited 0.6
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-219-addmedia-11.png
+clicked id mediaPickerStoryboardOK
+found after 2 s: tv_reference_image_hint | Shapes your music’s style and mood. | 79,1173,922,42
+waited 1
+24656
+描述你的想法
+[EditText] 原声
+Vocal
+2/5000
+类型
+心情
+主题
+Import Reference Image(10/10)
+(Optional)
+Shapes your music’s style and mood.
+设置
+Vocal Gender
+女性
+Language
+繁体中文
+预计歌曲长度
+01:30
+60.0
+Generate Song
+10
+Number of song
+2
+Charge 5 credits per song
+1.0
+→ screenshots/TC-219-images.png/.txt
+LinearLayout | reference_image_section |  |  | 45,1059,990,404
+LinearLayout | layout_reference_image_title |  |  | 45,1059,990,57
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 45,1059,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 657,1062,163,51
+LinearLayout | layout_reference_image_expanded |  |  | 45,1139,990,324
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 79,1173,922,42
+FrameLayout | layout_reference_image_close |  |  | 222,1235,51,51
+ImageView | iv_reference_image_close |  |  | 230,1243,34,34
+FrameLayout | layout_reference_image_close |  |  | 424,1235,51,51
+ImageView | iv_reference_image_close |  |  | 432,1243,34,34
+FrameLayout | layout_reference_image_close |  |  | 626,1235,51,51
+ImageView | iv_reference_image_close |  |  | 634,1243,34,34
+FrameLayout | layout_reference_image_close |  |  | 828,1235,51,51
+ImageView | iv_reference_image_close |  |  | 836,1243,34,34
+finger-dragged 10 steps
+waited 1
+24656
+[EditText] 原声
+Vocal
+2/5000
+类型
+心情
+主题
+Import Reference Image(10/10)
+(Optional)
+Shapes your music’s style and mood.
+设置
+Vocal Gender
+女性
+Language
+繁体中文
+预计歌曲长度
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-219-form-bottom.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,1676
+LinearLayout | layout_content |  |  | 45,223,990,1676
+LinearLayout | prompt_section |  |  | 45,223,990,432
+LinearLayout | layout_prompt_card |  |  | 45,223,990,432
+ViewGroup | layout_prompt_text |  |  | 79,223,922,143
+EditText | et_prompt | 原声 |  | 79,223,922,143
+ViewGroup | layout_prompt_control |  |  | 79,400,922,59
+TextView | tv_vocal | Vocal |  | 79,403,98,53
+Switch | switch_vocal |  |  | 200,400,112,59 | checked
+TextView | tv_word_count | 2/5000 |  | 802,407,109,46
+ImageView | iv_trash |  |  | 945,402,56,56
+View | view_prompt_divider |  |  | 79,493,922,3
+LinearLayout | category_pills |  |  | 79,530,622,80
+LinearLayout | layout_genre_pill |  |  | 79,530,192,80
+TextView | tv_genre_pill | 类型 |  | 113,541,74,58
+ImageView | iv_genre_chevron |  |  | 198,547,45,45
+LinearLayout | layout_mood_pill |  |  | 294,530,192,80
+TextView | tv_mood_pill | 心情 |  | 328,541,74,58
+ImageView | iv_mood_chevron |  |  | 413,547,45,45
+LinearLayout | layout_theme_pill |  |  | 509,530,192,80
+TextView | tv_theme_pill | 主题 |  | 543,541,74,58
+ImageView | iv_theme_chevron |  |  | 628,547,45,45
+LinearLayout | reference_image_section |  |  | 45,711,990,404
+LinearLayout | layout_reference_image_title |  |  | 45,711,990,57
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 45,711,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 657,714,163,51
+LinearLayout | layout_reference_image_expanded |  |  | 45,791,990,324
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 79,825,922,42
+HorizontalScrollView | scroll_reference_images |  |  | 79,887,922,194
+LinearLayout | layout_reference_images |  |  | 79,887,922,194
+ImageView | iv_reference_image |  |  | 79,912,169,169
+FrameLayout | layout_reference_image_close |  |  | 222,887,51,51
+ImageView | iv_reference_image_close |  |  | 230,895,34,34
+ImageView | iv_reference_image |  |  | 281,912,169,169
+FrameLayout | layout_reference_image_close |  |  | 424,887,51,51
+ImageView | iv_reference_image_close |  |  | 432,895,34,34
+ImageView | iv_reference_image |  |  | 483,912,169,169
+FrameLayout | layout_reference_image_close |  |  | 626,887,51,51
+ImageView | iv_reference_image_close |  |  | 634,895,34,34
+ImageView | iv_reference_image |  |  | 685,912,169,169
+FrameLayout | layout_reference_image_close |  |  | 828,887,51,51
+ImageView | iv_reference_image_close |  |  | 836,895,34,34
+ImageView | iv_reference_image |  |  | 887,912,114,169
+LinearLayout | settings_section |  |  | 45,1171,990,728
+TextView | tv_settings_title | 设置 |  | 45,1171,990,62
+LinearLayout | layout_settings_card |  |  | 45,1256,990,643
+ViewGroup | layout_vocal_gender_row |  |  | 79,1301,922,67
+TextView | tv_vocal_gender | Vocal Gender |  | 79,1309,221,51
+ImageView | iv_vocal_gender_info |  |  | 311,1312,45,45
+LinearLayout | layout_vocal_gender_dropdown |  |  | 834,1301,167,67
+TextView | tv_vocal_gender_value | 女性 |  | 862,1313,54,42
+ImageView | iv_vocal_gender_chevron |  |  | 939,1312,45,45
+ViewGroup | layout_language_row |  |  | 79,1424,922,67
+TextView | tv_language | Language |  | 79,1432,162,51
+ImageView | iv_language_info |  |  | 252,1435,45,45
+LinearLayout | layout_language_dropdown |  |  | 780,1424,221,67
+TextView | tv_language_value | 繁体中文 |  | 808,1436,108,42
+ImageView | iv_language_chevron |  |  | 939,1435,45,45
+LinearLayout | layout_length_row |  |  | 79,1547,922,127
+ViewGroup | layout_length_header |  |  | 79,1547,922,54
+TextView | tv_length_title | 预计歌曲长度 |  | 79,1547,829,54
+TextView | tv_length_value | 01:30 |  | 908,1547,93,51
+SeekBar | slider_length | 60.0 |  | 79,1604,922,70
+LinearLayout | layout_song_count_row |  |  | 79,1730,922,124
+ViewGroup | layout_song_count_header |  |  | 79,1730,922,51
+TextView | tv_song_count_title | Number of song |  | 79,1730,901,51
+TextView | tv_song_count_value | 2 |  | 980,1730,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,1784,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+✓ 31 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-2-images.steps)
+## mui-walk-3-my-music
+clicked id iv_history
+found after 0 s: iv_my_music_song_more | iv_my_music_song_more | 978,1169,68,68
+waited 2
+我的 AI 音乐
+任务将在云端保存 1 年。请下载任何想要保留在本地存储的任务。
+管理
+收藏
+已生成
+12月 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+查看详细信息
+00:30
+2. Failed song sample, short acoustic guitar tune
+12月 29
+复制和生成
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+→ screenshots/TC-219-generated.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | 我的 AI 音乐 |  | 147,118,786,75
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,250
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,126
+TextView | tv_my_music_storage_note | 任务将在云端保存 1 年。请下载任何想要保留在本地存储的任务。 |  | 45,234,882,104
+TextView | tv_my_music_manage | 管理 |  | 961,234,74,58
+ViewGroup | layout_my_music_tabs |  |  | 0,349,1080,124
+TextView | tv_my_music_tab_favorite | 收藏 |  | 45,349,108,124
+TextView | tv_my_music_tab_generated | 已生成 |  | 187,349,151,124 | selected
+RecyclerView | recycler_my_music |  |  | 0,507,1080,1758
+ViewGroup | layout_my_music_header_root |  |  | 0,507,1080,84
+TextView | tv_my_music_header_date | 12月 29 - Failed |  | 45,518,295,62
+ImageView | iv_my_music_header_info |  |  | 351,527,45,45
+ViewGroup | layout_my_music_song_root |  |  | 0,591,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,640,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,648,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 174,630,578,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,689,578,45
+TextView | tv_my_music_song_view_details | 查看详细信息 |  | 786,640,260,84
+ViewGroup | layout_my_music_song_root |  |  | 0,773,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,822,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,830,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 174,812,578,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,871,578,45
+TextView | tv_my_music_song_view_details | 查看详细信息 |  | 786,822,260,84
+ViewGroup | layout_my_music_header_root |  |  | 0,1011,1080,101
+TextView | tv_my_music_header_date | 12月 29 |  | 45,1031,146,62
+LinearLayout | layout_my_music_copy_generate |  |  | 225,1022,229,79
+TextView | tv_my_music_copy_generate | 复制和生成 |  | 242,1039,145,45
+ImageView | iv_my_music_copy_generate |  |  | 398,1042,39,39
+ViewGroup | layout_my_music_song_root |  |  | 0,1112,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1161,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1161,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1151,566,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,1210,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,1169,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,1169,68,68
+ImageView | iv_my_music_song_add |  |  | 876,1169,68,68
+ImageView | iv_my_music_song_more |  |  | 978,1169,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,1294,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1343,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1343,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1333,566,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,1392,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,1351,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,1351,68,68
+ImageView | iv_my_music_song_add |  |  | 876,1351,68,68
+ImageView | iv_my_music_song_more |  |  | 978,1351,68,68
+clicked id iv_my_music_header_info
+found after 2 s: btn_message_positive | 确定 | 161,1242,759,124
+waited 1
+发生错误
+服务器错误。请重试以继续。
+确定
+→ screenshots/TC-219-failinfo.png/.txt
+expect-not ok
+clicked id btn_message_positive
+waited 1
+clicked id tv_my_music_song_view_details
+found after 2 s: btn_message_positive | 确定 | 161,1242,759,124
+waited 1
+发生错误
+服务器错误。请重试以继续。
+确定
+→ screenshots/TC-219-viewdetails.png/.txt
+ViewGroup | layout_message_mask |  |  | 0,88,1080,2177
+ViewGroup | layout_message_panel |  |  | 161,988,759,378
+TextView | tv_message_title | 发生错误 |  | 206,1044,669,70
+TextView | tv_message_description | 服务器错误。请重试以继续。 |  | 206,1125,669,58
+View | divider_message_horizontal |  |  | 161,1239,759,3
+TextView | btn_message_positive | 确定 |  | 161,1242,759,124
+expect-not ok
+clicked id btn_message_positive
+waited 1
+clicked id iv_my_music_song_more
+found after 0 s: layout_more_rename | layout_more_rename | 0,1764,1080,135
+waited 1
+分享
+重命名
+删除
+报告
+→ screenshots/TC-219-more.png/.txt
+TextView | tv_more_share | 分享 |  | 147,1663,888,66
+TextView | tv_more_rename | 重命名 |  | 147,1798,888,66
+TextView | tv_more_delete | 删除 |  | 147,1933,888,66
+TextView | tv_more_report | 报告 |  | 147,2068,888,66
+clicked id layout_more_rename
+found after 2 s: btn_rename_cancel | 取消 | 161,1285,378,124
+waited 1
+重命名
+[EditText] 1. A calm instrumental piano tune with soft strings, slow and warm
+取消
+确定
+→ screenshots/TC-219-rename.png/.txt
+ViewGroup | layout_rename_mask |  |  | 0,88,1080,2177
+ViewGroup | layout_rename_panel |  |  | 161,944,759,465
+TextView | tv_rename_title | 重命名 |  | 472,1000,138,70
+EditText | et_rename_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 206,1104,669,122 | focused
+View | divider_rename_horizontal |  |  | 161,1282,759,3
+TextView | btn_rename_cancel | 取消 |  | 161,1285,378,124
+View | divider_rename_vertical |  |  | 539,1285,3,124
+TextView | btn_rename_ok | 确定 |  | 542,1285,378,124
+clicked id btn_rename_cancel
+waited 1
+clicked id iv_my_music_song_more
+found after 2 s: layout_more_delete | layout_more_delete | 0,1899,1080,135
+waited 1
+clicked id layout_more_delete
+found after 0 s: btn_message_negative | 取消 | 187,1278,352,115
+waited 1
+永久删除
+You will not be able to retrieve the music once deleted. Please make sure you have saved a copy.
+取消
+删除
+→ screenshots/TC-219-delete.png/.txt
+ViewGroup | layout_message_mask |  |  | 0,88,1080,2177
+ViewGroup | layout_message_panel |  |  | 161,944,759,465
+TextView | tv_message_title | 永久删除 |  | 206,1000,669,70
+TextView | tv_message_description | You will not be able to retrieve the music once deleted. Please make sure you have saved a copy. |  | 206,1081,669,145
+View | divider_message_horizontal |  |  | 161,1282,759,3
+TextView | btn_message_negative | 取消 |  | 161,1285,378,124
+View | divider_message_vertical |  |  | 539,1285,3,124
+TextView | btn_message_positive | 删除 |  | 542,1285,378,124
+clicked id btn_message_negative
+waited 1
+clicked id tv_my_music_manage
+found after 0 s: tv_my_music_select_all | 全选 | 853,234,74,58
+waited 1
+我的 AI 音乐
+全选
+取消
+收藏
+已生成
+12月 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+12月 29
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+选择歌曲
+→ screenshots/TC-219-manage.png/.txt
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | 我的 AI 音乐 |  | 147,118,786,75
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,204
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,80
+TextView | tv_my_music_select_all | 全选 |  | 853,234,74,58
+TextView | tv_my_music_cancel | 取消 |  | 961,234,74,58
+ViewGroup | layout_my_music_tabs |  |  | 0,303,1080,124
+TextView | tv_my_music_tab_favorite | 收藏 |  | 45,303,108,124 | disabled
+TextView | tv_my_music_tab_generated | 已生成 |  | 187,303,151,124 | selected disabled
+RecyclerView | recycler_my_music |  |  | 0,461,1080,1652
+ViewGroup | layout_my_music_header_root |  |  | 0,461,1080,84
+TextView | tv_my_music_header_date | 12月 29 - Failed |  | 45,472,295,62
+ImageView | iv_my_music_header_info |  |  | 351,481,45,45
+ViewGroup | layout_my_music_song_root |  |  | 0,545,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,594,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,602,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 174,584,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,643,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,602,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,727,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,776,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,784,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 174,766,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,825,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,784,68,68
+ViewGroup | layout_my_music_header_root |  |  | 0,965,1080,84
+TextView | tv_my_music_header_date | 12月 29 |  | 45,976,146,62
+ViewGroup | layout_my_music_song_root |  |  | 0,1049,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1098,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1098,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1088,759,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,1147,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1106,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,1231,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1280,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1280,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1270,759,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,1329,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1288,68,68
+ViewGroup | layout_my_music_manage_bottom |  |  | 0,2113,1080,152
+ImageView | iv_my_music_manage_delete |  |  | 45,2155,68,68 | disabled
+TextView | tv_my_music_manage_count | 选择歌曲 |  | 466,2160,148,58
+ImageView | iv_my_music_manage_share |  |  | 967,2155,68,68 | disabled
+clicked id iv_my_music_song_checkbox
+waited 1
+我的 AI 音乐
+全选
+取消
+收藏
+已生成
+12月 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+12月 29
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+已选择 1 首歌曲
+→ screenshots/TC-219-manage-1.png/.txt
+TextView | tv_my_music_manage_count | 已选择 1 首歌曲 |  | 408,2160,264,58
+clicked id tv_my_music_select_all
+waited 1
+我的 AI 音乐
+取消全选
+取消
+收藏
+已生成
+12月 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+12月 29
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+已选择 4 首歌曲
+→ screenshots/TC-219-manage-all.png/.txt
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | 我的 AI 音乐 |  | 147,118,786,75
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,204
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,80
+TextView | tv_my_music_select_all | 取消全选 |  | 779,234,148,58
+TextView | tv_my_music_cancel | 取消 |  | 961,234,74,58
+ViewGroup | layout_my_music_tabs |  |  | 0,303,1080,124
+TextView | tv_my_music_tab_favorite | 收藏 |  | 45,303,108,124 | disabled
+TextView | tv_my_music_tab_generated | 已生成 |  | 187,303,151,124 | selected disabled
+ViewGroup | layout_my_music_header_root |  |  | 0,461,1080,84
+TextView | tv_my_music_header_date | 12月 29 - Failed |  | 45,472,295,62
+ImageView | iv_my_music_header_info |  |  | 351,481,45,45
+ViewGroup | layout_my_music_song_root |  |  | 0,545,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,594,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,602,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 174,584,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,643,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,602,68,68 | selected
+ViewGroup | layout_my_music_song_root |  |  | 0,727,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,776,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,784,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 174,766,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,825,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,784,68,68 | selected
+ViewGroup | layout_my_music_header_root |  |  | 0,965,1080,84
+TextView | tv_my_music_header_date | 12月 29 |  | 45,976,146,62
+ViewGroup | layout_my_music_song_root |  |  | 0,1049,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1098,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1098,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1088,759,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,1147,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1106,68,68 | selected
+ViewGroup | layout_my_music_song_root |  |  | 0,1231,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1280,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1280,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1270,759,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,1329,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1288,68,68 | selected
+ViewGroup | layout_my_music_manage_bottom |  |  | 0,2113,1080,152
+ImageView | iv_my_music_manage_delete |  |  | 45,2155,68,68
+TextView | tv_my_music_manage_count | 已选择 4 首歌曲 |  | 408,2160,264,58
+ImageView | iv_my_music_manage_share |  |  | 967,2155,68,68 | disabled
+clicked id tv_my_music_cancel
+waited 1
+clicked id tv_my_music_tab_favorite
+found after 0 s: iv_my_music_sort | iv_my_music_sort | 967,377,68,68
+waited 1
+我的 AI 音乐
+任务将在云端保存 1 年。请下载任何想要保留在本地存储的任务。
+管理
+收藏
+已生成
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+→ screenshots/TC-219-favorite.png/.txt
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | 我的 AI 音乐 |  | 147,118,786,75
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,250
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,126
+TextView | tv_my_music_storage_note | 任务将在云端保存 1 年。请下载任何想要保留在本地存储的任务。 |  | 45,234,882,104
+TextView | tv_my_music_manage | 管理 |  | 961,234,74,58
+ViewGroup | layout_my_music_tabs |  |  | 0,349,1080,124
+TextView | tv_my_music_tab_favorite | 收藏 |  | 45,349,108,124 | selected
+TextView | tv_my_music_tab_generated | 已生成 |  | 187,349,151,124
+ImageView | iv_my_music_sort |  |  | 967,377,68,68
+RecyclerView | recycler_my_music |  |  | 0,507,1080,1758
+ViewGroup | layout_my_music_song_root |  |  | 0,507,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,556,84,84
+ImageView | iv_my_music_song_play |  |  | 45,556,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,546,566,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,605,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,564,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,564,68,68
+ImageView | iv_my_music_song_add |  |  | 876,564,68,68
+ImageView | iv_my_music_song_more |  |  | 978,564,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,689,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,738,84,84
+ImageView | iv_my_music_song_play |  |  | 45,738,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,728,566,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,787,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,746,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,746,68,68
+ImageView | iv_my_music_song_add |  |  | 876,746,68,68
+ImageView | iv_my_music_song_more |  |  | 978,746,68,68
+clicked id iv_my_music_sort
+found after 2 s: iv_sort_confirm | iv_sort_confirm | 967,1518,68,68
+waited 1
+Sort By
+最新
+Oldest
+Name (A → Z)
+Name (Z → A)
+→ screenshots/TC-219-sort.png/.txt
+TextView | tv_sort_title | Sort By |  | 478,1522,147,61
+TextView | tv_sort_newest | 最新 |  | 147,1654,888,66
+TextView | tv_sort_oldest | Oldest |  | 147,1795,888,61
+TextView | tv_sort_name_ascending | Name (A → Z) |  | 147,1930,888,66
+TextView | tv_sort_name_descending | Name (Z → A) |  | 147,2068,888,66
+clicked id iv_sort_confirm
+waited 1
+clicked id tv_my_music_tab_generated
+waited 1
+expect ok: tv_my_music_manage
+✓ 72 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-3-my-music.steps)
+## mui-walk-4-landscape
+waited 1
+我的 AI 音乐
+任务将在云端保存 1 年。请下载任何想要保留在本地存储的任务。
+管理
+收藏
+已生成
+12月 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+查看详细信息
+00:30
+2. Failed song sample, short acoustic guitar tune
+12月 29
+复制和生成
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+→ screenshots/TC-219-land-generated.png/.txt
+ViewGroup | layout_my_music_root |  |  | 88,0,2177,1080
+ViewGroup | layout_my_music_top_bar |  |  | 88,0,2177,135
+ImageView | iv_my_music_back |  |  | 156,34,68,68
+TextView | tv_my_music_title | 我的 AI 音乐 |  | 258,30,1837,75
+ImageView | iv_my_music_home |  |  | 2129,34,68,68
+ViewGroup | layout_my_music_header |  |  | 88,135,2177,204
+ViewGroup | layout_my_music_manage_row |  |  | 88,135,2177,80
+TextView | tv_my_music_storage_note | 任务将在云端保存 1 年。请下载任何想要保留在本地存储的任务。 |  | 257,146,1832,50
+TextView | tv_my_music_manage | 管理 |  | 2123,146,74,58
+ViewGroup | layout_my_music_tabs |  |  | 88,215,2177,124
+TextView | tv_my_music_tab_favorite | 收藏 |  | 257,215,108,124
+TextView | tv_my_music_tab_generated | 已生成 |  | 399,215,151,124 | selected
+RecyclerView | recycler_my_music |  |  | 88,373,2177,707
+ViewGroup | layout_my_music_header_root |  |  | 223,373,1974,84
+TextView | tv_my_music_header_date | 12月 29 - Failed |  | 268,384,295,62
+ImageView | iv_my_music_header_info |  |  | 574,393,45,45
+ViewGroup | layout_my_music_song_root |  |  | 223,457,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,506,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,514,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 397,496,1472,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,555,1472,45
+TextView | tv_my_music_song_view_details | 查看详细信息 |  | 1903,506,260,84
+ViewGroup | layout_my_music_song_root |  |  | 223,639,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,688,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,696,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 397,678,1472,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,737,1472,45
+TextView | tv_my_music_song_view_details | 查看详细信息 |  | 1903,688,260,84
+ViewGroup | layout_my_music_header_root |  |  | 223,877,1974,101
+TextView | tv_my_music_header_date | 12月 29 |  | 268,897,146,62
+LinearLayout | layout_my_music_copy_generate |  |  | 448,888,229,79
+TextView | tv_my_music_copy_generate | 复制和生成 |  | 465,905,145,45
+ImageView | iv_my_music_copy_generate |  |  | 621,908,39,39
+ViewGroup | layout_my_music_song_root |  |  | 223,978,1974,102
+FrameLayout | layout_my_music_song_leading |  |  | 268,1027,84,53
+ImageView | iv_my_music_song_play |  |  | 268,1027,84,53
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 397,1017,1460,53
+TextView | tv_my_music_song_duration | 01:02 |  | 397,1076,1460,4
+LinearLayout | layout_my_music_song_buttons |  |  | 1891,1035,272,45
+ImageView | iv_my_music_song_favorite |  |  | 1891,1035,68,45
+ImageView | iv_my_music_song_add |  |  | 1993,1035,68,45
+ImageView | iv_my_music_song_more |  |  | 2095,1035,68,45
+clicked id tv_my_music_manage
+waited 1.5
+我的 AI 音乐
+全选
+取消
+收藏
+已生成
+12月 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+12月 29
+选择歌曲
+→ screenshots/TC-219-land-manage.png/.txt
+ViewGroup | layout_my_music_root |  |  | 88,0,2177,1080
+ViewGroup | layout_my_music_top_bar |  |  | 88,0,2177,135
+ImageView | iv_my_music_back |  |  | 156,34,68,68
+TextView | tv_my_music_title | 我的 AI 音乐 |  | 258,30,1837,75
+ImageView | iv_my_music_home |  |  | 2129,34,68,68
+ViewGroup | layout_my_music_header |  |  | 88,135,2177,204
+ViewGroup | layout_my_music_manage_row |  |  | 88,135,2177,80
+TextView | tv_my_music_select_all | 全选 |  | 2015,146,74,58
+TextView | tv_my_music_cancel | 取消 |  | 2123,146,74,58
+ViewGroup | layout_my_music_tabs |  |  | 88,215,2177,124
+TextView | tv_my_music_tab_favorite | 收藏 |  | 257,215,108,124 | disabled
+TextView | tv_my_music_tab_generated | 已生成 |  | 399,215,151,124 | selected disabled
+RecyclerView | recycler_my_music |  |  | 88,373,2177,560
+ViewGroup | layout_my_music_header_root |  |  | 223,373,1974,84
+TextView | tv_my_music_header_date | 12月 29 - Failed |  | 268,384,295,62
+ImageView | iv_my_music_header_info |  |  | 574,393,45,45
+ViewGroup | layout_my_music_song_root |  |  | 223,457,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,506,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,514,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 397,496,1653,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,555,1653,45
+ImageView | iv_my_music_song_checkbox |  |  | 2084,514,68,68
+ViewGroup | layout_my_music_song_root |  |  | 223,639,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,688,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,696,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 397,678,1653,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,737,1653,45
+ImageView | iv_my_music_song_checkbox |  |  | 2084,696,68,68
+ViewGroup | layout_my_music_header_root |  |  | 223,877,1974,56
+TextView | tv_my_music_header_date | 12月 29 |  | 268,888,146,45
+ViewGroup | layout_my_music_manage_bottom |  |  | 88,933,2177,147
+ImageView | iv_my_music_manage_delete |  |  | 257,956,68,68 | disabled
+TextView | tv_my_music_manage_count | 选择歌曲 |  | 1131,961,148,58
+ImageView | iv_my_music_manage_share |  |  | 2084,956,68,68 | disabled
+clicked id tv_my_music_cancel
+waited 1
+clicked id iv_my_music_back
+found after 0 s: tv_credit_hint | Charge 5 credits per song | 474,979,1406,46
+waited 1
+finger-dragged 8 steps
+finger-dragged 8 steps
+finger-dragged 8 steps
+waited 1
+AI 音乐生成器
+24656
+设置
+Vocal Gender
+女性
+Language
+繁体中文
+预计歌曲长度
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-219-land-bottom.png/.txt
+TextView | tv_title | AI 音乐生成器 |  | 258,30,1558,75
+TextView | tv_credit | 24656 |  | 1940,41,110,53
+TextView | tv_settings_title | 设置 |  | 257,135,1935,9
+TextView | tv_vocal_gender | Vocal Gender |  | 291,220,221,51
+TextView | tv_vocal_gender_value | 女性 |  | 2019,224,54,42
+TextView | tv_language | Language |  | 291,343,162,51
+TextView | tv_language_value | 繁体中文 |  | 1965,347,108,42
+TextView | tv_length_title | 预计歌曲长度 |  | 291,458,1774,54
+TextView | tv_length_value | 01:30 |  | 2065,458,93,51
+TextView | tv_song_count_title | Number of song |  | 291,641,1846,51
+TextView | tv_song_count_value | 2 |  | 2137,641,21,51
+TextView | tv_generate | Generate Song |  | 951,873,319,65
+TextView | tv_generate_credit | 10 |  | 1348,873,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 474,979,1406,46
+clicked id iv_language_info
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-219-land-hint.png
+tapped 230 600
+waited 1
+finger-dragged 8 steps
+finger-dragged 8 steps
+finger-dragged 8 steps
+waited 1
+AI 音乐生成器
+24656
+描述你的想法
+[EditText] 原声
+Vocal
+2/5000
+类型
+心情
+主题
+Import Reference Image(10/10)
+(Optional)
+Shapes your music’s style and mood.
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-219-land-top.png/.txt
+TextView | tv_title | AI 音乐生成器 |  | 258,30,1558,75
+TextView | tv_credit | 24656 |  | 1940,41,110,53
+TextView | tv_prompt_title | 描述你的想法 |  | 257,135,1935,62
+TextView | tv_vocal | Vocal |  | 291,426,98,53
+TextView | tv_word_count | 2/5000 |  | 1959,430,109,46
+TextView | tv_genre_pill | 类型 |  | 325,564,74,58
+TextView | tv_mood_pill | 心情 |  | 540,564,74,58
+TextView | tv_theme_pill | 主题 |  | 755,564,74,58
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 257,723,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 869,726,163,51
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 291,837,1867,42
+TextView | tv_generate | Generate Song |  | 951,873,319,65
+TextView | tv_generate_credit | 10 |  | 1348,873,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 474,979,1406,46
+clicked id layout_genre_pill
+waited 1.5
+AI 音乐生成器
+24656
+描述你的想法
+[EditText] 原声
+Vocal
+2/5000
+类型
+心情
+主题
+氛围
+圣诞节
+乡村音乐
+钻击音乐
+鼓与低音
+电子音乐
+嘻哈乐
+泽西俱乐部
+Import Reference Image(10/10)
+(Optional)
+Generate Song
+10
+Shapes your music’s style and mood.
+Charge 5 credits per song
+→ screenshots/TC-219-land-genre.png/.txt
+TextView | tv_title | AI 音乐生成器 |  | 258,30,1558,75
+TextView | tv_credit | 24656 |  | 1940,41,110,53
+TextView | tv_prompt_title | 描述你的想法 |  | 257,135,1935,62
+TextView | tv_vocal | Vocal |  | 291,426,98,53
+TextView | tv_word_count | 2/5000 |  | 1959,430,109,46
+TextView | tv_genre_pill | 类型 |  | 325,564,74,58 | selected
+TextView | tv_mood_pill | 心情 |  | 540,564,74,58
+TextView | tv_theme_pill | 主题 |  | 755,564,74,58
+TextView | tv_tag_chip | 原声 |  | 324,681,64,50 | selected
+TextView | tv_tag_chip | 氛围 |  | 512,681,64,50
+TextView | tv_tag_chip | 圣诞节 |  | 700,681,96,50
+TextView | tv_tag_chip | 乡村音乐 |  | 920,681,128,50
+TextView | tv_tag_chip | 钻击音乐 |  | 1172,681,128,50
+TextView | tv_tag_chip | 鼓与低音 |  | 1424,681,128,50
+TextView | tv_tag_chip | 电子音乐 |  | 1676,681,128,50
+TextView | tv_tag_chip | 嘻哈乐 |  | 1928,681,96,50
+TextView | tv_tag_chip | 泽西俱乐部 |  | 2148,681,10,50
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 257,836,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 869,839,163,51
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 291,950,1867,42
+TextView | tv_generate | Generate Song |  | 951,873,319,65
+TextView | tv_generate_credit | 10 |  | 1348,873,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 474,979,1406,46
+clicked id layout_genre_pill
+waited 1
+✓ 35 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-4-landscape.steps)
+## mui-walk-4-search-notice
+tapped 199 849
+found after 3 s: top_toolbar_back | top_toolbar_back | 23,98,135,135
+clicked id top_toolbar_back
+found after 2 s: empty_project_tips | empty_project_tips | 0,248,1080,1141
+waited 1
+tapped 650 1857
+found after 7 s: first_title | 按主题 | 113,562,129,56
+waited 2
+音乐
+按关键字搜索
+创作者音乐
+AI 音乐生成器
+按主题
+查看全部
+旅游
+史诗
+日常生活
+派对
+浪漫
+运动
+按气氛音乐
+快乐
+轻松
+温暖
+充满活力
+怀旧
+俏皮
+个人曲库
+我的音频源
+收藏
+最近播放
+→ screenshots/TC-219-music.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | full_screen_container |  |  | 0,88,1080,2177
+ImageView | action_back |  |  | 11,88,135,135
+TextView | title_music | 音乐 |  | 146,88,788,135
+LinearLayout | creatorMusicSearchArea |  |  | 45,234,990,113
+ImageView | creatorMusicSearchIcon |  |  | 73,263,56,56
+TextView | creatorMusicSearchText | 按关键字搜索 |  | 152,264,883,54
+HorizontalScrollView | tab_scroll_view |  |  | 0,347,1080,147
+LinearLayout | tab_container |  |  | 0,381,1080,113
+ViewGroup | tab_creator_music_sound_clip |  |  | 45,381,207,113 | selected
+TextView | creator_music | 创作者音乐 |  | 45,384,207,107 | selected
+ViewGroup | tab_meta_sound |  |  | 286,381,287,113
+ImageView | icon_meta_sound_try |  |  | 286,406,65,31
+ImageView | tab_meta_sound_text |  |  | 365,415,152,45
+ImageView | tab_meta_sound_info |  |  | 528,415,45,45
+ViewGroup | tab_ai_music |  |  | 607,381,299,113
+ImageView | tab_ai_music_icon |  |  | 607,415,45,45
+TextView | tab_ai_music_text | AI 音乐生成器 |  | 663,410,243,56
+ImageView | bottom_line_ai |  |  | 607,488,299,6
+ViewGroup | tab_sound_stripe |  |  | 940,381,140,113
+ImageView | tab_sound_stripe_text |  |  | 940,412,140,51
+LinearLayout | library_message_area |  |  | 0,494,1080,1771
+ViewGroup | album_area |  |  | 0,494,1080,1771
+FrameLayout | fragment_container |  |  | 0,562,1080,1205
+ImageView | first_icon |  |  | 46,562,56,56
+TextView | first_title | 按主题 |  | 113,562,129,56
+TextView | first_see_all | 查看全部 |  | 894,563,140,54
+GridView | first_recycler_view |  |  | 46,652,988,414
+FrameLayout | library_unit_card_view |  |  | 46,652,306,173
+ImageView | library_unit_background |  |  | 46,652,306,173
+ImageView | library_unit_thumbnail |  |  | 46,652,306,173
+TextView | library_unit_caption | 旅游 |  | 69,668,64,50
+FrameLayout | library_unit_card_view |  |  | 386,652,306,173
+ImageView | library_unit_background |  |  | 386,652,306,173
+ImageView | library_unit_thumbnail |  |  | 386,652,306,173
+TextView | library_unit_caption | 史诗 |  | 409,668,64,50
+FrameLayout | library_unit_card_view |  |  | 726,652,306,173
+ImageView | library_unit_background |  |  | 726,652,306,173
+ImageView | library_unit_thumbnail |  |  | 726,652,306,173
+TextView | library_unit_caption | 日常生活 |  | 749,668,128,50
+FrameLayout | library_unit_card_view |  |  | 46,859,306,173
+ImageView | library_unit_background |  |  | 46,859,306,173
+ImageView | library_unit_thumbnail |  |  | 46,859,306,173
+TextView | library_unit_caption | 派对 |  | 69,875,64,50
+FrameLayout | library_unit_card_view |  |  | 386,859,306,173
+ImageView | library_unit_background |  |  | 386,859,306,173
+ImageView | library_unit_thumbnail |  |  | 386,859,306,173
+TextView | library_unit_caption | 浪漫 |  | 409,875,64,50
+FrameLayout | library_unit_card_view |  |  | 726,859,306,173
+ImageView | library_unit_background |  |  | 726,859,306,173
+ImageView | library_unit_thumbnail |  |  | 726,859,306,173
+TextView | library_unit_caption | 运动 |  | 749,875,64,50
+ImageView | second_icon |  |  | 46,1100,56,56
+TextView | second_title | 按气氛音乐 |  | 113,1100,215,56
+TextView | second_see_all | 查看全部 |  | 894,1101,140,54
+GridView | second_recycler_view |  |  | 46,1190,988,414
+FrameLayout | library_unit_card_view |  |  | 46,1190,306,173
+ImageView | library_unit_background |  |  | 46,1190,306,173
+ImageView | library_unit_thumbnail |  |  | 46,1190,306,173
+TextView | library_unit_caption | 快乐 |  | 69,1206,64,50
+FrameLayout | library_unit_card_view |  |  | 386,1190,306,173
+ImageView | library_unit_background |  |  | 386,1190,306,173
+ImageView | library_unit_thumbnail |  |  | 386,1190,306,173
+TextView | library_unit_caption | 轻松 |  | 409,1206,64,50
+FrameLayout | library_unit_card_view |  |  | 726,1190,306,173
+ImageView | library_unit_background |  |  | 726,1190,306,173
+ImageView | library_unit_thumbnail |  |  | 726,1190,306,173
+TextView | library_unit_caption | 温暖 |  | 749,1206,64,50
+FrameLayout | library_unit_card_view |  |  | 46,1397,306,173
+ImageView | library_unit_background |  |  | 46,1397,306,173
+ImageView | library_unit_thumbnail |  |  | 46,1397,306,173
+TextView | library_unit_caption | 充满活力 |  | 69,1413,128,50
+FrameLayout | library_unit_card_view |  |  | 386,1397,306,173
+ImageView | library_unit_background |  |  | 386,1397,306,173
+ImageView | library_unit_thumbnail |  |  | 386,1397,306,173
+TextView | library_unit_caption | 怀旧 |  | 409,1413,64,50
+FrameLayout | library_unit_card_view |  |  | 726,1397,306,173
+ImageView | library_unit_background |  |  | 726,1397,306,173
+ImageView | library_unit_thumbnail |  |  | 726,1397,306,173
+TextView | library_unit_caption | 俏皮 |  | 749,1413,64,50
+ViewGroup | personal_area |  |  | 0,1767,1080,498
+ImageView | icon_profile |  |  | 45,1812,56,56
+TextView | tv_personal_library | 个人曲库 |  | 124,1803,192,75
+ViewGroup | audio_source_area |  |  | 45,1934,307,247
+ViewGroup | card_audio_source |  |  | 45,1934,307,170
+ImageView | icon_audio_source |  |  | 165,1985,68,68
+TextView | tv_audio | 我的音频源 |  | 111,2127,175,54
+ViewGroup | favorite_area |  |  | 386,1934,308,247
+ViewGroup | card_favorite |  |  | 386,1934,308,170
+ImageView | icon_favorite |  |  | 506,1985,68,68
+TextView | tv_favorite | 收藏 |  | 505,2127,70,54
+ViewGroup | recent_area |  |  | 728,1934,307,247
+ViewGroup | card_recent |  |  | 728,1934,307,170
+ImageView | icon_recent |  |  | 848,1985,68,68
+TextView | tv_recent | 最近播放 |  | 812,2127,140,54
+clicked id creatorMusicSearchArea
+waited 4
+搜索音乐
+Back
+Filter
+按关键字搜索
+Search
+添加关键词（多选）
+主题
+旅游
+史诗
+日常生活
+生日
+Add
+派对
+浪漫
+运动
+家庭
+登场节奏
+心情
+Can't find the right music?
+Generate one with Google Lyria 3.
+快乐
+轻松
+温暖
+悲伤
+激烈
+关闭
+Try it
+充满活力
+怀旧
+俏皮
+悬疑
+→ screenshots/TC-219-search.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | full_screen_container |  |  | 0,88,1080,2177
+ImageView |  |  | Search | 73,263,56,56
+TextView |  | 按关键字搜索 |  | 152,253,219,75
+TextView |  | 添加关键词（多选） |  | 45,426,383,76
+TextView |  | 主题 |  | 45,547,95,74
+View |  |  | Add | 79,684,45,45
+TextView |  | 旅游 |  | 135,668,85,76
+View |  |  | Add | 79,808,45,45
+TextView |  | 派对 |  | 135,792,85,76
+View |  |  | Add | 311,684,45,45
+TextView |  | 史诗 |  | 367,668,85,76
+View |  |  | Add | 311,808,45,45
+TextView |  | 浪漫 |  | 367,792,85,76
+View |  |  | Add | 543,684,45,45
+TextView |  | 日常生活 |  | 599,668,170,76
+View |  |  | Add | 543,808,45,45
+TextView |  | 运动 |  | 599,792,85,76
+View |  |  | Add | 775,808,45,45
+TextView |  | 家庭 |  | 831,792,85,76
+View |  |  | Add | 860,684,45,45
+TextView |  | 生日 |  | 916,668,85,76
+View |  |  | Add | 1007,808,45,45
+TextView |  | 登场节奏 |  | 1063,792,17,76
+TextView |  | 心情 |  | 45,948,95,74
+TextView |  | 快乐 |  | 135,1069,85,76
+View |  |  | Add | 79,1215,45,39
+TextView |  | 充满活力 |  | 135,1193,170,76
+View |  |  | Add | 311,1085,45,45
+TextView |  | 轻松 |  | 367,1069,85,76
+View |  |  | Add | 396,1209,45,45
+TextView |  | 怀旧 |  | 452,1193,85,76
+View |  |  | Add | 543,1085,45,45
+TextView |  | 温暖 |  | 599,1069,85,76
+View |  |  | Add | 628,1209,45,45
+TextView |  | 俏皮 |  | 684,1193,85,76
+View |  |  | Add | 775,1085,45,45
+TextView |  | 悲伤 |  | 831,1069,85,76
+View |  |  | Add | 860,1215,45,39
+TextView |  | 悬疑 |  | 916,1215,85,54
+View |  |  | Add | 1007,1085,45,45
+TextView |  | 激烈 |  | 1063,1069,17,76
+TextView |  | Can't find the right music? |  | 192,974,431,43
+TextView |  | Generate one with Google Lyria 3. |  | 192,1017,557,43
+TextView |  | 关闭 |  | 53,1080,135,135
+TextView |  | Try it |  | 874,1126,85,43
+View |  |  | Back | 45,122,68,68
+TextView |  | 搜索音乐 |  | 146,116,788,79
+View |  |  | Filter | 968,122,68,68
+back
+waited 2
+back
+waited 2
+✓ 18 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-4-search-notice.steps)
+## ai-magic-music-card-any-language
+clicked id layout_ai_magic
+waited 6
+finger-dragged 12 steps
+waited 3
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-219-card.png
+✓ 5 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/ai-magic-music-card-any-language.steps)

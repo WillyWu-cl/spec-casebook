@@ -2,7 +2,9 @@
 # Starts: right after `launch --lang <xx>` (Launcher Home). Ends: AI Magic tab with the card in view and a screenshot $1.
 # Look at the screenshot, then tap the card's picture (seen at 290 1570 on the A53).
 id layout_ai_magic
-wait 6
+# a slow tab does not scroll yet (TC-241, 2026-12-29); this wait has not been played on a phone yet
+waitfor card_view --timeout 60
+wait 4
 fingerdrag 540 1900 540 500 12
 wait 3
 shot $1

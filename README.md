@@ -10,7 +10,8 @@ tests.
 - **Runs happen on the real QA phones** (iPhone and Android, through Appium). Every case is recorded with
   screenshots, app logs and credit reads.
 - **Nothing reaches ECL without sign-off.** Failures become eBug drafts on a review page; filing waits for you.
-- **Any product with specs fits.** PowerDirector (`pdr`) and PhotoDirector (`phd`) are in the repo today.
+- **Any product with specs fits.** PowerDirector (`pdr`) and PhotoDirector (`phd`) are in the repo today; their PC and Mac
+  versions, MyEdit Web, MyEdit Biz and Promeo are on the Dashboard with their roadmap and no table yet.
 
 You drive it in plain language through an AI coding agent (**Claude Code** or **Codex**). The agent follows the skills
 in this repo; the TypeScript scripts in `scripts/` do the mechanical parts (reading specs, checking tables, serving
@@ -734,9 +735,13 @@ second start just prints the running server's address.
 
 **The Dashboard** (the first page):
 
-- Choose the **product**, then the **platform** (PC, Mac, Android, iOS; one with no table yet is dimmed).
-- Six tabs: **To do** (an agent's summary, per product and platform, of the tasks to plan or do now for
-  the versions under way and for AT, with readers' comments; it opens on the next GM), **Agentic runs** (tested by the
+- The first menu holds **To do**, the products and **GAI**. **To do** is where a visit lands and has no platform or
+  tabs: one concise page, a card per product and platform with the key points of an agent's summary (the tasks to
+  plan or do now for the versions under way and for AT), under an overview across products; a card opens that one's
+  full list with readers' comments, a folded list gathers what blocks a GM, a menu keeps it to one person's steps,
+  and each card opens on its next GM.
+- Choose a **product**, then the **platform** (PC, Mac, Android, iOS; one with no table and no roadmap yet is dimmed).
+- Five tabs, and a 「To do」 link at the end of the row to that product's and platform's list: **Agentic runs** (tested by the
   agent, waiting for AT conversion), **Regression (AT)** (converted, with their Jenkins results), **Crashes &
   known bugs** (crash rates an agent read from iDelphiva, and the eBug report as the team's weekly report counts it,
   snapshotted every Monday at 08:00), **CS issues** and **Wishlist** (anyone who can open the page leaves a wish: for a
@@ -762,17 +767,19 @@ second start just prints the running server's address.
   beside the sheet link reads the copy again: the saved copy, not the live sheet.
 - Features are grouped by the **app version** the Kanban roadmap puts them in, newest first, then 「Not tested yet」.
   Only the next GM is open; the Version menu adds the next GMs. The roadmap is re-read every few hours, or now with
-  `node scripts/roadmap.ts all fetch` (`--dry-run` to preview).
+  `node scripts/roadmap.ts all fetch` (`--dry-run` to preview). A product can be read from several Kanban tabs, one per
+  platform or pair (`product.json` › `roadmap.sources`); a product or platform with a roadmap and no table yet is
+  offered too and shows its versions and roadmap items.
 - One line per feature: cases, last run date, pass / fail / blocked, open eBugs, open questions, MUI, design check and
   AT. Every figure opens what is behind it. MUI rows and [UI] eBugs are counted only in their own columns.
-- 「Refresh eBugs」 reads current eBug status from eCL; 「Mark as AT」 (this computer only) moves a table into
+- 「Refresh eBugs」 reads current eBug status from eCL; 「Mark as AT」 (from any computer with the page open, and on the hub) moves a table into
   Regression.
 
 **A table's tabs**, under `/<product>/<feature>/<platform>/<tab>/`:
 
 | Tab | What it shows |
 | --- | --- |
-| **Cases** | The review page: every row, its change, the open and settled questions, **+ Add case** (describe it in your words). Save works only on the computer running the server; anyone who has the page open can save an answer to a question, and change a saved one with **Edit**. |
+| **Cases** | The review page: every row, its change, the open and settled questions, **+ Add case** (describe it in your words). Save works from any computer that has the page open, and on the hub; a reader on another computer or on the hub types a name, and the Save is recorded under it. Anyone who has the page open can also save an answer to a question, and change a saved one with **Edit**. |
 | **Progress** | The run plan: phases, segments, every case, time and token use, live during a run. |
 | **Results** | Each run case by case: what happened, screenshots (arrow keys step through), linked eBugs. Filter by result, segment or disposition. |
 | **Coverage** | Figma boards with every control and arrow marked, and tap screenshots as proof. `…/coverage/#case=TC-012` opens one case. |
@@ -793,7 +800,10 @@ straight to the hub with rsync over SSH, so the hub's Dashboard is the complete 
 
 - **Sending** (any computer): `node scripts/hub.ts push [<product>[/<feature>]] [--dry-run]` sends this checkout's
   `library/` and `at/`: cases, results, run screenshots, logs, design boards and captures, committed or not. Nothing
-  is deleted on the hub, and a file that is newer there is never replaced (the push's line names it). Nothing is
+  is deleted on the hub, and a file that is newer there is never replaced (the push's line names it). A file git
+  wrote here (after a pull or a checkout: tracked, unchanged, newer than its commit) is not sent over a copy on the
+  hub that holds work git never had: the line names what was held back, and `--git-over-hub` sends it for a person
+  who looked at both (2026-12-30; `scripts/PAGES.md` › *The hub*). Nothing is
   set up or typed on a sending computer: the push signs in with the repo's own key (`hub-key/`, below). A Windows
   computer needs rsync once (`node scripts/install.ts hub --apply`, [Windows notes](#2-install)).
 - **The push key** (2026-12-18): one SSH key pair is committed in `hub-key/`, so having the repo is what lets a
@@ -836,8 +846,21 @@ straight to the hub with rsync over SSH, so the hub's Dashboard is the complete 
   packages (`npm install --omit=dev`, by `on` and at every start of `serve` when one is missing or the lock file
   changed): without them a page that needs one does not start.
   `node scripts/hub.ts serve` starts the hub's pages from that folder: shared on the network (no passcode unless one is set),
-  on the address's port, following `origin/main` for its code every 5 minutes. Save table edits in the working
-  checkout and push them. The hub keeps its own To do comments, step marks and requests for an update. Answers to a
+  on the address's port, following `origin/main` for its code every 5 minutes. **Saving on the hub** (2026-12-29): every button that saves
+  on a working computer's pages saves on the hub too (a table's Save, Design decisions and scope, AT marks, Skip,
+  Link job, CS corrections, the escaped bugs' tags), in the hub's own folder, under the name the reader types. The
+  working computers fetch those saves from the hub's pages (before each `hub.ts push`, every 2 minutes from a
+  running `pages.ts`, or now with `node scripts/hub.ts saves`) and the hub's pages show which computers have taken
+  each. A computer that holds newer work of its own on the same files keeps it and applies nothing of that save:
+  `node scripts/hub.ts` names the conflict, and `node scripts/hub.ts saves take <id>` (the hub's version) or `saves
+  keep <id>` (this computer's, sent with the next push) settles it. A checkout that is only behind (its table is an
+  earlier version of the one saved on the hub) is told so, and `keep` is refused for it. A save a checkout took is
+  an uncommitted change there until one computer commits it: `hub.ts saves` names those files; on the other
+  computers stash or check them out before `git pull` (nothing is lost: when git puts the old files back, the next
+  fetch applies the save again before anything is pushed). A push that cannot read the hub's saves first (its pages
+  are down) leaves tables, their views and the marks out and sends the rest. A hub that asks for a passcode does
+  not hand its saves to the other computers yet: its pages say so, a push to it can replace a table saved there,
+  and on the hub `node scripts/hub.ts` names such a file and `node scripts/hub.ts saves restore <id>` puts it back. The hub keeps its own To do comments, step marks and requests for an update. Answers to a
   table's questions can be saved on the hub by anyone: it keeps them in its own state folder, the working computers
   read them back from its pages (at each `hub.ts push` and when `scripts/questions.ts` is run), and they enter
   `question-answers.json` where the agent applies them. A hub that asks for a passcode does not hand them to the
@@ -899,8 +922,8 @@ has no Figma screenshot from its spec PDF; `--runs <folders>` limits the page to
 └── library/
     ├── knowledge/            # Facts true of every CyberLink product (KC-…)
     ├── gai/source.json       # The sheet and tab the Dashboard's GAI section is read from (gai-engines, gai.ts); not a product
-    └── <product>/            # pdr = PowerDirector, phd = PhotoDirector
-        ├── product.json      # App ids per platform, ECL names, ticket prefixes, QR template, languages, roadmap sheet
+    └── <product>/            # pdr = PowerDirector, phd = PhotoDirector; myedit-web, myedit-biz, promeo: a roadmap, no table yet
+        ├── product.json      # App ids per platform, ECL names, ticket prefixes, QR template, languages, roadmap sheets
         ├── profile/          # The product's own rules (preferences.md, <skill>.md, <skill>.<platform>.md;
         │                     #   at/<platform>/ = its AT reference, scripts/at-reference.ts)
         ├── releases.json     # GM dates and roadmap items (from Kanban, never hand-edited)
@@ -1026,7 +1049,7 @@ current list.
 | `figma` | Read the full Design Figma data and check the app against it during a table run or in a standalone pass. |
 | `at-conversion` | A finished table (Android, or iOS where the product has an iOS AT repo) → AT checklist in the team's sheet format and pytest code in that repo's shape |
 | `domain-knowledge` | Facts no spec states, filed at CyberLink, product or feature scope |
-| `whats-next` | Refreshes the Dashboard's 「To do」 summary after every test on a device (run, recheck, MUI, design check, verification), Save, filing or AT conversion |
+| `whats-next` | Refreshes the Dashboard's 「To do」 summary after every test on a device (run, recheck, MUI, design check, verification), Save, filing or AT conversion, then the overview across products |
 | `crash-rate` | Crash rates from the connected iDelphiva account and open eBugs from eCL on Crashes & known bugs. CS issues shows the D+7 and D+30 readings by version and checks S1 CS eBugs and D+7 crash-free users. Hub sync can include these readings. |
 | `qa_log_check` | Event tracking (Mixpanel, UMA…) against the product's tracking sheet: parse every tab, list what each platform has to verify, journeys and account states, log capture, and the log scored event by event (wrong values, missing params, events missing from one sink) |
 | `push-notification` | Push campaign from its eCL MSR: read the localized content, get the phone's push token, send each language from 「QA Test Push」, check title, message, Action Name, image and deep link on the phone, then the TR's QA Report |
@@ -1136,9 +1159,9 @@ files by default. The internal helpers below are called by their owners.
 | Script | What it does |
 | --- | --- |
 | `pages.ts [--lan [--passcode <code>]] [--port <n>] [--idle <min>]` | The Dashboard, every table's tabs, Settings and Rules and knowledge on one address |
-| `hub.ts [push [<product>[/<feature>]] \| on \| serve \| key [new] \| off \| address [<url>] \| pull]` | The hub: show it, send this checkout's files to it (rsync over SSH), become it, start its pages |
+| `hub.ts [push [<product>[/<feature>]] \| saves [take <id> \| keep <id>] \| on \| serve \| key [new] \| off \| address [<url>] \| pull]` | The hub: show it, send this checkout's files to it (rsync over SSH), take what was saved on its pages, become it, start its pages |
 | `plan-page.ts`, `results-page.ts`, `coverage-page.ts`, `design-page.ts` | Single pages, built or served alone |
-| `roadmap.ts <product\|all> fetch \| show` | Reads the Kanban roadmap into `releases.json` and each `release.json` |
+| `roadmap.ts <product\|all> fetch \| links`, `roadmap.ts <product> show` | Reads the Kanban roadmap (every tab `product.json` › `roadmap` names) into `releases.json` and each `release.json`; `links` lists tables the roadmap would misplace; `show` prints the coming releases |
 | `gai.ts [due] \| show \| xlsx [--dry-run] [--by <who>] \| file ["<path>" \| --off] \| import \| receive --by <who> [--seconds <n>] \| save <grid.json> --by <who>` | Show the last reading or its age. Pipe raw workbook bytes, a Work IQ fetch_blob result or an embedded MCP file to `xlsx`. Preview with `--dry-run`. `file` names (or shows, or with `--off` forgets) the saved copy of the workbook on this computer, which the pages server imports by itself when it is newer than the reading; `import` does that by hand. Manual receiver and complete grid imports remain available. Remote hub sync can copy the reading. |
 | `skip.ts [<product> <platform> "<item title>" [--note "<why>"] [--off]]` | Marks a roadmap item as skipped (no table, tested and filed by hand): listed apart on the Dashboard, left out of To do |
 | `log-check.ts parse <sheet.xlsx> --out <events.json> \| plan <events.json> --platform p \| check <events.json> <logs…> --platform p --product <product>` | Event tracking (`qa_log_check`): a tracking sheet → expectations and the sheet's own issues; what a platform has to verify; captured logs scored against the sheet, sink against sink, with coverage |
@@ -1146,7 +1169,7 @@ files by default. The internal helpers below are called by their owners.
 | `cs.ts [due] \| <product> show <platform> \| keys <report> \| template <report> \| save <report> <draft.json> --by <who> \| sheet \| correct <report> <key> [--version …] [--category …] --by <who>` | Customer-support readings for the CS issues tab, including missing weekly reports, saved issue keys, draft format, saving a reading and reading the suggestion sheet. Remote hub sync can copy both. |
 | `known-bugs.ts <product> <platform> [--cached] [--json] \| import <weekly.json>` | The product's eBug report, counted as the team's weekly eBug report is (Current, Others and each one's postponed; bugs new in the current version apart): writes this week's point and its list snapshot, prints the figures; `import <weekly.json>` takes in the team's weekly history (reading only) |
 | `quality.ts <product> <platform> [--cached] [--json] \| escapes [<version>] \| tag <BugCode> <case\|agent\|scope\|clear> … \| mark <BugCode> [--source …] [--fix …] [--version …] \| due \| summarize <draft.json> --by …` | Quality after release per version of the roadmap (found before GM, escaped, [CS], hotfixes, DRE, shares, crash-free D+7 / D+30, KPI light), CS-only summaries, source records and why each bug was missed (kept in `library/<product>/escapes.<platform>.json`) |
-| `summary.ts due \| <product> <platform> facts \| save <draft.json> --by <agent> \| show \| owner <feature> "<Name>, <Name>"` | The Dashboard's 「To do」 summaries: which need writing, today's facts for the agent, and saving its draft |
+| `summary.ts due \| <product> <platform> facts \| save <draft.json> --by <agent> \| show \| owner <feature> "<Name>, <Name>" \| all facts \| all save <draft.json> --by <agent> \| all show` | The Dashboard's 「To do」 summaries: which need writing, today's facts for the agent, and saving its draft; `all` is the overview across products, written from the saved summaries |
 | `knowledge.ts <feature> [<platform>] [--for analysis\|run\|ebug\|verify\|at] …` | Merged domain knowledge, validation, inbox |
 | `page-lint.ts` | Holds pages to the shared components and HTML rules |
 | `skill-lint.ts`, `sync-skills.ts` | Check product and platform boundaries. Both `skill-lint.ts` and `npm test` check catalog IDs, references, local links, the script index and command examples. `sync-skills.ts` copies skills to `.codex/skills/`. |

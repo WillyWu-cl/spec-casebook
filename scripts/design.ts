@@ -84,7 +84,7 @@ import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windo
 import { spawnSync } from 'node:child_process';
 import { PYTHON } from './lib/python.ts';
 import { createHash } from 'node:crypto';
-import { appendFileSync, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { normLabel } from './lib/coverage.ts';
 import { appElements, figmaScreen, keyboardInSource, type Box } from './lib/design-match.ts';
@@ -102,9 +102,19 @@ const table = tableDir(feature, platform), runsDir = join(table, 'runs');
 const shown = (p: string) => p.startsWith(ROOT) ? p.slice(ROOT.length + 1) : p;
 const read = (p: string): any => JSON.parse(readFileSync(p, 'utf8'));
 const runOf = (r: string) => existsSync(r) ? r : join(runsDir, r);
+// A run named in a block (decide): a run of this table by its name and nothing else (2026-12-29: the block comes from
+// any reader of the page now, and its run was taken as a path when one existed, so a line naming a folder elsewhere
+// on the disk, absolute or through 「..」, got a design/findings.json written into it). The CLI's own <run dir> keeps runOf.
+const runNamed = (r: string): string | null => { if (!/^[\w][\w.-]*$/.test(r)) return null; try { return lstatSync(join(runsDir, r)).isDirectory() ? join(runsDir, r) : null; } catch { return null; } };
 const OTHER = /^n\/a:\s*other feature\b/i;
 const KINDS = ['state', 'appearance', 'copy', 'missing', 'truncated', 'lines', 'size', 'weight', 'radius', 'padding', 'align', 'border', 'spacing', 'colour', 'control', 'unspecced', 'extra', 'sample', 'position'];
-const USAGE = 'Usage: node scripts/design.ts <product>/<feature> <ios|android|pc|mac> plan | screens <TC-…> | check <run dir> | settle <run dir> | decide [file] | scope [file] | ebugs <run dir> | status [run dir]';
+const STRICT = process.argv.includes('--strict');   // decide, scope: a line left out fails the save (the page's Save)
+// decide, scope: who made the choice (`--by <name>`, design-page.ts). The page's Save is taken from any computer that
+// has the page open, and on the hub (user, 2026-12-29), so a choice is recorded under the name its reader typed, or
+// 「someone on another computer」 / 「someone at the hub」; with no --by (the owner's own Save, a block passed by hand) it
+// is 「user」, as it always was. Never the owner's by default for somebody else.
+const BY = (() => { const i = process.argv.indexOf('--by'); return (i > 4 ? process.argv[i + 1] ?? '' : '').replace(/\s+/g, ' ').trim().slice(0, 60) || 'user'; })();
+const USAGE = 'Usage: node scripts/design.ts <product>/<feature> <ios|android|pc|mac> plan | screens <TC-…> | check <run dir> | settle <run dir> | decide [file] [--by <name>] | scope [file] [--by <name>] | ebugs <run dir> | status [run dir]';
 // the newest run folder holding design captures
 const newestRun = () => existsSync(runsDir) ? readdirSync(runsDir).filter(d => existsSync(join(runsDir, d, 'design', 'captures.jsonl'))).sort().at(-1) : undefined;
 const needsRun = ['check', 'settle', 'ebugs'].includes(cmd);
@@ -1101,22 +1111,36 @@ function scope() {
   if (f !== feature) { console.error(`The block is for ${f}, not ${feature}.`); process.exit(1); }
   const plats = p === 'both' ? [platform, twinPlatform(platform)].filter(x => existsSync(planPath(feature, x))) : [p];
   const day = new Date().toISOString().slice(0, 10);
-  for (const pl of plats) {
+  // From the page (`--strict`, design-page.ts) a line that cannot be applied to this table's own plan fails the whole
+  // save, before anything is written (2026-12-29): it was a note on stderr with exit 0, so the page reported the save
+  // and dropped the reader's choice. On the twin platform, whose plan may lack a screen, it stays a note
+  // (`skipped:`), which the page shows. Run by hand, a line left out is a note beside the rest, as before.
+  const todo = plats.map(pl => {
     const old = planFresh(feature, pl, true), skip = new Set<string>(old.skip ?? []), reasons: Record<string, string> = { ...(old.skip_reasons ?? {}) };
-    const included = new Set<string>(old.scope_included ?? []);
+    const included = new Set<string>(old.scope_included ?? []), skipped: string[] = [];
     for (const id of skip) reasons[id] ??= old.skip_reason ?? 'skipped';
     const known = new Set(old.screens.flatMap((s: any) => [s.id, s.board]));
     let reviewed = false, n = 0;
     for (const l of lines.slice(head + 1)) {
       const m = l.match(/^(exclude|include) (\S+?)(?:: (.+))?$/);
       if (l === 'reviewed') { reviewed = true; continue; }
-      if (!m || (m[1] === 'exclude' && !m[3])) { console.error(`  skipped: ${l}${m ? ' (an exclusion needs a reason)' : ''}`); continue; }
-      if (!known.has(m[2])) { console.error(`  skipped: ${m[2]} is not a screen or board of the plan`); continue; }
+      if (!m || (m[1] === 'exclude' && !m[3])) { skipped.push(`${l}${m ? ' (an exclusion needs a reason)' : ''}`); continue; }
+      if (!known.has(m[2])) { skipped.push(`${m[2]} is not a screen or board of the ${pl} plan`); continue; }
       if (m[1] === 'exclude') { skip.add(m[2]); reasons[m[2]] = m[3]; included.delete(m[2]); } else { skip.delete(m[2]); delete reasons[m[2]]; included.add(m[2]); }
       n++;
     }
+    return { pl, old, skip, reasons, included, skipped, reviewed, n };
+  });
+  const own = todo.find(x => x.pl === platform) ?? todo[0];
+  if (STRICT && own?.skipped.length) {
+    for (const x of own.skipped) console.error(`  skipped: ${x}`);
+    console.error(`Nothing was saved: ${own.skipped.length} line(s) could not be applied to the ${own.pl} plan. Reload the page (the plan may have changed since it was opened) and choose again.`);
+    process.exit(1);
+  }
+  for (const { pl, old, skip, reasons, included, skipped, reviewed, n } of todo) {
+    for (const x of skipped) console.error(`  skipped: ${x}`);
     const plan = buildPlan(feature, pl, { skip: [...skip], skipReason: old.skip_reason ?? undefined, reasons,
-      review: reviewed ? { at: day, by: 'user', ids: old.screens.map((s: any) => s.id) } : old.scope_review, included: [...included], asScreens: old.as_screens, routes: old.routes });
+      review: reviewed ? { at: day, by: BY, ids: old.screens.map((s: any) => s.id) } : old.scope_review, included: [...included], asScreens: old.as_screens, routes: old.routes });
     console.log(`${pl}: ${n} change(s)${reviewed ? ', scope marked reviewed' : ''}; ${summary(plan)}`);
   }
 }
@@ -1130,19 +1154,38 @@ function decide() {
   if (head < 0) { console.error('No "DESIGN DECISIONS" block in the input.'); process.exit(1); }
   const [, , f, p] = lines[head].split(/\s+/);
   if (f !== feature || p !== platform) { console.error(`The block is for ${f} ${p}, not ${feature} ${platform}.`); process.exit(1); }
-  const day = new Date().toISOString().slice(0, 10), files = new Map<string, any>();
-  let n = 0;
+  const day = new Date().toISOString().slice(0, 10), files = new Map<string, any>(), cmps = new Map<string, any>();
+  const fileOf = (run: string) => { const fp = join(runNamed(run)!, 'design', 'findings.json'); if (!files.has(fp)) files.set(fp, existsSync(fp) ? read(fp) : { settled_at: null, screens: {} }); return files.get(fp); };
+  const cmpOf = (run: string) => { if (!cmps.has(run)) { const cp = join(runNamed(run)!, 'design', 'compare.json'); cmps.set(run, existsSync(cp) ? read(cp) : { screens: [] }); } return cmps.get(run); };
+  // An item id is not one word (2026-12-29): `extra:<label>` and `unspecced:<label>` carry the app's text, spaces
+  // and colons included (`extra:join an organization`, `extra:status: ok`), and a reason may hold `: ok` too. So
+  // every `: <verdict>` in the line is a possible end of the id, and the one that leaves an id this screen has (in
+  // compare.json or findings.json; the longest, when two do) is taken; with no such id, the first, as before.
+  // From the page (`--strict`, design-page.ts) a line that cannot be read fails the whole save before anything is
+  // written: it was a note on stderr with exit 0, so the page reported the save and dropped the decision. Run by
+  // hand, it is a note beside the rest, as before.
+  const todo: { run: string; scr: string; id: string; v: string; why?: string }[] = [], skipped: string[] = [];
   for (const l of lines.slice(head + 1)) {
-    const m = l.match(/^(\S+) (\S+) (\S+): (bug|ok|n\/a|eBug|no eBug)(?:: (.+))?$/);
-    if (!m) { console.error(`  skipped: ${l}`); continue; }
-    const [, run, scr, id, v, why] = m, fp = join(runOf(run), 'design', 'findings.json');
-    if (!files.has(fp)) files.set(fp, existsSync(fp) ? read(fp) : { settled_at: null, screens: {} });
-    const cmp = existsSync(join(runOf(run), 'design', 'compare.json')) ? read(join(runOf(run), 'design', 'compare.json')) : { screens: [] };
-    const cand = cmp.screens.find((s: any) => s.id === scr)?.candidates.find((c: Cand) => c.id === id);
-    const item = ((files.get(fp).screens[scr] ??= {})[id] ??= { kind: cand?.kind, figma: cand?.figma, app: cand?.app, severity: cand?.severity, verdict: 'unreviewed' });
+    const h = l.match(/^(\S+) (\S+) (.+)$/);
+    const cuts = h ? [...h[3].matchAll(/: (bug|ok|n\/a|eBug|no eBug)(?=: |$)/g)].filter(m => m.index! > 0)
+      .map(m => ({ id: h[3].slice(0, m.index), v: m[1], why: h[3].slice(m.index! + m[0].length + 2) })) : [];
+    if (!h || !cuts.length) { skipped.push(l); continue; }
+    if (!runNamed(h[1])) { skipped.push(`${l} (${h[1].slice(0, 80)} is not a run of this table)`); continue; }
+    const [, run, scr] = h, known = new Set<string>([...(cmpOf(run).screens.find((s: any) => s.id === scr)?.candidates ?? []).map((c: Cand) => c.id), ...Object.keys(fileOf(run).screens[scr] ?? {})]);
+    todo.push({ run, scr, ...(cuts.filter(c => known.has(c.id)).at(-1) ?? cuts[0]) });
+  }
+  for (const l of skipped) console.error(`  skipped: ${l}`);
+  if (STRICT && skipped.length) {
+    console.error(`Nothing was saved: ${skipped.length} line(s) could not be read (each is "<run> <screen> <id>: bug|ok|n/a|eBug|no eBug", then ": <why>" if any).`);
+    process.exit(1);
+  }
+  let n = 0;
+  for (const { run, scr, id, v, why } of todo) {
+    const cand = cmpOf(run).screens.find((s: any) => s.id === scr)?.candidates.find((c: Cand) => c.id === id);
+    const item = ((fileOf(run).screens[scr] ??= {})[id] ??= { kind: cand?.kind, figma: cand?.figma, app: cand?.app, severity: cand?.severity, verdict: 'unreviewed' });
     if (v === 'eBug') item.ebug = true; else if (v === 'no eBug') delete item.ebug; else { item.verdict = v; if (v !== 'bug') delete item.ebug; }
     if (why?.trim()) item.why = why.trim(); else if (v !== 'eBug' && v !== 'no eBug') delete item.why;
-    item.decided = `user ${day}`; n++;
+    item.decided = `${BY} ${day}`; n++;
   }
   for (const [fp, data] of files) writeJsonRows(fp, data);
   console.log(`${n} decision(s) written to ${[...files.keys()].map(shown).join(', ')}`);

@@ -1,0 +1,1001 @@
+{
+ "_note": "The GM date of each app version per platform and its roadmap items (priority, category, title as on the sheet), read from the Kanban roadmap by scripts/roadmap.ts (user, 2026-12-02; the pages server re-reads it every few hours). Items are kept for releases whose GM is at most 90 days past, releases up to a year past; a priority the sheet writes 「P1」 is kept as 1. A release marked gm_from \"fcs\" has no GM date on its sheet: gm is its FCS date. sources: the tab each platform is read from (user, 2026-12-29). Do not edit by hand: the next read replaces it.",
+ "source": "Kanban roadmap (Google Sheets 1vhkNILDMfh8R3Aml-OFwxoH95m9GosfBEpwNxoz2Xd0)",
+ "tab": "Promeo PC Kanban",
+ "sources": [
+  {
+   "platforms": [
+    "pc"
+   ],
+   "sheet_id": "1vhkNILDMfh8R3Aml-OFwxoH95m9GosfBEpwNxoz2Xd0",
+   "tab": "Promeo PC Kanban"
+  }
+ ],
+ "read": "2026-12-30",
+ "releases": [
+  {
+   "platform": "pc",
+   "version": "8.17.0",
+   "gm": "2025-12-30",
+   "gm_from": "fcs"
+  },
+  {
+   "platform": "pc",
+   "version": "8.18.0",
+   "gm": "2026-02-10",
+   "gm_from": "fcs"
+  },
+  {
+   "platform": "pc",
+   "version": "8.19.0",
+   "gm": "2026-03-31",
+   "gm_from": "fcs"
+  },
+  {
+   "platform": "pc",
+   "version": "8.20.0",
+   "gm": "2026-05-14",
+   "gm_from": "fcs"
+  },
+  {
+   "platform": "pc",
+   "version": "8.21.0",
+   "gm": "2026-06-25",
+   "gm_from": "fcs"
+  },
+  {
+   "platform": "pc",
+   "version": "8.22.0",
+   "gm": "2026-08-06",
+   "gm_from": "fcs"
+  },
+  {
+   "platform": "pc",
+   "version": "8.22.1",
+   "gm": "2026-08-27",
+   "gm_from": "fcs"
+  },
+  {
+   "platform": "pc",
+   "version": "8.23.0",
+   "gm": "2026-09-16",
+   "gm_from": "fcs"
+  },
+  {
+   "platform": "pc",
+   "version": "8.24.0",
+   "gm": "2026-11-05",
+   "gm_from": "fcs",
+   "items": [
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "Promeo Launcher relayout"
+    },
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "Promeo Launcher - Icon size switch"
+    },
+    {
+     "priority": "1",
+     "category": "AI",
+     "title": "[Promeo Agent] Plan and Run Multiple Generation and Editing Tasks in Sequence"
+    },
+    {
+     "priority": "1",
+     "category": "AI",
+     "title": "[Promeo Agent] Plan and Run Multiple Chat Sessions in Promeo Agent"
+    },
+    {
+     "priority": "1",
+     "category": "AIPC",
+     "title": "[Nvidia] AIPC Mode UI implementation (15 Features)"
+    },
+    {
+     "priority": "1",
+     "category": "AIPC",
+     "title": "Develop feature MCP for Intel demo case"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "[PhotoRoom] Product Beautifier"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "[PhotoRoom] Ghost Mannequin"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "[PhotoRoom] Flat Lay"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "[PhotoRoom] Product Fixer"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "[PhotoRoom] Ironing"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Marketin Advisor - Add New Project button"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Marketin Advisor - Support rename project"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "AI Creations - Include Marketing Advisor in AI Creations"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Project Page - Include Marketing Advisor in Project Page"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Project Page - Label the Source Feature Name Below Each Project"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Project Page - Refine Default Project Naming Logic"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "AI Motion Ad Designer (Remotion) - Preview editing"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "AI Motion Ad Designer (Remotion) - Support more aspect ratio"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Support \"Export\" option in AI Auto Reframe result room"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Support Batch Edit in Project selection page"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Image to Video - Support audio options in \"Template\" page"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Sticker search"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "PiP appear as thumbnail while being dragged from the media panel to the workspace"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Add \"sort by\" option in project list"
+    },
+    {
+     "priority": "1",
+     "category": "Content",
+     "title": "Image to Video - Support 360° Product Rotation Templates"
+    },
+    {
+     "priority": "1",
+     "category": "MX",
+     "title": "Agent 3-time free trial - Image to Video, Video Edit by Chat, and Text to Video"
+    },
+    {
+     "priority": "1",
+     "category": "CEIP",
+     "title": "CEIP tracking"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "8.25.0",
+   "gm": "2026-12-02",
+   "gm_from": "fcs",
+   "items": [
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "Promeo Launcher - Synchronize feature thumbnail background color"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Video Editor \"Export\" default selection change from Image to Video"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Photo/Video Editor \"Back\" behavior consistency"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "AI Replace add \"Smart Select\" function (sync AI Removal)"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "AI Replace flow update - Combine mask & prompt into one page + add Result area for browsing and layered editing"
+    },
+    {
+     "priority": "1",
+     "category": "AI",
+     "title": "(Cloud) AI Replace - model update (from Flux to GPT-Image-2)"
+    },
+    {
+     "priority": "1",
+     "category": "AI",
+     "title": "(Cloud) AI Background Blend - model update (from Flux 1 to Flux 2)"
+    },
+    {
+     "priority": "1",
+     "category": "AI",
+     "title": "AI Marketing Video (Remotion) - model update (from opus 4.8 to opus 5.5), saving cost by 20%"
+    },
+    {
+     "priority": "1",
+     "category": "Legal",
+     "title": "Add AIGC metadata to comply with European legal requirements"
+    },
+    {
+     "priority": "1",
+     "category": "AI",
+     "title": "Implement AI Rate Limiting for GenAI APIs"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "8.26.0",
+   "gm": "2026-12-24",
+   "gm_from": "fcs",
+   "items": [
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "[PhotoRoom] AI Shot List"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "(Video Editor) Support video speed"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "(Video Editor) Audio normalization"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "(Video Editor) Support social and marketplace presets"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "(Video Editor) Right-click menu improvement"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "(Video Editor) Copy the applied style to other(and all) videos"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "(Video Editor) Increased snapping strength (Current is too weak)"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "(Video Editor) Support Next/Previous frame and scene buttons"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "(Video Editor) Support drag Video/Photo to add in timeline (empty or add between 2 main clips)"
+    },
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "(Video Editor) Timeline Relayout"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "(Media Management) Feature/Agent media import - 3 options in import area & Add Recent Imports thumbnail"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "(Media Management) Photo Editor flow sync Video Editor (Skip media import page)"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "(Media Management) Editor Panel Regrouping - Imports / AI Creations / Stock"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "(Media Management) Editor - Import panel layout and rules"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "(Media Management) Editor - Stock panel layout and rules"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "(Media Management) Editor - AI Creations panel layout and rules"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "(Media Management) Remove Save Object/Save to My Library function"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "(Media Management) AI Creation page relayout"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Export & Share - Remove Share to DZ"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Export - Remove the Image tab from Export in video editor (Only keep in Templates)"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Project Upload - Remove the Image tab"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Batch Edit - default don't do cutout"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "New Design - Ratio list modification (Common Layouts/Marketplace designer/Social Post Designer)"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "File menu submenus behavior modify - clicking keeps open (Export/Create New Design/Open Recent )"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Open Recent file shows project names only, no file paths"
+    },
+    {
+     "priority": "1",
+     "category": "AI",
+     "title": "(AI PC) (GAI) Object Removal model uses Flux2 Klein"
+    },
+    {
+     "priority": "1",
+     "category": "AI",
+     "title": "(Clould - Credit) Object Removal - model update (to Flux2 Klein)"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "(Full Feature Mode) Coexistence of credit-free local object removal and credit-based GAI object removal."
+    },
+    {
+     "priority": "1",
+     "category": "AI",
+     "title": "(AI PC) (GAI) AI Replace model uses Flux2 Klein"
+    },
+    {
+     "priority": "1",
+     "category": "AI",
+     "title": "(Cloud) (GAI) Image Enhancer (GPT-Image 2.5)"
+    },
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "Promeo Agent - Add Chat History to the Left Panel in Chat"
+    },
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "Image to Video Template - Update UI for Template Categorization"
+    },
+    {
+     "priority": "1",
+     "category": "AI",
+     "title": "Image to Video Template - Support multiple image input"
+    },
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "Add AI Marketing Video entry - Include Product Storytelling and Remotion"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Batch Edit - Support 250 input images"
+    },
+    {
+     "priority": "1",
+     "category": "AI",
+     "title": "AI Product Background - model update (from Flux to GPT-Image-2.5)"
+    },
+    {
+     "priority": "1",
+     "category": "AI",
+     "title": "Upgrade Promeo Agent to the Latest Iris Engine"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "AI Design Advisor unsupported ratio UX optimization"
+    },
+    {
+     "priority": "1",
+     "category": "MX",
+     "title": "Modernize the Free Trial Backend Mechanism"
+    },
+    {
+     "priority": "1",
+     "category": "MX",
+     "title": "[Mariana Project] Re-architecture the interaction model between the UI and the editing engine (CES) - Phase-1: PhotoEditor"
+    },
+    {
+     "priority": "1",
+     "category": "CEIP",
+     "title": "CEIP tracking"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "8.27.0",
+   "gm": "2027-01-21",
+   "gm_from": "fcs",
+   "items": [
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Video Editor - Apply and show transitions behavior improvement"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Video Editor - Main track scene support opening / ending effect"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Video Editor - Drag any media or element onto timeline"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Video Editor - Crop & Rotate add rotate 90° /-90° buttons"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Video Editor - PiP fade animation shortcut add in tools and add Fade category in animation panel"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Video Editor - Music fade in / fade out buttons merge in one Fade button"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Video/Photo Editor - Import panel add expand pop-up"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Video/Photo Editor - Multi-select toolbar"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Photo Editor - Canvas scale controll UI optimize"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Batch Edit - Restructure flow: edit one photo in editor and bring the result back to the batch"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "AI Feature Page - Consistent layout across all feature pages"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Editor Feature Panel - Consistent layout across all feature panels"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Image to Video - Replace pop-up with feature page"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Feature Tutorial - Direct link to relevant learning center tutorial from each feature"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Optimize Project save/open behavior as a single metadata file"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "AI Creation thumbnail preview behavior (photo/video)"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "AI Marketing Video 2 feature logistic consistency (project and AI Creation)"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "PhotoRoom 5 features seperate aspect ratio and resolution options (sync MyEdit Biz)"
+    },
+    {
+     "priority": "1",
+     "category": "AI",
+     "title": "AI Product Background_Smart Match - model update (from Flux to GPT-Image-2.5)"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Editor - Effect left panel Favorites change to Pinned"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "MCP support (Product BG, Image to Video, Marketing Post)"
+    },
+    {
+     "priority": "1",
+     "category": "Legal",
+     "title": "AIGC label on AP showcase content"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "AI Creations - Faster loading and smoother browsing"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Templates - Faster first open after launch"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Support custom ratio for template designer"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Display complete element visuals in layer thumbnails"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Stock Library - Auto-clean old thumbnails and avoid repeat downloads"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "AI Marketing Video - Smoother opening of large projects"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Editor - Auto-clean unused files to save disk space"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Photo Tools - Faster crop, mask, object removal and AI shadow"
+    },
+    {
+     "priority": "3",
+     "category": "UX",
+     "title": "Templates - Smoother scrolling"
+    },
+    {
+     "priority": "3",
+     "category": "UX",
+     "title": "Editor - Smoother switching to Stickers and Text"
+    },
+    {
+     "priority": "3",
+     "category": "UX",
+     "title": "Batch Edit - Smoother photo import"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "8.28.0",
+   "gm": "2027-03-11",
+   "gm_from": "fcs",
+   "items": [
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "Promeo agent add support features: Image Enhancer / Background features (Remove/White/Blur) / AI Shadow"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "Replace Profile Creator, Event Invitation, Banner Maker with GPT Image-2 hidden prompt"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "Batch Edit - Support Enhance"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Main Menu add Brand Kit"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Templates page relayout - Projects remove Favorites & Downloads tab"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Projects page relayout"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Build Feature page with inspiration - AI Image Generator"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Build Feature pages with mask canvas - Removal, Replace, Product Fixer, Video Object Removal"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Build Feature pages with layout adjustment - AI Product BG, AI Product Lighting"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Video Editor - BG / Overlays / Stickers / Text left panel UI layout optimization"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Video Editor - Toolbar left panel UI layout optimization"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Video Editor - Scene mode(Template) merge into video editor (2 timeline view)"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "MCP support more features"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Promeo performance stability fine-tune (processing time)"
+    },
+    {
+     "priority": "1",
+     "category": "AI",
+     "title": "AI Replacement support reference image input (GPT-Image-2)"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Hotkey list optimization : maintain by AP"
+    },
+    {
+     "priority": "1",
+     "category": "AIPC",
+     "title": "AMD integrate Flux2.klein-4b model for TTI/Image Editing"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Video Editing - Audio ducking"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Share video/photo via sharelink"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Video Editor - Reduce memory usage during and after editing"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Photo Editor - Reduce memory usage after closing"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "AI Product Lighting - Reduce memory usage after use"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Photo Editor - Reduce memory usage when exporting large photos"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Photo Processing - Smoother handling of 4K photos"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Photo Export - Smoother 4K export with AI watermark"
+    },
+    {
+     "priority": "3",
+     "category": "UX",
+     "title": "Photo Editor - Smoother loading of masks"
+    },
+    {
+     "priority": "3",
+     "category": "UX",
+     "title": "Video Editor - Smoother auto-save, undo, aspect ratio change and filters"
+    },
+    {
+     "priority": "3",
+     "category": "UX",
+     "title": "App - Faster startup and shutdown"
+    },
+    {
+     "priority": "3",
+     "category": "UX",
+     "title": "AI Features - Auto-clean temporary files to save disk space"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "8.29.0",
+   "gm": "2027-05-20",
+   "gm_from": "fcs",
+   "items": [
+    {
+     "priority": "1",
+     "category": "AI",
+     "title": "AI Image Extender (AI Expand)"
+    },
+    {
+     "priority": "1",
+     "category": "AI",
+     "title": "Text to Video, with reference Image"
+    },
+    {
+     "priority": "1",
+     "category": "AI",
+     "title": "AI Replace with reference image"
+    },
+    {
+     "priority": "1",
+     "category": "AI",
+     "title": "AI Collage with Text Carve-Out"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "AI Lighting - UI re-layout"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "AI Marketing Advisor - Support edit cutout dialogue in Marketing Advisor"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Support cutout and mask simultaneously"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Support shadow files for smoother preview playback on heavy media"
+    },
+    {
+     "priority": "1",
+     "category": "Content",
+     "title": "Text Effect - Sync latest text effect from PDR"
+    },
+    {
+     "priority": "2",
+     "category": "Audio",
+     "title": "Text to Speech"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "[PhotoRoom] Image Recolor"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "AI Video Ad Studio (Prodcut Storytelling) - feature engine optimization"
+    },
+    {
+     "priority": "1",
+     "category": "AIPC",
+     "title": "[AMD] AIPC Mode UI implementation (11 Features)"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "[PhotoRoom] Batch Edit - Support Studio Shot Effect"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "Speech to Subtitle"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Video Editing - Noise reduction & voice enhance"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Video Editing - Animated / kinetic captions & title motion"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Video Editing - Speed control & ramping"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "Edit Room - Dedicated Subtitles Panel (edit text, timing, and style in one place)"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "Video Timeline - Support timeline track display settings"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "Text MGT - Support fade in / fade out effects"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "AI Try-On - Support posture templates"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "[PhotoRoom] Studio Shot (AI Shadow + Background template)"
+    },
+    {
+     "priority": "1",
+     "category": "AI PC",
+     "title": "Image Enhancer (CAI, support Intel, AMD, NV)"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "Support 10-bit HDR video format"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Improve Promeo's editing preview quality (full HD)"
+    },
+    {
+     "priority": "1",
+     "category": "AI",
+     "title": "AI Marketing Video with Spokesperson"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "Video Background Removal"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "AI portrait retouch suite (Blemish Remover, Makeup)"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "8.30.0",
+   "gm": "2027-07-01",
+   "gm_from": "fcs",
+   "items": [
+    {
+     "priority": "2",
+     "category": "AI",
+     "title": "AI Music Generator"
+    },
+    {
+     "priority": "2",
+     "category": "AI",
+     "title": "AI Marketing Advisor V2 - Include AI Video Ad Studio"
+    },
+    {
+     "priority": "2",
+     "category": "Feature",
+     "title": "AI Marketing Advisor - Integrate third party dashboard analysis (eg. Google Analytics)"
+    },
+    {
+     "priority": "3",
+     "category": "Feature",
+     "title": "Video translation & AI dubbing (lip-sync)"
+    },
+    {
+     "priority": "3",
+     "category": "Feature",
+     "title": "Video Editing - Chroma key / green screen"
+    },
+    {
+     "priority": "3",
+     "category": "Feature",
+     "title": "Video Editing - Subtitle translation"
+    }
+   ]
+  }
+ ]
+}

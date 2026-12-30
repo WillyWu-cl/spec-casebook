@@ -136,7 +136,7 @@ test('answers: the two platforms and the two stores do not replace each other', 
   } finally { rmSync(c.home, { recursive: true, force: true }); }
 });
 
-test('answers through the pages server: the hub takes them from anyone, refuses the table Save, and a working computer fetches them', { timeout: 90_000 }, async () => {
+test('answers through the pages server: the hub takes them from anyone, apart from the table\'s Save, and a working computer fetches them', { timeout: 90_000 }, async () => {
   const c = checkout(true), port = 4860 + Math.floor(Math.random() * 100);
   writeFileSync(join(c.root, 'hub.json'), JSON.stringify({ address: `http://127.0.0.1:${port}/`, folder: 'spec-agent-v2-hub' }));
   const env = { ...c.env, SPEC_AGENT_V2_NO_HUB: '', SPEC_AGENT_V2_SUPERVISED: '0', SPEC_AGENT_V2_HUB_SERVE: '1' };
@@ -145,14 +145,15 @@ test('answers through the pages server: the hub takes them from anyone, refuses 
     await new Promise<void>((ok, no) => { let out = ''; const on = (b: Buffer) => { out += b; if (/Spec Agent v2 pages: http/.test(out)) ok(); }; proc.stdout.on('data', on); proc.stderr.on('data', on); proc.on('exit', () => no(new Error('pages.ts ended: ' + out))); });
     const B = `http://127.0.0.1:${port}`, T = `${B}/zz/demo/android/cases`;
     const send = async (path: string, body: unknown, type = 'application/json') => { const r = await fetch(`${T}/${path}`, { method: 'POST', headers: { 'content-type': type }, body: JSON.stringify(body) }); return { status: r.status, ...(await r.json().catch(() => ({})) as any) }; };
-    assert.equal((await send('save', { rows: [] })).status, 403);
+    // (the table's Save is taken on the hub too since 2026-12-29, hub-saves.test.ts; a body that is no Save is refused as one)
+    assert.equal((await send('save', { rows: 'none' })).status, 400); assert.equal((await send('save', { rows: [] }, 'text/plain')).status, 415);
     assert.equal((await send('answers', { items: [] }, 'text/plain')).status, 415);
     assert.equal((await send('answers', { items: [{ id: 'Q-1', answer: 'x'.repeat(450_000), question: Q1 }] })).status, 413);
     const r = await send('answers', { by: 'PM', items: [{ id: 'Q-2', answer: '20', question: Q2, base: '' }] });
     assert.deepEqual([r.status, r.answers['Q-2'].answer], [200, '20']);
     assert.equal(existsSync(c.lib), false); assert.deepEqual(Object.keys(json(c.inbox)), ['android:Q-2']);
     assert.equal((await (await fetch(`${B}/__answers`)).json() as any)['zz/demo']['android:Q-2'].answer, '20');
-    assert.match(await (await fetch(`${T}/`)).text(), /"save":false/);   // the table Save stays off on the hub's page
+    assert.doesNotMatch(await (await fetch(`${T}/`)).text(), /"save":false|save_off/);   // nothing on the hub's page says it cannot save
 
     // another computer: its own home, the same hub named
     const worker = realpathSync(mkdtempSync(join(tmpdir(), 'answers-w-')));

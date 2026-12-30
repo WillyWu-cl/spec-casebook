@@ -1,0 +1,239 @@
+{
+  "tr": "TR261223-0075",
+  "product": "PowerDirector Mobile for Android",
+  "tester": "ETHAN_HSU",
+  "template": "Standard Report",
+  "testingDate": "2026/12/28",
+  "version": "17.1.0",
+  "build": "2612232",
+  "buildDay": "1223",
+  "os": "Android 17",
+  "env": {
+    "device": "Samsung Galaxy A55 (SM-A5560) / Android 17",
+    "server": "Stage",
+    "account": "qaapp.pdra@gmail.com (Free; Premium test subscription for the no-network check and AI Mini Drama)",
+    "testedBy": "AI agent (Claude Opus 5.6) driving the phone",
+    "install": "APK from the TR (MD5 checked)",
+    "scope": "the eBugs created by ETHAN_HSU in this TR's verify list, tested against RD's newest resolve notes"
+  },
+  "observations": [
+    "Launcher ☰ › 「Upgrade」: after a fresh launch the first tap often does nothing; the second opens the Pro page.",
+    "New Year Pro page in Turkish and Norwegian: the last line of the renewal text is cut at the footer until the text is scrolled (font scale 1.15).",
+    "AI Mini Drama: 「Export Full Video」 in the video room still saves the old video while a scene updates."
+  ],
+  "rows": [
+    {
+      "bug": "DRA262612P0081",
+      "title": "PDR-A 17.0.0 - [AIAgent][UI] Launcher/AI Magic: Reel Creator shortcut and card still read 「Cinematic Reel Creator」",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "the Launcher shortcut and the AI Magic card both read 「Reel Creator」",
+      "images": [
+        "screenshots/17.1.0.2612232_DRA262612P0081_01_launcher_shortcut.png",
+        "screenshots/17.1.0.2612232_DRA262612P0081_02_ai_magic_card.png"
+      ],
+      "logs": []
+    },
+    {
+      "bug": "DRA262612P0188",
+      "title": "PDR-A 17.0.0 - [AIAgent] Reel Creator: Template preview volume icon and sound disagree after swiping templates",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "the volume icon matches the real sound after every swipe, muted or not, and one tap changes both at once",
+      "images": [
+        "screenshots/17.1.0.2612232_DRA262612P0188_01_snap_sway_muted_after_swipe.png",
+        "screenshots/17.1.0.2612232_DRA262612P0188_02_walking_shift_sound_after_swipe.png",
+        "screenshots/17.1.0.2612232_DRA262612P0188_03_one_shot_flow_first_tap_unmutes.png",
+        "screenshots/17.1.0.2612232_DRA262612P0188_04_all_steps_icon_sheet.jpg"
+      ],
+      "logs": [
+        "17.1.0.2612232_DRA262612P0188_log.txt"
+      ]
+    },
+    {
+      "bug": "DRA262612P0144",
+      "title": "PDR-A 17.0.0 - [AIAgent][PLK] Reel Creator: 「Przesunięcie podczas chodzenia」 template name is truncated",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "the Polish template name shows whole on two lines and the buttons keep their places",
+      "images": [
+        "screenshots/17.1.0.2612232_DRA262612P0144_01_plk_name_two_lines.png",
+        "screenshots/17.1.0.2612232_DRA262612P0144_02_plk_other_long_name.png"
+      ],
+      "logs": []
+    },
+    {
+      "bug": "DRA262612P0173",
+      "title": "PDR-A 17.0.0 - [AIAgent][ARA] IAP page: badge 「59% إيقاف」",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "the badge shows 「خصم」 before the number, on the regular and the New Year page",
+      "images": [
+        "screenshots/17.1.0.2612232_DRA262612P0173_01_ara_sale_page.png",
+        "screenshots/17.1.0.2612232_DRA262612P0173_02_ara_regular_page.png",
+        "screenshots/17.1.0.2612232_DRA262612P0173_03_ara_badge_regular_over_sale.png"
+      ],
+      "logs": []
+    },
+    {
+      "bug": "DRA262612P0184",
+      "title": "PDR-A 17.0.0 - [AIAgent][THA] IAP page: footer links break mid-word",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "all three Thai footer links show whole on one line, on the regular and the New Year page",
+      "images": [
+        "screenshots/17.1.0.2612232_DRA262612P0184_01_tha_sale_page.png",
+        "screenshots/17.1.0.2612232_DRA262612P0184_02_tha_regular_page.png",
+        "screenshots/17.1.0.2612232_DRA262612P0184_03_tha_footer_regular_over_sale.png"
+      ],
+      "logs": []
+    },
+    {
+      "bug": "DRA262611P0117",
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Fractional source total displays 02:30 instead of 02:31",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "a 150.033 s video reads 02:31 in the inline preview, Selected Length and the full-screen player; a 90 s video still reads 01:30",
+      "images": [
+        "screenshots/17.1.0.2612232_DRA262611P0117_01_inline_0231.png",
+        "screenshots/17.1.0.2612232_DRA262611P0117_02_fullscreen_0231.png",
+        "screenshots/17.1.0.2612232_DRA262611P0117_03_whole_second_0130.png"
+      ],
+      "logs": []
+    },
+    {
+      "bug": "DRA262611P0433",
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: The no-network toast is cut off after two lines",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "the whole no-network message is readable and no credit is charged",
+      "images": [
+        "screenshots/17.1.0.2612232_DRA262611P0433_01_offline_toast.png",
+        "screenshots/17.1.0.2612232_DRA262611P0433_02_after_no_charge.png"
+      ],
+      "logs": []
+    },
+    {
+      "bug": "DRA262610P0356",
+      "title": "PDR-A 16.8.0 - [AIAgent] AI Mini Drama: Download during a scene video update saves the old clips at once",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "download during a scene update shows 「Your video is still updating. Try again when it's done.」 and saves nothing, from the first seconds on, in the chat and in the video room; after the update it saves the new video",
+      "images": [
+        "screenshots/17.1.0.2612232_DRA262610P0356_01_chat_card_first_minute.png",
+        "screenshots/17.1.0.2612232_DRA262610P0356_02_video_room.png",
+        "screenshots/17.1.0.2612232_DRA262610P0356_03_chat_card_later.png"
+      ],
+      "logs": [
+        "17.1.0.2612232_DRA262610P0356_log.txt"
+      ]
+    },
+    {
+      "bug": "DRA262612P0176",
+      "title": "PDR-A 17.0.0 - [AIAgent][TRK] IAP page: 「59% KAPALI」 and 「Video İyileştir」",
+      "creator": "ETHAN_HSU",
+      "result": "Fail",
+      "summary": "the badge still reads 「59% İNDİRİM」 instead of 「%59 İNDİRİM」; the wrong word and the tile are fixed",
+      "images": [
+        "screenshots/17.1.0.2612232_DRA262612P0176_01_trk_sale_page.png",
+        "screenshots/17.1.0.2612232_DRA262612P0176_02_trk_regular_page.png",
+        "screenshots/17.1.0.2612232_DRA262612P0176_03_trk_badge_regular_over_sale.png"
+      ],
+      "logs": [],
+      "observed": "The wrong word 「KAPALI」 and the tile 「Video İyileştirme」 are fixed, but the badge still reads 「59% İNDİRİM」: the percent sign comes after the number. The New Year page has the same problem (「58% İNDİRİM」).",
+      "expected": "The badge reads 「%59 İNDİRİM」, with the percent sign before the number."
+    },
+    {
+      "bug": "DRA262612P0179",
+      "title": "PDR-A 17.0.0 - [AIAgent][NOR] IAP page: badge 「59% AV」 and 「Video forbedre」",
+      "creator": "ETHAN_HSU",
+      "result": "Fail",
+      "summary": "the badge still reads 「59% RABATT」 instead of 「59 % RABATT」; the wrong word and both tiles are fixed",
+      "images": [
+        "screenshots/17.1.0.2612232_DRA262612P0179_01_nor_sale_page.png",
+        "screenshots/17.1.0.2612232_DRA262612P0179_02_nor_regular_page.png",
+        "screenshots/17.1.0.2612232_DRA262612P0179_03_nor_badge_regular_over_sale.png"
+      ],
+      "logs": [],
+      "observed": "The wrong word 「AV」 and both tiles are fixed, but the badge still reads 「59% RABATT」: there is no space before the percent sign. The New Year page has the same problem (「58% RABATT」).",
+      "expected": "The badge reads 「59 % RABATT」, with a space before the percent sign."
+    },
+    {
+      "bug": "DRA262610P0355",
+      "title": "PDR-A 16.8.0 - [AIAgent] AI Mini Drama: Scene video update shows no Updating line and appends a new card",
+      "creator": "ETHAN_HSU",
+      "result": "Fail",
+      "summary": "a scene edit typed in the chat still shows no 「Updating 1 scene...」 and no 「Your video has been updated.」; 「Regenerate Clip」 from Full Edit shows both",
+      "images": [
+        "screenshots/17.1.0.2612232_DRA262610P0355_04_video_updated.png",
+        "screenshots/17.1.0.2612232_DRA262610P0355_05_chat_edit_during_no_line.png",
+        "screenshots/17.1.0.2612232_DRA262610P0355_06_chat_edit_after_no_line.png",
+        "screenshots/17.1.0.2612232_DRA262610P0355_07_chat_edit_after_bottom.png"
+      ],
+      "logs": [
+        "17.1.0.2612232_DRA262610P0355_log.txt"
+      ],
+      "observed": "「Regenerate Clip」 from Full Edit is fixed. But after a scene edit typed in the chat (this eBug's steps), the video card shows neither status line, and no new card is added: the old card's video is replaced without any message.",
+      "expected": "The card shows 「Updating 1 scene...」, then 「Your video has been updated.」 (or a new video card is added, if that is the design as the resolve note says)."
+    }
+  ],
+  "uploaded": {
+    "DRA262612P0081": [
+      "17.1.0.2612232_DRA262612P0081_01_launcher_shortcut.png",
+      "17.1.0.2612232_DRA262612P0081_02_ai_magic_card.png"
+    ],
+    "DRA262612P0188": [
+      "17.1.0.2612232_DRA262612P0188_01_snap_sway_muted_after_swipe.png",
+      "17.1.0.2612232_DRA262612P0188_02_walking_shift_sound_after_swipe.png",
+      "17.1.0.2612232_DRA262612P0188_03_one_shot_flow_first_tap_unmutes.png",
+      "17.1.0.2612232_DRA262612P0188_04_all_steps_icon_sheet.jpg",
+      "17.1.0.2612232_DRA262612P0188_log.txt"
+    ],
+    "DRA262612P0144": [
+      "17.1.0.2612232_DRA262612P0144_01_plk_name_two_lines.png",
+      "17.1.0.2612232_DRA262612P0144_02_plk_other_long_name.png"
+    ],
+    "DRA262612P0173": [
+      "17.1.0.2612232_DRA262612P0173_01_ara_sale_page.png",
+      "17.1.0.2612232_DRA262612P0173_02_ara_regular_page.png",
+      "17.1.0.2612232_DRA262612P0173_03_ara_badge_regular_over_sale.png"
+    ],
+    "DRA262612P0184": [
+      "17.1.0.2612232_DRA262612P0184_01_tha_sale_page.png",
+      "17.1.0.2612232_DRA262612P0184_02_tha_regular_page.png",
+      "17.1.0.2612232_DRA262612P0184_03_tha_footer_regular_over_sale.png"
+    ],
+    "DRA262611P0117": [
+      "17.1.0.2612232_DRA262611P0117_01_inline_0231.png",
+      "17.1.0.2612232_DRA262611P0117_02_fullscreen_0231.png",
+      "17.1.0.2612232_DRA262611P0117_03_whole_second_0130.png"
+    ],
+    "DRA262611P0433": [
+      "17.1.0.2612232_DRA262611P0433_01_offline_toast.png",
+      "17.1.0.2612232_DRA262611P0433_02_after_no_charge.png"
+    ],
+    "DRA262610P0356": [
+      "17.1.0.2612232_DRA262610P0356_01_chat_card_first_minute.png",
+      "17.1.0.2612232_DRA262610P0356_02_video_room.png",
+      "17.1.0.2612232_DRA262610P0356_03_chat_card_later.png",
+      "17.1.0.2612232_DRA262610P0356_log.txt"
+    ],
+    "DRA262612P0176": [
+      "17.1.0.2612232_DRA262612P0176_01_trk_sale_page.png",
+      "17.1.0.2612232_DRA262612P0176_02_trk_regular_page.png",
+      "17.1.0.2612232_DRA262612P0176_03_trk_badge_regular_over_sale.png"
+    ],
+    "DRA262612P0179": [
+      "17.1.0.2612232_DRA262612P0179_01_nor_sale_page.png",
+      "17.1.0.2612232_DRA262612P0179_02_nor_regular_page.png",
+      "17.1.0.2612232_DRA262612P0179_03_nor_badge_regular_over_sale.png"
+    ],
+    "DRA262610P0355": [
+      "17.1.0.2612232_DRA262610P0355_04_video_updated.png",
+      "17.1.0.2612232_DRA262610P0355_05_chat_edit_during_no_line.png",
+      "17.1.0.2612232_DRA262610P0355_06_chat_edit_after_no_line.png",
+      "17.1.0.2612232_DRA262610P0355_07_chat_edit_after_bottom.png",
+      "17.1.0.2612232_DRA262610P0355_log.txt"
+    ]
+  }
+}

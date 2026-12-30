@@ -4,7 +4,7 @@
 // Tried on a copy of the scripts with a home of its own, as answers.test.ts does.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -107,25 +107,37 @@ test('a working computer: its own page writes, another site\'s page does not, an
   });
 });
 
-test('the hub: no mark is saved from its own computer either, and every copy of a page\'s data says so', { timeout: 90_000 }, async () => {
+test('the hub: a mark is saved there from any computer, kept for the working computers, and no copy of a page\'s data says Save is off', { timeout: 90_000 }, async () => {
   await pages(true, async (port, c) => {
-    const b = (await ask(port, 'GET', '/boards.json')).json;
-    assert.deepEqual([b.local, b.edit], [true, false]);
-    for (const [path, body] of [['/skipped', skip], ['/regression', mark],
-      ['/at/source', JSON.stringify({ feature: 'zz/demo', platform: 'android', jenkins: '' })], ['/cs/correct', JSON.stringify({ product: 'zz', platform: 'android', report: 'r', key: 'k', version: '1' })],
-      ['/escapes/tag', JSON.stringify({ product: 'zz', platform: 'android', code: 'ZZZ000000-0001', reason: 'x' })]]) {
-      const r = await ask(port, 'POST', path, J, body);
-      assert.equal(r.status, 403, path); assert.match(r.json.error, /The hub saves nothing/, path);
+    // (until 2026-12-29 the hub refused every one of these with 「The hub saves nothing」)
+    const R = { 'x-spec-agent-v2-remote': '1' }, b = (await ask(port, 'GET', '/boards.json', R)).json;
+    assert.deepEqual([b.local, b.edit, b.remote, b.hub], [false, true, true, true]);
+    assert.deepEqual([(await ask(port, 'GET', '/boards.json')).json.local, (await ask(port, 'GET', '/quality.json?prod=zz&plat=android', R)).json.can_set], [true, true]);
+    writeFileSync(join(c.root, 'library', 'zz', 'product.json'), '{"name":"ZZ"}');
+    for (const [path, body] of [['/skipped', skip], ['/regression', mark]]) {
+      const r = await ask(port, 'POST', path, { ...J, ...R }, body);
+      assert.equal(r.status, 200, `${path} ${r.text}`); assert.equal(r.json.hub, true);
     }
-    for (const f of ['skipped.json', 'cs-corrections.json', 'escapes.android.json']) assert.equal(existsSync(join(c.root, 'library', 'zz', f)), false, f);
-    assert.equal(existsSync(join(c.root, 'library', 'zz', 'demo', 'regression.json')), false);
-    assert.equal((await ask(port, 'GET', '/zz/demo/android/at/data.json')).json.local, false);   // 「Confirm AT」 stays off
-    // the page, its data.json and the in-place update's data all say Save is off; the version is the shared one
+    assert.equal(JSON.parse(readFileSync(join(c.root, 'library', 'zz', 'skipped.json'), 'utf8')).android[0].title, 'An item');
+    assert.ok(JSON.parse(readFileSync(join(c.root, 'library', 'zz', 'demo', 'regression.json'), 'utf8')).android.since);
+    // a request that cannot be carried out is refused for what is wrong with it, never for where it came from
+    for (const [path, body] of [['/at/source', JSON.stringify({ feature: 'zz/demo', platform: 'android', jenkins: 'not a url or folder!' })], ['/cs/correct', JSON.stringify({ product: 'zz', platform: 'android', report: 'r', key: 'k', version: '1' })],
+      ['/escapes/tag', JSON.stringify({ product: 'zz', platform: 'android', code: 'ZZZ000000-0001', reason: 'x' })]]) {
+      const r = await ask(port, 'POST', path, { ...J, ...R }, body);
+      assert.equal(r.status, 400, path); assert.doesNotMatch(r.json.error, /hub saves nothing|Only this computer/i, path);
+    }
+    for (const f of ['cs-corrections.json', 'escapes.android.json']) assert.equal(existsSync(join(c.root, 'library', 'zz', f)), false, f);
+    // each saved mark is in the journal the working computers fetch, the refused ones are not
+    const saves = (await ask(port, 'GET', '/__saves')).json.entries;
+    assert.deepEqual(saves.map((e: any) => [e.kind, e.by]), [['skip', 'someone on another computer'], ['at-mark', 'someone on another computer']]);
+    assert.equal((await ask(port, 'GET', '/boards.json')).json.saves.saves.length, 2);
+    assert.equal((await ask(port, 'GET', '/zz/demo/android/at/data.json')).json.local, true);   // 「Confirm AT」 may be pressed
+    // the page, its data.json and the in-place update's data all say Save works; the version is the shared one
     const T = '/zz/demo/android/cases';
-    assert.match((await ask(port, 'GET', `${T}/`, { accept: 'text/html' })).text, /"save":false/);
-    assert.equal((await ask(port, 'GET', `${T}/data.json`)).json.save, false);
+    assert.doesNotMatch((await ask(port, 'GET', `${T}/`, { accept: 'text/html' })).text, /"save":false|save_off/);
+    assert.equal((await ask(port, 'GET', `${T}/data.json`)).json.save, true);
     const chk = (await ask(port, 'GET', `${T}/__check?v=x&data=1`)).json;
-    assert.equal(chk.data.save, false);
+    assert.equal(chk.data.save, true);
     assert.equal((await ask(port, 'GET', `${T}/__check?v=${chk.v}&data=1`)).status, 204);
   });
 });

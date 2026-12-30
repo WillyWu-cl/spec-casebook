@@ -327,7 +327,7 @@ When a goal could belong to two capabilities, this is how they divide. The full 
 
 **To do** (`whats-next`)
 - The agent refreshes the summary at device-test wrap-up, after a Save, filing, AT conversion or new AT build
-  reading. **Ask for an update** leaves a request. The server displays saved text and current figures separately.
+  reading, then the overview across products that sums the summaries up. **Ask for an update** leaves a request. The server displays saved text and current figures separately.
 - Say: "Refresh the dashboard summary."
 
 **Crashes and known bugs** (`crash-rate`)
@@ -375,7 +375,12 @@ When a goal could belong to two capabilities, this is how they divide. The full 
   (a Windows computer gets rsync once, with `node scripts/install.ts hub --apply`: it has none of its own). It also happens by itself:
   the small files and small copies of the screenshots after each recorded case and, while `pages.ts` is open, every
   10 minutes for a running feature and every hour for everything; the originals and logs at each checkpoint and
-  wrap-up. To make a computer the hub: `node scripts/hub.ts on`, turn on Remote Login, then `node scripts/pages.ts
+  wrap-up. A file git wrote here (after a pull or a checkout) is not sent over work on the hub that git never had:
+  the push's line names what it held back, and `--git-over-hub` sends it for a person who looked at both.
+  What is saved on the hub's pages (a table, Design decisions, the Dashboard's marks) is kept in the hub's
+  folder and comes back by itself before each push and every 2 minutes while `pages.ts` is open; `node
+  scripts/hub.ts saves` lists what this checkout took and any save it could not take (`take <id>` / `keep <id>`
+  settles one; a taken save is uncommitted until one computer commits it). To make a computer the hub: `node scripts/hub.ts on`, turn on Remote Login, then `node scripts/pages.ts
   --hub` (this checkout's pages and the hub's in one start) or `node scripts/hub.ts serve`; `hub.ts autostart on`
   starts it at login. `node scripts/capabilities.ts hub` says whether this computer is ready for it. Stays yours:
   which computer is the hub, turning on Remote Login, starting it, an optional passcode, and who gets a personal key.
@@ -393,8 +398,9 @@ When a goal could belong to two capabilities, this is how they divide. The full 
   server's own code changes (`pages.ts` or a lib file it imports) it starts again by itself on the same address, with
   nobody signed out (only a change to `lib/supervise.ts` needs Ctrl+C and a new start). A second server for a test goes on its own port (`--port <n>`).
 - **Share on the network** with `--lan`. Other computers need a passcode only when one was set. Pages use
-  plain HTTP. Review saves and AT marks require the working host. Each visitor can change their own browser
-  preferences. The hub accepts To do feedback and rejects table saves. See [permissions](references/data-and-sharing.md).
+  plain HTTP. Review saves, Design saves and the Dashboard's marks work from any computer that has the page open,
+  under the name the reader types. Each visitor can change their own browser preferences. The hub accepts the same
+  saves in its own folder and the working computers fetch them. See [permissions](references/data-and-sharing.md).
 - **Stop**: Ctrl+C in its terminal. The agent stops a server it started for a table once you say you saved, and
   never stops one you started or another feature's without being asked.
 - **One page alone** (rarely needed, no passcode): `review.ts`, `plan-page.ts --serve`, `results-page.ts --serve`,
@@ -403,8 +409,11 @@ When a goal could belong to two capabilities, this is how they divide. The full 
 - Say: "Open the dashboard.", "Start the pages so my colleague can open them.", "Stop the page server."
 
 **Pages** (`node scripts/pages.ts`)
-- The Dashboard opens on 「To do」: per product and platform, an agent's summary of the tasks to plan or do now
-  for the versions under way and for AT, with comments from any reader.
+- The Dashboard opens on 「To do」, a section of its own in the first menu (before the products; no platform, no
+  tabs): one concise page with a card per product and platform (the headline of an agent's summary, the next GM,
+  how many steps block it and who has them). A card opens that one's full list of tasks to plan or do now, with
+  comments from any reader; a folded list gathers what blocks a GM across products, and a menu keeps the page to
+  one person's steps. A product's tab row ends with a 「To do」 link to its own list.
 - 「Wishlist」, the tab right of CS issues: any reader leaves a wish per product and platform (a feature, a
   general modification, a dashboard improvement or other; each kind a sub tab) and filters them by kind and feature.
 - The Dashboard lists every product, platform and table; each table has Cases, Progress, Results, Coverage and Design
@@ -429,8 +438,11 @@ When a goal could belong to two capabilities, this is how they divide. The full 
 - Stays yours: what the rule is. Say: "From now on, <rule>." or "Add <product> as a product."
 
 **Roadmap and entry points** (`scripts/roadmap.ts`, `scripts/entry-points.ts`, `scripts/skip.ts`)
-- GM dates, versions and roadmap items come from the team's Kanban sheet; the pages server re-reads it every 6 hours.
-  `node scripts/roadmap.ts all fetch` reads it now (`--dry-run` previews). A product's toolbar entry points:
+- GM dates, versions and roadmap items come from the team's Kanban sheets; the pages server re-reads them every 6 hours.
+  A product may name several tabs, one per platform or pair (`product.json` › `roadmap.sources`); a tab that cannot
+  be read is named and leaves its platforms as they were. A product or platform with a roadmap and no table still
+  shows its versions on the Dashboard.
+  `node scripts/roadmap.ts all fetch` reads them now (`--dry-run` previews). A product's toolbar entry points:
   `node scripts/entry-points.ts <product> fetch`. Access: none (public sheet exports). Never edited by hand.
 - A roadmap item that gets no table (tested by hand, filed by hand) is marked skipped so the Dashboard lists it apart
   and To do leaves it out: 「Skip」 on Agentic runs (this computer), or `node scripts/skip.ts <product> <platform>
@@ -446,8 +458,8 @@ When a goal could belong to two capabilities, this is how they divide. The full 
 - Bring: the folder of the team's AT repo on this computer (the agent never clones it without your word). It is read
   into `library/<product>/profile/at/<platform>/` (steps and locators only; no test data or credential), and a
   conversion then reads the slice for its feature.
-- Marking a converted table as AT (「Confirm AT」 on the Dashboard, this computer only) and linking its Jenkins job
-  stay yours; reading AT results needs the Jenkins / ReportPortal credentials.
+- Marking a converted table as AT (「Confirm AT」 on the Dashboard, from any computer that has the page open and on
+  the hub) and linking its Jenkins job stay yours; reading AT results needs the Jenkins / ReportPortal credentials.
 - Say: "Read this AT repo into the reference for <product> <platform>.", "Which AT tests already cover <feature>?"
 
 **Disk and what stays local** (`scripts/runs-storage.ts`)

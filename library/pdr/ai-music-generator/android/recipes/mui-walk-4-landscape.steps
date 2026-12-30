@@ -1,0 +1,39 @@
+# MUI walk 4 of 4, part 1: My AI Music and the generator page in landscape.
+# Starts: My AI Music, Generated, the phone already turned (wm fixed-to-user-rotation enabled; wm user-rotation lock 1: tools/mui-walk.sh of run
+# 2026-12-29-mui does it and turns it back). Ends: generator page, landscape. $1 = screenshot prefix.
+# Positions are the A53's in landscape (2400 x 1080): x 230 is the left margin outside the cards, so the drag scrolls the form only.
+wait 1
+texts $1-land-generated
+els my_music
+id tv_my_music_manage
+wait 1.5
+texts $1-land-manage
+els my_music
+id tv_my_music_cancel
+wait 1
+id iv_my_music_back
+waitfor tv_credit_hint --timeout 30
+wait 1
+fingerdrag 230 780 230 200 8
+fingerdrag 230 780 230 200 8
+fingerdrag 230 780 230 200 8
+wait 1
+texts $1-land-bottom
+els tv_
+id iv_language_info
+wait 1.5
+shot $1-land-hint
+tap 230 600
+wait 1
+fingerdrag 230 300 230 900 8
+fingerdrag 230 300 230 900 8
+fingerdrag 230 300 230 900 8
+wait 1
+texts $1-land-top
+els tv_
+id layout_genre_pill
+wait 1.5
+texts $1-land-genre
+els tv_
+id layout_genre_pill
+wait 1

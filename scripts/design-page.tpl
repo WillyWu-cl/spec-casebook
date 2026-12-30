@@ -200,6 +200,11 @@ details.blist > summary { cursor: pointer; color: var(--muted); margin-top: 4px 
 .dc input:invalid { border-color: var(--differs) }
 .byb { font-size: var(--fs-xs); color: var(--muted) }
 .hint { font-size: var(--fs-sm); color: var(--muted); margin: 0 }
+/* under each view's tools: whose name a Save is recorded under, and what became of a save made on the hub (2026-12-29) */
+.saveinfo { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; margin: 8px 0 6px; font-size: var(--fs-sm); color: var(--muted) }
+.saveinfo[hidden], .saveinfo [hidden] { display: none }
+.saveinfo .hubl { flex: 1 1 30ch; min-width: 0; overflow-wrap: anywhere }
+.saveinfo .hubl.conf { color: var(--differs) }
 /* Time and plan usage: the same table as the Progress page, one row per run with design work */
 .usage { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 16px; display: grid; gap: 8px; min-width: 0 }
 .usage h2 { font: 700 var(--fs-lg) var(--display); margin: 0; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap }
@@ -250,6 +255,7 @@ details.blist > summary { cursor: pointer; color: var(--muted); margin-top: 4px 
         <button type="button" class="chip" id="pcopy"></button>
       </div>
     </div>
+    <div class="saveinfo" id="pinfo" hidden><span class="hubl" id="phub" role="status" hidden></span></div>
     <p class="hint" id="phint"></p>
     <div id="pl" style="display:grid;gap:14px"></div>
     <datalist id="whys"></datalist>
@@ -266,6 +272,7 @@ details.blist > summary { cursor: pointer; color: var(--muted); margin-top: 4px 
       <button type="button" class="chip" id="copy"></button>
     </div>
   </div>
+  <div class="saveinfo" id="rinfo" hidden><span class="hubl" id="rhub" role="status" hidden></span></div>
   <div class="grid" id="grid"></div>
   </div>
 </div>
@@ -317,7 +324,13 @@ const T = {
       noroute: 'No way to reach this screen was found. Exclude it, or Include and say in the chat how to get there.',
       fresh: 'Added to Figma after the last scope review.' },
     psave: (n, left, rev) => left ? `Save${n ? ` (${n})` : ''} · ${left} still to decide` : n ? `Save and finish the review (${n})` : rev ? 'Saved' : 'Mark the scope reviewed',
-    save: n => `Save decisions (${n})`, saving: 'Saving…', saveFail: 'Could not save:',
+    save: n => `Save decisions (${n})`, saving: 'Saving…', saveFail: 'Could not save:', savedBut: "Saved for this platform. The other platform's plan does not have these, so nothing changed there for them:",
+    noSaveFile: 'This is a file opened from disk, with no server to save to, so this copies the block: paste it in the chat, or open the Design tab from the pages server (node scripts/pages.ts) to save.',
+    saveNameAsk: 'Your name (this Save is recorded under it; kept in Settings):', saveNameNeed: 'Not saved: this Save needs your name. Set it in Settings.',
+    hubSaved: (w, by, what) => `${what} saved on the hub ${w}${by ? ` by ${by}` : ''}`, hubWhat: { scope: 'Scope', decisions: 'Decisions' },
+    hubTaken: (n, names) => `taken by ${n} computer${n > 1 ? 's' : ''} (${names})`, hubWaiting: names => `not yet taken by ${names}`, hubConflict: (c, w) => `conflict on ${c}, which keeps its own (${w})`,
+    hubKeptOwn: 'kept its own', hubNobody: 'no working computer has asked for it yet', hubSep: [': ', '; '],
+    hereConflict: (w, by, what) => `${what} saved on the hub ${w}${by ? ` by ${by}` : ''} could not be applied to this computer: its design check is not the one that save started from, so it keeps its own. To choose one of the two, run node scripts/hub.ts saves on this computer.`,
     flagT: { area: 'The row only reaches the area (a shared control); the runner brings about the state the frame shows.', variant: 'Drawn beside a reached screen: brought about there.',
       drawing: 'Narrower than a phone: a card or detail drawn on its own. Its texts are still compared where the card appears.', gap: 'No spec agent v2 row reaches it: the analysis adds one.' },
     include: 'Include', exclude: 'Exclude', why: 'Reason (required)', byBoard: r => `Excluded with its board: ${r}`, excludeBoard: 'Exclude board', includeBoard: 'Include board',
@@ -364,7 +377,13 @@ const T = {
       noroute: '找不到到達此畫面的方式。選「排除」，或選「納入」並在對話中說明怎麼到。',
       fresh: '上次範圍審查之後才加到 Figma。' },
     psave: (n, left, rev) => left ? `儲存${n ? `（${n}）` : ''} · 還有 ${left} 個待決定` : n ? `儲存並完成審查（${n}）` : rev ? '已儲存' : '標記範圍已審查',
-    save: n => `儲存決定（${n}）`, saving: '儲存中…', saveFail: '無法儲存：',
+    save: n => `儲存決定（${n}）`, saving: '儲存中…', saveFail: '無法儲存：', savedBut: '這個平台已儲存。另一個平台的計畫沒有以下項目，所以那邊沒有變更：',
+    noSaveFile: '這是從磁碟開啟的檔案，沒有可以儲存的伺服器，所以這裡是複製內容：請貼到對話中，或從頁面伺服器（node scripts/pages.ts）開啟 Design 分頁再儲存。',
+    saveNameAsk: '您的名字（這次儲存會記在這個名字下，並保存在「設定」）：', saveNameNeed: '未儲存：這次儲存需要您的名字，請到「設定」填寫。',
+    hubSaved: (w, by, what) => `${what}已於 ${w} 在 Hub 儲存${by ? `（${by}）` : ''}`, hubWhat: { scope: '範圍', decisions: '決定' },
+    hubTaken: (n, names) => `${n} 台電腦已取回（${names}）`, hubWaiting: names => `尚未取回：${names}`, hubConflict: (c, w) => `${c} 有衝突，保留了自己的版本（${w}）`,
+    hubKeptOwn: '保留自己的版本', hubNobody: '還沒有工作電腦來取', hubSep: ['：', '；'],
+    hereConflict: (w, by, what) => `${w} 在 Hub 儲存的${what}${by ? `（${by}）` : ''}無法套用到這台電腦：這台電腦的設計檢查不是那次儲存的起點，所以保留自己的版本。要二選一，請在這台電腦執行 node scripts/hub.ts saves。`,
     flagT: { area: '案例只到達該區域（共用控制項）；執行者需製造出畫面所示的狀態。', variant: '畫在已到達畫面旁：在那裡製造出此狀態。',
       drawing: '比手機窄：單獨畫出的卡片或細節。其文字仍會在卡片出現處比對。', gap: '沒有測試表案例到達：分析需補上。' },
     include: '納入', exclude: '排除', why: '原因（必填）', byBoard: r => `隨畫板排除：${r}`, excludeBoard: '排除畫板', includeBoard: '納入畫板',
@@ -385,33 +404,86 @@ const VC = v => `var(--${({ bug: 'differs', question: 'question', unreviewed: 'u
 const KN = { en: { state: 'State', appearance: 'Dark / light', size: 'Text size', weight: 'Font weight', radius: 'Corner radius', padding: 'Padding', align: 'Centring', border: 'Border', spacing: 'Spacing', truncated: 'Truncated', control: 'Control', unspecced: 'Extra control', copy: 'Copy', missing: 'Missing', lines: 'Lines', position: 'Position', colour: 'Colour', extra: 'Extra text', sample: 'Sample text', visual: 'Visual' },
   zh: { state: '狀態', appearance: '深色／淺色', size: '文字大小', weight: '字重', radius: '圓角', padding: '內距', align: '置中', border: '邊框', spacing: '按鍵間距', truncated: '截斷', control: '控制項', unspecced: '多出按鍵', copy: '文案', missing: '缺少', lines: '行數', position: '位置', colour: '顏色', extra: '多出文字', sample: '範例文字', visual: '視覺' } };
 const PAGES = window.SPEC_AGENT_V2?.pages ?? {};
-// Save goes to this computer only; a viewer on another computer gets Copy instead (decided once, at load)
-const canSave = D.live && D.save !== false;
+// Save works wherever the page is served (user, 2026-12-29: from any computer that has it open, and on the hub, where
+// it is saved in the hub's folder and the working computers fetch it). Only a copy opened as a file from disk has no
+// server to send to: there the buttons copy the block for the chat, and their title says so (decided once, at load).
+const canSave = !!D.live && D.save !== false && location.protocol !== 'file:';
+// why this page copies its blocks instead of saving them, as the buttons' title: it is a file, with no server
+const copyWhy = () => canSave ? '' : t('noSaveFile');
+// Who saves (2026-12-29). The owner at the pages computer saves as 「user」, as always; a reader on another computer
+// (D.remote) or anyone on the hub (D.hub) saves under the name set on Settings, and the Save is recorded under it (findings.json › decided,
+// plan.json › scope_review.by, the hub's journal), never as the owner's. It is the name the answers and the table's
+// Save remember (spec-agent-v2-q-by): one name per browser. Sent URI-encoded, as a header beside the text block.
+const named = () => canSave && (!!D.remote || !!D.hub);
+const whoKept = () => { try { return localStorage.getItem('spec-agent-v2-q-by') || ''; } catch (e) { return ''; } };
+const whoKeep = v => { try { localStorage.setItem('spec-agent-v2-q-by', v); } catch (e) {} };
+// asked for once, at the first Save with no name set (no field on the page: user, 2026-12-30); null: not given, no Save
+const whoNow = () => { if (!named()) return ''; let n = whoKept().trim();
+  if (!n) { n = (prompt(t('saveNameAsk'), '') || '').replace(/\s+/g, ' ').trim().slice(0, 60); if (!n) { alert(t('saveNameNeed')); return null; } whoKeep(n); }
+  return n; };
+// What became of a Save made on the hub (D.hub_state, from pages.ts; lib/hub-saves.ts). On the hub: the newest save of
+// this design check and the computers that took it, have not yet, or kept their own. On a working computer: a save
+// made on the hub that could not be applied here, because this computer's files are not the ones that save started from.
+function hubLine() {
+  const h = D.hub_state || {}, when = a => cbWhenZ(a, L), what = v => t('hubWhat')[/scope$/.test(v.label || '') ? 'scope' : 'decisions'];
+  if (h.hub) { const v = (h.saves || [])[0]; if (!v) return { text: '' };
+    const parts = [], sep = t('hubSep');
+    if (v.taken.length) parts.push(t('hubTaken')(v.taken.length, v.taken.join(', ')));
+    // (a hub that asks other computers for its passcode: none of them can fetch it; cbHubClosed, cbHubReplaced: page-shared.js.tpl)
+    if (h.closed) parts.push(cbHubClosed(L));
+    else if (v.waiting.length) parts.push(t('hubWaiting')(v.waiting.join(', ')));
+    for (const c of v.conflicts) parts.push(t('hubConflict')(c.computer, c.why === 'kept its own' ? t('hubKeptOwn') : c.why));
+    const back = (v.replaced || []).length > 0; if (back) parts.push(cbHubReplaced(v, L));
+    if (!parts.length) parts.push(t('hubNobody'));
+    return { text: t('hubSaved')(when(v.at), v.by, what(v)) + sep[0] + parts.join(sep[1]), warn: v.conflicts.length > 0 || back }; }
+  const c = (h.conflicts || [])[0];
+  return c ? { text: t('hereConflict')(when(c.at), c.by, what(c)), warn: true } : { text: '' };
+}
+function saveInfo() {
+  const l = hubLine();
+  for (const k of ['p', 'r']) {
+    $(`${k}hub`).hidden = !l.text; $(`${k}hub`).textContent = l.text; $(`${k}hub`).classList.toggle('conf', !!l.warn);
+    $(`${k}info`).hidden = !l.text; }
+}
 let st = '', board = '', kind = '', q = '', open = null, showInfo = true, noBoxes = false;
 const folded = new Set();   // verdict groups folded on the open comparison: kept when it is drawn again
 // the user's decisions: run|screen|id → { v: bug | ok | n/a, ebug: true | false, why, b: the passes' verdict, w0: the
 // saved reason }, each field only when it changes what findings.json holds; kept in this browser until saved
 const DKEY = `design-decisions:${D.feature}:${D.platform}`;
 let DEC = {}; try { DEC = JSON.parse(localStorage.getItem(DKEY) || '{}'); } catch (e) {}
+// the verdicts a decision can be saved with. A reason alone stands only on one of them: on a question or an unreviewed
+// item it was counted, sent as `: question: <reason>`, refused by design.ts and cleared as if saved (2026-12-29)
+const DECV = ['bug', 'ok', 'n/a'];
+// … unless the item has a saved reason (w0): its field is drawn whatever the verdict, so what is typed there stays
+// until a verdict is pressed (it was dropped at each key and lost at the next redraw); it is kept, not counted and not
+// sent. decSends: a decision Save or Copy hands over
+const decSends = d => DECV.includes(d.v ?? d.b) && (d.v !== undefined || d.why !== undefined) || d.ebug !== undefined;
+const decTidy = (kk, verdict) => { const x = DEC[kk]; for (const f of ['v', 'ebug', 'why']) if (x[f] === undefined) delete x[f];
+  if (x.ebug !== undefined && (x.v ?? verdict) !== 'bug') delete x.ebug;
+  if (x.why !== undefined && !DECV.includes(x.v ?? verdict) && !x.w0) delete x.why;
+  if (x.v === undefined && x.ebug === undefined && x.why === undefined) delete DEC[kk]; };
+for (const [kk, x] of Object.entries(DEC)) if (x && typeof x === 'object') decTidy(kk, x.b); else delete DEC[kk];   // one kept by an older page
 const saveDec = () => { try { localStorage.setItem(DKEY, JSON.stringify(DEC)); } catch (e) {} copyBtn(); };
 const dkey = (s, it) => `${s.run}|${s.id}|${it.id}`;
 function copyBtn() {
-  const n = Object.keys(DEC).length, b = $('copy');
+  const n = Object.values(DEC).filter(decSends).length, b = $('copy');
   // always there, greyed out with nothing to save, so the bar does not shift (user, 2026-11-04)
-  b.disabled = !n; b.textContent = canSave ? t('save')(n) : t('copy')(n);
-  const d = $('dsave'); if (d) { d.disabled = b.disabled; d.textContent = b.textContent; }
+  b.disabled = !n; b.textContent = canSave ? t('save')(n) : t('copy')(n); b.title = copyWhy();
+  const d = $('dsave'); if (d) { d.disabled = b.disabled; d.textContent = b.textContent; d.title = b.title; }
 }
 $('copy').onclick = async () => {
   const lines = [`DESIGN DECISIONS ${D.feature} ${D.platform}`];
   const whyOf = d => (d.why ?? d.w0 ?? '').replace(/\s+/g, ' ').trim();
   const bad = Object.values(DEC).filter(d => d.b === 'bug' && (d.v === 'ok' || d.v === 'n/a') && !whyOf(d));
   if (bad.length) { alert(t('needDecWhy')(bad.length)); return; }
-  for (const [k, d] of Object.entries(DEC)) { const [run, scr, id] = k.split('|'), v = d.v ?? d.b;
-    if (v && (d.v || d.why !== undefined)) lines.push(`${run} ${scr} ${id}: ${v}${whyOf(d) ? `: ${whyOf(d)}` : ''}`);
+  // an id is the app's own text for an extra item (`extra:join an organization`): it may hold a `|` too (2026-12-29)
+  for (const [k, d] of Object.entries(DEC)) { const [run, scr, ...rest] = k.split('|'), id = rest.join('|'), v = d.v ?? d.b;
+    if (DECV.includes(v) && (d.v || d.why !== undefined)) lines.push(`${run} ${scr} ${id}: ${v}${whyOf(d) ? `: ${whyOf(d)}` : ''}`);
     if (d.ebug === true) lines.push(`${run} ${scr} ${id}: eBug`); else if (d.ebug === false) lines.push(`${run} ${scr} ${id}: no eBug`); }
   if (canSave) {
+    const by = whoNow(); if (by === null) return;
     $('copy').disabled = true; $('copy').textContent = t('saving');
-    try { await post('decide', lines.join('\n')); DEC = {}; saveDec(); location.reload(); } catch (e) { alert(`${t('saveFail')}\n${e.message}`); $('copy').disabled = false; copyBtn(); }
+    try { await post('decide', lines.join('\n'), by); DEC = Object.fromEntries(Object.entries(DEC).filter(([, d]) => !decSends(d))); saveDec(); location.reload(); } catch (e) { alert(`${t('saveFail')}\n${e.message}`); $('copy').disabled = false; copyBtn(); }
     return;
   }
   try { await navigator.clipboard.writeText(lines.join('\n')); $('copy').textContent = t('copied'); setTimeout(copyBtn, 1500); } catch (e) { prompt('', lines.join('\n')); }
@@ -476,22 +548,25 @@ $('pboard').onchange = e => { pboard = e.target.value; planList(); };
 $('psort').onchange = e => { psort = e.target.value; try { localStorage.setItem('design-sort', psort); } catch (e) {} planView(); };
 $('pq').oninput = e => { pq = e.target.value.trim().toLowerCase(); planList(); };
 // Save (served live): the choices go to design.ts scope, which writes plan.json; the scope counts as reviewed once no
-// screen still needs a decision. Opened as a file, the same block is copied for the chat instead.
+// screen still needs a decision. Opened as a file from disk, the same block is copied for the chat instead.
 const pbtn = () => { const n = changedIds().length, left = D.screens.filter(lookOf).length, b = $('pcopy');
-  b.textContent = canSave ? t('psave')(n, left, !!D.review) : t('pcopy')(n); b.disabled = canSave && !n && (left || D.review);
+  b.textContent = canSave ? t('psave')(n, left, !!D.review) : t('pcopy')(n); b.disabled = canSave && !n && (left || D.review); b.title = copyWhy();
   // nothing to decide and nothing changed, but never reviewed: the button marks it reviewed, so it must not read "Saved"
   b.classList.toggle('go', !left && (!!n || !D.review)); };
-// a saved choice is gone from this browser; the page then shows what plan.json holds
-const post = async (cmd, block) => { const r = await fetch(`apply/${cmd}`, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: block });
+// a saved choice is gone from this browser; the page then shows what plan.json holds. A line design.ts could not
+// apply is a failed save (its error is shown and the choices stay); one it left out on the twin platform alone comes
+// back as `skipped` and is shown before the reload (2026-12-29: both were dropped without a word)
+const post = async (cmd, block, by) => { const r = await fetch(`apply/${cmd}`, { method: 'POST', headers: { 'content-type': 'text/plain', ...(by ? { 'x-spec-agent-v2-by': encodeURIComponent(by) } : {}) }, body: block });
   const j = await r.json().catch(() => ({ error: r.statusText })); if (!r.ok || j.error) throw new Error(j.error || r.statusText); return j; };
 $('pcopy').onclick = async () => {
   const ids = changedIds(), bad = ids.filter(id => SC[id].x && !SC[id].why.trim());
   if (bad.length) { alert(t('needWhy')(bad.length)); return; }
   const done = !D.screens.some(lookOf);
   const block = [`DESIGN SCOPE ${D.feature} both`, ...ids.map(id => SC[id].x ? `exclude ${id}: ${SC[id].why.trim()}` : `include ${id}`), ...(done ? ['reviewed'] : [])].join('\n');
-  if (canSave) {   // as the decisions button: the hub and other computers copy, they cannot save (2026-12-28)
+  if (canSave) {   // as the decisions button: every served page saves, the hub's and another computer's too (2026-12-29)
+    const by = whoNow(); if (by === null) return;
     $('pcopy').disabled = true; $('pcopy').textContent = t('saving');
-    try { await post('scope', block); SC = {}; saveSc(); location.reload(); } catch (e) { alert(`${t('saveFail')}\n${e.message}`); pbtn(); }
+    try { const j = await post('scope', block, by); if (j.skipped?.length) alert(`${t('savedBut')}\n${j.skipped.join('\n')}`); SC = {}; saveSc(); location.reload(); } catch (e) { alert(`${t('saveFail')}\n${e.message}`); pbtn(); }
     return;
   }
   try { await navigator.clipboard.writeText(block); $('pcopy').textContent = t('copied'); setTimeout(pbtn, 1500); } catch (e) { prompt('', block); }
@@ -655,7 +730,7 @@ function render() {
   $('eyebrow').textContent = t('eyebrow'); $('h1').textContent = t('title')(D.title); $('q').placeholder = t('search');
   runUi(D.missing || view === 'results');
   if (D.missing) { $('meta').textContent = t('noPlan'); $('resv').hidden = true; return; }
-  renderUsage();
+  renderUsage(); saveInfo();
   $('views').innerHTML = ['plan', 'results'].map(v => `<button type="button" data-v="${v}" aria-pressed="${view === v}">${esc(t('views')[v])}</button>`).join('');
   $('views').querySelectorAll('button').forEach(b => b.onclick = () => { view = b.dataset.v; try { localStorage.setItem(VKEY, view); } catch (e) {} render(); });
   $('planv').hidden = view !== 'plan'; $('resv').hidden = view !== 'results';
@@ -972,9 +1047,7 @@ function detail(id) {
     const k = d.dataset.k, it = s.items.find(i => dkey(s, i) === k);
     // one problem on several screens is one eBug (user, 2026-11-30): a decision on it is made for every item linked to it
     const all = linked(s, it);
-    const tidy = (kk, i) => { const x = DEC[kk]; for (const f of ['v', 'ebug', 'why']) if (x[f] === undefined) delete x[f];
-      if (x.ebug !== undefined && (x.v ?? i.verdict) !== 'bug') delete x.ebug;
-      if (x.v === undefined && x.ebug === undefined && x.why === undefined) delete DEC[kk]; };
+    const tidy = (kk, i) => decTidy(kk, i.verdict);
     const base = (kk, i) => ({ b: i.verdict, ...(i.why ? { w0: i.why } : {}), ...(DEC[kk] ?? {}) });
     const each = f => { for (const [x, i] of all) { const kk = dkey(x, i); DEC[kk] = f(base(kk, i), i); tidy(kk, i); } saveDec(); };
     d.querySelectorAll('button').forEach(b => b.onclick = e => { e.stopPropagation(); const x = b.dataset.v, back = base(k, it).v === x || x === it.verdict;
@@ -1067,7 +1140,7 @@ addEventListener('hashchange', fromHash);
 // changed and nothing in it is being typed in (decisions are kept in DEC either way)
 if (window.SPEC_AGENT_V2) SPEC_AGENT_V2.onData = d => {
   const was = open && JSON.stringify(D.screens?.find(s => s.id === open));
-  const save = D.save; D = d; D.save = save; render();   // whether this reader can save was decided for the page, not by a data update (2026-12-28)
+  D = d; render();   // (whether this page can save was decided once, at load: canSave)
   if (open && $('dlg').open && JSON.stringify(D.screens?.find(s => s.id === open)) !== was && !$('dlg').contains(document.activeElement))
     setTimeout(() => open && detail(open));   // after SPEC_AGENT_V2.quiet: detail() adds listeners, so it is drawn whole
 };

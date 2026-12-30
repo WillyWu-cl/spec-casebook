@@ -1,0 +1,1169 @@
+{
+ "spec_folder": "specs/2026-12-29",
+ "platform": "ios",
+ "inventory": "specs/2026-12-29/extracted/inventory.json",
+ "entries": [
+  {
+   "group": "C-5907e7",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "AI Smart Tools",
+   "label": "choice of 3: 「USA Winner」 「Team ARG」 「USA Cam」",
+   "set": true,
+   "instances": 3,
+   "screens": [
+    "Launcher_2026_09"
+   ],
+   "controls": [
+    "K-901d38",
+    "K-71119d",
+    "K-89eb6a"
+   ],
+   "app": [],
+   "press": "n/a: other feature: another Launcher shortcut or card"
+  },
+  {
+   "group": "K-7205df",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "btn",
+   "label": "New Project",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_2026_09"
+   ],
+   "controls": [
+    "K-f6da05"
+   ],
+   "app": [],
+   "press": "n/a: other feature: another Launcher shortcut or card"
+  },
+  {
+   "group": "K-bb379b",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "btn",
+   "label": "Add to Timeline",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Produce"
+   ],
+   "controls": [
+    "K-bc8d5b"
+   ],
+   "app": [],
+   "press": "n/a: other feature: the produce page's own button (drawn as 「Continue with another」)"
+  },
+  {
+   "group": "K-732b91",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut",
+    "d-ratio",
+    "d-timeline"
+   ],
+   "name": "Button/Preview",
+   "label": "",
+   "set": false,
+   "instances": 8,
+   "screens": [
+    "Photo enhance"
+   ],
+   "controls": [
+    "K-d5e578",
+    "K-453b55",
+    "K-73bfb1"
+   ],
+   "app": [],
+   "press": "TC-023, TC-041"
+  },
+  {
+   "group": "K-190696",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "Button/ViewMore",
+   "label": "View more",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Launcher_2026_09"
+   ],
+   "controls": [
+    "K-5a6a40",
+    "K-d76733"
+   ],
+   "app": [],
+   "press": "n/a: other feature: another Launcher shortcut or card"
+  },
+  {
+   "group": "C-3269d3",
+   "kind": "item",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "Launcher_icon",
+   "label": "choice of 5: 「Home」 「AI Magic」 「Template」 「Project」 …",
+   "set": true,
+   "instances": 5,
+   "screens": [
+    "Launcher_2026_09"
+   ],
+   "controls": [
+    "K-8c5464",
+    "K-6e4081",
+    "K-61a250",
+    "K-7ba124",
+    "K-b91bea"
+   ],
+   "app": [],
+   "press": "TC-019",
+   "how": "label"
+  },
+  {
+   "group": "K-5c441b",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "Nav/Bottom",
+   "label": "Home",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_2026_09"
+   ],
+   "controls": [
+    "K-872e32"
+   ],
+   "app": [],
+   "press": "n/a: other feature: another Launcher shortcut or card"
+  },
+  {
+   "group": "K-f0e5f1",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "Nav/Top/Feature",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Produce"
+   ],
+   "controls": [
+    "K-b8e3e6"
+   ],
+   "app": [],
+   "press": "n/a: other feature: the produce page's own top bar"
+  },
+  {
+   "group": "K-614518",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "Nav/Top/Launcher",
+   "label": "Try Pro+ 7 days for free",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_2026_09"
+   ],
+   "controls": [
+    "K-29a242"
+   ],
+   "app": [],
+   "press": "n/a: other feature: the Launcher's Pro+ button"
+  },
+  {
+   "group": "K-0a09bf",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut",
+    "d-ratio",
+    "d-timeline"
+   ],
+   "name": "Nav/Top/Result",
+   "label": "Export",
+   "set": false,
+   "instances": 15,
+   "screens": [
+    "Photo enhance",
+    "Google Pixel 2 - 1",
+    "Google Pixel 2 - 2",
+    "Timeline_defualt"
+   ],
+   "controls": [
+    "K-471415",
+    "K-08cd4d",
+    "K-72c40d"
+   ],
+   "app": [],
+   "press": "TC-043",
+   "how": "arrow"
+  },
+  {
+   "group": "K-019f5c",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "round/ic_ai_enhancement",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_2026_09"
+   ],
+   "controls": [
+    "K-2a6e43"
+   ],
+   "app": [],
+   "press": "TC-039",
+   "how": "arrow"
+  },
+  {
+   "group": "K-12bb35",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "round/ic_auto_edit",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_2026_09"
+   ],
+   "controls": [
+    "K-f24730"
+   ],
+   "app": [],
+   "press": "n/a: other feature: another Launcher shortcut or card"
+  },
+  {
+   "group": "K-59b4e2",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "round/ic_camera",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Add Media"
+   ],
+   "controls": [
+    "K-18551b"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Add Media's camera button"
+  },
+  {
+   "group": "K-d14759",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "round/ic_chevron_down",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Add Media"
+   ],
+   "controls": [
+    "K-d3e036"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Add Media's album list"
+  },
+  {
+   "group": "K-1514cf",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "round/ic_chevron_left",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Add Media"
+   ],
+   "controls": [
+    "K-34b5ff"
+   ],
+   "app": [],
+   "press": "TC-024"
+  },
+  {
+   "group": "K-eff379",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "round/ic_chevron_right",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_2026_09"
+   ],
+   "controls": [
+    "K-5d1ed9"
+   ],
+   "app": [],
+   "press": "n/a: other feature: another Launcher shortcut or card"
+  },
+  {
+   "group": "K-7c1435",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "round/ic_cinematic_reel_creator",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_2026_09"
+   ],
+   "controls": [
+    "K-f1531f"
+   ],
+   "app": [],
+   "press": "n/a: other feature: another Launcher shortcut or card"
+  },
+  {
+   "group": "K-f4041e",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "round/ic_image",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Add Media"
+   ],
+   "controls": [
+    "K-b6d557"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Add Media's Photo tab"
+  },
+  {
+   "group": "K-15075b",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "round/ic_image2video",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_2026_09"
+   ],
+   "controls": [
+    "K-55631d"
+   ],
+   "app": [],
+   "press": "n/a: other feature: another Launcher shortcut or card"
+  },
+  {
+   "group": "K-3cd6f1",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "round/ic_motion_swap",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_2026_09"
+   ],
+   "controls": [
+    "K-bb72d9"
+   ],
+   "app": [],
+   "press": "n/a: other feature: another Launcher shortcut or card"
+  },
+  {
+   "group": "K-579e35",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "round/ic_slider",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Add Media"
+   ],
+   "controls": [
+    "K-642542"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Add Media's filter button"
+  },
+  {
+   "group": "K-18c0b7",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "round/ic_speech_2_text",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_2026_09"
+   ],
+   "controls": [
+    "K-3a1b03"
+   ],
+   "app": [],
+   "press": "n/a: other feature: another Launcher shortcut or card"
+  },
+  {
+   "group": "K-04b80b",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "round/ic_text2video",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_2026_09"
+   ],
+   "controls": [
+    "K-b35da1"
+   ],
+   "app": [],
+   "press": "n/a: other feature: another Launcher shortcut or card"
+  },
+  {
+   "group": "K-adc40f",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "round/ic_video enhancer",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_2026_09"
+   ],
+   "controls": [
+    "K-dac6cd"
+   ],
+   "app": [],
+   "press": "n/a: other feature: another Launcher shortcut or card"
+  },
+  {
+   "group": "K-846044",
+   "kind": "button",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "round/ic_video_edit_by_chat",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_2026_09"
+   ],
+   "controls": [
+    "K-f0e960"
+   ],
+   "app": [],
+   "press": "n/a: other feature: another Launcher shortcut or card"
+  },
+  {
+   "group": "C-1c7444",
+   "kind": "item",
+   "board": "d-shortcut",
+   "boards": [
+    "d-shortcut"
+   ],
+   "name": "thumb_media",
+   "label": "choice of 15",
+   "set": true,
+   "instances": 30,
+   "screens": [
+    "Add Media"
+   ],
+   "controls": [
+    "K-0d1b55",
+    "K-375641",
+    "K-561cc6",
+    "K-121b5d",
+    "K-325639",
+    "K-591ccb",
+    "K-061b4a",
+    "K-2e5633",
+    "K-4d1cb8",
+    "K-8322cb",
+    "K-a14e99",
+    "K-c8152b",
+    "K-8622cf",
+    "K-ae4eae",
+    "K-cd1532"
+   ],
+   "app": [],
+   "press": "TC-039"
+  },
+  {
+   "group": "K-d6e5aa",
+   "kind": "toggle",
+   "board": "d-timeline",
+   "boards": [
+    "d-timeline"
+   ],
+   "name": "checkbox",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Timeline_defualt"
+   ],
+   "controls": [
+    "K-935841"
+   ],
+   "app": [],
+   "press": "TC-006"
+  },
+  {
+   "group": "K-b05594",
+   "kind": "button",
+   "board": "d-timeline",
+   "boards": [
+    "d-timeline"
+   ],
+   "name": "Nav/Top/Result",
+   "label": "Reset",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Photo enhance"
+   ],
+   "controls": [
+    "K-55067e"
+   ],
+   "app": [],
+   "press": "TC-025",
+   "how": "arrow"
+  },
+  {
+   "group": "C-be8f8b",
+   "kind": "button",
+   "board": "d-timeline",
+   "boards": [
+    "d-timeline"
+   ],
+   "name": "round/ic_add",
+   "label": "choice of 2",
+   "set": true,
+   "instances": 12,
+   "screens": [
+    "Timeline_defualt"
+   ],
+   "controls": [
+    "K-6be5d3",
+    "K-a871f4"
+   ],
+   "app": [],
+   "press": "n/a: other feature: a general editor control, not changed by Photo Enhance"
+  },
+  {
+   "group": "K-ba56ee",
+   "kind": "button",
+   "board": "d-timeline",
+   "boards": [
+    "d-timeline"
+   ],
+   "name": "round/ic_add keyframe",
+   "label": "",
+   "set": false,
+   "instances": 6,
+   "screens": [
+    "Timeline_defualt"
+   ],
+   "controls": [
+    "K-28d577"
+   ],
+   "app": [],
+   "press": "n/a: other feature: a general editor control, not changed by Photo Enhance"
+  },
+  {
+   "group": "K-1556a1",
+   "kind": "button",
+   "board": "d-timeline",
+   "boards": [
+    "d-timeline"
+   ],
+   "name": "round/ic_ai_enhancement",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Timeline_defualt"
+   ],
+   "controls": [
+    "K-5dace7",
+    "K-58acdf"
+   ],
+   "app": [],
+   "press": "n/a: the enhance icon on the clip, not tappable (read by TC-010, TC-011)"
+  },
+  {
+   "group": "K-23c58e",
+   "kind": "button",
+   "board": "d-timeline",
+   "boards": [
+    "d-timeline"
+   ],
+   "name": "round/ic_chevron_left",
+   "label": "",
+   "set": false,
+   "instances": 6,
+   "screens": [
+    "Timeline_defualt"
+   ],
+   "controls": [
+    "K-643e8f"
+   ],
+   "app": [],
+   "press": "n/a: other feature: a general editor control, not changed by Photo Enhance"
+  },
+  {
+   "group": "K-0b80ba",
+   "kind": "button",
+   "board": "d-timeline",
+   "boards": [
+    "d-timeline"
+   ],
+   "name": "round/ic_drag_preview",
+   "label": "",
+   "set": false,
+   "instances": 6,
+   "screens": [
+    "Timeline_defualt"
+   ],
+   "controls": [
+    "K-96f2de"
+   ],
+   "app": [],
+   "press": "n/a: other feature: a general editor control, not changed by Photo Enhance"
+  },
+  {
+   "group": "K-b95018",
+   "kind": "button",
+   "board": "d-timeline",
+   "boards": [
+    "d-timeline"
+   ],
+   "name": "round/ic_full screen",
+   "label": "",
+   "set": false,
+   "instances": 6,
+   "screens": [
+    "Timeline_defualt"
+   ],
+   "controls": [
+    "K-8c8850"
+   ],
+   "app": [],
+   "press": "TC-029"
+  },
+  {
+   "group": "K-cc7a49",
+   "kind": "button",
+   "board": "d-timeline",
+   "boards": [
+    "d-timeline"
+   ],
+   "name": "round/ic_pin_filled",
+   "label": "",
+   "set": false,
+   "instances": 6,
+   "screens": [
+    "Timeline_defualt"
+   ],
+   "controls": [
+    "K-c2c365"
+   ],
+   "app": [],
+   "press": "n/a: other feature: a general editor control, not changed by Photo Enhance"
+  },
+  {
+   "group": "K-402a7f",
+   "kind": "button",
+   "board": "d-timeline",
+   "boards": [
+    "d-timeline"
+   ],
+   "name": "round/ic_play",
+   "label": "",
+   "set": false,
+   "instances": 6,
+   "screens": [
+    "Timeline_defualt"
+   ],
+   "controls": [
+    "K-4e93ce"
+   ],
+   "app": [],
+   "press": "n/a: other feature: a general editor control, not changed by Photo Enhance"
+  },
+  {
+   "group": "K-831ee9",
+   "kind": "button",
+   "board": "d-timeline",
+   "boards": [
+    "d-timeline"
+   ],
+   "name": "round/ic_volume",
+   "label": "",
+   "set": false,
+   "instances": 6,
+   "screens": [
+    "Timeline_defualt"
+   ],
+   "controls": [
+    "K-da9abe"
+   ],
+   "app": [],
+   "press": "n/a: other feature: a general editor control, not changed by Photo Enhance"
+  },
+  {
+   "group": "C-0856ff",
+   "kind": "button",
+   "board": "d-timeline",
+   "boards": [
+    "d-timeline"
+   ],
+   "name": "tool_button",
+   "label": "choice of 6: 「Enhance」 「Split」 「Duration」 「Transform」 …",
+   "set": true,
+   "instances": 36,
+   "screens": [
+    "Timeline_defualt"
+   ],
+   "controls": [
+    "K-3a4e7b",
+    "K-2017e7",
+    "K-5c4d95",
+    "K-f4ab89",
+    "K-ca3f1d",
+    "K-fe351c"
+   ],
+   "app": [],
+   "press": "TC-001, TC-003, TC-021",
+   "how": "arrow"
+  },
+  {
+   "group": "K-87abcb",
+   "kind": "button",
+   "board": "pm-flow",
+   "boards": [
+    "pm-flow"
+   ],
+   "name": "cta",
+   "label": "Cancel",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "1_TTS_entry"
+   ],
+   "controls": [
+    "K-a6e864"
+   ],
+   "app": [],
+   "press": "TC-008",
+   "how": "arrow"
+  },
+  {
+   "group": "K-ce7bd7",
+   "kind": "button",
+   "board": "pm-flow",
+   "boards": [
+    "pm-flow",
+    "pm-fullscreen"
+   ],
+   "name": "DownToolBar-buttons/btn_fullscreen_n",
+   "label": "",
+   "set": false,
+   "instances": 8,
+   "screens": [
+    "1_TTS_entry"
+   ],
+   "controls": [
+    "K-906b72",
+    "K-cb5af8"
+   ],
+   "app": [],
+   "press": "TC-029",
+   "how": "arrow"
+  },
+  {
+   "group": "C-f6817f",
+   "kind": "button",
+   "board": "pm-flow",
+   "boards": [
+    "pm-flow"
+   ],
+   "name": "Frame 8785",
+   "label": "choice of 2: 「Photo Enhance」 「AI Color」",
+   "set": true,
+   "instances": 2,
+   "screens": [
+    "Frame 8786"
+   ],
+   "controls": [
+    "K-81dc43",
+    "K-b4402c"
+   ],
+   "app": [],
+   "press": "TC-003",
+   "how": "arrow"
+  },
+  {
+   "group": "K-a2a231",
+   "kind": "button",
+   "board": "pm-flow",
+   "boards": [
+    "pm-flow",
+    "pm-fullscreen"
+   ],
+   "name": "LeftTool-buttons/btn_delete_n",
+   "label": "",
+   "set": false,
+   "instances": 8,
+   "screens": [
+    "1_TTS_entry"
+   ],
+   "controls": [
+    "K-6a3cdf",
+    "K-357897"
+   ],
+   "app": [],
+   "press": "n/a: other feature: a general editor control, not changed by Photo Enhance"
+  },
+  {
+   "group": "K-872339",
+   "kind": "button",
+   "board": "pm-flow",
+   "boards": [
+    "pm-flow",
+    "pm-fullscreen"
+   ],
+   "name": "LeftTool-buttons/btn_home_n",
+   "label": "",
+   "set": false,
+   "instances": 8,
+   "screens": [
+    "1_TTS_entry"
+   ],
+   "controls": [
+    "K-41f15e",
+    "K-a7fb0c"
+   ],
+   "app": [],
+   "press": "TC-019"
+  },
+  {
+   "group": "K-28d848",
+   "kind": "button",
+   "board": "pm-flow",
+   "boards": [
+    "pm-flow",
+    "pm-fullscreen"
+   ],
+   "name": "LeftTool-buttons/btn_redo_n",
+   "label": "",
+   "set": false,
+   "instances": 8,
+   "screens": [
+    "1_TTS_entry"
+   ],
+   "controls": [
+    "K-6bf5f6",
+    "K-56310b"
+   ],
+   "app": [],
+   "press": "TC-017"
+  },
+  {
+   "group": "K-069e0c",
+   "kind": "button",
+   "board": "pm-flow",
+   "boards": [
+    "pm-flow",
+    "pm-fullscreen"
+   ],
+   "name": "LeftTool-buttons/btn_undo_n",
+   "label": "",
+   "set": false,
+   "instances": 8,
+   "screens": [
+    "1_TTS_entry"
+   ],
+   "controls": [
+    "K-f2cae7",
+    "K-ac7db9"
+   ],
+   "app": [],
+   "press": "TC-017"
+  },
+  {
+   "group": "K-ddba3c",
+   "kind": "button",
+   "board": "pm-flow",
+   "boards": [
+    "pm-flow",
+    "pm-fullscreen"
+   ],
+   "name": "RightTool-buttons/btn_more_n",
+   "label": "",
+   "set": false,
+   "instances": 8,
+   "screens": [
+    "1_TTS_entry"
+   ],
+   "controls": [
+    "K-0dcc5e",
+    "K-51bc18"
+   ],
+   "app": [],
+   "press": "n/a: other feature: a general editor control, not changed by Photo Enhance"
+  },
+  {
+   "group": "K-d70ef7",
+   "kind": "button",
+   "board": "pm-flow",
+   "boards": [
+    "pm-flow",
+    "pm-fullscreen"
+   ],
+   "name": "RightTool-buttons/btn_play_n",
+   "label": "",
+   "set": false,
+   "instances": 8,
+   "screens": [
+    "1_TTS_entry"
+   ],
+   "controls": [
+    "K-081895",
+    "K-55fe21"
+   ],
+   "app": [],
+   "press": "TC-029"
+  },
+  {
+   "group": "K-34a76e",
+   "kind": "button",
+   "board": "pm-flow",
+   "boards": [
+    "pm-flow",
+    "pm-fullscreen"
+   ],
+   "name": "RightTool-buttons/btn_produce_n",
+   "label": "",
+   "set": false,
+   "instances": 8,
+   "screens": [
+    "1_TTS_entry"
+   ],
+   "controls": [
+    "K-f9a51e",
+    "K-5323bc"
+   ],
+   "app": [],
+   "press": "TC-020"
+  },
+  {
+   "group": "K-95fb2f",
+   "kind": "button",
+   "board": "pm-flow",
+   "boards": [
+    "pm-flow"
+   ],
+   "name": "round/ic_ai_color",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "1_TTS_entry"
+   ],
+   "controls": [
+    "K-b5991f"
+   ],
+   "app": [],
+   "press": "n/a: other feature: AI Color"
+  },
+  {
+   "group": "K-fede0b",
+   "kind": "button",
+   "board": "pm-flow",
+   "boards": [
+    "pm-flow"
+   ],
+   "name": "round/ic_ai_enhancement",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "1_TTS_entry"
+   ],
+   "controls": [
+    "K-181ef7"
+   ],
+   "app": [],
+   "press": "TC-021"
+  },
+  {
+   "group": "K-a8550b",
+   "kind": "button",
+   "board": "pm-flow",
+   "boards": [
+    "pm-flow",
+    "pm-fullscreen"
+   ],
+   "name": "round/ic_chevron_left",
+   "label": "",
+   "set": false,
+   "instances": 8,
+   "screens": [
+    "1_TTS_entry"
+   ],
+   "controls": [
+    "K-0d381d",
+    "K-5d17b7",
+    "K-1ebb21"
+   ],
+   "app": [],
+   "press": "n/a: other feature: a general editor control, not changed by Photo Enhance"
+  },
+  {
+   "group": "K-810d87",
+   "kind": "button",
+   "board": "pm-flow",
+   "boards": [
+    "pm-flow",
+    "pm-fullscreen"
+   ],
+   "name": "Timeline/btn_intro_n",
+   "label": "Intro",
+   "set": false,
+   "instances": 8,
+   "screens": [
+    "1_TTS_entry"
+   ],
+   "controls": [
+    "K-36bec5",
+    "K-7fe3c5"
+   ],
+   "app": [],
+   "press": "n/a: other feature: a general editor control, not changed by Photo Enhance"
+  },
+  {
+   "group": "C-b9cbf9",
+   "kind": "button",
+   "board": "pm-flow",
+   "boards": [
+    "pm-flow"
+   ],
+   "name": "tool-button",
+   "label": "choice of 5: 「Split」 「Duration」 「Transform」 「Adjust」 …",
+   "set": true,
+   "instances": 16,
+   "screens": [
+    "1_TTS_entry"
+   ],
+   "controls": [
+    "K-a058b4",
+    "K-099e27",
+    "K-b0f030",
+    "K-165f72",
+    "K-ef1df8"
+   ],
+   "app": [],
+   "press": "TC-018"
+  },
+  {
+   "group": "C-af3714",
+   "kind": "button",
+   "board": "pm-flow",
+   "boards": [
+    "pm-flow",
+    "pm-fullscreen"
+   ],
+   "name": "tool-button",
+   "label": "choice of 4: 「Effects」 「Enhance」 「Tools」 「Duplicate」",
+   "set": true,
+   "instances": 16,
+   "screens": [
+    "1_TTS_entry"
+   ],
+   "controls": [
+    "K-a86603",
+    "K-3567f7",
+    "K-8a7708",
+    "K-6c0109",
+    "K-513197",
+    "K-1fd2a1",
+    "K-5118f8",
+    "K-37005a"
+   ],
+   "app": [],
+   "press": "TC-010, TC-018",
+   "how": "arrow"
+  }
+ ]
+}

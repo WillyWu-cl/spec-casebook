@@ -7,7 +7,7 @@
 // Each platform is its own: an item skipped on Android is still listed on iOS. The mark follows the item by its
 // title, whatever version the roadmap moves it to, and a title the sheet later lengthens still matches (as a
 // feature's release.json items do, lib/roadmap.ts). Written by scripts/skip.ts and the Dashboard's Skip button
-// (scripts/pages.ts, this computer only).
+// (scripts/pages.ts: from any computer that has the page open and on the hub, user 2026-12-29; lib/hub-saves.ts).
 import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { LIBRARY, PLATFORMS, writeJson } from './library.ts';

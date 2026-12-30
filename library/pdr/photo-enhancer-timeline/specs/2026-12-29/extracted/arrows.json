@@ -1,0 +1,145 @@
+{
+  "arrows": [
+    {
+      "arrow": "89-17239",
+      "node": "89-17239",
+      "edge": "d-shortcut: ? → Add Media",
+      "expected": "a photo picked → 「Enhancing...」: the progress shows",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "89-17242",
+      "node": "89-17242",
+      "edge": "d-shortcut: Add Media (automatic) → Photo enhance",
+      "expected": "「Enhancing...」 → photo enhance page: the page opens",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "89-17241",
+      "node": "89-17241",
+      "edge": "d-shortcut: Photo enhance · 「Export」 → Produce",
+      "expected": "「Export」 → produce page: Pro+ only",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "89-17238",
+      "node": "89-17238",
+      "edge": "d-shortcut: Launcher_2026_09 · round/ic_ai_enhancement → Add Media",
+      "expected": "Launcher 「Photo Enhance」 → Add Media: Add Media opens",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "101-7791",
+      "node": "101-7791",
+      "edge": "d-timeline: Timeline_defualt · 「Photo Enhance」 → Timeline_defualt",
+      "expected": "「Photo Enhance」 → confirm dialog: the dialog opens",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "101-7796",
+      "node": "101-7796",
+      "edge": "d-timeline: Timeline_defualt (automatic) → Timeline_defualt",
+      "expected": "「Continue」 → processing: the processing box shows",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "101-8006",
+      "node": "101-8006",
+      "edge": "d-timeline: ? → Timeline_defualt",
+      "expected": "processing → applied: the toast and the enhanced photo show",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "203-7958",
+      "node": "203-7958",
+      "edge": "d-timeline: Photo enhance · 「Reset」 → Timeline_defualt",
+      "expected": "「Reset」 → editor: the toast 「Removed Photo Enhance」 shows",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "408-13976",
+      "node": "408-13976",
+      "edge": "d-timeline: Timeline_defualt · 「Split」 → Photo enhance",
+      "expected": "「Photo Enhance」 on an enhanced photo → photo enhance page: the page opens",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "65-6779",
+      "node": "65-6779",
+      "edge": "pm-flow: ? → ",
+      "expected": "main-track photo 「Enhance」 → second layer: the second layer opens",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "65-6780",
+      "node": "65-6780",
+      "edge": "pm-flow: ? → ",
+      "expected": "PiP photo 「Enhance」 → second layer: the second layer opens",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "65-6781",
+      "node": "65-6781",
+      "edge": "pm-flow: 1_TTS_entry · 「Cancel」 → 1_TTS_entry",
+      "expected": "「Continue」 → processing: the processing box shows",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "65-6782",
+      "node": "65-6782",
+      "edge": "pm-flow: ? → 1_TTS_entry",
+      "expected": "processing → applied: the toast shows",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "65-6783",
+      "node": "65-6783",
+      "edge": "pm-flow: 1_TTS_entry · 「Enhance」 → 1_TTS_entry",
+      "expected": "「Enhance」 on an enhanced photo → second layer: the white dot shows",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "65-9989",
+      "node": "65-9989",
+      "edge": "pm-flow: Frame 8786 · 「AI Color」 → 1_TTS_entry",
+      "expected": "「Photo Enhance」 → confirm dialog: the dialog opens",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "91-8359",
+      "node": "91-8359",
+      "edge": "pm-flow: ? → 1_TTS_entry",
+      "expected": "「Reset」 → editor: the toast 「Removed Photo Enhance」 shows",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "91-8364",
+      "node": "91-8364",
+      "edge": "pm-flow: 1_TTS_entry (automatic) → 90:7162 Rectangle 730",
+      "expected": "「Photo Enhance」 on an enhanced photo → its page: the page opens",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "91-8366",
+      "node": "91-8366",
+      "edge": "pm-flow: ? → 1_TTS_entry",
+      "expected": "✕ → editor: the enhancement is kept (‹ in the Design)",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "65-6786",
+      "node": "65-6786",
+      "edge": "pm-fullscreen: 1_TTS_entry · DownToolBar-buttons/btn_fullscreen_n → 65:6774 U-2025-02-13(1) 1",
+      "expected": "full-screen button → full-screen preview: the preview fills the screen",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "65-6787",
+      "node": "65-6787",
+      "edge": "pm-fullscreen: ? → Frame 34",
+      "expected": "screenshot in full screen → dialog: the upgrade dialog opens",
+      "source": "figma-inventory"
+    }
+  ],
+  "count": 20
+}

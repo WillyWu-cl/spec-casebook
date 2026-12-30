@@ -149,7 +149,7 @@ const T = {
     allSeg: 'All segments', allDisp: 'All dispositions', search: 'Search ID, section, action, result or eBug', only: 'With screenshots only',
     compact: 'Compact list', attention: 'Needs attention', noBugF: 'Fail with no eBug', gone: n => `Screenshots for ${n} cases stay on the computer that ran the test, so they are not shown here.`, notHere: 'not on this computer',
     shown: (n, m) => `${n} of ${m}`, pre: 'Precondition', action: 'Action', expected: 'Expected result', actual: 'What happened', why: 'Blocked because',
-    files: 'Other evidence', none: 'No case matches these filters.', noRuns: 'No run has recorded results yet (runs/*/results.csv).',
+    files: 'Other evidence', none: 'No case matches these filters.', noRuns: 'No run has recorded results yet (runs/*/results.csv).', runFail: n => `Could not read 「${n}」 from the server: the sign-in may have ended, or the server stopped. Reload the page to try again.`,
     review: 'cases', plan: 'progress', runPlan: 'Progress of this run', spec: 'coverage', report: 'report.md in the run folder', at: 'recorded', prio: 'priority', needs: 'needs', shot: 'screenshots',
     aria: { lang: 'Language', rchips: 'Result', seg: 'Segment', disp: 'Disposition', ev: 'Evidence', lb: 'Screenshot', lbprev: 'Previous screenshot', lbnext: 'Next screenshot', lbclose: 'Close' },
     problem: 'Problem', problems: 'Problems', seen: 'What the run recorded', ebug: 'eBug', kind: { filed: 'filed from this run', known: 'existing ticket', mentioned: 'named in the result' }, noBug: 'No eBug linked', held: 'PM question · not filed', withBug: 'With an eBug',
@@ -166,7 +166,7 @@ const T = {
     allSeg: '全部段落', allDisp: '全部歸類', search: '搜尋 ID、區段、操作、結果或 eBug', only: '只看有截圖的',
     compact: '精簡清單', attention: '需要處理', noBugF: '失敗但沒有 eBug', gone: n => `${n} 個案例的截圖留在執行測試的電腦上，這裡不會顯示。`, notHere: '不在這台電腦上',
     shown: (n, m) => `${n} / ${m}`, pre: '前置條件', action: '操作', expected: '預期結果', actual: '實際情況', why: '受阻原因',
-    files: '其他證據', none: '沒有符合篩選條件的案例。', noRuns: '還沒有任何執行記錄結果（runs/*/results.csv）。',
+    files: '其他證據', none: '沒有符合篩選條件的案例。', noRuns: '還沒有任何執行記錄結果（runs/*/results.csv）。', runFail: n => `無法從伺服器讀取「${n}」：登入可能已過期，或伺服器已停止。請重新載入頁面再試一次。`,
     review: '案例', plan: '進度', runPlan: '這次執行的進度', spec: '覆蓋率', report: '執行資料夾內的 report.md', at: '記錄於', prio: '優先度', needs: '需要', shot: '張截圖',
     aria: { lang: '語言', rchips: '結果', seg: '段落', disp: '歸類', ev: '證據', lb: '截圖', lbprev: '上一張截圖', lbnext: '下一張截圖', lbclose: '關閉' },
     problem: '問題', problems: '問題', seen: '執行紀錄', ebug: 'eBug', kind: { filed: '本次執行開立', known: '既有單', mentioned: '結果中提及' }, noBug: '未連結 eBug', held: 'PM 問題 · 未開單', withBug: '有 eBug 的',
@@ -231,7 +231,14 @@ let compact = false; try { compact = !!localStorage.getItem('results-compact'); 
 const flip = new Set(), isOpen = id => compact ? flip.has(id) : !flip.has(id);
 // another run's cases are fetched when it is opened, and kept (a static results.html has them all)
 const loaded = {};
-async function ensure(r) { if (!r || r.cases) return; if (!loaded[r.id]) { const x = await fetch(`run.json?id=${encodeURIComponent(r.id)}`, { cache: 'no-store' }); loaded[r.id] = await x.json(); } r.cases = loaded[r.id]; }
+// Only a list of cases is kept (2026-12-29): a refusal (401 { error, signin } once a sign-in ended, 404 for a run that
+// is gone) was stored as the run's cases and never asked for again, so the run could not be shown until a reload.
+async function ensure(r) { if (!r || r.cases) return; if (!loaded[r.id]) { const x = await fetch(`run.json?id=${encodeURIComponent(r.id)}`, { cache: 'no-store' }), j = x.ok ? await x.json().catch(() => null) : null;
+  if (!Array.isArray(j)) throw new Error(`run.json ${x.status}`); loaded[r.id] = j; } r.cases = loaded[r.id]; }
+// have(r): r's cases are here. A run that could not be read is named in the header's note (`fail`), the page stays on
+// the run it shows, and the next choice of that run asks the server again.
+let fail = null;
+const have = async r => { try { await ensure(r); fail = null; return true; } catch (e) { fail = r; return false; } };
 // Progress shows a run that has a phase (its run-state names one: P1, R2, MUI); design passes and rechecks have none
 const planOf = r => PAGES.plan && r.phase ? `${PAGES.plan}?run=${encodeURIComponent(r.phase)}` : '';
 const runName = r => r.all ? t('latest') : r.phase || r.id.replace(/^\d{4}-\d{2}-\d{2}-/, '').toUpperCase();
@@ -250,13 +257,13 @@ function header() {
   $('runl').textContent = t('run');
   const opt = (r, i) => `<option value="${i}"${r === run ? ' selected' : ''}>${esc(r.all ? t('latestOpt') : `${runName(r)} · ${cbWhen(r.first).slice(0, 5)} · ${r.n} ${t('cases')}`)}</option>`;
   $('run').innerHTML = ALL().map((r, i) => r.all ? opt(r, i) : '').join('') + (D.runs.length ? `<optgroup label="${esc(t('runsGroup')(D.runs.length))}">${ALL().map((r, i) => r.all ? '' : opt(r, i)).join('')}</optgroup>` : '');
-  if (!run) { $('meta').textContent = ''; $('bar').innerHTML = ''; return; }
+  if (!run) { $('meta').textContent = ''; $('bar').innerHTML = ''; $('note').hidden = !fail; $('note').textContent = fail ? t('runFail')(runName(fail)) : ''; return; }
   $('meta').innerHTML = [run.all ? `<span>${esc(t('latestMeta'))}${run.from?.length ? `, ${t('fromRuns')} <b>${esc(run.from.join(', '))}</b>` : ''}</span>` : `<span>${t('run')} <b>${esc(run.id)}</b></span>`, run.build && `<span>${t('build')} <b>${esc(run.build)}</b></span>`,
     `<span>${t('recorded')} <b>${esc(cbSpan(run.first, run.last, L))}</b></span>`, run.report && `<span>${t('report')}</span>`,
     planOf(run) && `<span><a href="${esc(planOf(run))}">${t('runPlan')} →</a></span>`].filter(Boolean).join('');
-  const gone = run.cases.filter(c => !c.shots.length && c.files.some(f => IMG.test(f))).length;
-  $('note').hidden = !gone; $('note').textContent = gone ? t('gone')(gone) : '';
-  const n = run.cases.length || 1, c = tally(run.cases);
+  const cs = run.cases ?? [], gone = cs.filter(c => !c.shots.length && c.files.some(f => IMG.test(f))).length;
+  $('note').hidden = !gone && !fail; $('note').textContent = [fail ? t('runFail')(runName(fail)) : '', gone ? t('gone')(gone) : ''].filter(Boolean).join(' ');
+  const n = cs.length || 1, c = tally(cs);
   $('bar').innerHTML = RES.filter(r => c[r]).map(r => `<span style="width:${c[r] / n * 100}%;background:${COLOR(r)}" title="${resName(r)} ${c[r]}"></span>`).join('');
 }
 const tally = cs => cs.reduce((m, c) => (m[c.result] = (m[c.result] ?? 0) + 1, m), {});
@@ -309,6 +316,8 @@ function card(c) {
 }
 function list() {
   if (!run) { $('list').innerHTML = `<p class="empty">${t('noRuns')}</p>`; $('count').textContent = ''; return; }
+  // the run the page opened on could not be read: say so where its cases would be, not 「no case matches」
+  if (!run.cases) { $('list').innerHTML = `<p class="empty">${esc(t('runFail')(runName(run)))}</p>`; $('count').textContent = ''; return; }
   const cs = run.cases.filter(match);
   $('count').textContent = t('shown')(cs.length, run.cases.length);
   let html = '', last = null;
@@ -334,7 +343,8 @@ function saveView() {
 async function loadView() {
   let s = location.search.slice(1); if (!s && !location.hash) try { s = sessionStorage.getItem(VIEW) ?? ''; } catch (e) {}
   const u = new URLSearchParams(s);
-  run = ALL().find(r => r.id === u.get('run')) ?? FIRST(); await ensure(run);
+  run = ALL().find(r => r.id === u.get('run')) ?? FIRST();
+  if (run && !await have(run)) run = ALL().find(r => r.cases) ?? run;   // the newest run's cases came with the page
   res = u.get('res') || 'attention'; seg = u.get('seg') ?? ''; disp = u.get('disp') ?? '';
   $('q').value = u.get('q') ?? ''; q = $('q').value.trim().toLowerCase();
   ev = u.has('nobug') ? 'nobug' : u.has('bugs') ? 'bug' : u.has('shots') ? 'shots' : '';
@@ -357,7 +367,9 @@ $('disp').onchange = e => { disp = e.target.value; list(); };
 let qT = 0;
 $('q').oninput = e => { q = e.target.value.trim().toLowerCase(); clearTimeout(qT); qT = setTimeout(list, 120); };
 $('ev').onchange = e => { ev = e.target.value; list(); };
-$('run').onchange = async e => { const r = ALL()[+e.target.value]; await ensure(r); run = r; seg = disp = ''; flip.clear(); render(); };
+$('run').onchange = async e => { const r = ALL()[+e.target.value];
+  if (!await have(r)) { header(); return; }   // the picker goes back to the run shown, with the note saying why
+  run = r; seg = disp = ''; flip.clear(); render(); };
 $('list').addEventListener('toggle', e => { const d = e.target; if (!d.matches?.('details.case')) return; const id = d.dataset.id;
   if (d.open === compact) flip.add(id); else flip.delete(id);
   if (d.open) { const c = run.cases.find(x => x.id === id), b = d.querySelector('.cbody'); if (c && !b.firstChild) b.innerHTML = cardBody(c); } }, true);
@@ -371,7 +383,8 @@ async function showCase() {
   // the run the link names (?run=), when it recorded the case; else the newest run that did
   const want = D.runs.find(r => r.id === new URLSearchParams(location.search).get('run'));
   const r = want?.ids.includes(focus) ? want : D.runs.find(r => r.ids.includes(focus)); if (!r) return;
-  await ensure(r); if (compact) flip.add(focus); else flip.delete(focus);
+  if (!await have(r)) { header(); return; }
+  if (compact) flip.add(focus); else flip.delete(focus);
   run = r; res = 'all'; seg = disp = q = ev = ''; $('q').value = '';
   render(); document.getElementById(`c-${focus}`)?.scrollIntoView({ block: 'start' });
 }
@@ -380,7 +393,8 @@ document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang
 if (window.SPEC_AGENT_V2) { document.querySelector('.lang')?.remove(); addEventListener('spec-agent-v2-lang', e => { L = e.detail; render(); }); }
 addEventListener('hashchange', showCase);
 // served by scripts/pages.ts: new results are drawn in place, on the same run and filters
-if (window.SPEC_AGENT_V2) SPEC_AGENT_V2.onData = d => { if (run?.cases && !run.all) loaded[run.id] = run.cases; D = d; for (const r of D.runs) if (!r.cases && loaded[r.id]) r.cases = loaded[r.id]; delete loaded.latest; run = ALL().find(r => r.id === run?.id) ?? FIRST(); if (run.all && !run.cases) { ensure(run).then(render); return; } run.cases ??= []; if (shots.length && $('lb').open) { const now = run?.cases.find(c => c.id === cap)?.shots; if (now?.length) { shots = now; showShot(); } } render(); };
+// (「Latest results」 that could not be read anew keeps the cases it showed, under the header's note; 2026-12-29)
+if (window.SPEC_AGENT_V2) SPEC_AGENT_V2.onData = d => { const old = run?.cases, oldId = run?.id; if (run?.cases && !run.all) loaded[run.id] = run.cases; D = d; for (const r of D.runs) if (!r.cases && loaded[r.id]) r.cases = loaded[r.id]; delete loaded.latest; run = ALL().find(r => r.id === run?.id) ?? FIRST(); if (run?.all && !run.cases) { const r = run; have(r).then(ok => { if (!ok && old && r.id === oldId) r.cases = old; render(); }); return; } run.cases ??= []; if (shots.length && $('lb').open) { const now = run?.cases.find(c => c.id === cap)?.shots; if (now?.length) { shots = now; showShot(); } } render(); };
 loadView().then(() => { render(); showCase(); });
 </script>
 </body>

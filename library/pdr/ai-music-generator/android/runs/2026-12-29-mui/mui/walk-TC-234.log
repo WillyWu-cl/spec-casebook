@@ -1,0 +1,1740 @@
+## ai-magic-music-card-any-language
+clicked id layout_ai_magic
+waited 6
+finger-dragged 12 steps
+waited 3
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-234-card.png
+✓ 5 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/ai-magic-music-card-any-language.steps)
+## mui-walk-1-form
+tapped 290 1570
+found after 2 s: btn_try_it_now | btn_try_it_now | 158,2004,764,152
+waited 2
+مولد موسيقى AI
+أنشئ أغنية جديدة من الصفر وقم بتخصيصها بحرية
+AI
+[CheckBox] لا تظهر مرة أخرى
+جرّبه الآن
+→ screenshots/TC-234-demo.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | full_screen_container |  |  | 0,88,1080,2177
+ImageView | iv_back |  |  | 23,127,135,135
+LinearLayout | title_area |  |  | 68,371,944,205
+TextView | tv_title | مولد موسيقى AI |  | 322,371,435,119
+TextView | tv_sub_title | أنشئ أغنية جديدة من الصفر وقم بتخصيصها بحرية |  | 68,501,944,75
+ViewPager | vp_preview |  |  | 158,740,764,957
+FrameLayout | cv_background |  |  | 158,740,764,957
+FrameLayout | playerView |  |  | 158,740,764,957
+FrameLayout | exo_ad_overlay |  |  | 158,740,764,957
+FrameLayout | exo_overlay |  |  | 158,740,764,957
+FrameLayout | exo_content_frame |  |  | 158,740,764,957
+FrameLayout | exo_subtitles |  |  | 158,740,764,957
+TextView | demo_shortcut_ai_tag | AI |  | 181,763,68,45
+ViewGroup | button_area |  |  | 158,1861,764,295
+CheckBox | dont_show_again_checkbox | لا تظهر مرة أخرى |  | 158,1861,358,135 | unchecked
+LinearLayout | btn_try_it_now |  |  | 158,2004,764,152
+TextView | tv_try_it_now | جرّبه الآن |  | 158,2004,764,152
+clicked id btn_try_it_now
+found after 15 s: tv_credit_hint | Charge ٥ credits per song | 113,2125,854,58
+waited 2
+24656
+صف فكرتك
+[EditText] Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction
+٠/٥٠٠٠
+Vocal
+النوع
+المزاج
+قالب
+Import Reference Image(٠/10)
+(Optional)
+Add images to shape your music’s style and mood.
+الإعدادات
+المدة المقدرة للأغنية
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge ٥ credits per song
+→ screenshots/TC-234-form.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,1653
+LinearLayout | layout_content |  |  | 45,257,990,1619
+LinearLayout | prompt_section |  |  | 45,257,990,765
+TextView | tv_prompt_title | صف فكرتك |  | 45,257,990,72
+LinearLayout | layout_prompt_card |  |  | 45,352,990,670
+ViewGroup | layout_prompt_text |  |  | 79,386,922,338
+EditText | et_prompt | Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction |  | 79,386,922,338
+ViewGroup | layout_prompt_control |  |  | 79,758,922,59
+TextView | tv_vocal | Vocal |  | 79,761,98,53
+Switch | switch_vocal |  |  | 200,758,112,59 | unchecked
+TextView | tv_word_count | ٠/٥٠٠٠ |  | 840,759,71,58
+ImageView | iv_trash |  |  | 945,760,56,56 | disabled
+View | view_prompt_divider |  |  | 79,851,922,3
+LinearLayout | category_pills |  |  | 79,888,618,89
+LinearLayout | layout_genre_pill |  |  | 79,888,188,89
+TextView | tv_genre_pill | النوع |  | 113,899,70,67
+ImageView | iv_genre_chevron |  |  | 194,910,45,45
+LinearLayout | layout_mood_pill |  |  | 290,888,200,89
+TextView | tv_mood_pill | المزاج |  | 324,899,82,67
+ImageView | iv_mood_chevron |  |  | 417,910,45,45
+LinearLayout | layout_theme_pill |  |  | 513,888,184,89
+TextView | tv_theme_pill | قالب |  | 547,899,66,67
+ImageView | iv_theme_chevron |  |  | 624,910,45,45
+LinearLayout | reference_image_section |  |  | 45,1078,990,241
+LinearLayout | layout_reference_image_title |  |  | 45,1078,990,72
+TextView | tv_reference_image_title | Import Reference Image(٠/10) |  | 45,1078,566,72
+TextView | tv_reference_image_optional | (Optional) |  | 622,1088,163,51
+LinearLayout | layout_reference_image_empty |  |  | 45,1173,990,146
+ImageView | iv_reference_image_empty_add |  |  | 79,1212,68,68
+TextView | tv_reference_image_empty_hint | Add images to shape your music’s style and mood. |  | 170,1225,831,42
+LinearLayout | settings_section |  |  | 45,1375,990,501
+TextView | tv_settings_title | الإعدادات |  | 45,1375,990,72
+LinearLayout | layout_settings_card |  |  | 45,1470,990,406
+LinearLayout | layout_length_row |  |  | 79,1515,922,136
+ViewGroup | layout_length_header |  |  | 79,1515,922,63
+TextView | tv_length_title | المدة المقدرة للأغنية |  | 79,1515,829,63
+TextView | tv_length_value | 01:30 |  | 908,1515,93,51
+SeekBar | slider_length | 60.0 |  | 79,1581,922,70
+LinearLayout | layout_song_count_row |  |  | 79,1707,922,124
+ViewGroup | layout_song_count_header |  |  | 79,1707,922,51
+TextView | tv_song_count_title | Number of song |  | 79,1707,901,51
+TextView | tv_song_count_value | 2 |  | 980,1707,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,1761,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,205
+LinearLayout | btn_generate |  |  | 113,1978,854,124 | disabled
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge ٥ credits per song |  | 113,2125,854,58
+clicked id layout_genre_pill
+found after 0 s: tv_tag_chip | أكوستيك | 146,1021,109,58
+waited 1
+24656
+صف فكرتك
+[EditText] Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction
+٠/٥٠٠٠
+Vocal
+النوع
+المزاج
+قالب
+أكوستيك
+أجواء
+عيد الميلاد
+البلد
+عرض التفاصيل المتداخلة
+درام آند بيس
+إلكترونيكا
+هيب هوب
+جيرسي كلوب
+لو-فاي هيب هوب
+إبراز
+آر أند بي
+ريغيتون
+تيك هاوس
+بوب طوكيو الليلي
+Import Reference Image(٠/10)
+(Optional)
+Add images to shape your music’s style and mood.
+الإعدادات
+المدة المقدرة للأغنية
+01:30
+Generate Song
+10
+60.0
+Charge ٥ credits per song
+Number of song
+2
+1.0
+→ screenshots/TC-234-genre.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,2042
+LinearLayout | layout_content |  |  | 45,257,990,2008
+LinearLayout | prompt_section |  |  | 45,257,990,1243
+TextView | tv_prompt_title | صف فكرتك |  | 45,257,990,72
+LinearLayout | layout_prompt_card |  |  | 45,352,990,1148
+ViewGroup | layout_prompt_text |  |  | 79,386,922,338
+EditText | et_prompt | Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction |  | 79,386,922,338
+ViewGroup | layout_prompt_control |  |  | 79,758,922,59
+TextView | tv_vocal | Vocal |  | 79,761,98,53
+Switch | switch_vocal |  |  | 200,758,112,59 | unchecked
+TextView | tv_word_count | ٠/٥٠٠٠ |  | 840,759,71,58
+ImageView | iv_trash |  |  | 945,760,56,56 | disabled
+View | view_prompt_divider |  |  | 79,851,922,3
+LinearLayout | category_pills |  |  | 79,888,618,89
+LinearLayout | layout_genre_pill |  |  | 79,888,188,89 | selected
+TextView | tv_genre_pill | النوع |  | 113,899,70,67 | selected
+ImageView | iv_genre_chevron |  |  | 194,910,45,45 | selected
+LinearLayout | layout_mood_pill |  |  | 290,888,200,89
+TextView | tv_mood_pill | المزاج |  | 324,899,82,67
+ImageView | iv_mood_chevron |  |  | 417,910,45,45
+LinearLayout | layout_theme_pill |  |  | 513,888,184,89
+TextView | tv_theme_pill | قالب |  | 547,899,66,67
+ImageView | iv_theme_chevron |  |  | 624,910,45,45
+ScrollView | scroll_tag_chips |  |  | 79,1011,922,444
+ViewGroup | layout_tag_chips |  |  | 79,1011,922,444
+LinearLayout | layout_tag_chip |  |  | 79,1011,210,79
+ImageView | iv_tag_chip_add |  |  | 101,1033,34,34
+TextView | tv_tag_chip | أكوستيك |  | 146,1021,109,58
+LinearLayout | layout_tag_chip |  |  | 312,1011,170,79
+ImageView | iv_tag_chip_add |  |  | 334,1033,34,34
+TextView | tv_tag_chip | أجواء |  | 379,1021,69,58
+LinearLayout | layout_tag_chip |  |  | 505,1011,230,79
+ImageView | iv_tag_chip_add |  |  | 527,1033,34,34
+TextView | tv_tag_chip | عيد الميلاد |  | 572,1021,129,58
+LinearLayout | layout_tag_chip |  |  | 758,1011,150,79
+ImageView | iv_tag_chip_add |  |  | 780,1033,34,34
+TextView | tv_tag_chip | البلد |  | 825,1021,49,58
+LinearLayout | layout_tag_chip |  |  | 79,1113,403,79
+ImageView | iv_tag_chip_add |  |  | 101,1135,34,34
+TextView | tv_tag_chip | عرض التفاصيل المتداخلة |  | 146,1123,302,58
+LinearLayout | layout_tag_chip |  |  | 505,1113,258,79
+ImageView | iv_tag_chip_add |  |  | 527,1135,34,34
+TextView | tv_tag_chip | درام آند بيس |  | 572,1123,157,58
+LinearLayout | layout_tag_chip |  |  | 79,1215,220,79
+ImageView | iv_tag_chip_add |  |  | 101,1237,34,34
+TextView | tv_tag_chip | إلكترونيكا |  | 146,1225,119,58
+LinearLayout | layout_tag_chip |  |  | 322,1215,225,79
+ImageView | iv_tag_chip_add |  |  | 344,1237,34,34
+TextView | tv_tag_chip | هيب هوب |  | 389,1225,124,58
+LinearLayout | layout_tag_chip |  |  | 570,1215,265,79
+ImageView | iv_tag_chip_add |  |  | 592,1237,34,34
+TextView | tv_tag_chip | جيرسي كلوب |  | 637,1225,164,58
+LinearLayout | layout_tag_chip |  |  | 79,1317,309,79
+ImageView | iv_tag_chip_add |  |  | 101,1339,34,34
+TextView | tv_tag_chip | لو-فاي هيب هوب |  | 146,1327,208,58
+LinearLayout | layout_tag_chip |  |  | 411,1317,155,79
+ImageView | iv_tag_chip_add |  |  | 433,1339,34,34
+TextView | tv_tag_chip | إبراز |  | 478,1327,54,58
+LinearLayout | layout_tag_chip |  |  | 589,1317,204,79
+ImageView | iv_tag_chip_add |  |  | 611,1339,34,34
+TextView | tv_tag_chip | آر أند بي |  | 656,1327,103,58
+LinearLayout | layout_tag_chip |  |  | 79,1419,200,36
+ImageView | iv_tag_chip_add |  |  | 101,1441,34,14
+TextView | tv_tag_chip | ريغيتون |  | 146,1429,99,26
+LinearLayout | layout_tag_chip |  |  | 302,1419,231,36
+ImageView | iv_tag_chip_add |  |  | 324,1441,34,14
+TextView | tv_tag_chip | تيك هاوس |  | 369,1429,130,26
+LinearLayout | layout_tag_chip |  |  | 556,1419,314,36
+ImageView | iv_tag_chip_add |  |  | 578,1441,34,14
+TextView | tv_tag_chip | بوب طوكيو الليلي |  | 623,1429,213,26
+LinearLayout | reference_image_section |  |  | 45,1556,990,241
+LinearLayout | layout_reference_image_title |  |  | 45,1556,990,72
+TextView | tv_reference_image_title | Import Reference Image(٠/10) |  | 45,1556,566,72
+TextView | tv_reference_image_optional | (Optional) |  | 622,1566,163,51
+LinearLayout | layout_reference_image_empty |  |  | 45,1651,990,146
+ImageView | iv_reference_image_empty_add |  |  | 79,1690,68,68
+TextView | tv_reference_image_empty_hint | Add images to shape your music’s style and mood. |  | 170,1703,831,42
+LinearLayout | settings_section |  |  | 45,1853,990,412
+TextView | tv_settings_title | الإعدادات |  | 45,1853,990,72
+LinearLayout | layout_settings_card |  |  | 45,1948,990,317
+LinearLayout | layout_length_row |  |  | 79,1993,922,136
+ViewGroup | layout_length_header |  |  | 79,1993,922,63
+TextView | tv_length_title | المدة المقدرة للأغنية |  | 79,1993,829,63
+TextView | tv_length_value | 01:30 |  | 908,1993,93,51
+SeekBar | slider_length | 60.0 |  | 79,2059,922,70
+LinearLayout | layout_song_count_row |  |  | 79,2185,922,80
+ViewGroup | layout_song_count_header |  |  | 79,2185,922,51
+TextView | tv_song_count_title | Number of song |  | 79,2185,901,51
+TextView | tv_song_count_value | 2 |  | 980,2185,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,2239,922,26
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,205
+LinearLayout | btn_generate |  |  | 113,1978,854,124 | disabled
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge ٥ credits per song |  | 113,2125,854,58
+tapped 190 1020
+waited 1
+24656
+صف فكرتك
+[EditText] أكوستيك
+٧/٥٠٠٠
+Vocal
+النوع
+المزاج
+قالب
+أجواء
+عيد الميلاد
+البلد
+عرض التفاصيل المتداخلة
+درام آند بيس
+إلكترونيكا
+هيب هوب
+جيرسي كلوب
+لو-فاي هيب هوب
+إبراز
+آر أند بي
+ريغيتون
+تيك هاوس
+بوب طوكيو الليلي
+Import Reference Image(٠/10)
+(Optional)
+Add images to shape your music’s style and mood.
+الإعدادات
+المدة المقدرة للأغنية
+01:30
+Generate Song
+10
+60.0
+Charge ٥ credits per song
+Number of song
+2
+1.0
+→ screenshots/TC-234-genre-on.png/.txt
+clicked id layout_mood_pill
+waited 2
+24656
+صف فكرتك
+[EditText] أكوستيك
+٧/٥٠٠٠
+Vocal
+النوع
+المزاج
+قالب
+غاضب
+داكن
+أنيق
+نشوة
+مضحك & غريب
+سعيد
+متفائل
+استرخائي
+هادئ
+طابع رومانسي
+حزين
+مخيف
+جذاب
+تشويق
+مشغول &amp; محموم
+حالم
+ملحمي
+Import Reference Image(٠/10)
+(Optional)
+Add images to shape your music’s style and mood.
+الإعدادات
+المدة المقدرة للأغنية
+01:30
+Generate Song
+10
+60.0
+Charge ٥ credits per song
+Number of song
+2
+1.0
+→ screenshots/TC-234-mood.png/.txt
+ScrollView | scroll_tag_chips |  |  | 79,1011,922,444
+ViewGroup | layout_tag_chips |  |  | 79,1011,922,444
+LinearLayout | layout_tag_chip |  |  | 79,1011,182,79
+ImageView | iv_tag_chip_add |  |  | 101,1033,34,34
+TextView | tv_tag_chip | غاضب |  | 146,1021,81,58
+LinearLayout | layout_tag_chip |  |  | 284,1011,157,79
+ImageView | iv_tag_chip_add |  |  | 306,1033,34,34
+TextView | tv_tag_chip | داكن |  | 351,1021,56,58
+LinearLayout | layout_tag_chip |  |  | 464,1011,152,79
+ImageView | iv_tag_chip_add |  |  | 486,1033,34,34
+TextView | tv_tag_chip | أنيق |  | 531,1021,51,58
+LinearLayout | layout_tag_chip |  |  | 639,1011,163,79
+ImageView | iv_tag_chip_add |  |  | 661,1033,34,34
+TextView | tv_tag_chip | نشوة |  | 706,1021,62,58
+LinearLayout | layout_tag_chip |  |  | 79,1113,297,79
+ImageView | iv_tag_chip_add |  |  | 101,1135,34,34
+TextView | tv_tag_chip | مضحك & غريب |  | 146,1123,196,58
+LinearLayout | layout_tag_chip |  |  | 399,1113,165,79
+ImageView | iv_tag_chip_add |  |  | 421,1135,34,34
+TextView | tv_tag_chip | سعيد |  | 466,1123,64,58
+LinearLayout | layout_tag_chip |  |  | 587,1113,179,79
+ImageView | iv_tag_chip_add |  |  | 609,1135,34,34
+TextView | tv_tag_chip | متفائل |  | 654,1123,78,58
+LinearLayout | layout_tag_chip |  |  | 79,1215,219,79
+ImageView | iv_tag_chip_add |  |  | 101,1237,34,34
+TextView | tv_tag_chip | استرخائي |  | 146,1225,118,58
+LinearLayout | layout_tag_chip |  |  | 321,1215,162,79
+ImageView | iv_tag_chip_add |  |  | 343,1237,34,34
+TextView | tv_tag_chip | هادئ |  | 388,1225,61,58
+LinearLayout | layout_tag_chip |  |  | 506,1215,273,79
+ImageView | iv_tag_chip_add |  |  | 528,1237,34,34
+TextView | tv_tag_chip | طابع رومانسي |  | 573,1225,172,58
+LinearLayout | layout_tag_chip |  |  | 802,1215,168,79
+ImageView | iv_tag_chip_add |  |  | 824,1237,34,34
+TextView | tv_tag_chip | حزين |  | 869,1225,67,58
+LinearLayout | layout_tag_chip |  |  | 79,1317,179,79
+ImageView | iv_tag_chip_add |  |  | 101,1339,34,34
+TextView | tv_tag_chip | مخيف |  | 146,1327,78,58
+LinearLayout | layout_tag_chip |  |  | 281,1317,173,79
+ImageView | iv_tag_chip_add |  |  | 303,1339,34,34
+TextView | tv_tag_chip | جذاب |  | 348,1327,72,58
+LinearLayout | layout_tag_chip |  |  | 477,1317,183,79
+ImageView | iv_tag_chip_add |  |  | 499,1339,34,34
+TextView | tv_tag_chip | تشويق |  | 544,1327,82,58
+LinearLayout | layout_tag_chip |  |  | 79,1419,386,36
+ImageView | iv_tag_chip_add |  |  | 101,1441,34,14
+TextView | tv_tag_chip | مشغول &amp; محموم |  | 146,1429,285,26
+LinearLayout | layout_tag_chip |  |  | 488,1419,157,36
+ImageView | iv_tag_chip_add |  |  | 510,1441,34,14
+TextView | tv_tag_chip | حالم |  | 555,1429,56,26
+LinearLayout | layout_tag_chip |  |  | 668,1419,184,36
+ImageView | iv_tag_chip_add |  |  | 690,1441,34,14
+TextView | tv_tag_chip | ملحمي |  | 735,1429,83,26
+clicked id layout_theme_pill
+waited 2
+24656
+صف فكرتك
+[EditText] أكوستيك
+٧/٥٠٠٠
+Vocal
+النوع
+المزاج
+قالب
+إعلانات & مقاطع دعائية
+موسيقى كوميدية
+طبخ
+وثائقي
+اللعب
+موسم الأعياد
+أطفال
+تحفيزي & ملهم
+رياضة & أكشن
+سفر
+مدونات الفيديو
+الزفاف & رومانسية
+قيد البث
+سينمائي
+مؤسسي
+درامي
+أزياء وجمال
+Import Reference Image(٠/10)
+(Optional)
+Add images to shape your music’s style and mood.
+الإعدادات
+المدة المقدرة للأغنية
+01:30
+Generate Song
+10
+60.0
+Charge ٥ credits per song
+Number of song
+2
+1.0
+→ screenshots/TC-234-theme.png/.txt
+ScrollView | scroll_tag_chips |  |  | 79,1011,922,444
+ViewGroup | layout_tag_chips |  |  | 79,1011,922,444
+LinearLayout | layout_tag_chip |  |  | 79,1011,389,79
+ImageView | iv_tag_chip_add |  |  | 101,1033,34,34
+TextView | tv_tag_chip | إعلانات & مقاطع دعائية |  | 146,1021,288,58
+LinearLayout | layout_tag_chip |  |  | 491,1011,311,79
+ImageView | iv_tag_chip_add |  |  | 513,1033,34,34
+TextView | tv_tag_chip | موسيقى كوميدية |  | 558,1021,210,58
+LinearLayout | layout_tag_chip |  |  | 825,1011,156,79
+ImageView | iv_tag_chip_add |  |  | 847,1033,34,34
+TextView | tv_tag_chip | طبخ |  | 892,1021,55,58
+LinearLayout | layout_tag_chip |  |  | 79,1113,182,79
+ImageView | iv_tag_chip_add |  |  | 101,1135,34,34
+TextView | tv_tag_chip | وثائقي |  | 146,1123,81,58
+LinearLayout | layout_tag_chip |  |  | 284,1113,166,79
+ImageView | iv_tag_chip_add |  |  | 306,1135,34,34
+TextView | tv_tag_chip | اللعب |  | 351,1123,65,58
+LinearLayout | layout_tag_chip |  |  | 473,1113,258,79
+ImageView | iv_tag_chip_add |  |  | 495,1135,34,34
+TextView | tv_tag_chip | موسم الأعياد |  | 540,1123,157,58
+LinearLayout | layout_tag_chip |  |  | 754,1113,173,79
+ImageView | iv_tag_chip_add |  |  | 776,1135,34,34
+TextView | tv_tag_chip | أطفال |  | 821,1123,72,58
+LinearLayout | layout_tag_chip |  |  | 79,1215,283,79
+ImageView | iv_tag_chip_add |  |  | 101,1237,34,34
+TextView | tv_tag_chip | تحفيزي & ملهم |  | 146,1225,182,58
+LinearLayout | layout_tag_chip |  |  | 385,1215,280,79
+ImageView | iv_tag_chip_add |  |  | 407,1237,34,34
+TextView | tv_tag_chip | رياضة & أكشن |  | 452,1225,179,58
+LinearLayout | layout_tag_chip |  |  | 688,1215,151,79
+ImageView | iv_tag_chip_add |  |  | 710,1237,34,34
+TextView | tv_tag_chip | سفر |  | 755,1225,50,58
+LinearLayout | layout_tag_chip |  |  | 79,1317,284,79
+ImageView | iv_tag_chip_add |  |  | 101,1339,34,34
+TextView | tv_tag_chip | مدونات الفيديو |  | 146,1327,183,58
+LinearLayout | layout_tag_chip |  |  | 386,1317,331,79
+ImageView | iv_tag_chip_add |  |  | 408,1339,34,34
+TextView | tv_tag_chip | الزفاف & رومانسية |  | 453,1327,230,58
+LinearLayout | layout_tag_chip |  |  | 740,1317,204,79
+ImageView | iv_tag_chip_add |  |  | 762,1339,34,34
+TextView | tv_tag_chip | قيد البث |  | 807,1327,103,58
+LinearLayout | layout_tag_chip |  |  | 79,1419,200,36
+ImageView | iv_tag_chip_add |  |  | 101,1441,34,14
+TextView | tv_tag_chip | سينمائي |  | 146,1429,99,26
+LinearLayout | layout_tag_chip |  |  | 302,1419,200,36
+ImageView | iv_tag_chip_add |  |  | 324,1441,34,14
+TextView | tv_tag_chip | مؤسسي |  | 369,1429,99,26
+LinearLayout | layout_tag_chip |  |  | 525,1419,174,36
+ImageView | iv_tag_chip_add |  |  | 547,1441,34,14
+TextView | tv_tag_chip | درامي |  | 592,1429,73,26
+LinearLayout | layout_tag_chip |  |  | 722,1419,247,36
+ImageView | iv_tag_chip_add |  |  | 744,1441,34,14
+TextView | tv_tag_chip | أزياء وجمال |  | 789,1429,146,26
+clicked id layout_theme_pill
+waited 1
+clicked id switch_vocal
+found after 0 s: layout_language_dropdown | layout_language_dropdown | 788,1641,213,70
+waited 1
+24656
+صف فكرتك
+[EditText] أكوستيك
+٧/٥٠٠٠
+Vocal
+النوع
+المزاج
+قالب
+Import Reference Image(٠/10)
+(Optional)
+Add images to shape your music’s style and mood.
+الإعدادات
+Vocal Gender
+أنثى
+Language
+الإنجليزية
+المدة المقدرة للأغنية
+01:30
+60.0
+Number of song
+2
+Generate Song
+10
+1.0
+Charge ٥ credits per song
+→ screenshots/TC-234-vocal.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,1905
+LinearLayout | layout_content |  |  | 45,257,990,1871
+LinearLayout | prompt_section |  |  | 45,257,990,765
+TextView | tv_prompt_title | صف فكرتك |  | 45,257,990,72
+LinearLayout | layout_prompt_card |  |  | 45,352,990,670
+ViewGroup | layout_prompt_text |  |  | 79,386,922,338
+EditText | et_prompt | أكوستيك |  | 79,386,922,338
+ViewGroup | layout_prompt_control |  |  | 79,758,922,59
+TextView | tv_vocal | Vocal |  | 79,761,98,53
+Switch | switch_vocal |  |  | 200,758,112,59 | checked
+TextView | tv_word_count | ٧/٥٠٠٠ |  | 836,759,75,58
+ImageView | iv_trash |  |  | 945,760,56,56
+View | view_prompt_divider |  |  | 79,851,922,3
+LinearLayout | category_pills |  |  | 79,888,618,89
+LinearLayout | layout_genre_pill |  |  | 79,888,188,89
+TextView | tv_genre_pill | النوع |  | 113,899,70,67
+ImageView | iv_genre_chevron |  |  | 194,910,45,45
+LinearLayout | layout_mood_pill |  |  | 290,888,200,89
+TextView | tv_mood_pill | المزاج |  | 324,899,82,67
+ImageView | iv_mood_chevron |  |  | 417,910,45,45
+LinearLayout | layout_theme_pill |  |  | 513,888,184,89
+TextView | tv_theme_pill | قالب |  | 547,899,66,67
+ImageView | iv_theme_chevron |  |  | 624,910,45,45
+LinearLayout | reference_image_section |  |  | 45,1078,990,241
+LinearLayout | layout_reference_image_title |  |  | 45,1078,990,72
+TextView | tv_reference_image_title | Import Reference Image(٠/10) |  | 45,1078,566,72
+TextView | tv_reference_image_optional | (Optional) |  | 622,1088,163,51
+LinearLayout | layout_reference_image_empty |  |  | 45,1173,990,146
+ImageView | iv_reference_image_empty_add |  |  | 79,1212,68,68
+TextView | tv_reference_image_empty_hint | Add images to shape your music’s style and mood. |  | 170,1225,831,42
+LinearLayout | settings_section |  |  | 45,1375,990,753
+TextView | tv_settings_title | الإعدادات |  | 45,1375,990,72
+LinearLayout | layout_settings_card |  |  | 45,1470,990,658
+ViewGroup | layout_vocal_gender_row |  |  | 79,1515,922,70
+TextView | tv_vocal_gender | Vocal Gender |  | 79,1525,221,51
+ImageView | iv_vocal_gender_info |  |  | 311,1528,45,45
+LinearLayout | layout_vocal_gender_dropdown |  |  | 844,1515,157,70
+TextView | tv_vocal_gender_value | أنثى |  | 872,1526,44,48
+ImageView | iv_vocal_gender_chevron |  |  | 939,1527,45,45
+ViewGroup | layout_language_row |  |  | 79,1641,922,70
+TextView | tv_language | Language |  | 79,1651,162,51
+ImageView | iv_language_info |  |  | 252,1654,45,45
+LinearLayout | layout_language_dropdown |  |  | 788,1641,213,70
+TextView | tv_language_value | الإنجليزية |  | 816,1652,100,48
+ImageView | iv_language_chevron |  |  | 939,1653,45,45
+LinearLayout | layout_length_row |  |  | 79,1767,922,136
+ViewGroup | layout_length_header |  |  | 79,1767,922,63
+TextView | tv_length_title | المدة المقدرة للأغنية |  | 79,1767,829,63
+TextView | tv_length_value | 01:30 |  | 908,1767,93,51
+SeekBar | slider_length | 60.0 |  | 79,1833,922,70
+LinearLayout | layout_song_count_row |  |  | 79,1959,922,124
+ViewGroup | layout_song_count_header |  |  | 79,1959,922,51
+TextView | tv_song_count_title | Number of song |  | 79,1959,901,51
+TextView | tv_song_count_value | 2 |  | 980,1959,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,2013,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,205
+LinearLayout | btn_generate |  |  | 113,1978,854,124
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge ٥ credits per song |  | 113,2125,854,58
+clicked id layout_vocal_gender_dropdown
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-234-menu-gender.png
+tapped 540 160
+waited 1
+clicked id layout_language_dropdown
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-234-menu-language.png
+finger-dragged 12 steps
+waited 1
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-234-menu-language-2.png
+finger-dragged 12 steps
+waited 1
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-234-menu-language-3.png
+finger-dragged 12 steps
+waited 1
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-234-menu-language-4.png
+tapped 540 160
+waited 1
+clicked id iv_vocal_gender_info
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-234-hint-gender.png
+tapped 540 160
+waited 1
+clicked id iv_language_info
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-234-hint-language.png
+tapped 540 160
+waited 1
+expect ok: switch_vocal
+✓ 63 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-1-form.steps)
+## mui-walk-2-images
+clicked id layout_reference_image_empty
+found after 2 s: source_image_view | source_image_view | 40,599,317,317
+waited 2
+أضف وسائط
+صورة
+الكل
+→ screenshots/TC-234-addmedia.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+RelativeLayout | picker_area |  |  | 0,88,1080,2177
+ViewGroup | toolbarTop |  |  | 0,88,1080,155
+ImageView | top_toolbar_back |  |  | 23,98,135,135
+TextView | top_toolbar_title | أضف وسائط |  | 195,118,270,95
+ImageView | btn_camera |  |  | 914,88,135,155
+View | divider |  |  | 0,243,1080,2
+LinearLayout | appBar |  |  | 0,245,1080,341
+LinearLayout | pickerTabs |  |  | 28,268,1024,318
+RelativeLayout | media_tag_container |  |  | 28,268,1024,149
+ViewGroup | switcher_view |  |  | 28,268,1024,149
+LinearLayoutCompat | media_switcher_button_row |  |  | 28,268,1024,149
+LinearLayoutCompat | photo_switch |  |  | 34,274,871,137 | selected
+ImageView | library_menu_photo_icon |  |  | 427,276,84,84 | selected
+TextView | library_menu_photo_text | صورة |  | 441,360,57,48 | selected
+LinearLayoutCompat | sort_button |  |  | 917,268,135,149
+ImageView | iv_sort_button |  |  | 917,275,135,135
+ViewGroup | pickerCategoryTabs |  |  | 28,417,1024,169
+HorizontalScrollView | category_scroll_view |  |  | 28,417,1024,169
+LinearLayout | tabsContainer |  |  | 42,417,1010,169
+ViewGroup | select_album_area |  |  | 65,434,136,135 | selected
+TextView | album_text | الكل |  | 76,460,69,77 | selected
+ImageView | album_arrow |  |  | 162,496,28,14 | selected
+LinearLayout | thirdPartyMediaTabsArea |  |  | 257,417,795,169
+ViewGroup | pickerGetty |  |  | 257,434,528,135
+ImageView | icon_try_gettyimages |  |  | 268,445,70,34
+ImageView | pickerGettyTitle |  |  | 268,450,506,98
+ViewGroup | pickerPexels |  |  | 785,434,267,135
+ImageView | pickerPexelsTitle |  |  | 796,450,256,98
+View | pexelsWebsiteBtn |  |  | 965,435,87,134
+View | fade_mask |  |  | 968,417,84,169
+RelativeLayout | album_area |  |  | 0,566,1080,1699
+GridView | pickerDeviceLibrary |  |  | 17,586,1046,1679
+ImageView | select_view |  |  | 39,598,319,319
+ViewGroup | btn_play_container |  |  | 39,598,319,316
+ImageView | source_image_view |  |  | 40,599,317,317
+ImageView | btn_preview |  |  | 257,598,101,101
+ImageView | ratio_image |  |  | 50,861,45,45
+ImageView | select_view |  |  | 380,598,319,319
+ViewGroup | btn_play_container |  |  | 380,598,319,316
+ImageView | source_image_view |  |  | 381,599,317,317
+ImageView | btn_preview |  |  | 598,598,101,101
+ImageView | ratio_image |  |  | 391,861,45,45
+ImageView | select_view |  |  | 721,597,320,320
+ViewGroup | btn_play_container |  |  | 721,597,320,317
+ImageView | source_image_view |  |  | 722,598,318,318
+ImageView | btn_preview |  |  | 940,597,101,101
+ImageView | ratio_image |  |  | 732,861,45,45
+ImageView | select_view |  |  | 39,940,319,319
+ViewGroup | btn_play_container |  |  | 39,940,319,316
+ImageView | source_image_view |  |  | 40,941,317,317
+ImageView | btn_preview |  |  | 257,940,101,101
+ImageView | ratio_image |  |  | 50,1203,45,45
+ImageView | select_view |  |  | 380,940,319,319
+ViewGroup | btn_play_container |  |  | 380,940,319,316
+ImageView | source_image_view |  |  | 381,941,317,317
+ImageView | btn_preview |  |  | 598,940,101,101
+ImageView | ratio_image |  |  | 391,1203,45,45
+ImageView | select_view |  |  | 721,939,320,320
+ViewGroup | btn_play_container |  |  | 721,939,320,317
+ImageView | source_image_view |  |  | 722,940,318,318
+ImageView | btn_preview |  |  | 940,939,101,101
+ImageView | ratio_image |  |  | 732,1203,45,45
+ImageView | select_view |  |  | 39,1282,319,319
+ViewGroup | btn_play_container |  |  | 39,1282,319,316
+ImageView | source_image_view |  |  | 40,1283,317,317
+ImageView | btn_preview |  |  | 257,1282,101,101
+ImageView | ratio_image |  |  | 50,1545,45,45
+ImageView | select_view |  |  | 380,1282,319,319
+ViewGroup | btn_play_container |  |  | 380,1282,319,316
+ImageView | source_image_view |  |  | 381,1283,317,317
+ImageView | btn_preview |  |  | 598,1282,101,101
+ImageView | ratio_image |  |  | 391,1545,45,45
+ImageView | select_view |  |  | 721,1281,320,320
+ViewGroup | btn_play_container |  |  | 721,1281,320,317
+ImageView | source_image_view |  |  | 722,1282,318,318
+ImageView | btn_preview |  |  | 940,1281,101,101
+ImageView | ratio_image |  |  | 732,1545,45,45
+ImageView | select_view |  |  | 39,1624,319,319
+ViewGroup | btn_play_container |  |  | 39,1624,319,316
+ImageView | source_image_view |  |  | 40,1625,317,317
+ImageView | btn_preview |  |  | 257,1624,101,101
+ImageView | ratio_image |  |  | 50,1887,45,45
+ImageView | select_view |  |  | 380,1624,319,319
+ViewGroup | btn_play_container |  |  | 380,1624,319,316
+ImageView | source_image_view |  |  | 381,1625,317,317
+ImageView | btn_preview |  |  | 598,1624,101,101
+ImageView | ratio_image |  |  | 391,1887,45,45
+ImageView | select_view |  |  | 721,1623,320,320
+ViewGroup | btn_play_container |  |  | 721,1623,320,317
+ImageView | source_image_view |  |  | 722,1624,318,318
+ImageView | btn_preview |  |  | 940,1623,101,101
+ImageView | ratio_image |  |  | 732,1887,45,45
+ImageView | select_view |  |  | 39,1966,319,299
+ViewGroup | btn_play_container |  |  | 39,1966,319,299
+ImageView | source_image_view |  |  | 40,1967,317,298
+ImageView | btn_preview |  |  | 257,1966,101,101
+ImageView | ratio_image |  |  | 50,2229,45,36
+ImageView | select_view |  |  | 380,1966,319,299
+ViewGroup | btn_play_container |  |  | 380,1966,319,299
+ImageView | source_image_view |  |  | 381,1967,317,298
+ImageView | btn_preview |  |  | 598,1966,101,101
+ImageView | ratio_image |  |  | 391,2229,45,36
+ImageView | select_view |  |  | 721,1965,320,300
+ViewGroup | btn_play_container |  |  | 721,1965,320,300
+ImageView | source_image_view |  |  | 722,1966,318,299
+ImageView | btn_preview |  |  | 940,1965,101,101
+ImageView | ratio_image |  |  | 732,2229,45,36
+tapped 150 800
+waited 1
+tapped 540 800
+tapped 880 800
+tapped 150 1140
+tapped 540 1140
+tapped 880 1140
+tapped 150 1480
+tapped 540 1480
+tapped 880 1480
+tapped 150 1740
+waited 1
+أضف وسائط
+صورة
+الكل
+التالي
+رفع ما يصل إلى ١٠ صور (١٠/١٠)
+→ screenshots/TC-234-addmedia-10.png/.txt
+ViewGroup | mediaPickerStoryboardArea |  |  | 0,1841,1080,424
+ViewGroup | mediaPickerStoryboardToolbar |  |  | 0,1841,1080,424
+TextView | mediaPickerStoryboardTip | رفع ما يصل إلى ١٠ صور (١٠/١٠) |  | 68,1886,458,88
+TextView | mediaPickerStoryboardOK | التالي |  | 885,1844,139,135
+RecyclerView | mediaPickerStoryboard |  |  | 42,1993,996,253
+tapped 540 1740
+waited 0.6
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-234-addmedia-11.png
+clicked id mediaPickerStoryboardOK
+found after 2 s: tv_reference_image_hint | Shapes your music’s style and mood. | 79,1207,922,42
+waited 1
+24656
+صف فكرتك
+[EditText] أكوستيك
+٧/٥٠٠٠
+Vocal
+النوع
+المزاج
+قالب
+Import Reference Image(١٠/10)
+(Optional)
+Shapes your music’s style and mood.
+الإعدادات
+Vocal Gender
+أنثى
+Language
+الإنجليزية
+المدة المقدرة للأغنية
+01:30
+Generate Song
+10
+60.0
+Charge ٥ credits per song
+Number of song
+2
+1.0
+→ screenshots/TC-234-images.png/.txt
+LinearLayout | reference_image_section |  |  | 45,1078,990,419
+LinearLayout | layout_reference_image_title |  |  | 45,1078,990,72
+TextView | tv_reference_image_title | Import Reference Image(١٠/10) |  | 45,1078,579,72
+TextView | tv_reference_image_optional | (Optional) |  | 635,1088,163,51
+LinearLayout | layout_reference_image_expanded |  |  | 45,1173,990,324
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 79,1207,922,42
+FrameLayout | layout_reference_image_close |  |  | 222,1269,51,51
+ImageView | iv_reference_image_close |  |  | 230,1277,34,34
+FrameLayout | layout_reference_image_close |  |  | 424,1269,51,51
+ImageView | iv_reference_image_close |  |  | 432,1277,34,34
+FrameLayout | layout_reference_image_close |  |  | 626,1269,51,51
+ImageView | iv_reference_image_close |  |  | 634,1277,34,34
+FrameLayout | layout_reference_image_close |  |  | 828,1269,51,51
+ImageView | iv_reference_image_close |  |  | 836,1277,34,34
+finger-dragged 10 steps
+waited 1
+24656
+[EditText] أكوستيك
+٧/٥٠٠٠
+Vocal
+النوع
+المزاج
+قالب
+Import Reference Image(١٠/10)
+(Optional)
+Shapes your music’s style and mood.
+الإعدادات
+Vocal Gender
+أنثى
+Language
+الإنجليزية
+المدة المقدرة للأغنية
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge ٥ credits per song
+→ screenshots/TC-234-form-bottom.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,1676
+LinearLayout | layout_content |  |  | 45,223,990,1676
+LinearLayout | prompt_section |  |  | 45,223,990,392
+LinearLayout | layout_prompt_card |  |  | 45,223,990,392
+ViewGroup | layout_prompt_text |  |  | 79,223,922,94
+EditText | et_prompt | أكوستيك |  | 79,223,922,94
+ViewGroup | layout_prompt_control |  |  | 79,351,922,59
+TextView | tv_vocal | Vocal |  | 79,354,98,53
+Switch | switch_vocal |  |  | 200,351,112,59 | checked
+TextView | tv_word_count | ٧/٥٠٠٠ |  | 836,352,75,58
+ImageView | iv_trash |  |  | 945,353,56,56
+View | view_prompt_divider |  |  | 79,444,922,3
+LinearLayout | category_pills |  |  | 79,481,618,89
+LinearLayout | layout_genre_pill |  |  | 79,481,188,89
+TextView | tv_genre_pill | النوع |  | 113,492,70,67
+ImageView | iv_genre_chevron |  |  | 194,503,45,45
+LinearLayout | layout_mood_pill |  |  | 290,481,200,89
+TextView | tv_mood_pill | المزاج |  | 324,492,82,67
+ImageView | iv_mood_chevron |  |  | 417,503,45,45
+LinearLayout | layout_theme_pill |  |  | 513,481,184,89
+TextView | tv_theme_pill | قالب |  | 547,492,66,67
+ImageView | iv_theme_chevron |  |  | 624,503,45,45
+LinearLayout | reference_image_section |  |  | 45,671,990,419
+LinearLayout | layout_reference_image_title |  |  | 45,671,990,72
+TextView | tv_reference_image_title | Import Reference Image(١٠/10) |  | 45,671,579,72
+TextView | tv_reference_image_optional | (Optional) |  | 635,681,163,51
+LinearLayout | layout_reference_image_expanded |  |  | 45,766,990,324
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 79,800,922,42
+HorizontalScrollView | scroll_reference_images |  |  | 79,862,922,194
+LinearLayout | layout_reference_images |  |  | 79,862,922,194
+ImageView | iv_reference_image |  |  | 79,887,169,169
+FrameLayout | layout_reference_image_close |  |  | 222,862,51,51
+ImageView | iv_reference_image_close |  |  | 230,870,34,34
+ImageView | iv_reference_image |  |  | 281,887,169,169
+FrameLayout | layout_reference_image_close |  |  | 424,862,51,51
+ImageView | iv_reference_image_close |  |  | 432,870,34,34
+ImageView | iv_reference_image |  |  | 483,887,169,169
+FrameLayout | layout_reference_image_close |  |  | 626,862,51,51
+ImageView | iv_reference_image_close |  |  | 634,870,34,34
+ImageView | iv_reference_image |  |  | 685,887,169,169
+FrameLayout | layout_reference_image_close |  |  | 828,862,51,51
+ImageView | iv_reference_image_close |  |  | 836,870,34,34
+ImageView | iv_reference_image |  |  | 887,887,114,169
+LinearLayout | settings_section |  |  | 45,1146,990,753
+TextView | tv_settings_title | الإعدادات |  | 45,1146,990,72
+LinearLayout | layout_settings_card |  |  | 45,1241,990,658
+ViewGroup | layout_vocal_gender_row |  |  | 79,1286,922,70
+TextView | tv_vocal_gender | Vocal Gender |  | 79,1296,221,51
+ImageView | iv_vocal_gender_info |  |  | 311,1299,45,45
+LinearLayout | layout_vocal_gender_dropdown |  |  | 844,1286,157,70
+TextView | tv_vocal_gender_value | أنثى |  | 872,1297,44,48
+ImageView | iv_vocal_gender_chevron |  |  | 939,1298,45,45
+ViewGroup | layout_language_row |  |  | 79,1412,922,70
+TextView | tv_language | Language |  | 79,1422,162,51
+ImageView | iv_language_info |  |  | 252,1425,45,45
+LinearLayout | layout_language_dropdown |  |  | 788,1412,213,70
+TextView | tv_language_value | الإنجليزية |  | 816,1423,100,48
+ImageView | iv_language_chevron |  |  | 939,1424,45,45
+LinearLayout | layout_length_row |  |  | 79,1538,922,136
+ViewGroup | layout_length_header |  |  | 79,1538,922,63
+TextView | tv_length_title | المدة المقدرة للأغنية |  | 79,1538,829,63
+TextView | tv_length_value | 01:30 |  | 908,1538,93,51
+SeekBar | slider_length | 60.0 |  | 79,1604,922,70
+LinearLayout | layout_song_count_row |  |  | 79,1730,922,124
+ViewGroup | layout_song_count_header |  |  | 79,1730,922,51
+TextView | tv_song_count_title | Number of song |  | 79,1730,901,51
+TextView | tv_song_count_value | 2 |  | 980,1730,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,1784,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,205
+LinearLayout | btn_generate |  |  | 113,1978,854,124
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge ٥ credits per song |  | 113,2125,854,58
+✓ 31 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-2-images.steps)
+## mui-walk-3-my-music
+clicked id iv_history
+found after 0 s: iv_my_music_song_more | iv_my_music_song_more | 978,1205,68,68
+waited 2
+موسيقاي الذكية
+يتم تخزين المهام على السحابة لمدة سنة واحدة. يرجى تنزيل أيٍّ منها تريد الاحتفاظ به في التخزين المحلي.
+إدارة
+مفضل
+تم إنشاؤه
+ديسمبر ٢٩ - Failed
+1. Failed song sample, short acoustic guitar tune
+عرض التفاصيل
+00:30
+2. Failed song sample, short acoustic guitar tune
+ديسمبر ٢٩
+نسخ & توليد
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+→ screenshots/TC-234-generated.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | موسيقاي الذكية |  | 147,112,786,87
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,268
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,144
+TextView | tv_my_music_storage_note | يتم تخزين المهام على السحابة لمدة سنة واحدة. يرجى تنزيل أيٍّ منها تريد الاحتفاظ به في التخزين المحلي. |  | 45,234,889,122
+TextView | tv_my_music_manage | إدارة |  | 968,234,67,67
+ViewGroup | layout_my_music_tabs |  |  | 0,367,1080,124
+TextView | tv_my_music_tab_favorite | مفضل |  | 45,367,122,124
+TextView | tv_my_music_tab_generated | تم إنشاؤه |  | 201,367,174,124 | selected
+RecyclerView | recycler_my_music |  |  | 0,525,1080,1740
+ViewGroup | layout_my_music_header_root |  |  | 0,525,1080,94
+TextView | tv_my_music_header_date | ديسمبر ٢٩ - Failed |  | 45,536,298,72
+ImageView | iv_my_music_header_info |  |  | 354,550,45,45
+ViewGroup | layout_my_music_song_root |  |  | 0,619,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,668,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,676,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 174,658,587,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,717,587,45
+TextView | tv_my_music_song_view_details | عرض التفاصيل |  | 795,668,251,84
+ViewGroup | layout_my_music_song_root |  |  | 0,801,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,850,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,858,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 174,840,587,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,899,587,45
+TextView | tv_my_music_song_view_details | عرض التفاصيل |  | 795,850,251,84
+ViewGroup | layout_my_music_header_root |  |  | 0,1039,1080,109
+TextView | tv_my_music_header_date | ديسمبر ٢٩ |  | 45,1058,149,72
+LinearLayout | layout_my_music_copy_generate |  |  | 228,1050,227,87
+TextView | tv_my_music_copy_generate | نسخ & توليد |  | 245,1067,143,53
+ImageView | iv_my_music_copy_generate |  |  | 399,1074,39,39
+ViewGroup | layout_my_music_song_root |  |  | 0,1148,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1197,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1197,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1187,566,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,1246,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,1205,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,1205,68,68
+ImageView | iv_my_music_song_add |  |  | 876,1205,68,68
+ImageView | iv_my_music_song_more |  |  | 978,1205,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,1330,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1379,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1379,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1369,566,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,1428,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,1387,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,1387,68,68
+ImageView | iv_my_music_song_add |  |  | 876,1387,68,68
+ImageView | iv_my_music_song_more |  |  | 978,1387,68,68
+clicked id iv_my_music_header_info
+found after 2 s: btn_message_positive | موافق | 161,1285,759,124
+waited 1
+حدث خطأ
+خطأ في الخادم. الرجاء المحاولة مرة أخرى للمتابعة.
+موافق
+→ screenshots/TC-234-failinfo.png/.txt
+expect-not ok
+clicked id btn_message_positive
+waited 1
+clicked id tv_my_music_song_view_details
+found after 2 s: btn_message_positive | موافق | 161,1285,759,124
+waited 1
+حدث خطأ
+خطأ في الخادم. الرجاء المحاولة مرة أخرى للمتابعة.
+موافق
+→ screenshots/TC-234-viewdetails.png/.txt
+ViewGroup | layout_message_mask |  |  | 0,88,1080,2177
+ViewGroup | layout_message_panel |  |  | 161,944,759,465
+TextView | tv_message_title | حدث خطأ |  | 206,1000,669,81
+TextView | tv_message_description | خطأ في الخادم. الرجاء المحاولة مرة أخرى للمتابعة. |  | 206,1092,669,134
+View | divider_message_horizontal |  |  | 161,1282,759,3
+TextView | btn_message_positive | موافق |  | 161,1285,759,124
+expect-not ok
+clicked id btn_message_positive
+waited 1
+clicked id iv_my_music_song_more
+found after 2 s: layout_more_rename | layout_more_rename | 0,1764,1080,135
+waited 1
+شارك
+إعادة تسمية
+حذف
+أبلغ
+→ screenshots/TC-234-more.png/.txt
+TextView | tv_more_share | شارك |  | 147,1663,888,67
+TextView | tv_more_rename | إعادة تسمية |  | 147,1798,888,67
+TextView | tv_more_delete | حذف |  | 147,1933,888,67
+TextView | tv_more_report | أبلغ |  | 147,2068,888,67
+clicked id layout_more_rename
+found after 2 s: btn_rename_cancel | إلغاء | 161,1297,378,124
+waited 1
+إعادة تسمية
+[EditText] 1. A calm instrumental piano tune with soft strings, slow and warm
+إلغاء
+موافق
+→ screenshots/TC-234-rename.png/.txt
+ViewGroup | layout_rename_mask |  |  | 0,88,1080,2177
+ViewGroup | layout_rename_panel |  |  | 161,933,759,488
+TextView | tv_rename_title | إعادة تسمية |  | 439,989,204,81
+EditText | et_rename_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 206,1104,669,134 | focused
+View | divider_rename_horizontal |  |  | 161,1294,759,3
+TextView | btn_rename_cancel | إلغاء |  | 161,1297,378,124
+View | divider_rename_vertical |  |  | 539,1297,3,124
+TextView | btn_rename_ok | موافق |  | 542,1297,378,124
+clicked id btn_rename_cancel
+waited 1
+clicked id iv_my_music_song_more
+found after 2 s: layout_more_delete | layout_more_delete | 0,1899,1080,135
+waited 1
+clicked id layout_more_delete
+found after 2 s: btn_message_negative | إلغاء | 161,1291,378,124
+waited 1
+حذف نهائي
+You will not be able to retrieve the music once deleted. Please make sure you have saved a copy.
+إلغاء
+حذف
+→ screenshots/TC-234-delete.png/.txt
+ViewGroup | layout_message_mask |  |  | 0,88,1080,2177
+ViewGroup | layout_message_panel |  |  | 161,939,759,476
+TextView | tv_message_title | حذف نهائي |  | 206,995,669,81
+TextView | tv_message_description | You will not be able to retrieve the music once deleted. Please make sure you have saved a copy. |  | 206,1087,669,145
+View | divider_message_horizontal |  |  | 161,1288,759,3
+TextView | btn_message_negative | إلغاء |  | 161,1291,378,124
+View | divider_message_vertical |  |  | 539,1291,3,124
+TextView | btn_message_positive | حذف |  | 542,1291,378,124
+clicked id btn_message_negative
+waited 1
+clicked id tv_my_music_manage
+found after 0 s: tv_my_music_select_all | حدد الكل | 813,234,127,67
+waited 1
+موسيقاي الذكية
+حدد الكل
+إلغاء
+مفضل
+تم إنشاؤه
+ديسمبر ٢٩ - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+ديسمبر ٢٩
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+اختر الأغاني
+→ screenshots/TC-234-manage.png/.txt
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | موسيقاي الذكية |  | 147,112,786,87
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,268
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,144
+TextView | tv_my_music_select_all | حدد الكل |  | 813,234,127,67
+TextView | tv_my_music_cancel | إلغاء |  | 974,234,61,67
+ViewGroup | layout_my_music_tabs |  |  | 0,367,1080,124
+TextView | tv_my_music_tab_favorite | مفضل |  | 45,367,122,124 | disabled
+TextView | tv_my_music_tab_generated | تم إنشاؤه |  | 201,367,174,124 | selected disabled
+RecyclerView | recycler_my_music |  |  | 0,525,1080,1588
+ViewGroup | layout_my_music_header_root |  |  | 0,525,1080,94
+TextView | tv_my_music_header_date | ديسمبر ٢٩ - Failed |  | 45,536,298,72
+ImageView | iv_my_music_header_info |  |  | 354,550,45,45
+ViewGroup | layout_my_music_song_root |  |  | 0,619,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,668,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,676,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 174,658,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,717,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,676,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,801,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,850,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,858,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 174,840,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,899,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,858,68,68
+ViewGroup | layout_my_music_header_root |  |  | 0,1039,1080,94
+TextView | tv_my_music_header_date | ديسمبر ٢٩ |  | 45,1050,149,72
+ViewGroup | layout_my_music_song_root |  |  | 0,1133,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1182,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1182,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1172,759,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,1231,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1190,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,1315,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1364,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1364,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1354,759,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,1413,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1372,68,68
+ViewGroup | layout_my_music_manage_bottom |  |  | 0,2113,1080,152
+ImageView | iv_my_music_manage_delete |  |  | 45,2155,68,68 | disabled
+TextView | tv_my_music_manage_count | اختر الأغاني |  | 455,2156,170,67
+ImageView | iv_my_music_manage_share |  |  | 967,2155,68,68 | disabled
+clicked id iv_my_music_song_checkbox
+waited 1
+موسيقاي الذكية
+حدد الكل
+إلغاء
+مفضل
+تم إنشاؤه
+ديسمبر ٢٩ - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+ديسمبر ٢٩
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+١ أغنية مختارة
+→ screenshots/TC-234-manage-1.png/.txt
+TextView | tv_my_music_manage_count | ١ أغنية مختارة |  | 438,2156,204,67
+clicked id tv_my_music_select_all
+waited 1
+موسيقاي الذكية
+إلغاء تحديد الكل
+إلغاء
+مفضل
+تم إنشاؤه
+ديسمبر ٢٩ - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+ديسمبر ٢٩
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+٤ أغاني مختارة
+→ screenshots/TC-234-manage-all.png/.txt
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | موسيقاي الذكية |  | 147,112,786,87
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,268
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,144
+TextView | tv_my_music_select_all | إلغاء تحديد الكل |  | 715,234,225,67
+TextView | tv_my_music_cancel | إلغاء |  | 974,234,61,67
+ViewGroup | layout_my_music_tabs |  |  | 0,367,1080,124
+TextView | tv_my_music_tab_favorite | مفضل |  | 45,367,122,124 | disabled
+TextView | tv_my_music_tab_generated | تم إنشاؤه |  | 201,367,174,124 | selected disabled
+ViewGroup | layout_my_music_header_root |  |  | 0,525,1080,94
+TextView | tv_my_music_header_date | ديسمبر ٢٩ - Failed |  | 45,536,298,72
+ImageView | iv_my_music_header_info |  |  | 354,550,45,45
+ViewGroup | layout_my_music_song_root |  |  | 0,619,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,668,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,676,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 174,658,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,717,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,676,68,68 | selected
+ViewGroup | layout_my_music_song_root |  |  | 0,801,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,850,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,858,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 174,840,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,899,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,858,68,68 | selected
+ViewGroup | layout_my_music_header_root |  |  | 0,1039,1080,94
+TextView | tv_my_music_header_date | ديسمبر ٢٩ |  | 45,1050,149,72
+ViewGroup | layout_my_music_song_root |  |  | 0,1133,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1182,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1182,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1172,759,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,1231,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1190,68,68 | selected
+ViewGroup | layout_my_music_song_root |  |  | 0,1315,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1364,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1364,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1354,759,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,1413,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1372,68,68 | selected
+ViewGroup | layout_my_music_manage_bottom |  |  | 0,2113,1080,152
+ImageView | iv_my_music_manage_delete |  |  | 45,2155,68,68
+TextView | tv_my_music_manage_count | ٤ أغاني مختارة |  | 434,2156,213,67
+ImageView | iv_my_music_manage_share |  |  | 967,2155,68,68 | disabled
+clicked id tv_my_music_cancel
+waited 1
+clicked id tv_my_music_tab_favorite
+found after 0 s: iv_my_music_sort | iv_my_music_sort | 967,395,68,68
+waited 1
+موسيقاي الذكية
+يتم تخزين المهام على السحابة لمدة سنة واحدة. يرجى تنزيل أيٍّ منها تريد الاحتفاظ به في التخزين المحلي.
+إدارة
+مفضل
+تم إنشاؤه
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+→ screenshots/TC-234-favorite.png/.txt
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | موسيقاي الذكية |  | 147,112,786,87
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,268
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,144
+TextView | tv_my_music_storage_note | يتم تخزين المهام على السحابة لمدة سنة واحدة. يرجى تنزيل أيٍّ منها تريد الاحتفاظ به في التخزين المحلي. |  | 45,234,889,122
+TextView | tv_my_music_manage | إدارة |  | 968,234,67,67
+ViewGroup | layout_my_music_tabs |  |  | 0,367,1080,124
+TextView | tv_my_music_tab_favorite | مفضل |  | 45,367,122,124 | selected
+TextView | tv_my_music_tab_generated | تم إنشاؤه |  | 201,367,174,124
+ImageView | iv_my_music_sort |  |  | 967,395,68,68
+RecyclerView | recycler_my_music |  |  | 0,525,1080,1740
+ViewGroup | layout_my_music_song_root |  |  | 0,525,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,574,84,84
+ImageView | iv_my_music_song_play |  |  | 45,574,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,564,566,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,623,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,582,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,582,68,68
+ImageView | iv_my_music_song_add |  |  | 876,582,68,68
+ImageView | iv_my_music_song_more |  |  | 978,582,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,707,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,756,84,84
+ImageView | iv_my_music_song_play |  |  | 45,756,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,746,566,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,805,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,764,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,764,68,68
+ImageView | iv_my_music_song_add |  |  | 876,764,68,68
+ImageView | iv_my_music_song_more |  |  | 978,764,68,68
+clicked id iv_my_music_sort
+found after 2 s: iv_sort_confirm | iv_sort_confirm | 967,1518,68,68
+waited 1
+Sort By
+الأحدث
+Oldest
+Name (A → Z)
+Name (Z → A)
+→ screenshots/TC-234-sort.png/.txt
+TextView | tv_sort_title | Sort By |  | 478,1522,147,61
+TextView | tv_sort_newest | الأحدث |  | 147,1654,888,67
+TextView | tv_sort_oldest | Oldest |  | 147,1795,888,61
+TextView | tv_sort_name_ascending | Name (A → Z) |  | 147,1930,888,66
+TextView | tv_sort_name_descending | Name (Z → A) |  | 147,2068,888,66
+clicked id iv_sort_confirm
+waited 1
+clicked id tv_my_music_tab_generated
+waited 1
+expect ok: tv_my_music_manage
+✓ 72 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-3-my-music.steps)
+## mui-walk-4-landscape
+waited 1
+موسيقاي الذكية
+يتم تخزين المهام على السحابة لمدة سنة واحدة. يرجى تنزيل أيٍّ منها تريد الاحتفاظ به في التخزين المحلي.
+إدارة
+مفضل
+تم إنشاؤه
+ديسمبر ٢٩ - Failed
+1. Failed song sample, short acoustic guitar tune
+عرض التفاصيل
+00:30
+2. Failed song sample, short acoustic guitar tune
+ديسمبر ٢٩
+نسخ & توليد
+1. A calm instrumental piano tune with soft strings, slow and warm
+→ screenshots/TC-234-land-generated.png/.txt
+ViewGroup | layout_my_music_root |  |  | 88,0,2177,1080
+ViewGroup | layout_my_music_top_bar |  |  | 88,0,2177,135
+ImageView | iv_my_music_back |  |  | 156,34,68,68
+TextView | tv_my_music_title | موسيقاي الذكية |  | 258,24,1837,87
+ImageView | iv_my_music_home |  |  | 2129,34,68,68
+ViewGroup | layout_my_music_header |  |  | 88,135,2177,213
+ViewGroup | layout_my_music_manage_row |  |  | 88,135,2177,89
+TextView | tv_my_music_storage_note | يتم تخزين المهام على السحابة لمدة سنة واحدة. يرجى تنزيل أيٍّ منها تريد الاحتفاظ به في التخزين المحلي. |  | 257,146,1839,58
+TextView | tv_my_music_manage | إدارة |  | 2130,146,67,67
+ViewGroup | layout_my_music_tabs |  |  | 88,224,2177,124
+TextView | tv_my_music_tab_favorite | مفضل |  | 257,224,122,124
+TextView | tv_my_music_tab_generated | تم إنشاؤه |  | 413,224,174,124 | selected
+RecyclerView | recycler_my_music |  |  | 88,382,2177,698
+ViewGroup | layout_my_music_header_root |  |  | 223,382,1974,94
+TextView | tv_my_music_header_date | ديسمبر ٢٩ - Failed |  | 268,393,298,72
+ImageView | iv_my_music_header_info |  |  | 577,407,45,45
+ViewGroup | layout_my_music_song_root |  |  | 223,476,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,525,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,533,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 397,515,1481,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,574,1481,45
+TextView | tv_my_music_song_view_details | عرض التفاصيل |  | 1912,525,251,84
+ViewGroup | layout_my_music_song_root |  |  | 223,658,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,707,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,715,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 397,697,1481,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,756,1481,45
+TextView | tv_my_music_song_view_details | عرض التفاصيل |  | 1912,707,251,84
+ViewGroup | layout_my_music_header_root |  |  | 223,896,1974,109
+TextView | tv_my_music_header_date | ديسمبر ٢٩ |  | 268,915,149,72
+LinearLayout | layout_my_music_copy_generate |  |  | 451,907,227,87
+TextView | tv_my_music_copy_generate | نسخ & توليد |  | 468,924,143,53
+ImageView | iv_my_music_copy_generate |  |  | 622,931,39,39
+ViewGroup | layout_my_music_song_root |  |  | 223,1005,1974,75
+FrameLayout | layout_my_music_song_leading |  |  | 268,1054,84,26
+ImageView | iv_my_music_song_play |  |  | 268,1054,84,26
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 397,1044,1460,36
+LinearLayout | layout_my_music_song_buttons |  |  | 1891,1062,272,18
+ImageView | iv_my_music_song_favorite |  |  | 1891,1062,68,18
+ImageView | iv_my_music_song_add |  |  | 1993,1062,68,18
+ImageView | iv_my_music_song_more |  |  | 2095,1062,68,18
+clicked id tv_my_music_manage
+waited 1.5
+موسيقاي الذكية
+حدد الكل
+إلغاء
+مفضل
+تم إنشاؤه
+ديسمبر ٢٩ - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+ديسمبر ٢٩
+اختر الأغاني
+→ screenshots/TC-234-land-manage.png/.txt
+ViewGroup | layout_my_music_root |  |  | 88,0,2177,1080
+ViewGroup | layout_my_music_top_bar |  |  | 88,0,2177,135
+ImageView | iv_my_music_back |  |  | 156,34,68,68
+TextView | tv_my_music_title | موسيقاي الذكية |  | 258,24,1837,87
+ImageView | iv_my_music_home |  |  | 2129,34,68,68
+ViewGroup | layout_my_music_header |  |  | 88,135,2177,213
+ViewGroup | layout_my_music_manage_row |  |  | 88,135,2177,89
+TextView | tv_my_music_select_all | حدد الكل |  | 1975,146,127,67
+TextView | tv_my_music_cancel | إلغاء |  | 2136,146,61,67
+ViewGroup | layout_my_music_tabs |  |  | 88,224,2177,124
+TextView | tv_my_music_tab_favorite | مفضل |  | 257,224,122,124 | disabled
+TextView | tv_my_music_tab_generated | تم إنشاؤه |  | 413,224,174,124 | selected disabled
+RecyclerView | recycler_my_music |  |  | 88,382,2177,551
+ViewGroup | layout_my_music_header_root |  |  | 223,382,1974,94
+TextView | tv_my_music_header_date | ديسمبر ٢٩ - Failed |  | 268,393,298,72
+ImageView | iv_my_music_header_info |  |  | 577,407,45,45
+ViewGroup | layout_my_music_song_root |  |  | 223,476,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,525,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,533,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 397,515,1653,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,574,1653,45
+ImageView | iv_my_music_song_checkbox |  |  | 2084,533,68,68
+ViewGroup | layout_my_music_song_root |  |  | 223,658,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,707,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,715,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 397,697,1653,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,756,1653,45
+ImageView | iv_my_music_song_checkbox |  |  | 2084,715,68,68
+ViewGroup | layout_my_music_header_root |  |  | 223,896,1974,37
+TextView | tv_my_music_header_date | ديسمبر ٢٩ |  | 268,907,149,26
+ViewGroup | layout_my_music_manage_bottom |  |  | 88,933,2177,147
+ImageView | iv_my_music_manage_delete |  |  | 257,956,68,68 | disabled
+TextView | tv_my_music_manage_count | اختر الأغاني |  | 1120,957,170,67
+ImageView | iv_my_music_manage_share |  |  | 2084,956,68,68 | disabled
+clicked id tv_my_music_cancel
+waited 1
+clicked id iv_my_music_back
+found after 0 s: tv_credit_hint | Charge ٥ credits per song | 474,979,1406,58
+waited 1
+finger-dragged 8 steps
+finger-dragged 8 steps
+finger-dragged 8 steps
+waited 1
+مولد موسيقى AI
+24656
+Vocal Gender
+أنثى
+Language
+الإنجليزية
+المدة المقدرة للأغنية
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge ٥ credits per song
+→ screenshots/TC-234-land-bottom.png/.txt
+TextView | tv_title | مولد موسيقى AI |  | 258,24,1558,87
+TextView | tv_credit | 24656 |  | 1940,41,110,53
+TextView | tv_vocal_gender | Vocal Gender |  | 291,207,221,51
+TextView | tv_vocal_gender_value | أنثى |  | 2029,208,44,48
+TextView | tv_language | Language |  | 291,333,162,51
+TextView | tv_language_value | الإنجليزية |  | 1973,334,100,48
+TextView | tv_length_title | المدة المقدرة للأغنية |  | 291,449,1774,63
+TextView | tv_length_value | 01:30 |  | 2065,449,93,51
+TextView | tv_song_count_title | Number of song |  | 291,641,1846,51
+TextView | tv_song_count_value | 2 |  | 2137,641,21,51
+TextView | tv_generate | Generate Song |  | 951,873,319,65
+TextView | tv_generate_credit | 10 |  | 1348,873,54,65
+TextView | tv_credit_hint | Charge ٥ credits per song |  | 474,979,1406,58
+clicked id iv_language_info
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-234-land-hint.png
+tapped 230 600
+waited 1
+finger-dragged 8 steps
+finger-dragged 8 steps
+finger-dragged 8 steps
+waited 1
+مولد موسيقى AI
+24656
+صف فكرتك
+[EditText] أكوستيك
+٧/٥٠٠٠
+Vocal
+النوع
+المزاج
+قالب
+Import Reference Image(١٠/10)
+(Optional)
+Shapes your music’s style and mood.
+Generate Song
+10
+Charge ٥ credits per song
+→ screenshots/TC-234-land-top.png/.txt
+TextView | tv_title | مولد موسيقى AI |  | 258,24,1558,87
+TextView | tv_credit | 24656 |  | 1940,41,110,53
+TextView | tv_prompt_title | صف فكرتك |  | 257,135,1935,72
+TextView | tv_vocal | Vocal |  | 291,436,98,53
+TextView | tv_word_count | ٧/٥٠٠٠ |  | 1993,434,75,58
+TextView | tv_genre_pill | النوع |  | 325,574,70,67
+TextView | tv_mood_pill | المزاج |  | 536,574,82,67
+TextView | tv_theme_pill | قالب |  | 759,574,66,67
+TextView | tv_reference_image_title | Import Reference Image(١٠/10) |  | 257,742,579,72
+TextView | tv_reference_image_optional | (Optional) |  | 847,752,163,51
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 291,871,1867,42
+TextView | tv_generate | Generate Song |  | 951,873,319,65
+TextView | tv_generate_credit | 10 |  | 1348,873,54,65
+TextView | tv_credit_hint | Charge ٥ credits per song |  | 474,979,1406,58
+clicked id layout_genre_pill
+waited 1.5
+مولد موسيقى AI
+24656
+صف فكرتك
+[EditText] أكوستيك
+٧/٥٠٠٠
+Vocal
+النوع
+المزاج
+قالب
+أجواء
+عيد الميلاد
+البلد
+عرض التفاصيل المتداخلة
+درام آند بيس
+إلكترونيكا
+هيب هوب
+Import Reference Image(١٠/10)
+(Optional)
+Generate Song
+10
+Charge ٥ credits per song
+Shapes your music’s style and mood.
+→ screenshots/TC-234-land-genre.png/.txt
+TextView | tv_title | مولد موسيقى AI |  | 258,24,1558,87
+TextView | tv_credit | 24656 |  | 1940,41,110,53
+TextView | tv_prompt_title | صف فكرتك |  | 257,135,1935,72
+TextView | tv_vocal | Vocal |  | 291,436,98,53
+TextView | tv_word_count | ٧/٥٠٠٠ |  | 1993,434,75,58
+TextView | tv_genre_pill | النوع |  | 325,574,70,67 | selected
+TextView | tv_mood_pill | المزاج |  | 536,574,82,67
+TextView | tv_theme_pill | قالب |  | 759,574,66,67
+TextView | tv_tag_chip | أكوستيك |  | 324,696,109,58 | selected
+TextView | tv_tag_chip | أجواء |  | 557,696,69,58
+TextView | tv_tag_chip | عيد الميلاد |  | 750,696,129,58
+TextView | tv_tag_chip | البلد |  | 1003,696,49,58
+TextView | tv_tag_chip | عرض التفاصيل المتداخلة |  | 1176,696,302,58
+TextView | tv_tag_chip | درام آند بيس |  | 1602,696,157,58
+TextView | tv_tag_chip | إلكترونيكا |  | 1883,696,119,58
+TextView | tv_tag_chip | هيب هوب |  | 2126,696,32,58
+TextView | tv_reference_image_title | Import Reference Image(١٠/10) |  | 257,855,579,72
+TextView | tv_reference_image_optional | (Optional) |  | 847,865,163,51
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 291,984,1867,42
+TextView | tv_generate | Generate Song |  | 951,873,319,65
+TextView | tv_generate_credit | 10 |  | 1348,873,54,65
+TextView | tv_credit_hint | Charge ٥ credits per song |  | 474,979,1406,58
+clicked id layout_genre_pill
+waited 1
+✓ 35 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-4-landscape.steps)
+## mui-walk-4-search-notice
+tapped 199 849
+found after 3 s: top_toolbar_back | top_toolbar_back | 23,98,135,135
+clicked id top_toolbar_back
+found after 2 s: empty_project_tips | empty_project_tips | 0,248,1080,1141
+waited 1
+tapped 650 1857
+found after 5 s: first_title | حسب الموضوع | 113,562,251,56
+waited 2
+موسيقى
+ابحث باستخدام الكلمات المفتاحية
+موسيقى المبدعين
+مولد موسيقى AI
+حسب الموضوع
+عرض الكل
+Travel
+Epic
+Daily Life
+Party
+Romance
+Sports
+حسب الحالة المزاجية
+Happy
+Chill
+Warm
+Energetic
+Nostalgic
+Playful
+المكتبة الشخصية
+مصادر الصوت الخاصة بي
+مفضل
+تم تشغيلها مؤخرًا
+→ screenshots/TC-234-music.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | full_screen_container |  |  | 0,88,1080,2177
+ImageView | action_back |  |  | 11,88,135,135
+TextView | title_music | موسيقى |  | 146,88,788,135
+LinearLayout | creatorMusicSearchArea |  |  | 45,234,990,113
+ImageView | creatorMusicSearchIcon |  |  | 73,263,56,56
+TextView | creatorMusicSearchText | ابحث باستخدام الكلمات المفتاحية |  | 152,259,883,63
+HorizontalScrollView | tab_scroll_view |  |  | 0,347,1080,147
+LinearLayout | tab_container |  |  | 0,381,1080,113
+ViewGroup | tab_creator_music_sound_clip |  |  | 45,381,269,113 | selected
+TextView | creator_music | موسيقى المبدعين |  | 45,384,269,107 | selected
+ViewGroup | tab_meta_sound |  |  | 348,381,287,113
+ImageView | icon_meta_sound_try |  |  | 348,406,65,31
+ImageView | tab_meta_sound_text |  |  | 427,415,152,45
+ImageView | tab_meta_sound_info |  |  | 590,415,45,45
+ViewGroup | tab_ai_music |  |  | 669,381,304,113
+ImageView | tab_ai_music_icon |  |  | 669,415,45,45
+TextView | tab_ai_music_text | مولد موسيقى AI |  | 725,404,248,67
+ImageView | bottom_line_ai |  |  | 669,488,304,6
+ViewGroup | tab_sound_stripe |  |  | 1007,381,73,113
+ImageView | tab_sound_stripe_text |  |  | 1007,412,73,51
+LinearLayout | library_message_area |  |  | 0,494,1080,1771
+ViewGroup | album_area |  |  | 0,494,1080,1771
+FrameLayout | fragment_container |  |  | 0,562,1080,1127
+ImageView | first_icon |  |  | 46,562,56,56
+TextView | first_title | حسب الموضوع |  | 113,562,251,56
+TextView | first_see_all | عرض الكل |  | 895,562,139,60
+GridView | first_recycler_view |  |  | 46,652,988,414
+FrameLayout | library_unit_card_view |  |  | 46,652,306,173
+ImageView | library_unit_background |  |  | 46,652,306,173
+ImageView | library_unit_thumbnail |  |  | 46,652,306,173
+TextView | library_unit_caption | Travel |  | 69,668,93,46
+FrameLayout | library_unit_card_view |  |  | 386,652,306,173
+ImageView | library_unit_background |  |  | 386,652,306,173
+ImageView | library_unit_thumbnail |  |  | 386,652,306,173
+TextView | library_unit_caption | Epic |  | 409,668,65,46
+FrameLayout | library_unit_card_view |  |  | 726,652,306,173
+ImageView | library_unit_background |  |  | 726,652,306,173
+ImageView | library_unit_thumbnail |  |  | 726,652,306,173
+TextView | library_unit_caption | Daily Life |  | 749,668,140,46
+FrameLayout | library_unit_card_view |  |  | 46,859,306,173
+ImageView | library_unit_background |  |  | 46,859,306,173
+ImageView | library_unit_thumbnail |  |  | 46,859,306,173
+TextView | library_unit_caption | Party |  | 69,875,81,46
+FrameLayout | library_unit_card_view |  |  | 386,859,306,173
+ImageView | library_unit_background |  |  | 386,859,306,173
+ImageView | library_unit_thumbnail |  |  | 386,859,306,173
+TextView | library_unit_caption | Romance |  | 409,875,143,46
+FrameLayout | library_unit_card_view |  |  | 726,859,306,173
+ImageView | library_unit_background |  |  | 726,859,306,173
+ImageView | library_unit_thumbnail |  |  | 726,859,306,173
+TextView | library_unit_caption | Sports |  | 749,875,101,46
+ImageView | second_icon |  |  | 46,1100,56,56
+TextView | second_title | حسب الحالة المزاجية |  | 113,1100,346,56
+TextView | second_see_all | عرض الكل |  | 895,1097,139,63
+GridView | second_recycler_view |  |  | 46,1190,988,414
+FrameLayout | library_unit_card_view |  |  | 46,1190,306,173
+ImageView | library_unit_background |  |  | 46,1190,306,173
+ImageView | library_unit_thumbnail |  |  | 46,1190,306,173
+TextView | library_unit_caption | Happy |  | 69,1206,97,46
+FrameLayout | library_unit_card_view |  |  | 386,1190,306,173
+ImageView | library_unit_background |  |  | 386,1190,306,173
+ImageView | library_unit_thumbnail |  |  | 386,1190,306,173
+TextView | library_unit_caption | Chill |  | 409,1206,68,46
+FrameLayout | library_unit_card_view |  |  | 726,1190,306,173
+ImageView | library_unit_background |  |  | 726,1190,306,173
+ImageView | library_unit_thumbnail |  |  | 726,1190,306,173
+TextView | library_unit_caption | Warm |  | 749,1206,90,46
+FrameLayout | library_unit_card_view |  |  | 46,1397,306,173
+ImageView | library_unit_background |  |  | 46,1397,306,173
+ImageView | library_unit_thumbnail |  |  | 46,1397,306,173
+TextView | library_unit_caption | Energetic |  | 69,1413,143,46
+FrameLayout | library_unit_card_view |  |  | 386,1397,306,173
+ImageView | library_unit_background |  |  | 386,1397,306,173
+ImageView | library_unit_thumbnail |  |  | 386,1397,306,173
+TextView | library_unit_caption | Nostalgic |  | 409,1413,145,46
+FrameLayout | library_unit_card_view |  |  | 726,1397,306,173
+ImageView | library_unit_background |  |  | 726,1397,306,173
+ImageView | library_unit_thumbnail |  |  | 726,1397,306,173
+TextView | library_unit_caption | Playful |  | 749,1413,106,46
+ViewGroup | personal_area |  |  | 0,1689,1080,576
+ImageView | icon_profile |  |  | 45,1734,56,56
+TextView | tv_personal_library | المكتبة الشخصية |  | 124,1719,324,87
+ViewGroup | audio_source_area |  |  | 45,1862,307,319
+ViewGroup | card_audio_source |  |  | 45,1862,307,170
+ImageView | icon_audio_source |  |  | 165,1913,68,68
+TextView | tv_audio | مصادر الصوت الخاصة بي |  | 45,2055,307,126
+ViewGroup | favorite_area |  |  | 386,1862,308,256
+ViewGroup | card_favorite |  |  | 386,1862,308,170
+ImageView | icon_favorite |  |  | 506,1913,68,68
+TextView | tv_favorite | مفضل |  | 499,2055,82,63
+ViewGroup | recent_area |  |  | 728,1862,307,256
+ViewGroup | card_recent |  |  | 728,1862,307,170
+ImageView | icon_recent |  |  | 848,1913,68,68
+TextView | tv_recent | تم تشغيلها مؤخرًا |  | 770,2055,224,63
+clicked id creatorMusicSearchArea
+waited 4
+ابحث عن الموسيقى
+Back
+Filter
+ابحث باستخدام الكلمات المفتاحية
+Search
+أضف كلمات مفتاحية (اختر عدة كلمات)
+قالب
+Travel
+Romance
+Sports
+Birthday
+Add
+Party
+Epic
+Daily Life
+Family
+المزاج
+Can't find the right music?
+Generate one with Google Lyria 3.
+إغلاق
+Happy
+Chill
+Warm
+Try it
+Energetic
+Nostalgic
+Playful
+→ screenshots/TC-234-search.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | full_screen_container |  |  | 0,88,1080,2177
+ImageView |  |  | Search | 73,263,56,56
+TextView |  | ابحث باستخدام الكلمات المفتاحية |  | 152,253,451,75
+TextView |  | أضف كلمات مفتاحية (اختر عدة كلمات) |  | 45,426,614,76
+TextView |  | قالب |  | 45,547,85,82
+View |  |  | Add | 79,692,45,45
+TextView |  | Travel |  | 135,676,124,76
+View |  |  | Add | 79,816,45,45
+TextView |  | Party |  | 135,800,107,76
+View |  |  | Add | 333,816,45,45
+TextView |  | Epic |  | 389,800,87,76
+View |  |  | Add | 350,692,45,45
+TextView |  | Romance |  | 406,676,194,76
+View |  |  | Add | 567,816,45,45
+TextView |  | Daily Life |  | 623,800,188,76
+View |  |  | Add | 691,692,45,45
+TextView |  | Sports |  | 747,676,136,76
+View |  |  | Add | 902,816,45,45
+TextView |  | Family |  | 958,800,122,76
+View |  |  | Add | 974,692,45,45
+TextView |  | Birthday |  | 1030,676,50,76
+TextView |  | المزاج |  | 45,956,109,82
+TextView |  | Happy |  | 191,1085,73,76
+View |  |  | Add | 79,1225,45,45
+TextView |  | Energetic |  | 135,1209,193,76
+View |  |  | Add | 355,1101,45,45
+TextView |  | Chill |  | 411,1085,90,76
+View |  |  | Add | 419,1225,45,45
+TextView |  | Nostalgic |  | 475,1209,196,76
+View |  |  | Add | 592,1101,45,45
+TextView |  | Warm |  | 648,1085,119,76
+View |  |  | Add | 762,1225,45,45
+TextView |  | Playful |  | 818,1209,140,76
+View |  |  | Add | 1049,1225,31,45
+TextView |  | Can't find the right music? |  | 192,970,431,43
+TextView |  | Generate one with Google Lyria 3. |  | 192,1013,557,43
+TextView |  | إغلاق |  | 56,1078,135,135
+TextView |  | Try it |  | 874,1124,85,43
+View |  |  | Back | 45,122,68,68
+TextView |  | ابحث عن الموسيقى |  | 146,109,788,93
+View |  |  | Filter | 968,122,68,68
+back
+waited 2
+back
+waited 2
+✓ 18 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-4-search-notice.steps)

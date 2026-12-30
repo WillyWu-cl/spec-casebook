@@ -1,8 +1,26 @@
 {
- "_note": "The GM date of each app version per platform and its roadmap items (priority, category, title as on the sheet), read from the Kanban roadmap by scripts/roadmap.ts (user, 2026-12-02; the pages server re-reads it every few hours). Items are kept for releases whose GM is at most 90 days past, releases up to a year past. Do not edit by hand: the next read replaces it.",
- "source": "Kanban App Compiled Roadmap (Google Sheets 17ohWkcbvz9qhg-ZoYImtGWFcAxti4myKib4ePd1b74Q)",
+ "_note": "The GM date of each app version per platform and its roadmap items (priority, category, title as on the sheet), read from the Kanban roadmap by scripts/roadmap.ts (user, 2026-12-02; the pages server re-reads it every few hours). Items are kept for releases whose GM is at most 90 days past, releases up to a year past; a priority the sheet writes 「P1」 is kept as 1. A release marked gm_from \"fcs\" has no GM date on its sheet: gm is its FCS date. sources: the tab each platform is read from (user, 2026-12-29). Do not edit by hand: the next read replaces it.",
+ "source": "Kanban roadmap (Google Sheets 17ohWkcbvz9qhg-ZoYImtGWFcAxti4myKib4ePd1b74Q)",
  "tab": "PhDM Roadmap",
- "read": "2026-12-24",
+ "sources": [
+  {
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "sheet_id": "17ohWkcbvz9qhg-ZoYImtGWFcAxti4myKib4ePd1b74Q",
+   "tab": "PhDM Roadmap"
+  },
+  {
+   "platforms": [
+    "pc",
+    "mac"
+   ],
+   "sheet_id": "1mU3Py2uR3scQZ9k2vvJm-QKIQy-NA5BnRqAElIU4J7E",
+   "tab": "PhD PC_Mac"
+  }
+ ],
+ "read": "2026-12-30",
  "releases": [
   {
    "platform": "android",
@@ -706,20 +724,10 @@
     },
     {
      "priority": "2",
-     "category": "MX",
-     "title": "Partner Program: Support Custom Offer Codes for KOLs"
-    },
-    {
-     "priority": "2",
      "category": "UX",
      "title": "Edit room: adjust the animation for entering feature, phase 2"
     }
    ]
-  },
-  {
-   "platform": "ios",
-   "version": "20.9.0",
-   "gm": "2025-12-29"
   },
   {
    "platform": "ios",
@@ -1234,16 +1242,6 @@
     {
      "priority": "1",
      "category": "Photo",
-     "title": "AI Removal: Add Passerby segmentation"
-    },
-    {
-     "priority": "1",
-     "category": "Photo",
-     "title": "Makeup: Engine upgrade & content refinement"
-    },
-    {
-     "priority": "1",
-     "category": "Photo",
      "title": "Adjustment: supports subject detection"
     },
     {
@@ -1270,6 +1268,23 @@
      "priority": "1",
      "category": "GAI",
      "title": "Image to Video: supports start/end frame in Custom"
+    }
+   ]
+  },
+  {
+   "platform": "ios",
+   "version": "20.20.0",
+   "gm": "2027-05-26",
+   "items": [
+    {
+     "priority": "1",
+     "category": "Photo",
+     "title": "AI Removal: Add Passerby segmentation"
+    },
+    {
+     "priority": "1",
+     "category": "Photo",
+     "title": "Makeup: Engine upgrade & content refinement"
     },
     {
      "priority": "2",
@@ -1279,14 +1294,14 @@
     {
      "priority": "2",
      "category": "UX",
-     "title": "Photo picker: support (batch) crop in GAI features' ref. image flow"
+     "title": "Edit room: adjust the animation for entering feature, phase 1"
     }
    ]
   },
   {
    "platform": "ios",
-   "version": "20.20.0",
-   "gm": "2027-05-26",
+   "version": "20.21.0",
+   "gm": "2027-07-07",
    "items": [
     {
      "priority": "1",
@@ -1326,12 +1341,967 @@
     {
      "priority": "2",
      "category": "UX",
-     "title": "Edit room: adjust the animation for entering feature, phase 1"
+     "title": "Photo picker: support (batch) crop in GAI features' ref. image flow"
+    }
+   ]
+  },
+  {
+   "platform": "mac",
+   "version": "17.1.0",
+   "gm": "2026-01-09"
+  },
+  {
+   "platform": "mac",
+   "version": "17.4.0",
+   "gm": "2026-04-07"
+  },
+  {
+   "platform": "mac",
+   "version": "17.6.0",
+   "gm": "2026-06-15"
+  },
+  {
+   "platform": "mac",
+   "version": "18.0.9",
+   "gm": "2026-09-16"
+  },
+  {
+   "platform": "mac",
+   "version": "18.0.10",
+   "gm": "2026-10-13",
+   "items": [
+    {
+     "category": "GAI",
+     "title": "AI Collage (include custom)"
     },
     {
-     "priority": "2",
-     "category": "UX",
-     "title": "Photo picker: support (batch) crop in GAI features' ref. image flow"
+     "category": "UI/UX",
+     "title": "Replace \"X\" button with Back arrow button when entering custom (People, product background)"
+    },
+    {
+     "category": "UI/UX",
+     "title": "Adjust Image Enhancer Face retouch default value"
+    }
+   ]
+  },
+  {
+   "platform": "mac",
+   "version": "18.0.12",
+   "gm": "2026-12-15",
+   "items": [
+    {
+     "category": "GAI",
+     "title": "Text to Image – 3rd Party Model Selection"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design) Sync Guided Tools icon in left tool panel with Guided mode icon"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design) Change name \"Scale Transformation\" to \"Resize/Re-position\" in pick tool"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design) Change “Select Area Tools” be renamed as “Select Area to Cutout”"
+    }
+   ]
+  },
+  {
+   "platform": "mac",
+   "version": "18.2.0",
+   "gm": "2027-02-15",
+   "items": [
+    {
+     "category": "Feature",
+     "title": "Feature set sync Windows version (sync. to 18.0.10)"
+    },
+    {
+     "category": "Feature",
+     "title": "AI Replace with Reference Image (Ref. image + Prompt)"
+    },
+    {
+     "category": "Feature",
+     "title": "GenAI Image Enhancer in Guided"
+    },
+    {
+     "category": "Feature",
+     "title": "GenAI Image Enhancer in Batch Editor"
+    },
+    {
+     "category": "Feature",
+     "title": "Universal build (Arm + Intel皆要相容)"
+    }
+   ]
+  },
+  {
+   "platform": "mac",
+   "version": "18.3.0",
+   "gm": "2027-04-12",
+   "items": [
+    {
+     "category": "Feature",
+     "title": "Feature set sync Windows version (sync. to 18.0.11 and 18.0.12)"
+    }
+   ]
+  },
+  {
+   "platform": "mac",
+   "version": "18.4.0",
+   "gm": "2027-04-12",
+   "items": [
+    {
+     "category": "Feature",
+     "title": "AI Agent (New launcher)"
+    },
+    {
+     "category": "Feature",
+     "title": "Library search"
+    }
+   ]
+  },
+  {
+   "platform": "mac",
+   "version": "18.6.0",
+   "gm": "2027-06-07",
+   "items": [
+    {
+     "category": "Feature",
+     "title": "Feature set sync Windows version (sync. to 18.0.11 and 18.2, and 18.3)"
+    },
+    {
+     "category": "Feature",
+     "title": "AI Video Try-on"
+    },
+    {
+     "category": "Feature",
+     "title": "My Creatioin Refinement"
+    },
+    {
+     "category": "Feature",
+     "title": "(Hairstyle_Custom) Support reference hairstyle image"
+    }
+   ]
+  },
+  {
+   "platform": "mac",
+   "version": "18.8.0",
+   "gm": "2027-08-02",
+   "items": [
+    {
+     "category": "Feature",
+     "title": "Feature set sync Windows version (sync. to 18.0.11 and 18.5, and 18.6)"
+    },
+    {
+     "category": "Feature",
+     "title": "Further Editing: Support add Text, BGM, and Sticker for the generated video (ex: I2V, Character Motion Swap, Video try-on)"
+    },
+    {
+     "category": "Feature",
+     "title": "AI Cinematic Shorts"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "17.1.0",
+   "gm": "2026-01-13"
+  },
+  {
+   "platform": "pc",
+   "version": "17.2.0",
+   "gm": "2026-02-12"
+  },
+  {
+   "platform": "pc",
+   "version": "17.3.0",
+   "gm": "2026-03-27"
+  },
+  {
+   "platform": "pc",
+   "version": "17.4.0",
+   "gm": "2026-04-28"
+  },
+  {
+   "platform": "pc",
+   "version": "17.6.0",
+   "gm": "2026-05-29"
+  },
+  {
+   "platform": "pc",
+   "version": "17.6.5",
+   "gm": "2026-06-26"
+  },
+  {
+   "platform": "pc",
+   "version": "18.0.7",
+   "gm": "2026-07-10"
+  },
+  {
+   "platform": "pc",
+   "version": "18.0.8",
+   "gm": "2026-08-27"
+  },
+  {
+   "platform": "pc",
+   "version": "18.0.10",
+   "gm": "2026-10-19",
+   "items": [
+    {
+     "category": "Feature",
+     "title": "Launcher Revamp and AI Agent capability enhancement"
+    },
+    {
+     "category": "Feature",
+     "title": "Edit by Chat - v2 (Use VLM to give suggestions instead of current decision tree)"
+    },
+    {
+     "category": "Feature",
+     "title": "Support MCP integration with third-party agents (Hermes, For Demo purpose)"
+    },
+    {
+     "category": "Feature",
+     "title": "AI Library Photo Search"
+    },
+    {
+     "category": "Feature",
+     "title": "GAI Image Enhancer in Batch Editor"
+    },
+    {
+     "category": "Engine",
+     "title": "(AI Replace) Replace AI model to GPT-Image 2 (Prompt)"
+    },
+    {
+     "category": "Feature",
+     "title": "Further Editing: Support add Text, BGM, and Sticker for the generated video (ex: I2V, Character Motion Swap, Video try-on)"
+    },
+    {
+     "category": "Feature",
+     "title": "AI Cinematic Shorts"
+    },
+    {
+     "category": "Feature",
+     "title": "(Hairstyle_Custom) Support reference hairstyle image"
+    },
+    {
+     "category": "AI Model",
+     "title": "TTI new model: Seedream 5.0 Pro (9/9上線)"
+    },
+    {
+     "category": "AI Model",
+     "title": "TTI new model: GPT-Image 2.5 Flare (9/9上線)"
+    },
+    {
+     "category": "AI Model",
+     "title": "TTI new model: GPT-Image 2.5 sunburst (9/9上線)"
+    },
+    {
+     "category": "AI Model",
+     "title": "ITV new model: Gemini Omni Flash 1.1 (9/15上線)"
+    },
+    {
+     "category": "AI Model",
+     "title": "Edit by Chat new model: GPT-Image 2.5 Flare (9/16上線)"
+    },
+    {
+     "category": "AI Model",
+     "title": "Edit by Chat new model: GPT-Image 2.5 Sunburst (9/16上線)"
+    },
+    {
+     "category": "AI Model",
+     "title": "Edit by Chat new model: Seedream 5.0 Pro (9/16上線)"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Market expansion) Support Turkey UI language"
+    },
+    {
+     "category": "UI/UX",
+     "title": "My Creations Refinement"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design) Fix all other slider granularity value - Text Border (Design mode)"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design) Add Default Canvas size options"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design) Add common actions & hide invalid options in right-click dropdown menu"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design) Support multiple select editing"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design) Add bounding box on multi-selected layer"
+    },
+    {
+     "category": "Engine",
+     "title": "(Design) Text Border quality improves"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design) Text Border Revamp (including add multiple border behavior)"
+    },
+    {
+     "category": "Engine",
+     "title": "Support Hairstyle new engine"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design) Support fine-tune the Font Size"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Light mode) Portrait: Body Shaper"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Light mode) Portrait: Skin smoother"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Light mode) Effect: Filter"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Light mode) Effect: Color"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Light mode) Effect: Glitch"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Light mode) Effect: Grain"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Light mode) Effect: Light rays"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Light mode) Effect: Sparkles"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Light mode) Effect: Light hits"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Light mode) Components: popup dialog - stage 2"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Guided) Drop Cartoonize Portrait, Photo Animation, Dispersion features"
+    },
+    {
+     "category": "Others",
+     "title": "Release perpetual build Standard/Ultra"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(AIPC) Refine the model download flow"
+    },
+    {
+     "category": "UI/UX",
+     "title": "Officially launch Light Mode UI"
+    },
+    {
+     "category": "UI/UX",
+     "title": "要有通知告訴user現在有dark/light mode切換"
+    },
+    {
+     "category": "AI Model",
+     "title": "(AI Extender) Use PF's engine (Qwen) (deduct 2 credits)"
+    },
+    {
+     "category": "Others",
+     "title": "Prepare VL build * 5"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "18.0.11",
+   "gm": "2026-11-20",
+   "items": [
+    {
+     "category": "Feature",
+     "title": "Support Text Lift in Text (Guided) and Design mode"
+    },
+    {
+     "category": "Feature",
+     "title": "(I2V) Start/End frame"
+    },
+    {
+     "category": "Feature",
+     "title": "AI Headshot v3 (GPT Image 2.5 Sunburst, 只需上傳一張照片即可)"
+    },
+    {
+     "category": "UI/UX",
+     "title": "Merge Light Hits to Overlay"
+    },
+    {
+     "category": "Feature",
+     "title": "(AI PC) AI Agent (IRIS + Gemma4 26B, NV N1X 64GB以上平台限定)"
+    },
+    {
+     "category": "Feature",
+     "title": "Support Obj, Removal, Subject mask, and Sky mask in Adjust"
+    },
+    {
+     "category": "Feature",
+     "title": "(MCP) Prepare feature for PDR"
+    },
+    {
+     "category": "UI/UX",
+     "title": "C2PA watermark (Metadata)"
+    },
+    {
+     "category": "UI/UX",
+     "title": "Refine [Reset to default] and [Clear] behavior"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Essential) Watermark update"
+    },
+    {
+     "category": "UI/UX",
+     "title": "Integrate Photo to Sketch and Photo to Anime into AI Art"
+    },
+    {
+     "category": "UI/UX",
+     "title": "Add a “Fit canvas to subject” Option in Background Removal/Replace"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Adjust) When user adjusts the “Gradient” slider, the mask is displayed in real time."
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Adjust) Show [Reset] button only when user adjusts the slider in each section"
+    },
+    {
+     "category": "UI/UX",
+     "title": "Face tool: Group all features related to [Face Retouch] into a single category"
+    },
+    {
+     "category": "UI/UX",
+     "title": "Object Removal: Merge [Auto] and [Manual] tabs"
+    },
+    {
+     "category": "UI/UX",
+     "title": "Add more information on batch editor hover status"
+    },
+    {
+     "category": "UI/UX",
+     "title": "In-ap bubble (Tutorial) from CMS"
+    },
+    {
+     "category": "AI Model",
+     "title": "(GAI) Image Enhancer model update to GPT-Image2.5 sunburst"
+    },
+    {
+     "category": "Engine",
+     "title": "One time free trial new API"
+    },
+    {
+     "category": "UI/UX",
+     "title": "Improve RAW decode performance (Reviewer report)"
+    },
+    {
+     "category": "OEM",
+     "title": "AMD MCP Demo"
+    },
+    {
+     "category": "OEM",
+     "title": "Intel CES Demo (MCP)"
+    },
+    {
+     "category": "OEM",
+     "title": "[Lenovo] PhD Essential Sign-In & BB Flow Update"
+    },
+    {
+     "category": "AI Model",
+     "title": "(Object Removal) Update model to Flux2 Klein"
+    },
+    {
+     "category": "AI Model",
+     "title": "(People Background) Update model to GPT-2.5"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "18.0.12",
+   "gm": "2026-12-24",
+   "items": [
+    {
+     "category": "Feature",
+     "title": "AI Photo culling"
+    },
+    {
+     "category": "Feature",
+     "title": "AI Agent Improvement (Support face tools and LUTs)"
+    },
+    {
+     "category": "Feature",
+     "title": "(Library & Adjust/Guided) Support GenAI Extend in Crop (any aspect ratio)"
+    },
+    {
+     "category": "Feature",
+     "title": "Reflection Removal (Model: Qwen) - Guided"
+    },
+    {
+     "category": "Feature",
+     "title": "MCP support (Intel/AMD/NV) - 365 only"
+    },
+    {
+     "category": "Feature",
+     "title": "AMD NPU/GPU mode (AIPC 梅杜莎，Strix)"
+    },
+    {
+     "category": "AI Model",
+     "title": "GenAI Image Enhancer in Batch Editor use GPT2.5"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Crop & Extend) Support input custom aspect ratio"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Crop & Straighten) Angle 改為 -90°～+90°、0 置中，可精細微調"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Crop & Straighten) 裁切未確認時跳出確認訊息"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Crop & Straighten) 裁切框旁即時顯示像素尺寸"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Crop & Straighten) ⇄ 對調後選中對應的預設比例，比例鎖維持不變"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Crop & Straighten) Delete cropped pixels 的 tooltip 說明後果，套用前提示一次"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Crop & Straighten) Content aware fill 加上說明，處理後先預覽結果再決定是否套用"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Crop & Straighten) 預設區塊改為一次只展開一個"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Crop & Straighten) Crop／Straighten 圖示加上文字標籤"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Cutout) 工具名稱統一為 Magic Wand"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Cutout) 切換 Ellipse／Rectangle 時保留共用參數"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Cutout) Show selection 色塊的 tooltip 改為 Selection overlay color"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Cutout) Selection Mode 標籤改為 Add／Subtract；清除全部選取改名為 Clear"
+    },
+    {
+     "category": "UI/UX",
+     "title": "Image to Video - Move Photo Import UI to the Right Area"
+    },
+    {
+     "category": "UI/UX",
+     "title": "In-ap bubble video from CMS"
+    },
+    {
+     "category": "OEM",
+     "title": "[Lenovo] PhD Essential Sign-In & BB Flow Update - Phase 2"
+    },
+    {
+     "category": "OEM",
+     "title": "Prepare MSI build (5 builds)"
+    },
+    {
+     "category": "Others",
+     "title": "MSFT Essential build (include how users report inappropriate AI content)"
+    },
+    {
+     "category": "AI Model",
+     "title": "(Product Background) Update model to GPT-2.5"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "18.1.0",
+   "gm": "2027-01-08",
+   "items": [
+    {
+     "category": "UI/UX",
+     "title": "[Lenovo] PhD Essential Sign-In & BB Flow Update - Phase 3"
+    },
+    {
+     "category": "UI/UX",
+     "title": "AI-Generated Content Labels"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "18.2.0",
+   "gm": "2027-02-12",
+   "items": [
+    {
+     "category": "Feature",
+     "title": "Foreground & Background Harmonization: Background Replace"
+    },
+    {
+     "category": "Feature",
+     "title": "(AI Agent) Support Crop, Sky replacement"
+    },
+    {
+     "category": "Feature",
+     "title": "Dust Removal"
+    },
+    {
+     "category": "Feature",
+     "title": "Dust Removal in Batch Editor"
+    },
+    {
+     "category": "Feature",
+     "title": "Stylized Text (花字) with new templates"
+    },
+    {
+     "category": "Feature",
+     "title": "Photo Slideshow (Remotion)"
+    },
+    {
+     "category": "Feature",
+     "title": "AI Feataure Lab"
+    },
+    {
+     "category": "Others",
+     "title": "(Pixervse) Template串接新的action ID"
+    },
+    {
+     "category": "Others",
+     "title": "Deep link support to gather program logs and DxDiag (From CS)"
+    },
+    {
+     "category": "Others",
+     "title": "Focus on top 100 RAW decode for improvement"
+    },
+    {
+     "category": "Others",
+     "title": "JXL jpg support"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Denoise, Deblur, Auto color enhancement, etc) 新增Done button讓user confirm修改結果"
+    },
+    {
+     "category": "UI/UX",
+     "title": "Background download AI model (Sync. AIPC download model flow)"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Shape) Subtract 改為與 Photoshop／Figma 一致"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Shape) Cancel 改為詢問「捨棄變更」，預設按鈕改為 Keep Editing"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Shape) 新增的形狀自動位移並顯示選取框，不再與上一個重疊"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Shape) 複本自動偏移並選取"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Shape) 移動／旋轉圖示永遠跟著選取框顯示，與照片、文字圖層一致"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Shape) 旋轉後寬高欄位同步更新，與畫面一致"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Shape) 所有形狀共用 Width／Height 欄位，專屬參數放下方"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Shape) Shape selection 加上 tooltip 與畫布上方的模式提示"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Shape) 光源角度改為與 Photoshop 相同，轉盤加上刻度"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Shape) 旋轉選單分成 Canvas／Layer 兩組"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Text) Undo／Redo 後更新 Text Properties，字級欄與畫布一致"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Text) 新增的範本文字自動避開既有文字，錯開到空白處"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "18.3.0",
+   "gm": "2027-03-18",
+   "items": [
+    {
+     "category": "Feature",
+     "title": "AI Object detection enhancement (改善現有的instance object detection並能夠偵測更多類的object)"
+    },
+    {
+     "category": "Feature",
+     "title": "Save the customized prompt for further use"
+    },
+    {
+     "category": "Feature",
+     "title": "(AI Agent) Support Adjustment, Auto Color Enhancement, Denoise, Deblur"
+    },
+    {
+     "category": "Feature",
+     "title": "(AI Agent) Analyze the photo and give editing suggestions"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Library & Adjust) Reorganize the adjustment panel into 6 groups (Auto, Tone, Color, Detail, Effects, Lens)"
+    },
+    {
+     "category": "Feature",
+     "title": "Object Removal: Auto detect text"
+    },
+    {
+     "category": "Feature",
+     "title": "Object Removal: Auto passerby"
+    },
+    {
+     "category": "Feature",
+     "title": "(AIPC) Foreground & Background Harmonization: Background Replace - Flux2 Klein"
+    },
+    {
+     "category": "Feature",
+     "title": "AI Sticker Search"
+    },
+    {
+     "category": "Feature",
+     "title": "AI Title Search"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Canvas/Toolbar) 兩個置中按鈕 tooltip 名稱對調，與 Photoshop／Figma 一致"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Canvas/Toolbar) Esc 優先退出放大鏡／手形工具，保留圖層選取"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Canvas/Toolbar) 分佈按鈕停用時，tooltip 說明需選 3 個以上圖層"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Canvas/Toolbar) Fit 狀態顯示實際比例，例如 Fit (34%)"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Canvas/Toolbar) 放大鏡／手形 tooltip 加上清楚的操作資訊"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Canvas/Toolbar) 縮放欄位 tooltip 用詞改為 canvas"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Canvas/Toolbar) 高倍率時 Navigation 範圍框設最小尺寸＋十字準星"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Canvas/Toolbar) 畫布空白處按右鍵改為畫布選單（Paste、Select All、Canvas Size、Background Color）；圖層專用項目只在圖層上出現"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Layer Toolbar) 篩選無結果時提供「Clear filter」，篩選按鈕啟用時高亮"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Layer Toolbar) 第四顆按鈕改名 More layer actions"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "18.5.0",
+   "gm": "2027-04-30",
+   "items": [
+    {
+     "category": "Feature",
+     "title": "AI Replace: Replace text"
+    },
+    {
+     "category": "Feature",
+     "title": "(AI Agent) Support Image Enhancer, Image Upscaler, Change Focus, Face Deblur"
+    },
+    {
+     "category": "Feature",
+     "title": "Watermark & Text in Batch Editor"
+    },
+    {
+     "category": "Feature",
+     "title": "Auto Color Enhancement in Batch Editor"
+    },
+    {
+     "category": "Feature",
+     "title": "One-click Face Retouch in Batch Editor"
+    },
+    {
+     "category": "Feature",
+     "title": "Distraction Removal in Batch Editor (Wire, Text, Passerby)"
+    },
+    {
+     "category": "Feature",
+     "title": "AI Collage - Support reference image to generate the collage with the same design"
+    },
+    {
+     "category": "Feature",
+     "title": "AI Shadow in Product Background (Ref. Photoroom studio shots, user can select different shadow type)"
+    },
+    {
+     "category": "UI/UX",
+     "title": "Text template - Support MGT Statics and text background templates"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Layer Toolbar) 篩選條件加上明確勾選框，並提供「Show all layers」一鍵清除"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Layer Toolbar) Background 列以鎖頭表示不可選取，加上「Canvas color」副標與說明"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Layer Toolbar) 空白圖層縮圖改為透明棋盤格"
+    },
+    {
+     "category": "UI/UX",
+     "title": "(Design_Layer Toolbar) 多選時 Add mask 停用，tooltip 說明原因"
+    },
+    {
+     "category": "UI/UX",
+     "title": "Design_Layer Panel) 「‹」箭頭只在有效果的圖層顯示，tooltip 改為「Show effects」＋效果數量"
+    },
+    {
+     "category": "UI/UX",
+     "title": "Design_Layer Panel) 群組選取框改用子圖層可見範圍的聯集，緊貼內容外緣"
+    },
+    {
+     "category": "UI/UX",
+     "title": "Design_Layer Panel) 多選時可批次設定 Blending mode 與 Opacity，數值不同時顯示「—」"
+    },
+    {
+     "category": "UI/UX",
+     "title": "Design_Layer Panel) 眼睛 tooltip 依狀態顯示 Hide／Show layer"
+    },
+    {
+     "category": "UI/UX",
+     "title": "Design_Layer Panel) Opacity 或 Blending mode 非預設時，圖層列顯示小標記"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "18.6.0",
+   "gm": "2027-06-08",
+   "items": [
+    {
+     "category": "Feature",
+     "title": "AI Crop & Composition (加上extend by AI輔助)"
+    },
+    {
+     "category": "Feature",
+     "title": "AI Retake (AI 自動分析照片哪裡沒拍好，並一鍵重新擺位、修正人物表情、清除雜物的功能)"
+    },
+    {
+     "category": "Feature",
+     "title": "Quick Actions: Detect Photo's quality (Blur/Noise/Backlit)"
+    },
+    {
+     "category": "Feature",
+     "title": "(Library & Adjust) Sync adjustments to multiple photos (Sync to N photos)"
+    },
+    {
+     "category": "Feature",
+     "title": "AI Match (Title Template)"
+    },
+    {
+     "category": "Feature",
+     "title": "AI Match (Sticker)"
+    },
+    {
+     "category": "Feature",
+     "title": "Support object stroke in Background Removal/Replace"
+    }
+   ]
+  },
+  {
+   "platform": "pc",
+   "version": "18.7.0",
+   "gm": "2027-07-20",
+   "items": [
+    {
+     "category": "Feature",
+     "title": "Colorize Photo"
+    },
+    {
+     "category": "Feature",
+     "title": "Photo restoration"
+    },
+    {
+     "category": "Feature",
+     "title": "Filter with color match"
+    },
+    {
+     "category": "Feature",
+     "title": "(Adjust mode) Use SAM to add mask to edit"
+    },
+    {
+     "category": "Feature",
+     "title": "(Design) Support Frame Capability/Template"
+    },
+    {
+     "category": "Feature",
+     "title": "(Design) Support adding Stroke to frame"
+    },
+    {
+     "category": "Feature",
+     "title": "(Design) Add more useful shape templates"
     }
    ]
   }

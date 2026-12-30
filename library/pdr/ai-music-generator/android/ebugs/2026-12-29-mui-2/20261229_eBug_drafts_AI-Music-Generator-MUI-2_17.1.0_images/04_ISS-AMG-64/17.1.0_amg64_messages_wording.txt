@@ -1,0 +1,44 @@
+AI Music Generator Android 17.1.0.2612281: less common messages
+Suggested wordings are proposals by QA. No translation sheet or native speaker confirmed them: PC-Doc to confirm.
+
+1. FRA, ai_music_generate_now
+   English: Generate Now
+   Build text: Générez maintenant
+   Suggested: Générer maintenant
+   Why it looks wrong: Imperative on a button; the other buttons use the infinitive
+   Evidence: read from the string files, not seen on screen
+
+2. ITA, tti_prompt_exceeds_limit_hint
+   English: Description exceeds %1$d character limit.
+   Build text: La descrizione supera il limite di caratteri di %1$d.
+   Suggested: La descrizione supera il limite di %1$d caratteri.
+   Why it looks wrong: Reads as "the character limit of 5000"
+   Evidence: read from the string files, not seen on screen
+
+3. RUS, ai_music_multi_select_songs
+   English: %d songs selected
+   Build text: Выбрано %d песни
+   Suggested: 2 to 4: Выбрано %d песни; 5 or more: Выбрано %d песен
+   Why it looks wrong: With 5 or more it would read 「5 песни」
+   Evidence: the string files hold two forms only (one, other); 4 songs seen on screen and right, 5 or more not seen
+
+4. MAY, tti_prompt_exceeds_limit_hint
+   English: Description exceeds %1$d character limit.
+   Build text: Huraian melebihi %1$d had aksara.
+   Suggested: Huraian melebihi had %1$d aksara.
+   Why it looks wrong: Word order: reads "exceeds 5000 character limits"
+   Evidence: read from the string files, not seen on screen
+
+5. MAY, adjust_description
+   English: Please adjust description
+   Build text: Sila laraskan perincian
+   Suggested: Sila laraskan huraian
+   Why it looks wrong: "Description" is 「huraian」 in the limit message
+   Evidence: read from the string files, not seen on screen
+
+6. ARA, tti_prompt_exceeds_limit_hint
+   English: Description exceeds %1$d character limit.
+   Build text: الوصف يتجاوز حد الأحرف %1$d.
+   Suggested: يتجاوز الوصف الحد الأقصى وهو %1$d حرف.
+   Why it looks wrong: The number does not look joined to the sentence
+   Evidence: read from the string files, not seen on screen

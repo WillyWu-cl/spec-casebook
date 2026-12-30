@@ -1,6 +1,9 @@
 {
-  "_note": "The name the team uses for an eCL login, where it is not the login's first part (ETHAN_HSU reads as Ethan by itself). Used for a table's owners on the Dashboard's To do tab, taken from who filed its eBugs (lib/summary.ts).",
+  "_note": "names: the name the team uses for an eCL login, where it is not the login's first part (ETHAN_HSU reads as Ethan by itself); used for a table's owners on the Dashboard's To do, taken from who filed its eBugs. aliases: another spelling of a person (a full name from Jira, a name typed by hand) and the name the team uses, so a person's To do steps are listed under one name (lib/summary.ts teamName).",
   "names": {
     "ALLENCW_CHEN": "Allen"
+  },
+  "aliases": {
+    "Ethan Hsu": "Ethan"
   }
 }

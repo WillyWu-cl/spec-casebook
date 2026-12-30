@@ -11,7 +11,8 @@ import { settledBy } from './closed-bugs.ts';
 import { readRegression } from './regression.ts';
 import { atBugFigures, atLink, atReading, readSuites, suiteOf } from './at-results.ts';
 import { tableTr, trInfo } from './tr-info.ts';
-import { roadmapChecked, roadmapConfig } from './roadmap.ts';
+import { roadmapChecked, roadmapConfig, roadmapSources, versionOf } from './roadmap.ts';
+import { products as productFolders } from './profile.ts';
 import { designHomes, designSource as designSourceOf } from './design-home.ts';
 import { designEbugs } from './design-ebugs.ts';
 
@@ -141,18 +142,22 @@ export function testedVersion(feature: string, platform: string): string {
 export function planned(feature: string, platform: string): { version: string; items: string[] } | null {
   const file = join(LIBRARY, feature, 'release.json');
   const v = (byFile(file, () => JSON.parse(readFileSync(file, 'utf8')), 'release:') as Record<string, any> | undefined)?.[platform];
-  const m = String(typeof v === 'string' ? v : v?.version ?? '').match(/^v?(\d+)\.(\d+)(?:\.(\d+))?$/);
-  return m ? { version: `${m[1]}.${m[2]}.${m[3] ?? '0'}`, items: Array.isArray(v?.items) ? v.items.map(String) : [] } : null;
+  // the roadmap's own reading of a version (lib/roadmap.ts versionOf; user, 2026-12-29): 17.2 → 17.2.0, a fourth part kept (25.0.10.4)
+  const version = versionOf(String(typeof v === 'string' ? v : v?.version ?? ''));
+  return version ? { version, items: Array.isArray(v?.items) ? v.items.map(String) : [] } : null;
 }
 /** The GM date of each app version of a product, per platform (`library/<product>/releases.json`, from the Kanban
  *  roadmap; user, 2026-11-26). */
 /** Where the product's releases come from and when they were read (the sheet's tab, the date releases.json last
- *  changed, this computer's last read and its error), for the Dashboard's roadmap note. */
-export function roadmapInfo(product: string): { tab: string; url: string; read: string; checked: string; error: string } | null {
+ *  changed, this computer's last read and its error), for the Dashboard's roadmap note. `tab`, `url` and `error` are
+ *  the product's first tab and a read that failed as a whole; `by` (user, 2026-12-29: a product read from several
+ *  Kanbans) says for every platform a tab gives which tab that is, its link, and why it could not be read last time. */
+export function roadmapInfo(product: string): { tab: string; url: string; read: string; checked: string; error: string; by: Record<string, { tab: string; url: string; error?: string }> } | null {
   const cfg = roadmapConfig(product); if (!cfg) return null;
   const file = join(LIBRARY, product, 'releases.json'), rj = byFile(file, () => JSON.parse(readFileSync(file, 'utf8')), 'releases-file:') as any;
-  const c = roadmapChecked()[product];
-  return { tab: cfg.tab, url: `https://docs.google.com/spreadsheets/d/${cfg.sheet_id}/edit?gid=${cfg.gid}#gid=${cfg.gid}`, read: rj?.read ?? '', checked: c?.at ?? '', error: c?.error ?? '' };
+  const c = roadmapChecked()[product], link = (s: { sheet_id: string; gid: string }) => `https://docs.google.com/spreadsheets/d/${s.sheet_id}/edit?gid=${s.gid}#gid=${s.gid}`;
+  const by = Object.fromEntries(roadmapSources(product).flatMap(s => s.platforms.map(p => { const error = c?.errors?.[p] ?? c?.error; return [p, { tab: s.tab, url: link(s), ...(error ? { error } : {}) }]; })));
+  return { tab: cfg.tab, url: link(cfg), read: rj?.read ?? '', checked: c?.at ?? '', error: c?.error ?? '', by };
 }
 export function releases(product: string): { platform: string; version: string; gm: string }[] {
   const file = join(LIBRARY, product, 'releases.json');
@@ -339,9 +344,10 @@ export function listBoards() {
 }
 function listBoardsNow() {
   const products = new Map<string, { id: string; name: string; releases: unknown[]; skipped: unknown; roadmap: unknown; at_suites: unknown[]; features: unknown[] }>();
+  const entry = (product: string) => ({ id: product, name: json(join(LIBRARY, product, 'product.json'))?.name ?? NAMES[product] ?? product, releases: releases(product), skipped: readSkipped(product), roadmap: roadmapInfo(product), at_suites: PLATFORMS.flatMap(pl => readSuites(product, pl).map(x => suiteOf(product, pl, x))), features: [] as unknown[] });
   for (const id of listFeatures()) {
     const product = id.split('/')[0];
-    if (!products.has(product)) products.set(product, { id: product, name: json(join(LIBRARY, product, 'product.json'))?.name ?? NAMES[product] ?? product, releases: releases(product), skipped: readSkipped(product), roadmap: roadmapInfo(product), at_suites: PLATFORMS.flatMap(pl => readSuites(product, pl).map(x => suiteOf(product, pl, x))), features: [] });
+    if (!products.has(product)) products.set(product, entry(product));
     let title = '';
     // a table being saved right now (a half-written file) sits out this view; the rest of the list still shows
     const platforms = PLATFORMS.filter(p => existsSync(tableDir(id, p))).flatMap(platform => { try {
@@ -370,5 +376,10 @@ function listBoardsNow() {
       // the whole launch as ReportPortal shows it (user, 2026-12-07: its 「Total」 is the figure people check against)
       launch_all: { total: r.total, pass: r.pass, fail: r.fail, skip: r.skip, blocked: r.blocked ?? 0 } };
   }
-  return [...products.values()].filter(p => p.features.length);
+  // A product with a Kanban roadmap and no table or draft yet is listed too (user, 2026-12-29: the desktop and web
+  // products), after the ones with features and with none of its own: its releases, roadmap note and skipped items reach
+  // the Dashboard, and no To do summary is made of it (lib/summary.ts needs a table). Never gai or a reserved folder
+  // (lib/profile.ts products), nor a folder the tests make for themselves (library/zz…).
+  const listed = [...products.values()].filter(p => p.features.length);
+  return [...listed, ...productFolders().filter(id => !listed.some(p => p.id === id) && !/^zz/.test(id) && roadmapConfig(id)).map(id => products.get(id) ?? entry(id))];
 }

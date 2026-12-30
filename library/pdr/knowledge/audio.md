@@ -15,14 +15,15 @@ setting gives 10.9–11.9 s songs, ready within ~20 s. The credit pill opens My 
 
 ## KP-087 Generated songs are written to Music by themselves
 - kind: fact · platform: android · use: run · tags: ai-music, files, save
-- source: AIGC Watermark Android run 2026-11-17-r1-full O-19; AIGC Watermark Android run 2026-11-23-r2-changed TC-059, TC-119; AIGC Watermark Android run 2026-12-01-r5-full (inbox I-045); AIGC Watermark Android run 2026-12-18-r6-full O-7, TC-059; AIGC Watermark Android run 2026-12-22-r9-full TC-059, TC-119, TC-343; AI Music Generator Android run 2026-12-22-r1-full O-11, O-25, O-26, TC-126 – TC-128, TC-132, TC-133 / AI Music Generator Android A53 2026-12-24-r2-full O-22, TC-131, TC-133, TC-135, TC-155 · verified: 17.1.0 build 2612211 (2026-12-24)
+- source: AIGC Watermark Android run 2026-11-17-r1-full O-19; AIGC Watermark Android run 2026-11-23-r2-changed TC-059, TC-119; AIGC Watermark Android run 2026-12-01-r5-full (inbox I-045); AIGC Watermark Android run 2026-12-18-r6-full O-7, TC-059; AIGC Watermark Android run 2026-12-22-r9-full TC-059, TC-119, TC-343; AI Music Generator Android run 2026-12-22-r1-full O-11, O-25, O-26, TC-126 – TC-128, TC-132, TC-133 / AI Music Generator Android A53 2026-12-24-r2-full O-22, TC-131, TC-133, TC-135, TC-155 / AI Music Generator Android A53 2026-12-29-mui O-8 (⋮ sheet only) · verified: 17.1.0 build 2612211 (2026-12-24)
 
 My AI Music rows offer play, favourite and + (add to timeline), no Download: every finished song is written to
 /sdcard/Music/cyberlink/PowerDirector/AI Music Generator/ (same bytes as the app's copy). Older songs from other runs
 share the folder; match by time.
 On 2612161 each row adds ⋮ (`btn_more`) whose sheet holds only 「Report」 (still no Download); a song whose name exists
 is written with a 「 (1)」 suffix.
-On 17.1.0 (2612211) the songs are `.mp3` (KP-096) and ⋮ holds 「Share」 / 「Rename」 / 「Delete」, no 「Report」 (drafted ISS-AMG-13).
+On 17.1.0 (2612211) the songs are `.mp3` (KP-096) and ⋮ holds 「Share」 / 「Rename」 / 「Delete」, no 「Report」 (ISS-AMG-13, DRA262612P0266).
+On 2612281 「Report」 is back as the fourth row (seen 2026-12-29, not pressed).
 Renaming a song leaves the file's old name (also in Share and on the timeline, DRA262612P0267). Deleting a song in the app deletes its
 file from this folder too: only a copy saved with 「Share」 stays, so pull songs before a delete row.
 
@@ -152,7 +153,7 @@ Drafted as a defect (ISS-AWA-46); a run waits or opens AI Voice Changer first on
 
 ## KP-311 AI Music Generator on Android from 17.1.0
 - kind: fact · platform: android · use: analysis, run · tags: ai-music, credits, price, entry-point, add-media
-- source: AI Music Generator Android run 2026-12-22-r1-full O-2, O-7, O-11, TC-001, TC-007, TC-014, TC-029 – TC-031, TC-035, TC-041, TC-046, TC-047, TC-053, TC-056, TC-187, TC-201 – TC-216; replaces KP-086 for 17.1.0 / AI Music Generator Android A53 2026-12-24-r2-full TC-007, TC-029, TC-031, TC-035, TC-053, TC-056, TC-192, TC-206 · verified: 17.1.0 build 2612211 (2026-12-24)
+- source: AI Music Generator Android run 2026-12-22-r1-full O-2, O-7, O-11, TC-001, TC-007, TC-014, TC-029 – TC-031, TC-035, TC-041, TC-046, TC-047, TC-053, TC-056, TC-187, TC-201 – TC-216; replaces KP-086 for 17.1.0 / AI Music Generator Android A53 2026-12-24-r2-full TC-007, TC-029, TC-031, TC-035, TC-053, TC-056, TC-192, TC-206 / AI Music Generator Android A53 2026-12-29-mui O-2, O-3, O-10 (inbox I-426, I-428) · verified: 17.1.0 build 2612281 (2026-12-29)
 
 One Lyria 3 form: description (5000 characters; tags are written into it), Vocal (off by default; Female / Male, 19 languages), Genre /
 Mood / Theme, up to 10 reference images, length 00:30–03:00 (default 01:30), 1–6 songs (default 2) at 5 credits each whatever the
@@ -160,5 +161,8 @@ length (「Generate Song ◆ 10」). It needs a description or tag: images alone
 panel with 「Next」 shows only while a photo is picked, and an eleventh gives 「Only 10 photos can be uploaded at a time」.
 「Cancel」 and system Back only hide the 「Generating...」 dialog: the song is made and charged. One −5 ledger line per song, taken at
 the press (`genaudio_1_music_google_lyria3pro_none`); ready in 43–81 s; no completion banner or push (KP-114).
-Entries: AI Magic tab, editor Audio and AI Magic, the Music library's tab, Search Music's 「Try it」. ‹ returns there, except from the
-AI Magic tab, where it lands in an empty editor (ISS-AMG-02); no project is left behind. No entry shows the demo page (ISS-AMG-01).
+Entries: AI Magic tab, editor Audio and AI Magic, the Music library's tab, Search Music's 「Try it」. ‹ returns there; no project is left behind.
+In an empty project 「Add Music」 on the audio track opens the Music page directly (A53 650,1857).
+On 2612281 the demo page opens from the AI Magic card on every entry until 「Don't show again」 is ticked (its picture still shows the old
+tag form), and ‹ goes back to the AI Magic tab; the other entries were not checked for the demo page. Up to 2612211 no entry showed the demo page (ISS-AMG-01, DRA262612P0254) and ‹
+from AI Magic landed in an empty editor (ISS-AMG-02, DRA262612P0255).

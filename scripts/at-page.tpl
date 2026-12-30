@@ -62,7 +62,8 @@ tr.link td { color: var(--muted) }
 .card code { font: var(--fs-sm) var(--mono); overflow-wrap: anywhere }
 .empty { color: var(--muted); padding: 28px 0 }
 #confirm { font: inherit; font-weight: 650; border: 0; border-radius: var(--r-md); background: var(--accent); color: var(--on-accent, #fff); padding: 6px 14px; cursor: pointer; min-height: 32px }
-#confirm:disabled { opacity: .5; cursor: not-allowed }
+#confirm:disabled { opacity: .5; cursor: progress }
+/* the name a mark is recorded under, and what became of a save made on the hub (2026-12-29) */
 .card.wide { max-width: none; padding: 0; overflow: hidden }
 .block { margin: 0 0 22px }
 .block > h2 { font: 700 var(--fs-lg) var(--display); margin: 0 0 8px }
@@ -94,7 +95,7 @@ ul.bugs { margin: 0; padding-left: 1.2em } ul.bugs li { margin: 0 0 4px }
 </style>
 </head>
 <body>
-<nav class="cb-tabs" aria-label="Spec Agent v2"><a class="cb-home" href="/?tab=at" data-en="Regression (AT)" data-zh="回歸測試（AT）">Regression (AT)</a><b id="nav-name"></b><span class="cb-sep"></span><span id="nav-tabs"></span><span class="cb-note">__NOTE__</span><span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
+<nav class="cb-tabs" aria-label="Spec Agent v2"><a class="cb-home" href="/?tab=at" data-en="Regression (AT)" data-zh="回歸測試（AT）">Regression (AT)</a><b id="nav-name"></b><span class="cb-sep"></span><span id="nav-tabs"></span><button type="button" class="cb-upd" id="signin" hidden data-en="Signed out · Sign in again" data-zh="已登出 · 重新登入">Signed out · Sign in again</button><span class="cb-note">__NOTE__</span><details class="cb-hub" id="hub" hidden><summary></summary><div></div></details><span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
 <main>
 <div class="head"><h1 id="t"></h1><span id="state"></span><span id="act"></span></div>
 <p class="lead" id="lead"></p>
@@ -109,6 +110,14 @@ let D = __DATA__;
 const LIVE0 = __LIVE__; let D_V = LIVE0.v;
 let L = 'en'; try { if (localStorage.getItem('spec-agent-v2-lang') === 'zh') L = 'zh'; } catch (e) {}
 const $ = id => document.getElementById(id), tx = (en, zh) => L === 'zh' ? zh : en, num = n => Number(n).toLocaleString('en-US');
+// a sign-in that ended (2026-12-29: the page stopped updating without a word): the top bar says so, as on the Dashboard
+cbSignin($('signin'), () => L);
+// 「Confirm AT」 may be pressed by anyone who reached the page, on the hub too (user, 2026-12-29: 「save should be made to
+// work on any computer like the pm question save, same for other buttons」; until then it was off, with the reason
+// beside it, on the hub and on every computer but the one running the pages). `D.hub`: these are the hub's pages, where
+// the mark is saved in the hub's folder and the working computers fetch it (`D.saves`, shown by cbHubBox in the top bar).
+// The mark is sent with the name set on Settings (`by`, cbBy; no field here since 2026-12-30). The server decides whose
+// write it is, and one with no name is recorded as someone on another computer or at the hub, never as the owner's.
 const ROOT = `/${D.feature}/${D.platform}`, PLAT = { ios: 'iOS', android: 'Android', pc: 'PC', mac: 'Mac' }[D.platform] ?? D.platform;
 const TAB = ({ coverage: 'coverage', results: 'results' })[location.pathname.replace(/\/+$/, '').split('/').pop()] ?? 'checklist';
 let Q = '', ONLY = '';   // the Checklist's search, the Coverage filter
@@ -297,6 +306,7 @@ function render() {
   document.querySelectorAll('.cb-tabs [data-zh]').forEach(e => e.textContent = e.dataset[L]);
   document.querySelectorAll('.cb-lang button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.l === L)));
   document.title = `${D.title} · ${PLAT} · AT`;
+  cbHubBox($('hub'), D.saves, L);
   $('nav-name').textContent = `${D.title} · ${PLAT}`;
   $('nav-tabs').innerHTML = [['coverage', `${ROOT}/at/coverage/`, tx('Coverage', '涵蓋範圍')], ['checklist', `${ROOT}/at/`, tx('Checklist', '清單')], ['results', `${ROOT}/at/results/`, tx('AT results', 'AT 結果')]]
     .map(([id, href, label]) => `<a href="${href}"${TAB === id ? ' aria-current="page"' : ''}>${label}</a>`).join('') + `<span class="cb-sep"></span><a href="${ROOT}/results/" title="${cbEsc(tx('The agentic pages of this table', '這份表格的 Agent 頁面'))}">${tx('Agentic results', 'Agent 結果')} ↗</a>`;
@@ -309,7 +319,7 @@ function render() {
   }
   const confirmed = D.at && D.at.state !== 'na';
   $('state').innerHTML = confirmed ? `<span class="tag ok">${tx(`In AT since ${D.at.since}`, `${D.at.since} 起納入 AT`)}</span>` : `<span class="tag wait">${tx('Waiting to be confirmed', '待確認')}</span>`;
-  $('act').innerHTML = confirmed ? '' : `<button type="button" id="confirm"${D.local ? '' : ' disabled'} title="${cbEsc(D.local ? tx('The checklist is accepted: the table leaves Agentic runs and stays under Regression (AT).', '清單已確認：表格會離開「Agent 執行」，留在「回歸測試（AT）」。') : tx('Only this computer can confirm.', '只有這台電腦可以確認。'))}">${tx('Confirm AT', '確認 AT')}</button>`;
+  $('act').innerHTML = confirmed ? '' : `<button type="button" id="confirm" title="${cbEsc(tx('The checklist is accepted: the table leaves Agentic runs and stays under Regression (AT).', '清單已確認：表格會離開「Agent 執行」，留在「回歸測試（AT）」。'))}">${tx('Confirm AT', '確認 AT')}</button>`;
   const stale = D.table_version != null && C.table_version != null && D.table_version !== C.table_version;
   $('lead').innerHTML = tx(`Converted ${cbEsc(C.made)} from table v${C.table_version}, priorities ${cbEsc(C.priorities.join(' + '))}, in the order of run ${cbEsc(C.order_from)}${C.failed === 'leave-out' ? '; cases that failed in the run are left out' : '; cases that failed in the run are included, asserted as the spec expects'}.`,
     `${cbEsc(C.made)} 由表格 v${C.table_version} 轉換，優先度 ${cbEsc(C.priorities.join(' + '))}，依執行 ${cbEsc(C.order_from)} 的順序${C.failed === 'leave-out' ? '；執行中失敗的案例未納入' : '；執行中失敗的案例已納入，依規格預期斷言'}。`)
@@ -332,7 +342,7 @@ function wire() {
   const v = $('show'); if (v) v.onchange = e => { SHOW = e.target.value; keepView(); render(); $('show').focus(); };
   const b = $('confirm'); if (b) b.onclick = async () => {
     b.disabled = true;
-    try { const r = await fetch('/regression', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ feature: D.feature, platform: D.platform, state: 'at', note: 'Checklist accepted (AT pages)' }) });
+    try { const r = await fetch('/regression', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ feature: D.feature, platform: D.platform, state: 'at', note: 'Checklist accepted (AT pages)', by: cbBy() }) });
       if (!r.ok) throw new Error((await r.json()).error ?? r.status); location.reload(); }
     catch (err) { b.disabled = false; alert(tx(`Not saved: ${err.message}`, `未儲存：${err.message}`)); }
   };

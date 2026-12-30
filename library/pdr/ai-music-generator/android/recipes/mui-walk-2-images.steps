@@ -1,0 +1,35 @@
+# MUI walk 2 of 4: reference images: Add Media, ten photos, the message at an 11th, the filled section, the bottom of the form.
+# Starts: generator page scrolled to the top, no reference image (end of walk 1). Ends: generator page, 10 images, scrolled down.
+# $1 = screenshot prefix. positions are the A53's (1080 x 2400, font scale 1.1); the photos are the first 11 of Add Media, any will do.
+# (once a photo is picked the grid drops out of the page source, so only the first tap can be checked)
+id layout_reference_image_empty
+waitfor source_image_view --timeout 20
+wait 2
+texts $1-addmedia
+els
+tap 150 800 --on source_image_view|select_view
+wait 1
+tap 540 800
+tap 880 800
+tap 150 1140
+tap 540 1140
+tap 880 1140
+tap 150 1480
+tap 540 1480
+tap 880 1480
+tap 150 1740
+wait 1
+texts $1-addmedia-10
+els mediaPicker
+tap 540 1740
+wait 0.6
+shot $1-addmedia-11
+id mediaPickerStoryboardOK
+waitfor tv_reference_image_hint --timeout 30
+wait 1
+texts $1-images
+els reference_image_
+fingerdrag 540 1500 540 500 10
+wait 1
+texts $1-form-bottom
+els

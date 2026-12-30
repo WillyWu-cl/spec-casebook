@@ -1,9 +1,11 @@
 // Serve the review page for a draft (or for the approved table) and save the reviewed result.
 // Usage: node scripts/review.ts <product>/<feature> <ios|android|pc|mac> [--draft <id>] [--port 4387] [--lan]
 // Without --draft the approved table itself is opened for editing; saving creates a new version.
-// --lan binds 0.0.0.0 so other computers on the network can open the page (no auth); Save is only accepted from this
-// computer, others can read, edit in their browser and Copy. Answers to Open questions are accepted from anyone
-// (user, 2026-12-28). Served through scripts/pages.ts, each row links to the
+// --lan binds 0.0.0.0 so other computers on the network can open the page (no auth). Save is accepted from any
+// computer that has the page open (user, 2026-12-29: 「save should be made to work on any computer like the pm
+// question save」), as answers to Open questions are (user, 2026-12-28); a Save from another computer is recorded
+// under the name its reader typed, never as the owner's. On the hub the table is saved in the hub's folder and the
+// working computers fetch it (scripts/pages.ts journals it; lib/hub-saves.ts). Served through scripts/pages.ts, each row links to the
 // coverage page, which shows where in the spec the case comes from.
 // Save writes library/<product>/<feature>/<platform>/cases.csv (the approved table), archives the previous
 // version under history/, updates manifest.json, and regenerates cases.xlsx and cases.html.
@@ -20,8 +22,8 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { networkInterfaces } from 'node:os';
-import { join } from 'node:path';
-import { COLUMNS, arg, assertIds, draftsDir, readManifest, readTable, stamp, tableDir, writeJson, writeTable, type Manifest } from './lib/library.ts';
+import { join, relative, sep } from 'node:path';
+import { COLUMNS, ROOT, arg, assertIds, draftsDir, readManifest, readTable, stamp, tableDir, writeJson, writeTable, type Manifest } from './lib/library.ts';
 import { renderPage } from './lib/render.ts';
 import { readZhCopy } from './lib/zh.ts';
 import { exportTable } from './lib/exporter.ts';
@@ -29,7 +31,7 @@ import { writeFeatureIndex } from './lib/feature-index.ts';
 import { autoLink } from './lib/roadmap-links.ts';
 import { inHubFolder, kickPush } from './lib/hub.ts';
 import { ANSWER_MAX, isPmQuestion, parseQuestions, readAnswers, readQuestionsZh, readSettled, saveAnswers } from './lib/questions.ts';
-import { crossSite, isLocal, sentAsJson } from './lib/local.ts';
+import { atThisComputer, crossSite, sentAsJson, writerName } from './lib/local.ts';
 import { pmStatus } from './lib/pm-questions.ts';
 import { filedQuestions } from './lib/boards.ts';
 
@@ -79,19 +81,36 @@ load();
 // writing the older rows over the newer table (user, 2026-12-18: the page had no such check).
 const rowsFile = () => draftDir ? join(draftDir, 'draft.csv') : join(table, 'cases.csv');
 const srcNow = () => { try { return createHash('sha1').update(readFileSync(rowsFile())).digest('hex').slice(0, 16); } catch { return ''; } };
-const pageData = (local: boolean) => ({
-  mode: 'review' as const, save: local, src: srcNow(), feature, platform, title: spec.title ?? feature, draft: draftId,
+// A draft is 「saved as version N」 only while its rows are still the ones that were approved (2026-12-29: the draft's id
+// alone was looked at, so a draft revised on disk after its Save opened with Save off, saying its rows were saved).
+// A Save keeps the hash of the draft's rows file in manifest.json (draft_src; a Save never rewrites draft.csv). It
+// travels in git, so it is taken with CRLF folded to LF: a checkout that converts line ends has other bytes in
+// draft.csv and would read every approved draft as not saved.
+const draftSrcNow = () => { try { return createHash('sha1').update(readFileSync(rowsFile(), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 16); } catch { return ''; } };
+// A manifest from before that has no hash (every table saved before 2026-12-29): then the draft is the approved one
+// only while its rows, less the ones it marks removed, are the approved table's. A draft approved with edits made on
+// the page then offers Save again, which writes the same version: the smaller error.
+const tidy = (list: Record<string, string>[]) => JSON.stringify(list.map(r => COLUMNS.map(c => String(r[c] ?? '').trim())));
+const draftIsTable = () => { try { return tidy(rows.filter(r => r.Change !== 'removed')) === tidy(readTable(join(table, 'cases.csv'))); } catch { return false; } };
+const approvedAsIs = () => !!draftArg && manifest?.draft === draftId && (manifest.draft_src ? manifest.draft_src === draftSrcNow() : draftIsTable());
+// save: every reader of a served page may save (2026-12-29); only a copy opened as a file from disk cannot, which
+// the page sees for itself. remote: this reader is on another computer, so the page asks for a name to save under
+// (pages.ts adds it, and whether this is the hub, for the pages it serves).
+const pageData = (here: boolean) => ({
+  mode: 'review' as const, save: true, ...(here ? {} : { remote: true }), src: srcNow(), feature, platform, title: spec.title ?? feature, draft: draftId,
   based_on_version: manifest?.version ?? null, version: manifest?.version ?? null, approved_at: manifest?.approved_at ?? null,
-  saved_from_draft: !!draftArg && manifest?.draft === draftId,
+  saved_from_draft: approvedAsIs(),
   spec_files: spec.spec_files, rows, previous: draftArg ? previous : {}, requirements, update_plan: plan, zh,
   questions: parseQuestions(requirements).map(q => isPmQuestion(q) ? { ...q, kc: pmStatus(table, q) } : q),
   answers: readAnswers(feature, platform), answer_max: ANSWER_MAX, questions_zh: qzh, question_bugs: filedQuestions(feature, platform), question_settled: draftDir ? {} : readSettled(table),
 });
-const page = (local: boolean) => renderPage(pageData(local));
+const page = (here: boolean) => renderPage(pageData(here));
 
 type Note = { id: string; section: string; text: string; at?: string };
 class Stale extends Error { rows_changed: boolean; version: number | null; constructor(m: string, rows_changed: boolean, version: number | null) { super(m); this.rows_changed = rows_changed; this.version = version; } }
-async function save(body: { rows: Record<string, string>[]; decisions: unknown[]; summary: string; notes?: Note[]; base?: { version: number | null; src: string } }) {
+// `by`: who saves, when it is not the owner at this computer (another computer, or anyone on the hub): kept in the
+// manifest (approved_by) and the decisions log, and absent for the owner's own Save as it always was.
+async function save(body: { rows: Record<string, string>[]; decisions: unknown[]; summary: string; notes?: Note[]; base?: { version: number | null; src: string } }, by = '') {
   const current = readManifest(feature, platform);
   // a page from before this check sends no base and saves as it always did
   if (body.base) {
@@ -99,7 +118,10 @@ async function save(body: { rows: Record<string, string>[]; decisions: unknown[]
     if (rowsChanged) throw new Stale(draftDir ? 'This draft\'s cases changed on disk after these edits were started, so saving would put the older rows over them.' : 'The approved table changed on disk after these edits were started, so saving would put the older rows over it.', true, now);
     if (body.base.version !== now) throw new Stale(`The approved table is version ${now ?? 'none'} now; it was ${body.base.version ?? 'none'} when this page was opened. Reload to see it, then save.`, false, now);
   }
-  const sameDraft = current?.draft === draftId;
+  // The same version is written again only by the same writer going on with the same draft or working copy
+  // (2026-12-29: now that any reader can save, three people's Saves through one page all became 「version 2」, each
+  // replacing the one before with no copy in history/ and the earlier name gone). Another writer makes the next version.
+  const sameDraft = current?.draft === draftId && (current.approved_by ?? '') === by;
   const version = current ? (sameDraft ? current.version : current.version + 1) : 1;
   const history = current?.history ?? [];
   if (current && !sameDraft && existsSync(join(table, 'cases.csv'))) {
@@ -121,18 +143,18 @@ async function save(body: { rows: Record<string, string>[]; decisions: unknown[]
   }
   if (draftDir && existsSync(join(draftDir, 'questions.zh-Hant.json'))) copyFileSync(join(draftDir, 'questions.zh-Hant.json'), join(table, 'questions.zh-Hant.json'));
   const now = new Date().toISOString();
-  const entry = { version, approved_at: now, spec_set_sha256: spec.spec_set_sha256, draft: draftId, cases: clean.length, csv: 'cases.csv', requirements: 'requirements.md' };
+  const entry = { version, approved_at: now, ...(by ? { approved_by: by } : {}), spec_set_sha256: spec.spec_set_sha256, draft: draftId, cases: clean.length, csv: 'cases.csv', requirements: 'requirements.md' };
   const hist = history.filter(h => h.version !== version).map(h => ({ ...h, csv: `history/v${h.version}.csv`, requirements: `history/v${h.version}-requirements.md` }));
-  const m: Manifest = { feature, platform, title: spec.title ?? current?.title ?? feature, version, approved_at: now, draft: draftId,
+  const m: Manifest = { feature, platform, title: spec.title ?? current?.title ?? feature, version, approved_at: now, ...(by ? { approved_by: by } : {}), draft: draftId, ...(draftDir ? { draft_src: draftSrcNow() } : {}),
     spec_folder: spec.spec_folder ?? current?.spec_folder, spec_files: spec.spec_files, spec_set_sha256: spec.spec_set_sha256, cases: clean.length, history: [...hist, entry] };
   writeJson(join(table, 'manifest.json'), m);
   const logDir = draftDir ?? join(table, 'history');
   const notes = (body.notes ?? []).filter(n => n.text?.trim());
-  writeJson(join(logDir, draftDir ? 'decisions.json' : `${draftId}-decisions.json`), { saved_at: now, version, decisions: body.decisions, summary: body.summary, notes });
+  writeJson(join(logDir, draftDir ? 'decisions.json' : `${draftId}-decisions.json`), { saved_at: now, ...(by ? { saved_by: by } : {}), version, decisions: body.decisions, summary: body.summary, notes });
   const notesFile = join(table, 'new-case-notes.json');
   if (notes.length) {
     const old = existsSync(notesFile) ? JSON.parse(readFileSync(notesFile, 'utf8')) : { notes: [] };
-    old.notes.push(...notes.map(n => ({ ...n, text: n.text.trim(), saved_at: now, saved_with: `v${version}`, draft: draftId, status: 'open' })));
+    old.notes.push(...notes.map(n => ({ ...n, text: n.text.trim(), saved_at: now, ...(by ? { saved_by: by } : {}), saved_with: `v${version}`, draft: draftId, status: 'open' })));
     writeJson(notesFile, old);
   }
   const out = await exportTable(feature, platform);
@@ -142,10 +164,26 @@ async function save(body: { rows: Record<string, string>[]; decisions: unknown[]
   return { ...out, version, src: srcNow(), cases: clean.length, csv: join(table, 'cases.csv'), notes: notes.length, notes_file: notes.length ? notesFile : '' };
 }
 
-const ANSWERS_BODY_MAX = 400_000;
+const ANSWERS_BODY_MAX = 400_000, SAVE_BODY_MAX = 24_000_000;
+// What a Save must be before anything is written (2026-12-29: only `rows` being a list was checked, so a body whose
+// notes were not text stopped the Save after cases.csv and manifest.json were replaced, a half table that the hub then
+// journaled for every computer). Returns why it is not one, or ''.
+const isRec = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x);
+function notASave(b: any, needBase: boolean): string {
+  if (!isRec(b) || !Array.isArray(b.rows)) return 'No rows in the request.';
+  if (b.rows.length > 20_000) return 'Too many rows to save at once.';
+  for (const r of b.rows) if (!isRec(r) || typeof r.ID !== 'string' || !r.ID.trim() || Object.values(r).some(v => v !== null && typeof v === 'object')) return 'A row of the request is not a case (each has an ID and text fields).';
+  if (b.decisions !== undefined && !Array.isArray(b.decisions)) return 'The decisions of the request are not a list.';
+  if (b.summary !== undefined && typeof b.summary !== 'string') return 'The summary of the request is not text.';
+  if (b.notes !== undefined && (!Array.isArray(b.notes) || b.notes.some((n: any) => !isRec(n) || (n.text !== undefined && typeof n.text !== 'string') || Object.values(n).some(v => v !== null && typeof v === 'object')))) return 'A new-case note of the request is not text.';
+  if (b.base !== undefined && (!isRec(b.base) || !(b.base.version === null || Number.isInteger(b.base.version)) || typeof b.base.src !== 'string')) return 'The request does not say which table it started from.';
+  // from another computer or on the hub a Save always says what it started from, so it is never put over a newer table unseen
+  if (needBase && !b.base) return 'The request does not say which table it started from. Reload the page, then save.';
+  return '';
+}
 const server = createServer(async (req, res) => {
   try {
-    const local = isLocal(req.socket.remoteAddress);
+    const local = atThisComputer(req);   // false too for a reader on another computer whose request pages.ts passed on (lib/local.ts › REMOTE)
     // nothing is written for a page of another site (2026-12-28; lib/local.ts › crossSite): this server answers on its
     // own port too, beside the pages server that passes requests on to it
     if (req.method !== 'GET' && req.method !== 'HEAD' && crossSite(req)) { res.writeHead(403, { 'content-type': 'application/json', connection: 'close' }); res.end(JSON.stringify({ error: 'This request came from another site. Use the page itself.' })); return; }
@@ -157,15 +195,27 @@ const server = createServer(async (req, res) => {
       load(); res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(pageData(local))); return;
     }
     if (req.method === 'POST' && req.url === '/save') {
-      if (!local) { res.writeHead(403, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'Save works only on the computer running scripts/review.ts.' })); return; }
       if (!sentAsJson(req)) { res.writeHead(415, { 'content-type': 'application/json', connection: 'close' }); res.end(JSON.stringify({ error: 'A Save is sent as JSON.' })); return; }   // as the page sends it; a form on another site cannot
-      const parts: Buffer[] = []; for await (const c of req) parts.push(c as Buffer); const raw = Buffer.concat(parts).toString('utf8'); // decode once: a 「 split across chunks became U+FFFD
-      let result: Awaited<ReturnType<typeof save>>;
-      try { result = await save(JSON.parse(raw)); }
+      // counted as it arrives (2026-12-29: a body sent in chunks names no length, and one of any size was read whole);
+      // read to the end even when it is too long, as for answers below
+      const parts: Buffer[] = []; let size = 0;
+      for await (const c of req) { size += (c as Buffer).length; if (size <= SAVE_BODY_MAX) parts.push(c as Buffer); }
+      if (size > SAVE_BODY_MAX) { res.writeHead(413, { 'content-type': 'application/json', connection: 'close' }); res.end(JSON.stringify({ error: 'This is too long to save at once.' })); return; }
+      const raw = Buffer.concat(parts).toString('utf8'); // decode once: a 「 split across chunks became U+FFFD
+      let result: Awaited<ReturnType<typeof save>>, sent: any;
+      try { sent = JSON.parse(raw); } catch { sent = null; }
+      const wrong = notASave(sent, !local || inHubFolder());
+      if (wrong) { res.writeHead(400, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: wrong })); return; }
+      sent.decisions ??= []; sent.summary ??= '';
+      // the owner at this computer saves as before, under no name; anyone else under the name typed (2026-12-29)
+      const by = writerName(sent.by, local, inHubFolder() ? 'someone at the hub' : '');
+      try { result = await save(sent, by); }
       catch (e) { if (!(e instanceof Stale)) throw e; res.writeHead(409, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: e.message, stale: true, rows_changed: e.rows_changed, version: e.version })); return; }
       kickPush({ scope: process.argv[2], tier: 'light' });   // the saved table reaches the hub now, not at the next hourly push
-      console.log(`Saved version ${result.version}: ${result.cases} cases → ${result.csv}${result.notes ? ` · ${result.notes} new-case notes → ${result.notes_file}` : ''}`);
-      res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify(result)); return;
+      console.log(`Saved version ${result.version}${by ? ` (by ${by})` : ''}: ${result.cases} cases → ${result.csv}${result.notes ? ` · ${result.notes} new-case notes → ${result.notes_file}` : ''}`);
+      // another computer is told where in the repo, not where on this computer's disk
+      const shown = (v: unknown) => typeof v === 'string' && v.startsWith(ROOT + sep) && !local ? relative(ROOT, v).split(sep).join('/') : v;
+      res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ ...Object.fromEntries(Object.entries(result).map(([k, v]) => [k, shown(v)])), ...(inHubFolder() ? { hub: true } : {}) })); return;
     }
     if (req.method === 'POST' && req.url === '/answers') {
       // from any computer (user, 2026-12-28), so the request is checked: JSON only (a form on another site cannot send
@@ -201,5 +251,5 @@ server.on('listening', () => {
   console.log(`Review ${feature} / ${platform} (${draftId}): http://127.0.0.1:${port}/  — Ctrl+C to stop`);
   if (!lan) return;
   for (const ifs of Object.values(networkInterfaces())) for (const i of ifs ?? []) if (i.family === 'IPv4' && !i.internal) console.log(`  LAN: http://${i.address}:${port}/`);
-  console.log('  Warning: --lan has no auth; anyone on this network can read the page. Save is accepted from this computer only.');
+  console.log('  Warning: --lan has no auth; anyone on this network can read the page and save the table.');
 });

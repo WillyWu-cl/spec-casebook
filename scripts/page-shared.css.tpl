@@ -176,3 +176,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-gutter:
 .cb-vh { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0 }
 .cb-num { font-variant-numeric: tabular-nums }
 .cb-nowrap { white-space: nowrap }
+/* the saves made on the hub, behind one button in the top bar (cbHubBox in page-shared.js.tpl; user, 2026-12-30) */
+.cb-hub { position: relative } .cb-hub[hidden] { display: none }
+.cb-hub > summary { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); color: var(--ink); cursor: pointer; list-style: none; white-space: nowrap } .cb-hub > summary::-webkit-details-marker { display: none }
+.cb-hub > summary.cb-warn { color: var(--warn, var(--blocked, #a86b12)) }
+.cb-hub > div { position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; width: min(420px, calc(100vw - 24px)); max-height: min(60vh, 480px); overflow: auto; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: 0 8px 28px rgb(0 0 0 / 0.22); font-size: var(--fs-sm); font-weight: 400 }
+.cb-hub ul { list-style: none; margin: 0; padding: 0 } .cb-hub li { padding: 10px 14px; overflow-wrap: anywhere } .cb-hub li + li { border-top: 1px solid var(--line) }
+.cb-hub li b { display: block; color: var(--ink); font-weight: 600; letter-spacing: 0 } .cb-hub li small { display: block; color: var(--muted); font-size: var(--fs-xs) } .cb-hub li p { margin: 4px 0 0 }
+@media (pointer: coarse) { .cb-hub > summary { min-height: 44px } }
+@media (max-width: 600px) { .cb-hub { position: static } .cb-hub > div { left: 12px; right: 12px; width: auto } }

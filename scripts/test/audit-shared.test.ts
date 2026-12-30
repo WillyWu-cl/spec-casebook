@@ -44,9 +44,12 @@ test('no rule of these templates writes white text on a token fill', () => {
   assert.match(read('design-page.tpl'), /\.it \.num \{[^}]*color: var\(--on-accent, #fff\)/);   // its fill is set inline, per verdict
 });
 
-test('Design: the scope button saves only when the page can, keeps that across a data update, and the page takes the language', () => {
+// (2026-12-29, user: every served page saves, the hub's and another computer's too; only a file from disk copies, which
+// is decided once at load, so a data update takes the new data as it is and pins no save flag.)
+test('Design: the scope button saves wherever the page is served (decided once, at load), and the page takes the language', () => {
   const d = read('design-page.tpl'), click = d.slice(d.indexOf("$('pcopy').onclick"), d.indexOf('const keepScroll'));
   assert.match(click, /if \(canSave\) \{/); assert.doesNotMatch(click, /if \(D\.live\)/);
-  assert.match(d, /const save = D\.save; D = d; D\.save = save;/);
+  assert.match(d, /const canSave = !!D\.live && D\.save !== false && location\.protocol !== 'file:';/);
+  assert.match(d, /\n  D = d; render\(\);/); assert.doesNotMatch(d, /D\.save = save/);
   assert.match(d, /document\.documentElement\.lang = L === 'zh' \? 'zh-Hant' : 'en'/);
 });

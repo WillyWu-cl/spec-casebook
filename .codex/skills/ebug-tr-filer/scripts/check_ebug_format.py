@@ -51,7 +51,7 @@ The product folder comes from --product-dir, else from the bodies path (library/
 product.json whose <platform>.short_prefix is --product, else from the folder named like the prefix's stem.
 With no ebug block the rules above apply unchanged.
 """
-import argparse, json, os, re, sys
+import argparse, glob, json, os, re, sys
 
 SOURCE_TAGS = {"EDF", "AIFound", "AIAgent", "MXFound", "AMD", "OEM"}
 TYPE_TAGS = {"UI", "UX", "MX", "MUI"}
@@ -310,8 +310,44 @@ def check_proposal(key, expect, tags, belong, rep):
         rep.err(key, "[AIAgent][UX] PM decision has no 'Proposal:' Expect Result (user, 2026-11-27)", fix)
 
 
+def load_boards(start):
+    """Board titles and Figma nodes of the feature's spec sets: {(fileKey, node): {title, …}}. Looks in the parent folders
+    of bodies.json for specs/*/extracted/boards/*.md, so it is empty (no check) outside a feature folder and for PDF specs."""
+    boards, d = {}, os.path.dirname(os.path.abspath(start))
+    while not os.path.isdir(os.path.join(d, "specs")):
+        if os.path.dirname(d) == d:
+            return boards
+        d = os.path.dirname(d)
+    for f in glob.glob(os.path.join(d, "specs", "*", "extracted", "boards", "*.md")):
+        head = open(f, encoding="utf-8").read(2000)
+        title = re.search(r"^# (?:(?:Design|PM|MX) — )?(.+)$", head, re.M)
+        src = re.search(r"figma\.com/(?:design|file)/(\w+)\S* · board `[^`]*` · node (\d+:\d+) ·", head)
+        if title and src:
+            boards.setdefault((src.group(1), src.group(2)), set()).add(_board_name(title.group(1)))
+    return boards
+
+
+def _board_name(s):
+    return re.sub(r"\s+", " ", s).strip().lower()
+
+
+def check_board(key, link, boards, rep):
+    """The label's board and the URL's node must be the same board (2026-12-29: 31 filed links opened another one). Only a
+    URL that opens a whole board is judged; a frame or arrow node inside one is not."""
+    url = re.search(r"figma\.com/(?:design|file)/(\w+)\S*?node-id=(\d+)(?:-|:|%3A)(\d+)", link)
+    label = re.match(r"\s*(?:(?:Design|PM|MX)(?: Figma)?, )?(.+?) board\b", link)
+    if not url or not label:
+        return
+    fkey, node, name = url.group(1), f"{url.group(2)}:{url.group(3)}", _board_name(label.group(1))
+    opens = boards.get((fkey, node))
+    right = sorted(n for (k, n), t in boards.items() if k == fkey and name in t)
+    if opens and right and node not in right:
+        rep.err(key, f"Spec Link says {label.group(1)!r} but node {node} is the board {' / '.join(sorted(opens))!r}",
+                f"node-id={right[-1].replace(':', '-')} is the board the label names (the spec set's extracted/boards/)")
+
+
 def check_desc(key, desc, version, rep, files, upload_dir, tags=None, belong=None,
-               allow_agent_ux=False, videos_requested=False, no_link_ok=False):
+               allow_agent_ux=False, videos_requested=False, no_link_ok=False, boards=None):
     if not desc or not desc.strip():
         rep.err(key, "Description is empty")
         return
@@ -450,6 +486,7 @@ def check_desc(key, desc, version, rep, files, upload_dir, tags=None, belong=Non
             rep.err(key, f"Spec Link has neither a URL nor a PDF (or translation sheet) name: {l.strip()[:60]!r}")
         elif "figma.com" in l and "node-id=" not in l:
             rep.warn(key, "Figma Spec Link has no node-id")
+        check_board(key, l, boards or {}, rep)
     check_basis(key, tags, note, belong, rep, allow_agent_ux)
     check_mui(key, tags, note, rep)
     if "<Claude Reviewed>" not in note and "<GPT Reviewed>" not in note:
@@ -600,13 +637,14 @@ def main():
     if a.features:
         features = {l.strip() for l in open(a.features, encoding="utf-8") if l.strip()}
 
+    boards = load_boards(a.bodies)
     seen = {}
     for key, e in data.items():
         short = (e.get("short") or "").strip()
         tags = check_short(key, short, a.product, a.version, rep, features)
         check_desc(key, e.get("desc", ""), a.version, rep, e.get("files"), a.upload_dir,
                    tags=tags, belong=e.get("belong"), allow_agent_ux=a.allow_agent_ux,
-                   videos_requested=a.videos_requested, no_link_ok=key in a.no_link_ok)
+                   videos_requested=a.videos_requested, no_link_ok=key in a.no_link_ok, boards=boards)
         check_meta(key, e, rep, allow_s4=key in a.allow_s4)
         norm = re.sub(r"\s+", " ", short.lower())
         if norm and norm in seen:

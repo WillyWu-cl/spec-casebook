@@ -12,6 +12,17 @@ None of it can be committed. Check it before the first segment; a new row that n
 - Server: Stage (`/sdcard/cyberlink/PDR/testserver.config`; the Launcher shows a 「STAGE」 pill).
 - Credits: 5 a song. A full run needs about 600; the A53's account had 24,536 on 2026-12-22 (before the TC-160 task).
 
+- MUI phase, 2026-12-29: 17.1.0 (2612281), TR261228-0065, in `~/.spec-agent-v2/android/apks/2612281/`, installed over 2612211 on the A53.
+  Free, account qau2 CLT, 24,656 credits after the phase.
+- Demo page: on 2612281 it opens from the AI Magic card every time. Never tick 「Don't show again」 (it cannot be undone without a clear); wait
+  2 s, then 「Try It Now」 (`btn_try_it_now`).
+
+## My AI Music on the A53 (since 2026-12-29, used by the MUI walks)
+- 「Dec 29」: two finished songs, 「A calm instrumental piano tune with soft strings, slow and warm」, 01:02 and 01:00, both favorites.
+- 「Dec 29 - Failed」: two failed songs, 「Failed song sample, short acoustic guitar tune」 (how to make them: KF-018).
+- Never delete them and never clear the app data while MUI rows still need them. The one-time bubble 「Start creating with Lyria 3」 and the hint
+  「Your generated music is here!」 are used up on this phone.
+
 ## Media
 - Photos: `/sdcard/Pictures/rc-opus` on the A53 (44 test photos, made for Reel Creator).
 - TC-058, TC-157, TC-216: three neon night-city pictures in `/sdcard/Pictures/neon-city`, drawn by the round 1 run's

@@ -3,5 +3,8 @@
   "sheet": null,
   "sheet_url": null,
   "asked": "2026-12-22",
-  "_note": "Every language of library/pdr/product.json › mui (product rule, user 2026-11-24, REQ-002); no translation sheet, so translations are judged by the run. android_prefixes: fill at the first MUI run from the APK."
+  "_note": "Every language of library/pdr/product.json › mui (product rule, user 2026-11-24, REQ-002); no translation sheet, so translations are judged by the run. android_prefixes filled 2026-12-29 from the 17.1.0 (2612281) APK; ai_music_genre_ / mood_ / theme_ names are the old form's tags (the Lyria 3 form shows CMS tags).",
+  "android_prefixes": [
+    "ai_music_"
+  ]
 }

@@ -1,0 +1,1717 @@
+## ai-magic-music-card-any-language
+clicked id layout_ai_magic
+waited 6
+finger-dragged 12 steps
+waited 3
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-223-card.png
+✓ 5 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/ai-magic-music-card-any-language.steps)
+## mui-walk-1-form
+tapped 290 1570
+found after 2 s: btn_try_it_now | btn_try_it_now | 158,2007,764,152
+waited 2
+KI-Musikmacher
+Erstellen Sie einen neuen Titel ganz von vorne, und passen Sie ihn an
+AI
+[CheckBox] Nicht mehr anzeigen
+Jetzt testen
+→ screenshots/TC-223-demo.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | full_screen_container |  |  | 0,88,1080,2177
+ImageView | iv_back |  |  | 23,127,135,135
+LinearLayout | title_area |  |  | 68,368,944,215
+TextView | tv_title | KI-Musikmacher |  | 279,368,522,93
+TextView | tv_sub_title | Erstellen Sie einen neuen Titel ganz von vorne, und passen Sie ihn an |  | 68,472,944,111
+ViewPager | vp_preview |  |  | 158,745,764,957
+FrameLayout | cv_background |  |  | 158,745,764,957
+FrameLayout | playerView |  |  | 158,745,764,957
+FrameLayout | exo_ad_overlay |  |  | 158,745,764,957
+FrameLayout | exo_overlay |  |  | 158,745,764,957
+FrameLayout | exo_content_frame |  |  | 158,745,764,957
+FrameLayout | exo_subtitles |  |  | 158,745,764,957
+TextView | demo_shortcut_ai_tag | AI |  | 181,768,68,45
+ViewGroup | button_area |  |  | 158,1864,764,295
+CheckBox | dont_show_again_checkbox | Nicht mehr anzeigen |  | 158,1864,495,135 | unchecked
+LinearLayout | btn_try_it_now |  |  | 158,2007,764,152
+TextView | tv_try_it_now | Jetzt testen |  | 158,2007,764,152
+clicked id btn_try_it_now
+found after 11 s: tv_credit_hint | Charge 5 credits per song | 113,2125,854,46
+waited 2
+24656
+Beschreiben Sie Ihre Idee
+[EditText] Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction
+Vocal
+0/5000
+Genre
+Stimmungen
+Thema
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+Einstellungen
+Geschätzte Songlänge
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-223-form.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,1582
+LinearLayout | layout_content |  |  | 45,257,990,1548
+LinearLayout | prompt_section |  |  | 45,257,990,736
+TextView | tv_prompt_title | Beschreiben Sie Ihre Idee |  | 45,257,990,57
+LinearLayout | layout_prompt_card |  |  | 45,337,990,656
+ViewGroup | layout_prompt_text |  |  | 79,371,922,338
+EditText | et_prompt | Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction |  | 79,371,922,338
+ViewGroup | layout_prompt_control |  |  | 79,743,922,59
+TextView | tv_vocal | Vocal |  | 79,746,98,53
+Switch | switch_vocal |  |  | 200,743,112,59 | unchecked
+TextView | tv_word_count | 0/5000 |  | 802,750,109,46
+ImageView | iv_trash |  |  | 945,745,56,56 | disabled
+View | view_prompt_divider |  |  | 79,836,922,3
+LinearLayout | category_pills |  |  | 79,873,846,75
+LinearLayout | layout_genre_pill |  |  | 79,873,222,75
+TextView | tv_genre_pill | Genre |  | 113,884,104,53
+ImageView | iv_genre_chevron |  |  | 228,888,45,45
+LinearLayout | layout_mood_pill |  |  | 324,873,340,75
+TextView | tv_mood_pill | Stimmungen |  | 358,884,222,53
+ImageView | iv_mood_chevron |  |  | 591,888,45,45
+LinearLayout | layout_theme_pill |  |  | 687,873,238,75
+TextView | tv_theme_pill | Thema |  | 721,884,120,53
+ImageView | iv_theme_chevron |  |  | 852,888,45,45
+LinearLayout | reference_image_section |  |  | 45,1049,990,226
+LinearLayout | layout_reference_image_title |  |  | 45,1049,990,57
+TextView | tv_reference_image_title | Import Reference Image(0/10) |  | 45,1049,577,57
+TextView | tv_reference_image_optional | (Optional) |  | 633,1052,163,51
+LinearLayout | layout_reference_image_empty |  |  | 45,1129,990,146
+ImageView | iv_reference_image_empty_add |  |  | 79,1168,68,68
+TextView | tv_reference_image_empty_hint | Add images to shape your music’s style and mood. |  | 170,1181,831,42
+LinearLayout | settings_section |  |  | 45,1331,990,474
+TextView | tv_settings_title | Einstellungen |  | 45,1331,990,57
+LinearLayout | layout_settings_card |  |  | 45,1411,990,394
+LinearLayout | layout_length_row |  |  | 79,1456,922,124
+ViewGroup | layout_length_header |  |  | 79,1456,922,51
+TextView | tv_length_title | Geschätzte Songlänge |  | 79,1456,829,51
+TextView | tv_length_value | 01:30 |  | 908,1456,93,51
+SeekBar | slider_length | 60.0 |  | 79,1510,922,70
+LinearLayout | layout_song_count_row |  |  | 79,1636,922,124
+ViewGroup | layout_song_count_header |  |  | 79,1636,922,51
+TextView | tv_song_count_title | Number of song |  | 79,1636,901,51
+TextView | tv_song_count_value | 2 |  | 980,1636,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,1690,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124 | disabled
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+clicked id layout_genre_pill
+found after 0 s: tv_tag_chip | Akustik | 146,998,113,46
+waited 1
+24656
+Beschreiben Sie Ihre Idee
+[EditText] Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction
+Vocal
+0/5000
+Genre
+Stimmungen
+Thema
+Akustik
+Ambient
+Weihnachten
+Country
+Drill
+Drum und Bass
+Electronica
+Hip-Hop
+Jersey Club
+Lo-Fi-Hip-Hop
+Pop
+R&B
+Reggaeton
+Tech House
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+Einstellungen
+Geschätzte Songlänge
+01:30
+60.0
+Generate Song
+10
+Number of song
+2
+Charge 5 credits per song
+1.0
+→ screenshots/TC-223-genre.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,2042
+LinearLayout | layout_content |  |  | 45,257,990,2008
+LinearLayout | prompt_section |  |  | 45,257,990,1214
+TextView | tv_prompt_title | Beschreiben Sie Ihre Idee |  | 45,257,990,57
+LinearLayout | layout_prompt_card |  |  | 45,337,990,1134
+ViewGroup | layout_prompt_text |  |  | 79,371,922,338
+EditText | et_prompt | Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction |  | 79,371,922,338
+ViewGroup | layout_prompt_control |  |  | 79,743,922,59
+TextView | tv_vocal | Vocal |  | 79,746,98,53
+Switch | switch_vocal |  |  | 200,743,112,59 | unchecked
+TextView | tv_word_count | 0/5000 |  | 802,750,109,46
+ImageView | iv_trash |  |  | 945,745,56,56 | disabled
+View | view_prompt_divider |  |  | 79,836,922,3
+LinearLayout | category_pills |  |  | 79,873,846,75
+LinearLayout | layout_genre_pill |  |  | 79,873,222,75 | selected
+TextView | tv_genre_pill | Genre |  | 113,884,104,53 | selected
+ImageView | iv_genre_chevron |  |  | 228,888,45,45 | selected
+LinearLayout | layout_mood_pill |  |  | 324,873,340,75
+TextView | tv_mood_pill | Stimmungen |  | 358,884,222,53
+ImageView | iv_mood_chevron |  |  | 591,888,45,45
+LinearLayout | layout_theme_pill |  |  | 687,873,238,75
+TextView | tv_theme_pill | Thema |  | 721,884,120,53
+ImageView | iv_theme_chevron |  |  | 852,888,45,45
+ScrollView | scroll_tag_chips |  |  | 79,982,922,444
+ViewGroup | layout_tag_chips |  |  | 79,982,922,444
+LinearLayout | layout_tag_chip |  |  | 79,982,214,79
+ImageView | iv_tag_chip_add |  |  | 101,1004,34,34
+TextView | tv_tag_chip | Akustik |  | 146,998,113,46
+LinearLayout | layout_tag_chip |  |  | 316,982,228,79
+ImageView | iv_tag_chip_add |  |  | 338,1004,34,34
+TextView | tv_tag_chip | Ambient |  | 383,998,127,46
+LinearLayout | layout_tag_chip |  |  | 567,982,299,79
+ImageView | iv_tag_chip_add |  |  | 589,1004,34,34
+TextView | tv_tag_chip | Weihnachten |  | 634,998,198,46
+LinearLayout | layout_tag_chip |  |  | 79,1084,220,79
+ImageView | iv_tag_chip_add |  |  | 101,1106,34,34
+TextView | tv_tag_chip | Country |  | 146,1100,119,46
+LinearLayout | layout_tag_chip |  |  | 322,1084,159,79
+ImageView | iv_tag_chip_add |  |  | 344,1106,34,34
+TextView | tv_tag_chip | Drill |  | 389,1100,58,46
+LinearLayout | layout_tag_chip |  |  | 504,1084,333,79
+ImageView | iv_tag_chip_add |  |  | 526,1106,34,34
+TextView | tv_tag_chip | Drum und Bass |  | 571,1100,232,46
+LinearLayout | layout_tag_chip |  |  | 79,1186,270,79
+ImageView | iv_tag_chip_add |  |  | 101,1208,34,34
+TextView | tv_tag_chip | Electronica |  | 146,1202,169,46
+LinearLayout | layout_tag_chip |  |  | 372,1186,223,79
+ImageView | iv_tag_chip_add |  |  | 394,1208,34,34
+TextView | tv_tag_chip | Hip-Hop |  | 439,1202,122,46
+LinearLayout | layout_tag_chip |  |  | 618,1186,278,79
+ImageView | iv_tag_chip_add |  |  | 640,1208,34,34
+TextView | tv_tag_chip | Jersey Club |  | 685,1202,177,46
+LinearLayout | layout_tag_chip |  |  | 79,1288,305,79
+ImageView | iv_tag_chip_add |  |  | 101,1310,34,34
+TextView | tv_tag_chip | Lo-Fi-Hip-Hop |  | 146,1304,204,46
+LinearLayout | layout_tag_chip |  |  | 407,1288,160,79
+ImageView | iv_tag_chip_add |  |  | 429,1310,34,34
+TextView | tv_tag_chip | Pop |  | 474,1304,59,46
+LinearLayout | layout_tag_chip |  |  | 590,1288,164,79
+ImageView | iv_tag_chip_add |  |  | 612,1310,34,34
+TextView | tv_tag_chip | R&B |  | 657,1304,63,46
+LinearLayout | layout_tag_chip |  |  | 79,1390,264,36
+ImageView | iv_tag_chip_add |  |  | 101,1412,34,14
+TextView | tv_tag_chip | Reggaeton |  | 146,1406,163,20
+LinearLayout | layout_tag_chip |  |  | 366,1390,281,36
+ImageView | iv_tag_chip_add |  |  | 388,1412,34,14
+TextView | tv_tag_chip | Tech House |  | 433,1406,180,20
+LinearLayout | reference_image_section |  |  | 45,1527,990,226
+LinearLayout | layout_reference_image_title |  |  | 45,1527,990,57
+TextView | tv_reference_image_title | Import Reference Image(0/10) |  | 45,1527,577,57
+TextView | tv_reference_image_optional | (Optional) |  | 633,1530,163,51
+LinearLayout | layout_reference_image_empty |  |  | 45,1607,990,146
+ImageView | iv_reference_image_empty_add |  |  | 79,1646,68,68
+TextView | tv_reference_image_empty_hint | Add images to shape your music’s style and mood. |  | 170,1659,831,42
+LinearLayout | settings_section |  |  | 45,1809,990,456
+TextView | tv_settings_title | Einstellungen |  | 45,1809,990,57
+LinearLayout | layout_settings_card |  |  | 45,1889,990,376
+LinearLayout | layout_length_row |  |  | 79,1934,922,124
+ViewGroup | layout_length_header |  |  | 79,1934,922,51
+TextView | tv_length_title | Geschätzte Songlänge |  | 79,1934,829,51
+TextView | tv_length_value | 01:30 |  | 908,1934,93,51
+SeekBar | slider_length | 60.0 |  | 79,1988,922,70
+LinearLayout | layout_song_count_row |  |  | 79,2114,922,124
+ViewGroup | layout_song_count_header |  |  | 79,2114,922,51
+TextView | tv_song_count_title | Number of song |  | 79,2114,901,51
+TextView | tv_song_count_value | 2 |  | 980,2114,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,2168,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124 | disabled
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+tapped 190 1020
+waited 1
+24656
+Beschreiben Sie Ihre Idee
+[EditText] Akustik
+Vocal
+7/5000
+Genre
+Stimmungen
+Thema
+Ambient
+Weihnachten
+Country
+Drill
+Drum und Bass
+Electronica
+Hip-Hop
+Jersey Club
+Lo-Fi-Hip-Hop
+Pop
+R&B
+Reggaeton
+Tech House
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+Einstellungen
+Geschätzte Songlänge
+01:30
+60.0
+Generate Song
+10
+Number of song
+2
+Charge 5 credits per song
+1.0
+→ screenshots/TC-223-genre-on.png/.txt
+clicked id layout_mood_pill
+waited 2
+24656
+Beschreiben Sie Ihre Idee
+[EditText] Akustik
+Vocal
+7/5000
+Genre
+Stimmungen
+Thema
+Wütend
+Dunkel
+Elegant
+Euphorisch
+Lustig & schräg
+Fröhlich
+Hoffnungsfroh
+Laid Back
+Friedlich
+Romantisch
+Traurig
+Unheimlich
+Sexy
+Spannung
+Beschäftigt & hektisch
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+Einstellungen
+Geschätzte Songlänge
+01:30
+60.0
+Generate Song
+10
+Number of song
+2
+Charge 5 credits per song
+1.0
+→ screenshots/TC-223-mood.png/.txt
+ScrollView | scroll_tag_chips |  |  | 79,982,922,444
+ViewGroup | layout_tag_chips |  |  | 79,982,922,444
+LinearLayout | layout_tag_chip |  |  | 79,982,217,79
+ImageView | iv_tag_chip_add |  |  | 101,1004,34,34
+TextView | tv_tag_chip | Wütend |  | 146,998,116,46
+LinearLayout | layout_tag_chip |  |  | 319,982,204,79
+ImageView | iv_tag_chip_add |  |  | 341,1004,34,34
+TextView | tv_tag_chip | Dunkel |  | 386,998,103,46
+LinearLayout | layout_tag_chip |  |  | 546,982,214,79
+ImageView | iv_tag_chip_add |  |  | 568,1004,34,34
+TextView | tv_tag_chip | Elegant |  | 613,998,113,46
+LinearLayout | layout_tag_chip |  |  | 79,1084,271,79
+ImageView | iv_tag_chip_add |  |  | 101,1106,34,34
+TextView | tv_tag_chip | Euphorisch |  | 146,1100,170,46
+LinearLayout | layout_tag_chip |  |  | 373,1084,335,79
+ImageView | iv_tag_chip_add |  |  | 395,1106,34,34
+TextView | tv_tag_chip | Lustig & schräg |  | 440,1100,234,46
+LinearLayout | layout_tag_chip |  |  | 731,1084,223,79
+ImageView | iv_tag_chip_add |  |  | 753,1106,34,34
+TextView | tv_tag_chip | Fröhlich |  | 798,1100,122,46
+LinearLayout | layout_tag_chip |  |  | 79,1186,324,79
+ImageView | iv_tag_chip_add |  |  | 101,1208,34,34
+TextView | tv_tag_chip | Hoffnungsfroh |  | 146,1202,223,46
+LinearLayout | layout_tag_chip |  |  | 426,1186,249,79
+ImageView | iv_tag_chip_add |  |  | 448,1208,34,34
+TextView | tv_tag_chip | Laid Back |  | 493,1202,148,46
+LinearLayout | layout_tag_chip |  |  | 698,1186,230,79
+ImageView | iv_tag_chip_add |  |  | 720,1208,34,34
+TextView | tv_tag_chip | Friedlich |  | 765,1202,129,46
+LinearLayout | layout_tag_chip |  |  | 79,1288,283,79
+ImageView | iv_tag_chip_add |  |  | 101,1310,34,34
+TextView | tv_tag_chip | Romantisch |  | 146,1304,182,46
+LinearLayout | layout_tag_chip |  |  | 385,1288,209,79
+ImageView | iv_tag_chip_add |  |  | 407,1310,34,34
+TextView | tv_tag_chip | Traurig |  | 452,1304,108,46
+LinearLayout | layout_tag_chip |  |  | 617,1288,270,79
+ImageView | iv_tag_chip_add |  |  | 639,1310,34,34
+TextView | tv_tag_chip | Unheimlich |  | 684,1304,169,46
+LinearLayout | layout_tag_chip |  |  | 79,1390,172,36
+ImageView | iv_tag_chip_add |  |  | 101,1412,34,14
+TextView | tv_tag_chip | Sexy |  | 146,1406,71,20
+LinearLayout | layout_tag_chip |  |  | 274,1390,254,36
+ImageView | iv_tag_chip_add |  |  | 296,1412,34,14
+TextView | tv_tag_chip | Spannung |  | 341,1406,153,20
+LinearLayout | layout_tag_chip |  |  | 551,1390,440,36
+ImageView | iv_tag_chip_add |  |  | 573,1412,34,14
+TextView | tv_tag_chip | Beschäftigt & hektisch |  | 618,1406,339,20
+clicked id layout_theme_pill
+waited 2
+24656
+Beschreiben Sie Ihre Idee
+[EditText] Akustik
+Vocal
+7/5000
+Genre
+Stimmungen
+Thema
+Werbung & Trailer
+Comedy
+Kochen
+Doku
+Spiele
+Weihnachten
+Kinder
+Motivierend & inspirierend
+Sport & Aktion
+Reise
+Vlogs
+Hochzeit & Romantik
+Sendung
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+Einstellungen
+Geschätzte Songlänge
+01:30
+60.0
+Generate Song
+10
+Number of song
+2
+Charge 5 credits per song
+1.0
+→ screenshots/TC-223-theme.png/.txt
+ScrollView | scroll_tag_chips |  |  | 79,982,922,444
+ViewGroup | layout_tag_chips |  |  | 79,982,922,444
+LinearLayout | layout_tag_chip |  |  | 79,982,369,79
+ImageView | iv_tag_chip_add |  |  | 101,1004,34,34
+TextView | tv_tag_chip | Werbung & Trailer |  | 146,998,268,46
+LinearLayout | layout_tag_chip |  |  | 471,982,225,79
+ImageView | iv_tag_chip_add |  |  | 493,1004,34,34
+TextView | tv_tag_chip | Comedy |  | 538,998,124,46
+LinearLayout | layout_tag_chip |  |  | 719,982,215,79
+ImageView | iv_tag_chip_add |  |  | 741,1004,34,34
+TextView | tv_tag_chip | Kochen |  | 786,998,114,46
+LinearLayout | layout_tag_chip |  |  | 79,1084,178,79
+ImageView | iv_tag_chip_add |  |  | 101,1106,34,34
+TextView | tv_tag_chip | Doku |  | 146,1100,77,46
+LinearLayout | layout_tag_chip |  |  | 280,1084,192,79
+ImageView | iv_tag_chip_add |  |  | 302,1106,34,34
+TextView | tv_tag_chip | Spiele |  | 347,1100,91,46
+LinearLayout | layout_tag_chip |  |  | 495,1084,299,79
+ImageView | iv_tag_chip_add |  |  | 517,1106,34,34
+TextView | tv_tag_chip | Weihnachten |  | 562,1100,198,46
+LinearLayout | layout_tag_chip |  |  | 79,1186,198,79
+ImageView | iv_tag_chip_add |  |  | 101,1208,34,34
+TextView | tv_tag_chip | Kinder |  | 146,1202,97,46
+LinearLayout | layout_tag_chip |  |  | 300,1186,494,79
+ImageView | iv_tag_chip_add |  |  | 322,1208,34,34
+TextView | tv_tag_chip | Motivierend & inspirierend |  | 367,1202,393,46
+LinearLayout | layout_tag_chip |  |  | 79,1288,316,79
+ImageView | iv_tag_chip_add |  |  | 101,1310,34,34
+TextView | tv_tag_chip | Sport & Aktion |  | 146,1304,215,46
+LinearLayout | layout_tag_chip |  |  | 418,1288,184,79
+ImageView | iv_tag_chip_add |  |  | 440,1310,34,34
+TextView | tv_tag_chip | Reise |  | 485,1304,83,46
+LinearLayout | layout_tag_chip |  |  | 625,1288,187,79
+ImageView | iv_tag_chip_add |  |  | 647,1310,34,34
+TextView | tv_tag_chip | Vlogs |  | 692,1304,86,46
+LinearLayout | layout_tag_chip |  |  | 79,1390,417,36
+ImageView | iv_tag_chip_add |  |  | 101,1412,34,14
+TextView | tv_tag_chip | Hochzeit & Romantik |  | 146,1406,316,20
+LinearLayout | layout_tag_chip |  |  | 519,1390,234,36
+ImageView | iv_tag_chip_add |  |  | 541,1412,34,14
+TextView | tv_tag_chip | Sendung |  | 586,1406,133,20
+clicked id layout_theme_pill
+waited 1
+clicked id switch_vocal
+found after 0 s: layout_language_dropdown | layout_language_dropdown | 785,1579,216,67
+waited 1
+24656
+Beschreiben Sie Ihre Idee
+[EditText] Akustik
+Vocal
+7/5000
+Genre
+Stimmungen
+Thema
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+Einstellungen
+Vocal Gender
+Weiblich
+Language
+Deutsch
+Geschätzte Songlänge
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-223-vocal.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,1828
+LinearLayout | layout_content |  |  | 45,257,990,1794
+LinearLayout | prompt_section |  |  | 45,257,990,736
+TextView | tv_prompt_title | Beschreiben Sie Ihre Idee |  | 45,257,990,57
+LinearLayout | layout_prompt_card |  |  | 45,337,990,656
+ViewGroup | layout_prompt_text |  |  | 79,371,922,338
+EditText | et_prompt | Akustik |  | 79,371,922,338
+ViewGroup | layout_prompt_control |  |  | 79,743,922,59
+TextView | tv_vocal | Vocal |  | 79,746,98,53
+Switch | switch_vocal |  |  | 200,743,112,59 | checked
+TextView | tv_word_count | 7/5000 |  | 802,750,109,46
+ImageView | iv_trash |  |  | 945,745,56,56
+View | view_prompt_divider |  |  | 79,836,922,3
+LinearLayout | category_pills |  |  | 79,873,846,75
+LinearLayout | layout_genre_pill |  |  | 79,873,222,75
+TextView | tv_genre_pill | Genre |  | 113,884,104,53
+ImageView | iv_genre_chevron |  |  | 228,888,45,45
+LinearLayout | layout_mood_pill |  |  | 324,873,340,75
+TextView | tv_mood_pill | Stimmungen |  | 358,884,222,53
+ImageView | iv_mood_chevron |  |  | 591,888,45,45
+LinearLayout | layout_theme_pill |  |  | 687,873,238,75
+TextView | tv_theme_pill | Thema |  | 721,884,120,53
+ImageView | iv_theme_chevron |  |  | 852,888,45,45
+LinearLayout | reference_image_section |  |  | 45,1049,990,226
+LinearLayout | layout_reference_image_title |  |  | 45,1049,990,57
+TextView | tv_reference_image_title | Import Reference Image(0/10) |  | 45,1049,577,57
+TextView | tv_reference_image_optional | (Optional) |  | 633,1052,163,51
+LinearLayout | layout_reference_image_empty |  |  | 45,1129,990,146
+ImageView | iv_reference_image_empty_add |  |  | 79,1168,68,68
+TextView | tv_reference_image_empty_hint | Add images to shape your music’s style and mood. |  | 170,1181,831,42
+LinearLayout | settings_section |  |  | 45,1331,990,720
+TextView | tv_settings_title | Einstellungen |  | 45,1331,990,57
+LinearLayout | layout_settings_card |  |  | 45,1411,990,640
+ViewGroup | layout_vocal_gender_row |  |  | 79,1456,922,67
+TextView | tv_vocal_gender | Vocal Gender |  | 79,1464,221,51
+ImageView | iv_vocal_gender_info |  |  | 311,1467,45,45
+LinearLayout | layout_vocal_gender_dropdown |  |  | 780,1456,221,67
+TextView | tv_vocal_gender_value | Weiblich |  | 808,1470,108,38
+ImageView | iv_vocal_gender_chevron |  |  | 939,1467,45,45
+ViewGroup | layout_language_row |  |  | 79,1579,922,67
+TextView | tv_language | Language |  | 79,1587,162,51
+ImageView | iv_language_info |  |  | 252,1590,45,45
+LinearLayout | layout_language_dropdown |  |  | 785,1579,216,67
+TextView | tv_language_value | Deutsch |  | 813,1593,103,38
+ImageView | iv_language_chevron |  |  | 939,1590,45,45
+LinearLayout | layout_length_row |  |  | 79,1702,922,124
+ViewGroup | layout_length_header |  |  | 79,1702,922,51
+TextView | tv_length_title | Geschätzte Songlänge |  | 79,1702,829,51
+TextView | tv_length_value | 01:30 |  | 908,1702,93,51
+SeekBar | slider_length | 60.0 |  | 79,1756,922,70
+LinearLayout | layout_song_count_row |  |  | 79,1882,922,124
+ViewGroup | layout_song_count_header |  |  | 79,1882,922,51
+TextView | tv_song_count_title | Number of song |  | 79,1882,901,51
+TextView | tv_song_count_value | 2 |  | 980,1882,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,1936,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+clicked id layout_vocal_gender_dropdown
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-223-menu-gender.png
+tapped 540 160
+waited 1
+clicked id layout_language_dropdown
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-223-menu-language.png
+finger-dragged 12 steps
+waited 1
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-223-menu-language-2.png
+finger-dragged 12 steps
+waited 1
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-223-menu-language-3.png
+finger-dragged 12 steps
+waited 1
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-223-menu-language-4.png
+tapped 540 160
+waited 1
+clicked id iv_vocal_gender_info
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-223-hint-gender.png
+tapped 540 160
+waited 1
+clicked id iv_language_info
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-223-hint-language.png
+tapped 540 160
+waited 1
+expect ok: switch_vocal
+✓ 63 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-1-form.steps)
+## mui-walk-2-images
+clicked id layout_reference_image_empty
+found after 3 s: source_image_view | source_image_view | 40,599,317,317
+waited 2
+Medien hinzufügen
+Fotos
+Alle
+→ screenshots/TC-223-addmedia.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+RelativeLayout | picker_area |  |  | 0,88,1080,2177
+ViewGroup | toolbarTop |  |  | 0,88,1080,155
+ImageView | top_toolbar_back |  |  | 23,98,135,135
+TextView | top_toolbar_title | Medien hinzufügen |  | 195,128,482,76
+ImageView | btn_camera |  |  | 914,88,135,155
+View | divider |  |  | 0,243,1080,2
+LinearLayout | appBar |  |  | 0,245,1080,341
+LinearLayout | pickerTabs |  |  | 28,268,1024,318
+RelativeLayout | media_tag_container |  |  | 28,268,1024,149
+ViewGroup | switcher_view |  |  | 28,268,1024,149
+LinearLayoutCompat | media_switcher_button_row |  |  | 28,268,1024,149
+LinearLayoutCompat | photo_switch |  |  | 34,274,871,137 | selected
+ImageView | library_menu_photo_icon |  |  | 427,281,84,84 | selected
+TextView | library_menu_photo_text | Fotos |  | 434,365,70,38 | selected
+LinearLayoutCompat | sort_button |  |  | 917,268,135,149
+ImageView | iv_sort_button |  |  | 917,275,135,135
+ViewGroup | pickerCategoryTabs |  |  | 28,417,1024,169
+HorizontalScrollView | category_scroll_view |  |  | 28,417,1024,169
+LinearLayout | tabsContainer |  |  | 42,417,1010,169
+ViewGroup | select_album_area |  |  | 65,434,142,135 | selected
+TextView | album_text | Alle |  | 76,468,75,61 | selected
+ImageView | album_arrow |  |  | 168,496,28,14 | selected
+LinearLayout | thirdPartyMediaTabsArea |  |  | 263,417,789,169
+ViewGroup | pickerGetty |  |  | 263,434,528,135
+ImageView | icon_try_gettyimages |  |  | 274,445,70,34
+ImageView | pickerGettyTitle |  |  | 274,450,506,98
+ViewGroup | pickerPexels |  |  | 791,434,261,135
+ImageView | pickerPexelsTitle |  |  | 802,450,250,98
+View | pexelsWebsiteBtn |  |  | 971,435,81,134
+View | fade_mask |  |  | 968,417,84,169
+RelativeLayout | album_area |  |  | 0,566,1080,1699
+GridView | pickerDeviceLibrary |  |  | 17,586,1046,1679
+ImageView | select_view |  |  | 39,598,319,319
+ViewGroup | btn_play_container |  |  | 39,598,319,316
+ImageView | source_image_view |  |  | 40,599,317,317
+ImageView | btn_preview |  |  | 257,598,101,101
+ImageView | ratio_image |  |  | 50,861,45,45
+ImageView | select_view |  |  | 380,598,319,319
+ViewGroup | btn_play_container |  |  | 380,598,319,316
+ImageView | source_image_view |  |  | 381,599,317,317
+ImageView | btn_preview |  |  | 598,598,101,101
+ImageView | ratio_image |  |  | 391,861,45,45
+ImageView | select_view |  |  | 721,597,320,320
+ViewGroup | btn_play_container |  |  | 721,597,320,317
+ImageView | source_image_view |  |  | 722,598,318,318
+ImageView | btn_preview |  |  | 940,597,101,101
+ImageView | ratio_image |  |  | 732,861,45,45
+ImageView | select_view |  |  | 39,940,319,319
+ViewGroup | btn_play_container |  |  | 39,940,319,316
+ImageView | source_image_view |  |  | 40,941,317,317
+ImageView | btn_preview |  |  | 257,940,101,101
+ImageView | ratio_image |  |  | 50,1203,45,45
+ImageView | select_view |  |  | 380,940,319,319
+ViewGroup | btn_play_container |  |  | 380,940,319,316
+ImageView | source_image_view |  |  | 381,941,317,317
+ImageView | btn_preview |  |  | 598,940,101,101
+ImageView | ratio_image |  |  | 391,1203,45,45
+ImageView | select_view |  |  | 721,939,320,320
+ViewGroup | btn_play_container |  |  | 721,939,320,317
+ImageView | source_image_view |  |  | 722,940,318,318
+ImageView | btn_preview |  |  | 940,939,101,101
+ImageView | ratio_image |  |  | 732,1203,45,45
+ImageView | select_view |  |  | 39,1282,319,319
+ViewGroup | btn_play_container |  |  | 39,1282,319,316
+ImageView | source_image_view |  |  | 40,1283,317,317
+ImageView | btn_preview |  |  | 257,1282,101,101
+ImageView | ratio_image |  |  | 50,1545,45,45
+ImageView | select_view |  |  | 380,1282,319,319
+ViewGroup | btn_play_container |  |  | 380,1282,319,316
+ImageView | source_image_view |  |  | 381,1283,317,317
+ImageView | btn_preview |  |  | 598,1282,101,101
+ImageView | ratio_image |  |  | 391,1545,45,45
+ImageView | select_view |  |  | 721,1281,320,320
+ViewGroup | btn_play_container |  |  | 721,1281,320,317
+ImageView | source_image_view |  |  | 722,1282,318,318
+ImageView | btn_preview |  |  | 940,1281,101,101
+ImageView | ratio_image |  |  | 732,1545,45,45
+ImageView | select_view |  |  | 39,1624,319,319
+ViewGroup | btn_play_container |  |  | 39,1624,319,316
+ImageView | source_image_view |  |  | 40,1625,317,317
+ImageView | btn_preview |  |  | 257,1624,101,101
+ImageView | ratio_image |  |  | 50,1887,45,45
+ImageView | select_view |  |  | 380,1624,319,319
+ViewGroup | btn_play_container |  |  | 380,1624,319,316
+ImageView | source_image_view |  |  | 381,1625,317,317
+ImageView | btn_preview |  |  | 598,1624,101,101
+ImageView | ratio_image |  |  | 391,1887,45,45
+ImageView | select_view |  |  | 721,1623,320,320
+ViewGroup | btn_play_container |  |  | 721,1623,320,317
+ImageView | source_image_view |  |  | 722,1624,318,318
+ImageView | btn_preview |  |  | 940,1623,101,101
+ImageView | ratio_image |  |  | 732,1887,45,45
+ImageView | select_view |  |  | 39,1966,319,299
+ViewGroup | btn_play_container |  |  | 39,1966,319,299
+ImageView | source_image_view |  |  | 40,1967,317,298
+ImageView | btn_preview |  |  | 257,1966,101,101
+ImageView | ratio_image |  |  | 50,2229,45,36
+ImageView | select_view |  |  | 380,1966,319,299
+ViewGroup | btn_play_container |  |  | 380,1966,319,299
+ImageView | source_image_view |  |  | 381,1967,317,298
+ImageView | btn_preview |  |  | 598,1966,101,101
+ImageView | ratio_image |  |  | 391,2229,45,36
+ImageView | select_view |  |  | 721,1965,320,300
+ViewGroup | btn_play_container |  |  | 721,1965,320,300
+ImageView | source_image_view |  |  | 722,1966,318,299
+ImageView | btn_preview |  |  | 940,1965,101,101
+ImageView | ratio_image |  |  | 732,2229,45,36
+tapped 150 800
+waited 1
+tapped 540 800
+tapped 880 800
+tapped 150 1140
+tapped 540 1140
+tapped 880 1140
+tapped 150 1480
+tapped 540 1480
+tapped 880 1480
+tapped 150 1740
+waited 1
+Medien hinzufügen
+Fotos
+Alle
+Weiter
+Bis zu 10 Fotos (10/10) hochladen
+→ screenshots/TC-223-addmedia-10.png/.txt
+ViewGroup | mediaPickerStoryboardArea |  |  | 0,1856,1080,409
+ViewGroup | mediaPickerStoryboardToolbar |  |  | 0,1856,1080,409
+TextView | mediaPickerStoryboardTip | Bis zu 10 Fotos (10/10) hochladen |  | 68,1901,643,73
+RecyclerView | mediaPickerStoryboard |  |  | 42,1993,996,253
+TextView | mediaPickerStoryboardOK | Weiter |  | 849,1859,175,135
+tapped 540 1740
+waited 0.6
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-223-addmedia-11.png
+clicked id mediaPickerStoryboardOK
+found after 2 s: tv_reference_image_hint | Shapes your music’s style and mood. | 79,1163,922,42
+waited 1
+24656
+Beschreiben Sie Ihre Idee
+[EditText] Akustik
+Vocal
+7/5000
+Genre
+Stimmungen
+Thema
+Import Reference Image(10/10)
+(Optional)
+Shapes your music’s style and mood.
+Einstellungen
+Vocal Gender
+Weiblich
+Language
+Deutsch
+Geschätzte Songlänge
+01:30
+60.0
+Generate Song
+10
+Number of song
+2
+1.0
+Charge 5 credits per song
+→ screenshots/TC-223-images.png/.txt
+LinearLayout | reference_image_section |  |  | 45,1049,990,404
+LinearLayout | layout_reference_image_title |  |  | 45,1049,990,57
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 45,1049,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 657,1052,163,51
+LinearLayout | layout_reference_image_expanded |  |  | 45,1129,990,324
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 79,1163,922,42
+FrameLayout | layout_reference_image_close |  |  | 222,1225,51,51
+ImageView | iv_reference_image_close |  |  | 230,1233,34,34
+FrameLayout | layout_reference_image_close |  |  | 424,1225,51,51
+ImageView | iv_reference_image_close |  |  | 432,1233,34,34
+FrameLayout | layout_reference_image_close |  |  | 626,1225,51,51
+ImageView | iv_reference_image_close |  |  | 634,1233,34,34
+FrameLayout | layout_reference_image_close |  |  | 828,1225,51,51
+ImageView | iv_reference_image_close |  |  | 836,1233,34,34
+finger-dragged 10 steps
+waited 1
+24656
+[EditText] Akustik
+Vocal
+7/5000
+Genre
+Stimmungen
+Thema
+Import Reference Image(10/10)
+(Optional)
+Shapes your music’s style and mood.
+Einstellungen
+Vocal Gender
+Weiblich
+Language
+Deutsch
+Geschätzte Songlänge
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-223-form-bottom.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,1676
+LinearLayout | layout_content |  |  | 45,223,990,1676
+LinearLayout | prompt_section |  |  | 45,223,990,440
+LinearLayout | layout_prompt_card |  |  | 45,223,990,440
+ViewGroup | layout_prompt_text |  |  | 79,223,922,156
+EditText | et_prompt | Akustik |  | 79,223,922,156
+ViewGroup | layout_prompt_control |  |  | 79,413,922,59
+TextView | tv_vocal | Vocal |  | 79,416,98,53
+Switch | switch_vocal |  |  | 200,413,112,59 | checked
+TextView | tv_word_count | 7/5000 |  | 802,420,109,46
+ImageView | iv_trash |  |  | 945,415,56,56
+View | view_prompt_divider |  |  | 79,506,922,3
+LinearLayout | category_pills |  |  | 79,543,846,75
+LinearLayout | layout_genre_pill |  |  | 79,543,222,75
+TextView | tv_genre_pill | Genre |  | 113,554,104,53
+ImageView | iv_genre_chevron |  |  | 228,558,45,45
+LinearLayout | layout_mood_pill |  |  | 324,543,340,75
+TextView | tv_mood_pill | Stimmungen |  | 358,554,222,53
+ImageView | iv_mood_chevron |  |  | 591,558,45,45
+LinearLayout | layout_theme_pill |  |  | 687,543,238,75
+TextView | tv_theme_pill | Thema |  | 721,554,120,53
+ImageView | iv_theme_chevron |  |  | 852,558,45,45
+LinearLayout | reference_image_section |  |  | 45,719,990,404
+LinearLayout | layout_reference_image_title |  |  | 45,719,990,57
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 45,719,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 657,722,163,51
+LinearLayout | layout_reference_image_expanded |  |  | 45,799,990,324
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 79,833,922,42
+HorizontalScrollView | scroll_reference_images |  |  | 79,895,922,194
+LinearLayout | layout_reference_images |  |  | 79,895,922,194
+ImageView | iv_reference_image |  |  | 79,920,169,169
+FrameLayout | layout_reference_image_close |  |  | 222,895,51,51
+ImageView | iv_reference_image_close |  |  | 230,903,34,34
+ImageView | iv_reference_image |  |  | 281,920,169,169
+FrameLayout | layout_reference_image_close |  |  | 424,895,51,51
+ImageView | iv_reference_image_close |  |  | 432,903,34,34
+ImageView | iv_reference_image |  |  | 483,920,169,169
+FrameLayout | layout_reference_image_close |  |  | 626,895,51,51
+ImageView | iv_reference_image_close |  |  | 634,903,34,34
+ImageView | iv_reference_image |  |  | 685,920,169,169
+FrameLayout | layout_reference_image_close |  |  | 828,895,51,51
+ImageView | iv_reference_image_close |  |  | 836,903,34,34
+ImageView | iv_reference_image |  |  | 887,920,114,169
+LinearLayout | settings_section |  |  | 45,1179,990,720
+TextView | tv_settings_title | Einstellungen |  | 45,1179,990,57
+LinearLayout | layout_settings_card |  |  | 45,1259,990,640
+ViewGroup | layout_vocal_gender_row |  |  | 79,1304,922,67
+TextView | tv_vocal_gender | Vocal Gender |  | 79,1312,221,51
+ImageView | iv_vocal_gender_info |  |  | 311,1315,45,45
+LinearLayout | layout_vocal_gender_dropdown |  |  | 780,1304,221,67
+TextView | tv_vocal_gender_value | Weiblich |  | 808,1318,108,38
+ImageView | iv_vocal_gender_chevron |  |  | 939,1315,45,45
+ViewGroup | layout_language_row |  |  | 79,1427,922,67
+TextView | tv_language | Language |  | 79,1435,162,51
+ImageView | iv_language_info |  |  | 252,1438,45,45
+LinearLayout | layout_language_dropdown |  |  | 785,1427,216,67
+TextView | tv_language_value | Deutsch |  | 813,1441,103,38
+ImageView | iv_language_chevron |  |  | 939,1438,45,45
+LinearLayout | layout_length_row |  |  | 79,1550,922,124
+ViewGroup | layout_length_header |  |  | 79,1550,922,51
+TextView | tv_length_title | Geschätzte Songlänge |  | 79,1550,829,51
+TextView | tv_length_value | 01:30 |  | 908,1550,93,51
+SeekBar | slider_length | 60.0 |  | 79,1604,922,70
+LinearLayout | layout_song_count_row |  |  | 79,1730,922,124
+ViewGroup | layout_song_count_header |  |  | 79,1730,922,51
+TextView | tv_song_count_title | Number of song |  | 79,1730,901,51
+TextView | tv_song_count_value | 2 |  | 980,1730,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,1784,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+✓ 31 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-2-images.steps)
+## mui-walk-3-my-music
+clicked id iv_history
+found after 0 s: iv_my_music_song_more | iv_my_music_song_more | 978,1195,68,68
+waited 2
+Meine KI-Musik
+Vorgänge werden ein Jahr lang in der Cloud gespeichert. Laden Sie alle Ergebnisse herunter, die Sie lokal behalten möchten.
+Verwalten
+Favorit
+Generiert
+Dez. 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+Details anzeigen
+00:30
+2. Failed song sample, short acoustic guitar tune
+Dez. 29
+Kopieren & Generieren
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+→ screenshots/TC-223-generated.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | Meine KI-Musik |  | 147,122,786,68
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,284
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,160
+TextView | tv_my_music_storage_note | Vorgänge werden ein Jahr lang in der Cloud gespeichert. Laden Sie alle Ergebnisse herunter, die Sie lokal behalten möchten. |  | 45,234,782,138
+TextView | tv_my_music_manage | Verwalten |  | 861,234,174,53
+ViewGroup | layout_my_music_tabs |  |  | 0,383,1080,124
+TextView | tv_my_music_tab_favorite | Favorit |  | 45,383,160,124
+TextView | tv_my_music_tab_generated | Generiert |  | 239,383,210,124 | selected
+RecyclerView | recycler_my_music |  |  | 0,541,1080,1724
+ViewGroup | layout_my_music_header_root |  |  | 0,541,1080,79
+TextView | tv_my_music_header_date | Dez. 29 - Failed |  | 45,552,290,57
+ImageView | iv_my_music_header_info |  |  | 346,558,45,45
+ViewGroup | layout_my_music_song_root |  |  | 0,620,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,669,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,677,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 174,659,520,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,718,520,45
+TextView | tv_my_music_song_view_details | Details anzeigen |  | 728,669,318,84
+ViewGroup | layout_my_music_song_root |  |  | 0,802,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,851,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,859,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 174,841,520,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,900,520,45
+TextView | tv_my_music_song_view_details | Details anzeigen |  | 728,851,318,84
+ViewGroup | layout_my_music_header_root |  |  | 0,1040,1080,98
+TextView | tv_my_music_header_date | Dez. 29 |  | 45,1061,141,57
+LinearLayout | layout_my_music_copy_generate |  |  | 220,1051,390,76
+TextView | tv_my_music_copy_generate | Kopieren & Generieren |  | 237,1068,306,42
+ImageView | iv_my_music_copy_generate |  |  | 554,1069,39,39
+ViewGroup | layout_my_music_song_root |  |  | 0,1138,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1187,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1187,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1177,566,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,1236,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,1195,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,1195,68,68
+ImageView | iv_my_music_song_add |  |  | 876,1195,68,68
+ImageView | iv_my_music_song_more |  |  | 978,1195,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,1320,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1369,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1369,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1359,566,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,1418,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,1377,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,1377,68,68
+ImageView | iv_my_music_song_add |  |  | 876,1377,68,68
+ImageView | iv_my_music_song_more |  |  | 978,1377,68,68
+clicked id iv_my_music_header_info
+found after 2 s: btn_message_positive | OK | 161,1260,759,124
+waited 1
+Es ist ein Fehler aufgetreten
+Serverfehler. Versuchen Sie es erneut, um fortzufahren.
+OK
+→ screenshots/TC-223-failinfo.png/.txt
+expect-not ok
+clicked id btn_message_positive
+waited 1
+clicked id tv_my_music_song_view_details
+found after 2 s: btn_message_positive | OK | 161,1260,759,124
+waited 1
+Es ist ein Fehler aufgetreten
+Serverfehler. Versuchen Sie es erneut, um fortzufahren.
+OK
+→ screenshots/TC-223-viewdetails.png/.txt
+ViewGroup | layout_message_mask |  |  | 0,88,1080,2177
+ViewGroup | layout_message_panel |  |  | 161,970,759,414
+TextView | tv_message_title | Es ist ein Fehler aufgetreten |  | 206,1026,669,65
+TextView | tv_message_description | Serverfehler. Versuchen Sie es erneut, um fortzufahren. |  | 206,1102,669,99
+View | divider_message_horizontal |  |  | 161,1257,759,3
+TextView | btn_message_positive | OK |  | 161,1260,759,124
+expect-not ok
+clicked id btn_message_positive
+waited 1
+clicked id iv_my_music_song_more
+found after 2 s: layout_more_rename | layout_more_rename | 0,1764,1080,135
+waited 1
+Freigeben
+Umbenennen
+Löschen
+Bericht
+→ screenshots/TC-223-more.png/.txt
+TextView | tv_more_share | Freigeben |  | 147,1666,888,61
+TextView | tv_more_rename | Umbenennen |  | 147,1801,888,61
+TextView | tv_more_delete | Löschen |  | 147,1936,888,61
+TextView | tv_more_report | Bericht |  | 147,2071,888,61
+clicked id layout_more_rename
+found after 2 s: btn_rename_cancel | Abbrechen | 161,1280,378,124
+waited 1
+Umbenennen
+[EditText] 1. A calm instrumental piano tune with soft strings, slow and warm
+Abbrechen
+OK
+→ screenshots/TC-223-rename.png/.txt
+ViewGroup | layout_rename_mask |  |  | 0,88,1080,2177
+ViewGroup | layout_rename_panel |  |  | 161,949,759,455
+TextView | tv_rename_title | Umbenennen |  | 398,1005,286,65
+EditText | et_rename_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 206,1104,669,117 | focused
+View | divider_rename_horizontal |  |  | 161,1277,759,3
+TextView | btn_rename_cancel | Abbrechen |  | 161,1280,378,124
+View | divider_rename_vertical |  |  | 539,1280,3,124
+TextView | btn_rename_ok | OK |  | 542,1280,378,124
+clicked id btn_rename_cancel
+waited 1
+clicked id iv_my_music_song_more
+found after 2 s: layout_more_delete | layout_more_delete | 0,1899,1080,135
+waited 1
+clicked id layout_more_delete
+found after 2 s: btn_message_negative | Abbrechen | 161,1283,378,124
+waited 1
+Endgültig löschen
+You will not be able to retrieve the music once deleted. Please make sure you have saved a copy.
+Abbrechen
+Löschen
+→ screenshots/TC-223-delete.png/.txt
+ViewGroup | layout_message_mask |  |  | 0,88,1080,2177
+ViewGroup | layout_message_panel |  |  | 161,947,759,460
+TextView | tv_message_title | Endgültig löschen |  | 206,1003,669,65
+TextView | tv_message_description | You will not be able to retrieve the music once deleted. Please make sure you have saved a copy. |  | 206,1079,669,145
+View | divider_message_horizontal |  |  | 161,1280,759,3
+TextView | btn_message_negative | Abbrechen |  | 161,1283,378,124
+View | divider_message_vertical |  |  | 539,1283,3,124
+TextView | btn_message_positive | Löschen |  | 542,1283,378,124
+clicked id btn_message_negative
+waited 1
+clicked id tv_my_music_manage
+found after 0 s: tv_my_music_select_all | Alle auswählen | 554,234,260,53
+waited 1
+Meine KI-Musik
+Alle auswählen
+Abbrechen
+Favorit
+Generiert
+Dez. 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+Dez. 29
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+Songs auswählen
+→ screenshots/TC-223-manage.png/.txt
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | Meine KI-Musik |  | 147,122,786,68
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,238
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,114
+TextView | tv_my_music_select_all | Alle auswählen |  | 554,234,260,53
+TextView | tv_my_music_cancel | Abbrechen |  | 848,234,187,53
+ViewGroup | layout_my_music_tabs |  |  | 0,337,1080,124
+TextView | tv_my_music_tab_favorite | Favorit |  | 45,337,160,124 | disabled
+TextView | tv_my_music_tab_generated | Generiert |  | 239,337,210,124 | selected disabled
+RecyclerView | recycler_my_music |  |  | 0,495,1080,1618
+ViewGroup | layout_my_music_header_root |  |  | 0,495,1080,79
+TextView | tv_my_music_header_date | Dez. 29 - Failed |  | 45,506,290,57
+ImageView | iv_my_music_header_info |  |  | 346,512,45,45
+ViewGroup | layout_my_music_song_root |  |  | 0,574,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,623,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,631,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 174,613,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,672,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,631,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,756,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,805,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,813,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 174,795,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,854,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,813,68,68
+ViewGroup | layout_my_music_header_root |  |  | 0,994,1080,79
+TextView | tv_my_music_header_date | Dez. 29 |  | 45,1005,141,57
+ViewGroup | layout_my_music_song_root |  |  | 0,1073,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1122,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1122,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1112,759,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,1171,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1130,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,1255,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1304,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1304,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1294,759,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,1353,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1312,68,68
+ViewGroup | layout_my_music_manage_bottom |  |  | 0,2113,1080,152
+ImageView | iv_my_music_manage_delete |  |  | 45,2155,68,68 | disabled
+TextView | tv_my_music_manage_count | Songs auswählen |  | 388,2163,305,53
+ImageView | iv_my_music_manage_share |  |  | 967,2155,68,68 | disabled
+clicked id iv_my_music_song_checkbox
+waited 1
+Meine KI-Musik
+Alle auswählen
+Abbrechen
+Favorit
+Generiert
+Dez. 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+Dez. 29
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+1 Song ausgewählt
+→ screenshots/TC-223-manage-1.png/.txt
+TextView | tv_my_music_manage_count | 1 Song ausgewählt |  | 375,2163,330,53
+clicked id tv_my_music_select_all
+waited 1
+Meine KI-Musik
+Auswahl aufheben
+Abbrechen
+Favorit
+Generiert
+Dez. 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+Dez. 29
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+4 Lieder ausgewählt
+→ screenshots/TC-223-manage-all.png/.txt
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | Meine KI-Musik |  | 147,122,786,68
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,238
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,114
+TextView | tv_my_music_select_all | Auswahl aufheben |  | 493,234,321,53
+TextView | tv_my_music_cancel | Abbrechen |  | 848,234,187,53
+ViewGroup | layout_my_music_tabs |  |  | 0,337,1080,124
+TextView | tv_my_music_tab_favorite | Favorit |  | 45,337,160,124 | disabled
+TextView | tv_my_music_tab_generated | Generiert |  | 239,337,210,124 | selected disabled
+ViewGroup | layout_my_music_header_root |  |  | 0,495,1080,79
+TextView | tv_my_music_header_date | Dez. 29 - Failed |  | 45,506,290,57
+ImageView | iv_my_music_header_info |  |  | 346,512,45,45
+ViewGroup | layout_my_music_song_root |  |  | 0,574,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,623,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,631,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 174,613,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,672,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,631,68,68 | selected
+ViewGroup | layout_my_music_song_root |  |  | 0,756,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,805,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,813,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 174,795,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,854,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,813,68,68 | selected
+ViewGroup | layout_my_music_header_root |  |  | 0,994,1080,79
+TextView | tv_my_music_header_date | Dez. 29 |  | 45,1005,141,57
+ViewGroup | layout_my_music_song_root |  |  | 0,1073,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1122,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1122,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1112,759,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,1171,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1130,68,68 | selected
+ViewGroup | layout_my_music_song_root |  |  | 0,1255,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1304,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1304,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1294,759,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,1353,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1312,68,68 | selected
+ViewGroup | layout_my_music_manage_bottom |  |  | 0,2113,1080,152
+ImageView | iv_my_music_manage_delete |  |  | 45,2155,68,68
+TextView | tv_my_music_manage_count | 4 Lieder ausgewählt |  | 366,2163,348,53
+ImageView | iv_my_music_manage_share |  |  | 967,2155,68,68 | disabled
+clicked id tv_my_music_cancel
+waited 1
+clicked id tv_my_music_tab_favorite
+found after 0 s: iv_my_music_sort | iv_my_music_sort | 967,411,68,68
+waited 1
+Meine KI-Musik
+Vorgänge werden ein Jahr lang in der Cloud gespeichert. Laden Sie alle Ergebnisse herunter, die Sie lokal behalten möchten.
+Verwalten
+Favorit
+Generiert
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+→ screenshots/TC-223-favorite.png/.txt
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | Meine KI-Musik |  | 147,122,786,68
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,284
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,160
+TextView | tv_my_music_storage_note | Vorgänge werden ein Jahr lang in der Cloud gespeichert. Laden Sie alle Ergebnisse herunter, die Sie lokal behalten möchten. |  | 45,234,782,138
+TextView | tv_my_music_manage | Verwalten |  | 861,234,174,53
+ViewGroup | layout_my_music_tabs |  |  | 0,383,1080,124
+TextView | tv_my_music_tab_favorite | Favorit |  | 45,383,160,124 | selected
+TextView | tv_my_music_tab_generated | Generiert |  | 239,383,210,124
+ImageView | iv_my_music_sort |  |  | 967,411,68,68
+RecyclerView | recycler_my_music |  |  | 0,541,1080,1724
+ViewGroup | layout_my_music_song_root |  |  | 0,541,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,590,84,84
+ImageView | iv_my_music_song_play |  |  | 45,590,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,580,566,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,639,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,598,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,598,68,68
+ImageView | iv_my_music_song_add |  |  | 876,598,68,68
+ImageView | iv_my_music_song_more |  |  | 978,598,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,723,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,772,84,84
+ImageView | iv_my_music_song_play |  |  | 45,772,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,762,566,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,821,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,780,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,780,68,68
+ImageView | iv_my_music_song_add |  |  | 876,780,68,68
+ImageView | iv_my_music_song_more |  |  | 978,780,68,68
+clicked id iv_my_music_sort
+found after 2 s: iv_sort_confirm | iv_sort_confirm | 967,1518,68,68
+waited 1
+Sort By
+Neuestes
+Oldest
+Name (A → Z)
+Name (Z → A)
+→ screenshots/TC-223-sort.png/.txt
+TextView | tv_sort_title | Sort By |  | 478,1522,147,61
+TextView | tv_sort_newest | Neuestes |  | 147,1657,888,61
+TextView | tv_sort_oldest | Oldest |  | 147,1795,888,61
+TextView | tv_sort_name_ascending | Name (A → Z) |  | 147,1930,888,66
+TextView | tv_sort_name_descending | Name (Z → A) |  | 147,2068,888,66
+clicked id iv_sort_confirm
+waited 1
+clicked id tv_my_music_tab_generated
+waited 1
+expect ok: tv_my_music_manage
+✓ 72 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-3-my-music.steps)
+## mui-walk-4-landscape
+waited 1
+Meine KI-Musik
+Vorgänge werden ein Jahr lang in der Cloud gespeichert. Laden Sie alle Ergebnisse herunter, die Sie lokal behalten möchten.
+Verwalten
+Favorit
+Generiert
+Dez. 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+Details anzeigen
+00:30
+2. Failed song sample, short acoustic guitar tune
+Dez. 29
+Kopieren & Generieren
+1. A calm instrumental piano tune with soft strings, slow and warm
+→ screenshots/TC-223-land-generated.png/.txt
+ViewGroup | layout_my_music_root |  |  | 88,0,2177,1080
+ViewGroup | layout_my_music_top_bar |  |  | 88,0,2177,135
+ImageView | iv_my_music_back |  |  | 156,34,68,68
+TextView | tv_my_music_title | Meine KI-Musik |  | 258,34,1837,68
+ImageView | iv_my_music_home |  |  | 2129,34,68,68
+ViewGroup | layout_my_music_header |  |  | 88,135,2177,238
+ViewGroup | layout_my_music_manage_row |  |  | 88,135,2177,114
+TextView | tv_my_music_storage_note | Vorgänge werden ein Jahr lang in der Cloud gespeichert. Laden Sie alle Ergebnisse herunter, die Sie lokal behalten möchten. |  | 257,146,1732,92
+TextView | tv_my_music_manage | Verwalten |  | 2023,146,174,53
+ViewGroup | layout_my_music_tabs |  |  | 88,249,2177,124
+TextView | tv_my_music_tab_favorite | Favorit |  | 257,249,160,124
+TextView | tv_my_music_tab_generated | Generiert |  | 451,249,210,124 | selected
+RecyclerView | recycler_my_music |  |  | 88,407,2177,673
+ViewGroup | layout_my_music_header_root |  |  | 223,407,1974,79
+TextView | tv_my_music_header_date | Dez. 29 - Failed |  | 268,418,290,57
+ImageView | iv_my_music_header_info |  |  | 569,424,45,45
+ViewGroup | layout_my_music_song_root |  |  | 223,486,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,535,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,543,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 397,525,1414,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,584,1414,45
+TextView | tv_my_music_song_view_details | Details anzeigen |  | 1845,535,318,84
+ViewGroup | layout_my_music_song_root |  |  | 223,668,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,717,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,725,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 397,707,1414,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,766,1414,45
+TextView | tv_my_music_song_view_details | Details anzeigen |  | 1845,717,318,84
+ViewGroup | layout_my_music_header_root |  |  | 223,906,1974,98
+TextView | tv_my_music_header_date | Dez. 29 |  | 268,927,141,57
+LinearLayout | layout_my_music_copy_generate |  |  | 443,917,390,76
+TextView | tv_my_music_copy_generate | Kopieren & Generieren |  | 460,934,306,42
+ImageView | iv_my_music_copy_generate |  |  | 777,935,39,39
+ViewGroup | layout_my_music_song_root |  |  | 223,1004,1974,76
+FrameLayout | layout_my_music_song_leading |  |  | 268,1053,84,27
+ImageView | iv_my_music_song_play |  |  | 268,1053,84,27
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 397,1043,1460,37
+LinearLayout | layout_my_music_song_buttons |  |  | 1891,1061,272,19
+ImageView | iv_my_music_song_favorite |  |  | 1891,1061,68,19
+ImageView | iv_my_music_song_add |  |  | 1993,1061,68,19
+ImageView | iv_my_music_song_more |  |  | 2095,1061,68,19
+clicked id tv_my_music_manage
+waited 1.5
+Meine KI-Musik
+Alle auswählen
+Abbrechen
+Favorit
+Generiert
+Dez. 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+Dez. 29
+Songs auswählen
+→ screenshots/TC-223-land-manage.png/.txt
+ViewGroup | layout_my_music_root |  |  | 88,0,2177,1080
+ViewGroup | layout_my_music_top_bar |  |  | 88,0,2177,135
+ImageView | iv_my_music_back |  |  | 156,34,68,68
+TextView | tv_my_music_title | Meine KI-Musik |  | 258,34,1837,68
+ImageView | iv_my_music_home |  |  | 2129,34,68,68
+ViewGroup | layout_my_music_header |  |  | 88,135,2177,199
+ViewGroup | layout_my_music_manage_row |  |  | 88,135,2177,75
+TextView | tv_my_music_select_all | Alle auswählen |  | 1716,146,260,53
+TextView | tv_my_music_cancel | Abbrechen |  | 2010,146,187,53
+ViewGroup | layout_my_music_tabs |  |  | 88,210,2177,124
+TextView | tv_my_music_tab_favorite | Favorit |  | 257,210,160,124 | disabled
+TextView | tv_my_music_tab_generated | Generiert |  | 451,210,210,124 | selected disabled
+RecyclerView | recycler_my_music |  |  | 88,368,2177,565
+ViewGroup | layout_my_music_header_root |  |  | 223,368,1974,79
+TextView | tv_my_music_header_date | Dez. 29 - Failed |  | 268,379,290,57
+ImageView | iv_my_music_header_info |  |  | 569,385,45,45
+ViewGroup | layout_my_music_song_root |  |  | 223,447,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,496,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,504,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 397,486,1653,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,545,1653,45
+ImageView | iv_my_music_song_checkbox |  |  | 2084,504,68,68
+ViewGroup | layout_my_music_song_root |  |  | 223,629,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,678,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,686,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 397,668,1653,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,727,1653,45
+ImageView | iv_my_music_song_checkbox |  |  | 2084,686,68,68
+ViewGroup | layout_my_music_header_root |  |  | 223,867,1974,66
+TextView | tv_my_music_header_date | Dez. 29 |  | 268,878,141,55
+ViewGroup | layout_my_music_manage_bottom |  |  | 88,933,2177,147
+ImageView | iv_my_music_manage_delete |  |  | 257,956,68,68 | disabled
+TextView | tv_my_music_manage_count | Songs auswählen |  | 1052,964,305,53
+ImageView | iv_my_music_manage_share |  |  | 2084,956,68,68 | disabled
+clicked id tv_my_music_cancel
+waited 1
+clicked id iv_my_music_back
+found after 0 s: tv_credit_hint | Charge 5 credits per song | 474,979,1406,46
+waited 1
+finger-dragged 8 steps
+finger-dragged 8 steps
+finger-dragged 8 steps
+waited 1
+KI-Musikmacher
+24656
+Einstellungen
+Vocal Gender
+Weiblich
+Language
+Deutsch
+Geschätzte Songlänge
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-223-land-bottom.png/.txt
+TextView | tv_title | KI-Musikmacher |  | 258,34,1558,68
+TextView | tv_credit | 24656 |  | 1940,41,110,53
+TextView | tv_settings_title | Einstellungen |  | 257,135,1935,12
+TextView | tv_vocal_gender | Vocal Gender |  | 291,223,221,51
+TextView | tv_vocal_gender_value | Weiblich |  | 1965,229,108,38
+TextView | tv_language | Language |  | 291,346,162,51
+TextView | tv_language_value | Deutsch |  | 1970,352,103,38
+TextView | tv_length_title | Geschätzte Songlänge |  | 291,461,1774,51
+TextView | tv_length_value | 01:30 |  | 2065,461,93,51
+TextView | tv_song_count_title | Number of song |  | 291,641,1846,51
+TextView | tv_song_count_value | 2 |  | 2137,641,21,51
+TextView | tv_generate | Generate Song |  | 951,873,319,65
+TextView | tv_generate_credit | 10 |  | 1348,873,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 474,979,1406,46
+clicked id iv_language_info
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-223-land-hint.png
+tapped 230 600
+waited 1
+finger-dragged 8 steps
+finger-dragged 8 steps
+finger-dragged 8 steps
+waited 1
+KI-Musikmacher
+24656
+Beschreiben Sie Ihre Idee
+[EditText] Akustik
+Vocal
+7/5000
+Genre
+Stimmungen
+Thema
+Import Reference Image(10/10)
+(Optional)
+Shapes your music’s style and mood.
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-223-land-top.png/.txt
+TextView | tv_title | KI-Musikmacher |  | 258,34,1558,68
+TextView | tv_credit | 24656 |  | 1940,41,110,53
+TextView | tv_prompt_title | Beschreiben Sie Ihre Idee |  | 257,135,1935,57
+TextView | tv_vocal | Vocal |  | 291,421,98,53
+TextView | tv_word_count | 7/5000 |  | 1959,425,109,46
+TextView | tv_genre_pill | Genre |  | 325,559,104,53
+TextView | tv_mood_pill | Stimmungen |  | 570,559,222,53
+TextView | tv_theme_pill | Thema |  | 933,559,120,53
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 257,713,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 869,716,163,51
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 291,827,1867,42
+TextView | tv_generate | Generate Song |  | 951,873,319,65
+TextView | tv_generate_credit | 10 |  | 1348,873,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 474,979,1406,46
+clicked id layout_genre_pill
+waited 1.5
+KI-Musikmacher
+24656
+Beschreiben Sie Ihre Idee
+[EditText] Akustik
+Vocal
+7/5000
+Genre
+Stimmungen
+Thema
+Ambient
+Weihnachten
+Country
+Drill
+Drum und Bass
+Electronica
+Import Reference Image(10/10)
+(Optional)
+Generate Song
+10
+Shapes your music’s style and mood.
+Charge 5 credits per song
+→ screenshots/TC-223-land-genre.png/.txt
+TextView | tv_title | KI-Musikmacher |  | 258,34,1558,68
+TextView | tv_credit | 24656 |  | 1940,41,110,53
+TextView | tv_prompt_title | Beschreiben Sie Ihre Idee |  | 257,135,1935,57
+TextView | tv_vocal | Vocal |  | 291,421,98,53
+TextView | tv_word_count | 7/5000 |  | 1959,425,109,46
+TextView | tv_genre_pill | Genre |  | 325,559,104,53 | selected
+TextView | tv_mood_pill | Stimmungen |  | 570,559,222,53
+TextView | tv_theme_pill | Thema |  | 933,559,120,53
+TextView | tv_tag_chip | Akustik |  | 324,673,113,46 | selected
+TextView | tv_tag_chip | Ambient |  | 561,673,127,46
+TextView | tv_tag_chip | Weihnachten |  | 812,673,198,46
+TextView | tv_tag_chip | Country |  | 1134,673,119,46
+TextView | tv_tag_chip | Drill |  | 1377,673,58,46
+TextView | tv_tag_chip | Drum und Bass |  | 1559,673,232,46
+TextView | tv_tag_chip | Electronica |  | 1915,673,169,46
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 257,826,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 869,829,163,51
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 291,940,1867,42
+TextView | tv_generate | Generate Song |  | 951,873,319,65
+TextView | tv_generate_credit | 10 |  | 1348,873,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 474,979,1406,46
+clicked id layout_genre_pill
+waited 1
+✓ 35 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-4-landscape.steps)
+## mui-walk-4-search-notice
+tapped 199 849
+found after 3 s: top_toolbar_back | top_toolbar_back | 23,98,135,135
+clicked id top_toolbar_back
+found after 2 s: empty_project_tips | empty_project_tips | 0,248,1080,1141
+waited 1
+tapped 650 1857
+found after 2 s: first_title | Nach Thema | 113,562,254,56
+waited 2
+Musik
+Nach Schlüsselwörtern suchen
+Creator-Musik
+KI-Musikmacher
+Nach Thema
+Alle anzeigen
+Reisen
+Episch
+Tägliches Leben
+Party
+Romantik
+Sport
+Nach Stimmung
+Fröhlich
+Chillout
+Warm
+Energiegeladen
+Nostalgisch
+Spielerisch
+Persönliche Bibliothek
+Meine Audioquellen
+Favorit
+Zuletzt wiedergegeben
+→ screenshots/TC-223-music.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | full_screen_container |  |  | 0,88,1080,2177
+ImageView | action_back |  |  | 11,88,135,135
+TextView | title_music | Musik |  | 146,88,788,135
+LinearLayout | creatorMusicSearchArea |  |  | 45,234,990,113
+ImageView | creatorMusicSearchIcon |  |  | 73,263,56,56
+TextView | creatorMusicSearchText | Nach Schlüsselwörtern suchen |  | 152,265,883,51
+HorizontalScrollView | tab_scroll_view |  |  | 0,347,1080,147
+LinearLayout | tab_container |  |  | 0,381,1080,113
+ViewGroup | tab_creator_music_sound_clip |  |  | 45,381,272,113 | selected
+TextView | creator_music | Creator-Musik |  | 45,384,272,107 | selected
+ViewGroup | tab_meta_sound |  |  | 351,381,287,113
+ImageView | icon_meta_sound_try |  |  | 351,406,65,31
+ImageView | tab_meta_sound_text |  |  | 430,415,152,45
+ImageView | tab_meta_sound_info |  |  | 593,415,45,45
+ViewGroup | tab_ai_music |  |  | 672,381,354,113
+ImageView | tab_ai_music_icon |  |  | 672,415,45,45
+TextView | tab_ai_music_text | KI-Musikmacher |  | 728,415,298,46
+ImageView | bottom_line_ai |  |  | 672,488,354,6
+ViewGroup | tab_sound_stripe |  |  | 1060,381,20,113
+ImageView | tab_sound_stripe_text |  |  | 1060,412,20,51
+LinearLayout | library_message_area |  |  | 0,494,1080,1771
+ViewGroup | album_area |  |  | 0,494,1080,1771
+FrameLayout | fragment_container |  |  | 0,562,1080,1169
+ImageView | first_icon |  |  | 46,562,56,56
+TextView | first_title | Nach Thema |  | 113,562,254,56
+TextView | first_see_all | Alle anzeigen |  | 815,565,219,51
+GridView | first_recycler_view |  |  | 46,652,988,414
+FrameLayout | library_unit_card_view |  |  | 46,652,306,173
+ImageView | library_unit_background |  |  | 46,652,306,173
+ImageView | library_unit_thumbnail |  |  | 46,652,306,173
+TextView | library_unit_caption | Reisen |  | 69,668,103,46
+FrameLayout | library_unit_card_view |  |  | 386,652,306,173
+ImageView | library_unit_background |  |  | 386,652,306,173
+ImageView | library_unit_thumbnail |  |  | 386,652,306,173
+TextView | library_unit_caption | Episch |  | 409,668,102,46
+FrameLayout | library_unit_card_view |  |  | 726,652,306,173
+ImageView | library_unit_background |  |  | 726,652,306,173
+ImageView | library_unit_thumbnail |  |  | 726,652,306,173
+TextView | library_unit_caption | Tägliches Leben |  | 749,668,247,46
+FrameLayout | library_unit_card_view |  |  | 46,859,306,173
+ImageView | library_unit_background |  |  | 46,859,306,173
+ImageView | library_unit_thumbnail |  |  | 46,859,306,173
+TextView | library_unit_caption | Party |  | 69,875,81,46
+FrameLayout | library_unit_card_view |  |  | 386,859,306,173
+ImageView | library_unit_background |  |  | 386,859,306,173
+ImageView | library_unit_thumbnail |  |  | 386,859,306,173
+TextView | library_unit_caption | Romantik |  | 409,875,145,46
+FrameLayout | library_unit_card_view |  |  | 726,859,306,173
+ImageView | library_unit_background |  |  | 726,859,306,173
+ImageView | library_unit_thumbnail |  |  | 726,859,306,173
+TextView | library_unit_caption | Sport |  | 749,875,83,46
+ImageView | second_icon |  |  | 46,1100,56,56
+TextView | second_title | Nach Stimmung |  | 113,1100,322,56
+TextView | second_see_all | Alle anzeigen |  | 815,1103,219,51
+GridView | second_recycler_view |  |  | 46,1190,988,414
+FrameLayout | library_unit_card_view |  |  | 46,1190,306,173
+ImageView | library_unit_background |  |  | 46,1190,306,173
+ImageView | library_unit_thumbnail |  |  | 46,1190,306,173
+TextView | library_unit_caption | Fröhlich |  | 69,1206,124,46
+FrameLayout | library_unit_card_view |  |  | 386,1190,306,173
+ImageView | library_unit_background |  |  | 386,1190,306,173
+ImageView | library_unit_thumbnail |  |  | 386,1190,306,173
+TextView | library_unit_caption | Chillout |  | 409,1206,117,46
+FrameLayout | library_unit_card_view |  |  | 726,1190,306,173
+ImageView | library_unit_background |  |  | 726,1190,306,173
+ImageView | library_unit_thumbnail |  |  | 726,1190,306,173
+TextView | library_unit_caption | Warm |  | 749,1206,90,46
+FrameLayout | library_unit_card_view |  |  | 46,1397,306,173
+ImageView | library_unit_background |  |  | 46,1397,306,173
+ImageView | library_unit_thumbnail |  |  | 46,1397,306,173
+TextView | library_unit_caption | Energiegeladen |  | 69,1413,234,46
+FrameLayout | library_unit_card_view |  |  | 386,1397,306,173
+ImageView | library_unit_background |  |  | 386,1397,306,173
+ImageView | library_unit_thumbnail |  |  | 386,1397,306,173
+TextView | library_unit_caption | Nostalgisch |  | 409,1413,182,46
+FrameLayout | library_unit_card_view |  |  | 726,1397,306,173
+ImageView | library_unit_background |  |  | 726,1397,306,173
+ImageView | library_unit_thumbnail |  |  | 726,1397,306,173
+TextView | library_unit_caption | Spielerisch |  | 749,1413,170,46
+ViewGroup | personal_area |  |  | 0,1731,1080,534
+ImageView | icon_profile |  |  | 45,1776,56,56
+TextView | tv_personal_library | Persönliche Bibliothek |  | 124,1771,524,67
+ViewGroup | audio_source_area |  |  | 45,1894,307,279
+ViewGroup | card_audio_source |  |  | 45,1894,307,170
+ImageView | icon_audio_source |  |  | 165,1945,68,68
+TextView | tv_audio | Meine Audioquellen |  | 45,2087,307,86
+ViewGroup | favorite_area |  |  | 386,1894,308,244
+ViewGroup | card_favorite |  |  | 386,1894,308,170
+ImageView | icon_favorite |  |  | 506,1945,68,68
+TextView | tv_favorite | Favorit |  | 484,2087,112,51
+ViewGroup | recent_area |  |  | 728,1894,307,287
+ViewGroup | card_recent |  |  | 728,1894,307,170
+ImageView | icon_recent |  |  | 848,1945,68,68
+TextView | tv_recent | Zuletzt wiedergegeben |  | 728,2087,307,94
+clicked id creatorMusicSearchArea
+waited 4
+Musik suchen
+Back
+Filter
+Nach Schlüsselwörtern suchen
+Search
+Schlüsselwörter hinzufügen (Mehrfachauswahl)
+Thema
+Reisen
+Romantik
+Sport
+Familie
+Add
+Party
+Episch
+Tägliches Leben
+Stimmungen
+Can't find the right music?
+Generate one with Google Lyria 3.
+Fröhlich
+Chillout
+Warm
+Traurig
+Schließen
+Try it
+Energiegeladen
+Nostalgisch
+Spielerisch
+→ screenshots/TC-223-search.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | full_screen_container |  |  | 0,88,1080,2177
+ImageView |  |  | Search | 73,263,56,56
+TextView |  | Nach Schlüsselwörtern suchen |  | 152,253,549,75
+TextView |  | Schlüsselwörter hinzufügen (Mehrfachauswahl) |  | 45,426,984,76
+TextView |  | Thema |  | 45,547,159,74
+View |  |  | Add | 79,684,45,45
+TextView |  | Reisen |  | 135,668,138,76
+View |  |  | Add | 79,808,45,45
+TextView |  | Party |  | 135,792,107,76
+View |  |  | Add | 333,808,45,45
+TextView |  | Episch |  | 389,792,136,76
+View |  |  | Add | 364,684,45,45
+TextView |  | Romantik |  | 420,668,195,76
+View |  |  | Add | 616,808,45,45
+TextView |  | Tägliches Leben |  | 672,792,333,76
+View |  |  | Add | 706,684,45,45
+TextView |  | Sport |  | 762,668,113,76
+View |  |  | Add | 966,684,45,45
+TextView |  | Familie |  | 1022,668,58,76
+TextView |  | Stimmungen |  | 45,948,290,74
+TextView |  | Fröhlich |  | 135,1069,166,76
+View |  |  | Add | 79,1215,45,39
+TextView |  | Energiegeladen |  | 135,1193,315,76
+View |  |  | Add | 392,1085,45,45
+TextView |  | Chillout |  | 448,1069,157,76
+View |  |  | Add | 541,1209,45,45
+TextView |  | Nostalgisch |  | 597,1193,245,76
+View |  |  | Add | 696,1085,45,45
+TextView |  | Warm |  | 752,1069,119,76
+View |  |  | Add | 933,1215,45,39
+TextView |  | Spielerisch |  | 989,1193,91,76
+View |  |  | Add | 1001,1085,6,45
+TextView |  | Traurig |  | 1018,1069,62,76
+TextView |  | Can't find the right music? |  | 192,974,431,43
+TextView |  | Generate one with Google Lyria 3. |  | 192,1017,557,43
+TextView |  | Schließen |  | 79,1080,179,135
+TextView |  | Try it |  | 874,1126,85,43
+View |  |  | Back | 45,122,68,68
+TextView |  | Musik suchen |  | 146,119,788,73
+View |  |  | Filter | 968,122,68,68
+back
+waited 2
+back
+waited 2
+✓ 18 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-4-search-notice.steps)
+## ai-magic-music-card-any-language
+clicked id layout_ai_magic
+waited 6
+finger-dragged 12 steps
+waited 3
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-223-card.png
+✓ 5 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/ai-magic-music-card-any-language.steps)
