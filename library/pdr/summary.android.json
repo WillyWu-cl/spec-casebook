@@ -1,35 +1,22 @@
 {
   "product": "pdr",
   "platform": "android",
-  "written_at": "2026-12-30T08:17:56.557Z",
+  "written_at": "2026-12-31T02:08:14.857Z",
   "by": "Claude",
-  "fingerprint": "59b8b64e19c305ed",
+  "fingerprint": "51fa119973dd434c",
   "facts": {
     "product": "pdr",
     "product_name": "PowerDirector",
     "platform": "android",
-    "today": "2026-12-30",
+    "today": "2026-12-31",
+    "existing_counted": true,
     "versions": [
-      {
-        "version": "17.0.5",
-        "gm": "2026-12-30",
-        "stage": "next",
-        "ongoing": true,
-        "days_to_gm": 0,
-        "uncovered_items": [
-          "Switch data integration from Mixpanel to UMA",
-          "Mariana Project: Lower Media Picker memory use when switching tabs",
-          "Mariana Project: Safe, reliable GIF decoding in the engine",
-          "Mariana Project: Reliable timeline thumbnails while scrolling and zooming"
-        ],
-        "tables": []
-      },
       {
         "version": "17.1.0",
         "gm": "2027-01-13",
-        "stage": "later",
+        "stage": "next",
         "ongoing": true,
-        "days_to_gm": 14,
+        "days_to_gm": 13,
         "uncovered_items": [
           "Support foldable UI (EX: Samsung Fold) - Internal develop",
           "(Mini Drama) Update engine to Terra/Luna",
@@ -38,6 +25,7 @@
           "Launcher data跟AI Magic的data在cms上分開",
           "AI-Generated Content Labels",
           "Storytelling template selection relayout for better understanding (to increase user retention)",
+          "(Mini Drama Template) 瀏覽template左右加箭頭表示還有template",
           "Title template panel支援拉滿全螢幕 (sync. Sticker) - 打字狀態",
           "Support motion title template thumbnail",
           "(Mask) Sync invert behavior and button position with Capcut",
@@ -47,14 +35,18 @@
           "Support add material from AI Creations",
           "Video Effect: Highlight (8)"
         ],
+        "existing_bugs": {
+          "linked": 1,
+          "open": 1
+        },
         "tables": [
           {
             "feature": "pdr/ai-music-generator",
             "title": "AI Music Generator (Lyria 3)",
             "cases": 216,
             "ran": 216,
-            "pass": 157,
-            "fail": 41,
+            "pass": 158,
+            "fail": 40,
             "blocked": 18,
             "not_run": 0,
             "last_run": "2026-12-24",
@@ -65,16 +57,18 @@
             "answers_to_apply": 0,
             "notes_open": 0,
             "bugs": {
-              "filed": 18,
-              "open": 18
+              "open": 17,
+              "filed": 18
             },
             "design_bugs": {
-              "filed": 20,
-              "open": 20
+              "open": 20,
+              "filed": 20
             },
             "mui_bugs": {
+              "open": 42,
               "filed": 42,
-              "open": 42
+              "known": 1,
+              "known_open": 1
             },
             "mui": "run",
             "design": {
@@ -117,12 +111,12 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 816,
-          "build_on": "2026-12-28",
-          "tests": 725,
-          "pass": 168,
-          "fail": 22,
-          "skip": 535,
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
+          "fail": 0,
+          "skip": 0,
           "bugs_open": 0,
           "checklist": {
             "steps": 725,
@@ -132,56 +126,7 @@
             "not_ready": 4
           },
           "agentic_fail": 47,
-          "failures": [
-            {
-              "test": "Test_aigc_watermark_on_my_artwork_results_from_launcher_ai_magic::test_031",
-              "step": "Scroll to 'Image to Video' → Show the 'Image to Video' row",
-              "msg": "AssertionError: No 'Image to Video' row in My Artwork",
-              "bugs": []
-            },
-            {
-              "test": "Test_aigc_watermark_on_my_artwork_results_from_launcher_ai_magic::test_121",
-              "step": "Read its Content Credentials → One valid C2PA manifest",
-              "msg": "AssertionError: c2patool not found on the test computer, or the file could not be read",
-              "bugs": []
-            },
-            {
-              "test": "Test_aigc_watermark_on_my_artwork_results_from_launcher_ai_magic::test_136",
-              "step": "Scroll to 'Image to Video' → Show the 'Image to Video' row",
-              "msg": "AssertionError: No 'Image to Video' row in My Artwork",
-              "bugs": []
-            },
-            {
-              "test": "Test_aigc_watermark_on_ai_music_from_launcher::test_011",
-              "step": "Tap recent task button → Enter 'My AI Music'",
-              "msg": "AssertionError: No song in My AI Music",
-              "bugs": []
-            },
-            {
-              "test": "Test_aigc_watermark_on_ai_music_from_launcher::test_027",
-              "step": "Tap 'AI Music Generator' → Enter 'AI Music Generator'",
-              "msg": "AssertionError: AI Music Generator not opened",
-              "bugs": []
-            },
-            {
-              "test": "Test_aigc_watermark_on_export_of_saved_ai_projects_from_launcher::test_007",
-              "step": "Tap the AI Text to Speech project → Enter timeline",
-              "msg": "AssertionError: Project 'AT AIGC Text to Speech' not found",
-              "bugs": []
-            },
-            {
-              "test": "Test_aigc_watermark_entries_from_launcher::test_028",
-              "step": "Scroll to 'Image to Video' → Show the 'Image to Video' row",
-              "msg": "AssertionError: No 'Image to Video' row in My Artwork",
-              "bugs": []
-            },
-            {
-              "test": "Test_aigc_watermark_entries_from_launcher::test_044",
-              "step": "Scroll to 'Image to Video' → Show the 'Image to Video' row",
-              "msg": "AssertionError: No 'Image to Video' row in My Artwork",
-              "bugs": []
-            }
-          ]
+          "failures": []
         },
         {
           "feature": "pdr/cinematic-reel-recommendation",
@@ -193,12 +138,12 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 816,
-          "build_on": "2026-12-28",
-          "tests": 222,
-          "pass": 16,
-          "fail": 3,
-          "skip": 203,
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
+          "fail": 0,
+          "skip": 0,
           "bugs_open": 0,
           "checklist": {
             "steps": 222,
@@ -208,26 +153,7 @@
             "not_ready": 1
           },
           "agentic_fail": 11,
-          "failures": [
-            {
-              "test": "Test_cinematic_reel_creator_from_launcher::test_004",
-              "step": "Tap 'Reel Creator' → Enter template page",
-              "msg": "AssertionError: Template page not opened",
-              "bugs": []
-            },
-            {
-              "test": "Test_cinematic_reel_creator_from_launcher_ai_magic::test_004",
-              "step": "Tap 'Reel Creator' → Enter template page with no tutorial",
-              "msg": "AssertionError: Template page not opened from the AI Magic tab",
-              "bugs": []
-            },
-            {
-              "test": "Test_cinematic_reel_creator_from_editor::test_011",
-              "step": "Tap 'Reel Creator' → Enter template page with no tutorial",
-              "msg": "AssertionError: Template page not opened",
-              "bugs": []
-            }
-          ]
+          "failures": []
         },
         {
           "feature": "pdr/recent-task-model-info",
@@ -239,12 +165,12 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 816,
-          "build_on": "2026-12-28",
-          "tests": 340,
-          "pass": 48,
-          "fail": 18,
-          "skip": 274,
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
+          "fail": 0,
+          "skip": 0,
           "bugs_open": 0,
           "checklist": {
             "steps": 340,
@@ -254,56 +180,7 @@
             "not_ready": 3
           },
           "agentic_fail": 27,
-          "failures": [
-            {
-              "test": "Test_recent_task_model_info_from_ai_magic::test_006",
-              "step": "Select a photo → Show 'Generate for ~ 25'",
-              "msg": "AssertionError: Cannot select the template 'Breakthrough'",
-              "bugs": []
-            },
-            {
-              "test": "Test_recent_task_model_info_from_mine::test_003",
-              "step": "Tap 'My Artwork' → Enter 'My Artwork' page",
-              "msg": "AssertionError: My Artwork page not opened",
-              "bugs": []
-            },
-            {
-              "test": "Test_recent_task_model_info_from_home_menu::test_004",
-              "step": "Tap 'My Artwork' → Enter 'My Artwork' tab",
-              "msg": "AssertionError: My Artwork not opened",
-              "bugs": []
-            },
-            {
-              "test": "Test_recent_task_model_info_from_editor::test_014",
-              "step": "Check the order of the cards → Cards are newest first",
-              "msg": "AssertionError: No card on the Recent tasks",
-              "bugs": []
-            },
-            {
-              "test": "Test_recent_task_model_info_from_editor::test_015",
-              "step": "Check the tag of the first card → Show 'Vidu Q2'",
-              "msg": "IndexError: list index out of range",
-              "bugs": []
-            },
-            {
-              "test": "Test_recent_task_model_info_from_editor::test_016",
-              "step": "Check the template card → No model tag",
-              "msg": "AssertionError: No 'Breakthrough' template card in the list",
-              "bugs": []
-            },
-            {
-              "test": "Test_recent_task_model_info_from_editor::test_019",
-              "step": "Check the card heights → Every card is equally tall",
-              "msg": "AssertionError: Card heights differ: [] px",
-              "bugs": []
-            },
-            {
-              "test": "Test_recent_task_model_info_from_editor::test_020",
-              "step": "Tap 'View' on the first card → Enter result page",
-              "msg": "AssertionError: No 'View' on the first card",
-              "bugs": []
-            }
-          ]
+          "failures": []
         },
         {
           "feature": "pdr/reel-creator-ai-transition",
@@ -371,12 +248,12 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 816,
-          "build_on": "2026-12-28",
-          "tests": 657,
-          "pass": 625,
-          "fail": 6,
-          "skip": 26,
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
+          "fail": 0,
+          "skip": 0,
           "bugs_open": 0,
           "checklist": {
             "steps": 657,
@@ -386,95 +263,10 @@
             "not_ready": 1
           },
           "agentic_fail": 85,
-          "failures": [
-            {
-              "test": "Test_ai_video_enhance_from_shortcut::test_119",
-              "step": "Check 'fps' → '30fps' is selected",
-              "msg": "AssertionError: '30fps' is not selected (selected: {'Standard', 'Natural', '720p', '60fps'})",
-              "bugs": []
-            },
-            {
-              "test": "Test_ai_video_enhance_from_shortcut::test_156",
-              "step": "Check 'fps' → '30fps' is selected",
-              "msg": "AssertionError: '30fps' is not selected (selected: {'1080p', 'Standard', 'Natural'})",
-              "bugs": [
-                "DRA262611P0115"
-              ]
-            },
-            {
-              "test": "Test_ai_video_enhance_from_shortcut::test_157",
-              "step": "Check the fps buttons → Buttons are enabled",
-              "msg": "AssertionError: '30fps' is disabled for a 1 fps source",
-              "bugs": [
-                "DRA262611P0115"
-              ]
-            },
-            {
-              "test": "Test_ai_video_enhance_generate_and_result_from_shortcut::test_042",
-              "step": "Check the saved video frame rate → Frame rate is 30 fps",
-              "msg": "AssertionError: Frame rate not read: ffprobe is needed on the test computer",
-              "bugs": []
-            },
-            {
-              "test": "Test_ai_video_enhance_generate_and_result_from_shortcut::test_061",
-              "step": "Check credit button → Balance is 4 less",
-              "msg": "AssertionError: Balance is 667679, expected 667675 (credits are not restored)",
-              "bugs": []
-            },
-            {
-              "test": "Test_ai_video_enhance_generate_and_result_from_shortcut::test_066",
-              "step": "Tap 'Details' → Show a debit of 4",
-              "msg": "AssertionError: No debit of 4 among the newest entries: ['Generation failed, credits returned', 'PowerDirector (Android)', '+28', '2026/12/28 23:25', 'Generatio",
-              "bugs": []
-            }
-          ]
+          "failures": []
         }
       ],
-      "suite": {
-        "name": "Core AT suite",
-        "build": 817,
-        "build_on": "2026-12-29",
-        "version": "17.0.5",
-        "tests": 5666,
-        "pass": 3207,
-        "fail": 328,
-        "skip": 2131,
-        "launch": {
-          "name": "SFT #352",
-          "tests": 7610,
-          "pass": 4093,
-          "fail": 379,
-          "blocked": 0,
-          "skip": 3138
-        },
-        "worst": [
-          {
-            "folder": "2_timeline_editing",
-            "fail": 161,
-            "tests": 237
-          },
-          {
-            "folder": "bft",
-            "fail": 90,
-            "tests": 1745
-          },
-          {
-            "folder": "text_to_image",
-            "fail": 35,
-            "tests": 777
-          },
-          {
-            "folder": "ai_video_upscaler",
-            "fail": 13,
-            "tests": 430
-          },
-          {
-            "folder": "1_import",
-            "fail": 7,
-            "tests": 113
-          }
-        ]
-      },
+      "suite": null,
       "candidates": [
         {
           "feature": "pdr/ai-music-generator",
@@ -484,96 +276,24 @@
             "Ethan"
           ],
           "cases": 216,
-          "fail": 41,
+          "fail": 40,
           "blocked": 18
         }
       ]
     }
   },
-  "comments_read": [
-    "e53f7394ff4f",
-    "1d51b2442ea1"
-  ],
+  "comments_read": [],
   "agentic": {
     "headline": {
-      "en": "Two QA decisions block the 17.0.5 GM on 12-30: how to test the three Mariana stability fixes and the move from Mixpanel to UMA. For 17.1.0, GM on 01-13, Ethan and Allen have 17 AI Music Generator fixes left to verify, and 28 of its texts still need translating.",
-      "zh": "17.0.5 將於 12-30 GM，還有兩項待 QA 決定：Mariana 三項穩定性修正與 Mixpanel 轉 UMA 要怎麼測。17.1.0（01-13 GM）方面，AI Music Generator 還有 17 個修正等 Ethan 與 Allen 驗證，另有 28 段文字尚待翻譯。"
+      "en": "Ten steps block the 17.1.0 GM on 01-13. The biggest: Ethan and Allen have 17 AI Music Generator fixes to verify in the 12-28 build, and 42 language eBugs, one covering 28 untranslated texts, still wait for QA’s bug review.",
+      "zh": "17.1.0 將於 01-13 GM，目前有 10 項待辦會擋住 GM。最主要的是：Ethan 與 Allen 還要在 12-28 的 build 上驗證 AI Music Generator 的 17 項修正；另外 42 個語言 eBug 仍在等 QA 的 Bug Review，其中一個涵蓋 28 段未翻譯的文字。"
     },
     "versions": [
       {
-        "version": "17.0.5",
-        "status": {
-          "en": "GM is on 12-30. None of its four roadmap items has a test table. The version’s QA testing ticket lists Allen for the move from Mixpanel to UMA and names nobody for the three Mariana fixes; the test request for the 12-23 build of 17.0.5 has no result yet. The AIGC Watermark findings listed below come from the 17.0.0 build and wait for review; they do not block this GM.",
-          "zh": "GM 在 12-30。四個路線圖項目都沒有測試表。此版本的 QA 測試單把 Mixpanel 移轉到 UMA 列給 Allen，Mariana 的三項修正則沒有列出測試人員；為 17.0.5 在 12-23 的 build 開的測試單目前還沒有結果。下面列出的 AIGC Watermark 問題來自 17.0.0 的 build，待審閱，不會擋這次 GM。"
-        },
-        "next": [
-          {
-            "do": {
-              "en": "Choose how to test the three Mariana fixes for Media Picker memory use, GIF decoding and timeline thumbnails",
-              "zh": "決定如何驗證 Mariana 的三項修正，涵蓋媒體選擇器的記憶體用量、GIF 解碼和時間軸縮圖"
-            },
-            "why": {
-              "en": "No table covers them, and the version’s QA testing ticket names no tester for them. QA needs a way to check stability when switching tabs, decoding images and scrolling or zooming the timeline before the GM.",
-              "zh": "這三項沒有測試表，此版本的 QA 測試單也沒有列出測試人員。GM 前需確認切換分頁、解碼圖片，以及捲動或縮放時間軸時，程式都能穩定運作。"
-            },
-            "who": "QA",
-            "owner": "QA",
-            "gm": true,
-            "when": "now"
-          },
-          {
-            "do": {
-              "en": "Decide whether to test the move from Mixpanel to UMA by hand or with a test table",
-              "zh": "決定使用數據從 Mixpanel 移轉至 UMA 要手動測試或建立測試表"
-            },
-            "why": {
-              "en": "The version’s QA testing ticket lists Allen for it, while its Jira ticket is with Bally at the QA stage. QA needs the list of events to check before it can verify the data sent to UMA.",
-              "zh": "此版本的 QA 測試單把這一項列給 Allen，Jira 上的單則在 QA 階段、由 Bally 負責。需先確認哪些使用事件要檢查，QA 才能核對傳給 UMA 的資料。"
-            },
-            "who": "QA",
-            "owner": "QA",
-            "gm": true,
-            "when": "now"
-          },
-          {
-            "do": {
-              "en": "Review the 12 AIGC Watermark eBug drafts, starting with clips added to the wrong saved project",
-              "zh": "審閱 AIGC Watermark 的 12 份 eBug 草稿，先看素材誤加到其他已存專案的問題"
-            },
-            "why": {
-              "en": "After leaving a project through a notification, adding a clip to another project can also change the first one.",
-              "zh": "透過通知離開專案後，使用者在其他專案新增素材時，原來的專案也可能跟著變動。"
-            },
-            "who": "QA",
-            "owner": "Ethan",
-            "gm": false,
-            "when": "now",
-            "feature": "pdr/aigc-watermark",
-            "link": "results"
-          },
-          {
-            "do": {
-              "en": "Identify which of the 24 AIGC Watermark and Menu design differences need an eBug",
-              "zh": "確認 AIGC Watermark 和選單的 24 項設計差異中，哪些需要提報 eBug"
-            },
-            "why": {
-              "en": "The sign-in label differs from the design. Other findings concern spacing, size and colour.",
-              "zh": "登入欄位的名稱與設計稿不同，其他差異包括間距、大小與顏色。"
-            },
-            "who": "QA",
-            "owner": "Ethan",
-            "gm": false,
-            "when": "now",
-            "feature": "pdr/aigc-watermark",
-            "link": "design"
-          }
-        ]
-      },
-      {
         "version": "17.1.0",
         "status": {
-          "en": "GM is on 2027-01-13. The last full run of AI Music Generator, on 12-24, gave 157 passes, 41 failures and 18 blocked cases of 216. Of its 80 eBugs, 79 are open. Of the 38 from the test runs and the design check, 18 have a fix in the 12-28 build: one was verified and closed on 12-30, 17 are not verified yet. Another 19 are with RD, 14 of them in code review, and one is proposed not to be fixed. The other 42 come from the MUI test of 12-29, mainly texts left in English, wrong wording and cut text. Eight questions for PM have not been sent, and 15 roadmap items have no table.",
-          "zh": "GM 在 2027-01-13。AI Music Generator 最近一次完整測試在 12-24：216 個案例中 157 個通過、41 個失敗、18 個受阻。它的 80 個 eBug 中還有 79 個未結案。來自測試與設計比對的 38 個當中，18 個的修正已在 12-28 的 build 中：1 個已於 12-30 驗證通過並結案；其餘 17 個還沒驗證。另外 19 個在 RD 手上，其中 14 個正在程式碼審查；還有 1 個 RD 提議不修。其餘 42 個來自 12-29 的 MUI 測試，主要是文字仍為英文、用詞錯誤與文字被截斷。八個 PM 問題尚未送出，另有 15 個路線圖項目沒有測試表。"
+          "en": "GM is on 2027-01-13. After the full run of AI Music Generator on 12-24 and one fix verified on 12-30, 158 of 216 cases pass, 40 fail and 18 are blocked. Of its 80 eBugs, 79 are open. The 38 from the test runs and the design check: 17 have a fix in the 12-28 build that is not verified yet, 14 are in code review (12 of them minor design differences), six wait for a server fix or a decision, and one is closed. The 42 from the language test of 12-29 all wait for the bug review. Eight questions for PM have not been sent, and 16 roadmap items have no table.",
+          "zh": "GM 在 2027-01-13。AI Music Generator 在 12-24 完整測試，12-30 又驗證通過一項修正，目前 216 個案例中 158 個通過、40 個失敗、18 個受阻。80 個 eBug 中還有 79 個未結案。來自測試與設計比對的 38 個當中，17 個的修正已在 12-28 的 build 中但還沒驗證，14 個在程式碼審查（其中 12 個是輕微的設計差異），6 個在等伺服器修正或決定，1 個已結案。12-29 語言測試提報的 42 個都在等 Bug Review。另有八個 PM 問題尚未送出，16 個路線圖項目沒有測試表。"
         },
         "next": [
           {
@@ -594,15 +314,15 @@
           },
           {
             "do": {
-              "en": "Fix the six high-severity AI Music Generator eBugs still open, starting with the song that is returned twice and charged twice",
-              "zh": "修正 AI Music Generator 仍未解決的 6 個高嚴重度 eBug，優先處理同一首歌回傳兩次並重複扣點的問題"
+              "en": "Review the 42 AI Music Generator language eBugs filed on 12-29 and pass them on for fixing",
+              "zh": "審查 12-29 提報的 42 個 AI Music Generator 語言 eBug，並分派修正"
             },
             "why": {
-              "en": "The other five: no refund when the network drops during a generation, saved songs that fall silent for up to eight seconds, a plain server error shown for refused content, a song length that cannot go below 00:30, and a failed song’s warning icon shown in red. The fixes for the refund and the icon are in code review; none of the six is in a build yet.",
-              "zh": "其餘五個：生成途中斷網後沒有退點；已儲存的歌曲中途靜音最長約 8 秒；內容被拒絕時只顯示一般的伺服器錯誤；歌曲長度無法設定到 00:30 以下；失敗歌曲的警告圖示顯示為紅色。退點與圖示的修正正在程式碼審查，六個都還沒有進 build。"
+              "en": "As of 12-31 all of them still wait for the bug review, so nobody has started fixing them. One is high severity: 28 texts show in English in all 26 languages. The others are wrong wording, cut text and date order.",
+              "zh": "截至 12-31，這些 eBug 全部還在等 Bug Review，所以都還沒開始修。其中一個是高嚴重度：28 段文字在 26 種語言中都顯示英文。其餘是用詞錯誤、文字被截斷與日期順序。"
             },
-            "who": "RD",
-            "owner": "Yutung Lee / Remus Chiang / Ben Wang",
+            "who": "QA",
+            "owner": "Albert / Bally / Mike / Nicklous / Sam / Willy",
             "gm": true,
             "when": "now",
             "feature": "pdr/ai-music-generator",
@@ -610,15 +330,15 @@
           },
           {
             "do": {
-              "en": "Translate the 28 AI Music Generator texts that still show in English in all 26 languages",
-              "zh": "翻譯 AI Music Generator 在 26 種語言中仍顯示英文的 28 段文字"
+              "en": "Fix the four high-severity AI Music Generator eBugs not yet in a build, starting with the song that is returned twice and charged twice",
+              "zh": "修正 AI Music Generator 四個還沒進 build 的高嚴重度 eBug，優先處理同一首歌回傳兩次並重複扣點的問題"
             },
             "why": {
-              "en": "They include 「Generate Song」, 「Vocal」, 「Sort By」 and the dialogs (DRA262612P0308, high severity, filed on 12-29). The translations must be in a build and checked before 2027-01-13.",
-              "zh": "包括「Generate Song」、「Vocal」、「Sort By」與各個對話框（DRA262612P0308，高嚴重度，12-29 提交）。翻譯必須在 2027-01-13 前進到 build 並完成確認。"
+              "en": "RD traced the double charge to the server on 12-30. Refused content shows a plain server error, because the server sends the app a general error code. The fixes for the missing refund after a network drop and for a failed song’s red icon are in code review.",
+              "zh": "RD 在 12-30 確認重複扣點的問題出在伺服器。內容被拒絕時只顯示一般的伺服器錯誤，因為伺服器傳給 App 的是一般錯誤代碼。斷網後沒有退點，以及失敗歌曲的圖示顯示為紅色，這兩項的修正正在程式碼審查。"
             },
             "who": "RD",
-            "owner": "PC-Doc",
+            "owner": "Yutung Lee / Remus Chiang",
             "gm": true,
             "when": "now",
             "feature": "pdr/ai-music-generator",
@@ -626,12 +346,28 @@
           },
           {
             "do": {
-              "en": "Decide whether to accept RD’s proposal not to fix the song list that is empty after app data is cleared",
-              "zh": "決定是否接受 RD 的提議，不修正清除 App 資料後歌曲清單變空白的問題"
+              "en": "Decide the shortest song length AI Music Generator should offer",
+              "zh": "決定 AI Music Generator 可設定的最短歌曲長度"
             },
             "why": {
-              "en": "The page says songs are kept in the cloud for one year, but the list is read from a file on the phone (DRA262612P0265). RD’s proposal is waiting for QA’s answer. The roadmap now also lists downloading generated music from the server for this version, so check first whether that would solve it.",
-              "zh": "頁面說明歌曲會在雲端保存一年，但清單其實是讀取手機上的檔案（DRA262612P0265）。RD 的提議正在等 QA 回覆。此版本的路線圖現在也列入從伺服器下載生成過的音樂，請先確認這項功能是否就能解決此問題。"
+              "en": "The spec says 10 seconds, but RD reports that the music model supports 30 seconds to 3 minutes (DRA262612P0259). Songs set to 00:30 also come out up to 02:24 long, and on 12-31 RD suggested a minimum of 60 seconds to reduce that (DRA262612P0260).",
+              "zh": "規格寫 10 秒，但 RD 回覆音樂模型只支援 30 秒到 3 分鐘（DRA262612P0259）。設定 00:30 的歌曲實際最長也會到 02:24，RD 在 12-31 建議把下限改成 60 秒來減少落差（DRA262612P0260）。"
+            },
+            "who": "PM",
+            "owner": "Gary Hsieh",
+            "gm": true,
+            "when": "now",
+            "feature": "pdr/ai-music-generator",
+            "link": "results"
+          },
+          {
+            "do": {
+              "en": "Answer RD’s two proposals not to fix: the song list that empties after app data is cleared, and songs that fall silent and start again",
+              "zh": "回覆 RD 提議不修的兩個問題：清除 App 資料後歌曲清單變空白，以及歌曲中途靜音後又繼續播放"
+            },
+            "why": {
+              "en": "The page says songs stay in the cloud for one year, yet the list is kept on the phone (DRA262612P0265); check whether the planned download of generated music from the server solves it. RD calls the silence a limit of the music model (DRA262612P0280).",
+              "zh": "頁面說歌曲會在雲端保存一年，但清單其實存在手機上（DRA262612P0265）；請確認路線圖上從伺服器下載音樂的功能能否解決。至於中途靜音，RD 認為是音樂模型的限制（DRA262612P0280）。"
             },
             "who": "QA",
             "owner": "Sam / Ethan",
@@ -674,12 +410,12 @@
           },
           {
             "do": {
-              "en": "Choose how to test the 15 remaining roadmap items, starting with foldable phones, AI-generated content labels and downloading a user's generated music from the server",
-              "zh": "決定其他 15 個路線圖項目的測試方式，先確認摺疊手機支援、AI 生成內容標示，以及從伺服器下載使用者生成過的音樂"
+              "en": "Choose how to test the 16 roadmap items without a table, starting with foldable phones, AI-generated content labels and downloading a user's generated music from the server",
+              "zh": "決定 16 個尚無測試表的路線圖項目要怎麼測，先確認摺疊手機支援、AI 生成內容標示，以及從伺服器下載使用者生成過的音樂"
             },
             "why": {
-              "en": "None has a test table. The music download was added to the roadmap on 12-29; the version’s QA testing ticket names a tester for 13 of the other 14. QA needs a spec for each table or a plan for manual testing before 2027-01-13.",
-              "zh": "這些項目都還沒有測試表。音樂下載是 12-29 才加入路線圖的項目；其他 14 項中，此版本的 QA 測試單已為 13 項列出測試人員。QA 需要取得 spec 來建表，或排定手動測試，才能在 2027-01-13 前完成驗證。"
+              "en": "The music download and the arrows for browsing Mini Drama templates are the newest additions. The version’s QA testing ticket named a tester for 13 of the others. QA needs a spec for each table or a plan for manual testing before 2027-01-13.",
+              "zh": "音樂下載和 Mini Drama 範本的左右箭頭是最新加入的項目；其他項目中，此版本的 QA 測試單已為 13 項列出測試人員。QA 需要取得 spec 來建表，或排定手動測試，才能在 2027-01-13 前完成驗證。"
             },
             "who": "QA",
             "owner": "QA",
@@ -705,35 +441,36 @@
           },
           {
             "do": {
-              "en": "Fix the 41 minor language problems of AI Music Generator filed on 12-29",
-              "zh": "修正 AI Music Generator 在 12-29 提交的 41 個輕微語言問題"
+              "en": "Translate the 28 AI Music Generator texts that still show in English in all 26 languages",
+              "zh": "翻譯 AI Music Generator 在 26 種語言中仍顯示英文的 28 段文字"
             },
             "why": {
-              "en": "The translators (PC-Doc) have 29: wrong wording in 25 languages, and four eBugs with suggested wording for them to confirm. RD has 12: cut text in ten languages, the date order and a label that touches its value. Fixes that arrive together can be checked in one language test.",
-              "zh": "翻譯人員（PC-Doc）負責 29 個：25 種語言的用詞錯誤，以及 4 個附上建議用詞、待他們確認的 eBug。RD 負責 12 個：10 種語言的文字截斷、日期順序，以及標籤緊貼數值。一起修好就能在同一次語言測試中確認。"
+              "en": "They include 「Generate Song」, 「Vocal」, 「Sort By」 and the dialogs (DRA262612P0308, high severity). The work starts once the bug review passes it on, and the texts must be in a build in time to be checked before 2027-01-13.",
+              "zh": "包括「Generate Song」、「Vocal」、「Sort By」與各個對話框（DRA262612P0308，高嚴重度）。要等 Bug Review 通過後才能開始翻譯，並且要及早進 build，才來得及在 2027-01-13 前確認。"
             },
             "who": "RD",
-            "owner": "PC-Doc / RD",
-            "gm": false,
-            "when": "now",
+            "owner": "PC-Doc",
+            "gm": true,
+            "when": "plan",
+            "by": "2027-01-07",
             "feature": "pdr/ai-music-generator",
             "link": "results"
           },
           {
             "do": {
-              "en": "Get the 12 minor design fixes of AI Music Generator through code review and into a build",
-              "zh": "讓 AI Music Generator 的 12 個輕微設計修正通過程式碼審查並進 build"
+              "en": "Review the 12 AIGC Watermark eBug drafts, starting with clips added to the wrong saved project",
+              "zh": "審閱 AIGC Watermark 的 12 份 eBug 草稿，先看素材誤加到其他已存專案的問題"
             },
             "why": {
-              "en": "The design check of 12-24 found them: text weight, colours and positions on the 「Manage」 bar, the song rows and the Music page. All 12 are now in code review; none changes what a user can do.",
-              "zh": "這些是 12-24 設計比對發現的問題：「Manage」列、歌曲列與 Music 頁面上的字重、顏色與位置。12 個目前都在程式碼審查，都不影響使用者能做的操作。"
+              "en": "After leaving a project through a notification, adding a clip to another project can also change the first one.",
+              "zh": "透過通知離開專案後，使用者在其他專案新增素材時，原來的專案也可能跟著變動。"
             },
-            "who": "RD",
-            "owner": "Yutung Lee / Remus Chiang",
+            "who": "QA",
+            "owner": "Ethan",
             "gm": false,
             "when": "now",
-            "feature": "pdr/ai-music-generator",
-            "link": "design"
+            "feature": "pdr/aigc-watermark",
+            "link": "results"
           },
           {
             "do": {
