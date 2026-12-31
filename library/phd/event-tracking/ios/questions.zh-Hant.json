@@ -1,0 +1,13 @@
+{
+  "Q-1": "iPhone 的 log 哪裡看得到送往 UMA 的 event？目前只知道「[Mixpanel] Log:」這種紀錄，而 Mixpanel 到 2026-12-31 就結束。假設：RD 說明 UMA 的紀錄格式或開關之前，先用 Mixpanel 的紀錄判定，UMA 回報為「未觀察到」。",
+  "Q-2": "iPhone 的 log 哪裡看得到用戶屬性（appearance_mode、push_authorized、subscription_paid_plan 等）？假設：它們設定在 Mixpanel 的用戶資料上；log 一直沒出現就回報「未觀察到」。",
+  "Q-3": "iOS 上文字版的「Wait, don't leave」視窗還會出現嗎？會送 Monetize_DontLeave_* 嗎？試算表兩個 event 都有打勾，但 KC 的程式整理文件找不到送出的地方。假設：只有沒提供優惠的地區才會出現。",
+  "Q-4": "VividAI、VividCut、Promeo 的推廣（Promote_App_Appear / _Tap）在 iOS 的哪裡出現？假設：在 Launcher、Mine 或 Settings；都沒出現就回報「未觸及」。",
+  "Q-5": "PhotoDirector iOS 有些 event 名稱跟規格不同：Faceswap_Result_Generate / _Save（規格 FaceSwap_Result_*）、Account_Signin_Success（規格 Account_SignIn_success）、OpenIntro_UpgradeVideo_Appear / _Click（規格 OpenIntro_upgradevideo_*）、TrickOrTreat_MainPage_Result / _Tap（規格 TrickOrTreat_Result / _Tap），還有參數 user_photo_portrait（規格 user_photo_potrait）。要 app 改成跟規格一樣，還是規格改用 app 的名稱？",
+  "Q-6": "PhotoDirector iOS 的特賣插頁送出 Monetize_Subscription_Appear 時帶 iap_layout = campaign_sale，但規格註明這個值只給 Android。iOS 送 campaign_sale 也對嗎？還是該送別的版型？",
+  "Q-7": "Character Motion Swap 和 AI Video Try-On 的 mode，規格列的是 keep_the_photo_background / keep_the_video_background，備註又寫 iOS 記為 move / mix mode。iOS 到底要送哪些值？",
+  "Q-8": "iOS 從 Mine 開啟點數購買頁時，Monetize_Credit 系列 event 帶 from = mine_credit，但規格沒有列這個值（只有功能名稱、summer_sale_2025 和 vip_benefit_page）。要把 mine_credit 加進規格嗎？",
+  "Q-9": "iOS 有些值的格式跟規格不同：Image to Video 的 duration 後面多了「s」（規格是 5.0），pdrm_install 送 1 / 0（規格是 true / false）。iOS 要改成規格的格式，還是兩種都可以？",
+  "Q-10": "規格把 category_view_all 列在 Launcher_SeasonalBanner_Appear，但 iOS 是在點「View all」時由 Launcher_SeasonalBanner_Tap 送出。應該由哪個 event 帶？",
+  "Q-11": "Batch Editing（BatchEdit_*）、My Artwork 的分類清單與存檔（Artwork_FeatureList_*、Artwork_Result_Save），以及 Swipe Collage 進房間和範本（SwipeCollage_Room_Appear、SwipeCollage_Content_*）的 event，在試算表都沒有 iOS 的勾選，KC 也沒寫是哪個平台要做。PhotoDirector iOS 需要送這些 event 嗎？從哪一版開始？"
+}

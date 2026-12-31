@@ -1,0 +1,459 @@
+﻿ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Capture and sinks,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Run every journey of this table
+2. Score the logs with `log-check.ts check`","Every event in the UMA log is in the Mixpanel log with the same params, and the other way round
+Every event name follows ^(_?[A-Z][a-zA-Z0-9]+){3}$
+Every param is readable with only the params the spec lists for that event
+Every param name is in snake_case",P1,"R-001, R-002, R-003, R-007, R-008","Scoring row: its verdict comes from log-check/summary.md of the whole run. Q-1: only the Mixpanel lines are known on iOS so far, and log-check.ts has no iOS sink yet.",new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-002,Capture and sinks,"1. 「Demo Server」 ON, iPhone system log capture running","1. With 「Debug Subscription Plan」 = Free, open the Launcher and another tab
+2. Set it to Pro, go back to the Launcher and open another tab
+3. Set it to Pro+, go back to the Launcher and open another tab","Step 1: every event carries subscription_plan = free
+Steps 2–3: every event carries subscription_plan = paid",P1,"R-004, R-006",Do not relaunch: the debug plan goes back to As System.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-003,Capture and sinks,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Set Settings › Appearance to 「Light」
+2. Set it to 「Dark」
+3. Turn notifications off for the app in iOS Settings
+4. Go back to the app
+5. Set 「Debug Subscription Plan」 to Pro
+6. Set it to Pro+","appearance_mode = light, then dark
+push_authorized = false
+subscription_paid_plan = free, then pro, then pro_plus",P3,R-005,Q-2: record where the iOS log shows the user properties. Turn notifications on again afterwards.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-004,Capture and sinks,"1. The app uninstalled and the build under test installed
+2. iPhone system log capture running before the first launch","1. Launch the app
+2. Answer the notification and consent dialogs
+3. Go through the new-user intro to its Premium page","「Launcher_Opening_End」 content = $content_id or IAP
+「Monetize_Subscription_Appear」 from = open_intro_new, feature = update_intro_new_user",P2,"R-101, R-155",「Demo Server」 can only be turned on after the first launch. KC #b964da6831a3 (open): the spelling update_intro_new_user.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-005,Capture and sinks,"1. An older AdHoc build installed and opened twice
+2. iPhone system log capture running","1. Install the build under test over it
+2. Launch the app
+3. Tap the upgrade intro's CTA","「OpenIntro_upgradevideo_Appear」 feature = $feature_name
+「OpenIntro_upgradevideo_Click」 feature = $feature_name
+The feature opened next carries from = opening_intro_upgrade_user",P2,"R-116, R-117",Use an older build with a lower minor version: a patch update shows no intro on iOS. KC code docs: iOS sends the name as OpenIntro_UpgradeVideo_* (Q-5).,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-010,Launcher,"1. No subscription on the App Store account (「Debug Subscription Plan」 = As System)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Relaunch the app
+2. Close any dialog
+3. Scroll the Launcher to the bottom","「Launcher_Wall_Appear」 once
+「Launcher_TopBanner_Appear」 banner = [$banner_id]
+「Launcher_Shortcut_Appear」 shortcut = each shortcut shown
+「Launcher_SeasonalBanner_Appear」 style = each card shown
+「Launcher_Content_Appear」, 「Launcher_Trendy_Appear」, 「Launcher_AITool_Appear」 and 「Launcher_Banner_Appear」 for the blocks shown",P1,"R-138, R-158, R-141, R-147, R-139, R-143, R-153, R-156",The Home AI-tool grid has two pages: swipe it once. KC code docs did not find the Launcher_Banner block on the current iOS Launcher.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-011,Launcher,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Look at the AI-tool grid on Home
+2. Tap 「AI Removal」","Step 1: 「Launcher_Shortcut_Appear」 shortcut = object_removal for AI Removal (the feature name, not a GUID)
+Step 2: 「Launcher_Shortcut_Tap」 shortcut = object_removal, the same value as Appear
+The room's next event with a from param has from = Launcher_Shortcut",P1,"R-141, R-142",KC #446fbc9af5cf: both send the feature name. KC code docs: iOS sends a GUID today.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-012,Launcher,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running",Tap the top banner,"「Launcher_TopBanner_Tap」 banner = [$banner_id] of the banner shown
+The page it opens reports from = Launcher_TopBanner",P2,R-159,,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-013,Launcher,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running",Tap a seasonal banner card,"「Launcher_SeasonalBanner_Tap」 style = the card's $style_id
+The feature opened reports from = Launcher_SeasonalBanner",P2,R-148,,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-014,Launcher,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Tap 「View all」 on the seasonal section
+2. Tap a template on that page","Step 1: 「Launcher_SeasonalBanner_Appear」 category_view_all = $category_id
+Step 1: 「Launcher_TrendingContentPage_Appear」 style = $style_id
+Step 2: 「Launcher_TrendingContentPage_Tap」 style = the template's $style_id
+Step 2: the feature opened reports from = seasonal_banner_view_all",P2,"R-145, R-146","Q-10: KC code docs find category_view_all on the Tap event on iOS, the spec lists it on Appear.",new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-015,Launcher,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running",Tap a Trendy item,"「Launcher_Trendy_Tap」 style = $style_id
+The feature opened reports from = Launcher_Trendy",P2,R-144,,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-016,Launcher,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running",Tap an AI tool item,"「Launcher_AITool_Tap」 style = $style_id
+The feature opened reports from = Launcher_SmartAITool",P2,R-154,,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-017,Launcher,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running",Tap a Launcher content item (feature tryout / AI magic card),「Launcher_Content_Tap」 content = the item's $feature_name or $content_id,P2,R-140,KC code docs: iOS sends the item GUID for some entries.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-018,Launcher,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running",Tap a Launcher banner,「Launcher_Banner_Tap」 banner = [$banner_id],P2,R-157,Not reached when the Launcher shows no such block (KC code docs did not find it on the current iOS Launcher).,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-021,Launcher,"1. Free user (「Debug Subscription Plan」 = Free)
+2. The Halloween campaign is live in the app
+3. 「Demo Server」 ON, iPhone system log capture running","1. Tap the Launcher floating button
+2. Tap a feature on the collection page","Step 1: 「Launcher_FloatingButton_Tap」 once
+Step 1: 「Launcher_CollectionPage_Appear」 from = Launcher_FloatingButton
+Step 2: 「Launcher_CollectionPage_Tap」 feature = $feature_name, style = $style_id when the item opens a large preview
+Step 2: the feature opened reports from = Launcher_CollectionPage",P1,"R-160, R-162, R-163",Not reached while the campaign is not live (the last one ran in October and November).,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-022,Launcher,"1. Free user (「Debug Subscription Plan」 = Free)
+2. The Halloween campaign is live in the app
+3. 「Demo Server」 ON, iPhone system log capture running",Drag the Launcher floating button to another place,「Launcher_FloatingButton_Drag」 once per drag,P3,R-161,Not reached while the campaign is not live (the last one ran in October and November).,new,REQ-024: iOS-only case
+TC-023,Launcher,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. The Halloween campaign is live in the app
+3. 「Demo Server」 ON, iPhone system log capture running","1. Open the bingo page from the collection page
+2. Complete one line
+3. Complete a move that finishes two lines at once","Step 1: 「Launcher_BingoPage_Appear」 from = Launcher_CollectionPage
+Step 2: 「Launcher_BingoPage_Bingo」 once
+Step 3: 「Launcher_BingoPage_Bingo」 twice",P1,"R-164, R-165",Lines are completed by generating with the campaign's features; credits are spent. Not reached while the campaign is not live (the last one ran in October and November).,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-024,Launcher,"1. Free user (「Debug Subscription Plan」 = Free)
+2. The Halloween campaign is live in the app
+3. 「Demo Server」 ON, iPhone system log capture running","1. Open My AI Artwork
+2. Open the bingo page from there",「Launcher_BingoPage_Appear」 from = Artwork,P2,R-164,Not reached while the campaign is not live (the last one ran in October and November).,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-025,Launcher,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. Notifications allowed
+3. 「Demo Server」 ON, iPhone system log capture running","1. Start an Image to Video generation
+2. Send the app to the background until the completion notification arrives
+3. Tap the notification","「Push_View_Click」 once, with push_type = local_notificaiton or remote_notification
+push_source = app_local or msr, matching the push_type",P2,R-122,"KC code docs: iOS schedules no local notification now, so record which push_type arrives. 「local_notificaiton」 is the spec's spelling.",new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-026,Launcher,"1. Free user (「Debug Subscription Plan」 = Free)
+2. A server (MSR) push sent to this iPhone
+3. 「Demo Server」 ON, iPhone system log capture running","1. Tap the push
+2. Repeat with a push whose deep link opens the campaign collection page","Step 1: 「Push_View_Click」 push_type = remote_notification, push_source = msr, push_id = [$push_id], deeplink = [$deeplink]
+Step 2: 「Launcher_CollectionPage_Appear」 from = PushNotification",P2,"R-122, R-162",Send it from the MSR page's QA Test Push panel (push-notification skill). Step 2 needs a live campaign page.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-027,Launcher,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running",Find and tap the promotion of another CyberLink app,"「Promote_App_Appear」 app = VividAI / VividCut / Promeo
+「Promote_App_Tap」 app = the same app",P3,"R-123, R-124",Q-4,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-030,AI Videos and AI Photos tabs,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running",Open the 「AI Videos」 tab,"「AIVideos_Wall_Appear」 once
+「AIVideos_Content_Appear」 feature = image_to_video / ai_anime_video / my_artwork, style = $style_id
+「AIVideo_Feature_Appear」 feature = $feature_name / my_artwork",P2,"R-166, R-167, R-171",,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-031,AI Videos and AI Photos tabs,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Tap a content item on 「AI Videos」
+2. Go back
+3. Tap a feature on 「AI Videos」","Step 1: 「AIVideos_Content_Tap」 feature = the item's feature, style = $style_id
+Step 3: 「AIVideo_Feature_Tap」 feature = the feature tapped
+The feature opened reports from = AIVideo",P2,"R-168, R-172",,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-032,AI Videos and AI Photos tabs,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Open the 「AI Photos」 tab
+2. Tap a feature
+3. Go back and tap 「My Artwork」","Step 1: 「AIMagicStudio_Feature_Appear」 feature = each feature shown
+Step 2: 「AIMagicStudio_Feature_Tap」 feature = the feature tapped, then from = AIPhoto in the feature
+Step 3: 「AIMagicStudio_Feature_Tap」 feature = my_artwork",P2,"R-169, R-170",,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-035,UGC,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Open the 「Discover」 tab
+2. Tap a content item
+3. Tap 「Use」 on its preview","Step 1: 「UGC_Content_Appear」 feature, style = each item shown
+Step 2: 「UGC_Content_Tap」 feature, style of the item
+Step 3: 「UGC_Content_Use」 feature, style of the item",P2,"R-218, R-219, R-220","Repeat for ai_creative_studio, ai_try_on, character_motion_swap and image_to_video items. KC code docs: UGC_Content_Use is defined on iOS but no call was found.",new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-036,UGC,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Use a UGC style and generate without changing the prompt
+2. Use another and generate after editing the prompt","Step 1: 「UGC_Content_Generate」 feature, style, prompt = <empty string>
+Step 2: 「UGC_Content_Generate」 prompt = the edited text
+mode / upload_apparel_photo_quantity / video_length as the feature uses them",P2,R-221,"One generate per feature: ai_creative_studio, ai_try_on, character_motion_swap, image_to_video.",new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-037,UGC,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running",Tap the creator link (blue check) on a UGC preview,"「UGC_Hyperlink_Tap」 feature, style, user = $user_id",P3,R-222,,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-040,GenAI features,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Open AI Creative Studio from the AI-tool grid on Home
+2. Pick a template and upload one photo
+3. Tap 「Generate」
+4. Save the result","Step 3: 「GenAI_Feature_Generate」 feature = ai_creative_studio, style = the template's $style_id, is_customize = false, from = Launcher_Shortcut, free_quantity = true / false
+Step 3: 「AICreativeStudio_Generate_Status」 generate_status = succeed, style
+Step 4: 「GenAI_Result_Save」 feature = ai_creative_studio, style",P1,"R-173, R-212, R-174",,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-041,GenAI features,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Open AI Creative Studio 「Custom」
+2. Generate with GPT Image 2 and a typed prompt
+3. Generate with Nano Banana and a typed prompt","Step 2: style names the model version picked (e.g. GPT Image 2, not only ChatGPT), prompt = the text typed
+Step 3: style names the model version picked (e.g. Nano Banana 2, not only Gemini), prompt = the text typed
+is_customize = true and customize_config = $json_string when the custom options are changed",P1,"R-173, R-212",KC #cb1553424801: RD proposes the exact style values; verify after RD changes them.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-042,GenAI features,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Generate AI Try-On with a Female style
+2. Generate with a Male style
+3. Generate with a Pet & Doll style
+4. Generate with Custom and 2 uploaded apparel photos
+5. Save one result","「GenAI_Feature_Generate」 feature = ai_try_on, category = female / male / pet&doll
+「AITryOn_Generate_Status」 category, style, generate_status = succeed
+Step 4: upload_apparel_photo_quantity = 2
+Step 5: 「GenAI_Result_Save」 feature = ai_try_on",P1,"R-173, R-174, R-213",KC code docs: iOS does not list category or upload_apparel_photo_quantity on the status event.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-043,GenAI features,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Generate AI Hairstyle with a Female style
+2. Generate with a Male style
+3. Generate Hair Volume","feature = ai_hairstyle, then hair_volume
+「AIHairStyle_Generate_Status」 category = female / male, style, generate_status = succeed",P2,"R-173, R-214",KC code docs: iOS does not list category on the status event.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-045,GenAI features,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Generate Character Motion Swap with a sample video
+2. Generate AI Video Try-On keeping the video background
+3. Save both results","feature = character_motion_swap with sample_video, video_length
+feature = ai_video_try_on with the mode picked
+「GenAI_Result_Save」 feature, style, model for each",P2,"R-173, R-174",The spec notes that iOS records mode as move / mix mode (Q-7). KC code docs: iOS also sends VideoTransfer_Pack_Generate / VideoTransfer_Result_Save for Character Motion Swap.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-046,GenAI features,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Generate AI Glow Up
+2. Generate AI Group Shot and save it","「GenAI_Feature_Generate」 feature = ai_glow_up, ai_group_shot, each with style
+「GenAI_Result_Save」 feature = ai_group_shot",P2,"R-173, R-174",,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-047,GenAI features,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Generate AI Background
+2. Generate AI Expand
+3. Generate AI Replace with a prompt
+4. Generate AI Replace with a reference image","feature = ai_background, ai_expand (with expand_ratio), ai_replace
+Step 3: replace_mode = prompt
+Step 4: replace_mode = ref_image",P2,R-173,AI Scene and Image Fusion are no longer offered on iOS (KC code docs).,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-048,GenAI features,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. In AI Art generate with a style of the 「Realistic Art」 category
+2. Generate with a style of 「Artistic Art」
+3. Generate with a style of 「Character」
+4. Generate with a style of 「Fantasy 3D」","「ArtisticAvatar_Result_Generate」 used_styles = [$style_id], from
+category = realistic_art, artistic_art, character, fantasy_3D, one per step",P2,R-208,"AI Sketch, AI Anime and AI Cartoon are these AI Art categories now. Whether GenAI_Feature_Generate also applies waits for KC #c1ca54406085.",new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-049,GenAI features,"1. Pro+ user with credits (「Debug Subscription Plan」 = Pro+)
+2. 「Demo Server」 ON, iPhone system log capture running","1. In AI Enhance › 「Advanced」 enhance a photo
+2. Save the result","「GenAI_Feature_Generate」 feature = ai_enhance_advanced
+「AIEnhanceAdvanced_Generate_Status」 generate_status = succeed
+「GenAI_Result_Save」 feature = ai_enhance_advanced",P2,"R-173, R-174, R-216",On iOS 「Advanced」 is for Pro+ only.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-050,GenAI features,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Open Cinematic Reel Creator from the 「AI Videos」 tab
+2. Generate a reel
+3. Generate again with the previous images applied
+4. Save the reel","「GenAI_Feature_Generate」 feature = cinematic_reel_creator, from = AIVideo
+Step 2: is_previous_images_applied = false
+Step 3: is_previous_images_applied = true
+Step 4: 「GenAI_Result_Save」 feature = cinematic_reel_creator",P1,"R-173, R-174",Step 3 only if the build offers the previous images again.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-051,GenAI features,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Open AI Replace from the AI-tool grid on Home and go back
+2. Open it again from the 「AI Photos」 tab
+3. Generate",「GenAI_Feature_Generate」 from = AIPhoto (the last entry wins),P2,R-173,,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-052,GenAI features,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Start an AI Creative Studio generation
+2. Turn on airplane mode before the result arrives","「AICreativeStudio_Generate_Status」 generate_status = general_failed
+The credit is refunded as the app shows",P2,R-212,nsfw_failed is not forced: reported when the server returns it.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-053,GenAI features,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. An AI Replace result made with a prompt and one made with a reference image
+3. 「Demo Server」 ON, iPhone system log capture running","1. Tap 「Replace More」 on the result page and generate
+2. Tap 「Generate More」 on the result page
+3. Tap 「Replace More」 on the result in My Artwork and generate
+4. Do step 3 on a result made with a reference image","Step 1: 「Replace_More_Generate」 replace_mode = prompt_resultpage
+Step 2: 「Replace_GenerateMore_Generate」 replace_mode = prompt
+Step 3: 「Replace_More_Generate」 replace_mode = prompt_artwork
+Step 4: 「Replace_More_Generate」 replace_mode = ref_image_artwork",P2,"R-206, R-207",KC code docs: Replace_GenerateMore_Generate is defined on iOS but no call was found.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-054,GenAI features,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Generate AI Art with the one-time free try
+2. Generate again with credits
+3. Save a result","「ArtisticAvatar_Result_Generate」 used_styles, category, from
+Step 1: free_quantity = true
+Step 2: free_quantity = false
+「ArtisticAvatar_Generate_Status」 category, style, generate_status = succeed
+Step 3: 「ArtisticAvatar_Result_Save」 used_styles, category",P2,"R-208, R-215, R-209",,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-055,GenAI features,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Generate AI Face Swap on a one-face photo with a template
+2. Generate on a two-face photo with a custom face
+3. Save both results","「FaceSwap_Result_Generate」 used_styles = [$style_id], then custom
+face = 1, then 2
+free_quantity = true / false and from as the entry used
+Step 3: 「FaceSwap_Result_Save」 used_styles and face as generated",P2,"R-210, R-211",KC code docs: iOS sends the names as Faceswap_Result_* (Q-5).,new,REQ-024: iOS-only case
+TC-060,Image to Video and video packs,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Open Image to Video from the AI-tool grid on Home
+2. Generate one solo photo, standard quality, with a style
+3. Save the video","「ImageToVideo_Result_Generate」 duration, quality = standard, used_styles = [$style_id], mode = 1_solo_photo, from = Launcher_Shortcut
+「ImageToVideo_Result_Save」 the same values plus model = [model guid], bgm = on / off, input_mode = single",P1,"R-195, R-196","Q-9: KC code docs say iOS sends duration with an 「s」 suffix. The spec notes that iOS sends the server's model parameter in model, not the CMS GUID.",new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-061,Image to Video and video packs,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Generate with start and end photos, pro quality, a custom prompt
+2. Generate with one duo photo and BGM off
+3. Save each","Step 1: input_mode = start_end, quality = pro, used_styles = custom, prompt = the text, mode = 2_solo_photos
+Step 2: mode = 1_duo_photo, bgm = off
+duration is one of 4 / 5 / 6 / 8 / 10 / 12 / 15",P2,"R-195, R-196",The start and end photo mode is offered with Custom only.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-062,Image to Video and video packs,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Generate a Headshot pack
+2. Save a headshot","「Headshot_Pack_Generate」 plan = $number_of_images, used_styles
+「Headshot_Result_Save」 used_styles",P3,"R-230, R-231",,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-063,Image to Video and video packs,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Generate an AI Anime Video pack
+2. Save the video","「AnimeVideo_Pack_Generate」 plan = $number_of_sec, used_styles, from
+「AnimeVideo_Result_Save」 used_styles",P3,"R-232, R-233",,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-070,AI Edit Agent,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Open AI Edit Agent from the AI-tool grid on Home
+2. From the top banner
+3. From the 「AI Photos」 tab
+4. From the edit room
+5. From My Artwork","「AIEditAgent_Entry_Appear」 from = Launcher_Shortcut, Launcher_TopBanner, AIPhoto, EditRoom, Artwork, one per entry",P1,R-184,The top banner step needs an AI Edit Agent banner on the Launcher.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-071,AI Edit Agent,"1. Free user with free chats left (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Add one photo with a tag
+2. Type a request and tap 「Send」
+3. Wait for an image reply","「AIEditAgent_Request_Sent」 trigger_source = user_input, request_text = the text, is_first_chat = true, input_image_count = 1, image_tag_used = true
+「AIEditAgent_Response_Received」 trigger_source = user_input, response_type = text / image, response_status = succeed
+「AIEditAgent_Generate_Status」 generate_status = succeed, tool_type, prompt",P1,"R-185, R-186, R-217","image_tag_used is not ticked for iOS in the sheet, but the KC lists it for both platforms and iOS code sends it.",new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-072,AI Edit Agent,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Tap a welcome suggestion and send it
+2. Tap another, edit its text and send","Step 1: trigger_source = welcome_suggestion_pool, request_text = the suggestion title
+Step 2: trigger_source = user_input",P2,"R-185, R-186",,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-073,AI Edit Agent,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running",Send a suggestion offered after the photo analysis,trigger_source = analysis_suggestion_pool on 「AIEditAgent_Request_Sent」 and 「AIEditAgent_Response_Received」,P2,R-185,,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-074,AI Edit Agent,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running",Pick a style in the inspiration library and send it,"「AIEditAgent_Request_Sent」 trigger_source = inspiration_library, inspiration_style = $style_id, inspiration_category = $category_id",P1,R-185,,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-075,AI Edit Agent,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Ask the agent for a video
+2. Like the video reply
+3. Save the video","「AIEditAgent_Response_Received」 response_type = video
+「AIEditAgent_ResponseFeedback_Click」 response_type = video
+「AIEditAgent_Result_Save」 result_type = video",P1,"R-186, R-190, R-187",,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-076,AI Edit Agent,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Tap 👍 on a text reply
+2. Tap 👎 on an image reply","「AIEditAgent_ResponseFeedback_Click」 feedback_type = like, then dislike, each with the reply's trigger_source, trigger_source_details, response_type, response_details",P2,R-190,,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-077,AI Edit Agent,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Save an image result in the agent room
+2. Save an agent result in My Artwork","「AIEditAgent_Result_Save」 from = agent_feature_room, then artwork, result_type = image",P1,R-187,,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-078,AI Edit Agent,"1. Free user who has used 3 free chats (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Send a 4th request
+2. Tap the dialog's upgrade CTA, go back
+3. Send again and tap close","「AIEditAgent_Dialog_Appear」 trigger_source = free_user_free_chats_exhausted
+Step 2: 「AIEditAgent_Dialog_Click」 cta_type = upgrade_premium
+Step 3: 「AIEditAgent_Dialog_Click」 cta_type = close",P1,"R-188, R-189",One-way state: run after every row needing free chats (TC-071–TC-077). Clear UUID on the credit debug page gives a fresh free user.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-079,AI Edit Agent,"1. Free user with free chats used and fewer credits than a request costs (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running",Send a request,"「AIEditAgent_Dialog_Appear」 trigger_source = credits_insufficient
+「AIEditAgent_Dialog_Click」 on the CTA tapped",P2,"R-188, R-189",Clear UUID on the credit debug page gives a free user with 0 credits.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-080,AI Edit Agent,"1. Pro user (「Debug Subscription Plan」 = Pro) who has used the 10 free chats of the day
+2. 「Demo Server」 ON, iPhone system log capture running","1. Send another request
+2. Tap a button of the dialog","「AIEditAgent_Dialog_Appear」 trigger_source = pro_user_free_chats_exhausted
+「AIEditAgent_Dialog_Click」 the same trigger_source, cta_type = the button tapped",P2,"R-006, R-188, R-189",,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-168,AI Edit Agent,"1. Pro+ user (「Debug Subscription Plan」 = Pro+) who has used the 30 free chats of the day
+2. 「Demo Server」 ON, iPhone system log capture running","1. Send another request
+2. Tap a button of the dialog","「AIEditAgent_Dialog_Appear」 trigger_source = pro_plus_user_free_chats_exhausted
+「AIEditAgent_Dialog_Click」 the same trigger_source, cta_type = the button tapped",P2,"R-006, R-188, R-189",The dialog itself says the server is busy.,new,REQ-024: iOS-only case
+TC-081,AI Edit Agent,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. With PowerDirector not installed, reach the agent's PowerDirector promotion and tap it
+2. Install PowerDirector and repeat","「AIEditAgent_Xpromote_Appear」 and 「AIEditAgent_Xpromote_Tap」 pdrm_install = false, then true",P2,"R-192, R-191",Installing PowerDirector from the App Store is free; ask before installing.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-090,Edit room,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Import a photo with a face and sky into the edit room
+2. Tap each tab: Quick Actions, Edit, Enhance, Portrait, Effects","「Photo_User_Import」 user_photo_background = indoor / outdoor, user_photo_potrait = single / multiple / others
+「Photo_Tab_Appear」 tab = Edit / Enhance / Portrait / Effect
+「Photo_Tab_Click」 tab = each tab tapped",P2,"R-204, R-200, R-201",KC code docs: iOS sends user_photo_portrait (Q-5) and 「mulitple」 for several faces. The spec lists no tab value for Quick Actions; record what is sent.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-091,Edit room,"1. Pro+ user with credits (「Debug Subscription Plan」 = Pro+)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Open Cutout and apply it
+2. Apply AI Enhance on 「Standard」 (General, then Portrait)
+3. Apply AI Enhance on 「Advanced」
+4. Open AI Exposure in Adjustments › Light
+5. Remove a large object in AI Removal with 「Generative AI」 on
+6. Apply a custom filter
+7. Use subject detection in Adjustments","「Photo_Feature_Appear」 feature = cutout_cut, ai_enhance, ai_exposure, ai_removal_gai
+「Photo_Feature_Apply」 feature = cutout_cut, custom_filter, subject_detection
+Steps 2–3: 「Photo_Feature_Apply」 is sent twice per enhance, feature = ai_enhance and feature = the scenario (std_general / std_portrait / advanced_*)",P2,"R-197, R-198",KC #762cb24496bc (open) is about cutout on Android only.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-092,Edit room,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Tap 「Remove」 in AI Removal
+2. Tap an uploaded custom filter
+3. Tap Image to Video 「View all」
+4. Tap subject detection in Adjustment","「Photo_Feature_Click」 feature = ai_removal, custom_filter, i2v_view_all, adjustment_subject_detection",P2,R-202,,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-167,Edit room,"1. Pro+ user (「Debug Subscription Plan」 = Pro+)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Open AI Enhance on 「Advanced」
+2. Open AI Removal
+3. Turn 「Generative AI」 off
+4. Turn it on","Step 1: 「Photo_Feature_Appear」 feature = ai_enhance_pro_plus
+Step 3: 「Photo_Feature_Click」 feature = gai_removal_pro_off
+Step 4: 「Photo_Feature_Click」 feature = gai_removal_pro_on",P1,"R-197, R-202",iOS only.,new,REQ-024: iOS-only case
+TC-093,Edit room,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Apply quick actions (Auto, Subject, Retouch, Background, Presets) and a filter
+2. Save the photo","「Photo_Result_Save」 used_features = [the features used] incl. quick_action_auto / _subject / _retouch / _background / _presets
+used_quick_action_* and used_filters = the ids used",P2,R-199,Quick actions 「Sky」 and 「Wire」 only when the photo gets them.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-094,Edit room,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Save a photo and stay on the save page
+2. Tap a social media icon
+3. Tap 「to video」 on the save page","Step 1: 「SavePage_Media_Appear」 social_media = each icon shown (instagram / facebook / X / line / snapchat / tiktok / threads / pinterest / more)
+Step 2: 「SavePage_Media_Tap」 once
+Step 3: 「Photo_Feature_Click」 feature = save_page_2video",P1,"R-125, R-126, R-202","Not ticked for iOS in the sheet, but the KC lists the events for both platforms and iOS code sends them.",new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-170,Edit room,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. With PowerDirector not installed, save a photo
+2. Tap the PowerDirector promotion on the save page
+3. Install PowerDirector
+4. Save a photo again","Step 2: 「SavePage_Xpromo_Tap」 pdrm_install = false
+Step 4: 「SavePage_Xpromo_Appear」 pdrm_install = true",P3,"R-127, R-128","Not ticked for iOS in the sheet, but iOS code sends both, with 1 / 0 (Q-9). The spec leaves the param name of the Tap event open. Ask before installing.",new,REQ-024: iOS-only case
+TC-095,Edit room,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running",Tap 「Reuse」 on a result in My Artwork,「Artwork_Reuse_Click」 once,P3,R-203,KC code docs did not find this event on iOS; Image to Video sends ImageToVideo_Reuse_Click.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-096,Edit room,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Cut out a subject and save it as a sticker
+2. Animate a photo and save it","「Cutout_Result_Save」 used_features and the used_* ids
+「Animate_Result_Save」 used_features and the used_* ids",P3,"R-224, R-223",,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-101,Swipe Collage and Collage,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. In Swipe Collage use stickers, a frame, a texture background, AI Enhance and AI Removal, over two pages
+2. Save both pages
+3. Do it again with a solid background","「SwipeCollage_Result_Save」 used_feature = stickers, frame, ai_enhance / ai_enhance_advanced, ai_removal / ai_removal_gai as used
+used_background = texture_background, then solid_background
+used_stickers = [$sticker_id]
+ratio = $ratio, pages = 2 (the pages saved), style = $style_id of the template opened first",P1,R-176,"RD ticked for iOS in the sheet, but KC code docs did not find the event on iOS. Blocked when the build has no Swipe Collage.",new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-102,Swipe Collage and Collage,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. In Collage open and apply replace, flip horizontal, flip vertical, adjust and filter
+2. Save with a stock photo","「Collage_Feature_Appear」 and 「Collage_Feature_Apply」 feature = each
+「Collage_Result_Save」 used_collage, used_filters, used_stocks = [getty] / [unsplash]",P3,"R-225, R-226, R-227",,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-110,"Camera, Video and ID Photo","1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Open Camera, apply a filter and a makeup look
+2. Take a photo and save it","「Camera_Shutter_Tap」 once
+「Camera_Result_Save」 used_features, used_filters, used_makeup_* ids
+No 「Photo_Result_Save」 (iOS sends Camera_Result_Save only)",P3,"R-228, R-229",,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-169,"Camera, Video and ID Photo","1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Open Camera and apply an AR sticker
+2. Take a photo and save it","「Camera_Result_Save」 used_features includes ar_sticker
+used_arsticker = $arsticker_id",P3,R-229,iOS only.,new,REQ-024: iOS-only case
+TC-111,"Camera, Video and ID Photo","1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Open video editing from a video result
+2. Add a sticker, text and music
+3. Save a 5-second video","「Video_Room_Appear」 from = the feature
+「Video_Result_Save」 used_features, used_stickers, used_fonts, used_music, video_duration = 5 (integer)",P2,"R-193, R-194","RD ticked for iOS in the sheet, but KC code docs did not find the two events on iOS.",new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-112,"Camera, Video and ID Photo","1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. In ID Photo open and apply size and colour
+2. Save","「IDPhoto_Feature_Appear」 / 「IDPhoto_Feature_Apply」 feature = size, color
+「IDPhoto_Result_Save」 used_color, used_size = <width>x<height>",P3,"R-234, R-235, R-236",,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-130,Subscription,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Open the Premium page from the Launcher Premium icon
+2. From Settings
+3. From Mine › credits
+4. From the credit shop
+5. From the media picker banner","「Monetize_Subscription_Appear」 room = launcher, settings, mine_credit, creditshop, media_picker, with from, feature, sku as the spec lists
+iap_layout = one of the iOS layouts of R-101
+is_no_credit, review_version and is_block_screenshot carry a listed value",P1,"R-006, R-101",,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-165,Subscription,"1. Pro user (「Debug Subscription Plan」 = Pro)
+2. 「Demo Server」 ON, iPhone system log capture running","1. In AI Enhance › 「Advanced」 tap 「Enhance」 and open the Premium page
+2. In AI Removal turn 「Generative AI」 on and open the Premium page","「Monetize_Subscription_Appear」 iap_layout = pro_upgrade_pro_plus
+Step 1: feature = ai_enhance_pro_plus
+Step 2: feature = ai_removal_gai",P1,"R-006, R-101",Step 1: the first tap ever shows an upgrade dialog first.,new,REQ-024: iOS-only case
+TC-166,Subscription,"1. Free user (「Debug Subscription Plan」 = Free)
+2. A sale campaign is live
+3. 「Demo Server」 ON, iPhone system log capture running","1. On the Launcher open any page and close it, until the sale interstitial shows
+2. Tap its buy button","「Monetize_Subscription_Appear」 feature = sale_promo_popup, sku = the sale's $sku_id",P1,R-101,Q-6: 20.16.7 sent iap_layout = campaign_sale here.,new,REQ-024: iOS-only case
+TC-131,Subscription,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. In the edit room apply AI Removal and AI Enhance and tap save
+2. Apply a premium sticker and a premium filter and tap save","「Monetize_Subscription_Appear」 room = photo, feature = the feature, iap_trigger_by = Premium tag / Paid style applied / Try before buy dialog
+used_stickers / used_filters = the ids used",P1,R-101,,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-134,Subscription,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. In Cinematic Reel Creator use a premium template
+2. Tap the button that opens the Premium page",「Monetize_Subscription_Appear」 feature = cinematic_reel_creator,P1,R-101,used_reel_creator is not implemented on iOS in the sheet.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-135,Subscription,"1. Free user (「Debug Subscription Plan」 = Free)
+2. App Store account without a subscription
+3. 「Demo Server」 ON, iPhone system log capture running","1. On the Premium page tap the yearly plan
+2. Cancel the App Store sheet","「Monetize_Subscription_Buy」 sku = $sku_id, trial = true / false, with the page's room, from and feature
+「Monetize_Subscription_Pay」 status = failed, error = cancel",P1,"R-102, R-103","REQ-003: on iOS a subscription stops at the App Store sheet, never confirm it.",new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-137,Subscription,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Open the Premium page and tap its close button
+2. Tap the main button of the 「Wait, don't leave」 dialog
+3. Cancel the App Store sheet","Step 1: 「Monetize_IAPDialog_Appear」 dialog_layout = wait_dont_leave_202605 where the offer runs, else wait_dont_leave_202508
+Step 2: 「Monetize_IAPDialog_Click」 the same dialog_layout, button = claim for the offer, else continue",P1,"R-108, R-109",Stop at the App Store sheet (REQ-003).,new,REQ-024: iOS-only case
+TC-138,Subscription,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. In a region without the offer, open the Premium page and tap its close button
+2. Tap the subscribe button of the text dialog
+3. Cancel the App Store sheet","Step 1: 「Monetize_DontLeave_Appear」 sku = $sku_id
+Step 2: 「Monetize_DontLeave_Click」 sku = $sku_id, click = [subscribe]",P2,"R-110, R-111",Q-3: KC code docs found no call on iOS.,new,REQ-024: iOS-only case
+TC-140,IAP packs and credits,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Open a one-time pack page (e.g. Image to Video pack)
+2. Tap buy
+3. Cancel the App Store sheet
+4. Buy it","Step 1: 「Monetize_IAP_Appear」 from = $feature_name / image_to_video
+Step 2: 「Monetize_IAP_Buy」 from
+Step 3: 「Monetize_IAP_Pay」 status = failed
+Step 4: 「Monetize_IAP_Pay」 status = succeed",P1,"R-105, R-106, R-107",REQ-003: IAP packs may be bought; tell the user the item and price before the final tap.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-141,IAP packs and credits,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. From a GenAI feature, open the credit purchase page
+2. Tap a credit pack
+3. Buy it","「Monetize_Credit_Appear」 from = $feature_name, sku = $sku_id
+「Monetize_Credit_Buy」 from, sku
+「Monetize_Credit_Pay」 from, sku, status = succeed",P1,"R-112, R-113, R-114","REQ-003: credits may be bought; tell the user the pack and price before the final tap. from = $feature_name is not ticked for iOS in the sheet, but the KC lists it for both platforms. Q-8: from Mine iOS sent mine_credit.",new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-142,IAP packs and credits,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Tap the credit balance on Mine
+2. Claim the free credits there
+3. Claim them in the credit shop and the credit center","「Credit_View_Appear」 from = tabBar_mine_credit
+「Credit_Free_Claim」 from = mine_credit / credit_shop / credit_center",P2,"R-134, R-135",,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-143,IAP packs and credits,"1. Free user (「Debug Subscription Plan」 = Free)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Open the credit center
+2. Claim each task you can finish (share an artwork, follow on IG, follow on YT, invite a friend)","「CreditCenter_View_Appear」 once per visit
+「CreditCenter_Task_Claim」 task_type = share_artwork / follow_ig / follow_yt / invite_friend",P2,"R-136, R-137",,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-150,Pro+ user,"1. Pro+ user (「Debug Subscription Plan」 = Pro+)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Open the VIP Benefit page on the 「Mine」 tab
+2. Scroll to the bottom
+3. Tap a feature's media
+4. Tap 「View more」 under it","「VIPBenefit_View」 once
+「VIPBenefit_Item_Appear」 feature = each item shown
+Step 2: 「VIPBenefit_Scroll」 once
+Step 3: 「VIPBenefit_Item_Tap」 click = the feature
+Step 4: 「VIPBenefit_Item_Tap」 click = view_more",P2,"R-118, R-119, R-120, R-121",On iOS only Pro+ users see the VIP Benefit page.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-151,Pro+ user,"1. Pro+ user (「Debug Subscription Plan」 = Pro+)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Open the credit purchase page from the VIP Benefit page
+2. Open AI Edit Agent from the VIP Benefit page","「Monetize_Credit_Appear」 from = vip_benefit_page
+「AIEditAgent_Entry_Appear」 from = vip_benefit_page",P2,"R-112, R-184",,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-161,Other prompts and dialogs,"1. Free user with credits (「Debug Subscription Plan」 = Free)
+2. The Halloween campaign is live in the app
+3. 「Demo Server」 ON, iPhone system log capture running","1. Trigger the game from a feature
+2. Tap each button (skip, close, collect the spooks, see collection, don't show again today)","「TrickOrTreat_Result」 feature, result = trick / treat, trick_style, bonus_pack
+「TrickOrTreat_Tap」 button = each tapped",P1,"R-129, R-130",Not reached while the campaign is not live (the last one ran in October and November). KC code docs: iOS names the events TrickOrTreat_MainPage_* (Q-5).,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-162,Other prompts and dialogs,"1. Free user, signed out
+2. 「Demo Server」 ON, iPhone system log capture running",Sign in from Settings,「Account_SignIn_success」 from = setting,P2,R-115,The user signs in (never the agent). KC code docs: iOS sends Account_Signin_Success (Q-5). from = launcher_reinstall needs a reinstall while signed in: not reached.,new,"REQ-024: first iOS table, from the Android row read against iOS"
+TC-163,Other prompts and dialogs,"1. No subscription on the App Store account (「Debug Subscription Plan」 = As System)
+2. 「Demo Server」 ON, iPhone system log capture running","1. Relaunch the app
+2. Read the events of the whole run","Events the app sends that the spec lacks are listed for PM (e.g. 「ImageToVideo_Reuse_Click」, 「VideoTransfer_Pack_Generate」, 「AIHeadshotV3_Generate_Status」)",P3,R-003,"Information, not a failure.",new,"REQ-024: first iOS table, from the Android row read against iOS"

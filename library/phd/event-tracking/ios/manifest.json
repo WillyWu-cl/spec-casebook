@@ -1,0 +1,30 @@
+{
+  "feature": "phd/event-tracking",
+  "platform": "ios",
+  "title": "Event tracking (Mixpanel / UMA)",
+  "version": 1,
+  "approved_at": "2026-12-31T06:08:46.458Z",
+  "draft": "20261231-111332",
+  "draft_src": "05aac2a5ae440d26",
+  "spec_folder": "specs/2026-12-29",
+  "spec_files": [
+    {
+      "name": "PHDM-Event-2026-NEW.xlsx",
+      "sha256": "437792033eef1b2453f56df9e59ecaafbdd239aceb343b569d918793ad7ed522",
+      "bytes": 900610
+    }
+  ],
+  "spec_set_sha256": "cb80322c3693db8b44613c3adf511f5c2d683ed87b572a2008fbd12aef81cf7c",
+  "cases": 91,
+  "history": [
+    {
+      "version": 1,
+      "approved_at": "2026-12-31T06:08:46.458Z",
+      "spec_set_sha256": "cb80322c3693db8b44613c3adf511f5c2d683ed87b572a2008fbd12aef81cf7c",
+      "draft": "20261231-111332",
+      "cases": 91,
+      "csv": "cases.csv",
+      "requirements": "requirements.md"
+    }
+  ]
+}

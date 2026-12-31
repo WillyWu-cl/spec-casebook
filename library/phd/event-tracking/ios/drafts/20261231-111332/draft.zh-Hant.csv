@@ -1,0 +1,459 @@
+﻿﻿編號,區塊,前置條件,操作步驟,預期結果,優先度,規格對應,備註,變更,變更原因
+TC-001,Log 擷取與目的地,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 跑完本表的所有流程
+2. 用 `log-check.ts check` 為 log 評分","UMA log 裡的每個事件，Mixpanel log 裡都有且參數相同，反過來也一樣
+每個事件名稱都符合 ^(_?[A-Z][a-zA-Z0-9]+){3}$
+每個參數都讀得到，且只有規格為該事件列出的參數
+每個參數名稱都是 snake_case",P1,"R-001, R-002, R-003, R-007, R-008",計分列：判定結果取自整個流程的 log-check/summary.md。Q-1：iOS 上目前只知道 Mixpanel 的 log 行，log-check.ts 也還沒有 iOS 的目的地。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-002,Log 擷取與目的地,1. 「Demo Server」 ON，已開始擷取 iPhone 系統 log,"1. 在「Debug Subscription Plan」 = Free 的狀態下，開啟 Launcher 和另一個分頁
+2. 改設為 Pro，回到 Launcher，再開啟另一個分頁
+3. 改設為 Pro+，回到 Launcher，再開啟另一個分頁","步驟 1：每個事件都帶有 subscription_plan = free
+步驟 2–3：每個事件都帶有 subscription_plan = paid",P1,"R-004, R-006",不要重新啟動：debug 訂閱方案會變回 As System。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-003,Log 擷取與目的地,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 把設定 › 外觀設為「Light」
+2. 改設為「Dark」
+3. 到 iOS 設定關閉此 App 的通知
+4. 回到 App
+5. 把「Debug Subscription Plan」設為 Pro
+6. 改設為 Pro+","appearance_mode = light，接著是 dark
+push_authorized = false
+subscription_paid_plan = free，接著是 pro，再來是 pro_plus",P3,R-005,Q-2：記錄 iOS log 的哪裡看得到 user property。測完後把通知重新開啟。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-004,Log 擷取與目的地,"1. 已解除安裝 App，再安裝要測的版本
+2. 第一次啟動前就已開始擷取 iPhone 系統 log","1. 啟動 App
+2. 回應通知與同意條款的彈出視窗
+3. 走完新用戶介紹，直到它的 Premium 頁面","「Launcher_Opening_End」 content = $content_id 或 IAP
+「Monetize_Subscription_Appear」 from = open_intro_new，feature = update_intro_new_user",P2,"R-101, R-155",「Demo Server」要等第一次啟動後才能開啟。KC #b964da6831a3（未結）：update_intro_new_user 這個拼法。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-005,Log 擷取與目的地,"1. 已安裝舊版 AdHoc 版本並開啟過兩次
+2. 已開始擷取 iPhone 系統 log","1. 在上面覆蓋安裝要測的版本
+2. 啟動 App
+3. 點升級介紹的 CTA","「OpenIntro_upgradevideo_Appear」 feature = $feature_name
+「OpenIntro_upgradevideo_Click」 feature = $feature_name
+接著開啟的功能會帶 from = opening_intro_upgrade_user",P2,"R-116, R-117",要用次版本號較低的舊版：iOS 上只更新修訂版號不會出現介紹。KC 程式文件：iOS 送的名稱是 OpenIntro_UpgradeVideo_*（Q-5）。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-010,Launcher 首頁,"1. App Store 帳號沒有任何訂閱（「Debug Subscription Plan」 = As System）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 重新啟動 App
+2. 關閉所有彈出視窗
+3. 把 Launcher 捲到最底","「Launcher_Wall_Appear」一次
+「Launcher_TopBanner_Appear」 banner = [$banner_id]
+「Launcher_Shortcut_Appear」 shortcut = 畫面上顯示的每個捷徑
+「Launcher_SeasonalBanner_Appear」 style = 畫面上顯示的每張卡片
+畫面上有顯示的區塊，各送出對應的「Launcher_Content_Appear」、「Launcher_Trendy_Appear」、「Launcher_AITool_Appear」與「Launcher_Banner_Appear」",P1,"R-138, R-158, R-141, R-147, R-139, R-143, R-153, R-156",Home 的 AI 工具格有兩頁，要滑一次。KC 程式文件在目前的 iOS Launcher 上找不到 Launcher_Banner 區塊。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-011,Launcher 首頁,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 看 Home 上的 AI 工具格
+2. 點「AI Removal」","步驟 1：AI Removal 的「Launcher_Shortcut_Appear」 shortcut = object_removal（送功能名稱，不是 GUID）
+步驟 2：「Launcher_Shortcut_Tap」 shortcut = object_removal，和 Appear 送一樣的值
+進入功能後，下一個帶 from 參數的事件 from = Launcher_Shortcut",P1,"R-141, R-142",KC #446fbc9af5cf：兩個事件都送功能名稱。KC 程式文件：iOS 目前送的是 GUID。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-012,Launcher 首頁,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log",點最上方的 banner,"「Launcher_TopBanner_Tap」 banner = 所點 banner 的 [$banner_id]
+開啟的頁面回報 from = Launcher_TopBanner",P2,R-159,,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-013,Launcher 首頁,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log",點一張季節活動 banner 卡片,"「Launcher_SeasonalBanner_Tap」 style = 該卡片的 $style_id
+開啟的功能回報 from = Launcher_SeasonalBanner",P2,R-148,,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-014,Launcher 首頁,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 在季節活動區塊點「View all」
+2. 在該頁點一個範本","步驟 1：「Launcher_SeasonalBanner_Appear」 category_view_all = $category_id
+步驟 1：「Launcher_TrendingContentPage_Appear」 style = $style_id
+步驟 2：「Launcher_TrendingContentPage_Tap」 style = 該範本的 $style_id
+步驟 2：開啟的功能回報 from = seasonal_banner_view_all",P2,"R-145, R-146",Q-10：KC 程式文件顯示 iOS 的 category_view_all 在 Tap 事件上，規格則列在 Appear 上。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-015,Launcher 首頁,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log",點一個 Trendy 項目,"「Launcher_Trendy_Tap」 style = $style_id
+開啟的功能回報 from = Launcher_Trendy",P2,R-144,,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-016,Launcher 首頁,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log",點一個 AI 工具項目,"「Launcher_AITool_Tap」 style = $style_id
+開啟的功能回報 from = Launcher_SmartAITool",P2,R-154,,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-017,Launcher 首頁,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log",點一個 Launcher 內容項目（功能試用 / AI magic 卡片）,「Launcher_Content_Tap」 content = 該項目的 $feature_name 或 $content_id,P2,R-140,KC 程式文件：有些項目 iOS 送的是項目的 GUID。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-018,Launcher 首頁,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log",點一個 Launcher banner,「Launcher_Banner_Tap」 banner = [$banner_id],P2,R-157,Launcher 沒顯示這類區塊時就測不到（KC 程式文件在目前的 iOS Launcher 上找不到）。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-021,Launcher 首頁,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. App 內的 Halloween 活動正在進行中
+3. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 點 Launcher 的浮動按鈕
+2. 在合集頁點一個功能","步驟 1：「Launcher_FloatingButton_Tap」一次
+步驟 1：「Launcher_CollectionPage_Appear」 from = Launcher_FloatingButton
+步驟 2：「Launcher_CollectionPage_Tap」 feature = $feature_name，若該項目會開啟大型預覽則帶 style = $style_id
+步驟 2：開啟的功能回報 from = Launcher_CollectionPage",P1,"R-160, R-162, R-163",活動未上線時測不到（上一次活動在十月到十一月）。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-022,Launcher 首頁,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. App 內的 Halloween 活動正在進行中
+3. 「Demo Server」 ON，已開始擷取 iPhone 系統 log",把 Launcher 的浮動按鈕拖到別的位置,「Launcher_FloatingButton_Drag」每拖一次送一次,P3,R-161,活動未上線時測不到（上一次活動在十月到十一月）。,新增,REQ-024：iOS 專屬案例
+TC-023,Launcher 首頁,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. App 內的 Halloween 活動正在進行中
+3. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 從合集頁開啟賓果頁
+2. 完成一條線
+3. 一步同時完成兩條線","步驟 1：「Launcher_BingoPage_Appear」 from = Launcher_CollectionPage
+步驟 2：「Launcher_BingoPage_Bingo」一次
+步驟 3：「Launcher_BingoPage_Bingo」兩次",P1,"R-164, R-165",要用活動裡的功能產生內容才能完成連線，會消耗點數。活動未上線時測不到（上一次活動在十月到十一月）。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-024,Launcher 首頁,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. App 內的 Halloween 活動正在進行中
+3. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 開啟 My AI Artwork
+2. 從那裡開啟賓果頁",「Launcher_BingoPage_Appear」 from = Artwork,P2,R-164,活動未上線時測不到（上一次活動在十月到十一月）。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-025,Launcher 首頁,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 已允許通知
+3. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 開始一次 Image to Video 產生
+2. 把 App 切到背景，等到完成通知出現
+3. 點該通知","「Push_View_Click」一次，push_type = local_notificaiton 或 remote_notification
+push_source = app_local 或 msr，需和 push_type 對應",P2,R-122,KC 程式文件：iOS 目前不排任何本機通知，請記錄實際收到的是哪種 push_type。「local_notificaiton」是規格上的拼法。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-026,Launcher 首頁,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 已對這支 iPhone 發送伺服器（MSR）推播
+3. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 點該推播
+2. 改用 deep link 會開啟活動合集頁的推播重複一次","步驟 1：「Push_View_Click」 push_type = remote_notification，push_source = msr，push_id = [$push_id]，deeplink = [$deeplink]
+步驟 2：「Launcher_CollectionPage_Appear」 from = PushNotification",P2,"R-122, R-162",從 MSR 頁面的 QA Test Push 面板發送（push-notification skill）。步驟 2 需要有進行中的活動頁面。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-027,Launcher 首頁,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log",找到並點選另一個 CyberLink App 的推廣內容,"「Promote_App_Appear」 app = VividAI / VividCut / Promeo
+「Promote_App_Tap」 app = 同一個 app",P3,"R-123, R-124",Q-4,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-030,AI Videos 與 AI Photos 分頁,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log",開啟「AI Videos」分頁,"「AIVideos_Wall_Appear」一次
+「AIVideos_Content_Appear」 feature = image_to_video / ai_anime_video / my_artwork，style = $style_id
+「AIVideo_Feature_Appear」 feature = $feature_name / my_artwork",P2,"R-166, R-167, R-171",,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-031,AI Videos 與 AI Photos 分頁,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 在「AI Videos」點一個內容項目
+2. 返回
+3. 在「AI Videos」點一個功能","步驟 1：「AIVideos_Content_Tap」 feature = 該項目的 feature，style = $style_id
+步驟 3：「AIVideo_Feature_Tap」 feature = 所點的功能
+開啟的功能回報 from = AIVideo",P2,"R-168, R-172",,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-032,AI Videos 與 AI Photos 分頁,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 開啟「AI Photos」分頁
+2. 點一個功能
+3. 返回後點「My Artwork」","步驟 1：「AIMagicStudio_Feature_Appear」 feature = 畫面上顯示的每個功能
+步驟 2：「AIMagicStudio_Feature_Tap」 feature = 所點的功能，之後在該功能內 from = AIPhoto
+步驟 3：「AIMagicStudio_Feature_Tap」 feature = my_artwork",P2,"R-169, R-170",,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-035,UGC,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 開啟「Discover」分頁
+2. 點一個內容項目
+3. 在預覽畫面點「Use」","步驟 1：「UGC_Content_Appear」 feature，style = 畫面上顯示的每個項目
+步驟 2：「UGC_Content_Tap」 feature，該項目的 style
+步驟 3：「UGC_Content_Use」 feature，該項目的 style",P2,"R-218, R-219, R-220",ai_creative_studio、ai_try_on、character_motion_swap 與 image_to_video 的項目都要各測一次。KC 程式文件：iOS 有定義 UGC_Content_Use，但找不到呼叫它的地方。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-036,UGC,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 套用一個 UGC 風格，不修改 prompt 直接產生
+2. 套用另一個，修改 prompt 後再產生","步驟 1：「UGC_Content_Generate」 feature、style，prompt = <empty string>
+步驟 2：「UGC_Content_Generate」 prompt = 修改後的文字
+mode / upload_apparel_photo_quantity / video_length 依該功能實際使用的情況帶出",P2,R-221,每個功能各產生一次：ai_creative_studio、ai_try_on、character_motion_swap、image_to_video。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-037,UGC,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log",在 UGC 預覽畫面點創作者連結（藍勾勾）,「UGC_Hyperlink_Tap」 feature、style，user = $user_id,P3,R-222,,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-040,GenAI 功能,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 從 Home 的 AI 工具格開啟 AI Creative Studio
+2. 選一個範本並上傳一張照片
+3. 點「Generate」
+4. 儲存結果","步驟 3：「GenAI_Feature_Generate」 feature = ai_creative_studio，style = 該範本的 $style_id，is_customize = false，from = Launcher_Shortcut，free_quantity = true / false
+步驟 3：「AICreativeStudio_Generate_Status」 generate_status = succeed，style
+步驟 4：「GenAI_Result_Save」 feature = ai_creative_studio，style",P1,"R-173, R-212, R-174",,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-041,GenAI 功能,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 開啟 AI Creative Studio 的「Custom」
+2. 選 GPT Image 2 並輸入 prompt 後產生
+3. 選 Nano Banana 並輸入 prompt 後產生","步驟 2：style 要看得出選的模型版本（例如 GPT Image 2，而不只是 ChatGPT），prompt = 輸入的文字
+步驟 3：style 要看得出選的模型版本（例如 Nano Banana 2，而不只是 Gemini），prompt = 輸入的文字
+有改自訂選項時，is_customize = true 且 customize_config = $json_string",P1,"R-173, R-212",KC #cb1553424801：確切的 style 值由 RD 提案，等 RD 改好再驗。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-042,GenAI 功能,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 用 Female 風格產生 AI Try-On
+2. 用 Male 風格產生
+3. 用 Pet & Doll 風格產生
+4. 用 Custom 並上傳 2 張服裝照片產生
+5. 儲存其中一個結果","「GenAI_Feature_Generate」 feature = ai_try_on，category = female / male / pet&doll
+「AITryOn_Generate_Status」帶 category、style，generate_status = succeed
+步驟 4：upload_apparel_photo_quantity = 2
+步驟 5：「GenAI_Result_Save」 feature = ai_try_on",P1,"R-173, R-174, R-213",KC 程式文件：iOS 的 status 事件沒有列出 category 和 upload_apparel_photo_quantity。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-043,GenAI 功能,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 用 Female 風格產生 AI Hairstyle
+2. 用 Male 風格產生
+3. 產生 Hair Volume","feature = ai_hairstyle，之後是 hair_volume
+「AIHairStyle_Generate_Status」 category = female / male，style，generate_status = succeed",P2,"R-173, R-214",KC 程式文件：iOS 的 status 事件沒有列出 category。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-045,GenAI 功能,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 用範例影片產生 Character Motion Swap
+2. 保留影片背景，產生 AI Video Try-On
+3. 儲存兩個結果","feature = character_motion_swap，帶 sample_video、video_length
+feature = ai_video_try_on，帶所選的 mode
+兩者的「GenAI_Result_Save」都帶 feature、style、model",P2,"R-173, R-174",規格註明 iOS 的 mode 記成 move / mix mode（Q-7）。KC 程式文件：iOS 的 Character Motion Swap 還會送 VideoTransfer_Pack_Generate / VideoTransfer_Result_Save。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-046,GenAI 功能,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 產生 AI Glow Up
+2. 產生 AI Group Shot 並儲存","「GenAI_Feature_Generate」 feature = ai_glow_up、ai_group_shot，各自都帶 style
+「GenAI_Result_Save」 feature = ai_group_shot",P2,"R-173, R-174",,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-047,GenAI 功能,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 產生 AI Background
+2. 產生 AI Expand
+3. 用 prompt 產生 AI Replace
+4. 用參考圖產生 AI Replace","feature = ai_background、ai_expand（帶 expand_ratio）、ai_replace
+步驟 3：replace_mode = prompt
+步驟 4：replace_mode = ref_image",P2,R-173,iOS 已不再提供 AI Scene 和 Image Fusion（KC 程式文件）。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-048,GenAI 功能,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 在 AI Art 用「Realistic Art」類別的風格產生
+2. 用「Artistic Art」的風格產生
+3. 用「Character」的風格產生
+4. 用「Fantasy 3D」的風格產生","「ArtisticAvatar_Result_Generate」 used_styles = [$style_id]、from
+category = realistic_art、artistic_art、character、fantasy_3D，每一步各一個",P2,R-208,AI Sketch、AI Anime 和 AI Cartoon 現在都是 AI Art 的這些類別。GenAI_Feature_Generate 是否也適用，要等 KC #c1ca54406085。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-049,GenAI 功能,"1. 有點數的 Pro+ 用戶（「Debug Subscription Plan」 = Pro+）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 在 AI Enhance ›「Advanced」強化一張照片
+2. 儲存結果","「GenAI_Feature_Generate」 feature = ai_enhance_advanced
+「AIEnhanceAdvanced_Generate_Status」 generate_status = succeed
+「GenAI_Result_Save」 feature = ai_enhance_advanced",P2,"R-173, R-174, R-216",iOS 上「Advanced」只開放給 Pro+。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-050,GenAI 功能,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 從「AI Videos」分頁開啟 Cinematic Reel Creator
+2. 產生一支 reel
+3. 套用先前的圖片再產生一次
+4. 儲存 reel","「GenAI_Feature_Generate」 feature = cinematic_reel_creator，from = AIVideo
+步驟 2：is_previous_images_applied = false
+步驟 3：is_previous_images_applied = true
+步驟 4：「GenAI_Result_Save」 feature = cinematic_reel_creator",P1,"R-173, R-174",版本有提供再次套用先前圖片時，才做步驟 3。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-051,GenAI 功能,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 從 Home 的 AI 工具格開啟 AI Replace 後返回
+2. 再從「AI Photos」分頁開啟
+3. 產生",「GenAI_Feature_Generate」 from = AIPhoto（以最後一次進入的來源為準）,P2,R-173,,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-052,GenAI 功能,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 開始一次 AI Creative Studio 產生
+2. 在結果回來之前開啟飛航模式","「AICreativeStudio_Generate_Status」 generate_status = general_failed
+點數依 App 畫面所示退回",P2,R-212,不強制測 nsfw_failed：伺服器有回傳時才會回報。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-053,GenAI 功能,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 已有用 prompt 和用參考圖做出的 AI Replace 結果各一個
+3. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 在結果頁點「Replace More」並產生
+2. 在結果頁點「Generate More」
+3. 在 My Artwork 的結果點「Replace More」並產生
+4. 對用參考圖做出的結果執行步驟 3","步驟 1：「Replace_More_Generate」 replace_mode = prompt_resultpage
+步驟 2：「Replace_GenerateMore_Generate」 replace_mode = prompt
+步驟 3：「Replace_More_Generate」 replace_mode = prompt_artwork
+步驟 4：「Replace_More_Generate」 replace_mode = ref_image_artwork",P2,"R-206, R-207",KC 程式文件：iOS 有定義 Replace_GenerateMore_Generate，但找不到呼叫它的地方。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-054,GenAI 功能,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 用一次性免費試用產生 AI Art
+2. 改用點數再產生一次
+3. 儲存一個結果","「ArtisticAvatar_Result_Generate」 used_styles、category、from
+步驟 1：free_quantity = true
+步驟 2：free_quantity = false
+「ArtisticAvatar_Generate_Status」 category、style，generate_status = succeed
+步驟 3：「ArtisticAvatar_Result_Save」 used_styles、category",P2,"R-208, R-215, R-209",,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-055,GenAI 功能,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 用單一人臉的照片套範本產生 AI Face Swap
+2. 用雙人臉的照片加自訂人臉產生
+3. 兩個結果都儲存","「FaceSwap_Result_Generate」 used_styles = [$style_id]，接著是 custom
+face = 1，接著是 2
+free_quantity = true / false，from 依實際使用的入口帶出
+步驟 3：「FaceSwap_Result_Save」的 used_styles 和 face 與產生時相同",P2,"R-210, R-211",KC 程式文件：iOS 送的名稱是 Faceswap_Result_*（Q-5）。,新增,REQ-024：iOS 專屬案例
+TC-060,Image to Video 與影片組合包,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 從 Home 的 AI 工具格開啟 Image to Video
+2. 用單人照片、標準畫質、選一個風格產生
+3. 儲存影片","「ImageToVideo_Result_Generate」 duration，quality = standard，used_styles = [$style_id]，mode = 1_solo_photo，from = Launcher_Shortcut
+「ImageToVideo_Result_Save」帶相同的值，另外加上 model = [model guid]，bgm = on / off，input_mode = single",P1,"R-195, R-196",Q-9：KC 程式文件指出 iOS 送的 duration 帶有「s」字尾。規格註明 iOS 的 model 送的是伺服器的 model 參數，不是 CMS GUID。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-061,Image to Video 與影片組合包,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 用起始與結束照片、pro 畫質、自訂 prompt 產生
+2. 用一張雙人照片並關閉 BGM 產生
+3. 各自儲存","步驟 1：input_mode = start_end，quality = pro，used_styles = custom，prompt = 輸入的文字，mode = 2_solo_photos
+步驟 2：mode = 1_duo_photo，bgm = off
+duration 為 4 / 5 / 6 / 8 / 10 / 12 / 15 其中之一",P2,"R-195, R-196",起始與結束照片模式只有 Custom 才有提供。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-062,Image to Video 與影片組合包,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 產生一組 Headshot 組合包
+2. 儲存一張大頭照","「Headshot_Pack_Generate」 plan = $number_of_images，used_styles
+「Headshot_Result_Save」 used_styles",P3,"R-230, R-231",,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-063,Image to Video 與影片組合包,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 產生一組 AI Anime Video 組合包
+2. 儲存影片","「AnimeVideo_Pack_Generate」 plan = $number_of_sec，used_styles，from
+「AnimeVideo_Result_Save」 used_styles",P3,"R-232, R-233",,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-070,AI Edit Agent,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 從 Home 的 AI 工具格開啟 AI Edit Agent
+2. 從頂部 banner 進入
+3. 從「AI Photos」分頁進入
+4. 從編輯室進入
+5. 從 My Artwork 進入",「AIEditAgent_Entry_Appear」 from = Launcher_Shortcut、Launcher_TopBanner、AIPhoto、EditRoom、Artwork，每個入口各送一筆,P1,R-184,頂部 banner 這一步需要 Launcher 上有 AI Edit Agent 的 banner。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-071,AI Edit Agent,"1. 還有免費聊天次數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 加入一張帶標籤的照片
+2. 輸入需求並點「Send」
+3. 等待圖片回覆","「AIEditAgent_Request_Sent」 trigger_source = user_input、request_text = 輸入的文字、is_first_chat = true、input_image_count = 1、image_tag_used = true
+「AIEditAgent_Response_Received」 trigger_source = user_input、response_type = text / image、response_status = succeed
+「AIEditAgent_Generate_Status」 generate_status = succeed，並帶有 tool_type、prompt",P1,"R-185, R-186, R-217",sheet 上 iOS 的 image_tag_used 沒有打勾，但 KC 兩個平台都有列，iOS 程式也有送。,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-072,AI Edit Agent,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 點選歡迎頁的建議並送出
+2. 再點另一個建議，修改文字後送出","步驟 1：trigger_source = welcome_suggestion_pool、request_text = 建議的標題
+步驟 2：trigger_source = user_input",P2,"R-185, R-186",,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-073,AI Edit Agent,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log",送出照片分析後提供的建議,「AIEditAgent_Request_Sent」與「AIEditAgent_Response_Received」的 trigger_source 都是 analysis_suggestion_pool,P2,R-185,,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-074,AI Edit Agent,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log",在靈感庫選一個風格並送出,「AIEditAgent_Request_Sent」 trigger_source = inspiration_library、inspiration_style = $style_id、inspiration_category = $category_id,P1,R-185,,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-075,AI Edit Agent,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 請 agent 產生一段影片
+2. 對影片回覆按讚
+3. 儲存影片","「AIEditAgent_Response_Received」 response_type = video
+「AIEditAgent_ResponseFeedback_Click」 response_type = video
+「AIEditAgent_Result_Save」 result_type = video",P1,"R-186, R-190, R-187",,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-076,AI Edit Agent,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 對文字回覆點 👍
+2. 對圖片回覆點 👎",「AIEditAgent_ResponseFeedback_Click」 feedback_type 依序為 like、dislike，且各自帶有該則回覆的 trigger_source、trigger_source_details、response_type、response_details,P2,R-190,,新增,REQ-024：第一版 iOS 表格，由 Android 版該列對照 iOS 改寫
+TC-077,AI Edit Agent,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 在 agent 房間儲存一張圖片結果
+2. 在 My Artwork 儲存一筆 agent 結果",「AIEditAgent_Result_Save」 from 依序為 agent_feature_room、artwork，result_type = image,P1,R-187,,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-078,AI Edit Agent,"1. 已用完 3 次免費聊天的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 送出第 4 次需求
+2. 點彈出視窗的升級 CTA，再返回
+3. 再送一次，然後點關閉","「AIEditAgent_Dialog_Appear」 trigger_source = free_user_free_chats_exhausted
+步驟 2：「AIEditAgent_Dialog_Click」 cta_type = upgrade_premium
+步驟 3：「AIEditAgent_Dialog_Click」 cta_type = close",P1,"R-188, R-189",狀態不可逆：要排在所有需要免費聊天次數的案例（TC-071–TC-077）之後再跑。在點數除錯頁按 Clear UUID，可以重新得到一個全新的免費用戶。,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-079,AI Edit Agent,"1. 免費聊天次數已用完，且點數不足以支付一次需求的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log",送出一次需求,"「AIEditAgent_Dialog_Appear」 trigger_source = credits_insufficient
+「AIEditAgent_Dialog_Click」對應所點的 CTA",P2,"R-188, R-189",在點數除錯頁按 Clear UUID，可以得到一個 0 點的免費用戶。,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-080,AI Edit Agent,"1. 當天 10 次免費聊天已用完的 Pro 用戶（「Debug Subscription Plan」 = Pro）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 再送一次需求
+2. 點彈出視窗上的一個按鈕","「AIEditAgent_Dialog_Appear」 trigger_source = pro_user_free_chats_exhausted
+「AIEditAgent_Dialog_Click」帶相同的 trigger_source，cta_type = 所點的按鈕",P2,"R-006, R-188, R-189",,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-168,AI Edit Agent,"1. 當天 30 次免費聊天已用完的 Pro+ 用戶（「Debug Subscription Plan」 = Pro+）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 再送一次需求
+2. 點彈出視窗上的一個按鈕","「AIEditAgent_Dialog_Appear」 trigger_source = pro_plus_user_free_chats_exhausted
+「AIEditAgent_Dialog_Click」帶相同的 trigger_source，cta_type = 所點的按鈕",P2,"R-006, R-188, R-189",彈出視窗本身顯示的是伺服器忙碌。,新增,REQ-024：iOS 專屬案例
+TC-081,AI Edit Agent,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 在尚未安裝 PowerDirector 的情況下，進到 agent 的 PowerDirector 推廣並點選
+2. 安裝 PowerDirector 後重複一次",「AIEditAgent_Xpromote_Appear」與「AIEditAgent_Xpromote_Tap」的 pdrm_install 依序為 false、true,P2,"R-192, R-191",從 App Store 安裝 PowerDirector 是免費的，但安裝前要先詢問。,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-090,編輯室,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 將一張有人臉和天空的照片匯入編輯室
+2. 依序點每個分頁：Quick Actions、Edit、Enhance、Portrait、Effects","「Photo_User_Import」 user_photo_background = indoor / outdoor，user_photo_potrait = single / multiple / others
+「Photo_Tab_Appear」 tab = Edit / Enhance / Portrait / Effect
+「Photo_Tab_Click」 tab = 每次點的分頁",P2,"R-204, R-200, R-201",KC 程式文件：iOS 送的是 user_photo_portrait（Q-5），多張人臉時送「mulitple」。Spec 沒有列出 Quick Actions 的 tab 值，請記錄實際送出的值。,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-091,編輯室,"1. 有點數的 Pro+ 用戶（「Debug Subscription Plan」 = Pro+）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 開啟 Cutout 並套用
+2. 在「Standard」套用 AI Enhance（先 General，再 Portrait）
+3. 在「Advanced」套用 AI Enhance
+4. 在 Adjustments › Light 開啟 AI Exposure
+5. 開啟「Generative AI」，用 AI Removal 移除一個大型物件
+6. 套用自訂濾鏡
+7. 在 Adjustments 使用主體偵測","「Photo_Feature_Appear」 feature = cutout_cut、ai_enhance、ai_exposure、ai_removal_gai
+「Photo_Feature_Apply」 feature = cutout_cut、custom_filter、subject_detection
+步驟 2–3：每次增強「Photo_Feature_Apply」都送兩次，feature = ai_enhance 以及 feature = 該情境（std_general / std_portrait / advanced_*）",P2,"R-197, R-198",KC #762cb24496bc（未結案）只跟 Android 的 cutout 有關。,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-092,編輯室,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 在 AI Removal 點「Remove」
+2. 點選已上傳的自訂濾鏡
+3. 點 Image to Video 的「View all」
+4. 點 Adjustment 裡的主體偵測",「Photo_Feature_Click」 feature = ai_removal、custom_filter、i2v_view_all、adjustment_subject_detection,P2,R-202,,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-167,編輯室,"1. Pro+ 用戶（「Debug Subscription Plan」 = Pro+）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 在「Advanced」開啟 AI Enhance
+2. 開啟 AI Removal
+3. 關閉「Generative AI」
+4. 再打開","步驟 1：「Photo_Feature_Appear」 feature = ai_enhance_pro_plus
+步驟 3：「Photo_Feature_Click」 feature = gai_removal_pro_off
+步驟 4：「Photo_Feature_Click」 feature = gai_removal_pro_on",P1,"R-197, R-202",僅 iOS。,新增,REQ-024：iOS 專屬案例
+TC-093,編輯室,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 套用快速動作（Auto、Subject、Retouch、Background、Presets）以及一個濾鏡
+2. 儲存照片","「Photo_Result_Save」 used_features = [用過的功能]，包含 quick_action_auto / _subject / _retouch / _background / _presets
+used_quick_action_* 與 used_filters = 用到的 id",P2,R-199,快速動作「Sky」與「Wire」只有照片適用時才會出現。,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-094,編輯室,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 儲存一張照片並停在儲存頁
+2. 點一個社群圖示
+3. 在儲存頁點「to video」","步驟 1：「SavePage_Media_Appear」 social_media = 每個顯示的圖示（instagram / facebook / X / line / snapchat / tiktok / threads / pinterest / more）
+步驟 2：「SavePage_Media_Tap」送出 1 次
+步驟 3：「Photo_Feature_Click」 feature = save_page_2video",P1,"R-125, R-126, R-202",Sheet 上 iOS 沒有打勾，但 KC 兩個平台都有列出這些事件，iOS 程式碼也會送出。,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-170,編輯室,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 在尚未安裝 PowerDirector 的情況下儲存一張照片
+2. 在儲存頁點 PowerDirector 推廣
+3. 安裝 PowerDirector
+4. 再儲存一張照片","步驟 2：「SavePage_Xpromo_Tap」 pdrm_install = false
+步驟 4：「SavePage_Xpromo_Appear」 pdrm_install = true",P3,"R-127, R-128",Sheet 上 iOS 沒有打勾，但 iOS 程式碼兩個事件都會送，值是 1 / 0（Q-9）。Spec 沒有定下 Tap 事件的參數名稱。安裝前要先詢問。,新增,REQ-024：iOS 專屬案例
+TC-095,編輯室,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log",在 My Artwork 對一筆結果點「Reuse」,「Artwork_Reuse_Click」送出 1 次,P3,R-203,KC 程式文件在 iOS 找不到這個事件；Image to Video 送的是 ImageToVideo_Reuse_Click。,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-096,編輯室,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 去背一個主體並存成貼圖
+2. 讓照片動起來（Animate）並儲存","「Cutout_Result_Save」帶有 used_features 與 used_* 的 id
+「Animate_Result_Save」帶有 used_features 與 used_* 的 id",P3,"R-224, R-223",,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-101,Swipe Collage 與 Collage,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 在 Swipe Collage 的兩頁中使用貼紙、相框、紋理背景、AI Enhance 與 AI Removal
+2. 儲存兩頁
+3. 改用純色背景再做一次","「SwipeCollage_Result_Save」 used_feature = stickers、frame、ai_enhance / ai_enhance_advanced、ai_removal / ai_removal_gai（依實際使用）
+used_background = texture_background，之後是 solid_background
+used_stickers = [$sticker_id]
+ratio = $ratio，pages = 2（實際儲存的頁數），style = 最先開啟的範本的 $style_id",P1,R-176,Sheet 上 iOS 有打 RD 勾，但 KC 程式文件在 iOS 找不到這個事件。版本沒有 Swipe Collage 時列為 Blocked。,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-102,Swipe Collage 與 Collage,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 在 Collage 開啟並套用 replace、水平翻轉、垂直翻轉、adjust 與濾鏡
+2. 使用圖庫相片後儲存","「Collage_Feature_Appear」與「Collage_Feature_Apply」 feature = 各個功能
+「Collage_Result_Save」帶有 used_collage、used_filters，used_stocks = [getty] / [unsplash]",P3,"R-225, R-226, R-227",,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-110,相機、影片與證件照,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 開啟 Camera，套用濾鏡與一個妝容
+2. 拍一張照片並儲存","「Camera_Shutter_Tap」送出 1 次
+「Camera_Result_Save」帶有 used_features、used_filters、used_makeup_* 的 id
+不會送出「Photo_Result_Save」（iOS 只送 Camera_Result_Save）",P3,"R-228, R-229",,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-169,相機、影片與證件照,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 開啟 Camera 並套用一個 AR 貼圖
+2. 拍一張照片並儲存","「Camera_Result_Save」的 used_features 包含 ar_sticker
+used_arsticker = $arsticker_id",P3,R-229,僅 iOS。,新增,REQ-024：iOS 專屬案例
+TC-111,相機、影片與證件照,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 從某個影片結果開啟影片編輯
+2. 加入貼圖、文字與音樂
+3. 儲存一段 5 秒的影片","「Video_Room_Appear」 from = 該功能
+「Video_Result_Save」帶有 used_features、used_stickers、used_fonts、used_music，video_duration = 5（整數）",P2,"R-193, R-194",Sheet 上 iOS 有打 RD 勾，但 KC 程式文件在 iOS 找不到這兩個事件。,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-112,相機、影片與證件照,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 在 ID Photo 開啟並套用尺寸與顏色
+2. 儲存","「IDPhoto_Feature_Appear」 / 「IDPhoto_Feature_Apply」 feature = size、color
+「IDPhoto_Result_Save」帶有 used_color，used_size = <width>x<height>",P3,"R-234, R-235, R-236",,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-130,訂閱,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 從 Launcher 的 Premium 圖示開啟 Premium 頁
+2. 從 Settings 進入
+3. 從 Mine › 點數進入
+4. 從點數商店進入
+5. 從媒體選擇器的 banner 進入","「Monetize_Subscription_Appear」 room = launcher、settings、mine_credit、creditshop、media_picker，並依 spec 所列帶有 from、feature、sku
+iap_layout = R-101 列出的 iOS layout 之一
+is_no_credit、review_version 與 is_block_screenshot 帶的是清單內的值",P1,"R-006, R-101",,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-165,訂閱,"1. Pro 用戶（「Debug Subscription Plan」 = Pro）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 在 AI Enhance › 「Advanced」點「Enhance」，開啟 Premium 頁
+2. 在 AI Removal 打開「Generative AI」，開啟 Premium 頁","「Monetize_Subscription_Appear」 iap_layout = pro_upgrade_pro_plus
+步驟 1：feature = ai_enhance_pro_plus
+步驟 2：feature = ai_removal_gai",P1,"R-006, R-101",步驟 1：第一次點的時候會先跳出升級彈出視窗。,新增,REQ-024：iOS 專屬案例
+TC-166,訂閱,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 有特賣活動進行中
+3. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 在 Launcher 開啟任一頁面再關閉，直到跳出特賣插頁廣告畫面
+2. 點它的購買按鈕",「Monetize_Subscription_Appear」 feature = sale_promo_popup，sku = 該特賣的 $sku_id,P1,R-101,Q-6：20.16.7 在這裡送的是 iap_layout = campaign_sale。,新增,REQ-024：iOS 專屬案例
+TC-131,訂閱,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 在編輯室套用 AI Removal 與 AI Enhance，然後點儲存
+2. 套用付費貼圖與付費濾鏡，然後點儲存","「Monetize_Subscription_Appear」 room = photo，feature = 該功能，iap_trigger_by = Premium tag / Paid style applied / Try before buy dialog
+used_stickers / used_filters = 用到的 id",P1,R-101,,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-134,訂閱,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 在 Cinematic Reel Creator 使用付費範本
+2. 點開啟 Premium 頁的按鈕",「Monetize_Subscription_Appear」 feature = cinematic_reel_creator,P1,R-101,Sheet 上標示 used_reel_creator 在 iOS 未實作。,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-135,訂閱,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 沒有訂閱的 App Store 帳號
+3. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 在 Premium 頁點年訂閱方案
+2. 取消 App Store 付款視窗","「Monetize_Subscription_Buy」 sku = $sku_id，trial = true / false，並帶有該頁的 room、from 與 feature
+「Monetize_Subscription_Pay」 status = failed，error = cancel",P1,"R-102, R-103",REQ-003：iOS 的訂閱流程停在 App Store 付款視窗，絕不可確認付款。,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-137,訂閱,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 開啟 Premium 頁並點關閉按鈕
+2. 點「Wait, don't leave」彈出視窗的主要按鈕
+3. 取消 App Store 付款視窗","步驟 1：「Monetize_IAPDialog_Appear」有該優惠的地區 dialog_layout = wait_dont_leave_202605，否則為 wait_dont_leave_202508
+步驟 2：「Monetize_IAPDialog_Click」帶相同的 dialog_layout，優惠版 button = claim，否則為 continue",P1,"R-108, R-109",停在 App Store 付款視窗（REQ-003）。,新增,REQ-024：iOS 專屬案例
+TC-138,訂閱,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 在沒有該優惠的地區開啟 Premium 頁並點關閉按鈕
+2. 點文字彈出視窗的訂閱按鈕
+3. 取消 App Store 付款視窗","步驟 1：「Monetize_DontLeave_Appear」 sku = $sku_id
+步驟 2：「Monetize_DontLeave_Click」 sku = $sku_id，click = [subscribe]",P2,"R-110, R-111",Q-3：KC 程式文件在 iOS 找不到呼叫的地方。,新增,REQ-024：iOS 專屬案例
+TC-140,IAP 單次購買包與點數,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 開啟單次購買包頁面（例如 Image to Video 購買包）
+2. 點購買
+3. 取消 App Store 付款視窗
+4. 完成購買","步驟 1：「Monetize_IAP_Appear」 from = $feature_name / image_to_video
+步驟 2：「Monetize_IAP_Buy」帶有 from
+步驟 3：「Monetize_IAP_Pay」 status = failed
+步驟 4：「Monetize_IAP_Pay」 status = succeed",P1,"R-105, R-106, R-107",REQ-003：可以購買 IAP 購買包；最後一次點選前，要先告知使用者品項與價格。,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-141,IAP 單次購買包與點數,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 從 GenAI 功能開啟點數購買頁
+2. 點選一個點數包
+3. 完成購買","「Monetize_Credit_Appear」 from = $feature_name、sku = $sku_id
+「Monetize_Credit_Buy」帶有 from、sku
+「Monetize_Credit_Pay」帶有 from、sku，status = succeed",P1,"R-112, R-113, R-114",REQ-003：可以購買點數；最後一次點選前，要先告知使用者點數包與價格。Sheet 上 iOS 的 from = $feature_name 沒有打勾，但 KC 兩個平台都有列出。Q-8：從 Mine 進入時 iOS 送的是 mine_credit。,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-142,IAP 單次購買包與點數,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 在 Mine 點點數餘額
+2. 在那裡領取免費點數
+3. 在點數商店與點數中心也各領取一次","「Credit_View_Appear」 from = tabBar_mine_credit
+「Credit_Free_Claim」 from = mine_credit / credit_shop / credit_center",P2,"R-134, R-135",,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-143,IAP 單次購買包與點數,"1. 免費用戶（「Debug Subscription Plan」 = Free）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 開啟點數中心
+2. 領取每個能完成的任務（分享作品、追蹤 IG、追蹤 YT、邀請好友）","「CreditCenter_View_Appear」每次進入送出 1 次
+「CreditCenter_Task_Claim」 task_type = share_artwork / follow_ig / follow_yt / invite_friend",P2,"R-136, R-137",,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-150,Pro+ 用戶,"1. Pro+ 用戶（「Debug Subscription Plan」 = Pro+）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 在「Mine」分頁開啟 VIP Benefit 頁
+2. 捲到最底
+3. 點某個功能的媒體
+4. 點它下方的「View more」","「VIPBenefit_View」送出 1 次
+「VIPBenefit_Item_Appear」 feature = 每個顯示的項目
+步驟 2：「VIPBenefit_Scroll」送出 1 次
+步驟 3：「VIPBenefit_Item_Tap」 click = 該功能
+步驟 4：「VIPBenefit_Item_Tap」 click = view_more",P2,"R-118, R-119, R-120, R-121",iOS 上只有 Pro+ 用戶看得到 VIP Benefit 頁。,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-151,Pro+ 用戶,"1. Pro+ 用戶（「Debug Subscription Plan」 = Pro+）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 從 VIP Benefit 頁開啟點數購買頁
+2. 從 VIP Benefit 頁開啟 AI Edit Agent","「Monetize_Credit_Appear」 from = vip_benefit_page
+「AIEditAgent_Entry_Appear」 from = vip_benefit_page",P2,"R-112, R-184",,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-161,其他提示與彈出視窗,"1. 有點數的免費用戶（「Debug Subscription Plan」 = Free）
+2. App 內的萬聖節活動進行中
+3. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 從某個功能觸發遊戲
+2. 逐一點每個按鈕（略過、關閉、收集 spook、查看收藏、今天不再顯示）","「TrickOrTreat_Result」帶有 feature、result = trick / treat、trick_style、bonus_pack
+「TrickOrTreat_Tap」 button = 所點的每個按鈕",P1,"R-129, R-130",活動沒開時無法進到（上一檔在 10 月與 11 月）。KC 程式文件：iOS 把這些事件命名為 TrickOrTreat_MainPage_*（Q-5）。,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-162,其他提示與彈出視窗,"1. 已登出的免費用戶
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log",從 Settings 登入,「Account_SignIn_success」 from = setting,P2,R-115,由使用者自己登入（agent 絕不代為登入）。KC 程式文件：iOS 送的是 Account_Signin_Success（Q-5）。from = launcher_reinstall 需要在已登入狀態下重新安裝 App，無法測到。,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫
+TC-163,其他提示與彈出視窗,"1. App Store 帳號沒有訂閱（「Debug Subscription Plan」 = As System）
+2. 「Demo Server」 ON，已開始擷取 iPhone 系統 log","1. 重新啟動 App
+2. 查看整輪執行的事件",App 送出但 spec 沒有列的事件，要整理給 PM（例如「ImageToVideo_Reuse_Click」、「VideoTransfer_Pack_Generate」、「AIHeadshotV3_Generate_Status」）,P3,R-003,僅供參考，不算失敗。,新增,REQ-024：第一版 iOS 表，依 Android 案例對照 iOS 改寫

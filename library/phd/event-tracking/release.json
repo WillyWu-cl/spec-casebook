@@ -6,5 +6,9 @@
   "android": {
     "standalone": true,
     "note": "Kept apart from every version (user, 2026-12-29): event tracking is tested on every build, not for one roadmap item. Was 20.19.0 「Log events: AP send data to Uma for Mixpanel sunset project」."
+  },
+  "ios": {
+    "standalone": true,
+    "note": "Kept apart from every version, as the Android table is (user, 2026-12-29: event tracking is tested on every build, not for one roadmap item)."
   }
 }
