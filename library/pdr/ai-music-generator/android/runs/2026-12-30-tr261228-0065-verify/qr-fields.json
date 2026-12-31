@@ -1,0 +1,12 @@
+{
+ "Template": "Standard Report",
+ "Short Description": "17.1.0.2612281 - Bug verify report (ETHAN_HSU)",
+ "Test Result": "PDR-A - Bug verification [OK=1, Fail=0]",
+ "Testing Date": "2026/12/30",
+ "Product Version": "17.1.0",
+ "Build Day": "1228",
+ "Build No.": "2612281",
+ "Operation System": "Android 15",
+ "Test Result Details": "a. Device: Samsung Galaxy A53 (SM-A5360) / Android 15\n\nb. Build: 17.1.0.2612281 (TR261228-0065), APK from the TR (MD5 checked)\n\nc. Server: Stage\n\nd. Account: cltqauiap2@gmail.com (Free)\n\ne. Tested by: AI agent (Claude Opus 5.6) driving the phone\n\nf. Scope: the eBugs created by ETHAN_HSU in this TR's verify list, tested against RD's newest resolve notes\n\ng. OK (1)\ng1. DRA262612P0257 - unselecting 「Drill」 removes only 「Drill」, and 「Sexy Drill」 stays whole and selected (2/2); the Mood tag 「Sexy」 is not selected\n\nh. FAIL (0)\n\ni. Other observations, not filed (1)\ni1. AI Music Generator: typing 「K-Pop」 selects the Genre tag 「Pop」. 「K-Pop」 is not one of the 36 Genre tags, so the longest-tag rule does not cover it.\n\nj. Evidence: screenshots and logs are attached to each eBug and named in its Reason.",
+ "DRA262612P0257  [OK]": "Verified OK with build (v17.1.0.2612281) on Samsung Galaxy A53 (SM-A5360) / Android 15\nEvidence: {17.1.0.2612281_DRA262612P0257_01_both_selected.png} {17.1.0.2612281_DRA262612P0257_02_drill_unselected.png} {17.1.0.2612281_DRA262612P0257_03_sexy_drill_still_selected.png} {17.1.0.2612281_DRA262612P0257_04_mood_sexy_not_selected.png}"
+}

@@ -1,0 +1,18 @@
+[
+ {
+  "bug": "DRA262612P0257",
+  "status": "TRCreated",
+  "creator": "ETHAN_HSU",
+  "resolvedIn": [
+   "17.1.0.2612281"
+  ],
+  "resolve": {
+   "RootCause": "AIMusicPromptTagSynchronizer matched a tag as any whole word, so the \"Drill\" inside \"Sexy Drill\" was a match too.\n\nUnselecting Drill removed both, and the \"Sexy\" left behind matched the Mood tag Sexy and selected it",
+   "Solution": "Longest tag wins: a whole match that sits inside a whole match of a longer tag in the catalog belongs to that tag, for contains, appending, removing and selectedTags; removing now deletes the matched ranges with their adjacent comma instead of a regex replace",
+   "Function": "Low - AI Music Generator tag sync only; typing a longer tag (e.g. \"K-Pop\") no longer also selects a shorter tag inside it (e.g. \"Pop\")",
+   "Changeset": "PR: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/4602"
+  },
+  "resolveCount": 1,
+  "comments": []
+ }
+]

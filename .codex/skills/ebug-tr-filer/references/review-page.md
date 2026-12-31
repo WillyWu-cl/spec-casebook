@@ -87,7 +87,10 @@ The context box is not optional polish: on 09-09 a reviewer's note re-framed "th
 existed only in the reviewer's head. Ask for it per finding, and **rewrite the body from what comes back** rather
 than filing your original wording.
 
-Persist the controls in `localStorage` (wrapped in try/catch) and give the page a **Copy decisions**
+Persist in `localStorage` (wrapped in try/catch) only what the reviewer changed, each with the proposal it was
+changed from, so a page built again shows its new proposals and names, per field, a choice the reviewer made on the
+old one (「Use my choice」 / 「Keep the new proposal」; 2026-12-29: the first render's values were kept and came back
+over a rebuilt page). Give the page a **Copy decisions**
 button (it copies with `document.execCommand("copy")` on the selected textarea first, then
 `navigator.clipboard.writeText`, and only then asks for Cmd+C, saying why: an app's preview pane refuses the
 Clipboard API, user 2026-11-11) that emits a markdown table of `# / Sev / Belong / Type / UX check / Action / Short Description / Note`, so

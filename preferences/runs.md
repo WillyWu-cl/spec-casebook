@@ -108,17 +108,36 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   *What a segment does* step 1, run step 3).
 - **Codex usage in the run folder (2026-12-15).** A run made with Codex keeps its AI usage in
   `<run dir>/tokens-codex.jsonl`, written by `run-log.ts <run dir> usage --write` on the computer that ran it and
-  committed with the run; `usage` prints both ledgers per segment, each weighed by its own model's price ratios
+  committed with the run; `usage` prints both ledgers per segment, each weighed by its own vendor's fixed weights
   (`run.md` › *Time and token summary*).
 - **To do after every test on a device (2026-12-10).** The last step of every run on a phone or computer (a full
   run, a recheck, an MUI run, a design check's captures, a TR's bug verification), finished, stopped or blocked, is
   the `whats-next` refresh of that product and platform's 「To do」 summary (`run.md` › *Knowledge during a run*,
   `whats-next/SKILL.md` › *When*).
-- **Files to the hub after every test on a device (2026-12-11; during it 2026-12-17).** Right after the To do
+- **Files to the hub after every test on a device (2026-12-11; during it 2026-12-17; the whole feature kept 2026-12-30).** Right after the To do
   refresh, send the feature's files to the hub: `node scripts/hub.ts push <product>/<feature>`; report its one line;
   a failure is reported once, never retried in a loop, and never holds the wrap-up. It is the wrap-up step `hub`
   (`n/a` where `hub.json` names no hub). During the run `run-log.ts` sends by itself: nothing to do, and never a
   reason to wait (`run.md` › *Knowledge during a run*).
+- **UI Difference and Observation are results (user, 2026-12-30).** The function works and the screen differs from
+  the spec or the Design: `UI Difference`, like a Fail (a disposition, its eBug, its steps, carried forward, its own
+  Dashboard column). The expected result was met and something else worth a look was seen: `Observation`, like a
+  Pass with a note. Missing or broken behavior stays a Fail; a finding of no row stays `observe`
+  (`analysis.md` verdict rule 4, `run.md` step 2, `scripts/lib/results.ts`).
+- **Each computer says how it sends; always is the rule (user, 2026-12-30).** Files go to the hub by themselves and
+  the wrap-up's push is not asked about, unless that computer's own setting says otherwise: read `node
+  scripts/hub.ts send` before a push. `ask`: the push lists, the agent shows the list and sends with `--yes` only
+  after the user's yes. `manual`: no push and no question. Only its user changes it (`hub.md` › *How this computer
+  sends*).
+- **A push by hand takes the narrowest scope and can be read first (2026-12-30).** `hub.ts push --run <run dir>`
+  sends one run with the table it ran, `<product>/<feature>/<platform>` one table without the spec originals;
+  `--dry-run` lists each file as new or newer with its size, `--offline` the same with the hub not asked.
+  `SPEC_AGENT_V2_NO_HUB` stops one process's own background pushes and fetches, never a push typed by hand
+  (`hub.md`).
+- **Results recorded outside the run log are imported, not converted by hand (2026-12-30).** `run-log.ts <run dir>
+  import <file> [--shots <folder>] [--map …]` records them and copies the evidence in; a result word that is not
+  the log's is given a meaning with `--map` by the run rules, never guessed and never left as its own verdict
+  (`hub.md` › *Results recorded outside the run log*).
 - **Who is running it (2026-12-16).** A table's owner on To do is whoever filed its eBugs; before the first segment
   of a run on a table with no owner on record, ask the user once for the name and save it, never guess
   (`run.md` › *Before a run*).

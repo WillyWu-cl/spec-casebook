@@ -1,5 +1,5 @@
 // Plan-usage figures shared by the Progress page (plan-page.ts) and the Design tab (design-page.ts), so both show the
-// same numbers for the same messages: the price-ratio weight of a message, a run folder's active spans, the account
+// same numbers for the same messages: the weight of a message, a run folder's active spans, the account
 // snapshots of runs/usage.jsonl and their increments, and the token-rate estimate calibrated in
 // library/usage-calibration.json, shared by every feature (plan-page.ts header has the method). Every figure here is in
 // the stored unit, plan-% × the reading's proMultiplier; the pages show each one only as a share of a 6.25× seat
@@ -11,7 +11,11 @@ import { addMsg, zero, type Msg, type U } from '../token-usage.ts';
 
 export const IDLE = 15 * 60_000, H5 = 5 * 3_600_000, WEEK = 7 * 24 * 3_600_000;
 export type Span = { a: number; b: number; phase: string; seg: string };
-// Price-ratio weight of a message: the proxy for how much plan usage it cost.
+// Weight of a message: the proxy for how much plan usage it cost. Fixed units, not the current prices (2026-12-30):
+// these were the API price ratios of the Claude models before Opus 5.5, where a cache read costs 0.05 of input
+// (0.025 on Fable 5.1 and 5.2). The seat calibration (library/usage-calibration.json) and the effort model
+// (library/effort-model.json) are measured in these units, so a weight changes only together with both. The seat
+// readings of October to December 2026 could not tell 0.05 from 0.1 (fit error 40-50% at either).
 export const W = { input: 1, cacheWrite: 1.25, cacheRead: 0.1, output: 5 };
 export const weight = (m: Msg | U) => m.input * W.input + m.cacheWrite * W.cacheWrite + m.cacheRead * W.cacheRead + m.output * W.output;
 // Messages sorted by time plus prefix sums of their weights.

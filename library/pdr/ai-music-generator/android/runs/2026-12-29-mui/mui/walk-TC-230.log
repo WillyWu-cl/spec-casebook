@@ -1,0 +1,1723 @@
+## ai-magic-music-card-any-language
+clicked id layout_ai_magic
+waited 6
+finger-dragged 12 steps
+waited 3
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-230-card.png
+✓ 5 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/ai-magic-music-card-any-language.steps)
+## mui-walk-1-form
+tapped 290 1570
+found after 2 s: btn_try_it_now | btn_try_it_now | 158,1996,764,152
+waited 2
+โปรแกรมสร้างเพลง AI
+สร้างเพลงใหม่ตั้งแต่แรกและปรับแต่งได้อย่างอิสระ
+AI
+[CheckBox] ไม่ต้องแสดงข้อความนี้อีก
+ลองใช้เลย
+→ screenshots/TC-230-demo.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | full_screen_container |  |  | 0,88,1080,2177
+ImageView | iv_back |  |  | 23,127,135,135
+LinearLayout | title_area |  |  | 68,379,944,171
+TextView | tv_title | โปรแกรมสร้างเพลง AI |  | 201,379,677,98
+TextView | tv_sub_title | สร้างเพลงใหม่ตั้งแต่แรกและปรับแต่งได้อย่างอิสระ |  | 68,488,944,62
+ViewPager | vp_preview |  |  | 158,723,764,957
+FrameLayout | cv_background |  |  | 158,723,764,957
+FrameLayout | playerView |  |  | 158,723,764,957
+FrameLayout | exo_ad_overlay |  |  | 158,723,764,957
+FrameLayout | exo_overlay |  |  | 158,723,764,957
+FrameLayout | exo_content_frame |  |  | 158,723,764,957
+FrameLayout | exo_subtitles |  |  | 158,723,764,957
+TextView | demo_shortcut_ai_tag | AI |  | 181,746,68,45
+ViewGroup | button_area |  |  | 158,1853,764,295
+CheckBox | dont_show_again_checkbox | ไม่ต้องแสดงข้อความนี้อีก |  | 158,1853,546,135 | unchecked
+LinearLayout | btn_try_it_now |  |  | 158,1996,764,152
+TextView | tv_try_it_now | ลองใช้เลย |  | 158,1996,764,152
+clicked id btn_try_it_now
+found after 11 s: tv_credit_hint | Charge 5 credits per song | 113,2125,854,46
+waited 2
+24656
+อธิบายความคิดของคุณ
+[EditText] Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction
+Vocal
+0/5000
+ประเภท
+อารมณ์
+ธีม
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+การตั้งค่า
+ความยาวเพลงโดยประมาณ
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-230-form.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,1590
+LinearLayout | layout_content |  |  | 45,257,990,1556
+LinearLayout | prompt_section |  |  | 45,257,990,740
+TextView | tv_prompt_title | อธิบายความคิดของคุณ |  | 45,257,990,59
+LinearLayout | layout_prompt_card |  |  | 45,339,990,658
+ViewGroup | layout_prompt_text |  |  | 79,373,922,338
+EditText | et_prompt | Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction |  | 79,373,922,338
+ViewGroup | layout_prompt_control |  |  | 79,745,922,59
+TextView | tv_vocal | Vocal |  | 79,748,98,53
+Switch | switch_vocal |  |  | 200,745,112,59 | unchecked
+TextView | tv_word_count | 0/5000 |  | 802,752,109,46
+ImageView | iv_trash |  |  | 945,747,56,56 | disabled
+View | view_prompt_divider |  |  | 79,838,922,3
+LinearLayout | category_pills |  |  | 79,875,706,77
+LinearLayout | layout_genre_pill |  |  | 79,875,246,77
+TextView | tv_genre_pill | ประเภท |  | 113,886,128,55
+ImageView | iv_genre_chevron |  |  | 252,891,45,45
+LinearLayout | layout_mood_pill |  |  | 348,875,245,77
+TextView | tv_mood_pill | อารมณ์ |  | 382,886,127,55
+ImageView | iv_mood_chevron |  |  | 520,891,45,45
+LinearLayout | layout_theme_pill |  |  | 616,875,169,77
+TextView | tv_theme_pill | ธีม |  | 653,886,45,55
+ImageView | iv_theme_chevron |  |  | 709,891,45,45
+LinearLayout | reference_image_section |  |  | 45,1053,990,226
+LinearLayout | layout_reference_image_title |  |  | 45,1053,990,57
+TextView | tv_reference_image_title | Import Reference Image(0/10) |  | 45,1053,577,57
+TextView | tv_reference_image_optional | (Optional) |  | 633,1056,163,51
+LinearLayout | layout_reference_image_empty |  |  | 45,1133,990,146
+ImageView | iv_reference_image_empty_add |  |  | 79,1172,68,68
+TextView | tv_reference_image_empty_hint | Add images to shape your music’s style and mood. |  | 170,1185,831,42
+LinearLayout | settings_section |  |  | 45,1335,990,478
+TextView | tv_settings_title | การตั้งค่า |  | 45,1335,990,59
+LinearLayout | layout_settings_card |  |  | 45,1417,990,396
+LinearLayout | layout_length_row |  |  | 79,1462,922,126
+ViewGroup | layout_length_header |  |  | 79,1462,922,53
+TextView | tv_length_title | ความยาวเพลงโดยประมาณ |  | 79,1462,829,53
+TextView | tv_length_value | 01:30 |  | 908,1462,93,51
+SeekBar | slider_length | 60.0 |  | 79,1518,922,70
+LinearLayout | layout_song_count_row |  |  | 79,1644,922,124
+ViewGroup | layout_song_count_header |  |  | 79,1644,922,51
+TextView | tv_song_count_title | Number of song |  | 79,1644,901,51
+TextView | tv_song_count_value | 2 |  | 980,1644,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,1698,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124 | disabled
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+clicked id layout_genre_pill
+found after 0 s: tv_tag_chip | อะคูสติก | 146,1001,123,48
+waited 1
+24656
+อธิบายความคิดของคุณ
+[EditText] Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction
+Vocal
+0/5000
+ประเภท
+อารมณ์
+ธีม
+อะคูสติก
+แอมเบียนท์
+คริสต์มาส
+คันทรี่
+ดริลล์
+ดรัมแอนด์เบส
+อิเล็คทรอนิกา
+ฮิปฮอป
+เจอร์ซีย์คลับ
+โลไฟฮิปฮอป
+ป๊อป
+อาร์แอนด์บี
+เรเกตอน
+เทคเฮาส์
+โตเกียวไนท์ป๊อป
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+การตั้งค่า
+ความยาวเพลงโดยประมาณ
+01:30
+60.0
+Generate Song
+10
+Number of song
+2
+Charge 5 credits per song
+1.0
+→ screenshots/TC-230-genre.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,2042
+LinearLayout | layout_content |  |  | 45,257,990,2008
+LinearLayout | prompt_section |  |  | 45,257,990,1218
+TextView | tv_prompt_title | อธิบายความคิดของคุณ |  | 45,257,990,59
+LinearLayout | layout_prompt_card |  |  | 45,339,990,1136
+ViewGroup | layout_prompt_text |  |  | 79,373,922,338
+EditText | et_prompt | Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction |  | 79,373,922,338
+ViewGroup | layout_prompt_control |  |  | 79,745,922,59
+TextView | tv_vocal | Vocal |  | 79,748,98,53
+Switch | switch_vocal |  |  | 200,745,112,59 | unchecked
+TextView | tv_word_count | 0/5000 |  | 802,752,109,46
+ImageView | iv_trash |  |  | 945,747,56,56 | disabled
+View | view_prompt_divider |  |  | 79,838,922,3
+LinearLayout | category_pills |  |  | 79,875,706,77
+LinearLayout | layout_genre_pill |  |  | 79,875,246,77 | selected
+TextView | tv_genre_pill | ประเภท |  | 113,886,128,55 | selected
+ImageView | iv_genre_chevron |  |  | 252,891,45,45 | selected
+LinearLayout | layout_mood_pill |  |  | 348,875,245,77
+TextView | tv_mood_pill | อารมณ์ |  | 382,886,127,55
+ImageView | iv_mood_chevron |  |  | 520,891,45,45
+LinearLayout | layout_theme_pill |  |  | 616,875,169,77
+TextView | tv_theme_pill | ธีม |  | 653,886,45,55
+ImageView | iv_theme_chevron |  |  | 709,891,45,45
+ScrollView | scroll_tag_chips |  |  | 79,986,922,444
+ViewGroup | layout_tag_chips |  |  | 79,986,922,444
+LinearLayout | layout_tag_chip |  |  | 79,986,224,79
+ImageView | iv_tag_chip_add |  |  | 101,1008,34,34
+TextView | tv_tag_chip | อะคูสติก |  | 146,1001,123,48
+LinearLayout | layout_tag_chip |  |  | 326,986,265,79
+ImageView | iv_tag_chip_add |  |  | 348,1008,34,34
+TextView | tv_tag_chip | แอมเบียนท์ |  | 393,1001,164,48
+LinearLayout | layout_tag_chip |  |  | 614,986,241,79
+ImageView | iv_tag_chip_add |  |  | 636,1008,34,34
+TextView | tv_tag_chip | คริสต์มาส |  | 681,1001,140,48
+LinearLayout | layout_tag_chip |  |  | 79,1088,185,79
+ImageView | iv_tag_chip_add |  |  | 101,1110,34,34
+TextView | tv_tag_chip | คันทรี่ |  | 146,1103,84,48
+LinearLayout | layout_tag_chip |  |  | 287,1088,189,79
+ImageView | iv_tag_chip_add |  |  | 309,1110,34,34
+TextView | tv_tag_chip | ดริลล์ |  | 354,1103,88,48
+LinearLayout | layout_tag_chip |  |  | 499,1088,295,79
+ImageView | iv_tag_chip_add |  |  | 521,1110,34,34
+TextView | tv_tag_chip | ดรัมแอนด์เบส |  | 566,1103,194,48
+LinearLayout | layout_tag_chip |  |  | 79,1190,294,79
+ImageView | iv_tag_chip_add |  |  | 101,1212,34,34
+TextView | tv_tag_chip | อิเล็คทรอนิกา |  | 146,1205,193,48
+LinearLayout | layout_tag_chip |  |  | 396,1190,205,79
+ImageView | iv_tag_chip_add |  |  | 418,1212,34,34
+TextView | tv_tag_chip | ฮิปฮอป |  | 463,1205,104,48
+LinearLayout | layout_tag_chip |  |  | 624,1190,277,79
+ImageView | iv_tag_chip_add |  |  | 646,1212,34,34
+TextView | tv_tag_chip | เจอร์ซีย์คลับ |  | 691,1205,176,48
+LinearLayout | layout_tag_chip |  |  | 79,1292,282,79
+ImageView | iv_tag_chip_add |  |  | 101,1314,34,34
+TextView | tv_tag_chip | โลไฟฮิปฮอป |  | 146,1307,181,48
+LinearLayout | layout_tag_chip |  |  | 384,1292,165,79
+ImageView | iv_tag_chip_add |  |  | 406,1314,34,34
+TextView | tv_tag_chip | ป๊อป |  | 451,1307,64,48
+LinearLayout | layout_tag_chip |  |  | 572,1292,259,79
+ImageView | iv_tag_chip_add |  |  | 594,1314,34,34
+TextView | tv_tag_chip | อาร์แอนด์บี |  | 639,1307,158,48
+LinearLayout | layout_tag_chip |  |  | 79,1394,222,36
+ImageView | iv_tag_chip_add |  |  | 101,1416,34,14
+TextView | tv_tag_chip | เรเกตอน |  | 146,1409,121,21
+LinearLayout | layout_tag_chip |  |  | 324,1394,232,36
+ImageView | iv_tag_chip_add |  |  | 346,1416,34,14
+TextView | tv_tag_chip | เทคเฮาส์ |  | 391,1409,131,21
+LinearLayout | layout_tag_chip |  |  | 579,1394,334,36
+ImageView | iv_tag_chip_add |  |  | 601,1416,34,14
+TextView | tv_tag_chip | โตเกียวไนท์ป๊อป |  | 646,1409,233,21
+LinearLayout | reference_image_section |  |  | 45,1531,990,226
+LinearLayout | layout_reference_image_title |  |  | 45,1531,990,57
+TextView | tv_reference_image_title | Import Reference Image(0/10) |  | 45,1531,577,57
+TextView | tv_reference_image_optional | (Optional) |  | 633,1534,163,51
+LinearLayout | layout_reference_image_empty |  |  | 45,1611,990,146
+ImageView | iv_reference_image_empty_add |  |  | 79,1650,68,68
+TextView | tv_reference_image_empty_hint | Add images to shape your music’s style and mood. |  | 170,1663,831,42
+LinearLayout | settings_section |  |  | 45,1813,990,452
+TextView | tv_settings_title | การตั้งค่า |  | 45,1813,990,59
+LinearLayout | layout_settings_card |  |  | 45,1895,990,370
+LinearLayout | layout_length_row |  |  | 79,1940,922,126
+ViewGroup | layout_length_header |  |  | 79,1940,922,53
+TextView | tv_length_title | ความยาวเพลงโดยประมาณ |  | 79,1940,829,53
+TextView | tv_length_value | 01:30 |  | 908,1940,93,51
+SeekBar | slider_length | 60.0 |  | 79,1996,922,70
+LinearLayout | layout_song_count_row |  |  | 79,2122,922,124
+ViewGroup | layout_song_count_header |  |  | 79,2122,922,51
+TextView | tv_song_count_title | Number of song |  | 79,2122,901,51
+TextView | tv_song_count_value | 2 |  | 980,2122,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,2176,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124 | disabled
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+tapped 190 1020
+waited 1
+24656
+อธิบายความคิดของคุณ
+[EditText] อะคูสติก
+Vocal
+8/5000
+ประเภท
+อารมณ์
+ธีม
+แอมเบียนท์
+คริสต์มาส
+คันทรี่
+ดริลล์
+ดรัมแอนด์เบส
+อิเล็คทรอนิกา
+ฮิปฮอป
+เจอร์ซีย์คลับ
+โลไฟฮิปฮอป
+ป๊อป
+อาร์แอนด์บี
+เรเกตอน
+เทคเฮาส์
+โตเกียวไนท์ป๊อป
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+การตั้งค่า
+ความยาวเพลงโดยประมาณ
+01:30
+60.0
+Generate Song
+10
+Number of song
+2
+Charge 5 credits per song
+1.0
+→ screenshots/TC-230-genre-on.png/.txt
+clicked id layout_mood_pill
+waited 2
+24656
+อธิบายความคิดของคุณ
+[EditText] อะคูสติก
+Vocal
+8/5000
+ประเภท
+อารมณ์
+ธีม
+โกรธเกรี้ยว
+มืดมน
+สง่า
+ยูโฟเรีย
+ตลกและแปลก
+มีความสุข
+เปี่ยมความหวัง
+สบายๆ
+สงบ
+โรแมนติก
+เสียใจ
+น่ากลัว
+เซ็กซี่
+ระทึกขวัญ
+ยุ่งและวุ่นวาย
+ชวนฝัน
+เอพิค
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+การตั้งค่า
+ความยาวเพลงโดยประมาณ
+01:30
+60.0
+Generate Song
+10
+Number of song
+2
+Charge 5 credits per song
+1.0
+→ screenshots/TC-230-mood.png/.txt
+ScrollView | scroll_tag_chips |  |  | 79,986,922,444
+ViewGroup | layout_tag_chips |  |  | 79,986,922,444
+LinearLayout | layout_tag_chip |  |  | 79,986,260,79
+ImageView | iv_tag_chip_add |  |  | 101,1008,34,34
+TextView | tv_tag_chip | โกรธเกรี้ยว |  | 146,1001,159,48
+LinearLayout | layout_tag_chip |  |  | 362,986,184,79
+ImageView | iv_tag_chip_add |  |  | 384,1008,34,34
+TextView | tv_tag_chip | มืดมน |  | 429,1001,83,48
+LinearLayout | layout_tag_chip |  |  | 569,986,155,79
+ImageView | iv_tag_chip_add |  |  | 591,1008,34,34
+TextView | tv_tag_chip | สง่า |  | 636,1001,54,48
+LinearLayout | layout_tag_chip |  |  | 747,986,211,79
+ImageView | iv_tag_chip_add |  |  | 769,1008,34,34
+TextView | tv_tag_chip | ยูโฟเรีย |  | 814,1001,110,48
+LinearLayout | layout_tag_chip |  |  | 79,1088,305,79
+ImageView | iv_tag_chip_add |  |  | 101,1110,34,34
+TextView | tv_tag_chip | ตลกและแปลก |  | 146,1103,204,48
+LinearLayout | layout_tag_chip |  |  | 407,1088,240,79
+ImageView | iv_tag_chip_add |  |  | 429,1110,34,34
+TextView | tv_tag_chip | มีความสุข |  | 474,1103,139,48
+LinearLayout | layout_tag_chip |  |  | 670,1088,306,79
+ImageView | iv_tag_chip_add |  |  | 692,1110,34,34
+TextView | tv_tag_chip | เปี่ยมความหวัง |  | 737,1103,205,48
+LinearLayout | layout_tag_chip |  |  | 79,1190,200,79
+ImageView | iv_tag_chip_add |  |  | 101,1212,34,34
+TextView | tv_tag_chip | สบายๆ |  | 146,1205,99,48
+LinearLayout | layout_tag_chip |  |  | 302,1190,160,79
+ImageView | iv_tag_chip_add |  |  | 324,1212,34,34
+TextView | tv_tag_chip | สงบ |  | 369,1205,59,48
+LinearLayout | layout_tag_chip |  |  | 485,1190,236,79
+ImageView | iv_tag_chip_add |  |  | 507,1212,34,34
+TextView | tv_tag_chip | โรแมนติก |  | 552,1205,135,48
+LinearLayout | layout_tag_chip |  |  | 744,1190,189,79
+ImageView | iv_tag_chip_add |  |  | 766,1212,34,34
+TextView | tv_tag_chip | เสียใจ |  | 811,1205,88,48
+LinearLayout | layout_tag_chip |  |  | 79,1292,198,79
+ImageView | iv_tag_chip_add |  |  | 101,1314,34,34
+TextView | tv_tag_chip | น่ากลัว |  | 146,1307,97,48
+LinearLayout | layout_tag_chip |  |  | 300,1292,178,79
+ImageView | iv_tag_chip_add |  |  | 322,1314,34,34
+TextView | tv_tag_chip | เซ็กซี่ |  | 367,1307,77,48
+LinearLayout | layout_tag_chip |  |  | 501,1292,249,79
+ImageView | iv_tag_chip_add |  |  | 523,1314,34,34
+TextView | tv_tag_chip | ระทึกขวัญ |  | 568,1307,148,48
+LinearLayout | layout_tag_chip |  |  | 79,1394,290,36
+ImageView | iv_tag_chip_add |  |  | 101,1416,34,14
+TextView | tv_tag_chip | ยุ่งและวุ่นวาย |  | 146,1409,189,21
+LinearLayout | layout_tag_chip |  |  | 392,1394,204,36
+ImageView | iv_tag_chip_add |  |  | 414,1416,34,14
+TextView | tv_tag_chip | ชวนฝัน |  | 459,1409,103,21
+LinearLayout | layout_tag_chip |  |  | 619,1394,177,36
+ImageView | iv_tag_chip_add |  |  | 641,1416,34,14
+TextView | tv_tag_chip | เอพิค |  | 686,1409,76,21
+clicked id layout_theme_pill
+waited 2
+24656
+อธิบายความคิดของคุณ
+[EditText] อะคูสติก
+Vocal
+8/5000
+ประเภท
+อารมณ์
+ธีม
+โฆษณาและเทรลเลอร์
+ตลก
+ทำอาหาร
+สารคดี
+เกม
+ช่วงเทศกาลวันหยุด
+สำหรับเด็ก
+สร้างแรงบันดาลใจและให้กำลังใจ
+กีฬาและแอ็คชั่น
+การท่องเที่ยว
+วล็อก
+งานแต่งงานและโรแมนติก
+การออกอากาศ
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+การตั้งค่า
+ความยาวเพลงโดยประมาณ
+01:30
+60.0
+Generate Song
+10
+Number of song
+2
+Charge 5 credits per song
+1.0
+→ screenshots/TC-230-theme.png/.txt
+ScrollView | scroll_tag_chips |  |  | 79,986,922,444
+ViewGroup | layout_tag_chips |  |  | 79,986,922,444
+LinearLayout | layout_tag_chip |  |  | 79,986,415,79
+ImageView | iv_tag_chip_add |  |  | 101,1008,34,34
+TextView | tv_tag_chip | โฆษณาและเทรลเลอร์ |  | 146,1001,314,48
+LinearLayout | layout_tag_chip |  |  | 517,986,165,79
+ImageView | iv_tag_chip_add |  |  | 539,1008,34,34
+TextView | tv_tag_chip | ตลก |  | 584,1001,64,48
+LinearLayout | layout_tag_chip |  |  | 705,986,235,79
+ImageView | iv_tag_chip_add |  |  | 727,1008,34,34
+TextView | tv_tag_chip | ทำอาหาร |  | 772,1001,134,48
+LinearLayout | layout_tag_chip |  |  | 79,1088,200,79
+ImageView | iv_tag_chip_add |  |  | 101,1110,34,34
+TextView | tv_tag_chip | สารคดี |  | 146,1103,99,48
+LinearLayout | layout_tag_chip |  |  | 302,1088,152,79
+ImageView | iv_tag_chip_add |  |  | 324,1110,34,34
+TextView | tv_tag_chip | เกม |  | 369,1103,51,48
+LinearLayout | layout_tag_chip |  |  | 477,1088,375,79
+ImageView | iv_tag_chip_add |  |  | 499,1110,34,34
+TextView | tv_tag_chip | ช่วงเทศกาลวันหยุด |  | 544,1103,274,48
+LinearLayout | layout_tag_chip |  |  | 79,1190,253,79
+ImageView | iv_tag_chip_add |  |  | 101,1212,34,34
+TextView | tv_tag_chip | สำหรับเด็ก |  | 146,1205,152,48
+LinearLayout | layout_tag_chip |  |  | 355,1190,566,79
+ImageView | iv_tag_chip_add |  |  | 377,1212,34,34
+TextView | tv_tag_chip | สร้างแรงบันดาลใจและให้กำลังใจ |  | 422,1205,465,48
+LinearLayout | layout_tag_chip |  |  | 79,1292,323,79
+ImageView | iv_tag_chip_add |  |  | 101,1314,34,34
+TextView | tv_tag_chip | กีฬาและแอ็คชั่น |  | 146,1307,222,48
+LinearLayout | layout_tag_chip |  |  | 425,1292,289,79
+ImageView | iv_tag_chip_add |  |  | 447,1314,34,34
+TextView | tv_tag_chip | การท่องเที่ยว |  | 492,1307,188,48
+LinearLayout | layout_tag_chip |  |  | 737,1292,180,79
+ImageView | iv_tag_chip_add |  |  | 759,1314,34,34
+TextView | tv_tag_chip | วล็อก |  | 804,1307,79,48
+LinearLayout | layout_tag_chip |  |  | 79,1394,458,36
+ImageView | iv_tag_chip_add |  |  | 101,1416,34,14
+TextView | tv_tag_chip | งานแต่งงานและโรแมนติก |  | 146,1409,357,21
+LinearLayout | layout_tag_chip |  |  | 560,1394,315,36
+ImageView | iv_tag_chip_add |  |  | 582,1416,34,14
+TextView | tv_tag_chip | การออกอากาศ |  | 627,1409,214,21
+clicked id layout_theme_pill
+waited 1
+clicked id switch_vocal
+found after 0 s: layout_language_dropdown | layout_language_dropdown | 837,1585,164,67
+waited 1
+24656
+อธิบายความคิดของคุณ
+[EditText] อะคูสติก
+Vocal
+8/5000
+ประเภท
+อารมณ์
+ธีม
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+การตั้งค่า
+Vocal Gender
+หญิง
+Language
+ไทย
+ความยาวเพลงโดยประมาณ
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-230-vocal.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,1836
+LinearLayout | layout_content |  |  | 45,257,990,1802
+LinearLayout | prompt_section |  |  | 45,257,990,740
+TextView | tv_prompt_title | อธิบายความคิดของคุณ |  | 45,257,990,59
+LinearLayout | layout_prompt_card |  |  | 45,339,990,658
+ViewGroup | layout_prompt_text |  |  | 79,373,922,338
+EditText | et_prompt | อะคูสติก |  | 79,373,922,338
+ViewGroup | layout_prompt_control |  |  | 79,745,922,59
+TextView | tv_vocal | Vocal |  | 79,748,98,53
+Switch | switch_vocal |  |  | 200,745,112,59 | checked
+TextView | tv_word_count | 8/5000 |  | 802,752,109,46
+ImageView | iv_trash |  |  | 945,747,56,56
+View | view_prompt_divider |  |  | 79,838,922,3
+LinearLayout | category_pills |  |  | 79,875,706,77
+LinearLayout | layout_genre_pill |  |  | 79,875,246,77
+TextView | tv_genre_pill | ประเภท |  | 113,886,128,55
+ImageView | iv_genre_chevron |  |  | 252,891,45,45
+LinearLayout | layout_mood_pill |  |  | 348,875,245,77
+TextView | tv_mood_pill | อารมณ์ |  | 382,886,127,55
+ImageView | iv_mood_chevron |  |  | 520,891,45,45
+LinearLayout | layout_theme_pill |  |  | 616,875,169,77
+TextView | tv_theme_pill | ธีม |  | 653,886,45,55
+ImageView | iv_theme_chevron |  |  | 709,891,45,45
+LinearLayout | reference_image_section |  |  | 45,1053,990,226
+LinearLayout | layout_reference_image_title |  |  | 45,1053,990,57
+TextView | tv_reference_image_title | Import Reference Image(0/10) |  | 45,1053,577,57
+TextView | tv_reference_image_optional | (Optional) |  | 633,1056,163,51
+LinearLayout | layout_reference_image_empty |  |  | 45,1133,990,146
+ImageView | iv_reference_image_empty_add |  |  | 79,1172,68,68
+TextView | tv_reference_image_empty_hint | Add images to shape your music’s style and mood. |  | 170,1185,831,42
+LinearLayout | settings_section |  |  | 45,1335,990,724
+TextView | tv_settings_title | การตั้งค่า |  | 45,1335,990,59
+LinearLayout | layout_settings_card |  |  | 45,1417,990,642
+ViewGroup | layout_vocal_gender_row |  |  | 79,1462,922,67
+TextView | tv_vocal_gender | Vocal Gender |  | 79,1470,221,51
+ImageView | iv_vocal_gender_info |  |  | 311,1473,45,45
+LinearLayout | layout_vocal_gender_dropdown |  |  | 832,1462,169,67
+TextView | tv_vocal_gender_value | หญิง |  | 860,1475,56,40
+ImageView | iv_vocal_gender_chevron |  |  | 939,1473,45,45
+ViewGroup | layout_language_row |  |  | 79,1585,922,67
+TextView | tv_language | Language |  | 79,1593,162,51
+ImageView | iv_language_info |  |  | 252,1596,45,45
+LinearLayout | layout_language_dropdown |  |  | 837,1585,164,67
+TextView | tv_language_value | ไทย |  | 865,1598,51,40
+ImageView | iv_language_chevron |  |  | 939,1596,45,45
+LinearLayout | layout_length_row |  |  | 79,1708,922,126
+ViewGroup | layout_length_header |  |  | 79,1708,922,53
+TextView | tv_length_title | ความยาวเพลงโดยประมาณ |  | 79,1708,829,53
+TextView | tv_length_value | 01:30 |  | 908,1708,93,51
+SeekBar | slider_length | 60.0 |  | 79,1764,922,70
+LinearLayout | layout_song_count_row |  |  | 79,1890,922,124
+ViewGroup | layout_song_count_header |  |  | 79,1890,922,51
+TextView | tv_song_count_title | Number of song |  | 79,1890,901,51
+TextView | tv_song_count_value | 2 |  | 980,1890,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,1944,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+clicked id layout_vocal_gender_dropdown
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-230-menu-gender.png
+tapped 540 160
+waited 1
+clicked id layout_language_dropdown
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-230-menu-language.png
+finger-dragged 12 steps
+waited 1
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-230-menu-language-2.png
+finger-dragged 12 steps
+waited 1
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-230-menu-language-3.png
+finger-dragged 12 steps
+waited 1
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-230-menu-language-4.png
+tapped 540 160
+waited 1
+clicked id iv_vocal_gender_info
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-230-hint-gender.png
+tapped 540 160
+waited 1
+clicked id iv_language_info
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-230-hint-language.png
+tapped 540 160
+waited 1
+expect ok: switch_vocal
+✓ 63 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-1-form.steps)
+## mui-walk-2-images
+clicked id layout_reference_image_empty
+found after 3 s: source_image_view | source_image_view | 40,599,317,317
+waited 2
+เพิ่มสื่อ
+ภาพถ่าย
+ทั้งหมด
+→ screenshots/TC-230-addmedia.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+RelativeLayout | picker_area |  |  | 0,88,1080,2177
+ViewGroup | toolbarTop |  |  | 0,88,1080,155
+ImageView | top_toolbar_back |  |  | 23,98,135,135
+TextView | top_toolbar_title | เพิ่มสื่อ |  | 195,126,165,79
+ImageView | btn_camera |  |  | 914,88,135,155
+View | divider |  |  | 0,243,1080,2
+LinearLayout | appBar |  |  | 0,245,1080,341
+LinearLayout | pickerTabs |  |  | 28,268,1024,318
+RelativeLayout | media_tag_container |  |  | 28,268,1024,149
+ViewGroup | switcher_view |  |  | 28,268,1024,149
+LinearLayoutCompat | media_switcher_button_row |  |  | 28,268,1024,149
+LinearLayoutCompat | photo_switch |  |  | 34,274,871,137 | selected
+ImageView | library_menu_photo_icon |  |  | 427,280,84,84 | selected
+TextView | library_menu_photo_text | ภาพถ่าย |  | 418,364,102,40 | selected
+LinearLayoutCompat | sort_button |  |  | 917,268,135,149
+ImageView | iv_sort_button |  |  | 917,275,135,135
+ViewGroup | pickerCategoryTabs |  |  | 28,417,1024,169
+HorizontalScrollView | category_scroll_view |  |  | 28,417,1024,169
+LinearLayout | tabsContainer |  |  | 42,417,1010,169
+ViewGroup | select_album_area |  |  | 65,434,204,135 | selected
+TextView | album_text | ทั้งหมด |  | 76,467,137,64 | selected
+ImageView | album_arrow |  |  | 230,496,28,14 | selected
+LinearLayout | thirdPartyMediaTabsArea |  |  | 325,417,727,169
+ViewGroup | pickerGetty |  |  | 325,434,528,135
+ImageView | icon_try_gettyimages |  |  | 336,445,70,34
+ImageView | pickerGettyTitle |  |  | 336,450,506,98
+ViewGroup | pickerPexels |  |  | 853,434,199,135
+ImageView | pickerPexelsTitle |  |  | 864,450,188,98
+View | pexelsWebsiteBtn |  |  | 1033,435,19,134
+View | fade_mask |  |  | 968,417,84,169
+RelativeLayout | album_area |  |  | 0,566,1080,1699
+GridView | pickerDeviceLibrary |  |  | 17,586,1046,1679
+ImageView | select_view |  |  | 39,598,319,319
+ViewGroup | btn_play_container |  |  | 39,598,319,316
+ImageView | source_image_view |  |  | 40,599,317,317
+ImageView | btn_preview |  |  | 257,598,101,101
+ImageView | ratio_image |  |  | 50,861,45,45
+ImageView | select_view |  |  | 380,598,319,319
+ViewGroup | btn_play_container |  |  | 380,598,319,316
+ImageView | source_image_view |  |  | 381,599,317,317
+ImageView | btn_preview |  |  | 598,598,101,101
+ImageView | ratio_image |  |  | 391,861,45,45
+ImageView | select_view |  |  | 721,597,320,320
+ViewGroup | btn_play_container |  |  | 721,597,320,317
+ImageView | source_image_view |  |  | 722,598,318,318
+ImageView | btn_preview |  |  | 940,597,101,101
+ImageView | ratio_image |  |  | 732,861,45,45
+ImageView | select_view |  |  | 39,940,319,319
+ViewGroup | btn_play_container |  |  | 39,940,319,316
+ImageView | source_image_view |  |  | 40,941,317,317
+ImageView | btn_preview |  |  | 257,940,101,101
+ImageView | ratio_image |  |  | 50,1203,45,45
+ImageView | select_view |  |  | 380,940,319,319
+ViewGroup | btn_play_container |  |  | 380,940,319,316
+ImageView | source_image_view |  |  | 381,941,317,317
+ImageView | btn_preview |  |  | 598,940,101,101
+ImageView | ratio_image |  |  | 391,1203,45,45
+ImageView | select_view |  |  | 721,939,320,320
+ViewGroup | btn_play_container |  |  | 721,939,320,317
+ImageView | source_image_view |  |  | 722,940,318,318
+ImageView | btn_preview |  |  | 940,939,101,101
+ImageView | ratio_image |  |  | 732,1203,45,45
+ImageView | select_view |  |  | 39,1282,319,319
+ViewGroup | btn_play_container |  |  | 39,1282,319,316
+ImageView | source_image_view |  |  | 40,1283,317,317
+ImageView | btn_preview |  |  | 257,1282,101,101
+ImageView | ratio_image |  |  | 50,1545,45,45
+ImageView | select_view |  |  | 380,1282,319,319
+ViewGroup | btn_play_container |  |  | 380,1282,319,316
+ImageView | source_image_view |  |  | 381,1283,317,317
+ImageView | btn_preview |  |  | 598,1282,101,101
+ImageView | ratio_image |  |  | 391,1545,45,45
+ImageView | select_view |  |  | 721,1281,320,320
+ViewGroup | btn_play_container |  |  | 721,1281,320,317
+ImageView | source_image_view |  |  | 722,1282,318,318
+ImageView | btn_preview |  |  | 940,1281,101,101
+ImageView | ratio_image |  |  | 732,1545,45,45
+ImageView | select_view |  |  | 39,1624,319,319
+ViewGroup | btn_play_container |  |  | 39,1624,319,316
+ImageView | source_image_view |  |  | 40,1625,317,317
+ImageView | btn_preview |  |  | 257,1624,101,101
+ImageView | ratio_image |  |  | 50,1887,45,45
+ImageView | select_view |  |  | 380,1624,319,319
+ViewGroup | btn_play_container |  |  | 380,1624,319,316
+ImageView | source_image_view |  |  | 381,1625,317,317
+ImageView | btn_preview |  |  | 598,1624,101,101
+ImageView | ratio_image |  |  | 391,1887,45,45
+ImageView | select_view |  |  | 721,1623,320,320
+ViewGroup | btn_play_container |  |  | 721,1623,320,317
+ImageView | source_image_view |  |  | 722,1624,318,318
+ImageView | btn_preview |  |  | 940,1623,101,101
+ImageView | ratio_image |  |  | 732,1887,45,45
+ImageView | select_view |  |  | 39,1966,319,299
+ViewGroup | btn_play_container |  |  | 39,1966,319,299
+ImageView | source_image_view |  |  | 40,1967,317,298
+ImageView | btn_preview |  |  | 257,1966,101,101
+ImageView | ratio_image |  |  | 50,2229,45,36
+ImageView | select_view |  |  | 380,1966,319,299
+ViewGroup | btn_play_container |  |  | 380,1966,319,299
+ImageView | source_image_view |  |  | 381,1967,317,298
+ImageView | btn_preview |  |  | 598,1966,101,101
+ImageView | ratio_image |  |  | 391,2229,45,36
+ImageView | select_view |  |  | 721,1965,320,300
+ViewGroup | btn_play_container |  |  | 721,1965,320,300
+ImageView | source_image_view |  |  | 722,1966,318,299
+ImageView | btn_preview |  |  | 940,1965,101,101
+ImageView | ratio_image |  |  | 732,2229,45,36
+tapped 150 800
+waited 1
+tapped 540 800
+tapped 880 800
+tapped 150 1140
+tapped 540 1140
+tapped 880 1140
+tapped 150 1480
+tapped 540 1480
+tapped 880 1480
+tapped 150 1740
+waited 1
+เพิ่มสื่อ
+ภาพถ่าย
+ทั้งหมด
+ถัดไป
+อัพโหลดภาพถ่ายสูงสุด 10 ภาพ (10/10)
+→ screenshots/TC-230-addmedia-10.png/.txt
+ViewGroup | mediaPickerStoryboardArea |  |  | 0,1854,1080,411
+ViewGroup | mediaPickerStoryboardToolbar |  |  | 0,1854,1080,411
+TextView | mediaPickerStoryboardTip | อัพโหลดภาพถ่ายสูงสุด 10 ภาพ (10/10) |  | 68,1899,698,75
+TextView | mediaPickerStoryboardOK | ถัดไป |  | 867,1857,157,135
+RecyclerView | mediaPickerStoryboard |  |  | 42,1993,996,253
+tapped 540 1740
+waited 0.6
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-230-addmedia-11.png
+clicked id mediaPickerStoryboardOK
+found after 2 s: tv_reference_image_hint | Shapes your music’s style and mood. | 79,1167,922,42
+waited 1
+24656
+อธิบายความคิดของคุณ
+[EditText] อะคูสติก
+Vocal
+8/5000
+ประเภท
+อารมณ์
+ธีม
+Import Reference Image(10/10)
+(Optional)
+Shapes your music’s style and mood.
+การตั้งค่า
+Vocal Gender
+หญิง
+Language
+ไทย
+ความยาวเพลงโดยประมาณ
+01:30
+60.0
+Generate Song
+10
+Number of song
+2
+1.0
+Charge 5 credits per song
+→ screenshots/TC-230-images.png/.txt
+LinearLayout | reference_image_section |  |  | 45,1053,990,404
+LinearLayout | layout_reference_image_title |  |  | 45,1053,990,57
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 45,1053,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 657,1056,163,51
+LinearLayout | layout_reference_image_expanded |  |  | 45,1133,990,324
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 79,1167,922,42
+FrameLayout | layout_reference_image_close |  |  | 222,1229,51,51
+ImageView | iv_reference_image_close |  |  | 230,1237,34,34
+FrameLayout | layout_reference_image_close |  |  | 424,1229,51,51
+ImageView | iv_reference_image_close |  |  | 432,1237,34,34
+FrameLayout | layout_reference_image_close |  |  | 626,1229,51,51
+ImageView | iv_reference_image_close |  |  | 634,1237,34,34
+FrameLayout | layout_reference_image_close |  |  | 828,1229,51,51
+ImageView | iv_reference_image_close |  |  | 836,1237,34,34
+finger-dragged 10 steps
+waited 1
+24656
+[EditText] อะคูสติก
+Vocal
+8/5000
+ประเภท
+อารมณ์
+ธีม
+Import Reference Image(10/10)
+(Optional)
+Shapes your music’s style and mood.
+การตั้งค่า
+Vocal Gender
+หญิง
+Language
+ไทย
+ความยาวเพลงโดยประมาณ
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-230-form-bottom.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,1676
+LinearLayout | layout_content |  |  | 45,223,990,1676
+LinearLayout | prompt_section |  |  | 45,223,990,436
+LinearLayout | layout_prompt_card |  |  | 45,223,990,436
+ViewGroup | layout_prompt_text |  |  | 79,223,922,150
+EditText | et_prompt | อะคูสติก |  | 79,223,922,150
+ViewGroup | layout_prompt_control |  |  | 79,407,922,59
+TextView | tv_vocal | Vocal |  | 79,410,98,53
+Switch | switch_vocal |  |  | 200,407,112,59 | checked
+TextView | tv_word_count | 8/5000 |  | 802,414,109,46
+ImageView | iv_trash |  |  | 945,409,56,56
+View | view_prompt_divider |  |  | 79,500,922,3
+LinearLayout | category_pills |  |  | 79,537,706,77
+LinearLayout | layout_genre_pill |  |  | 79,537,246,77
+TextView | tv_genre_pill | ประเภท |  | 113,548,128,55
+ImageView | iv_genre_chevron |  |  | 252,553,45,45
+LinearLayout | layout_mood_pill |  |  | 348,537,245,77
+TextView | tv_mood_pill | อารมณ์ |  | 382,548,127,55
+ImageView | iv_mood_chevron |  |  | 520,553,45,45
+LinearLayout | layout_theme_pill |  |  | 616,537,169,77
+TextView | tv_theme_pill | ธีม |  | 653,548,45,55
+ImageView | iv_theme_chevron |  |  | 709,553,45,45
+LinearLayout | reference_image_section |  |  | 45,715,990,404
+LinearLayout | layout_reference_image_title |  |  | 45,715,990,57
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 45,715,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 657,718,163,51
+LinearLayout | layout_reference_image_expanded |  |  | 45,795,990,324
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 79,829,922,42
+HorizontalScrollView | scroll_reference_images |  |  | 79,891,922,194
+LinearLayout | layout_reference_images |  |  | 79,891,922,194
+ImageView | iv_reference_image |  |  | 79,916,169,169
+FrameLayout | layout_reference_image_close |  |  | 222,891,51,51
+ImageView | iv_reference_image_close |  |  | 230,899,34,34
+ImageView | iv_reference_image |  |  | 281,916,169,169
+FrameLayout | layout_reference_image_close |  |  | 424,891,51,51
+ImageView | iv_reference_image_close |  |  | 432,899,34,34
+ImageView | iv_reference_image |  |  | 483,916,169,169
+FrameLayout | layout_reference_image_close |  |  | 626,891,51,51
+ImageView | iv_reference_image_close |  |  | 634,899,34,34
+ImageView | iv_reference_image |  |  | 685,916,169,169
+FrameLayout | layout_reference_image_close |  |  | 828,891,51,51
+ImageView | iv_reference_image_close |  |  | 836,899,34,34
+ImageView | iv_reference_image |  |  | 887,916,114,169
+LinearLayout | settings_section |  |  | 45,1175,990,724
+TextView | tv_settings_title | การตั้งค่า |  | 45,1175,990,59
+LinearLayout | layout_settings_card |  |  | 45,1257,990,642
+ViewGroup | layout_vocal_gender_row |  |  | 79,1302,922,67
+TextView | tv_vocal_gender | Vocal Gender |  | 79,1310,221,51
+ImageView | iv_vocal_gender_info |  |  | 311,1313,45,45
+LinearLayout | layout_vocal_gender_dropdown |  |  | 832,1302,169,67
+TextView | tv_vocal_gender_value | หญิง |  | 860,1315,56,40
+ImageView | iv_vocal_gender_chevron |  |  | 939,1313,45,45
+ViewGroup | layout_language_row |  |  | 79,1425,922,67
+TextView | tv_language | Language |  | 79,1433,162,51
+ImageView | iv_language_info |  |  | 252,1436,45,45
+LinearLayout | layout_language_dropdown |  |  | 837,1425,164,67
+TextView | tv_language_value | ไทย |  | 865,1438,51,40
+ImageView | iv_language_chevron |  |  | 939,1436,45,45
+LinearLayout | layout_length_row |  |  | 79,1548,922,126
+ViewGroup | layout_length_header |  |  | 79,1548,922,53
+TextView | tv_length_title | ความยาวเพลงโดยประมาณ |  | 79,1548,829,53
+TextView | tv_length_value | 01:30 |  | 908,1548,93,51
+SeekBar | slider_length | 60.0 |  | 79,1604,922,70
+LinearLayout | layout_song_count_row |  |  | 79,1730,922,124
+ViewGroup | layout_song_count_header |  |  | 79,1730,922,51
+TextView | tv_song_count_title | Number of song |  | 79,1730,901,51
+TextView | tv_song_count_value | 2 |  | 980,1730,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,1784,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+✓ 31 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-2-images.steps)
+## mui-walk-3-my-music
+clicked id iv_history
+found after 0 s: iv_my_music_song_more | iv_my_music_song_more | 978,1162,68,68
+waited 2
+เพลง AI ของฉัน
+งานถูกเก็บบนคลาวด์เป็นเวลา 1 ปี โปรดดาวน์โหลดงานใดๆ ที่คุณต้องการเก็บในพื้นที่เก็บข้อมูลในเครื่อง
+จัดการ
+รายการโปรด
+สร้างแล้ว
+ธ.ค. 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+ดูรายละเอียด
+00:30
+2. Failed song sample, short acoustic guitar tune
+ธ.ค. 29
+คัดลอกและสร้าง
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+→ screenshots/TC-230-generated.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | เพลง AI ของฉัน |  | 147,120,786,71
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,247
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,123
+TextView | tv_my_music_storage_note | งานถูกเก็บบนคลาวด์เป็นเวลา 1 ปี โปรดดาวน์โหลดงานใดๆ ที่คุณต้องการเก็บในพื้นที่เก็บข้อมูลในเครื่อง |  | 45,234,845,101
+TextView | tv_my_music_manage | จัดการ |  | 924,234,111,55
+ViewGroup | layout_my_music_tabs |  |  | 0,346,1080,124
+TextView | tv_my_music_tab_favorite | รายการโปรด |  | 45,346,270,124
+TextView | tv_my_music_tab_generated | สร้างแล้ว |  | 349,346,192,124 | selected
+RecyclerView | recycler_my_music |  |  | 0,504,1080,1761
+ViewGroup | layout_my_music_header_root |  |  | 0,504,1080,81
+TextView | tv_my_music_header_date | ธ.ค. 29 - Failed |  | 45,515,282,59
+ImageView | iv_my_music_header_info |  |  | 338,522,45,45
+ViewGroup | layout_my_music_song_root |  |  | 0,585,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,634,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,642,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 174,624,580,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,683,580,45
+TextView | tv_my_music_song_view_details | ดูรายละเอียด |  | 788,634,258,84
+ViewGroup | layout_my_music_song_root |  |  | 0,767,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,816,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,824,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 174,806,580,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,865,580,45
+TextView | tv_my_music_song_view_details | ดูรายละเอียด |  | 788,816,258,84
+ViewGroup | layout_my_music_header_root |  |  | 0,1005,1080,100
+TextView | tv_my_music_header_date | ธ.ค. 29 |  | 45,1026,133,59
+LinearLayout | layout_my_music_copy_generate |  |  | 212,1016,297,78
+TextView | tv_my_music_copy_generate | คัดลอกและสร้าง |  | 229,1033,213,44
+ImageView | iv_my_music_copy_generate |  |  | 453,1035,39,39
+ViewGroup | layout_my_music_song_root |  |  | 0,1105,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1154,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1154,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1144,566,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,1203,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,1162,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,1162,68,68
+ImageView | iv_my_music_song_add |  |  | 876,1162,68,68
+ImageView | iv_my_music_song_more |  |  | 978,1162,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,1287,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1336,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1336,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1326,566,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,1385,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,1344,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,1344,68,68
+ImageView | iv_my_music_song_add |  |  | 876,1344,68,68
+ImageView | iv_my_music_song_more |  |  | 978,1344,68,68
+clicked id iv_my_music_header_info
+found after 2 s: btn_message_positive | ตกลง | 161,1266,759,124
+waited 1
+เกิดข้อผิดพลาดหนึ่งขึ้น
+ข้อผิดพลาดของเซิร์ฟเวอร์ โปรดลองอีกครั้งเพื่อดำเนินการต่อ
+ตกลง
+→ screenshots/TC-230-failinfo.png/.txt
+expect-not ok
+clicked id btn_message_positive
+waited 1
+clicked id tv_my_music_song_view_details
+found after 2 s: btn_message_positive | ตกลง | 161,1266,759,124
+waited 1
+เกิดข้อผิดพลาดหนึ่งขึ้น
+ข้อผิดพลาดของเซิร์ฟเวอร์ โปรดลองอีกครั้งเพื่อดำเนินการต่อ
+ตกลง
+→ screenshots/TC-230-viewdetails.png/.txt
+ViewGroup | layout_message_mask |  |  | 0,88,1080,2177
+ViewGroup | layout_message_panel |  |  | 161,963,759,427
+TextView | tv_message_title | เกิดข้อผิดพลาดหนึ่งขึ้น |  | 206,1019,669,68
+TextView | tv_message_description | ข้อผิดพลาดของเซิร์ฟเวอร์ โปรดลองอีกครั้งเพื่อดำเนินการต่อ |  | 206,1098,669,109
+View | divider_message_horizontal |  |  | 161,1263,759,3
+TextView | btn_message_positive | ตกลง |  | 161,1266,759,124
+expect-not ok
+clicked id btn_message_positive
+waited 1
+clicked id iv_my_music_song_more
+found after 2 s: layout_more_rename | layout_more_rename | 0,1764,1080,135
+waited 1
+แชร์
+เปลี่ยนชื่อ
+ลบ
+รายงาน
+→ screenshots/TC-230-more.png/.txt
+TextView | tv_more_share | แชร์ |  | 147,1664,888,64
+TextView | tv_more_rename | เปลี่ยนชื่อ |  | 147,1799,888,64
+TextView | tv_more_delete | ลบ |  | 147,1934,888,64
+TextView | tv_more_report | รายงาน |  | 147,2069,888,64
+clicked id layout_more_rename
+found after 2 s: btn_rename_cancel | ยกเลิก | 161,1284,378,124
+waited 1
+เปลี่ยนชื่อ
+[EditText] 1. A calm instrumental piano tune with soft strings, slow and warm
+ยกเลิก
+ตกลง
+→ screenshots/TC-230-rename.png/.txt
+ViewGroup | layout_rename_mask |  |  | 0,88,1080,2177
+ViewGroup | layout_rename_panel |  |  | 161,946,759,462
+TextView | tv_rename_title | เปลี่ยนชื่อ |  | 442,1002,197,68
+EditText | et_rename_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 206,1104,669,121 | focused
+View | divider_rename_horizontal |  |  | 161,1281,759,3
+TextView | btn_rename_cancel | ยกเลิก |  | 161,1284,378,124
+View | divider_rename_vertical |  |  | 539,1284,3,124
+TextView | btn_rename_ok | ตกลง |  | 542,1284,378,124
+clicked id btn_rename_cancel
+waited 1
+clicked id iv_my_music_song_more
+found after 2 s: layout_more_delete | layout_more_delete | 0,1899,1080,135
+waited 1
+clicked id layout_more_delete
+found after 0 s: btn_message_negative | ยกเลิก | 186,1277,353,116
+waited 1
+ลบอย่างถาวร
+You will not be able to retrieve the music once deleted. Please make sure you have saved a copy.
+ยกเลิก
+ลบ
+→ screenshots/TC-230-delete.png/.txt
+ViewGroup | layout_message_mask |  |  | 0,88,1080,2177
+ViewGroup | layout_message_panel |  |  | 161,945,759,463
+TextView | tv_message_title | ลบอย่างถาวร |  | 206,1001,669,68
+TextView | tv_message_description | You will not be able to retrieve the music once deleted. Please make sure you have saved a copy. |  | 206,1080,669,145
+View | divider_message_horizontal |  |  | 161,1281,759,3
+TextView | btn_message_negative | ยกเลิก |  | 161,1284,378,124
+View | divider_message_vertical |  |  | 539,1284,3,124
+TextView | btn_message_positive | ลบ |  | 542,1284,378,124
+clicked id btn_message_negative
+waited 1
+clicked id tv_my_music_manage
+found after 0 s: tv_my_music_select_all | เลือกทั้งหมด | 691,234,201,55
+waited 1
+เพลง AI ของฉัน
+เลือกทั้งหมด
+ยกเลิก
+รายการโปรด
+สร้างแล้ว
+ธ.ค. 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+ธ.ค. 29
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+เลือกเพลง
+→ screenshots/TC-230-manage.png/.txt
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | เพลง AI ของฉัน |  | 147,120,786,71
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,247
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,123
+TextView | tv_my_music_select_all | เลือกทั้งหมด |  | 691,234,201,55
+TextView | tv_my_music_cancel | ยกเลิก |  | 926,234,109,55
+ViewGroup | layout_my_music_tabs |  |  | 0,346,1080,124
+TextView | tv_my_music_tab_favorite | รายการโปรด |  | 45,346,270,124 | disabled
+TextView | tv_my_music_tab_generated | สร้างแล้ว |  | 349,346,192,124 | selected disabled
+RecyclerView | recycler_my_music |  |  | 0,504,1080,1609
+ViewGroup | layout_my_music_header_root |  |  | 0,504,1080,81
+TextView | tv_my_music_header_date | ธ.ค. 29 - Failed |  | 45,515,282,59
+ImageView | iv_my_music_header_info |  |  | 338,522,45,45
+ViewGroup | layout_my_music_song_root |  |  | 0,585,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,634,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,642,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 174,624,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,683,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,642,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,767,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,816,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,824,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 174,806,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,865,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,824,68,68
+ViewGroup | layout_my_music_header_root |  |  | 0,1005,1080,81
+TextView | tv_my_music_header_date | ธ.ค. 29 |  | 45,1016,133,59
+ViewGroup | layout_my_music_song_root |  |  | 0,1086,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1135,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1135,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1125,759,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,1184,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1143,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,1268,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1317,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1317,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1307,759,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,1366,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1325,68,68
+ViewGroup | layout_my_music_manage_bottom |  |  | 0,2113,1080,152
+ImageView | iv_my_music_manage_delete |  |  | 45,2155,68,68 | disabled
+TextView | tv_my_music_manage_count | เลือกเพลง |  | 458,2162,164,55
+ImageView | iv_my_music_manage_share |  |  | 967,2155,68,68 | disabled
+clicked id iv_my_music_song_checkbox
+waited 1
+เพลง AI ของฉัน
+เลือกทั้งหมด
+ยกเลิก
+รายการโปรด
+สร้างแล้ว
+ธ.ค. 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+ธ.ค. 29
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+เลือก 1 เพลง
+→ screenshots/TC-230-manage-1.png/.txt
+TextView | tv_my_music_manage_count | เลือก 1 เพลง |  | 437,2162,206,55
+clicked id tv_my_music_select_all
+waited 1
+เพลง AI ของฉัน
+ยกเลิกการเลือกทั้งหมด
+ยกเลิก
+รายการโปรด
+สร้างแล้ว
+ธ.ค. 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+ธ.ค. 29
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+เลือก 4 เพลง
+→ screenshots/TC-230-manage-all.png/.txt
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | เพลง AI ของฉัน |  | 147,120,786,71
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,247
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,123
+TextView | tv_my_music_select_all | ยกเลิกการเลือกทั้งหมด |  | 519,234,373,55
+TextView | tv_my_music_cancel | ยกเลิก |  | 926,234,109,55
+ViewGroup | layout_my_music_tabs |  |  | 0,346,1080,124
+TextView | tv_my_music_tab_favorite | รายการโปรด |  | 45,346,270,124 | disabled
+TextView | tv_my_music_tab_generated | สร้างแล้ว |  | 349,346,192,124 | selected disabled
+ViewGroup | layout_my_music_header_root |  |  | 0,504,1080,81
+TextView | tv_my_music_header_date | ธ.ค. 29 - Failed |  | 45,515,282,59
+ImageView | iv_my_music_header_info |  |  | 338,522,45,45
+ViewGroup | layout_my_music_song_root |  |  | 0,585,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,634,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,642,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 174,624,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,683,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,642,68,68 | selected
+ViewGroup | layout_my_music_song_root |  |  | 0,767,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,816,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,824,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 174,806,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,865,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,824,68,68 | selected
+ViewGroup | layout_my_music_header_root |  |  | 0,1005,1080,81
+TextView | tv_my_music_header_date | ธ.ค. 29 |  | 45,1016,133,59
+ViewGroup | layout_my_music_song_root |  |  | 0,1086,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1135,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1135,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1125,759,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,1184,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1143,68,68 | selected
+ViewGroup | layout_my_music_song_root |  |  | 0,1268,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1317,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1317,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1307,759,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,1366,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1325,68,68 | selected
+ViewGroup | layout_my_music_manage_bottom |  |  | 0,2113,1080,152
+ImageView | iv_my_music_manage_delete |  |  | 45,2155,68,68
+TextView | tv_my_music_manage_count | เลือก 4 เพลง |  | 437,2162,206,55
+ImageView | iv_my_music_manage_share |  |  | 967,2155,68,68 | disabled
+clicked id tv_my_music_cancel
+waited 1
+clicked id tv_my_music_tab_favorite
+found after 0 s: iv_my_music_sort | iv_my_music_sort | 967,374,68,68
+waited 1
+เพลง AI ของฉัน
+งานถูกเก็บบนคลาวด์เป็นเวลา 1 ปี โปรดดาวน์โหลดงานใดๆ ที่คุณต้องการเก็บในพื้นที่เก็บข้อมูลในเครื่อง
+จัดการ
+รายการโปรด
+สร้างแล้ว
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+→ screenshots/TC-230-favorite.png/.txt
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | เพลง AI ของฉัน |  | 147,120,786,71
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,247
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,123
+TextView | tv_my_music_storage_note | งานถูกเก็บบนคลาวด์เป็นเวลา 1 ปี โปรดดาวน์โหลดงานใดๆ ที่คุณต้องการเก็บในพื้นที่เก็บข้อมูลในเครื่อง |  | 45,234,845,101
+TextView | tv_my_music_manage | จัดการ |  | 924,234,111,55
+ViewGroup | layout_my_music_tabs |  |  | 0,346,1080,124
+TextView | tv_my_music_tab_favorite | รายการโปรด |  | 45,346,270,124 | selected
+TextView | tv_my_music_tab_generated | สร้างแล้ว |  | 349,346,192,124
+ImageView | iv_my_music_sort |  |  | 967,374,68,68
+RecyclerView | recycler_my_music |  |  | 0,504,1080,1761
+ViewGroup | layout_my_music_song_root |  |  | 0,504,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,553,84,84
+ImageView | iv_my_music_song_play |  |  | 45,553,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,543,566,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,602,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,561,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,561,68,68
+ImageView | iv_my_music_song_add |  |  | 876,561,68,68
+ImageView | iv_my_music_song_more |  |  | 978,561,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,686,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,735,84,84
+ImageView | iv_my_music_song_play |  |  | 45,735,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,725,566,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,784,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,743,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,743,68,68
+ImageView | iv_my_music_song_add |  |  | 876,743,68,68
+ImageView | iv_my_music_song_more |  |  | 978,743,68,68
+clicked id iv_my_music_sort
+found after 2 s: iv_sort_confirm | iv_sort_confirm | 967,1518,68,68
+waited 1
+Sort By
+ใหม่ล่าสุด
+Oldest
+Name (A → Z)
+Name (Z → A)
+→ screenshots/TC-230-sort.png/.txt
+TextView | tv_sort_title | Sort By |  | 478,1522,147,61
+TextView | tv_sort_newest | ใหม่ล่าสุด |  | 147,1655,888,64
+TextView | tv_sort_oldest | Oldest |  | 147,1795,888,61
+TextView | tv_sort_name_ascending | Name (A → Z) |  | 147,1930,888,66
+TextView | tv_sort_name_descending | Name (Z → A) |  | 147,2068,888,66
+clicked id iv_sort_confirm
+waited 1
+clicked id tv_my_music_tab_generated
+waited 1
+expect ok: tv_my_music_manage
+✓ 72 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-3-my-music.steps)
+## mui-walk-4-landscape
+waited 1
+เพลง AI ของฉัน
+งานถูกเก็บบนคลาวด์เป็นเวลา 1 ปี โปรดดาวน์โหลดงานใดๆ ที่คุณต้องการเก็บในพื้นที่เก็บข้อมูลในเครื่อง
+จัดการ
+รายการโปรด
+สร้างแล้ว
+ธ.ค. 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+ดูรายละเอียด
+00:30
+2. Failed song sample, short acoustic guitar tune
+ธ.ค. 29
+คัดลอกและสร้าง
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+→ screenshots/TC-230-land-generated.png/.txt
+ViewGroup | layout_my_music_root |  |  | 88,0,2177,1080
+ViewGroup | layout_my_music_top_bar |  |  | 88,0,2177,135
+ImageView | iv_my_music_back |  |  | 156,34,68,68
+TextView | tv_my_music_title | เพลง AI ของฉัน |  | 258,32,1837,71
+ImageView | iv_my_music_home |  |  | 2129,34,68,68
+ViewGroup | layout_my_music_header |  |  | 88,135,2177,201
+ViewGroup | layout_my_music_manage_row |  |  | 88,135,2177,77
+TextView | tv_my_music_storage_note | งานถูกเก็บบนคลาวด์เป็นเวลา 1 ปี โปรดดาวน์โหลดงานใดๆ ที่คุณต้องการเก็บในพื้นที่เก็บข้อมูลในเครื่อง |  | 257,146,1795,48
+TextView | tv_my_music_manage | จัดการ |  | 2086,146,111,55
+ViewGroup | layout_my_music_tabs |  |  | 88,212,2177,124
+TextView | tv_my_music_tab_favorite | รายการโปรด |  | 257,212,270,124
+TextView | tv_my_music_tab_generated | สร้างแล้ว |  | 561,212,192,124 | selected
+RecyclerView | recycler_my_music |  |  | 88,370,2177,710
+ViewGroup | layout_my_music_header_root |  |  | 223,370,1974,81
+TextView | tv_my_music_header_date | ธ.ค. 29 - Failed |  | 268,381,282,59
+ImageView | iv_my_music_header_info |  |  | 561,388,45,45
+ViewGroup | layout_my_music_song_root |  |  | 223,451,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,500,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,508,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 397,490,1474,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,549,1474,45
+TextView | tv_my_music_song_view_details | ดูรายละเอียด |  | 1905,500,258,84
+ViewGroup | layout_my_music_song_root |  |  | 223,633,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,682,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,690,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 397,672,1474,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,731,1474,45
+TextView | tv_my_music_song_view_details | ดูรายละเอียด |  | 1905,682,258,84
+ViewGroup | layout_my_music_header_root |  |  | 223,871,1974,100
+TextView | tv_my_music_header_date | ธ.ค. 29 |  | 268,892,133,59
+LinearLayout | layout_my_music_copy_generate |  |  | 435,882,297,78
+TextView | tv_my_music_copy_generate | คัดลอกและสร้าง |  | 452,899,213,44
+ImageView | iv_my_music_copy_generate |  |  | 676,901,39,39
+ViewGroup | layout_my_music_song_root |  |  | 223,971,1974,109
+FrameLayout | layout_my_music_song_leading |  |  | 268,1020,84,60
+ImageView | iv_my_music_song_play |  |  | 268,1020,84,60
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 397,1010,1460,53
+TextView | tv_my_music_song_duration | 01:02 |  | 397,1069,1460,11
+LinearLayout | layout_my_music_song_buttons |  |  | 1891,1028,272,52
+ImageView | iv_my_music_song_favorite |  |  | 1891,1028,68,52
+ImageView | iv_my_music_song_add |  |  | 1993,1028,68,52
+ImageView | iv_my_music_song_more |  |  | 2095,1028,68,52
+clicked id tv_my_music_manage
+waited 1.5
+เพลง AI ของฉัน
+เลือกทั้งหมด
+ยกเลิก
+รายการโปรด
+สร้างแล้ว
+ธ.ค. 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+ธ.ค. 29
+เลือกเพลง
+→ screenshots/TC-230-land-manage.png/.txt
+ViewGroup | layout_my_music_root |  |  | 88,0,2177,1080
+ViewGroup | layout_my_music_top_bar |  |  | 88,0,2177,135
+ImageView | iv_my_music_back |  |  | 156,34,68,68
+TextView | tv_my_music_title | เพลง AI ของฉัน |  | 258,32,1837,71
+ImageView | iv_my_music_home |  |  | 2129,34,68,68
+ViewGroup | layout_my_music_header |  |  | 88,135,2177,201
+ViewGroup | layout_my_music_manage_row |  |  | 88,135,2177,77
+TextView | tv_my_music_select_all | เลือกทั้งหมด |  | 1853,146,201,55
+TextView | tv_my_music_cancel | ยกเลิก |  | 2088,146,109,55
+ViewGroup | layout_my_music_tabs |  |  | 88,212,2177,124
+TextView | tv_my_music_tab_favorite | รายการโปรด |  | 257,212,270,124 | disabled
+TextView | tv_my_music_tab_generated | สร้างแล้ว |  | 561,212,192,124 | selected disabled
+RecyclerView | recycler_my_music |  |  | 88,370,2177,563
+ViewGroup | layout_my_music_header_root |  |  | 223,370,1974,81
+TextView | tv_my_music_header_date | ธ.ค. 29 - Failed |  | 268,381,282,59
+ImageView | iv_my_music_header_info |  |  | 561,388,45,45
+ViewGroup | layout_my_music_song_root |  |  | 223,451,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,500,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,508,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 397,490,1653,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,549,1653,45
+ImageView | iv_my_music_song_checkbox |  |  | 2084,508,68,68
+ViewGroup | layout_my_music_song_root |  |  | 223,633,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,682,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,690,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 397,672,1653,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,731,1653,45
+ImageView | iv_my_music_song_checkbox |  |  | 2084,690,68,68
+ViewGroup | layout_my_music_header_root |  |  | 223,871,1974,62
+TextView | tv_my_music_header_date | ธ.ค. 29 |  | 268,882,133,51
+ViewGroup | layout_my_music_manage_bottom |  |  | 88,933,2177,147
+ImageView | iv_my_music_manage_delete |  |  | 257,956,68,68 | disabled
+TextView | tv_my_music_manage_count | เลือกเพลง |  | 1123,963,164,55
+ImageView | iv_my_music_manage_share |  |  | 2084,956,68,68 | disabled
+clicked id tv_my_music_cancel
+waited 1
+clicked id iv_my_music_back
+found after 0 s: tv_credit_hint | Charge 5 credits per song | 474,979,1406,46
+waited 1
+finger-dragged 8 steps
+finger-dragged 8 steps
+finger-dragged 8 steps
+waited 1
+โปรแกรมสร้างเพลง AI
+24656
+การตั้งค่า
+Vocal Gender
+หญิง
+Language
+ไทย
+ความยาวเพลงโดยประมาณ
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-230-land-bottom.png/.txt
+TextView | tv_title | โปรแกรมสร้างเพลง AI |  | 258,32,1558,71
+TextView | tv_credit | 24656 |  | 1940,41,110,53
+TextView | tv_settings_title | การตั้งค่า |  | 257,135,1935,10
+TextView | tv_vocal_gender | Vocal Gender |  | 291,221,221,51
+TextView | tv_vocal_gender_value | หญิง |  | 2017,226,56,40
+TextView | tv_language | Language |  | 291,344,162,51
+TextView | tv_language_value | ไทย |  | 2022,349,51,40
+TextView | tv_length_title | ความยาวเพลงโดยประมาณ |  | 291,459,1774,53
+TextView | tv_length_value | 01:30 |  | 2065,459,93,51
+TextView | tv_song_count_title | Number of song |  | 291,641,1846,51
+TextView | tv_song_count_value | 2 |  | 2137,641,21,51
+TextView | tv_generate | Generate Song |  | 951,873,319,65
+TextView | tv_generate_credit | 10 |  | 1348,873,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 474,979,1406,46
+clicked id iv_language_info
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-230-land-hint.png
+tapped 230 600
+waited 1
+finger-dragged 8 steps
+finger-dragged 8 steps
+finger-dragged 8 steps
+waited 1
+โปรแกรมสร้างเพลง AI
+24656
+อธิบายความคิดของคุณ
+[EditText] อะคูสติก
+Vocal
+8/5000
+ประเภท
+อารมณ์
+ธีม
+Import Reference Image(10/10)
+(Optional)
+Shapes your music’s style and mood.
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-230-land-top.png/.txt
+TextView | tv_title | โปรแกรมสร้างเพลง AI |  | 258,32,1558,71
+TextView | tv_credit | 24656 |  | 1940,41,110,53
+TextView | tv_prompt_title | อธิบายความคิดของคุณ |  | 257,135,1935,59
+TextView | tv_vocal | Vocal |  | 291,423,98,53
+TextView | tv_word_count | 8/5000 |  | 1959,427,109,46
+TextView | tv_genre_pill | ประเภท |  | 325,561,128,55
+TextView | tv_mood_pill | อารมณ์ |  | 594,561,127,55
+TextView | tv_theme_pill | ธีม |  | 865,561,45,55
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 257,717,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 869,720,163,51
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 291,831,1867,42
+TextView | tv_generate | Generate Song |  | 951,873,319,65
+TextView | tv_generate_credit | 10 |  | 1348,873,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 474,979,1406,46
+clicked id layout_genre_pill
+waited 1.5
+โปรแกรมสร้างเพลง AI
+24656
+อธิบายความคิดของคุณ
+[EditText] อะคูสติก
+Vocal
+8/5000
+ประเภท
+อารมณ์
+ธีม
+แอมเบียนท์
+คริสต์มาส
+คันทรี่
+ดริลล์
+ดรัมแอนด์เบส
+อิเล็คทรอนิกา
+Import Reference Image(10/10)
+(Optional)
+Generate Song
+10
+Shapes your music’s style and mood.
+Charge 5 credits per song
+→ screenshots/TC-230-land-genre.png/.txt
+TextView | tv_title | โปรแกรมสร้างเพลง AI |  | 258,32,1558,71
+TextView | tv_credit | 24656 |  | 1940,41,110,53
+TextView | tv_prompt_title | อธิบายความคิดของคุณ |  | 257,135,1935,59
+TextView | tv_vocal | Vocal |  | 291,423,98,53
+TextView | tv_word_count | 8/5000 |  | 1959,427,109,46
+TextView | tv_genre_pill | ประเภท |  | 325,561,128,55 | selected
+TextView | tv_mood_pill | อารมณ์ |  | 594,561,127,55
+TextView | tv_theme_pill | ธีม |  | 865,561,45,55
+TextView | tv_tag_chip | อะคูสติก |  | 324,676,123,48 | selected
+TextView | tv_tag_chip | แอมเบียนท์ |  | 571,676,164,48
+TextView | tv_tag_chip | คริสต์มาส |  | 859,676,140,48
+TextView | tv_tag_chip | คันทรี่ |  | 1123,676,84,48
+TextView | tv_tag_chip | ดริลล์ |  | 1331,676,88,48
+TextView | tv_tag_chip | ดรัมแอนด์เบส |  | 1543,676,194,48
+TextView | tv_tag_chip | อิเล็คทรอนิกา |  | 1861,676,193,48
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 257,830,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 869,833,163,51
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 291,944,1867,42
+TextView | tv_generate | Generate Song |  | 951,873,319,65
+TextView | tv_generate_credit | 10 |  | 1348,873,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 474,979,1406,46
+clicked id layout_genre_pill
+waited 1
+✓ 35 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-4-landscape.steps)
+## mui-walk-4-search-notice
+tapped 199 849
+found after 3 s: top_toolbar_back | top_toolbar_back | 23,98,135,135
+clicked id top_toolbar_back
+found after 2 s: empty_project_tips | empty_project_tips | 0,248,1080,1141
+waited 1
+tapped 650 1857
+found after 2 s: first_title | แยกตามธีม | 113,562,214,56
+waited 2
+เพลง
+ค้นหาด้วยคีย์เวิร์ด
+ผู้สร้างเพลง
+โปรแกรมสร้างเพลง AI
+แยกตามธีม
+ดูทั้งหมด
+การท่องเที่ยว
+มหากาพย์
+ชีวิตประจำวัน
+ปาร์ตี้
+โรแมนติก
+กีฬา
+แยกตามอารมณ์
+มีความสุข
+ผ่อนคลาย
+อบอุ่น
+มีพลัง
+คิดถึงความหลัง
+ร่าเริง
+ไลบรารี่ส่วนตัว
+แหล่งที่มาเสียงของฉัน
+รายการโปรด
+เล่นล่าสุด
+→ screenshots/TC-230-music.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | full_screen_container |  |  | 0,88,1080,2177
+ImageView | action_back |  |  | 11,88,135,135
+TextView | title_music | เพลง |  | 146,88,788,135
+LinearLayout | creatorMusicSearchArea |  |  | 45,234,990,113
+ImageView | creatorMusicSearchIcon |  |  | 73,263,56,56
+TextView | creatorMusicSearchText | ค้นหาด้วยคีย์เวิร์ด |  | 152,264,883,53
+HorizontalScrollView | tab_scroll_view |  |  | 0,347,1080,147
+LinearLayout | tab_container |  |  | 0,381,1080,113
+ViewGroup | tab_creator_music_sound_clip |  |  | 45,381,210,113 | selected
+TextView | creator_music | ผู้สร้างเพลง |  | 45,384,210,107 | selected
+ViewGroup | tab_meta_sound |  |  | 289,381,287,113
+ImageView | icon_meta_sound_try |  |  | 289,406,65,31
+ImageView | tab_meta_sound_text |  |  | 368,415,152,45
+ImageView | tab_meta_sound_info |  |  | 531,415,45,45
+ViewGroup | tab_ai_music |  |  | 610,381,427,113
+ImageView | tab_ai_music_icon |  |  | 610,415,45,45
+TextView | tab_ai_music_text | โปรแกรมสร้างเพลง AI |  | 666,411,371,54
+ImageView | bottom_line_ai |  |  | 610,488,427,6
+ViewGroup | tab_sound_stripe |  |  | 1071,381,9,113
+ImageView | tab_sound_stripe_text |  |  | 1071,412,9,51
+LinearLayout | library_message_area |  |  | 0,494,1080,1771
+ViewGroup | album_area |  |  | 0,494,1080,1771
+FrameLayout | fragment_container |  |  | 0,562,1080,1161
+ImageView | first_icon |  |  | 46,562,56,56
+TextView | first_title | แยกตามธีม |  | 113,562,214,56
+TextView | first_see_all | ดูทั้งหมด |  | 896,564,138,53
+GridView | first_recycler_view |  |  | 46,652,988,414
+FrameLayout | library_unit_card_view |  |  | 46,652,306,173
+ImageView | library_unit_background |  |  | 46,652,306,173
+ImageView | library_unit_thumbnail |  |  | 46,652,306,173
+TextView | library_unit_caption | การท่องเที่ยว |  | 69,668,188,48
+FrameLayout | library_unit_card_view |  |  | 386,652,306,173
+ImageView | library_unit_background |  |  | 386,652,306,173
+ImageView | library_unit_thumbnail |  |  | 386,652,306,173
+TextView | library_unit_caption | มหากาพย์ |  | 409,668,149,48
+FrameLayout | library_unit_card_view |  |  | 726,652,306,173
+ImageView | library_unit_background |  |  | 726,652,306,173
+ImageView | library_unit_thumbnail |  |  | 726,652,306,173
+TextView | library_unit_caption | ชีวิตประจำวัน |  | 749,668,192,48
+FrameLayout | library_unit_card_view |  |  | 46,859,306,173
+ImageView | library_unit_background |  |  | 46,859,306,173
+ImageView | library_unit_thumbnail |  |  | 46,859,306,173
+TextView | library_unit_caption | ปาร์ตี้ |  | 69,875,80,48
+FrameLayout | library_unit_card_view |  |  | 386,859,306,173
+ImageView | library_unit_background |  |  | 386,859,306,173
+ImageView | library_unit_thumbnail |  |  | 386,859,306,173
+TextView | library_unit_caption | โรแมนติก |  | 409,875,135,48
+FrameLayout | library_unit_card_view |  |  | 726,859,306,173
+ImageView | library_unit_background |  |  | 726,859,306,173
+ImageView | library_unit_thumbnail |  |  | 726,859,306,173
+TextView | library_unit_caption | กีฬา |  | 749,875,61,48
+ImageView | second_icon |  |  | 46,1100,56,56
+TextView | second_title | แยกตามอารมณ์ |  | 113,1100,309,56
+TextView | second_see_all | ดูทั้งหมด |  | 896,1102,138,53
+GridView | second_recycler_view |  |  | 46,1190,988,414
+FrameLayout | library_unit_card_view |  |  | 46,1190,306,173
+ImageView | library_unit_background |  |  | 46,1190,306,173
+ImageView | library_unit_thumbnail |  |  | 46,1190,306,173
+TextView | library_unit_caption | มีความสุข |  | 69,1206,139,48
+FrameLayout | library_unit_card_view |  |  | 386,1190,306,173
+ImageView | library_unit_background |  |  | 386,1190,306,173
+ImageView | library_unit_thumbnail |  |  | 386,1190,306,173
+TextView | library_unit_caption | ผ่อนคลาย |  | 409,1206,145,48
+FrameLayout | library_unit_card_view |  |  | 726,1190,306,173
+ImageView | library_unit_background |  |  | 726,1190,306,173
+ImageView | library_unit_thumbnail |  |  | 726,1190,306,173
+TextView | library_unit_caption | อบอุ่น |  | 749,1206,83,48
+FrameLayout | library_unit_card_view |  |  | 46,1397,306,173
+ImageView | library_unit_background |  |  | 46,1397,306,173
+ImageView | library_unit_thumbnail |  |  | 46,1397,306,173
+TextView | library_unit_caption | มีพลัง |  | 69,1413,81,48
+FrameLayout | library_unit_card_view |  |  | 386,1397,306,173
+ImageView | library_unit_background |  |  | 386,1397,306,173
+ImageView | library_unit_thumbnail |  |  | 386,1397,306,173
+TextView | library_unit_caption | คิดถึงความหลัง |  | 409,1413,217,48
+FrameLayout | library_unit_card_view |  |  | 726,1397,306,173
+ImageView | library_unit_background |  |  | 726,1397,306,173
+ImageView | library_unit_thumbnail |  |  | 726,1397,306,173
+TextView | library_unit_caption | ร่าเริง |  | 749,1413,77,48
+ViewGroup | personal_area |  |  | 0,1723,1080,542
+ImageView | icon_profile |  |  | 45,1768,56,56
+TextView | tv_personal_library | ไลบรารี่ส่วนตัว |  | 124,1761,329,71
+ViewGroup | audio_source_area |  |  | 45,1888,307,293
+ViewGroup | card_audio_source |  |  | 45,1888,307,170
+ImageView | icon_audio_source |  |  | 165,1939,68,68
+TextView | tv_audio | แหล่งที่มาเสียงของฉัน |  | 45,2081,307,100
+ViewGroup | favorite_area |  |  | 386,1888,308,246
+ViewGroup | card_favorite |  |  | 386,1888,308,170
+ImageView | icon_favorite |  |  | 506,1939,68,68
+TextView | tv_favorite | รายการโปรด |  | 438,2081,204,53
+ViewGroup | recent_area |  |  | 728,1888,307,246
+ViewGroup | card_recent |  |  | 728,1888,307,170
+ImageView | icon_recent |  |  | 848,1939,68,68
+TextView | tv_recent | เล่นล่าสุด |  | 809,2081,145,53
+clicked id creatorMusicSearchArea
+waited 4
+ค้นหาเพลง
+Back
+Filter
+ค้นหาด้วยคีย์เวิร์ด
+Search
+เพิ่มคีย์เวิร์ด (หลายตัวเลือก)
+ธีม
+การท่องเที่ยว
+โรแมนติก
+กีฬา
+Add
+ปาร์ตี้
+มหากาพย์
+ชีวิตประจำวัน
+อารมณ์
+Can't find the right music?
+Generate one with Google Lyria 3.
+มีความสุข
+คิดถึงความหลัง
+ร่าเริง
+ปิด
+Try it
+มีพลัง
+ผ่อนคลาย
+อบอุ่น
+เสียใจ
+→ screenshots/TC-230-search.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | full_screen_container |  |  | 0,88,1080,2177
+ImageView |  |  | Search | 73,263,56,56
+TextView |  | ค้นหาด้วยคีย์เวิร์ด |  | 152,253,295,75
+TextView |  | เพิ่มคีย์เวิร์ด (หลายตัวเลือก) |  | 45,426,526,76
+TextView |  | ธีม |  | 45,547,64,74
+View |  |  | Add | 79,684,45,45
+TextView |  | การท่องเที่ยว |  | 135,668,251,76
+View |  |  | Add | 79,808,45,45
+TextView |  | ปาร์ตี้ |  | 135,792,104,76
+View |  |  | Add | 330,808,45,45
+TextView |  | มหากาพย์ |  | 386,792,191,76
+View |  |  | Add | 477,684,45,45
+TextView |  | โรแมนติก |  | 533,668,184,76
+View |  |  | Add | 668,808,45,45
+TextView |  | ชีวิตประจำวัน |  | 724,792,255,76
+View |  |  | Add | 808,684,45,45
+TextView |  | กีฬา |  | 864,668,82,76
+View |  |  | Add | 1037,684,43,45
+View |  |  | Add | 1070,808,10,45
+TextView |  | อารมณ์ |  | 45,948,167,74
+TextView |  | มีความสุข |  | 135,1069,188,76
+View |  |  | Add | 79,1215,45,39
+TextView |  | มีพลัง |  | 135,1193,109,76
+View |  |  | Add | 335,1209,45,45
+TextView |  | ผ่อนคลาย |  | 391,1193,194,76
+View |  |  | Add | 414,1085,45,45
+TextView |  | คิดถึงความหลัง |  | 470,1069,292,76
+View |  |  | Add | 676,1209,45,45
+TextView |  | อบอุ่น |  | 732,1193,110,76
+TextView |  | ร่าเริง |  | 909,1069,106,76
+View |  |  | Add | 933,1215,45,39
+TextView |  | เสียใจ |  | 989,1193,91,76
+TextView |  | Can't find the right music? |  | 192,974,431,43
+TextView |  | Generate one with Google Lyria 3. |  | 192,1017,557,43
+TextView |  | ปิด |  | 43,1080,135,135
+TextView |  | Try it |  | 874,1126,85,43
+View |  |  | Back | 45,122,68,68
+TextView |  | ค้นหาเพลง |  | 146,119,788,74
+View |  |  | Filter | 968,122,68,68
+back
+waited 2
+back
+waited 2
+✓ 18 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-4-search-notice.steps)

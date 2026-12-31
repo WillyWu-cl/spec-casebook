@@ -2,7 +2,8 @@
 // (user, 2026-11-25/27); link the Jenkins job its AT runs in and read the job's latest results (user, 2026-11-27).
 // The Dashboard (scripts/pages.ts, first page) lists marked features under 「Regression (AT)」 with their Jenkins results;
 // every other table is waiting for its conversion, or marked 「Not AT-capable」. The same can be done on the Dashboard
-// itself (this computer only). The mark is library/<product>/<feature>/regression.json (lib/regression.ts), the job
+// itself, from any computer that has it open and on the hub (user, 2026-12-29; a mark saved on the hub is fetched by
+// the working computers, lib/hub-saves.ts). The mark is library/<product>/<feature>/regression.json (lib/regression.ts), the job
 // at.json beside it (lib/at-results.ts), both committed; credentials and readings stay in ~/.spec-agent-v2/.
 // Usage: node scripts/regression.ts                                   list every table and its state
 //        node scripts/regression.ts <product>/<feature> <ios|android|pc|mac|both> [--since YYYY-MM-DD] [--note "<where the AT lives>"]

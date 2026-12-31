@@ -3,7 +3,8 @@
 // generation that automation cannot judge). The mark lives in library/<product>/<feature>/regression.json
 // ({ "<platform>": { "since": "YYYY-MM-DD", "state"?: "na", "note"? } }; no state = in AT) and is committed, so every
 // computer's Dashboard shows the same. A table without a mark is waiting for its conversion.
-// Written by scripts/regression.ts and by the Dashboard's AT buttons (scripts/pages.ts, this computer only).
+// Written by scripts/regression.ts and by the Dashboard's AT buttons (scripts/pages.ts: from any computer that has the page
+// open and on the hub, user 2026-12-29; a hub save travels back through lib/hub-saves.ts).
 import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { LIBRARY, assertIds, tableDir, writeJson } from './library.ts';

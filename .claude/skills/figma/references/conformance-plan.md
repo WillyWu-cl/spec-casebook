@@ -92,8 +92,11 @@ view (it opens by default until a run has captures):
 - **Needs your decision** (user, 2026-11-04): before the scope review every flagged or unroutable screen, after it
   only the screens new since, is red with a plain note saying what to decide, and neither button is pressed until the
   user picks one.
-- **Save** (served live) sends the choices to `node scripts/design.ts <product>/<feature> <platform> scope` and reloads; the
-  block ends with `reviewed` only once nothing is red. Opened as a file, the button copies the block for the chat
+- **Save** (served live) sends the choices to `node scripts/design.ts <product>/<feature> <platform> scope --strict` and reloads:
+  a line this table's plan cannot take fails the whole save with nothing written, and one only the twin platform's
+  plan lacks is named in a notice (2026-12-29); the
+  block ends with `reviewed` only once nothing is red. The button saves from any computer that has the page open and
+  on the hub (user, 2026-12-29). Opened as a file, the button copies the block for the chat
   instead, and the agent passes it to the same command (stdin or a file):
 
 ```
@@ -104,6 +107,6 @@ reviewed
 ```
 
   `both` applies it to every platform with a plan (the Design screens are the same). It writes the skip list, a
-  reason per screen or board (`skip_reasons`) and `scope_review` (date and the screen ids it covered) into plan.json;
+  reason per screen or board (`skip_reasons`) and `scope_review` (date, the screen ids it covered and `by`: `user` or the name a reader typed, `--by <name>`) into plan.json;
   every rebuild keeps them, and a screen added later shows as **new since the review** until the next one. `status`
   says whether the scope was reviewed and names the review as the next step until it is.

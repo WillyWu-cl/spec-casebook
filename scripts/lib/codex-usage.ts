@@ -20,10 +20,11 @@
 //              --write` (and `report-tables --write`) on the computer that ran the run, committed with it. It is a
 //              second file on purpose: the Progress page turns tokens.jsonl into a share of the Claude seat, which
 //              Codex usage is no part of.
-//   weighting  MODEL_WEIGHTS: each vendor's own price ratios, so a run's usage is in 「input-token equivalents」 of the
-//              model that made it. Claude's are the Progress page's (usage-estimate.ts W). Codex's are the published
-//              GPT-5 ratios (cached input 0.1, output 8) with scale 1: an assumption until the team sets the price of
-//              the model in use against Claude's (scale = its input price ÷ the Claude model's input price).
+//   weighting  MODEL_WEIGHTS: each vendor's own fixed weights, so a run's usage is in 「input-token equivalents」 of the
+//              model that made it. Claude's are the Progress page's (usage-estimate.ts W: the units of the seat
+//              calibration, not the current prices). Codex's are the published GPT-5 price ratios (cached input 0.1,
+//              output 8) with scale 1: an assumption until the team sets the price of the model in use against
+//              Claude's (scale = its input price ÷ the Claude model's input price).
 //              A usage record that names no model (Codex before 2026-12-08) takes its turn's model, and is weighed
 //              as Codex's whatever it is called: 890 such records were weighed by Claude's ratios until 2026-12-15.
 import { createHash } from 'node:crypto';
@@ -41,7 +42,7 @@ export const MODEL_WEIGHTS: Weights[] = [
   { vendor: 'Claude', match: /./, input: 1, cacheWrite: 1.25, cacheRead: 0.1, output: 5, scale: 1 },
 ];
 export const weightsOf = (model: string) => MODEL_WEIGHTS.find(w => w.match.test(model ?? ''))!;
-/** A message's weight by its own model's price ratios (a Claude message weighs what usage-estimate.ts `weight` gives). */
+/** A message's weight by its own vendor's weights (a Claude message weighs what usage-estimate.ts `weight` gives). */
 export const weightOf = (m: Pick<Msg, 'model' | 'input' | 'cacheWrite' | 'cacheRead' | 'output'>) => { const w = weightsOf(m.model); return (m.input * w.input + m.cacheWrite * w.cacheWrite + m.cacheRead * w.cacheRead + m.output * w.output) * w.scale; };
 
 export const codexHome = () => process.env.CODEX_HOME || join(homedir(), '.codex');

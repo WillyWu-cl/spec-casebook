@@ -26,7 +26,7 @@ confirm the most recent successful refresh.
 
 | Task | When it runs | What to check |
 |---|---|---|
-| Roadmap | Checks shortly after startup and every 30 minutes. A successful read is due again after six hours, a failed one after one hour. | A read can update release files and link tables with a clear match. |
+| Roadmap | Checks shortly after startup and every 30 minutes. A successful read is due again after six hours, a failed one after one hour (also when only one of a product's tabs failed). | A read can update release files and link tables with a clear match. A tab that failed leaves its platforms as they were; the Dashboard's note says so on those platforms only. |
 | Weekly eCL snapshot | Due from Monday 08:00 Taipei. Checks shortly after startup and every ten minutes with an eCL token. | A late start catches up that week. The point uses the actual day of the reading. |
 | CS suggestion sheets | Checks shortly after startup and hourly. Refreshes a missing or week-old copy. | A failed read keeps the previous copy for the next retry. Weekly support emails are processed separately. |
 | Working checkout with a hub | Requests light transfers for recently active features every ten minutes and across the checkout after one minute and hourly. | Check the last successful push. Requests can be throttled or skipped while busy. |
@@ -35,8 +35,10 @@ confirm the most recent successful refresh.
 
 The hub's optional macOS login service starts its pages and keeps the host awake while serving.
 `node scripts/hub.ts autostart` with no additional argument reports the setting. On a working checkout
-`SPEC_AGENT_V2_NO_HUB` suppresses automatic push requests from that process. It does not disable all network
-activity or block an explicitly invoked push.
+`SPEC_AGENT_V2_NO_HUB` suppresses automatic push requests from that process, and its fetches of the saves and
+answers made on the hub's pages. It does not disable all network activity or block an explicitly invoked push.
+The full scope, and why not to push by hand with it set, is in
+[sending files to the hub](../../spec-agent-v2/references/hub.md).
 
 See [server timers](../../../../scripts/pages.ts), [weekly scheduling](../../../../scripts/lib/known-bugs.ts),
 [page housekeeping](../../../../scripts/lib/housekeeping.ts), [hub commands](../../../../scripts/hub.ts)
@@ -58,7 +60,8 @@ See [Save](../../../../scripts/review.ts), [run events](../../../../scripts/run-
 
 ## Why is To do stale? What still needs an agent?
 
-`node scripts/summary.ts due` lists missing or stale summaries, update requests and unread feedback.
+`node scripts/summary.ts due` lists missing or stale summaries, update requests and unread feedback, and
+the overview across products as `all` when a summary was saved since it was written.
 It can trigger TR lookups. For strictly offline work see [saved status](metrics-and-status.md).
 The Claude Code session-start hook reports work due. An agent writes the summary after relevant events
 such as a test, Save, filing, QA Report, AT conversion or new AT results. A reader's comment is information

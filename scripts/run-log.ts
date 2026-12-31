@@ -8,6 +8,17 @@
 //   node scripts/run-log.ts <run dir> time [--idle 15]             test time vs idle time (gaps over --idle minutes with no
 //                                                                  activity, e.g. a usage-limit wait), per segment and case
 //   node scripts/run-log.ts <run dir> set <ID> <Result> "<what happened>" [--as <disposition>] [evidence files...]
+//   node scripts/run-log.ts <run dir> import <results.csv|json> [--shots <folder>] [--map "<their word>=<Result>[:<disposition>]"]... [--table <csv>] [--dry]
+//                                                                  results recorded outside this run log (a desktop run,
+//                                                                  another tool): each row's case id, result and what
+//                                                                  happened go into results.csv, and its evidence is
+//                                                                  copied into the run's screenshots/. A run folder with
+//                                                                  no results.csv yet is made from the table (--table,
+//                                                                  else the platform's cases.csv, else its newest draft).
+//                                                                  A result word that is not one of this log's needs a
+//                                                                  --map; --shots attaches each image named by a case id.
+//                                                                  Nothing is written until every row can be (--dry: only
+//                                                                  say what would be). lib/run-import.ts has the rules
 //   node scripts/run-log.ts <run dir> summary                      counts by result and disposition, then the open cases
 //   node scripts/run-log.ts <run dir> gate <need> pass|fail "<evidence>"
 //                                                                  record a phase preflight (e.g. video). fail: every Not run
@@ -66,8 +77,12 @@
 //                                                                  press) and end (its result is ready), kept in
 //                                                                  waits.jsonl; `end` prints which rows ran meanwhile
 //                                                                  and the report's wait table counts the time used
-// Results: Pass, Fail, Blocked, Inconclusive, Not run.
-// Dispositions (required for Fail and Blocked, optional otherwise):
+// Results: Pass, Fail, UI Difference, Observation, Blocked, Inconclusive, Not run (lib/results.ts).
+//   UI Difference (2026-12-30): the function works and the screen differs from the spec or the Design; like a Fail it
+//   needs a disposition and follows its eBug. Observation (2026-12-30): the expected result was met and something else
+//   worth a look was seen; like a Pass, with what was seen in its text. On the command line a result may be typed in
+//   any case, with a hyphen for the space: `set TC-012 ui-difference "…" --as defect`.
+// Dispositions (required for Fail, UI Difference and Blocked, optional otherwise):
 //   defect          the build misses or breaks applicable required behavior (Fail; missing behavior is a Fail, not Blocked)
 //   spec-addition   behavior seen at runtime that no spec covers; ask PM/Design to add it
 //   question        the spec covers it but its meaning is unclear; queued and asked only after the full run
@@ -81,7 +96,7 @@
 // fresh context that starts with `next`. The checkpoint text must hold everything the next context needs that the
 // files don't: Pink toggles currently on, tier, the drama/chat in use and its stage, credit balance, last log pull.
 import './lib/legacy-names.ts';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { readRecords, writeRecords } from './lib/csv.ts';
 import { carriedRecord, caseBugs, decide, previousResults } from './lib/carry-forward.ts';
@@ -89,12 +104,11 @@ import { bugStatus, refreshBugs } from './lib/ebug-status.ts';
 import { PLATFORMS } from './lib/library.ts';
 import { featureOf, kickPush } from './lib/hub.ts';
 import { hm, runTime } from './lib/run-ledger.ts';
+import { DISPOSITIONS, NEEDS_DISPOSITION, RESULTS, isFinding, resultOf } from './lib/results.ts';
 
 const COLS = ['ID', 'Phase', 'Segment', 'Needs', 'Section', 'Action', 'Expected Result', 'Result', 'Disposition', 'Actual', 'Evidence', 'Carried', 'Recorded At'];
-const RESULTS = ['Pass', 'Fail', 'Blocked', 'Inconclusive', 'Not run'];
-const DISPOSITIONS = ['defect', 'spec-addition', 'question', 'observability', 'test-data'];
 const [runDir, cmd, ...rest] = process.argv.slice(2);
-if (!runDir || !cmd) { console.error('Usage: node scripts/run-log.ts <run dir> init|carry|set|wait|summary|checkpoint|next|time|gate|retest|observe|usage|wrapup|report-tables|finish ...'); process.exit(2); }
+if (!runDir || !cmd) { console.error('Usage: node scripts/run-log.ts <run dir> init|carry|set|import|wait|summary|checkpoint|next|time|gate|retest|observe|usage|wrapup|report-tables|finish ...'); process.exit(2); }
 const file = join(runDir, 'results.csv');
 const STATE = join(runDir, 'run-state.md');
 const load = () => readRecords(readFileSync(file, 'utf8'));
@@ -142,21 +156,51 @@ if (cmd === 'init') {
   const args = [...rest];
   const ai = args.indexOf('--as');
   const disposition = ai >= 0 ? args.splice(ai, 2)[1] : '';
-  const [id, result, actual, ...evidence] = args;
-  if (!RESULTS.includes(result)) throw new Error(`Result must be one of ${RESULTS.join(', ')}`);
+  const [id, typed, actual, ...evidence] = args, result = resultOf(typed) ?? '';
+  if (!result) throw new Error(`Result must be one of ${RESULTS.join(', ')} (got 「${typed ?? ''}」; a hyphen may stand for the space: ui-difference, not-run)`);
   if (disposition && !DISPOSITIONS.includes(disposition)) throw new Error(`--as must be one of ${DISPOSITIONS.join(', ')}`);
-  if ((result === 'Fail' || result === 'Blocked') && !disposition) throw new Error(`${result} needs --as <${DISPOSITIONS.join('|')}>`);
+  if (NEEDS_DISPOSITION.includes(result) && !disposition) throw new Error(`${result} needs --as <${DISPOSITIONS.join('|')}>`);
   const rows = load(); const r = rows.find(x => x.ID === id);
   if (!r) throw new Error(`No case ${id} in ${file}`);
   Object.assign(r, { Result: result, Disposition: disposition, Actual: actual ?? '', Evidence: evidence.join(' '), Carried: '', 'Recorded At': new Date().toISOString() });
   save(rows); stampAct(`set ${id} ${result}`); console.log(`${id}: ${result}${disposition ? ` (${disposition})` : ''}`);
   // what `finish` will hold against the run, said now while the case is fresh (a note, never a refusal)
   if (result !== 'Not run' && !(actual ?? '').trim()) console.log(`  note: ${id} has an empty Actual; \`finish\` fails on it. Record what was seen.`);
-  if (result === 'Fail') { const { expectedSteps, missingSteps } = await import('./lib/run-finish.ts'), miss = missingSteps(r['Expected Result'] ?? '', actual ?? '');
-    if (miss.length) console.log(`  note: ${id} fails a row with steps ${expectedSteps(r['Expected Result']).join(', ')} and its text names no Step ${miss.join(', ')}; \`finish\` fails on it (run step 2: 「Step N: …」 per step).`); }
+  if (isFinding(result)) { const { expectedSteps, missingSteps } = await import('./lib/run-finish.ts'), miss = missingSteps(r['Expected Result'] ?? '', actual ?? '');
+    if (miss.length) console.log(`  note: ${id} is ${result} on a row with steps ${expectedSteps(r['Expected Result']).join(', ')} and its text names no Step ${miss.join(', ')}; \`finish\` fails on it (run step 2: 「Step N: …」 per step).`); }
   // the hub sees a run while it is going (2026-12-17): the small files and small copies of the screenshots, in the
   // background, at most every 2 minutes; nothing where no hub is named (lib/hub.ts › kickPush)
   kickPush({ run: runDir, tier: 'light', gapMs: 2 * 60_000 });
+} else if (cmd === 'import') {
+  // results recorded outside this run log, with their evidence (lib/run-import.ts)
+  const { applyImport, finder, imagesIn, planImport, readMapping, readRows } = await import('./lib/run-import.ts');
+  const args = [...rest], take = (flag: string) => { const out: string[] = []; for (let i = args.indexOf(flag); i >= 0; i = args.indexOf(flag)) out.push(args.splice(i, 2)[1] ?? ''); return out; };
+  const maps = take('--map'), shots = take('--shots')[0], tableArg = take('--table')[0], dry = args.includes('--dry'), src = args.find(a => !a.startsWith('--'));
+  const stop = (msg: string, code = 2): never => { console.error(msg); process.exit(code); };
+  if (!src || !existsSync(src)) stop(`Usage: node scripts/run-log.ts <run dir> import <results.csv|json> [--shots <folder>] [--map "<their word>=<Result>[:<disposition>]"]... [--table <csv>] [--dry]${src ? `\nNo such file: ${src}` : ''}`);
+  if (shots && !existsSync(shots)) stop(`No such folder: ${shots}`);
+  // the cases: the run folder's own rows, else the table's (given, the platform's approved one, or its newest draft)
+  const fresh = !existsSync(file), platformDir = resolve(runDir, '..', '..'), draftsDir = join(platformDir, 'drafts');
+  const newestDraft = () => { try { return readdirSync(draftsDir).filter(d => existsSync(join(draftsDir, d, 'draft.csv'))).sort().map(d => join(draftsDir, d, 'draft.csv')).at(-1); } catch { return undefined; } };
+  const table = fresh ? tableArg ?? (existsSync(join(platformDir, 'cases.csv')) ? join(platformDir, 'cases.csv') : newestDraft()) : undefined;
+  if (fresh && (!table || !existsSync(table))) stop(`${file} does not exist yet and no table was found to make it from${table ? ` (${table})` : ''}: name it with --table <csv>, or put the run folder under its table (library/<product>/<feature>/<${PLATFORMS.join('|')}>/runs/<name>).`);
+  if (!fresh && tableArg) console.log(`note: ${file} exists, so its own rows are used and --table is not read.`);
+  const rows = fresh ? readRecords(readFileSync(table!, 'utf8')).filter(r => r.ID && r.Change !== 'removed').map(c => ({ ID: c.ID, Phase: '', Segment: '', Needs: '', Section: c.Section ?? '', Action: c.Action ?? '', 'Expected Result': c['Expected Result'] ?? '', Result: 'Not run', Disposition: '', Actual: '', Evidence: '', Carried: '', 'Recorded At': '' })) : load();
+  let plan; try { plan = planImport(readRows(src!), rows.map(r => r.ID), { map: readMapping(maps), find: finder(src!, shots), shots: shots ? imagesIn(shots) : [] }); } catch (e) { stop((e as Error).message); }
+  const tally = Object.entries(plan!.tally).map(([k, n]) => `${n} ${k}`).join(', ') || 'no results', nShots = plan!.entries.reduce((n, e) => n + e.evidence.length, 0);
+  for (const n of plan!.notes) console.log(`note: ${n}`);
+  if (plan!.problems.length) stop(`Not imported, nothing written. ${plan!.problems.length} thing(s) to settle first:\n${plan!.problems.map(x => `  - ${x}`).join('\n')}`, 1);
+  if (dry) { console.log(`Would record ${plan!.entries.length} of ${rows.length} cases in ${file}${fresh ? ` (new, from ${table})` : ''}: ${tally}; ${nShots} evidence file(s) into ${join(runDir, 'screenshots')}. Nothing written (--dry).`); process.exit(0); }
+  mkdirSync(runDir, { recursive: true });
+  const copied = applyImport(runDir, rows, plan!);
+  if (!existsSync(STATE)) writeFileSync(STATE, `# Run state — imported results\n\nTable: ${table ?? '(the run folder\'s own rows)'}\nStarted: ${new Date().toISOString()}\nImported from: ${src}\n\n## Environment\n(build, computer or device, OS version, account and tier: what the results were recorded on)\n\n## Checkpoints\n`);
+  else appendFileSync(STATE, `\n### ${new Date().toISOString()} · imported ${plan!.entries.length} results from ${src}\n${JSON.stringify(plan!.tally)}\n`);
+  save(rows); stampAct(`import ${plan!.entries.length}`);
+  console.log(`${plan!.entries.length} of ${rows.length} cases recorded in ${file}${fresh ? ` (new, from ${table})` : ''}: ${tally}; ${nShots} evidence file(s), ${copied} copied into ${join(runDir, 'screenshots')}.`);
+  if (fresh) console.log(`  ${STATE}: fill in Environment (the build and what it ran on); the Results page reads the build from it.`);
+  // the hub sees the run now: its small files and the table it ran, nothing else of the feature (an import is often a
+  // computer's first contact with the hub; lib/hub.ts › SCOPES); the original screenshots go with a full push of the run
+  if (kickPush({ run: runDir, tier: 'light' })) console.log(`  Hub: the small files are on their way. The original screenshots: node scripts/hub.ts push --run ${runDir}   (--dry-run lists them first)`);
 } else if (cmd === 'wait') {
   const [id, what, how] = rest;
   if (!id || !['start', 'end'].includes(what) || (how && !['left', 'in-place'].includes(how))) { console.error('Usage: node scripts/run-log.ts <run dir> wait <ID> start|end [left|in-place]'); process.exit(2); }
@@ -181,7 +225,7 @@ if (cmd === 'init') {
   const FRESH = 10 * 60_000, status = (c: string) => { const s = bugStatus(c); return s && Date.now() - s.at < FRESH ? s.status : undefined; };
   const all = decide(rows, prev, links, status), carry = all.filter(d => d.carry), today = new Date().toISOString().slice(0, 10), now = new Date().toISOString();
   for (const d of carry) console.log(`carry ${d.id}: ${d.prev!.row.Result} in ${d.prev!.run} · ${d.why}`);
-  for (const d of all.filter(d => !d.carry && d.prev && ['Fail', 'Blocked'].includes(d.prev.row.Result) && d.prev.row.Disposition === 'defect')) console.log(`run   ${d.id}: ${d.why}`);
+  for (const d of all.filter(d => !d.carry && d.prev && NEEDS_DISPOSITION.includes(d.prev.row.Result) && d.prev.row.Disposition === 'defect')) console.log(`run   ${d.id}: ${d.why}`);
   // a dry list is kept, so scripts/carry-check.ts can set it against what the run then records (the trial of the rule)
   if (dry) writeFileSync(join(runDir, 'carry-dry.json'), JSON.stringify({ at: now, carried: carry.map(d => ({ id: d.id, result: d.prev!.row.Result, run: d.prev!.run, bugs: d.codes.map(c => ({ code: c, status: status(c) })) })) }, null, 1));
   if (!dry && carry.length) {
@@ -196,8 +240,8 @@ if (cmd === 'init') {
   if (Object.keys(d).length) console.log(JSON.stringify({ dispositions: d }));
   const carried = rows.filter(r => r.Carried);
   if (carried.length) console.log(`Carried forward, not run on this build (known failures, eBug still open): ${carried.length} — ${carried.map(r => r.ID).join(', ')}`);
-  for (const r of rows.filter(r => ['Fail', 'Blocked', 'Inconclusive'].includes(r.Result)))
-    console.log(`${r.Result.padEnd(12)} ${(r.Disposition || '-').padEnd(13)} ${r.ID} ${r.Actual}`);
+  for (const r of rows.filter(r => [...NEEDS_DISPOSITION, 'Observation', 'Inconclusive'].includes(r.Result)))
+    console.log(`${r.Result.padEnd(13)} ${(r.Disposition || '-').padEnd(13)} ${r.ID} ${r.Actual}`);
 } else if (cmd === 'checkpoint') {
   const rows = load(); const c: Record<string, number> = {};
   for (const r of rows) c[r.Result] = (c[r.Result] ?? 0) + 1;

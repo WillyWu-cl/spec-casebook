@@ -255,7 +255,14 @@ cites its rule (e.g. `[Rule 2: wait thresholds]`), a flow arrow cites its Figma 
    expectation conflicts with the Design spec, say so in Notes; Design wins. A resolved ticket that still
    reproduces is a reopen, not a new bug. A ticket that repeats a case is folded into that case's Notes (also a
    case added in the same draft); a regression row retires (`removed`) once its ticket is closed.
-4. **Results and dispositions.** Results are Pass, Fail, Blocked, Inconclusive and Not run. Every Fail and Blocked
+4. **Results and dispositions.** Results are Pass, Fail, UI Difference, Observation, Blocked, Inconclusive and Not
+   run. **UI Difference and Observation (user, 2026-12-30).** A **UI Difference** is a row whose function works
+   while the screen differs from the spec or the Design (wording, an icon, layout, colour, size, position); it
+   behaves like a Fail: a disposition, its eBug, its steps named, carried forward while its eBug is open, counted
+   as Pass once the eBug is closed or ruled not a bug. An **Observation** is a row whose expected result was met
+   while something else worth a person's look was seen; it behaves like a Pass, with what was seen in its text and
+   no disposition. Behavior that is missing or broken stays a Fail, never a UI Difference; a finding that belongs
+   to no row stays `run-log.ts observe`, never an Observation. Every Fail, UI Difference and Blocked
    carries a disposition (`run-log.ts set … --as <d>`): `defect`, `spec-addition` (runtime behavior no spec covers →
    ask PM/Design to add it), `question` (a real check exposed an ambiguity → queue the PM decision immediately),
    `observability` (can't be observed or forced → ask RD for a diagnostic or fixture) or `test-data` (fixture,

@@ -173,7 +173,7 @@ export const BASE = ['node', 'git', 'npm-packages', 'python', 'pillow'];
 export const ALIASES: Record<string, string[]> = {
   sync: ['hub'], push: ['hub'], rsync: ['hub'], pages: ['dashboard'], android: ['run-android'], ios: ['run-ios'], iphone: ['run-ios'], phones: ['run-android', 'run-ios'],
   'spec-agent-v2': ['table', 'jira', 'figma-changes', 'pm-questions', 'run-android', 'run-ios', 'mui', 'run-comparison'], 'ebug-draft-generator': ['ebugs'], 'ebug-tr-filer': ['ebugs'], ebug: ['ebugs'],
-  'qa-report': ['qr'], figma: ['design', 'figma-data'], 'at-conversion': ['at'], 'domain-knowledge': ['knowledge'], 'crash-rate': ['crash'], 'cs-report': ['cs'], 'gai-engines': ['gai'], capabilities: ['install'],
+  'qa-report': ['qr'], figma: ['design', 'figma-data'], 'at-conversion': ['at'], 'domain-knowledge': ['knowledge'], 'crash-rate': ['crash'], 'cs-report': ['cs'], 'gai-engines': ['gai'], 'test-effort': ['effort'], capabilities: ['install'],
 };
 
 /** The capability ids the words name; `base` is kept apart; a word that names nothing is returned as unknown. */

@@ -1,0 +1,270 @@
+﻿ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes
+TC-001,CyberLink BGM,Media Room › CyberLink BGM open,Open Audio and locate 「My Favorites」 for CyberLink BGM,A favorites list for this source is accessible.,P1,R-001,A shared list is acceptable. No Recent requirement. Record layout separately.
+TC-077,CyberLink BGM,An undownloaded CyberLink BGM item in the source list,Hover over the item without downloading it,No favorite heart is displayed.,P1,R-077,
+TC-002,CyberLink BGM,"1. Audio › CyberLink BGM open
+2. An unmarked, downloaded track selected by name","1. Click its empty heart
+2. Open 「My Favorites」","The heart fills.
+The marked track appears under its original name.",P1,R-002,Match source and item identity in the shared or source list.
+TC-003,CyberLink BGM,A CyberLink BGM track marked during this test,Drag the track from Audio › 「My Favorites」 to an empty audio track,The timeline contains the selected track under the same name.,P1,R-003,Match source and item identity in the shared or source list.
+TC-004,CyberLink BGM,"1. A CyberLink BGM track marked during this test still marked
+2. Original and test favorites recorded","1. Quit PDR after protecting user work
+2. Confirm the process has exited
+3. Wait at least 8 seconds
+4. Relaunch PDR
+5. Open Audio › 「My Favorites」",The marked track is still listed with a filled heart.,P1,R-004,Match source and item identity in the shared or source list.
+TC-005,CyberLink BGM,A downloaded CyberLink BGM item marked by this test after the sync check,"1. Click the test heart in Audio › 「My Favorites」
+2. Leave the category
+3. Reopen Audio › 「My Favorites」
+4. Check the original source list","The test track is absent from favorites.
+Its source heart is empty.
+Original favorites are intact.",P1,R-005,Match source and item identity in the shared or source list.
+TC-006,Meta BGM,Media Room › Meta BGM open,Open Audio and locate 「My Favorites」 for Meta BGM,A favorites list for this source is accessible.,P1,R-006,A shared list is acceptable. No Recent requirement. Record layout separately.
+TC-078,Meta BGM,An undownloaded Meta BGM item in the source list,Hover over the item without downloading it,No favorite heart is displayed.,P1,R-078,
+TC-007,Meta BGM,"1. Audio › Meta BGM open
+2. An unmarked, downloaded track selected by name","1. Click its empty heart
+2. Open 「My Favorites」","The heart fills.
+The marked track appears under its original name.",P1,R-007,Match source and item identity in the shared or source list.
+TC-008,Meta BGM,365 entitlement confirmed and a test Meta favorite available,Drag the track from Audio › 「My Favorites」 to an empty audio track,The same track appears on the timeline without a trial prompt.,P1,R-008,Stop before accepting any trial or purchase. Essential R10 is outside this run.
+TC-009,Meta BGM,"1. A Meta BGM track marked during this test still marked
+2. Original and test favorites recorded","1. Quit PDR after protecting user work
+2. Confirm the process has exited
+3. Wait at least 8 seconds
+4. Relaunch PDR
+5. Open Audio › 「My Favorites」",The marked track is still listed with a filled heart.,P1,R-009,Match source and item identity in the shared or source list.
+TC-010,Meta BGM,A downloaded Meta BGM item marked by this test after the sync check,"1. Click the test heart in Audio › 「My Favorites」
+2. Leave the category
+3. Reopen Audio › 「My Favorites」
+4. Check the original source list","The test track is absent from favorites.
+Its source heart is empty.
+Original favorites are intact.",P1,R-010,Match source and item identity in the shared or source list.
+TC-011,Sound Effects,Media Room › Sound Effects open,Open Audio and locate 「My Favorites」 for Sound Effects,A favorites list for this source is accessible.,P1,R-011,A shared list is acceptable. No Recent requirement. Record layout separately.
+TC-079,Sound Effects,An undownloaded Sound Effects item in the source list,Hover over the item without downloading it,No favorite heart is displayed.,P1,R-079,
+TC-012,Sound Effects,"1. Audio › Sound Effects open
+2. An unmarked, downloaded effect selected by name","1. Click its empty heart
+2. Open 「My Favorites」","The heart fills.
+The marked effect appears under its original name.",P1,R-012,Match source and item identity in the shared or source list.
+TC-013,Sound Effects,A Sound Effects effect marked during this test,Drag the effect from Audio › 「My Favorites」 to an empty audio track,The timeline contains the selected effect under the same name.,P1,R-013,Match source and item identity in the shared or source list.
+TC-014,Sound Effects,"1. A Sound Effects effect marked during this test still marked
+2. Original and test favorites recorded","1. Quit PDR after protecting user work
+2. Confirm the process has exited
+3. Wait at least 8 seconds
+4. Relaunch PDR
+5. Open Audio › 「My Favorites」",The marked effect is still listed with a filled heart.,P1,R-014,Match source and item identity in the shared or source list.
+TC-015,Sound Effects,A downloaded Sound Effects item marked by this test after the sync check,"1. Click the test heart in Audio › 「My Favorites」
+2. Leave the category
+3. Reopen Audio › 「My Favorites」
+4. Check the original source list","The test effect is absent from favorites.
+Its source heart is empty.
+Original favorites are intact.",P1,R-015,Match source and item identity in the shared or source list.
+TC-016,Downloads,Downloads in icon view with a downloaded CyberLink BGM item marked by this test at the source,"1. Check its heart in 「Downloads」
+2. Clear it there
+3. Check the source
+4. Mark it at the source
+5. Return to 「Downloads」","The initial heart is filled.
+Clearing it empties the source heart.
+Marking at the source restores the filled heart in Downloads for the same item.",P2,R-016,Coordinate removal with the source case and reuse the same item.
+TC-017,Downloads,Downloads in icon view with a downloaded Meta BGM item marked by this test at the source,"1. Check its heart in 「Downloads」
+2. Clear it there
+3. Check the source
+4. Mark it at the source
+5. Return to 「Downloads」","The initial heart is filled.
+Clearing it empties the source heart.
+Marking at the source restores the filled heart in Downloads for the same item.",P2,R-017,Coordinate removal with the source case and reuse the same item.
+TC-018,Downloads,Downloads in icon view with a downloaded Sound Effects item marked by this test at the source,"1. Check its heart in 「Downloads」
+2. Clear it there
+3. Check the source
+4. Mark it at the source
+5. Return to 「Downloads」","The initial heart is filled.
+Clearing it empties the source heart.
+Marking at the source restores the filled heart in Downloads for the same item.",P2,R-018,Coordinate removal with the source case and reuse the same item.
+TC-019,Downloads,365 entitlement confirmed and one downloaded Meta track,Inspect the same track at the source and in Downloads details and icon views,No Premium badge appears in any of the three views.,P2,R-019,365 implementation check only. Unknown entitlement is blocked. Do not apply Essential badge rules.
+TC-087,Downloads,A downloaded audio item is unmarked at the source and in Downloads icon view,"1. Mark it in Downloads
+2. Inspect the source and My Favorites
+3. Clear the test mark at the source
+4. Return to Downloads","The source heart fills and one matching favorite appears.
+Clearing at the source empties the Downloads heart.",P1,R-087,Repeat with the same three authorized source fixtures. Q-7: details view is observation only.
+TC-020,Font Recent,Title selected with at least one recorded style,Open the font list,"「Recent」 appears above the main font list.
+There is no collapse switch or separate filter on 「Recent」.",P1,R-020,
+TC-021,Font Recent,"1. No prior font history naturally available
+2. No reset allowed",Open the font list,The empty 「Recent」 heading is hidden.,P2,R-021,Blocked if prior history exists. Never reset.
+TC-088,Font Recent,Title selected with naturally empty Recent,"1. Apply a local style from the list
+2. Reopen it",Recent appears with the selected style first.,P1,R-088,Do not reset to obtain empty history.
+TC-022,Font Recent,Title selected with six available local styles A–F absent from Recent,"1. Apply A, B, C and D in sequence, reopening the list for each
+2. Reopen the list","The first four recent entries read D, C, B, A.
+There are at most five entries.",P1,R-022,Use available local styles and the same user throughout.
+TC-023,Font Recent,"Recent starts with D, C, B, A","1. Apply E
+2. Reopen the list","Exactly five entries read E, D, C, B, A.",P1,R-023,Use available local styles and the same user throughout.
+TC-024,Font Recent,"Recent reads E, D, C, B, A","1. Apply F
+2. Reopen the list","Exactly five entries read F, E, D, C, B.
+A is no longer in 「Recent」.",P1,R-024,Use available local styles and the same user throughout.
+TC-025,Font Recent,"Recent reads F, E, D, C, B","1. Select D again from 「Recent」
+2. Reopen the list","D appears once.
+The order is D, F, E, C, B.",P1,R-025,Use available local styles and the same user throughout.
+TC-026,Font Recent,Five recent names and order captured,"1. Quit PDR after protecting user work
+2. Confirm the process has exited
+3. Wait at least 8 seconds
+4. Relaunch PDR
+5. Open a title font list",The five names and their order match the capture.,P1,R-026,Use available local styles and the same user throughout.
+TC-080,Font Recent,Two local styles A and B of one family with distinct PostScript names under default behavior,"1. Apply A
+2. Apply B
+3. Reopen the list",Recent starts with B then A as separate entries.,P1,R-080,
+TC-081,Font Recent,Recent captured with available style C absent,"1. Open the list with automatic selection
+2. Hover over C
+3. Move the highlight with arrow keys
+4. Dismiss without confirming
+5. Reopen",Recent membership and order are unchanged.,P1,R-081,
+TC-082,Font Recent,Style C absent from Recent,"1. Highlight C with the arrow keys
+2. Press Enter
+3. Reopen the list",C applies and appears once at the front of Recent.,P1,R-082,
+TC-083,Font Recent,Editable 2D title and subtitle with different current fonts,"1. Apply A in the title
+2. Capture Recent
+3. Open the subtitle font list without applying a font
+4. Apply B in the subtitle
+5. Return to the title list","The subtitle initially shows the captured order.
+The title then shows B first and A second.
+Switching objects adds nothing.",P1,R-083,
+TC-084,Font Recent,No unsaved work and the same user and installed styles available,"1. Capture Recent
+2. Create a new project
+3. Open a title list without applying any font",Recent matches the captured entries and order.,P1,R-084,
+TC-027,Font Favorites,No original font favorites,Open the font list,There is no 「Favorites」 section.,P2,R-027,Never clear original favorites.
+TC-028,Font Favorites,Recent populated and unmarked installed A visible in All,"1. Click the heart for A in 「All」
+2. Reopen the list","「Favorites」 appears between 「Recent」 and 「All」.
+A has a filled heart.
+There is no collapse switch or independent filter.",P1,R-028,
+TC-029,Font Favorites,A and B marked by this test in Favorites,Click its filled heart without closing the font list,"A remains in its original row with an empty heart.
+B stays marked.
+No blank row appears.",P1,R-029,
+TC-030,Font Favorites,A still visible with an empty heart and B still marked in the open list,"1. Click its heart again before closing
+2. Close the font list
+3. Reopen it","A appears exactly once with a filled heart before and after reopening.
+B stays marked.",P1,R-030,
+TC-031,Font Favorites,A and B marked by this test,"1. Clear A in 「Favorites」
+2. Close the font list
+3. Reopen it","A stays hollow until closure.
+After reopening A is absent from Favorites and B is still marked.",P1,R-031,
+TC-032,Font Favorites,B is the sole favorite and belongs to this test,"1. Clear B in 「Favorites」
+2. Inspect before closing
+3. Close and reopen the list","B disappears immediately.
+After reopening the empty Favorites heading is hidden.",P2,R-032,A lingering hollow row fails. Do not require immediate heading removal. Block if original marks exist.
+TC-033,Font Favorites,Undownloaded font visible in 「All」,Hover over the uninstalled row without pressing download,There is no enabled heart for this font.,P1,R-033,Required in this release.
+TC-034,Font Favorites,An approved free CMS font absent from Recent within the original two-font allowance,"1. Select the font in the list
+2. Wait for successful download
+3. Reopen the list before any further selection
+4. Mark the downloaded font
+5. Reopen the list","The downloaded style applies and heads Recent on the first reopen.
+It appears in Favorites after marking.",P1,R-034,No further download if allowance is exhausted.
+TC-085,Font Favorites,An authorized CMS font absent from Recent fails to download naturally on selection,Reopen Recent without retrying,The failed style has no entry.,P1,R-085,Blocked without a natural failure. Do not force an error or repeat downloads.
+TC-035,Language Filter,"1. English application UI
+2. Installed and server fonts available
+3. Local off if available","1. Open the font list with no explicit language selected
+2. Inspect the unfiltered list",Installed and server fonts are listed in All.,P1,R-035,Q-6: observe default language priority and alphabetical order only.
+TC-036,Language Filter,Title font list open,Click the language control,"The menu offers an unfiltered choice plus English, Traditional Chinese, Simplified Chinese, Japanese and Korean.",P2,R-036,Accept All or Default for the unfiltered choice. Q-6: observe the mask separately.
+TC-037,Language Filter,"1. Language menu open over 「All」
+2. A different priority language selected
+3. Recent and favorite names recorded","1. Click 「English」
+2. Inspect the list before dismissal
+3. Dismiss the menu and inspect the language icon
+4. Reopen the list if needed","English fonts move to the front of 「All」.
+「Recent」 and 「Favorites」 retain their names and order.",P1,R-037,Q-6: record refresh timing and icon text without grading either.
+TC-038,Language Filter,"1. Language menu open over 「All」
+2. A different priority language selected
+3. Recent and favorite names recorded","1. Click 「Traditional Chinese」
+2. Inspect the list before dismissal
+3. Dismiss the menu and inspect the language icon
+4. Reopen the list if needed","Traditional Chinese fonts move to the front of 「All」.
+「Recent」 and 「Favorites」 retain their names and order.",P1,R-038,Q-6: record refresh timing and icon text without grading either.
+TC-039,Language Filter,"1. Language menu open over 「All」
+2. A different priority language selected
+3. Recent and favorite names recorded","1. Click 「Simplified Chinese」
+2. Inspect the list before dismissal
+3. Dismiss the menu and inspect the language icon
+4. Reopen the list if needed","Simplified Chinese fonts move to the front of 「All」.
+「Recent」 and 「Favorites」 retain their names and order.",P1,R-039,Q-6: record refresh timing and icon text without grading either.
+TC-040,Language Filter,"1. Language menu open over 「All」
+2. A different priority language selected
+3. Recent and favorite names recorded","1. Click 「Japanese」
+2. Inspect the list before dismissal
+3. Dismiss the menu and inspect the language icon
+4. Reopen the list if needed","Japanese fonts move to the front of 「All」.
+「Recent」 and 「Favorites」 retain their names and order.",P1,R-040,Q-6: record refresh timing and icon text without grading either.
+TC-041,Language Filter,"1. Language menu open over 「All」
+2. A different priority language selected
+3. Recent and favorite names recorded","1. Click 「Korean」
+2. Inspect the list before dismissal
+3. Dismiss the menu and inspect the language icon
+4. Reopen the list if needed","Korean fonts move to the front of 「All」.
+「Recent」 and 「Favorites」 retain their names and order.",P1,R-041,Q-6: record refresh timing and icon text without grading either.
+TC-042,Language Filter,Language menu open,Inspect the close control and click 「X」 if present,"If present, 「X」 closes the menu.",P2,R-042,Q-6: absence of 「X」 is observation only.
+TC-043,Language Filter,Language menu open,Click outside the language menu within the panel,The menu closes and the list is usable.,P2,R-043,Required on Mac. Missing functionality fails with verified prerequisites.
+TC-044,Language Filter,"1. English filter active
+2. A server-only font and local families identified",Click 「Local」,"「Local」 replaces 「All」.
+Only installed families appear, with English first.
+「Recent」 and 「Favorites」 stay unchanged.",P2,R-044,Required by PM Q02. Fail if Local is absent in the supported picker. Observe label differences separately.
+TC-045,Language Filter,「Local」 enabled with English selected,Turn off 「Local」,「All」 again contains installed and server fonts with English first.,P2,R-045,Required on Mac. Missing functionality fails with verified prerequisites.
+TC-046,Font Entry · Preview Window,"1. Editable text selected in Preview Window › floating text toolbar
+2. A local font previously used here","1. Open the font list
+2. Choose a different family from 「Recent」","「Recent」 lists the previously used family.
+The chosen recent family applies to the text.",P1,R-046,Required in this release.
+TC-047,Font Entry · Preview Window,"1. Editable text selected in Preview Window › floating text toolbar
+2. Unmarked installed font available","1. Mark its heart in the font list
+2. Reopen the list
+3. Select the family from 「Favorites」","The marked family appears in 「Favorites」.
+The text uses that family.",P1,R-047,Remove only this test mark after checking. Required in this release.
+TC-048,Font Entry · Preview Window,"1. Editable text selected in Preview Window › floating text toolbar
+2. Server font not installed","1. Open 「All」
+2. Inspect an undownloaded family","An in-app download control is available for the family.
+The font cannot yet be marked.",P2,R-048,Check availability only. Share the two-font budget across all entries. Required in this release.
+TC-049,Font Entry · 2D Title Designer,"1. Editable text selected in 2D Title Designer › left text panel
+2. A local font previously used here","1. Open the font list
+2. Choose a different family from 「Recent」","「Recent」 lists the previously used family.
+The chosen recent family applies to the text.",P1,R-049,Required in this release.
+TC-050,Font Entry · 2D Title Designer,"1. Editable text selected in 2D Title Designer › left text panel
+2. Unmarked installed font available","1. Mark its heart in the font list
+2. Reopen the list
+3. Select the family from 「Favorites」","The marked family appears in 「Favorites」.
+The text uses that family.",P1,R-050,Remove only this test mark after checking. Required in this release.
+TC-051,Font Entry · 2D Title Designer,"1. Editable text selected in 2D Title Designer › left text panel
+2. Server font not installed","1. Open 「All」
+2. Inspect an undownloaded family","An in-app download control is available for the family.
+The font cannot yet be marked.",P2,R-051,Check availability only. Share the two-font budget across all entries. Required in this release.
+TC-055,Font Entry · MGT Title Designer,"1. Editable text selected in MGT Title Designer › left text panel
+2. A local font previously used here","1. Open the font list
+2. Choose a different family from 「Recent」","「Recent」 lists the previously used family.
+The chosen recent family applies to the text.",P1,R-055,Required in this release.
+TC-056,Font Entry · MGT Title Designer,"1. Editable text selected in MGT Title Designer › left text panel
+2. Unmarked installed font available","1. Mark its heart in the font list
+2. Reopen the list
+3. Select the family from 「Favorites」","The marked family appears in 「Favorites」.
+The text uses that family.",P1,R-056,Remove only this test mark after checking. Required in this release.
+TC-057,Font Entry · MGT Title Designer,"1. Editable text selected in MGT Title Designer › left text panel
+2. Server font not installed","1. Open 「All」
+2. Inspect an undownloaded family","An in-app download control is available for the family.
+The font cannot yet be marked.",P2,R-057,Check availability only. Share the two-font budget across all entries. Required in this release.
+TC-067,Font Entry · Subtitle Room,"1. Editable text selected in Subtitle Room › Character dialog
+2. A local font previously used here","1. Open the font list
+2. Choose a different family from 「Recent」","「Recent」 lists the previously used family.
+The chosen recent family applies to the text.",P1,R-067,Required in this release.
+TC-068,Font Entry · Subtitle Room,"1. Editable text selected in Subtitle Room › Character dialog
+2. Unmarked installed font available","1. Mark its heart in the font list
+2. Reopen the list
+3. Select the family from 「Favorites」","The marked family appears in 「Favorites」.
+The text uses that family.",P1,R-068,Remove only this test mark after checking. Required in this release.
+TC-069,Font Entry · Subtitle Room,"1. Editable text selected in Subtitle Room › Character dialog
+2. Server font not installed","1. Open 「All」
+2. Inspect an undownloaded family","An in-app download control is available for the family.
+The font cannot yet be marked.",P2,R-069,Check availability only. Share the two-font budget across all entries. Required in this release.
+TC-073,Color Boards,No original favorites and an independent baseline for the same build and palette,Open 「Color Boards」 › 「Solid Color」,The existing board count and order match the baseline.,P1,R-073,No fixed gray count. Do not restore defaults. Block without a baseline.
+TC-074,Color Boards,Media Room open,Expand 「Color Boards」,No separate 「My Favorites」 category appears.,P2,R-074,QA-approved Mac coverage. PM Q06 addresses sorting only.
+TC-075,Color Boards,Two distinct unmarked solid boards A and B outside the leading group with baseline order captured,"1. Mark A
+2. Inspect immediately
+3. Mark B without leaving the category
+4. Inspect immediately","A moves to the front at once with a filled heart.
+B then leads A immediately.
+Both are marked.",P1,R-075,
+TC-076,Color Boards,B is the newest test favorite and A is the next newest,"1. Switch to a different media category
+2. Return to the same board category",B and A still lead in that order ahead of unmarked boards.,P1,R-076,Compare against the order before leaving.
+TC-086,Color Boards,Test marks B and A lead the same palette with the original order recorded,"1. Clear B without leaving
+2. Inspect the grid
+3. Clear A
+4. Compare with the baseline immediately","A immediately leads after B is cleared.
+Removing both restores the original order and count immediately.",P1,R-086,

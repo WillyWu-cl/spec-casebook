@@ -15,7 +15,7 @@
 // and the context each one started with is printed. Without them (another computer) it falls back to tokens.jsonl
 // and says so: compare two runs only when both lines name the same source.
 // Only cases recorded in both runs are compared (all of them without the options). For each run it prints:
-//   AI usage    weighted tokens (API price ratios, as the Progress page: input 1, cache write 1.25, cache read 0.1,
+//   AI usage    weighted tokens (the Progress page's fixed weights: input 1, cache write 1.25, cache read 0.1,
 //               output 5) of the messages in tokens.jsonl, and the number of messages (AI steps)
 //   phone time  active time from activity.log and the results' Recorded At (gaps over 15 min are idle, as
 //               `run-log.ts time`), and how much of it was waiting: the time from a `waitfor`, `wait` or `sleep`

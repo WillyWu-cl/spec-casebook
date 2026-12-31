@@ -1,7 +1,9 @@
 // The Kanban roadmap of a product, read from its Google Sheet (user, 2026-12-02; lib/roadmap.ts says how the sheet is
 // read). Writes library/<product>/releases.json (GM dates and items) and moves each feature's release.json to the
 // version the roadmap now lists its items under, renaming items the sheet renamed. The pages server runs the same read
-// by itself every few hours, so this is for reading it now or checking what would change.
+// by itself every few hours, so this is for reading it now or checking what would change. A product may be read from
+// several tabs (product.json › roadmap.sources, 2026-12-29: one per platform or pair): every tab is read, and one that
+// fails is named and leaves its platforms as they were (exit 1).
 // Usage:
 //   node scripts/roadmap.ts <product|all> fetch [--dry-run]   read the sheet; --dry-run prints the changes only
 //   node scripts/roadmap.ts <product> show [ios|android|pc|mac] the releases still before their GM, with their items
@@ -12,7 +14,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { LIBRARY } from './lib/library.ts';
-import { markChecked, roadmapConfig, updateRoadmap } from './lib/roadmap.ts';
+import { errorsByPlatform, markChecked, roadmapConfig, updateRoadmap } from './lib/roadmap.ts';
 import { autoLinkAll, linkLine, linkProblems } from './lib/roadmap-links.ts';
 
 const [who, verb = 'fetch', plat] = process.argv.slice(2).filter(a => !a.startsWith('--'));
@@ -24,7 +26,7 @@ if (!products.length || products.some(p => !roadmapConfig(p))) { console.error(`
 if (verb === 'show') {
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date());
   const rels = JSON.parse(readFileSync(join(LIBRARY, who, 'releases.json'), 'utf8')).releases.filter((r: any) => r.gm >= today && (!plat || r.platform === plat));
-  for (const r of rels) { console.log(`${r.platform} ${r.version}  GM ${r.gm}`); for (const i of r.items ?? []) console.log(`   ${i.priority ? `P${i.priority} ` : ''}[${i.category}] ${i.title}`); }
+  for (const r of rels) { console.log(`${r.platform} ${r.version}  ${r.gm_from === 'fcs' ? 'FCS' : 'GM'} ${r.gm}`); for (const i of r.items ?? []) console.log(`   ${i.priority ? `P${i.priority} ` : ''}[${i.category}] ${i.title}`); }
   process.exit(0);
 }
 
@@ -42,11 +44,14 @@ let failed = false;
 for (const product of products) {
   try {
     const r = await updateRoadmap(product, { dry });
-    if (!dry) markChecked(product);
+    if (!dry) markChecked(product, r.failed ? r.errors.map(e => `${e.tab}: ${e.error}`).join('; ') : undefined, errorsByPlatform(r.errors));
     console.log(`${product}: ${r.releases} releases${r.changed ? (dry ? ' (would change releases.json)' : ' (releases.json updated)') : ', releases.json unchanged'}`);
+    for (const e of r.errors) { failed = true; console.error(`  not read: tab 「${e.tab}」 (${e.platforms.join(', ')}): ${e.error}; its releases are left as they were`); }
     for (const x of r.added) console.log(`  + ${x}`);
     for (const x of r.moved) console.log(`  ~ ${x}`);
     for (const x of r.removed) console.log(`  - ${x} (no longer on the roadmap)`);
+    // what the sheet dates and gives no version number is on no page: said here, so nobody looks for it in vain
+    if (r.left.length) console.log(`  left out, no version number on the sheet (${r.left.length}): ${r.left.map(x => `${x.platform} ${x.day}${x.text ? ` 「${x.text}」` : ''}`).join(', ')}`);
     for (const f of r.features) {
       if (f.to) console.log(`  ${f.feature} ${f.platform}: ${f.from || '(none)'} → ${f.to}${dry ? ' (dry run)' : ''}`);
       for (const [a, b] of f.renamed) console.log(`  ${f.feature} ${f.platform}: item renamed 「${a}」 → 「${b}」`);

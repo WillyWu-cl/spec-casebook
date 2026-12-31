@@ -13,6 +13,7 @@
 // A run started before TABLES_SINCE is held to the content only (a hand-written section that names every item counts,
 // and wrapup.json is not asked for); `strict` holds any run to the current rule. Nothing here writes into a run folder
 // except writeBlocks and setWrapup. The rule: spec-agent-v2/references/run.md › *A run is finished when the check passes*.
+import { DISPOSITIONS, NEEDS_DISPOSITION, RESULTS, isFinding } from './results.ts';
 import { appendFileSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, join, relative, resolve } from 'node:path';
 import { filedQuestions } from './boards.ts';
@@ -28,8 +29,6 @@ import { loadWaits, readWaitPlan, type Wait, type WaitPlan } from './wait-plan.t
 
 type Row = Record<string, string>;
 export const TABLES_SINCE = '2026-12-15';
-const RESULTS = ['Pass', 'Fail', 'Blocked', 'Inconclusive', 'Not run'];
-const DISPOSITIONS = ['defect', 'spec-addition', 'question', 'observability', 'test-data'];
 /** The steps of a phase wrap-up that leave no file this check can read, so each is recorded in wrapup.json. */
 export const WRAPUP_STEPS: { id: string; what: string; since?: string }[] = [
   { id: 'logs', what: 'the last log pull, the live capture stopped (the platform file, step 7)' },
@@ -41,7 +40,7 @@ export const WRAPUP_STEPS: { id: string; what: string; since?: string }[] = [
   { id: 'knowledge', what: 'the knowledge inbox and the observations processed (run.md › Knowledge during a run)' },
   { id: 'usage', what: 'time and AI usage read and written in the report (run.md › Time and token summary)' },
   { id: 'todo', what: 'the To do summary refreshed (whats-next skill)' },
-  { id: 'hub', since: '2026-12-18', what: "the feature's files sent to the hub, after the To do refresh: hub.ts push <product>/<feature>, its one line in the note; n/a where hub.json names no hub (run.md › Knowledge during a run)" },
+  { id: 'hub', since: '2026-12-18', what: "the feature's files sent to the hub, after the To do refresh: hub.ts push <product>/<feature>, its one line in the note; n/a where hub.json names no hub; not-done with the reason where this computer's own setting asks first and the user said no, or sends by hand only (hub.ts send; run.md › Knowledge during a run)" },
   { id: 'recipes', since: '2026-12-21', what: 'the stretches of commands the run sent in three or more rows made recipes, or left with the reason: recipes.ts <run dir> lists them (run.md step 3 › Scripts over hand-driving); n/a for a run with no actions.jsonl' },
   { id: 'storage', since: '2026-12-17', what: "the feature's run folders cleaned, after the eBug steps: runs-storage.ts logs, then dedupe, each with --apply (AGENTS.md › Storage and git)" },
 ];
@@ -87,8 +86,9 @@ export function checkResults(rows: Row[]): string[] {
     if (r.Result === 'Not run') continue;
     if (!RESULTS.includes(r.Result)) out.push(`${r.ID}: result 「${r.Result}」 is not one of ${RESULTS.join(', ')}`);
     if (!(r.Actual ?? '').trim()) out.push(`${r.ID}: ${r.Result} with an empty Actual`);
-    if (['Fail', 'Blocked'].includes(r.Result) && !DISPOSITIONS.includes(r.Disposition)) out.push(`${r.ID}: ${r.Result} without a disposition`);
-    if (r.Result === 'Fail') { const miss = missingSteps(r['Expected Result'] ?? '', r.Actual ?? ''); if (miss.length) out.push(`${r.ID}: Fail whose Actual does not name Step ${miss.join(', ')} (its Expected Result has steps ${expectedSteps(r['Expected Result']).join(', ')}; run step 2: one 「Step N: …」 per step)`); }
+    if (NEEDS_DISPOSITION.includes(r.Result) && !DISPOSITIONS.includes(r.Disposition)) out.push(`${r.ID}: ${r.Result} without a disposition`);
+    // (a UI Difference names its steps as a Fail does: which step's screen differs, and which were as expected)
+    if (isFinding(r.Result)) { const miss = missingSteps(r['Expected Result'] ?? '', r.Actual ?? ''); if (miss.length) out.push(`${r.ID}: ${r.Result} whose Actual does not name Step ${miss.join(', ')} (its Expected Result has steps ${expectedSteps(r['Expected Result']).join(', ')}; run step 2: one 「Step N: …」 per step)`); }
   }
   return out;
 }
@@ -304,28 +304,32 @@ const plannedWaits = (run: Pick<Run, 'rows' | 'waitPlan'>) => run.rows.filter(r 
 
 /** Which tables a run's report needs: the ones its records have something for. */
 export function neededBlocks(run: Run): Block[] {
-  return BLOCKS.filter(b => b === 'carried' ? run.rows.some(r => r.Carried) : b === 'fails' ? run.rows.some(r => ['Fail', 'Blocked'].includes(r.Result))
+  return BLOCKS.filter(b => b === 'carried' ? run.rows.some(r => r.Carried) : b === 'fails' ? run.rows.some(r => NEEDS_DISPOSITION.includes(r.Result))
     : b === 'replay' ? replayRows(run).length > 0 || run.replayLists.size > 0 : b === 'waits' ? run.waits.length > 0 || plannedWaits(run).length > 0 : b === 'questions' ? run.questions.length > 0 : b === 'observations' ? run.observations.length > 0 : true);
 }
 
 export function block(run: Run, name: Block): string {
   const rows = run.rows, body: string[] = [];
   if (name === 'tally') {
-    const line = (label: string, rs: Row[]) => [label, rs.length, ...RESULTS.map(x => count(rs, x)), rs.filter(r => r.Carried).length];
+    // UI Difference and Observation (2026-12-30) are columns only in a run that has one: a report written before they
+    // existed, and every run without them, keeps the table it has, so `finish` never calls an old report stale for it
+    const cols = RESULTS.filter(x => !['UI Difference', 'Observation'].includes(x) || rows.some(r => r.Result === x));
+    const line = (label: string, rs: Row[]) => [label, rs.length, ...cols.map(x => count(rs, x)), rs.filter(r => r.Carried).length];
     const segs = run.segments.length ? run.segments : [];
     body.push(`## Tally (${rows.length} rows${run.phase ? ` of phase ${run.phase}` : ''})`, '',
-      table(['Segment', 'Rows', ...RESULTS, 'Carried, not run (in Fail / Blocked)'], [...segs.map(s => line(s, rows.filter(r => r.Segment === s))), line('**Total**', rows)]));
+      table(['Segment', 'Rows', ...cols, 'Carried, not run (in Fail / Blocked)'], [...segs.map(s => line(s, rows.filter(r => r.Segment === s))), line('**Total**', rows)]));
     const by = (res: string) => DISPOSITIONS.map(d => [d, rows.filter(r => r.Result === res && r.Disposition === d).length] as const).filter(([, n]) => n).map(([d, n]) => `${n} ${d}`).join(', ');
-    const disp = ['Fail', 'Blocked'].filter(by).map(res => `${res}: ${by(res)}`);
+    const disp = NEEDS_DISPOSITION.filter(by).map(res => `${res}: ${by(res)}`);
     if (disp.length) body.push('', `By disposition: ${disp.join(' · ')}.`);
   } else if (name === 'carried') {
     const cs = rows.filter(r => r.Carried);
     body.push('## Known failures carried forward (not run on this build)', '', table(['Case', 'Result', 'eBug (status when read)', 'Read', 'Last run in', 'What that run saw'],
       cs.map(r => { const m = carriedBugs(r); return [r.ID, r.Result, m?.[1] ?? r.Carried.split(' · ')[0], m?.[2] ?? '', /last run in (\S+)/.exec(r.Carried)?.[1] ?? '', firstSentence(r.Actual ?? '')]; })));
   } else if (name === 'fails') {
-    const order = (r: Row) => (r.Result === 'Fail' ? 0 : 10) + Math.max(0, DISPOSITIONS.indexOf(r.Disposition));
-    const fs = rows.filter(r => ['Fail', 'Blocked'].includes(r.Result)).map((r, i) => ({ r, i })).sort((a, b) => order(a.r) - order(b.r) || a.i - b.i).map(x => x.r);
-    body.push('## Fail and Blocked, by disposition', '', table(['Result', 'Disposition', 'Case', 'Carried', 'What'], fs.map(r => [r.Result, r.Disposition, r.ID, r.Carried ? 'carried' : '', firstSentence(r.Actual ?? '')])));
+    const order = (r: Row) => NEEDS_DISPOSITION.indexOf(r.Result) * 10 + Math.max(0, DISPOSITIONS.indexOf(r.Disposition));
+    const fs = rows.filter(r => NEEDS_DISPOSITION.includes(r.Result)).map((r, i) => ({ r, i })).sort((a, b) => order(a.r) - order(b.r) || a.i - b.i).map(x => x.r);
+    // (the title names UI Difference only when the run has one, so a run without any reads as it always did)
+    body.push(`## Fail${rows.some(r => r.Result === 'UI Difference') ? ', UI Difference' : ''} and Blocked, by disposition`, '', table(['Result', 'Disposition', 'Case', 'Carried', 'What'], fs.map(r => [r.Result, r.Disposition, r.ID, r.Carried ? 'carried' : '', firstSentence(r.Actual ?? '')])));
   } else if (name === 'replay') {
     const rr = replayRows(run), of = (k: ReplayRow['kind']) => rr.filter(x => x.kind === k);
     const res = (xs: ReplayRow[]) => RESULTS.map(x => [x, xs.filter(y => y.result === x).length] as const).filter(([, n]) => n).map(([x, n]) => `${n} ${x}`).join(', ');
@@ -360,7 +364,7 @@ export function block(run: Run, name: Block): string {
     if (!u.rows.length) body.push('## AI usage', '', `No AI usage is recorded for this run: neither \`tokens.jsonl\` (Claude, kept by the pages server) nor \`${CODEX_LEDGER}\` (Codex, \`run-log.ts <run dir> usage --write\`) holds a message of it.`);
     else body.push('## AI usage', '', table(['Segment', 'Made with', 'Model', 'AI steps', 'Uncached input', 'Cache write', 'Cache read', 'Output', 'Raw tokens', 'Weighted'],
       [...u.rows.map(r => sum([r], r.segment, r.vendor)), ...vendors.map(v => sum(u.rows.filter(r => r.vendor === v), '**Total**', v))]), '',
-      `Weighted: input-token equivalents by each model's own price ratios (${MODEL_WEIGHTS.map(w => `${w.vendor} input ${w.input}, cache write ${w.cacheWrite}, cache read ${w.cacheRead}, output ${w.output}`).join('; ')}). A message counts for the segment of the next case recorded after it.${u.assumed.length ? ` Assumed, not set by the team: ${u.assumed.join('; ')}.` : ''}`);
+      `Weighted: input-token equivalents by each vendor's fixed weights (${MODEL_WEIGHTS.map(w => `${w.vendor} input ${w.input}, cache write ${w.cacheWrite}, cache read ${w.cacheRead}, output ${w.output}`).join('; ')}). Claude's are the units of the seat calibration, not the current prices. A message counts for the segment of the next case recorded after it.${u.assumed.length ? ` Assumed, not set by the team: ${u.assumed.join('; ')}.` : ''}`);
   } else if (name === 'time') {
     const t = run.time;
     if (!t) body.push('## Time', '', 'Not enough activity recorded.');
@@ -424,7 +428,7 @@ function writtenGap(run: Run, name: Block): string {
     return miss.length ? `no carried-failures table naming ${miss.join(', ')} with ${miss.length > 1 ? 'their eBugs' : 'its eBug'}` : '';
   }
   if (name === 'fails') {
-    const miss = rows.filter(r => ['Fail', 'Blocked'].includes(r.Result)).filter(r => !lines.some(l => new RegExp(`\\b${r.ID}\\b`).test(l) && l.includes(r.Disposition))).map(r => r.ID);
+    const miss = rows.filter(r => NEEDS_DISPOSITION.includes(r.Result)).filter(r => !lines.some(l => new RegExp(`\\b${r.ID}\\b`).test(l) && l.includes(r.Disposition))).map(r => r.ID);
     return miss.length ? `no table giving the disposition of ${miss.length} failed or blocked case(s): ${miss.join(', ')}` : '';
   }
   if (name === 'questions') {

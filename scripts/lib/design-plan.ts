@@ -304,7 +304,7 @@ export function buildPlan(feature: string, platform: string, opt: PlanOpt = {}):
   const quotes = (r: any) => { let q = quoteMemo.get(r.ID);
     if (!q) { q = new Set([...`${r.Action} ${r['Expected Result']}`.matchAll(/「([^」]+)」/g)].map(m => normLabel(m[1].trim()))); quoteMemo.set(r.ID, q); }
     return q; };
-  const score = (tc: string) => ({ Pass: 3, Fail: 2, Inconclusive: 1 } as Record<string, number>)[latest.get(tc)?.result ?? ''] ?? 0;
+  const score = (tc: string) => ({ Pass: 3, Observation: 3, 'UI Difference': 3, Fail: 2, Inconclusive: 1 } as Record<string, number>)[latest.get(tc)?.result ?? ''] ?? 0;
   const active = new Set(rows.filter(r => r.Change !== 'removed').map(r => r.ID));
   const entries = screens.map(s => {
     const board = boards.get(s.board), ivs = invScreen(s), sid = ivs?.id ?? s.id;

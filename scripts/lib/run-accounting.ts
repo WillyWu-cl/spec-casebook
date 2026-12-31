@@ -1,4 +1,5 @@
 // Bind a new Codex run to the turn that started it. Only IDs and times go in the run folder.
+import { JUDGED } from './results.ts';
 import { existsSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { CODEX_SCOPE, allCodexRollouts, readCodexScope, rolloutLines, syncCodex, validateCodexScope } from './codex-usage.ts';
@@ -40,7 +41,7 @@ export function beginCodexRun(dir: string, root = process.env.CODEX_THREAD_ID, f
 // A phase can write preliminary tables repeatedly. Freeze its interval only at final wrap-up.
 export function closeCodexRun(run: Run, through = new Date().toISOString()) {
   const scope = readCodexScope(run.dir);
-  if (!scope || scope.through || !run.rows.length || run.rows.some(r => !['Pass', 'Fail', 'Blocked'].includes(r.Result))) return;
+  if (!scope || scope.through || !run.rows.length || run.rows.some(r => !JUDGED.includes(r.Result))) return;
   if (!wrapupSteps(run).every(s => run.wrapup.steps[s.id])) return;
   const closed = validateCodexScope({ ...scope, through });
   writeFileSync(join(run.dir, CODEX_SCOPE), JSON.stringify(closed, null, 2) + '\n');

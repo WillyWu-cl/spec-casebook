@@ -26,6 +26,7 @@ files} }` — and exits non-zero on any error. What it catches:
 | Tags are known, source first, at most one type tag | stops `[UX]` being filed where `[EDF][UX]` was meant |
 | **One action per Repro step, one step per line** — no `>` / `›` / `→`, no two numbered steps on a line | reviewer rule 1, 2026-10-21 |
 | **A `Spec Link:` with a URL or PDF name on every bug** (`--no-link-ok <key>` for a reviewer-approved exception), the URL alone on the next line | reviewer rule 2; user 2026-11-11 |
+| **The Spec Link's label and URL are the same board**: a URL that opens a board of the feature's spec sets (`specs/*/extracted/boards/`) must open the one the label names; frame and arrow nodes are not judged | 2026-12-29: 31 of 37 filed tickets opened another board |
 | **At least one image per bug; no video** without `--videos-requested` | reviewer rule 3 |
 | **UX basis:** `[UX]` needs `Basis: External — …` / `Basis: None — …`; `Basis: In-product` or no basis line means not `[UX]`; `[AIAgent][UX]` fails (`--allow-agent-ux` is the spec agent v2's revert switch); a product's `product.json › ebug` (`ui_tag`, `agent_ux_any_owner`; `--product-dir` or found from the bodies path / prefix) changes this for that product (overlay rule 5) | RD, 2026-10-21: too many AI-filed UX tickets |
 | ≤140 chars hard, 120 soft | the list view truncates |

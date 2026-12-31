@@ -1,7 +1,18 @@
 {
-  "checked_at": "2026-12-18T07:32:19.928Z",
+  "checked_at": "2026-12-29T03:20:16.123Z",
   "set": "2026-11-17",
   "unchanged": [
+    {
+      "id": "3815:9037",
+      "group": "d-aigc",
+      "box": [
+        -585,
+        2362,
+        2597,
+        1378
+      ],
+      "holder": "3815:9037"
+    },
     {
       "id": "0:1/pm-rules",
       "group": "pm-a",
@@ -47,41 +58,11 @@
       "holder": ""
     }
   ],
-  "changed": [
-    {
-      "id": "3815:9037",
-      "group": "d-aigc",
-      "box": [
-        -585,
-        2362,
-        2597,
-        1378
-      ],
-      "holder": "3815:9037",
-      "why": [
-        "board"
-      ]
-    }
-  ],
+  "changed": [],
   "removed": [],
   "baseline": [],
   "new_boards": [],
   "missed_arrows": [],
-  "reread": [
-    {
-      "group": "d-aigc",
-      "server": "figma-design",
-      "save_as": "library/pdr/aigc-watermark/specs/2026-11-17/extracted/figma-inventory-d-aigc.json"
-    }
-  ],
-  "shots": [
-    {
-      "png": "pm-rules.png",
-      "board": "0:1/pm-rules"
-    },
-    {
-      "png": "aigc-watermark-settings.png",
-      "board": "3815:9037"
-    }
-  ]
+  "reread": [],
+  "shots": []
 }

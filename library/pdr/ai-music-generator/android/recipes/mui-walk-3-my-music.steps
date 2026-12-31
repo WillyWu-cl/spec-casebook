@@ -1,0 +1,76 @@
+# MUI walk 3 of 4: My AI Music: Generated, failed task's ⓘ and View Details, ⋮, Rename and Delete (both cancelled), Manage, Favorite, Sort By.
+# Starts: generator page; the account holds a failed task on top and finished songs, two of them favorites. Ends: My AI Music, Generated, nothing changed.
+# $1 = screenshot prefix. No positions used. btn_message_positive is 「OK」 in the error dialog but 「Delete」 in the delete dialog: it is pressed
+# only after checking that the dialog has no second button; the delete dialog is left with btn_message_negative.
+id iv_history
+waitfor iv_my_music_song_more --timeout 40
+wait 2
+texts $1-generated
+els
+id iv_my_music_header_info
+waitfor btn_message_positive --timeout 8
+wait 1
+texts $1-failinfo
+expect-not btn_message_negative
+id btn_message_positive
+wait 1
+id tv_my_music_song_view_details
+waitfor btn_message_positive --timeout 8
+wait 1
+texts $1-viewdetails
+els message
+expect-not btn_message_negative
+id btn_message_positive
+wait 1
+id iv_my_music_song_more
+waitfor layout_more_rename --timeout 8
+wait 1
+texts $1-more
+els tv_more
+id layout_more_rename
+waitfor btn_rename_cancel --timeout 8
+wait 1
+texts $1-rename
+els rename
+id btn_rename_cancel
+wait 1
+id iv_my_music_song_more
+waitfor layout_more_delete --timeout 8
+wait 1
+id layout_more_delete
+waitfor btn_message_negative --timeout 8
+wait 1
+texts $1-delete
+els message
+id btn_message_negative
+wait 1
+id tv_my_music_manage
+waitfor tv_my_music_select_all --timeout 8
+wait 1
+texts $1-manage
+els my_music
+id iv_my_music_song_checkbox
+wait 1
+texts $1-manage-1
+els manage_count
+id tv_my_music_select_all
+wait 1
+texts $1-manage-all
+els my_music_
+id tv_my_music_cancel
+wait 1
+id tv_my_music_tab_favorite
+waitfor iv_my_music_sort --timeout 8
+wait 1
+texts $1-favorite
+els my_music
+id iv_my_music_sort
+waitfor iv_sort_confirm --timeout 8
+wait 1
+texts $1-sort
+els tv_sort
+id iv_sort_confirm
+wait 1
+id tv_my_music_tab_generated
+wait 1
+expect tv_my_music_manage

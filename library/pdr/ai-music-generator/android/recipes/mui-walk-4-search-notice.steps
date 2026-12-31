@@ -1,0 +1,21 @@
+# MUI walk 4 of 4, part 2: the Music page of the editor and the Search Music notice, left with Back (never 「Try it」 or 「Close」: it would not come back).
+# Starts: Launcher Home. Ends: Music page of an empty project (relaunch from there). $1 = screenshot prefix, $2 = y of the 「New Project」 tile
+# (inside layout_edit_entry, left third: its top + 27 % of its height). 650 1857 is the audio track's 「Add Music」 on the A53.
+tap 199 $2
+waitfor top_toolbar_back --timeout 25
+id top_toolbar_back
+waitfor empty_project_tips --timeout 25
+wait 1
+tap 650 1857
+waitfor first_title --timeout 60
+wait 2
+texts $1-music
+els
+id creatorMusicSearchArea
+wait 4
+texts $1-search
+els
+back
+wait 2
+back
+wait 2

@@ -25,13 +25,19 @@ import { ROOT, arg, assertIds, readManifest, readTable, tableDir } from './lib/l
 import { zhCaseText } from './lib/zh.ts';
 import { withShared } from './lib/page-shared.ts';
 import { bugsOf, settledBy } from './lib/closed-bugs.ts';
+import { isFinding } from './lib/results.ts';
 
 const [feature, platform] = process.argv.slice(2);
 assertIds(feature, platform);
 const table = tableDir(feature, platform), runsDir = join(table, 'runs');
 const si = process.argv.indexOf('--serve'), serve = si >= 0, lan = process.argv.includes('--lan');
 const IMG = /\.(png|jpe?g)$/i;
-const title = readManifest(feature, platform)?.title ?? feature;
+// A table not saved yet (2026-12-30: a run made before its review showed no 「Latest results」 and gave the Dashboard
+// nothing to count): its cases are the newest draft's rows, and the page says so under the run (`draft` in the data).
+// With an approved table the drafts are never read: a draft after a Save is a change being reviewed, not the table.
+const draftOf = (): string => { if (existsSync(join(table, 'cases.csv'))) return ''; const d = join(table, 'drafts'); try { return readdirSync(d).filter(n => existsSync(join(d, n, 'draft.csv'))).sort().at(-1) ?? ''; } catch { return ''; } };
+const draftTitle = (): string | undefined => { const d = draftOf(); if (!d) return undefined; try { return JSON.parse(readFileSync(join(table, 'drafts', d, 'spec.json'), 'utf8')).title || undefined; } catch { return undefined; } };
+const title = readManifest(feature, platform)?.title ?? draftTitle() ?? feature;
 
 const CODE = /\b[A-Z]{3}\d{6}(?:P|-)\d{4}\b/g;
 // "PDR-A 16.8.0 - [AIAgent][UI] AI Mini Drama: Leaving …" → tags "[AIAgent][UI]" and the title "Leaving …"
@@ -101,9 +107,10 @@ function buildData(link: (abs: string) => string) {
   // a Fail's eBugs: what this page reads from the batches, and every other link the Dashboard counts by (lib/closed-bugs.ts)
   const indexed = ebugIndex(), linked = bugsOf(feature, platform);
   const ebugsOf = (run: string, id: string, text: string, carried: string) => { const list = indexed(run, id, text); for (const code of linked(id)) if (!list.some(b => b.code.toUpperCase() === code)) list.push({ code, kind: 'known', ...indexed.info(code) }); return list; };
-  const cases = existsSync(join(table, 'cases.csv')) ? readTable(join(table, 'cases.csv')) : [];
+  const draft = draftOf(), csv = draft ? join(table, 'drafts', draft, 'draft.csv') : join(table, 'cases.csv');
+  const cases = existsSync(csv) ? readTable(csv).filter(r => !draft || r.Change !== 'removed') : [];
   const row = new Map(cases.map(r => [r.ID, r]));
-  const zh = zhCaseText(join(table, 'cases.csv'), cases);   // 中文 mode's case text (lib/zh.ts)
+  const zh = zhCaseText(csv, cases);   // 中文 mode's case text (lib/zh.ts)
   const runs: any[] = [];
   for (const d of existsSync(runsDir) ? readdirSync(runsDir).filter(d => statSync(join(runsDir, d)).isDirectory()).sort() : []) {
     const dir = join(runsDir, d), rc = join(dir, 'results.csv');
@@ -125,7 +132,7 @@ function buildData(link: (abs: string) => string) {
         pre: t?.Precondition ?? '', prio: t?.Priority ?? '', action: r.Action || t?.Action || '', expected: r['Expected Result'] || t?.['Expected Result'] || '',
         result: r.Result || 'Not run', disp: r.Disposition ?? '', actual: r.Actual ?? '', carried: r.Carried ?? '', why: blocked[id]?.note ?? '', group: blocked[id]?.group ?? '',
         zh: zh[id] && (!r.Action || r.Action === t?.Action) ? zh[id] : undefined,
-        shots, files: other, ebugs: /^fail/i.test(r.Result ?? '') ? ebugsOf(d, id, `${r.Actual ?? ''} ${r.Disposition ?? ''}`, r.Carried ?? '') : [] });
+        shots, files: other, ebugs: isFinding(r.Result) ? ebugsOf(d, id, `${r.Actual ?? ''} ${r.Disposition ?? ''}`, r.Carried ?? '') : [] });
     }
     if (!latest.size) continue;
     const list = [...latest.values()].sort((a, b) => a.seg.localeCompare(b.seg, 'en', { numeric: true }) || a.id.localeCompare(b.id, 'en', { numeric: true }));
@@ -136,7 +143,7 @@ function buildData(link: (abs: string) => string) {
       ids: list.map(c => c.id), cases: list.map(({ t, ...c }) => c) });
   }
   runs.sort((a, b) => (b.first || b.id).localeCompare(a.first || a.id));
-  return { feature, title, platform, built_at: new Date().toISOString(), runs, latest: latestOf(runs, cases) };
+  return { feature, title, platform, built_at: new Date().toISOString(), runs, latest: latestOf(runs, cases), ...(draft ? { draft } : {}) };
 }
 
 // 「Latest results」 (user, 2026-11-27): each case of the approved table (MUI left out) at its newest result from any run,
@@ -156,7 +163,7 @@ function latestOf(runs: any[], cases: Record<string, string>[]) {
   }
   if (!best.size) return null;
   const settled = settledBy(feature, platform);
-  for (const [id, c] of best) { const s = /^fail/i.test(c.result) && settled(id, Date.parse(c.at) || 0); if (s) best.set(id, { ...c, result: 'Pass', closed: { was: c.result, ...s } }); }
+  for (const [id, c] of best) { const s = isFinding(c.result) && settled(id, Date.parse(c.at) || 0); if (s) best.set(id, { ...c, result: 'Pass', closed: { was: c.result, ...s } }); }
   const list = [...best.values()].sort((a, b) => a.seg.localeCompare(b.seg, 'en', { numeric: true }) || a.id.localeCompare(b.id, 'en', { numeric: true }));
   const times = list.map(c => Date.parse(c.at)).filter(Boolean);
   return { id: LATEST, all: true, phase: '', build: '', report: false, first: times.length ? new Date(Math.min(...times)).toISOString() : '', last: times.length ? new Date(Math.max(...times)).toISOString() : '',

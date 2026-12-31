@@ -230,6 +230,16 @@ below). For one capability's software: `node scripts/install.ts <its id> --apply
   used a default cost. Compare with a supplied balance in chat. Omit `--balance` for a preview because it
   records a check. Leave purchases and balance changes to a requested run under the product's rules.
 
+## effort: a run's tokens and phone time before it starts (`test-effort`)
+
+- **Pick it when** you plan a run or a seat's week and need the AI tokens and phone hours in advance.
+  - What a finished run used → `run-analysis`. In-app credits → `credits`.
+- **Set up once** with Node. Nothing else is needed for a forecast from a table.
+- **Use** "How many tokens and hours will this table take?" Run
+  `node scripts/effort.ts <product>/<feature> <platform>`, with `--csv` for a draft's table. It prints the cases,
+  the heavy ones, tokens, share of the week and phone time, each with its range, and the last full run's real figures.
+- After the run, `node scripts/effort.ts check <run dir>` sets the forecast against what the run used.
+
 ## run-comparison: completed runs compared for managers (`spec-agent-v2`)
 
 - **Pick it when** managers ask how two ways of testing, two agents or two runs compare in time, cost and findings.
@@ -284,7 +294,7 @@ below). For one capability's software: `node scripts/install.ts <its id> --apply
   1. "Convert the <feature> <platform> table to AT, P1" (P1, P2, P3 or a mix; failed cases always go in).
   2. You get a checklist in the team's sheet format and pytest code in the AT repo's shape, in
      `at/<platform>/<product>/<feature>/`.
-  3. You confirm the checklist (**Confirm AT** on the Dashboard, on the computer running the pages) and say when to
+  3. You confirm the checklist (**Confirm AT** on the Dashboard or the AT pages, from any computer that has them open) and say when to
      export into the AT repo. Nothing is copied there before.
 
 ## knowledge: domain knowledge (`domain-knowledge`, `knowledge.ts`)
@@ -307,6 +317,11 @@ below). For one capability's software: `node scripts/install.ts <its id> --apply
 
 - **Pick it when** you want the agent to update a stale To do summary. The server displays the last saved
   text alongside the current figures. For the triggering events see [automation](automation-and-schedules.md).
+- **What To do shows** (the first choice of the Dashboard's first menu, not a tab): one concise page, a card per
+  product and platform with its key points; a card's name, or the 「To do」 link at the end of a product's tab row,
+  opens that one's full list. A folded list gathers what blocks a GM across products, and a menu beside Version
+  keeps the page to one person's steps. A summary is
+  still written per product and platform; the overview across products is written from them, after them.
 - **Set up once**: the base set-up only.
 - **Use**: "Refresh the dashboard summary." A reader can also press 「Ask for an update」 on the page; the next
   session picks it up.
@@ -362,8 +377,8 @@ below). For one capability's software: `node scripts/install.ts <its id> --apply
   - One table: `node scripts/pages.ts <product>/<feature> <platform>` prints its address; its tabs are Cases,
     Progress, Results, Coverage, Design and AT.
   - For a colleague on the network, `node scripts/pages.ts --lan` prints the address they open. A passcode
-    is optional. Saving a review or marking AT requires the working host. Visitors can change their own
-    browser's appearance, language, name and remembered views.
+    is optional. They can save a table, Design decisions and the Dashboard's marks from there, under the name they
+    set once on Settings › Your name, and change their own browser's appearance, language and remembered views.
   - Stop: Ctrl+C in its terminal. The agent never stops a server you started.
 
 ## install: the software a computer lacks (`install`, `install.ts`)
@@ -408,9 +423,26 @@ below). For one capability's software: `node scripts/install.ts <its id> --apply
 - **Use**:
   - Send: `node scripts/hub.ts push [<product>[/<feature>]]` (`--dry-run` shows what would go). It also happens by
     itself during a run and while the pages are open.
+  - Send less: `node scripts/hub.ts push <product>/<feature>/<platform>` is one table without the feature's spec
+    originals; `node scripts/hub.ts push --run <run dir>` is one run's results and evidence with the table it ran.
+  - Look first: `--dry-run` lists each file as new on the hub or newer here, with its size (`--all` names more than
+    200); `--offline` lists what the scope holds without asking the hub, for a computer off the network. Which
+    scope to use and what `SPEC_AGENT_V2_NO_HUB` turns off:
+    `.claude/skills/spec-agent-v2/references/hub.md`.
+  - Choose how this computer sends: `node scripts/hub.ts send` shows it, `node scripts/hub.ts send <always|ask|manual>`
+    or Settings › 「Files to the hub」 changes it. `always` is the team's rule and the default; `ask` sends nothing in
+    the background and a push lists first, sending with `--yes`; `manual` sends nothing until a push is run. It is
+    this computer's own setting and changes no other computer.
+  - After a `git pull`: a file git wrote here (tracked, unchanged, newer than its commit) is held back where the
+    hub's copy is work git never had; the push's line counts and names those files (`--dry-run` lists them all).
+    Nothing to do when the hub's copies are the newer work. To put this checkout's committed versions over them
+    after looking at both: `node scripts/hub.ts push [<product>[/<feature>]] --git-over-hub`.
   - Look: `node scripts/hub.ts` shows the hub, whether it answers and the last push; open the address it prints.
-  - Save table edits on the working computer and then push. The hub accepts To do comments, step marks,
-    update requests and wishes. Keep passcodes private. Older server output may include credentials.
+  - Save on the hub's pages: tables, Design decisions, the Dashboard's marks, answers, To do comments, step marks,
+    update requests and wishes all work there. Set your name first on Settings › Your name. Working computers fetch
+    the saved tables, decisions and marks by themselves; 「Hub saves <n>」 in the top bar of the Dashboard and the AT
+    pages shows who has taken each. A hub with a passcode hands no saves back.
+  - Keep passcodes private. Older server output may include credentials.
 - **The two keys** (which to pick, how to set each up):
 
   | | Repo key (the default) | Personal key |
@@ -446,7 +478,8 @@ below). For one capability's software: `node scripts/install.ts <its id> --apply
   should leave the To do list.
 - **Set up once**: the base set-up only (the team's sheets are read from their public exports).
 - **Use**: "Refresh the roadmap" (`node scripts/roadmap.ts all fetch`; the pages server also re-reads it every 6
-  hours). "Skip <roadmap item> on <platform>: we test it by hand" marks it skipped; `--off` undoes it.
+  hours). A product is read from every tab its `product.json` › `roadmap` names (`sources`: one per platform or
+  pair); the output names a tab that could not be read, and that tab's platforms keep their last reading. "Skip <roadmap item> on <platform>: we test it by hand" marks it skipped; `--off` undoes it.
 
 ## upkeep: disk, checks before a push, keeping the skills
 

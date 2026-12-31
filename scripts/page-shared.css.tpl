@@ -2,7 +2,7 @@
    one type scale (the --fs-, --r- and --dur tokens are under Foundations; a page uses them, never a size of its own), and the time and usage strip of Progress and Design. A page's own rules come after and may override. */
 :root {
   --bg: #f4f6f6; --panel: #ffffff; --ink: #172426; --muted: #5b6b6e; --line: #d8e0e1; --accent: #0f6e73; --chip-bg: #eef2f2;
-  --pass: #2f7d4f; --fail: #b8402f; --blocked: #a86b12; --inc: #6a55a8; --notrun: #9aa6a8; --hold: #7a5a14; --skip: #7d878a;
+  --pass: #2f7d4f; --fail: #b8402f; --blocked: #a86b12; --inc: #6a55a8; --uidiff: #9b3f9f; --obs: #3566a8; --notrun: #9aa6a8; --hold: #7a5a14; --skip: #7d878a;
   --differs: #b8402f; --question: #a86b12; --unreviewed: #6a55a8; --matches: #2f7d4f; --none: #9aa6a8; --info: #2c6fa8;
   /* text on an accent or status fill (2026-12-28): the dark palette's fills are light, so white on them is 2.1-2.8:1; the dark
      value is the dark page background, 4.5:1 or more (AA) on every dark fill, 6:1 or more on the shared palette's. A page writes color: var(--on-accent), never #fff, on a token fill. */
@@ -15,11 +15,11 @@
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #111a1b; --panel: #182325; --ink: #e3ecec; --muted: #93a5a7; --line: #2a3a3c; --accent: #4fb8bd; --chip-bg: #213032;
-  --pass: #5cbf83; --fail: #ec7a66; --blocked: #e0a548; --inc: #a796e0; --notrun: #5f6f71; --hold: #e0b85a; --skip: #8c9a9c;
+  --pass: #5cbf83; --fail: #ec7a66; --blocked: #e0a548; --inc: #a796e0; --uidiff: #dc9be0; --obs: #86b4ea; --notrun: #5f6f71; --hold: #e0b85a; --skip: #8c9a9c;
   --differs: #ec7a66; --question: #e0a548; --unreviewed: #a796e0; --matches: #5cbf83; --none: #5f6f71; --info: #74b3ea; --on-accent: #111a1b; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #111a1b; --panel: #182325; --ink: #e3ecec; --muted: #93a5a7; --line: #2a3a3c; --accent: #4fb8bd; --chip-bg: #213032;
-  --pass: #5cbf83; --fail: #ec7a66; --blocked: #e0a548; --inc: #a796e0; --notrun: #5f6f71; --hold: #e0b85a; --skip: #8c9a9c;
+  --pass: #5cbf83; --fail: #ec7a66; --blocked: #e0a548; --inc: #a796e0; --uidiff: #dc9be0; --obs: #86b4ea; --notrun: #5f6f71; --hold: #e0b85a; --skip: #8c9a9c;
   --differs: #ec7a66; --question: #e0a548; --unreviewed: #a796e0; --matches: #5cbf83; --none: #5f6f71; --info: #74b3ea; --on-accent: #111a1b; color-scheme: dark }
 * { box-sizing: border-box }
 [hidden] { display: none !important }
@@ -176,3 +176,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-gutter:
 .cb-vh { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0 }
 .cb-num { font-variant-numeric: tabular-nums }
 .cb-nowrap { white-space: nowrap }
+/* the saves made on the hub, behind one button in the top bar (cbHubBox in page-shared.js.tpl; user, 2026-12-30) */
+.cb-hub { position: relative } .cb-hub[hidden] { display: none }
+.cb-hub > summary { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); color: var(--ink); cursor: pointer; list-style: none; white-space: nowrap } .cb-hub > summary::-webkit-details-marker { display: none }
+.cb-hub > summary.cb-warn { color: var(--warn, var(--blocked, #a86b12)) }
+.cb-hub > div { position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; width: min(420px, calc(100vw - 24px)); max-height: min(60vh, 480px); overflow: auto; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: 0 8px 28px rgb(0 0 0 / 0.22); font-size: var(--fs-sm); font-weight: 400 }
+.cb-hub ul { list-style: none; margin: 0; padding: 0 } .cb-hub li { padding: 10px 14px; overflow-wrap: anywhere } .cb-hub li + li { border-top: 1px solid var(--line) }
+.cb-hub li b { display: block; color: var(--ink); font-weight: 600; letter-spacing: 0 } .cb-hub li small { display: block; color: var(--muted); font-size: var(--fs-xs) } .cb-hub li p { margin: 4px 0 0 }
+@media (pointer: coarse) { .cb-hub > summary { min-height: 44px } }
+@media (max-width: 600px) { .cb-hub { position: static } .cb-hub > div { left: 12px; right: 12px; width: auto } }

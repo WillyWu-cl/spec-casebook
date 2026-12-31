@@ -7,7 +7,10 @@ controls, and the `decision` entries (Won't Fix, NAB, PM rulings) that make a fi
 
 1. Write `ebugs/<date>/<YYYYMMDD>_eBug_drafts_<Feature>_<version>.md` with `ebug-draft-generator` rules: merge
    failed cases that share one defect, cite the case IDs on each entry's `Report step:` line, and map every
-   failed case and observation in the reconciliation. A case carried forward as a known failure (results.csv ›
+   failed case and observation in the reconciliation. **UI Difference and Observation (user, 2026-12-30).** A UI
+   Difference is a failed case here: disposition `defect` gets a draft entry tagged as the overlay tags a look
+   (`[UI]`), `question` goes the way a Fail's question does. An Observation gets no draft: the reconciliation maps
+   it like an observation, to a table change, a knowledge entry, a PM question or nothing, with why. A case carried forward as a known failure (results.csv ›
    `Carried`, `run.md` › *Known failures carried forward*) was not run: it gets no draft and no dedupe line, and the
    reconciliation lists it under the eBug it names. A generator script for the batch can live in
    `ebugs/<date>/generators/`. Follow the reviewer rules of the eBug spec agent v2 overlay (one action per Repro step,

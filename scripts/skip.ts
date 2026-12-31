@@ -1,7 +1,7 @@
 // Mark a roadmap item as skipped (user, 2026-12-08): a feature that gets no table and no cases, tested by hand and
 // filed by hand (small enough, or another reason). The Dashboard then lists it apart under its version and the
-// 「To do」 summaries leave it out. The same can be done on the Dashboard (Agentic runs › 「Skip」 on a roadmap item,
-// this computer only). The mark is library/<product>/skipped.json (lib/skipped.ts), committed.
+// 「To do」 summaries leave it out. The same can be done on the Dashboard (Agentic runs › 「Skip」 on a roadmap item),
+// from any computer that has it open and on the hub (user, 2026-12-29). The mark is library/<product>/skipped.json (lib/skipped.ts), committed.
 // Usage: node scripts/skip.ts [<product>]                                     list the skipped items, and the items still without a table
 //        node scripts/skip.ts <product> <ios|android|pc|mac> "<item title>" [--note "<why>"]   skip it on that platform
 //        node scripts/skip.ts <product> <ios|android|pc|mac> "<item title>" --off             list it again

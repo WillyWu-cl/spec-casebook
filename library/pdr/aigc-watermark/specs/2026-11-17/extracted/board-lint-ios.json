@@ -1,8 +1,18 @@
 {
-  "checked_at": "2026-11-17T02:35:08.966Z",
+  "checked_at": "2026-12-29T03:36:06.820Z",
   "feature": "pdr/aigc-watermark",
   "platform": "ios",
   "set": "specs/2026-11-17",
-  "warnings": [],
+  "warnings": [
+    {
+      "id": "AIGC Watermark settings|note-gone|d-aigc-settings@671,2626",
+      "board": "AIGC Watermark settings",
+      "kind": "note-gone",
+      "text": "spec note 「AI label 大小佔 img 短邊的 12% (包含 padding)」 (R-013) is not in the board image",
+      "reqs": [
+        "R-013"
+      ]
+    }
+  ],
   "skipped": []
 }

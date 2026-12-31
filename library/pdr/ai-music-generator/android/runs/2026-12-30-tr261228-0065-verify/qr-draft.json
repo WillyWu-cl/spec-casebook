@@ -1,0 +1,47 @@
+{
+  "tr": "TR261228-0065",
+  "product": "PowerDirector Mobile for Android",
+  "tester": "ETHAN_HSU",
+  "template": "Standard Report",
+  "testingDate": "2026/12/30",
+  "version": "17.1.0",
+  "build": "2612281",
+  "buildDay": "1228",
+  "os": "Android 15",
+  "env": {
+    "device": "Samsung Galaxy A53 (SM-A5360) / Android 15",
+    "server": "Stage",
+    "account": "cltqauiap2@gmail.com (Free)",
+    "testedBy": "AI agent (Claude Opus 5.6) driving the phone",
+    "install": "APK from the TR (MD5 checked)",
+    "scope": "the eBugs created by ETHAN_HSU in this TR's verify list, tested against RD's newest resolve notes"
+  },
+  "observations": [
+    "AI Music Generator: typing 「K-Pop」 selects the Genre tag 「Pop」. 「K-Pop」 is not one of the 36 Genre tags, so the longest-tag rule does not cover it."
+  ],
+  "rows": [
+    {
+      "bug": "DRA262612P0257",
+      "title": "PDR-A 17.1.0 - [AIAgent] AI Music Generator: unselecting tag 「Drill」 also breaks 「Sexy Drill」 into 「Sexy」",
+      "creator": "ETHAN_HSU",
+      "severity": "2",
+      "result": "OK",
+      "summary": "unselecting 「Drill」 removes only 「Drill」, and 「Sexy Drill」 stays whole and selected (2/2); the Mood tag 「Sexy」 is not selected",
+      "images": [
+        "screenshots/17.1.0.2612281_DRA262612P0257_01_both_selected.png",
+        "screenshots/17.1.0.2612281_DRA262612P0257_02_drill_unselected.png",
+        "screenshots/17.1.0.2612281_DRA262612P0257_03_sexy_drill_still_selected.png",
+        "screenshots/17.1.0.2612281_DRA262612P0257_04_mood_sexy_not_selected.png"
+      ],
+      "logs": []
+    }
+  ],
+  "uploaded": {
+    "DRA262612P0257": [
+      "17.1.0.2612281_DRA262612P0257_01_both_selected.png",
+      "17.1.0.2612281_DRA262612P0257_02_drill_unselected.png",
+      "17.1.0.2612281_DRA262612P0257_03_sexy_drill_still_selected.png",
+      "17.1.0.2612281_DRA262612P0257_04_mood_sexy_not_selected.png"
+    ]
+  }
+}

@@ -1,0 +1,245 @@
+{
+ "spec_folder": "specs/2026-12-29",
+ "skip": [],
+ "skip_reason": "",
+ "grouping": {
+  "x_tolerance": 120,
+  "y_gap": 140
+ },
+ "blocks": [
+  {
+   "id": "d-ratio@2606,271",
+   "board": "d-ratio",
+   "x": 2606,
+   "y": 271,
+   "low": false,
+   "text": "[phone] 12:30 / [phone] Pro+ Only Upgrade Now",
+   "trace": "ui: Android frame of the same page, not this table"
+  },
+  {
+   "id": "d-ratio@3083,271",
+   "board": "d-ratio",
+   "x": 3083,
+   "y": 271,
+   "low": false,
+   "text": "[phone] 12:30 / [phone] Pro+ Only Upgrade Now",
+   "trace": "ui: Android frame of the same page, not this table"
+  },
+  {
+   "id": "d-ratio@547,317",
+   "board": "d-ratio",
+   "x": 547,
+   "y": 317,
+   "low": false,
+   "text": "[phone] Export",
+   "trace": "R-038"
+  },
+  {
+   "id": "d-ratio@972,317",
+   "board": "d-ratio",
+   "x": 972,
+   "y": 317,
+   "low": false,
+   "text": "[phone] Export",
+   "trace": "R-038"
+  },
+  {
+   "id": "d-ratio@1397,317",
+   "board": "d-ratio",
+   "x": 1397,
+   "y": 317,
+   "low": false,
+   "text": "[phone] Export",
+   "trace": "R-038"
+  },
+  {
+   "id": "d-ratio@1822,317",
+   "board": "d-ratio",
+   "x": 1822,
+   "y": 317,
+   "low": false,
+   "text": "[phone] Export",
+   "trace": "R-038"
+  },
+  {
+   "id": "d-ratio@2247,317",
+   "board": "d-ratio",
+   "x": 2247,
+   "y": 317,
+   "low": false,
+   "text": "[phone] Export",
+   "trace": "R-038"
+  },
+  {
+   "id": "d-ratio@2911,321",
+   "board": "d-ratio",
+   "x": 2911,
+   "y": 321,
+   "low": false,
+   "text": "[phone] Export",
+   "trace": "ui: Android frame of the same page, not this table"
+  },
+  {
+   "id": "d-ratio@3388,321",
+   "board": "d-ratio",
+   "x": 3388,
+   "y": 321,
+   "low": false,
+   "text": "[phone] Export",
+   "trace": "ui: Android frame of the same page, not this table"
+  },
+  {
+   "id": "d-ratio@270,365",
+   "board": "d-ratio",
+   "x": 270,
+   "y": 365,
+   "low": false,
+   "text": "[phone] Pro+ Only Upgrade Now",
+   "trace": "R-038"
+  },
+  {
+   "id": "d-ratio@695,365",
+   "board": "d-ratio",
+   "x": 695,
+   "y": 365,
+   "low": false,
+   "text": "[phone] Pro+ Only Upgrade Now",
+   "trace": "R-038"
+  },
+  {
+   "id": "d-ratio@1120,365",
+   "board": "d-ratio",
+   "x": 1120,
+   "y": 365,
+   "low": false,
+   "text": "[phone] Pro+ Only Upgrade Now",
+   "trace": "R-038"
+  },
+  {
+   "id": "d-ratio@1545,365",
+   "board": "d-ratio",
+   "x": 1545,
+   "y": 365,
+   "low": false,
+   "text": "[phone] Pro+ Only Upgrade Now",
+   "trace": "R-038"
+  },
+  {
+   "id": "d-ratio@1970,365",
+   "board": "d-ratio",
+   "x": 1970,
+   "y": 365,
+   "low": false,
+   "text": "[phone] Pro+ Only Upgrade Now",
+   "trace": "R-038"
+  },
+  {
+   "id": "d-shortcut@1655,195",
+   "board": "d-shortcut",
+   "x": 1655,
+   "y": 195,
+   "low": false,
+   "text": "hint bubble: 第一次顯示",
+   "trace": "R-035"
+  },
+  {
+   "id": "d-timeline@1669,184",
+   "board": "d-timeline",
+   "x": 1669,
+   "y": 184,
+   "low": false,
+   "text": "clip 加上 icon / master 順序放置最後一顆",
+   "trace": "R-014"
+  },
+  {
+   "id": "d-timeline@2095,228",
+   "board": "d-timeline",
+   "x": 2095,
+   "y": 228,
+   "low": false,
+   "text": "pip 更新在前面",
+   "trace": "R-015"
+  },
+  {
+   "id": "d-timeline@2564,228",
+   "board": "d-timeline",
+   "x": 2564,
+   "y": 228,
+   "low": false,
+   "text": "hint bubble: 第一次顯示",
+   "trace": "R-023"
+  },
+  {
+   "id": "d-timeline@3162,372",
+   "board": "d-timeline",
+   "x": 3162,
+   "y": 372,
+   "low": false,
+   "text": "[phone] 10/23 給 Alice",
+   "trace": "label: handoff date note on the frame, no rule"
+  },
+  {
+   "id": "pm-flow@2377,1403",
+   "board": "pm-flow",
+   "x": 2377,
+   "y": 1403,
+   "low": false,
+   "text": "打開second layer",
+   "trace": "R-001, R-002"
+  },
+  {
+   "id": "pm-flow@4077,1657",
+   "board": "pm-flow",
+   "x": 4077,
+   "y": 1657,
+   "low": false,
+   "text": "打開second layer / 再次點擊Image Enhance(已套用狀態)",
+   "trace": "R-013, R-022"
+  },
+  {
+   "id": "pm-flow@5062,1657",
+   "board": "pm-flow",
+   "x": 5062,
+   "y": 1657,
+   "low": false,
+   "text": "小白點消失",
+   "trace": "R-027"
+  },
+  {
+   "id": "pm-flow@4549,1670",
+   "board": "pm-flow",
+   "x": 4549,
+   "y": 1670,
+   "low": false,
+   "text": "再次點擊Image Enhance(已套用>未套用狀態), 需要記住上次的result, 因此第二次套用不會有progressing",
+   "trace": "R-022, R-028"
+  },
+  {
+   "id": "pm-fullscreen@1967,20",
+   "board": "pm-fullscreen",
+   "x": 1967,
+   "y": 20,
+   "low": false,
+   "text": "***Timeline Mode, Full Screen一律做擋截圖, 樣式跟rule都跟原shortcut image enhancer一樣",
+   "trace": "R-029, R-030, R-037"
+  },
+  {
+   "id": "pm-refs@91,46",
+   "board": "pm-refs",
+   "x": 91,
+   "y": 46,
+   "low": false,
+   "text": "ref. 在 timeline 點擊 video enhance (已經套用過)",
+   "trace": "label: reference picture of an existing screen, no rule"
+  },
+  {
+   "id": "pm-refs@558,46",
+   "board": "pm-refs",
+   "x": 558,
+   "y": 46,
+   "low": false,
+   "text": "ref. 在 shortcut 使用 photo enhance room",
+   "trace": "label: reference picture of an existing screen, no rule"
+  }
+ ]
+}

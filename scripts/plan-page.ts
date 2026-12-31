@@ -10,8 +10,8 @@
 // (same as `run-log.ts time`); Claude tokens from each run folder's tokens.jsonl, which every build tops up from this
 // machine's transcripts (sessions naming the run folder, inside its active spans; lib/run-ledger.ts);
 // plan usage, shown only as % of a 6.25× Team seat (user, 2026-12-10: no other size on any page; the template divides
-// the stored unit, plan-% × proMultiplier, by CB_SEAT in page-shared.js.tpl). Primary figure: "est. from token rate" = the row's weighted tokens (API
-// price ratios: input 1, cache write 1.25, cache read 0.1, output 5) × a rate calibrated in
+// the stored unit, plan-% × proMultiplier, by CB_SEAT in page-shared.js.tpl). Primary figure: "est. from token rate" = the row's weighted tokens (the
+// fixed weights of lib/usage-estimate.ts: input 1, cache write 1.25, cache read 0.1, output 5) × a rate calibrated in
 // library/usage-calibration.json, one file for every feature and platform ({ basis: phase id, fiveHourPct, seat, source, weekPerFiveHour, basisWeightedTokens? }):
 // basisWeightedTokens carries the basis phase's weighted tokens when it ran on another platform (Android borrows iOS P1). rate = fiveHourPct ×
 // seat ÷ the basis phase's weighted tokens. Weekly (rough) = that × weekPerFiveHour, or, when null, × the weekly ÷

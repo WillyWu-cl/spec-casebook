@@ -308,7 +308,8 @@ for (const run of runNames) {
 }
 // a draft's new and modified rows are re-run in the next round: their earlier results describe the old row
 if (draftId) for (const r of rows) if (r.Change === 'modified' || r.Change === 'new') result.delete(r.ID);
-const ran = (id: string) => ['Pass', 'Fail', 'Inconclusive'].includes(result.get(id)?.result ?? '');
+// (a UI Difference or an Observation ran its row too; only a Fail marks a control or arrow as failing: 2026-12-30)
+const ran = (id: string) => ['Pass', 'Fail', 'UI Difference', 'Observation', 'Inconclusive'].includes(result.get(id)?.result ?? '');
 
 // Control groups: status from the pressing rows, proof from the taps (scored match, lib/coverage.ts).
 const scr = new Map(inv.screens.map((s: any) => [s.id, s]));

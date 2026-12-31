@@ -1,0 +1,23 @@
+# Dedupe — AI Music Generator Android MUI (17.1.0.2612281), 2026-12-29. Read only; nothing commented. Refreshed before filing (15:35): no Android ticket created after this search.
+#
+# 1. Same-OS duplicate, left off the drafts (overlay rule 7):
+DRA262611P0375	IND: Close reads 「Pilih」 (select). Filed on AI Mini Drama, still NewCreated; every Close text of the app has this translation (dialog_btn_close, mini_drama_debug_close), here on the Search Music notice (TD-39)	TC-229
+#
+# 2. Read and judged not duplicates:
+# DRA262610-0069 / 0070 / 0071 (NewCreated, 16.7.5): AI Music Generator Genre, Mood and Theme tags in SVE, DAN, NOR, UKR differ from
+#   the CMS sheet. Other tags (Tech House, West Coast, Boom Bap, Electro & Dance, Sexy Drill, Ads & Trailers…): none of the tags
+#   drafted here. They name a CMS translation sheet that was not opened in this run: PC-Doc may compare the tag wordings with it.
+# DRA262612P0293 (Assigned): 「Personal Library」 is larger and bolder than Design. Not the cut top of THA and HIN, but the same heading.
+# DRA262605-0160 (closed): NLD line break in the Audio toolbar. Its fix put the break into the text that the landscape title now drops.
+# DRA262611P0361 (closed): English month in Text to Image history. Here the month is translated and the order is wrong.
+# DRA262612P0145 (closed), DRA262612P0307 (NewCreated): untranslated texts of Reel Creator and Mask, other features.
+# DRA262611P0385, P0386, P0392 and the other Recent Task / Reel Creator wording tickets (closed): other texts.
+# DRA262612P0274 (BuildResolved): the Music page bubble does not close on a tap elsewhere; not its language or place.
+# DRA252512-0226, DRA262601-0033 (closed): 「Personal Library」 and 「Search Music」 not translated; both are translated now.
+# DRA252502-0109, DRA252501-0079 (closed): tags of the old form not translated.
+# DRA262611P0382 (NAB) : a Korean feature name chosen by a linguist. Feature names are left to the user here for that reason.
+#
+# 3. Earlier batches of this table (R1, R2, R3: ISS-AMG-01 to 23) and the MUI batches of AIGC Watermark, Recent Task, Cinematic Reel,
+#    Reel Creator and Video Enhance: none of the texts drafted here.
+# Searched the whole Android pool: ecl_query.py dedupe (dedupe-query.txt) and bugs for 17.x, 16.9, MUI, translat, truncated, Music,
+#   AI Music, Personal Library, Search Music, Add Media, Lyria, Female, Deselect, Sort By, Pilih, Country, Drill. Other OS: not searched.

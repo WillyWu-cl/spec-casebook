@@ -1,0 +1,69 @@
+﻿ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes
+TC-001,Template card,Launcher › 「Cinematic Reel Creator」 open on its template page,"1. Read the first card
+2. Swipe through all the cards","Step 1: the first card is 「Horror Movie」
+Step 1: its text is 「Eerie lights and a scary atmosphere. One photo becomes a horror movie moment.」
+Step 1: its video plays, with the sample photo and 「Import a Photo」 on the card
+Step 2: the five older templates are still there: Micro Cinema, Fast Cut, One-Take Shot, Time Lapse, Handheld Camera",P1,"R-001, R-002",No Horror Movie card: read contentVer of the Cinestory_Template request in the app log. The CMS gives it only for content version 2.0 and up.
+TC-002,Template card,Launcher › 「Cinematic Reel Creator」 open on its template page,"1. Tap 「View photo tips」 on the 「Horror Movie」 card
+2. Tap 「Got it」","Step 1: 「Recommendation」 shows 「People in Frame」 and 「Layered Depth」
+Step 1: 「Avoid」 shows 「Flat Composition」, 「Visible Text or Logos」 and 「Extreme Close-up」
+Step 2: the 「Horror Movie」 card is back",P2,R-003,
+TC-003,Template card,"1. The app language can be changed per launch (`launch --lang <tag>`)
+2. After the row a plain `launch` restores it","1. Open the template page in Traditional Chinese (zh-Hant-TW) and read the first card
+2. Do the same in Japanese (ja-JP)
+3. Do the same in Arabic (ar-SA)","Step 1: 「恐怖電影」, 「詭異燈光與陰森氛圍，一張照片化身恐怖電影場景。」
+Step 2: 「ホラー映画」, 「不気味な光と恐ろしい雰囲気。1枚の写真がホラー映画のワンシーンに。」
+Step 3: 「فيلم رعب」, 「أنوار مخيفة وأجواء مرعبة. تتحول صورة واحدة إلى مشهد من فيلم رعب.」
+Steps 1–3: the name and the text show in full on the card",P3,R-004,Three languages as a sample; the card text comes from the CMS.
+TC-004,Generate,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. Enough credits for one reel
+3. The balance noted in Mine
+4. An upright 9:16 photo of a person, with foreground and background
+5. Launcher › 「Cinematic Reel Creator」 open on its template page","1. Tap 「Import a Photo」 on the 「Horror Movie」 card
+2. Pick the photo
+3. Read the preview page","Step 1: 「Add Media」 opens on photos
+Step 3: the picked photo and the name 「Horror Movie」 show
+Step 3: 「Generate」 shows a credit price and can be tapped: no Pro lock on Free",P1,"R-005, R-006","Record the price: a server value, 70 on Android 17.0.0. Q-1: whether Free should be locked out is open."
+TC-005,Generate,The preview page of TC-004,"1. Tap 「Generate」
+2. Wait for the three steps to end
+3. Wait in the task list until the reel is ready","Step 1: 「Analyzing your photo」, 「Planning cinematic motion」 and 「Adding the finishing touches」 run in turn, with 「View later」 and 「Create another one」
+Step 2: the task list opens with a 「Horror Movie」 card on 「Processing...」
+Step 3: the card turns to 「View」 and shows a length of 0:10",P1,"R-007, R-008",Note the start and end time for TC-013.
+TC-006,Result,The reel of TC-005 finished,"1. Tap 「View」
+2. Play it to the end with the sound on","It plays about 10 s with sound, no freeze or black frames
+It starts from the picked photo: the same person and place
+It turns into a horror scene: eerie light, scary mood
+Faces and bodies stay whole, with no stray text or logo",P1,"R-008, R-009",Judge the picture by eye and keep the video as evidence.
+TC-007,Result,The result page of TC-006 open,"1. Tap 「Save」
+2. Read the saved file's size, length and sound","Step 1: 「Saved to Photos」 shows
+Step 2: 720 × 1280, about 10 s, with an audio track",P1,R-008,
+TC-008,Result,"1. The reel of TC-005 finished
+2. The balance and the price noted in TC-004",Open Mine › the credit history,"One charge for the reel, equal to the price on 「Generate」
+The balance is the old balance less that price",P1,R-006,
+TC-009,Result,"1. The reel of TC-005 finished
+2. The app log pulled from the phone",Find the reel's generate request in the log,"Vendor BytePlus, model dreamina-seedance-2-0-260128
+Style Style_006_CineStory_HorrorMovie
+Action genvideo_1_sec_bytedance_seedance2.0std_enable_720p, quantity 10",P1,R-010,"This is what makes it a Seedance 2.0 template. A field the log does not write is recorded, not failed."
+TC-010,Result,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. Enough credits for one reel
+3. A 16:9 landscape photo of a person","1. Make a 「Horror Movie」 reel from the photo
+2. Tap 「View」 and play it","The reel is made, about 10 s long
+It is upright 9:16 and the person is still in the picture, not stretched",P2,"R-008, R-009",Q-2: how a landscape photo is fitted is not described; record what the build does.
+TC-011,Errors,"1. Enough credits for one reel
+2. The balance noted in Mine
+3. The preview page of a 「Horror Movie」 reel open","1. Turn Wi-Fi and mobile data off
+2. Tap 「Generate」 and wait 60 s
+3. Turn Wi-Fi on
+4. Tap 「Retry」 on the task card, or 「Generate」 again when no card was made","Step 2: no reel is made and no credits are taken
+Step 2: a failed card, if there is one, offers 「Retry」
+Step 4: the reel is made and charged once",P2,R-011,
+TC-012,Errors,"1. Enough credits for one reel
+2. The balance noted in Mine
+3. A photo the provider refuses","1. Make a 「Horror Movie」 reel from the photo
+2. Tap 「View Details」 on the failed card
+3. Read the credit history","Step 1: the card shows 「View Details」, not an endless 「Processing...」
+Step 2: a message says why it failed
+Step 3: the credits are back",P2,R-012,"Seedance 2.0 refused a portrait photo in Image to Video on Android, so try portraits first. Blocked (test data) when no photo is refused. A normal photo of a person refused in TC-005 is a finding: the photo tips ask for people."
+TC-013,Speed,"1. Five finished 「Horror Movie」 reels, those of the other rows included
+2. Stable Wi-Fi",Work out the average upload and processing time,"The photo uploads in under 30 s on average
+Processing takes less than 5 minutes on average",P3,R-013,"With fewer than five reels, record the times and leave the verdict open rather than buy credits for it."

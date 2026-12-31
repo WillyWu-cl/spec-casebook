@@ -1,0 +1,64 @@
+{
+ "steps": {
+  "logs": {
+   "state": "done",
+   "note": "Last pull with --end at MUI-HEB-UKR (12:33), capture stopped",
+   "at": "2026-12-29T04:50:38.429Z"
+  },
+  "ebug-drafts": {
+   "state": "done",
+   "note": "37 drafts ISS-AMG-24 to 60 = DRA262612P0308 to P0344 (user: File all 37); second batch ISS-AMG-61 to 65 = DRA262612P0350 to P0354 (user: file all, grouped); every failed case and observation mapped; format check 0 errors",
+   "at": "2026-12-29T08:09:45.659Z"
+  },
+  "ebug-dedupe": {
+   "state": "done",
+   "note": "Whole Android pool read on eCL; 1 duplicate, DRA262611P0375 (dedupe.txt); second batch: none",
+   "at": "2026-12-29T08:09:45.810Z"
+  },
+  "ebug-review-page": {
+   "state": "done",
+   "note": "Built by ebug-review.ts; looked at 600 px wide with every section open, nothing past the right edge",
+   "at": "2026-12-29T04:50:38.924Z"
+  },
+  "questions": {
+   "state": "done",
+   "note": "Q-1 and Q-15 notes updated; Q-27 [PM] prepared, local preview only, not sent",
+   "at": "2026-12-29T04:50:39.171Z"
+  },
+  "coverage": {
+   "state": "done",
+   "note": "screenshots/coverage.html; 0 of 94 controls for this run, language rows are not linked to controls",
+   "at": "2026-12-29T04:50:39.371Z"
+  },
+  "knowledge": {
+   "state": "done",
+   "note": "I-426 to I-428 processed; KP-311, KP-087, KF-006 corrected; KF-018 to KF-021 new; 52 older items of other features left open",
+   "at": "2026-12-29T04:50:39.579Z"
+  },
+  "recipes": {
+   "state": "done",
+   "note": "The repeats are the five mui-walk-*.steps played one after another, and tools/bubble-pass.sh (one time per app data); no new recipe. open-generator and ai-magic-music-card-any-language corrected, not played yet",
+   "at": "2026-12-29T04:50:39.839Z"
+  },
+  "usage": {
+   "state": "done",
+   "note": "Time and AI usage tables in report.md; the wrap-up's own last steps are not all in them",
+   "at": "2026-12-29T04:50:41.911Z"
+  },
+  "storage": {
+   "state": "done",
+   "note": "logs: 0 MB to remove; dedupe: up to 194 MB of identical files cloned. R1 and R2 media (7,345 files, 1.55 GB) and app builds older than the two newest (1.8 GB) moved to the Trash under run-media-prune-20261229; R3 and this run keep theirs",
+   "at": "2026-12-29T04:53:26.951Z"
+  },
+  "todo": {
+   "state": "done",
+   "note": "Saved library/pdr/summary.android.json: 2 versions (15 steps), 11 AT steps, by Claude.",
+   "at": "2026-12-29T04:53:00.495Z"
+  },
+  "hub": {
+   "state": "done",
+   "note": "Hub: sent 2 files (102 KB) to the hub (ethanhsuqa2@ethans-mac-mini.clt.gocyberlink.com:spec-agent-v2-hub); 1 file is newer on the hub and kept as they are there (library/pdr/ai-music-generator/specs/2026-12-22/extracted/figma/shots.json)",
+   "at": "2026-12-29T04:53:16.138Z"
+  }
+ }
+}

@@ -52,7 +52,7 @@ td.id .xl { display: flex; gap: 8px; font: 600 var(--fs-xs) var(--mono); margin-
 td.id .xl a { color: var(--accent); text-decoration: none } td.id .xl a:hover { text-decoration: underline }
 tr.focus td { background: var(--chip-bg) } tr.focus td.id { box-shadow: inset 3px 0 0 var(--accent) }
 .r { font: 600 var(--fs-xs) var(--mono); padding: 2px 6px; border-radius: var(--r-sm); white-space: nowrap; color: var(--panel) }
-.r.Pass { background: var(--pass) } .r.Fail { background: var(--fail) } .r.Blocked { background: var(--blocked) }
+.r.Pass { background: var(--pass) } .r.Fail { background: var(--fail) } .r.UIDifference { background: var(--uidiff) } .r.Observation { background: var(--obs) } .r.Blocked { background: var(--blocked) }
 .r.Inconclusive { background: var(--inc) } .r.Notrun { background: var(--notrun) }
 .flow { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); padding: 18px; display: grid; gap: 14px }
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; counter-reset: s }
@@ -192,12 +192,12 @@ const LIVE = __LIVE__;
 let LANG = 'en';
 if (window.SPEC_AGENT_V2) LANG = window.SPEC_AGENT_V2.lang; else try { if (localStorage.getItem('plan-lang') === 'zh') LANG = 'zh'; } catch (e) {}
 const tx = (en, zh) => LANG === 'zh' ? zh : en;
-const RES = ['Pass', 'Fail', 'Blocked', 'Inconclusive', 'Not run'];
-const RES_ZH = { 'Pass': '通過', 'Fail': '失敗', 'Blocked': '受阻', 'Inconclusive': '無法判定', 'Not run': '未執行' };
+const RES = ['Pass', 'Fail', 'UI Difference', 'Observation', 'Blocked', 'Inconclusive', 'Not run'];   // lib/results.ts (the two in the middle since 2026-12-30)
+const RES_ZH = { 'Pass': '通過', 'Fail': '失敗', 'UI Difference': '介面差異', 'Observation': '觀察', 'Blocked': '受阻', 'Inconclusive': '無法判定', 'Not run': '未執行' };
 const resName = r => tx(r, RES_ZH[r] ?? r);
 const STATE_ZH = { 'Skipped this round': '本輪略過', 'Deferred': '延後', 'Recorded': '已記錄', 'Recording complete': '記錄完成', 'In progress': '進行中', 'Pending': '待執行', 'Skipped': '略過' };
 const stateName = s => tx(s, STATE_ZH[s] ?? s);
-const COLOR = { 'Pass': 'var(--pass)', 'Fail': 'var(--fail)', 'Blocked': 'var(--blocked)', 'Inconclusive': 'var(--inc)', 'Not run': 'var(--notrun)' };
+const COLOR = { 'Pass': 'var(--pass)', 'Fail': 'var(--fail)', 'UI Difference': 'var(--uidiff)', 'Observation': 'var(--obs)', 'Blocked': 'var(--blocked)', 'Inconclusive': 'var(--inc)', 'Not run': 'var(--notrun)' };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 // the other pages, when scripts/pages.ts serves this one (window.SPEC_AGENT_V2); none for the static plan.html
 const PAGES = window.SPEC_AGENT_V2?.pages ?? {};

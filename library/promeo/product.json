@@ -1,0 +1,10 @@
+{
+  "name": "Promeo",
+  "roadmap": {
+    "_note": "The Kanban roadmap tab this product's releases and items are read from (user, 2026-12-29): scripts/roadmap.ts and the pages server read its CSV export (no sign-in; lib/roadmap.ts says how the tab is read). The tab is the PC app's and has no OS column and no GM date: every release is PC, and its day is the FCS date (releases.json marks it gm_from fcs; the Dashboard says FCS). The iOS Kanban and Android Kanban tabs of the same workbook give no version since 2025, so they are not read. The product has no table or eCL product here yet: this file exists for its roadmap.",
+    "sheet_id": "1vhkNILDMfh8R3Aml-OFwxoH95m9GosfBEpwNxoz2Xd0",
+    "tab": "Promeo PC Kanban",
+    "gid": "81062273",
+    "platforms": ["pc"]
+  }
+}

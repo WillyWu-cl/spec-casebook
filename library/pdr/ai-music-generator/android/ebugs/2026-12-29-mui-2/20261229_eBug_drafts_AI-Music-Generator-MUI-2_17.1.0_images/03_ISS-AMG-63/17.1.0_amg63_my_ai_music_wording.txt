@@ -1,0 +1,135 @@
+AI Music Generator Android 17.1.0.2612281: My AI Music and the Generating dialog
+Suggested wordings are proposals by QA. No translation sheet or native speaker confirmed them: PC-Doc to confirm.
+
+1. ITA, my_ai_music
+   English: My AI Music
+   Build text: Musica AI
+   Suggested: La mia musica AI
+   Why it looks wrong: Drops "My"; the same name is in both dialog texts (string files)
+   Evidence: seen on screen
+
+2. ITA, ai_music_generating_hint
+   English: Visit My AI Music to see the progress of your generation. In the meantime, you may also check other features…
+   Build text: Andare in Musica AI per vedere l'avanzamento della generazione. Nel mentre, è possibile…
+   Suggested: Vai a La mia musica AI per vedere l'avanzamento della generazione…
+   Why it looks wrong: Infinitives, while the rest of the form addresses the user with 「tu」
+   Evidence: read from the string files, not seen on screen
+
+3. ITA, adjust_description
+   English: Please adjust description
+   Build text: Correggere la descrizione
+   Suggested: Modifica la descrizione
+   Why it looks wrong: Infinitives, while the rest of the form addresses the user with 「tu」
+   Evidence: read from the string files, not seen on screen
+
+4. RUS, ai_music_go_to_my_ai_music
+   English: Go to My AI Music
+   Build text: Перейдите в раздел Моя ИИ-Музыка
+   Suggested: Перейти в «Моя ИИ-музыка»
+   Why it looks wrong: An instruction ("go to the section") on a button
+   Evidence: read from the string files, not seen on screen
+
+5. RUS, ai_music_generating_hint
+   English: Visit My AI Music to see the progress of your generation. In the meantime, you may also check other features…
+   Build text: …При этом вы можете проверить другие функции или сгенерировать больше музыкальных дорожек.
+   Suggested: …Тем временем вы можете посмотреть другие функции или сгенерировать ещё музыку.
+   Why it looks wrong: 「При этом」 is not "in the meantime"; 「проверить」 means to verify
+   Evidence: read from the string files, not seen on screen
+
+6. NLD, ai_music_generating_hint
+   English: Visit My AI Music to see the progress of your generation. In the meantime, you may also check other features…
+   Build text: Bezoek My AI Music om de voortgang…
+   Suggested: Ga naar Mijn AI-muziek om de voortgang…
+   Why it looks wrong: The page name is in English; the page on screen is titled 「Mijn AI-muziek」
+   Evidence: read from the string files, not seen on screen
+
+7. NLD, ai_music_go_to_my_ai_music
+   English: Go to My AI Music
+   Build text: Ga naar My AI Music
+   Suggested: Ga naar Mijn AI-muziek
+   Why it looks wrong: The page name is in English; the page on screen is titled 「Mijn AI-muziek」
+   Evidence: read from the string files, not seen on screen
+
+8. THA, ai_music_generating_hint
+   English: Visit My AI Music to see the progress of your generation. In the meantime, you may also check other features…
+   Build text: และไปยังเพลง AI ของฉันเพื่อดูความก้าวหน้าของการสร้างของคุณ…
+   Suggested: ไปที่เพลง AI ของฉันเพื่อดูความคืบหน้าของการสร้างของคุณ…
+   Why it looks wrong: Starts with 「และ」 (and)
+   Evidence: read from the string files, not seen on screen
+
+9. ESM, ai_music_generating_hint
+   English: Visit My AI Music to see the progress of your generation. In the meantime, you may also check other features…
+   Build text: Visita My IA Music para ver el progreso…
+   Suggested: Visita Mi música con IA para ver el progreso…
+   Why it looks wrong: Half English in one, lower case in the other; the page on screen is titled 「Mi música con IA」
+   Evidence: read from the string files, not seen on screen
+
+10. ESM, ai_music_go_to_my_ai_music
+   English: Go to My AI Music
+   Build text: Ir a mi música con IA
+   Suggested: Ir a Mi música con IA
+   Why it looks wrong: Half English in one, lower case in the other; the page on screen is titled 「Mi música con IA」
+   Evidence: read from the string files, not seen on screen
+
+11. ARA, my_ai_music
+   English: My AI Music
+   Build text: موسيقاي الذكية
+   Suggested: موسيقى AI الخاصة بي
+   Why it looks wrong: Reads "my smart music"; the feature name keeps AI. The same name is in both dialog texts (string files)
+   Evidence: seen on screen
+
+12. VIT, my_ai_music
+   English: My AI Music
+   Build text: Nhạc AI tôi
+   Suggested: Nhạc AI của tôi
+   Why it looks wrong: 「của」 looks missing in the title; the button calls the page "Your AI Music"
+   Evidence: seen on screen
+
+13. VIT, ai_music_go_to_my_ai_music
+   English: Go to My AI Music
+   Build text: Đến Âm Nhạc AI Của Bạn
+   Suggested: Đến Nhạc AI của tôi
+   Why it looks wrong: 「của」 looks missing in the title; the button calls the page "Your AI Music"
+   Evidence: read from the string files, not seen on screen
+
+14. TRK, ai_music_generating_hint
+   English: Visit My AI Music to see the progress of your generation. In the meantime, you may also check other features…
+   Build text: …görmek için AI müziklerime gidin.
+   Suggested: …görmek için AI Müziklerim sayfasına gidin.
+   Why it looks wrong: Two forms of the page name; the page on screen is titled 「AI Müziklerim」
+   Evidence: read from the string files, not seen on screen
+
+15. TRK, ai_music_go_to_my_ai_music
+   English: Go to My AI Music
+   Build text: AI müziğime git
+   Suggested: AI Müziklerim sayfasına git
+   Why it looks wrong: Two forms of the page name; the page on screen is titled 「AI Müziklerim」
+   Evidence: read from the string files, not seen on screen
+
+16. FAR, ai_music_generating_hint
+   English: Visit My AI Music to see the progress of your generation. In the meantime, you may also check other features…
+   Build text: …به My AI Music مراجعه کنید.
+   Suggested: …به «موسیقی AI من» مراجعه کنید.
+   Why it looks wrong: The page name is in English; the page on screen is titled 「موسیقی AI من」
+   Evidence: read from the string files, not seen on screen
+
+17. HEB, my_ai_music
+   English: My AI Music
+   Build text: המוזיקה שלי (AI)
+   Suggested: מוזיקת ה-AI שלי
+   Why it looks wrong: Three names for one page, one of them English
+   Evidence: seen on screen
+
+18. HEB, ai_music_generating_hint
+   English: Visit My AI Music to see the progress of your generation. In the meantime, you may also check other features…
+   Build text: בקרו ב‑My AI Music כדי לראות…
+   Suggested: בקרו במוזיקת ה-AI שלי כדי לראות…
+   Why it looks wrong: Three names for one page, one of them English
+   Evidence: read from the string files, not seen on screen
+
+19. HEB, ai_music_go_to_my_ai_music
+   English: Go to My AI Music
+   Build text: עבור למוזיקת AI שלי
+   Suggested: עבור למוזיקת ה-AI שלי
+   Why it looks wrong: Three names for one page, one of them English
+   Evidence: read from the string files, not seen on screen

@@ -1,0 +1,31 @@
+{
+  "measured": "2026-12-30",
+  "heavyPoints": 4,
+  "tokensPerPoint": 86000,
+  "overhead": 0.13,
+  "minutesPerCase": 1.85,
+  "tokenRange": [
+    0.7,
+    1.8
+  ],
+  "timeRange": [
+    0.6,
+    1.5
+  ],
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "basis": [
+    "pdr/ai-music-generator/android/runs/2026-12-22-r1-full",
+    "pdr/ai-music-generator/android/runs/2026-12-24-r3-full",
+    "pdr/aigc-watermark/android/runs/2026-12-18-r7-full",
+    "pdr/aigc-watermark/android/runs/2026-12-22-r9-full",
+    "pdr/aigc-watermark/ios/runs/2026-12-18-r4-full",
+    "pdr/reel-creator-ai-transition/android/runs/2026-12-14-r3-full",
+    "pdr/reel-creator-ai-transition/android/runs/2026-12-15-r5-full",
+    "pdr/reel-creator-ai-transition/android/runs/2026-12-16-r7-full",
+    "pdr/reel-creator-opus/android/runs/2026-12-16-r5-full"
+  ],
+  "source": "Every Claude full run in the current run format from 2026-12-14 to 2026-12-24: 9 runs of 5 tables, one of them iOS, each table weighing the same. Tokens are weighted (input 1, cache write 1.25, cache read 0.1, output 5) and include the orchestrator (overhead: median of 12 runs over the segment agents alone). The ranges are actual / estimate when each table is forecast from the other four, rounded outward. Provisional: check each new run with scripts/effort.ts check and refit when there are more."
+}

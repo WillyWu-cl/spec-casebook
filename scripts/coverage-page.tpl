@@ -71,7 +71,7 @@ h2 { font-size: var(--fs-lg); font-weight: 650; margin-bottom: 10px }
 .row { border-top: 1px solid var(--line); padding: 8px 0; font-size: var(--fs-md) }
 .row .id { font-family: var(--mono); font-size: var(--fs-sm); font-weight: 600 }
 .res { font-size: var(--fs-xs); font-weight: 600; margin-left: 6px }
-.res.Pass { color: var(--proof) } .res.Fail { color: var(--fail) } .res.Blocked { color: var(--blocked) } .res.Inconclusive { color: var(--ran) } .res.Not.run { color: var(--notrun) }
+.res.Pass { color: var(--proof) } .res.Fail { color: var(--fail) } .res.Blocked { color: var(--blocked) } .res.Inconclusive { color: var(--ran) } .res.UI.Difference { color: var(--uidiff) } .res.Observation { color: var(--obs) } .res.Not.run { color: var(--notrun) }
 .proof { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 6px }
 .shot { position: relative; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: #000 }
 .shot img { width: 100%; display: block }

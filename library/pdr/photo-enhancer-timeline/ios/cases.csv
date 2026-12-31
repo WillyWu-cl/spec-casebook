@@ -1,0 +1,841 @@
+﻿ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes
+TC-001,Entry and toolbar,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. A project with one never-enhanced photo on the main track, the photo selected",Tap 「Enhance」 on the photo toolbar,"A second layer opens above the toolbar with 「Photo Enhance」 and 「AI Color」
+「Photo Enhance」 has a 「Pro+」 badge at its top left
+「Photo Enhance」 has no white dot above its icon",P1,"R-001, R-003",
+TC-002,Entry and toolbar,"A project with one video clip on the main track, the clip selected","1. Tap 「Enhance」 on the video toolbar
+2. Read the second layer",No 「Photo Enhance」 item: it is offered for photos only,P3,R-004,
+TC-003,Confirm dialog,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. A project with one never-enhanced photo on the main track, the photo selected
+3. The dialog never turned off on this install","1. Tap 「Enhance」
+2. Tap 「Photo Enhance」","A dialog opens over the dimmed editor
+Title 「Ready to Enhance?」
+Text 「Your image will look even better in just a few seconds.」
+An unticked checkbox 「Don’t show again」
+Buttons 「Cancel」 and 「Continue」",P1,R-005,The PM frame has no checkbox; the Design (newer) draws it.
+TC-004,Confirm dialog,The confirm dialog open (TC-003),Tap 「Cancel」,"The dialog closes and the editor is back
+The photo is unchanged: no toast, no clip icon, no white dot",P1,R-006,
+TC-005,Confirm dialog,"1. Tier Pro+ (Launcher › Pink › ☰ › [0] IAP › status = Pro+, checked in Mine)
+2. The credit balance noted in Mine
+3. A project with one never-enhanced photo on the main track, the photo selected","1. Tap 「Enhance」 › 「Photo Enhance」 and read the dialog
+2. Tap 「Continue」 and wait for the result
+3. Read the balance in Mine","Step 1: the dialog shows no credit price
+Step 3: the balance is the same as before",P2,R-008,The Design draws no price; the earlier Launcher tool charged none either.
+TC-006,Confirm dialog,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. A project with two never-enhanced photos
+3. The dialog never turned off on this install","1. Select the first photo and tap 「Enhance」 › 「Photo Enhance」
+2. Tick 「Don’t show again」
+3. Tap 「Continue」 and wait for the result
+4. Select the second photo and tap 「Enhance」 › 「Photo Enhance」
+5. Close the app and open it again
+6. Apply Photo Enhance to a photo in a new project","Step 2: the checkbox shows ticked
+Step 4: processing starts at once, with no dialog
+Step 6: still no dialog",P1,R-007,"One-way state: only a reinstall brings the dialog back, so run it after every row that needs the dialog."
+TC-007,Processing,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. A project with one never-enhanced photo on the main track, the photo selected","1. Tap 「Enhance」 › 「Photo Enhance」
+2. Tap 「Continue」
+3. Watch the screen until the result (record the screen: it can take only 3–5 s)","A processing box shows a ring with a percentage that rises
+Text 「Processing...」 with 「Cancel」 below
+The editor behind is dimmed",P1,R-009,The PM frame reads 「Enhancing...」; the Design wins.
+TC-008,Processing,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. A project with one never-enhanced photo on the main track, the photo selected
+3. A large photo (12 MP or more), so there is time to cancel","1. Tap 「Enhance」 › 「Photo Enhance」 › 「Continue」
+2. Tap 「Cancel」 while the ring is running
+3. Wait 30 s","Step 2: the box closes and the editor is back
+Step 3: the photo stays unchanged: no 「Applied Photo Enhance」 toast, no clip icon, no white dot",P1,R-010,
+TC-009,Processing,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. The photo of TC-008 after its cancel, selected",Tap 「Enhance」 › 「Photo Enhance」 › 「Continue」,"Processing runs again to the end
+Toast 「Applied Photo Enhance」",P2,"R-009, R-012",
+TC-010,Applied state,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. A project with one never-enhanced photo on the main track, the photo selected","1. Tap 「Enhance」 › 「Photo Enhance」 › 「Continue」
+2. Read the editor when the processing box closes","Toast 「Applied Photo Enhance」 over the preview
+The preview shows the enhanced photo (sharper than the original, same framing)
+A white dot shows above the 「Photo Enhance」 icon",P1,"R-012, R-013",
+TC-011,Applied state,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. A main-track photo that already shows other clip icons (e.g. a filter and an adjustment applied), selected","1. Apply Photo Enhance
+2. Read the icons on the clip","The enhance icon (a picture with a sparkle) shows on the clip
+It is the last icon in the row",P2,R-014,
+TC-012,Applied state,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. The confirm dialog still on","1. Add two photos to the main track
+2. Apply Photo Enhance to the first
+3. Tap the second photo and open 「Enhance」","Only the first clip has the enhance icon
+Step 3: 「Photo Enhance」 has no white dot for the second photo
+The second photo is unchanged in the preview",P2,R-018,
+TC-013,Applied state,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. A project whose main-track photo has Photo Enhance applied, the photo selected",Read the top left of the preview,The badge 「Pro+ Only Upgrade Now」 shows,P1,R-016,
+TC-014,Applied state,"1. Tier Pro (Launcher › Pink › ☰ › [0] IAP › status = Pro, checked in Mine)
+2. A project whose main-track photo has Photo Enhance applied, the photo selected",Read the top left of the preview,The badge 「Pro+ Only Upgrade Now」 shows: Pro does not include it,P1,R-016,
+TC-015,Applied state,"1. Tier Pro+ (Launcher › Pink › ☰ › [0] IAP › status = Pro+, checked in Mine)
+2. A project whose main-track photo has Photo Enhance applied, the photo selected",Read the top left of the preview,No 「Pro+ Only Upgrade Now」 badge,P1,R-016,
+TC-016,Applied state,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. A project whose main-track photo has Photo Enhance applied, the photo selected","1. Tap the badge 「Pro+ Only Upgrade Now」
+2. Close the paywall","Step 1: the paywall opens on the Pro+ tab
+Step 2: the editor is back with Photo Enhance still applied",P2,R-017,
+TC-017,Applied state,"1. Tier Pro+ (Launcher › Pink › ☰ › [0] IAP › status = Pro+, checked in Mine)
+2. A project whose main-track photo has Photo Enhance applied, the photo selected","1. Tap Undo
+2. Tap Redo","Step 1: the photo is the original again, with no clip icon and no white dot
+Step 2: the enhanced photo, the clip icon and the white dot are back with no processing box",P2,R-021,Q-7: the spec does not state Undo / Redo; record what the build does.
+TC-018,Applied state,"1. Tier Pro+ (Launcher › Pink › ☰ › [0] IAP › status = Pro+, checked in Mine)
+2. A project whose main-track photo has Photo Enhance applied, the photo selected","1. Split the photo in the middle
+2. Select each half and open 「Enhance」
+3. Tap Undo to join the photo again
+4. Tap 「Duplicate」
+5. Select the copy and open 「Enhance」","Step 2: both halves keep the clip icon, the white dot and the enhanced picture
+Step 5: the copy keeps them too",P3,R-021,Q-8: the spec does not state Split / Duplicate; record what the build does.
+TC-019,Applied state,"1. Tier Pro+ (Launcher › Pink › ☰ › [0] IAP › status = Pro+, checked in Mine)
+2. A project whose main-track photo has Photo Enhance applied, the photo selected","1. Tap ⌂ to leave the editor
+2. Open the same project from the Project tab
+3. Select the photo and open 「Enhance」","The preview still shows the enhanced photo
+The clip icon and the white dot are still there",P1,R-019,
+TC-020,Applied state,"1. Tier Pro+ (Launcher › Pink › ☰ › [0] IAP › status = Pro+, checked in Mine)
+2. A project whose main-track photo has Photo Enhance applied, the photo selected","1. Tap 「Export」 and produce the video at 1080p
+2. Open the file in Photos","The export finishes with no paywall
+The video shows the enhanced photo, not the original",P1,R-020,
+TC-021,Photo enhance page,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. A project whose main-track photo has Photo Enhance applied, the photo selected
+3. The page never opened on this install","1. Tap 「Enhance」
+2. Tap 「Photo Enhance」","The photo enhance page opens at once: no confirm dialog, no processing box
+Top bar: ‹ on the left, 「Reset」 on the right
+The enhanced photo fills the page
+The compare button is at the bottom right with the blue bubble 「Tap to view before and after」
+The badge 「Pro+ Only Upgrade Now」 is at the top left",P1,"R-022, R-023","One-way state: the bubble shows once per install, so run this before the other page rows and before TC-044. The PM frame draws ✕ and an Original / Result switch; the Design wins."
+TC-022,Photo enhance page,The page opened once before (TC-021),"1. Tap ‹
+2. Tap 「Photo Enhance」 again",The page opens without the bubble 「Tap to view before and after」,P2,R-023,
+TC-023,Photo enhance page,The photo enhance page open,"1. Tap the compare button
+2. Tap it again","Step 1: the original photo shows
+Step 2: the enhanced photo is back",P1,R-024,Q-9: the bubble says tap; the older Launcher tool compares only while the button is held. Record which one the build does.
+TC-024,Photo enhance page,The photo enhance page open,Tap ‹,"The editor is back with the photo still selected
+Photo Enhance is still applied: enhanced preview, clip icon, white dot
+No toast",P1,R-025,
+TC-025,Reset and apply again,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. The photo enhance page open","1. Tap 「Reset」
+2. Open 「Enhance」 on the same photo","Step 1: the editor is back with toast 「Removed Photo Enhance」
+Step 1: the preview shows the original photo
+Step 1: the enhance icon is gone from the clip
+Step 2: 「Photo Enhance」 has no white dot",P1,"R-026, R-027",
+TC-026,Reset and apply again,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. Photo Enhance just removed with 「Reset」 (TC-025)
+3. Wi-Fi off","1. Tap 「Enhance」 › 「Photo Enhance」, and 「Continue」 if the dialog shows
+2. Turn Wi-Fi on","The enhanced photo is back at once with toast 「Applied Photo Enhance」
+No processing box shows
+It works offline: the last result is reused and nothing is sent to the server",P1,R-028,The first apply is the only one that costs a server run.
+TC-027,Screenshot protection,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. A project whose main-track photo has Photo Enhance applied, the photo selected
+3. The editor open in timeline mode",Press the side and volume up buttons (a real screenshot; a tool capture may not trigger the block),"The dialog 「Looks Perfect!」 covers the preview
+Text 「Join PowerDirector Pro+ to view your perfect result.」
+Buttons 「Start 7 Days Free Trial」 and 「Not now」",P1,R-029,
+TC-028,Screenshot protection,"1. Tier Pro (Launcher › Pink › ☰ › [0] IAP › status = Pro, checked in Mine)
+2. A project whose main-track photo has Photo Enhance applied, the photo selected
+3. The editor open in timeline mode",Press the side and volume up buttons (a real screenshot; a tool capture may not trigger the block),The dialog 「Looks Perfect!」 with 「Start 7 Days Free Trial」 and 「Not now」 opens,P2,R-029,The button text can differ when the account has no free trial left: record it.
+TC-029,Screenshot protection,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. A project whose main-track photo has Photo Enhance applied, the photo selected","1. Tap the full-screen button under the preview
+2. Tap play
+3. Press the side and volume up buttons (a real screenshot; a tool capture may not trigger the block)","Steps 1–2: the enhanced photo plays full screen
+Step 3: the dialog 「Looks Perfect!」 opens over the full-screen preview",P1,R-030,
+TC-030,Screenshot protection,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. A project with no Photo Enhance and no other Pro+ content","1. Tap the full-screen button under the preview
+2. Press the side and volume up buttons (a real screenshot; a tool capture may not trigger the block)",The dialog 「Looks Perfect!」 opens: full screen blocks screenshots in every project,P2,R-031,From the PM comment of 2025-02-13 on PDRIOS-103 (not only for Photo Enhance).
+TC-031,Screenshot protection,The dialog 「Looks Perfect!」 open (TC-027),Tap 「Not now」,"The dialog closes and the same screen is back
+Photo Enhance is still applied",P2,R-032,
+TC-032,Screenshot protection,The dialog 「Looks Perfect!」 open (TC-027),"1. Tap 「Start 7 Days Free Trial」
+2. Cancel at the store sheet or close the paywall","Step 1: the Pro+ purchase opens (the paywall or the App Store sheet)
+Step 2: the editor is back with Photo Enhance still applied",P2,R-032,
+TC-033,Connection and speed,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. A project with one never-enhanced photo on the main track, the photo selected
+3. Wi-Fi and mobile data off","1. Tap 「Enhance」 › 「Photo Enhance」, and 「Continue」 if the dialog shows
+2. Wait 60 s
+3. Turn Wi-Fi on and apply it again","Steps 1–2: the photo stays unchanged and the editor can be used again: no endless processing box, no crash
+Step 3: 「Applied Photo Enhance」",P2,R-011,The spec gives no message (Q-4): record the text the build shows.
+TC-034,Connection and speed,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. A project with one never-enhanced photo on the main track, the photo selected
+3. A large photo (12 MP or more)","1. Tap 「Enhance」 › 「Photo Enhance」 › 「Continue」
+2. Turn Wi-Fi off while the ring is running
+3. Wait 60 s
+4. Turn Wi-Fi on","The photo stays unchanged and the editor can be used again: no endless processing box, no crash",P2,R-011,The spec gives no message (Q-4): record the text the build shows.
+TC-035,Connection and speed,"1. Tier Pro+ (Launcher › Pink › ☰ › [0] IAP › status = Pro+, checked in Mine)
+2. Five different never-enhanced photos in one project
+3. Stable Wi-Fi","1. Apply Photo Enhance to each photo in turn
+2. Note the upload and processing time of each from the app log","The average upload time of the five is under 30 s
+The average processing time of the five is under 30 s",P2,R-033,Five different photos: a photo that was enhanced before reuses its result.
+TC-036,Entry › PiP photo › Enhance › Photo Enhance,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. A project with a main-track clip and one never-enhanced overlay (PiP) photo, the overlay selected","1. Tap 「Enhance」 on the overlay photo toolbar
+2. Tap 「Photo Enhance」 and go through the dialog with 「Continue」 when it shows
+3. Read the editor when processing ends","Step 1: the second layer has 「Photo Enhance」 with the 「Pro+」 badge, and 「AI Color」
+Step 2: 「Processing...」 with a percentage
+Step 3: toast 「Applied Photo Enhance」, and only the overlay photo is enhanced
+Step 3: the white dot shows on 「Photo Enhance」
+Step 3: the badge 「Pro+ Only Upgrade Now」 shows on the preview",P1,"R-002, R-003, R-009, R-012, R-013",
+TC-037,Entry › PiP photo › Enhance › Photo Enhance,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. An overlay photo with Photo Enhance applied and another clip icon (e.g. a filter)",Read the icons on the overlay clip,"The enhance icon is the first one, at the front of the clip before the thumbnail",P2,R-015,"Different from the main track, where it comes last (Design note 「0617_update position」)."
+TC-038,Entry › PiP photo › Enhance › Photo Enhance,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. An overlay photo with Photo Enhance applied, selected","1. Tap 「Enhance」 › 「Photo Enhance」
+2. Tap the compare button twice
+3. Tap ‹
+4. Open the page again and tap 「Reset」","Step 1: the page opens with the overlay photo, not the main clip
+Step 2: original, then enhanced
+Step 3: the editor is back with the overlay still enhanced
+Step 4: toast 「Removed Photo Enhance」, and the clip icon and white dot are gone",P1,"R-002, R-022, R-024, R-025, R-026, R-027",
+TC-039,Launcher shortcut,"Tier Pro+ (Launcher › Pink › ☰ › [0] IAP › status = Pro+, checked in Mine)","1. On the Launcher tap the shortcut 「Photo Enhance」
+2. Pick a photo in 「Add Media」","Step 1: 「Add Media」 opens on photos
+Step 2: 「Enhancing...」 with a percentage and 「Cancel」 shows over Add Media
+The photo enhance page opens with ‹, 「Export」 and the compare button, and no 「Pro+ Only Upgrade Now」 badge",P2,"R-034, R-035",Regression: the Timeline page is built on this one. The Launcher has two 「Photo Enhance」 tiles in older builds; use the picture-with-sparkle one.
+TC-040,Launcher shortcut,"1. Tier Pro+ (Launcher › Pink › ☰ › [0] IAP › status = Pro+, checked in Mine)
+2. 「Add Media」 open from the shortcut 「Photo Enhance」","1. Pick a large photo
+2. Tap 「Cancel」 while 「Enhancing...」 shows",「Add Media」 is back and no result page opens,P3,R-034,
+TC-041,Launcher shortcut,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. The photo enhance page open from the shortcut","1. Tap the compare button twice
+2. Tap 「Export」","The badge 「Pro+ Only Upgrade Now」 shows
+Step 1: original, then enhanced
+Step 2: the paywall opens and nothing is saved",P2,"R-035, R-036",
+TC-042,Launcher shortcut,"1. Tier Pro (Launcher › Pink › ☰ › [0] IAP › status = Pro, checked in Mine)
+2. The photo enhance page open from the shortcut",Tap 「Export」,The paywall opens and nothing is saved,P2,R-036,
+TC-043,Launcher shortcut,"1. Tier Pro+ (Launcher › Pink › ☰ › [0] IAP › status = Pro+, checked in Mine)
+2. The photo enhance page open from the shortcut","1. Tap 「Export」
+2. Open Photos","Step 1: the produce page opens with 「Saved to photos」, 「Share Photo」 and 「Continue with another」
+Step 2: the enhanced photo is saved",P2,R-036,
+TC-044,Launcher shortcut,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. The photo enhance page open from the shortcut for the first time on this install","1. Read the page
+2. Press the side and volume up buttons (a real screenshot; a tool capture may not trigger the block)","Step 1: the bubble 「Tap to view before and after」 shows
+Step 2: the dialog 「Looks Perfect!」 opens, the same as in the Timeline",P3,"R-035, R-037",No bubble because the Timeline page already used it up (TC-021) is not a fail: record it.
+TC-045,Photo shapes,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. A 9:16 photo enhanced from the Launcher shortcut, and the same photo enhanced on the Timeline",Open the photo enhance page of each,"The whole 9:16 photo shows: fills the page from the top bar down, centred, black around it, not cropped or stretched
+The badge at the top left and the compare button at the bottom right stay in place",P3,R-038,The Design draws the shapes on the shortcut page (「Export」); the Timeline page has 「Reset」 in its place.
+TC-046,Photo shapes,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. A 21:9 photo enhanced from the Launcher shortcut, and the same photo enhanced on the Timeline",Open the photo enhance page of each,"The whole 21:9 photo shows: a thin band across the full width, centred, black around it, not cropped or stretched
+The badge at the top left and the compare button at the bottom right stay in place",P3,R-038,The Design draws the shapes on the shortcut page (「Export」); the Timeline page has 「Reset」 in its place.
+TC-047,Photo shapes,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. A 16:9 photo enhanced from the Launcher shortcut, and the same photo enhanced on the Timeline",Open the photo enhance page of each,"The whole 16:9 photo shows: a band across the full width, centred, black around it, not cropped or stretched
+The badge at the top left and the compare button at the bottom right stay in place",P3,R-038,The Design draws the shapes on the shortcut page (「Export」); the Timeline page has 「Reset」 in its place.
+TC-048,Photo shapes,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. A 1:1 photo enhanced from the Launcher shortcut, and the same photo enhanced on the Timeline",Open the photo enhance page of each,"The whole 1:1 photo shows: a square across the full width, centred, black around it, not cropped or stretched
+The badge at the top left and the compare button at the bottom right stay in place",P3,R-038,The Design draws the shapes on the shortcut page (「Export」); the Timeline page has 「Reset」 in its place.
+TC-049,Photo shapes,"1. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+2. A 4:5 photo enhanced from the Launcher shortcut, and the same photo enhanced on the Timeline",Open the photo enhance page of each,"The whole 4:5 photo shows: a tall frame across the full width, centred, black around it, not cropped or stretched
+The badge at the top left and the compare button at the bottom right stay in place",P3,R-038,The Design draws the shapes on the shortcut page (「Export」); the Timeline page has 「Reset」 in its place.
+TC-050,MUI,"1. App language set to Traditional Chinese (`launch --lang zh-Hant-TW`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Traditional Chinese and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+8. Second layer: 「Photo Enhance」, 「AI Color」
+9. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+10. Processing: 「Processing...」, 「Cancel」
+11. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+12. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+13. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI CHT (zh-Hant-TW). One `texts` read and screenshot per screen.
+TC-051,MUI,"1. App language set to Simplified Chinese (`launch --lang zh-Hans-CN`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Simplified Chinese and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+8. Second layer: 「Photo Enhance」, 「AI Color」
+9. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+10. Processing: 「Processing...」, 「Cancel」
+11. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+12. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+13. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI CHS (zh-Hans-CN). One `texts` read and screenshot per screen.
+TC-052,MUI,"1. App language set to Japanese (`launch --lang ja-JP`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Japanese and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+8. Second layer: 「Photo Enhance」, 「AI Color」
+9. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+10. Processing: 「Processing...」, 「Cancel」
+11. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+12. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+13. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI JPN (ja-JP). One `texts` read and screenshot per screen.
+TC-053,MUI,"1. App language set to Spanish (`launch --lang es-ES`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Spanish and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+8. Second layer: 「Photo Enhance」, 「AI Color」
+9. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+10. Processing: 「Processing...」, 「Cancel」
+11. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+12. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+13. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI ESP (es-ES). One `texts` read and screenshot per screen.
+TC-054,MUI,"1. App language set to Korean (`launch --lang ko-KR`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Korean and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+8. Second layer: 「Photo Enhance」, 「AI Color」
+9. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+10. Processing: 「Processing...」, 「Cancel」
+11. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+12. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+13. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI KOR (ko-KR). One `texts` read and screenshot per screen.
+TC-055,MUI,"1. App language set to German (`launch --lang de-DE`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in German and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+8. Second layer: 「Photo Enhance」, 「AI Color」
+9. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+10. Processing: 「Processing...」, 「Cancel」
+11. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+12. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+13. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI DEU (de-DE). One `texts` read and screenshot per screen.
+TC-056,MUI,"1. App language set to French (`launch --lang fr-FR`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in French and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+8. Second layer: 「Photo Enhance」, 「AI Color」
+9. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+10. Processing: 「Processing...」, 「Cancel」
+11. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+12. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+13. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI FRA (fr-FR). One `texts` read and screenshot per screen.
+TC-057,MUI,"1. App language set to Italian (`launch --lang it-IT`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Italian and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+8. Second layer: 「Photo Enhance」, 「AI Color」
+9. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+10. Processing: 「Processing...」, 「Cancel」
+11. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+12. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+13. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI ITA (it-IT). One `texts` read and screenshot per screen.
+TC-058,MUI,"1. App language set to Russian (`launch --lang ru-RU`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Russian and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+8. Second layer: 「Photo Enhance」, 「AI Color」
+9. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+10. Processing: 「Processing...」, 「Cancel」
+11. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+12. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+13. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI RUS (ru-RU). One `texts` read and screenshot per screen.
+TC-059,MUI,"1. App language set to Portuguese (Brazil) (`launch --lang pt-BR`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Portuguese (Brazil) and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+8. Second layer: 「Photo Enhance」, 「AI Color」
+9. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+10. Processing: 「Processing...」, 「Cancel」
+11. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+12. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+13. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI PTB (pt-BR). One `texts` read and screenshot per screen.
+TC-060,MUI,"1. App language set to Dutch (`launch --lang nl-NL`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Dutch and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+8. Second layer: 「Photo Enhance」, 「AI Color」
+9. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+10. Processing: 「Processing...」, 「Cancel」
+11. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+12. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+13. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI NLD (nl-NL). One `texts` read and screenshot per screen.
+TC-061,MUI,"1. App language set to Indonesian (`launch --lang id-ID`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Indonesian and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+8. Second layer: 「Photo Enhance」, 「AI Color」
+9. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+10. Processing: 「Processing...」, 「Cancel」
+11. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+12. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+13. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI IND (id-ID). One `texts` read and screenshot per screen.
+TC-062,MUI,"1. App language set to Thai (`launch --lang th-TH`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Thai and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+8. Second layer: 「Photo Enhance」, 「AI Color」
+9. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+10. Processing: 「Processing...」, 「Cancel」
+11. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+12. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+13. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI THA (th-TH). One `texts` read and screenshot per screen.
+TC-063,MUI,"1. App language set to Malay (`launch --lang ms-MY`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Malay and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+8. Second layer: 「Photo Enhance」, 「AI Color」
+9. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+10. Processing: 「Processing...」, 「Cancel」
+11. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+12. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+13. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI MAY (ms-MY). One `texts` read and screenshot per screen.
+TC-064,MUI,"1. App language set to Hindi (`launch --lang hi-IN`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Hindi and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+8. Second layer: 「Photo Enhance」, 「AI Color」
+9. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+10. Processing: 「Processing...」, 「Cancel」
+11. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+12. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+13. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI HIN (hi-IN). One `texts` read and screenshot per screen.
+TC-065,MUI,"1. App language set to Spanish (Mexico) (`launch --lang es-MX`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Spanish (Mexico) and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+8. Second layer: 「Photo Enhance」, 「AI Color」
+9. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+10. Processing: 「Processing...」, 「Cancel」
+11. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+12. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+13. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI ESM (es-MX). One `texts` read and screenshot per screen.
+TC-066,MUI,"1. App language set to Arabic (`launch --lang ar-SA`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Arabic and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. The layout keeps the English order; only the text inside each label runs right to left
+8. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+9. Second layer: 「Photo Enhance」, 「AI Color」
+10. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+11. Processing: 「Processing...」, 「Cancel」
+12. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+13. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+14. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI ARA (ar-SA). One `texts` read and screenshot per screen.
+TC-067,MUI,"1. App language set to Vietnamese (`launch --lang vi-VN`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Vietnamese and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+8. Second layer: 「Photo Enhance」, 「AI Color」
+9. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+10. Processing: 「Processing...」, 「Cancel」
+11. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+12. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+13. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI VIT (vi-VN). One `texts` read and screenshot per screen.
+TC-068,MUI,"1. App language set to Polish (`launch --lang pl-PL`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Polish and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+8. Second layer: 「Photo Enhance」, 「AI Color」
+9. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+10. Processing: 「Processing...」, 「Cancel」
+11. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+12. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+13. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI PLK (pl-PL). One `texts` read and screenshot per screen.
+TC-069,MUI,"1. App language set to Turkish (`launch --lang tr-TR`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Turkish and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+8. Second layer: 「Photo Enhance」, 「AI Color」
+9. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+10. Processing: 「Processing...」, 「Cancel」
+11. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+12. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+13. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI TRK (tr-TR). One `texts` read and screenshot per screen.
+TC-070,MUI,"1. App language set to Persian (`launch --lang fa-IR`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Persian and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. The layout keeps the English order; only the text inside each label runs right to left
+8. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+9. Second layer: 「Photo Enhance」, 「AI Color」
+10. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+11. Processing: 「Processing...」, 「Cancel」
+12. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+13. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+14. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI FAR (fa-IR). One `texts` read and screenshot per screen.
+TC-071,MUI,"1. App language set to Hebrew (`launch --lang he-IL`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Hebrew and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. The layout keeps the English order; only the text inside each label runs right to left
+8. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+9. Second layer: 「Photo Enhance」, 「AI Color」
+10. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+11. Processing: 「Processing...」, 「Cancel」
+12. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+13. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+14. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI HEB (he-IL). One `texts` read and screenshot per screen.
+TC-072,MUI,"1. App language set to Swedish (`launch --lang sv-SE`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Swedish and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+8. Second layer: 「Photo Enhance」, 「AI Color」
+9. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+10. Processing: 「Processing...」, 「Cancel」
+11. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+12. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+13. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI SVE (sv-SE). One `texts` read and screenshot per screen.
+TC-073,MUI,"1. App language set to Danish (`launch --lang da-DK`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Danish and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+8. Second layer: 「Photo Enhance」, 「AI Color」
+9. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+10. Processing: 「Processing...」, 「Cancel」
+11. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+12. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+13. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI DAN (da-DK). One `texts` read and screenshot per screen.
+TC-074,MUI,"1. App language set to Norwegian Bokmål (`launch --lang nb-NO`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Norwegian Bokmål and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+8. Second layer: 「Photo Enhance」, 「AI Color」
+9. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+10. Processing: 「Processing...」, 「Cancel」
+11. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+12. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+13. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI NOR (nb-NO). One `texts` read and screenshot per screen.
+TC-075,MUI,"1. App language set to Ukrainian (`launch --lang uk-UA`)
+2. After the row a plain `launch` restores the language
+3. Tier Free (Launcher › Pink › ☰ › [0] IAP › status = Free, checked in Mine)
+4. A project with a never-enhanced main-track photo and one already enhanced
+5. The confirm dialog still on (before TC-006, or after a reinstall)","1. Select the never-enhanced photo, tap 「Enhance」 and read the second layer (TC-001)
+2. Tap 「Photo Enhance」 and read the confirm dialog (TC-003)
+3. Tap 「Continue」 and read the processing box and the toast (TC-007, TC-010)
+4. Read the badge on the preview (TC-013)
+5. Tap 「Photo Enhance」 again and read the page (TC-021)
+6. Tap 「Reset」 and read the toast (TC-025)
+7. Select the enhanced photo, take a screenshot and read the dialog (TC-027)
+8. Tap 「Not now」","1. Every string shows in Ukrainian and says what the English says
+2. No string is left in English
+3. No string shows a key, a placeholder (%@, {0}) or another language
+4. No translation sheet: a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+5. Every string shows in full: none ends in 「…」, is cut at an edge or loses a line
+6. No string overlaps another element or runs out of its button, badge, bubble, toast or dialog
+7. Longest strings first: 「Your image will look even better in just a few seconds.」, 「Join PowerDirector Pro+ to view your perfect result.」, 「Start 7 Days Free Trial」, 「Pro+ Only Upgrade Now」
+8. Second layer: 「Photo Enhance」, 「AI Color」
+9. Confirm dialog: 「Ready to Enhance?」, its text, 「Don’t show again」, 「Cancel」, 「Continue」
+10. Processing: 「Processing...」, 「Cancel」
+11. Toasts: 「Applied Photo Enhance」, 「Removed Photo Enhance」
+12. Page: 「Reset」, and 「Tap to view before and after」 when the bubble still shows
+13. Screenshot dialog: 「Looks Perfect!」, its text, 「Start 7 Days Free Trial」, 「Not now」",P2,"R-039, R-040",MUI UKR (uk-UA). One `texts` read and screenshot per screen.

@@ -1,0 +1,42 @@
+{
+  "feature": "pdr/favorites-recent",
+  "platform": "mac",
+  "title": "My Favorites & Recent",
+  "version": 2,
+  "approved_at": "2026-12-30T07:18:53.653Z",
+  "approved_by": "bally",
+  "draft": "20261230-140739",
+  "draft_src": "f94d2207f8185944",
+  "spec_folder": "specs/2026-12-29",
+  "spec_files": [
+    {
+      "name": "PDR22_Provide Favorites Recent for Font_0922.pdf",
+      "sha256": "2f4d62c8beaf468f99c54fa3da63fd044bb151b3f75e933f6d20f736f1a882d2",
+      "bytes": 2553880
+    }
+  ],
+  "spec_set_sha256": "044d730a14eac28236779981bde087d652c22c30cdf543b877aa73d6e076d5a0",
+  "cases": 89,
+  "history": [
+    {
+      "version": 1,
+      "approved_at": "2026-12-30T04:41:26.668Z",
+      "approved_by": "bally",
+      "spec_set_sha256": "044d730a14eac28236779981bde087d652c22c30cdf543b877aa73d6e076d5a0",
+      "draft": "20261229-200639",
+      "cases": 73,
+      "csv": "history/v1.csv",
+      "requirements": "history/v1-requirements.md"
+    },
+    {
+      "version": 2,
+      "approved_at": "2026-12-30T07:18:53.653Z",
+      "approved_by": "bally",
+      "spec_set_sha256": "044d730a14eac28236779981bde087d652c22c30cdf543b877aa73d6e076d5a0",
+      "draft": "20261230-140739",
+      "cases": 89,
+      "csv": "cases.csv",
+      "requirements": "requirements.md"
+    }
+  ]
+}

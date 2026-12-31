@@ -163,7 +163,7 @@ const lede = [
   `These cards are the eBug entries exactly as they would be filed (${relative(DIR, DRAFTS)}). For each one, set file or hold, severity, owner and type, then use Copy decisions and paste the result back.`,
   filed ? `Filed: ${Object.keys(filed.bugs).length} bugs (filed_bugcodes.json).` : 'Nothing has been filed, uploaded or commented.',
   held.length ? `${held.length} finding(s) are held, not drafted for filing (${held.join(', ')}); they are listed below with the reason.` : '',
-  nCases ? `Run: ${counts.Pass || 0} Pass, ${counts.Fail || 0} Fail, ${counts.Blocked || 0} Blocked of ${nCases}.` : '',
+  nCases ? `Run: ${counts.Pass || 0} Pass, ${counts.Fail || 0} Fail, ${counts['UI Difference'] ? `${counts['UI Difference']} UI Difference, ` : ''}${counts.Observation ? `${counts.Observation} Observation, ` : ''}${counts.Blocked || 0} Blocked of ${nCases}.` : '',
   'Failure- and charge-related cards show their logcat excerpt under 「Log」.',
   extra.lede || '',
 ].filter(Boolean).join(' ');

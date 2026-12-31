@@ -93,7 +93,8 @@ export function decide(rows: Record<string, string>[], prev: Map<string, Prev>, 
     const p = prev.get(r.ID), codes = (links.get(r.ID) ?? []).map(l => l.code);
     const no = (why: string) => out.push({ id: r.ID, carry: false, why, codes, prev: p });
     if (!p) { no('no earlier record'); continue; }
-    if (!((p.row.Result === 'Fail' || p.row.Result === 'Blocked') && p.row.Disposition === 'defect')) { no(`last record ${p.row.Result}${p.row.Disposition ? ` (${p.row.Disposition})` : ''}`); continue; }
+    // (a UI Difference follows its eBug as a Fail does: user, 2026-12-30, lib/results.ts)
+    if (!(['Fail', 'UI Difference', 'Blocked'].includes(p.row.Result) && p.row.Disposition === 'defect')) { no(`last record ${p.row.Result}${p.row.Disposition ? ` (${p.row.Disposition})` : ''}`); continue; }
     if (!same(p.row.Action, r.Action) || !same(p.row['Expected Result'], r['Expected Result'])) { no('the row changed since its last record'); continue; }
     if (!codes.length) { no('failed last time, but no eBug is linked to it'); continue; }
     const fixed = codes.filter(c => !notFixed(status(c)));

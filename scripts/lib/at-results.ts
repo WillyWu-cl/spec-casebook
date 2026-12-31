@@ -30,7 +30,10 @@
 // Credentials stay on this computer: config/at-credentials.json in the repo folder (git-ignored; copy
 // config/at-credentials.example.json), else ~/.spec-agent-v2/at-credentials.json
 //   { "jenkins": { "<origin>": { "user": "…", "token": "<API token>" } }, "reportportal": { "<origin>": { "token": "…" } } }
-// else JENKINS_USER + JENKINS_TOKEN and RP_TOKEN. Never logged, never sent anywhere but their own origin.
+// else JENKINS_USER + JENKINS_TOKEN and RP_TOKEN. Never logged, never sent anywhere but their own origin. The variables
+// name no origin, so they go only to an address this checkout or this computer names itself (trustedOrigin, 2026-12-29:
+// they went to whatever address a table's at.json held, and 「Link job」 is any reader's now): a suite of a
+// product.json › at, an origin listed in a credentials file, or JENKINS_URL / RP_URL.
 //
 // What was read is kept on this computer (~/.spec-agent-v2/at-results.json), like the eBug statuses: reading only, nothing is
 // written to Jenkins, ReportPortal or eCL.
@@ -171,6 +174,20 @@ const key = (feature: string, platform: string) => `${feature}|${platform}`;
 /** What Jenkins and eCL said about the table at the last refresh, or null. */
 export const atReading = (feature: string, platform: string): Entry | null => load()[key(feature, platform)] ?? null;
 
+/** Whether an address is one this checkout or this computer names itself as its Jenkins (or ReportPortal): a suite of
+ *  some product.json › at, an origin a credentials file lists, or JENKINS_URL / RP_URL. Never a table's at.json, which
+ *  any reader of the pages can write and a hub save or a pull can bring. */
+export function trustedOrigin(kind: 'jenkins' | 'reportportal', url: string): boolean {
+  let origin: string; try { const u = new URL(url); if (!/^https?:$/.test(u.protocol)) return false; origin = u.origin; } catch { return false; }
+  const is = (v: unknown) => { try { return typeof v === 'string' && !!v && new URL(v).origin === origin; } catch { return false; } };
+  if (is(kind === 'jenkins' ? process.env.JENKINS_URL : process.env.RP_URL)) return true;
+  for (const f of CREDS) { try { if (Object.keys(JSON.parse(readFileSync(f, 'utf8'))?.[kind] ?? {}).some(is)) return true; } catch { /* no such file */ } }
+  for (const product of (() => { try { return readdirSync(LIBRARY); } catch { return []; } })()) {
+    let at: any; try { at = JSON.parse(readFileSync(join(LIBRARY, product, 'product.json'), 'utf8'))?.at; } catch { continue; }
+    for (const list of Object.values(at ?? {})) for (const x of Array.isArray(list) ? list : []) if (is(kind === 'jenkins' ? x?.jenkins : x?.reportportal?.url)) return true;
+  }
+  return false;
+}
 function creds(kind: 'jenkins' | 'reportportal', url: string): { user?: string; token?: string } {
   const origin = new URL(url).origin;
   for (const f of CREDS) {
@@ -178,6 +195,7 @@ function creds(kind: 'jenkins' | 'reportportal', url: string): { user?: string; 
     const c = file?.[kind]?.[origin] ?? file?.[kind]?.[origin + '/'];
     if (c?.token && !/^<.*>$/.test(c.token) && !/PASTE/.test(c.token)) return c;   // a template's placeholder is no key
   }
+  if (!trustedOrigin(kind, url)) return {};
   return kind === 'jenkins' ? { user: process.env.JENKINS_USER, token: process.env.JENKINS_TOKEN } : { token: process.env.RP_TOKEN };
 }
 async function get(url: string, kind: 'jenkins' | 'reportportal', as: 'json' | 'text' = 'json'): Promise<any> {

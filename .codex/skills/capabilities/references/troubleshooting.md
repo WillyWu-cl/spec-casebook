@@ -9,8 +9,12 @@ Leave edits, servers, devices and remote records alone. See [the question guide]
 1. Check the [Cases controls](../../../../templates/table.html). A working copy needs a change before
    Save is enabled. Fill in missing Action and Expected Result fields on retained rows before saving.
    **Save answers** has its own button and requires a changed answer.
-2. A 403 can mean the request came from another computer. Only the working checkout's host can save
-   the review. Hub pages are read-only for approvals. A remote reviewer can use **Copy decisions**.
+2. Save works from any computer that has the page open, and on the hub; a reader on another computer or
+   on the hub saves under the name set on **Settings › Your name**, and is asked for it at Save when none is set
+   (「Not saved: this Save needs your name」 means it was left empty). A 403 means the request came from a page of another site, a 401
+   that a passcode sign-in ended. Only a page opened as a file from disk cannot save: use **Copy decisions**.
+   A working checkout that did not take a Save made on the hub says why: `node scripts/hub.ts saves`.
+   `git pull` refused over files a hub save changed: one computer commits them; on the others `git stash` first.
 3. A [409 response](../../../../scripts/review.ts) means the approved version or source rows changed.
    The server refused the stale write. In the changed-rows prompt, **Cancel keeps edits** and **OK discards
    them**. Preserve edits with **Copy decisions**, including new-case notes. Copy any unsaved answers
@@ -55,7 +59,8 @@ Use `node scripts/run-log.ts <run dir> <command>` with one of these [inspection 
 Compare the last checkpoint with `activity.log` and recorded waits. The [watchdog](../../../../scripts/run-watchdog.ts)
 normally flags 20 minutes of inactivity and allows extra time for a longer explicit wait. Check usage-limit
 waits before diagnosing a stall. Missing required behavior fails its own case. Dependent cases can be
-Blocked. Inconclusive means evidence is incomplete. The [finish check](../../../../scripts/lib/run-finish.ts)
+Blocked. A UI Difference is a row that works and looks different from the spec or Design; it needs a
+disposition like a Fail. An Observation is a pass with something else noted. Inconclusive means evidence is incomplete. The [finish check](../../../../scripts/lib/run-finish.ts)
 can fail even with every row recorded. Exit 1 lists missing work. A recorded `not-done` step can coexist
 with exit 0, so disclose it. The command leaves run records unchanged but can update the local
 [Codex usage cache](../../../../scripts/lib/codex-usage.ts). For a strict no-write review, inspect

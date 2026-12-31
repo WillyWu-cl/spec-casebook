@@ -44,8 +44,8 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   escaped, whoever found it (customer service, the forum, QA), in S1+S2 escaped, DRE and the KPI light; who found it is
   shown on hover and in the version's list, never as a second column. A customer's bug counts for the version the
   customer was on; what users reported has a written summary per version, due when newer reports come in
-  (`quality.ts … due`); every column says what it means, and anyone who reached the page may set the menus, except on
-  the hub (`scripts/PAGES.md`, `lib/quality.ts`, `cs-report/SKILL.md`).
+  (`quality.ts … due`); every column says what it means, and anyone who reached the page may set the menus, on the hub
+  too since 2026-12-29 (`scripts/PAGES.md`, `lib/quality.ts`, `cs-report/SKILL.md`).
 - **Version menu remembered per product, platform and tab (2026-12-28).** Each browser keeps the Dashboard's Version
   choice of every product, platform and tab on its own (one on 「Next 2 GMs」 leaves the others on their default), in
   its localStorage, never on the server; a `ver=` in the address still wins (`scripts/PAGES.md`, `boards-page.tpl`
@@ -118,7 +118,7 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
 - **Usability and HTML standards (2026-12-02).** Nielsen's heuristics, the WHATWG HTML standard, WCAG 2.2 AA and
   Vercel's Web Interface Guidelines; a results page passes the keyboard-only acceptance test (`page-checks.md` ›
   *Usability and HTML standards*).
-- **「To do」 summaries (2026-12-07).** The Dashboard's first tab shows, per product and platform, an agent's
+- **「To do」 summaries (2026-12-07).** The Dashboard's To do section (its first tab until 2026-12-29) shows, per product and platform, an agent's
   summary of the tasks to plan or do now for the agentic versions under way and for AT, with readers' comments. The
   `whats-next` skill rewrites it as the last step of every test on a device (2026-12-10: an agentic run, a
   recheck, an MUI run, a design check, a TR's bug verification; stopped or blocked ones too), and after a Save, filed eBugs, a QR, an AT
@@ -127,7 +127,7 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   (`~/.spec-agent-v2/summary/`, never in git). A session that starts with summaries due says so once (Claude Code: the
   SessionStart hook in `.claude/settings.json`; Codex: run `node scripts/summary.ts due` first). Under way = before its GM with a table or at least a draft: no version
   past its GM, none with only roadmap items. Every card folds (`whats-next/SKILL.md`, `scripts/PAGES.md`).
-- **To do: do now or plan (2026-12-08).** The first tab is 「To do / 待辦事項」; every step is `now` (can start today)
+- **To do: do now or plan (2026-12-08).** It is named 「To do / 待辦事項」; every step is `now` (can start today)
   or `plan` with the date it must be done by, shown as two groups (`whats-next/SKILL.md` › *The draft*,
   `scripts/PAGES.md`).
 - **To do: GM blockers first, named owners, plain words (2026-12-16).** A version's steps say whether they block
@@ -149,11 +149,40 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
 - **Each product and platform is its own (2026-12-07).** On the Dashboard, in a summary and in its versions, a product
   on one platform never takes versions, GM dates, results, bugs or answers from another platform or product
   (`scripts/PAGES.md`, `whats-next/SKILL.md`).
+- **To do is one concise page of every product and platform (2026-12-29).** A compact card each with its key points
+  only (the headline, per version the GM date, how many steps block the GM and who has them, the figures that are not
+  zero, one line for AT); never the full lists stacked. A card's name opens that one's full list, which shows as
+  before, says whose it is and leads back. Each card is still that product's and platform's own summary, written and
+  saved on its own (`scripts/PAGES.md`, `whats-next/SKILL.md`).
+- **To do is a section of its own, like GAI (user, 2026-12-29).** The first choice of the Dashboard's first menu,
+  before the products, with no platform menu and no tab row; a product's tab row has no To do tab, and ends with a
+  「To do」 link to that product's and platform's full list where it has a summary. Its address is `?prod=todo`
+  (`of=` and `plat=` for a full list); an address from when it was a tab (`tab=next`) still opens the same view;
+  the name in the top bar leads to it (`scripts/PAGES.md` › *「To do」 is a section of its own*).
+- **A page that gathers several products or platforms shows key points (2026-12-29).** One short block per item, the
+  detail one click away; ask what the gathered page should hold before stacking every item's full page on it
+  (`AGENTS-HISTORY.md`, same day: three phases were built on a guess at 「global」).
+- **To do: GM blockers across products, whose steps, one spelling per person (2026-12-29).** Under the cards, folded
+  until asked for, 「Blocks a GM: handle first」 lists every step marked `gm` for the versions shown, a group per
+  version, the nearest GM first, computed in the page; a menu beside Version keeps the section to one person's steps (`who=<name>`); a person is listed
+  under one name: add another spelling to `library/people.json` › `aliases`, never merge two names on a guess
+  (`scripts/PAGES.md`, `whats-next/SKILL.md`, `lib/summary.ts` `teamName`).
+- **To do: the overview across products (2026-12-29).** On top of the page of every product and platform,
+  two or three sentences an agent writes from the saved summaries, after them (`node scripts/summary.ts all facts` →
+  a draft → `all save`; `due` lists it as `all`), kept in `library/summary.json`, never edited by hand; only what the
+  summaries say, marked when one was saved again since (`whats-next/SKILL.md` › *The overview across products*,
+  `scripts/PAGES.md`).
 - **Roadmap from Kanban (2026-12-02).** GM dates, roadmap items and versions come from the Kanban sheet (the pages
   server every 6 hours, or `node scripts/roadmap.ts all fetch`); never hand-edit `releases.json`; fix a feature's
   `release.json` only where the script reports an item it cannot match (`scripts/PAGES.md`).
+- **Roadmaps of the desktop and web products; a platform with only a roadmap (user, 2026-12-29).** A product may be read
+  from several Kanban tabs (`product.json` › `roadmap.sources`): a tab gives only the platforms it names, and one
+  that cannot be read leaves them as they were. A product or platform with a roadmap and no table is offered in the
+  menus and shows its versions and items on Agentic runs, with no To do card; a release with no GM date on its
+  sheet shows its FCS date, labelled FCS; one with no version number on its sheet is left out
+  (`scripts/PAGES.md` › *The other products' Kanbans*, `lib/roadmap.ts`).
 - **Skipped roadmap items (2026-12-08).** A roadmap item that gets no table and no cases (tested by hand, filed by
-  hand) is marked skipped per product and platform, on Agentic runs (「Skip」, this computer only) or with
+  hand) is marked skipped per product and platform, on Agentic runs (「Skip」, from any computer and on the hub since 2026-12-29) or with
   `node scripts/skip.ts`; it is listed apart under its version and left out of To do: no figure counts it and no
   summary writes a step for it (`scripts/PAGES.md`, `lib/skipped.ts`, `whats-next/SKILL.md`).
 - **Rules and knowledge page (2026-12-08).** Settings › Rules and knowledge (`/settings/rules/`) shows the rules for
@@ -192,5 +221,13 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
 - **The hub (2026-12-11).** One computer holds everyone's files and hosts the pages. Files reach it by rsync over
   SSH (`node scripts/hub.ts push`), never by git; it marks itself with `hub.ts on` (its own setting), `hub.json`
   commits only its address, SSH account and folder, and its pages (`hub.ts serve`, or `pages.ts --hub` beside a
-  checkout's own) show and never save. Pushes are light (small files, small copies of screenshots: during a run and
+  checkout's own) save in the hub's own folder since 2026-12-29 (next line; until then they showed and never saved).
+  Pushes are light (small files, small copies of screenshots: during a run and
   on a timer) or full (originals and logs: checkpoint, wrap-up) (`scripts/PAGES.md` › *The hub*, `lib/hub.ts`).
+- **A file git wrote goes only over a copy git knows (2026-12-30).** A push (`hub.ts push`, and the ones a running `pages.ts` or a run starts) holds back a tracked, unchanged file whose time is later than its last commit (a pull, checkout, stash or fresh clone wrote it) wherever the hub's copy is not an earlier committed version of it: that copy is work git never had and stays; the push's line counts and names the files, `--dry-run` the same, and `--git-over-hub` sends them for a person who looked at both (`scripts/PAGES.md` › *The hub*, `lib/hub.ts` › PULLED).
+- **Saves from any computer and on the hub (user, 2026-12-29).** Every write a page makes (the table's Save, Design decisions and scope, AT mark, Not AT-capable, Confirm AT, Skip, Link job, a CS issue's version and category, the escaped bugs' tags) works from any computer that has the page open and on the hub, under the name its reader set, never the owner's; a hub save is kept in the hub's folder and fetched by the working computers, which keep their own newer work and show the conflict (`node scripts/hub.ts saves`), apply it again when git put the old files back, and hold tables and marks out of a push that could not ask the hub first; no served page says it cannot save, only a file opened from disk (`scripts/PAGES.md` › *Saves from any computer and on the hub*, `lib/hub-saves.ts`).
+- **Your name lives in Settings (user, 2026-12-30).** No page carries a standing 「Your name」 field for what it saves; it is set once per browser on Settings, and Cases and Design ask for it at Save only when none is set (`scripts/PAGES.md` › *Whose name*).
+- **Status goes behind a small button, not over the page (user, 2026-12-30).** What became of the hub's saves is one top-bar button that opens a list, never sentences above the content; and a view reached by a link shows a visible way back (To do: 「‹ Back to …」) (`scripts/PAGES.md` › *What the pages show*, *「To do」 is a section of its own*).
+- **UI diff and Observation are Dashboard columns; no result goes uncounted; a table run before its review is shown, marked (user, 2026-12-30).** Agentic runs' Results band is Cases, Pass, Fail, UI diff, Observation, Blocked, each figure opening Results on it, with orchid and teal for the two in the figures and the bar. A newest result that is none of the five (Inconclusive, or a word of a hand-written results.csv) is said under the table's name (「n other results」) and has its own chip and filter on Results. A table not saved yet that has been run shows its figures against its newest draft, muted, under an 「Unreviewed table」 badge, out of every total (`scripts/PAGES.md` › *UI diff and Observation; other results; unreviewed tables*).
+- **How a computer sends is on its Settings page (user, 2026-12-30).** Settings › This computer › 「Files to the hub」: By itself (the team's rule, the default), Ask me first, By hand only; shown where a hub is named, changed only from that computer, not offered on the hub's own pages (`scripts/PAGES.md` › *A push's scope…*, `spec-agent-v2/references/hub.md`).
+- **Existing eBugs count in the Dashboard's eBug figures (a tester's wish, 2026-12-30).** Open / filed counts the existing tickets a table's results are linked to with the ones its runs filed, each once by BugCode (a group's total too), and says how many are new and how many existing; a table with none reads as before; To do's open eBugs count them (`scripts/PAGES.md` › *Existing eBugs in the Dashboard's eBug figures*, `lib/boards.ts` `bugCounts`).

@@ -1,6 +1,8 @@
 // Whether a request comes from the computer running the page: loopback, or one of this computer's own network
 // addresses (the page opened through its LAN address on the same Mac, e.g. when another server holds the port on
-// 127.0.0.1; user, 2026-11-04). Table saves require a local request. Dashboard routes define their own permissions.
+// 127.0.0.1; user, 2026-11-04). Saving no longer depends on it (user, 2026-12-29: 「save should be made to work on any
+// computer like the pm question save, same for other buttons」): it now decides what the owner alone may do (delete
+// any To do comment, hand over a run plan, skip the passcode) and whose name a write is recorded under.
 import { networkInterfaces } from 'node:os';
 
 const plain = (a: string) => a.replace(/^::ffff:/, '');
@@ -28,3 +30,11 @@ export function crossSite(req: Asked): boolean {
 }
 /** whether a body is sent as JSON: a form on another site cannot send that type without the browser asking first */
 export const sentAsJson = (req: Asked) => /^application\/json\b/i.test(String(req.headers['content-type']));
+
+// Whether the asker is at this computer (2026-12-29). A request may say it is not (REMOTE: 1): pages.ts sets that on
+// what it passes to a page's own server for a reader on another computer, since that server sees every request as
+// loopback, and a request that names itself remote only gives rights up, so anyone may send it (the tests do).
+export const REMOTE = 'x-spec-agent-v2-remote';
+export const atThisComputer = (req: Asked & { socket: { remoteAddress?: string } }) => isLocal(req.socket.remoteAddress) && !req.headers[REMOTE];
+/** The name a write is recorded under: the one the reader typed, else who it plainly was not (never the owner by default). */
+export const writerName = (typed: unknown, here: boolean, owner = '') => String(typed ?? '').replace(/\s+/g, ' ').trim().slice(0, 60) || (here ? owner : 'someone on another computer');

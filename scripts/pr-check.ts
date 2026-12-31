@@ -8,7 +8,7 @@
 import './lib/hide-windows.ts'; // no console windows on Windows (lib/hide-windows.ts)
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
-import { PLATFORM_RE, arg, ROOT } from './lib/library.ts';
+import { PLATFORM_RE, PLATFORMS, arg, ROOT } from './lib/library.ts';
 
 const base = arg('base', process.argv) ?? 'origin/main';
 const git = (...a: string[]) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', maxBuffer: 256 << 20 });
@@ -81,8 +81,8 @@ for (const f of changed.filter(f => f.startsWith('library/'))) {
   if (!third) continue;                                   // library/<product>/product.json and the like
   if (second === 'knowledge' || product === 'knowledge' || second === 'profile') continue;
   const featureFiles = lines(tryGit('ls-tree', '--name-only', `HEAD:library/${product}/${second}`));
-  if (!featureFiles.some(n => ['ios', 'android', 'specs'].includes(n)))
-    blockers.push(`library/${product}/${second}/ is not a feature (no ios/, android/ or specs/) nor knowledge/ or profile/; product facts go in library/${product}/knowledge/ (domain-knowledge skill), the product's own rules in library/${product}/profile/.`);
+  if (!featureFiles.some(n => [...PLATFORMS, 'specs'].includes(n)))
+    blockers.push(`library/${product}/${second}/ is not a feature (no ${PLATFORMS.map(p => `${p}/`).join(', ')} or specs/) nor knowledge/ or profile/; product facts go in library/${product}/knowledge/ (domain-knowledge skill), the product's own rules in library/${product}/profile/.`);
   if (!products.has(product)) warnings.push(`New product folder library/${product}/; check it is the product's agreed slug.`);
 }
 

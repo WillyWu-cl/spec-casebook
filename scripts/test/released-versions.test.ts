@@ -12,7 +12,7 @@ function between(start: string, end: string) {
   return page.slice(a, b);
 }
 const helpers = (template('page-shared.js.tpl') + '\n' + page).split('\n')
-  .filter(line => /^const (?:cbEsc|cbDate|cbWhen|cbParts|\$|md|metaLine|tt|liveDay|SRC|REASONS|FIX|wk|verKey|platName|signedAs) = /.test(line)).join('\n');
+  .filter(line => /^const (?:cbEsc|cbDate|cbWhen|cbParts|\$|md|metaLine|tt|liveDay|SRC|REASONS|FIX|wk|verKey|platName|gmWord|signedAs|cbBy) = /.test(line)).join('\n');
 const render = new Function('Q', 'query', 'L', `
   const D = { local: false };
   ${helpers}

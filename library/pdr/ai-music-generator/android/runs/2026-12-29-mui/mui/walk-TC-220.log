@@ -1,0 +1,1713 @@
+## ai-magic-music-card-any-language
+clicked id layout_ai_magic
+waited 6
+finger-dragged 12 steps
+waited 3
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-220-card.png
+✓ 5 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/ai-magic-music-card-any-language.steps)
+## mui-walk-1-form
+tapped 290 1570
+found after 2 s: btn_try_it_now | btn_try_it_now | 158,2014,764,152
+waited 2
+AI 音楽生成
+オリジナル曲をゼロから作成して、自由にカスタマイズしよう
+AI
+[CheckBox] 今後は表示しません
+今すぐトライ
+→ screenshots/TC-220-demo.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | full_screen_container |  |  | 0,88,1080,2177
+ImageView | iv_back |  |  | 23,127,135,135
+LinearLayout | title_area |  |  | 68,361,944,242
+TextView | tv_title | AI 音楽生成 |  | 364,361,352,103
+TextView | tv_sub_title | オリジナル曲をゼロから作成して、自由にカスタマイズしよう |  | 68,475,944,128
+ViewPager | vp_preview |  |  | 158,759,764,956
+FrameLayout | cv_background |  |  | 158,759,764,956
+FrameLayout | playerView |  |  | 158,759,764,956
+FrameLayout | exo_ad_overlay |  |  | 158,759,764,956
+FrameLayout | exo_overlay |  |  | 158,759,764,956
+FrameLayout | exo_content_frame |  |  | 158,759,764,956
+FrameLayout | exo_subtitles |  |  | 158,759,764,956
+TextView | demo_shortcut_ai_tag | AI |  | 181,782,68,45
+ViewGroup | button_area |  |  | 158,1871,764,295
+CheckBox | dont_show_again_checkbox | 今後は表示しません |  | 158,1871,467,135 | unchecked
+LinearLayout | btn_try_it_now |  |  | 158,2014,764,152
+TextView | tv_try_it_now | 今すぐトライ |  | 158,2014,764,152
+clicked id btn_try_it_now
+found after 11 s: tv_credit_hint | Charge 5 credits per song | 113,2125,854,46
+waited 2
+24656
+アイデアを入力してください
+[EditText] Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction
+Vocal
+0/5000
+ジャンル
+ムード
+テーマ
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+設定
+推定曲の長さ
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-220-form.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,1600
+LinearLayout | layout_content |  |  | 45,257,990,1566
+LinearLayout | prompt_section |  |  | 45,257,990,746
+TextView | tv_prompt_title | アイデアを入力してください |  | 45,257,990,62
+LinearLayout | layout_prompt_card |  |  | 45,342,990,661
+ViewGroup | layout_prompt_text |  |  | 79,376,922,338
+EditText | et_prompt | Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction |  | 79,376,922,338
+ViewGroup | layout_prompt_control |  |  | 79,748,922,59
+TextView | tv_vocal | Vocal |  | 79,751,98,53
+Switch | switch_vocal |  |  | 200,748,112,59 | unchecked
+TextView | tv_word_count | 0/5000 |  | 802,755,109,46
+ImageView | iv_trash |  |  | 945,750,56,56 | disabled
+View | view_prompt_divider |  |  | 79,841,922,3
+LinearLayout | category_pills |  |  | 79,878,769,80
+LinearLayout | layout_genre_pill |  |  | 79,878,265,80
+TextView | tv_genre_pill | ジャンル |  | 113,889,147,58
+ImageView | iv_genre_chevron |  |  | 271,895,45,45
+LinearLayout | layout_mood_pill |  |  | 367,878,229,80
+TextView | tv_mood_pill | ムード |  | 401,889,111,58
+ImageView | iv_mood_chevron |  |  | 523,895,45,45
+LinearLayout | layout_theme_pill |  |  | 619,878,229,80
+TextView | tv_theme_pill | テーマ |  | 653,889,111,58
+ImageView | iv_theme_chevron |  |  | 775,895,45,45
+LinearLayout | reference_image_section |  |  | 45,1059,990,226
+LinearLayout | layout_reference_image_title |  |  | 45,1059,990,57
+TextView | tv_reference_image_title | Import Reference Image(0/10) |  | 45,1059,577,57
+TextView | tv_reference_image_optional | (Optional) |  | 633,1062,163,51
+LinearLayout | layout_reference_image_empty |  |  | 45,1139,990,146
+ImageView | iv_reference_image_empty_add |  |  | 79,1178,68,68
+TextView | tv_reference_image_empty_hint | Add images to shape your music’s style and mood. |  | 170,1191,831,42
+LinearLayout | settings_section |  |  | 45,1341,990,482
+TextView | tv_settings_title | 設定 |  | 45,1341,990,62
+LinearLayout | layout_settings_card |  |  | 45,1426,990,397
+LinearLayout | layout_length_row |  |  | 79,1471,922,127
+ViewGroup | layout_length_header |  |  | 79,1471,922,54
+TextView | tv_length_title | 推定曲の長さ |  | 79,1471,829,54
+TextView | tv_length_value | 01:30 |  | 908,1471,93,51
+SeekBar | slider_length | 60.0 |  | 79,1528,922,70
+LinearLayout | layout_song_count_row |  |  | 79,1654,922,124
+ViewGroup | layout_song_count_header |  |  | 79,1654,922,51
+TextView | tv_song_count_title | Number of song |  | 79,1654,901,51
+TextView | tv_song_count_value | 2 |  | 980,1654,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,1708,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124 | disabled
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+clicked id layout_genre_pill
+found after 0 s: tv_tag_chip | アコースティック | 146,1006,253,50
+waited 1
+24656
+アイデアを入力してください
+[EditText] Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction
+Vocal
+0/5000
+ジャンル
+ムード
+テーマ
+アコースティック
+アンビエント
+クリスマス
+カントリー
+ドリル
+ドラムンベース
+エレクトロニカ
+ヒップホップ
+ジャージークラブ
+ローファイ・ヒップホップ
+ポップ
+R&B
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+設定
+推定曲の長さ
+01:30
+60.0
+Generate Song
+10
+Charge 5 credits per song
+Number of song
+2
+1.0
+→ screenshots/TC-220-genre.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,2042
+LinearLayout | layout_content |  |  | 45,257,990,2008
+LinearLayout | prompt_section |  |  | 45,257,990,1224
+TextView | tv_prompt_title | アイデアを入力してください |  | 45,257,990,62
+LinearLayout | layout_prompt_card |  |  | 45,342,990,1139
+ViewGroup | layout_prompt_text |  |  | 79,376,922,338
+EditText | et_prompt | Describe the music, Instrumentation, mood, BPM, structure, and lyrics direction |  | 79,376,922,338
+ViewGroup | layout_prompt_control |  |  | 79,748,922,59
+TextView | tv_vocal | Vocal |  | 79,751,98,53
+Switch | switch_vocal |  |  | 200,748,112,59 | unchecked
+TextView | tv_word_count | 0/5000 |  | 802,755,109,46
+ImageView | iv_trash |  |  | 945,750,56,56 | disabled
+View | view_prompt_divider |  |  | 79,841,922,3
+LinearLayout | category_pills |  |  | 79,878,769,80
+LinearLayout | layout_genre_pill |  |  | 79,878,265,80 | selected
+TextView | tv_genre_pill | ジャンル |  | 113,889,147,58 | selected
+ImageView | iv_genre_chevron |  |  | 271,895,45,45 | selected
+LinearLayout | layout_mood_pill |  |  | 367,878,229,80
+TextView | tv_mood_pill | ムード |  | 401,889,111,58
+ImageView | iv_mood_chevron |  |  | 523,895,45,45
+LinearLayout | layout_theme_pill |  |  | 619,878,229,80
+TextView | tv_theme_pill | テーマ |  | 653,889,111,58
+ImageView | iv_theme_chevron |  |  | 775,895,45,45
+ScrollView | scroll_tag_chips |  |  | 79,992,922,444
+ViewGroup | layout_tag_chips |  |  | 79,992,922,444
+LinearLayout | layout_tag_chip |  |  | 79,992,354,79
+ImageView | iv_tag_chip_add |  |  | 101,1014,34,34
+TextView | tv_tag_chip | アコースティック |  | 146,1006,253,50
+LinearLayout | layout_tag_chip |  |  | 456,992,292,79
+ImageView | iv_tag_chip_add |  |  | 478,1014,34,34
+TextView | tv_tag_chip | アンビエント |  | 523,1006,191,50
+LinearLayout | layout_tag_chip |  |  | 79,1094,260,79
+ImageView | iv_tag_chip_add |  |  | 101,1116,34,34
+TextView | tv_tag_chip | クリスマス |  | 146,1108,159,50
+LinearLayout | layout_tag_chip |  |  | 362,1094,261,79
+ImageView | iv_tag_chip_add |  |  | 384,1116,34,34
+TextView | tv_tag_chip | カントリー |  | 429,1108,160,50
+LinearLayout | layout_tag_chip |  |  | 646,1094,197,79
+ImageView | iv_tag_chip_add |  |  | 668,1116,34,34
+TextView | tv_tag_chip | ドリル |  | 713,1108,96,50
+LinearLayout | layout_tag_chip |  |  | 79,1196,323,79
+ImageView | iv_tag_chip_add |  |  | 101,1218,34,34
+TextView | tv_tag_chip | ドラムンベース |  | 146,1210,222,50
+LinearLayout | layout_tag_chip |  |  | 425,1196,325,79
+ImageView | iv_tag_chip_add |  |  | 447,1218,34,34
+TextView | tv_tag_chip | エレクトロニカ |  | 492,1210,224,50
+LinearLayout | layout_tag_chip |  |  | 79,1298,293,79
+ImageView | iv_tag_chip_add |  |  | 101,1320,34,34
+TextView | tv_tag_chip | ヒップホップ |  | 146,1312,192,50
+LinearLayout | layout_tag_chip |  |  | 395,1298,355,79
+ImageView | iv_tag_chip_add |  |  | 417,1320,34,34
+TextView | tv_tag_chip | ジャージークラブ |  | 462,1312,254,50
+LinearLayout | layout_tag_chip |  |  | 79,1400,483,36
+ImageView | iv_tag_chip_add |  |  | 101,1422,34,14
+TextView | tv_tag_chip | ローファイ・ヒップホップ |  | 146,1414,382,22
+LinearLayout | layout_tag_chip |  |  | 585,1400,197,36
+ImageView | iv_tag_chip_add |  |  | 607,1422,34,14
+TextView | tv_tag_chip | ポップ |  | 652,1414,96,22
+LinearLayout | layout_tag_chip |  |  | 805,1400,164,36
+ImageView | iv_tag_chip_add |  |  | 827,1422,34,14
+TextView | tv_tag_chip | R&B |  | 872,1416,63,20
+LinearLayout | reference_image_section |  |  | 45,1537,990,226
+LinearLayout | layout_reference_image_title |  |  | 45,1537,990,57
+TextView | tv_reference_image_title | Import Reference Image(0/10) |  | 45,1537,577,57
+TextView | tv_reference_image_optional | (Optional) |  | 633,1540,163,51
+LinearLayout | layout_reference_image_empty |  |  | 45,1617,990,146
+ImageView | iv_reference_image_empty_add |  |  | 79,1656,68,68
+TextView | tv_reference_image_empty_hint | Add images to shape your music’s style and mood. |  | 170,1669,831,42
+LinearLayout | settings_section |  |  | 45,1819,990,446
+TextView | tv_settings_title | 設定 |  | 45,1819,990,62
+LinearLayout | layout_settings_card |  |  | 45,1904,990,361
+LinearLayout | layout_length_row |  |  | 79,1949,922,127
+ViewGroup | layout_length_header |  |  | 79,1949,922,54
+TextView | tv_length_title | 推定曲の長さ |  | 79,1949,829,54
+TextView | tv_length_value | 01:30 |  | 908,1949,93,51
+SeekBar | slider_length | 60.0 |  | 79,2006,922,70
+LinearLayout | layout_song_count_row |  |  | 79,2132,922,124
+ViewGroup | layout_song_count_header |  |  | 79,2132,922,51
+TextView | tv_song_count_title | Number of song |  | 79,2132,901,51
+TextView | tv_song_count_value | 2 |  | 980,2132,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,2186,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124 | disabled
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+tapped 190 1020
+waited 1
+24656
+アイデアを入力してください
+[EditText] アコースティック
+Vocal
+8/5000
+ジャンル
+ムード
+テーマ
+アンビエント
+クリスマス
+カントリー
+ドリル
+ドラムンベース
+エレクトロニカ
+ヒップホップ
+ジャージークラブ
+ローファイ・ヒップホップ
+ポップ
+レゲトン
+R&B
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+設定
+推定曲の長さ
+01:30
+60.0
+Generate Song
+10
+Charge 5 credits per song
+Number of song
+2
+1.0
+→ screenshots/TC-220-genre-on.png/.txt
+clicked id layout_mood_pill
+waited 2
+24656
+アイデアを入力してください
+[EditText] アコースティック
+Vocal
+8/5000
+ジャンル
+ムード
+テーマ
+怒り
+ダーク
+エレガント
+高揚感
+おもしろい＆奇妙
+楽しい
+希望
+のんびり
+穏やか
+ロマンチック
+悲しい
+怖い
+セクシー
+サスペンス
+慌ただしい
+幻想的
+エピック
+恐怖
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+設定
+推定曲の長さ
+01:30
+60.0
+Generate Song
+10
+Charge 5 credits per song
+Number of song
+2
+1.0
+→ screenshots/TC-220-mood.png/.txt
+ScrollView | scroll_tag_chips |  |  | 79,992,922,444
+ViewGroup | layout_tag_chips |  |  | 79,992,922,444
+LinearLayout | layout_tag_chip |  |  | 79,992,165,79
+ImageView | iv_tag_chip_add |  |  | 101,1014,34,34
+TextView | tv_tag_chip | 怒り |  | 146,1006,64,50
+LinearLayout | layout_tag_chip |  |  | 267,992,197,79
+ImageView | iv_tag_chip_add |  |  | 289,1014,34,34
+TextView | tv_tag_chip | ダーク |  | 334,1006,96,50
+LinearLayout | layout_tag_chip |  |  | 487,992,261,79
+ImageView | iv_tag_chip_add |  |  | 509,1014,34,34
+TextView | tv_tag_chip | エレガント |  | 554,1006,160,50
+LinearLayout | layout_tag_chip |  |  | 771,992,197,79
+ImageView | iv_tag_chip_add |  |  | 793,1014,34,34
+TextView | tv_tag_chip | 高揚感 |  | 838,1006,96,50
+LinearLayout | layout_tag_chip |  |  | 79,1094,357,79
+ImageView | iv_tag_chip_add |  |  | 101,1116,34,34
+TextView | tv_tag_chip | おもしろい＆奇妙 |  | 146,1108,256,50
+LinearLayout | layout_tag_chip |  |  | 459,1094,197,79
+ImageView | iv_tag_chip_add |  |  | 481,1116,34,34
+TextView | tv_tag_chip | 楽しい |  | 526,1108,96,50
+LinearLayout | layout_tag_chip |  |  | 679,1094,165,79
+ImageView | iv_tag_chip_add |  |  | 701,1116,34,34
+TextView | tv_tag_chip | 希望 |  | 746,1108,64,50
+LinearLayout | layout_tag_chip |  |  | 79,1196,229,79
+ImageView | iv_tag_chip_add |  |  | 101,1218,34,34
+TextView | tv_tag_chip | のんびり |  | 146,1210,128,50
+LinearLayout | layout_tag_chip |  |  | 331,1196,197,79
+ImageView | iv_tag_chip_add |  |  | 353,1218,34,34
+TextView | tv_tag_chip | 穏やか |  | 398,1210,96,50
+LinearLayout | layout_tag_chip |  |  | 551,1196,293,79
+ImageView | iv_tag_chip_add |  |  | 573,1218,34,34
+TextView | tv_tag_chip | ロマンチック |  | 618,1210,192,50
+LinearLayout | layout_tag_chip |  |  | 79,1298,197,79
+ImageView | iv_tag_chip_add |  |  | 101,1320,34,34
+TextView | tv_tag_chip | 悲しい |  | 146,1312,96,50
+LinearLayout | layout_tag_chip |  |  | 299,1298,165,79
+ImageView | iv_tag_chip_add |  |  | 321,1320,34,34
+TextView | tv_tag_chip | 怖い |  | 366,1312,64,50
+LinearLayout | layout_tag_chip |  |  | 487,1298,229,79
+ImageView | iv_tag_chip_add |  |  | 509,1320,34,34
+TextView | tv_tag_chip | セクシー |  | 554,1312,128,50
+LinearLayout | layout_tag_chip |  |  | 739,1298,258,79
+ImageView | iv_tag_chip_add |  |  | 761,1320,34,34
+TextView | tv_tag_chip | サスペンス |  | 806,1312,157,50
+LinearLayout | layout_tag_chip |  |  | 79,1400,261,36
+ImageView | iv_tag_chip_add |  |  | 101,1422,34,14
+TextView | tv_tag_chip | 慌ただしい |  | 146,1414,160,22
+LinearLayout | layout_tag_chip |  |  | 363,1400,197,36
+ImageView | iv_tag_chip_add |  |  | 385,1422,34,14
+TextView | tv_tag_chip | 幻想的 |  | 430,1414,96,22
+LinearLayout | layout_tag_chip |  |  | 583,1400,229,36
+ImageView | iv_tag_chip_add |  |  | 605,1422,34,14
+TextView | tv_tag_chip | エピック |  | 650,1414,128,22
+LinearLayout | layout_tag_chip |  |  | 835,1400,165,36
+ImageView | iv_tag_chip_add |  |  | 857,1422,34,14
+TextView | tv_tag_chip | 恐怖 |  | 902,1414,64,22
+clicked id layout_theme_pill
+waited 2
+24656
+アイデアを入力してください
+[EditText] アコースティック
+Vocal
+8/5000
+ジャンル
+ムード
+テーマ
+広告＆予告編
+コメディー
+料理
+ドキュメンタリー
+ゲーム
+ホリデーシーズン
+キッズ
+やる気＆ポジティブ
+スポーツ＆アクション
+旅行
+ウェディング＆ロマンス
+Vlog
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+設定
+推定曲の長さ
+01:30
+60.0
+Generate Song
+10
+Charge 5 credits per song
+Number of song
+2
+1.0
+→ screenshots/TC-220-theme.png/.txt
+ScrollView | scroll_tag_chips |  |  | 79,992,922,444
+ViewGroup | layout_tag_chips |  |  | 79,992,922,444
+LinearLayout | layout_tag_chip |  |  | 79,992,293,79
+ImageView | iv_tag_chip_add |  |  | 101,1014,34,34
+TextView | tv_tag_chip | 広告＆予告編 |  | 146,1006,192,50
+LinearLayout | layout_tag_chip |  |  | 395,992,259,79
+ImageView | iv_tag_chip_add |  |  | 417,1014,34,34
+TextView | tv_tag_chip | コメディー |  | 462,1006,158,50
+LinearLayout | layout_tag_chip |  |  | 677,992,165,79
+ImageView | iv_tag_chip_add |  |  | 699,1014,34,34
+TextView | tv_tag_chip | 料理 |  | 744,1006,64,50
+LinearLayout | layout_tag_chip |  |  | 79,1094,357,79
+ImageView | iv_tag_chip_add |  |  | 101,1116,34,34
+TextView | tv_tag_chip | ドキュメンタリー |  | 146,1108,256,50
+LinearLayout | layout_tag_chip |  |  | 459,1094,196,79
+ImageView | iv_tag_chip_add |  |  | 481,1116,34,34
+TextView | tv_tag_chip | ゲーム |  | 526,1108,95,50
+LinearLayout | layout_tag_chip |  |  | 79,1196,355,79
+ImageView | iv_tag_chip_add |  |  | 101,1218,34,34
+TextView | tv_tag_chip | ホリデーシーズン |  | 146,1210,254,50
+LinearLayout | layout_tag_chip |  |  | 457,1196,197,79
+ImageView | iv_tag_chip_add |  |  | 479,1218,34,34
+TextView | tv_tag_chip | キッズ |  | 524,1210,96,50
+LinearLayout | layout_tag_chip |  |  | 79,1298,387,79
+ImageView | iv_tag_chip_add |  |  | 101,1320,34,34
+TextView | tv_tag_chip | やる気＆ポジティブ |  | 146,1312,286,50
+LinearLayout | layout_tag_chip |  |  | 489,1298,419,79
+ImageView | iv_tag_chip_add |  |  | 511,1320,34,34
+TextView | tv_tag_chip | スポーツ＆アクション |  | 556,1312,318,50
+LinearLayout | layout_tag_chip |  |  | 79,1400,165,36
+ImageView | iv_tag_chip_add |  |  | 101,1422,34,14
+TextView | tv_tag_chip | 旅行 |  | 146,1414,64,22
+LinearLayout | layout_tag_chip |  |  | 267,1400,169,36
+ImageView | iv_tag_chip_add |  |  | 289,1422,34,14
+TextView | tv_tag_chip | Vlog |  | 334,1416,68,20
+LinearLayout | layout_tag_chip |  |  | 459,1400,450,36
+ImageView | iv_tag_chip_add |  |  | 481,1422,34,14
+TextView | tv_tag_chip | ウェディング＆ロマンス |  | 526,1414,349,22
+clicked id layout_theme_pill
+waited 1
+clicked id switch_vocal
+found after 0 s: layout_language_dropdown | layout_language_dropdown | 807,1594,194,67
+waited 1
+24656
+アイデアを入力してください
+[EditText] アコースティック
+Vocal
+8/5000
+ジャンル
+ムード
+テーマ
+Import Reference Image(0/10)
+(Optional)
+Add images to shape your music’s style and mood.
+設定
+Vocal Gender
+女性
+Language
+日本語
+推定曲の長さ
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-220-vocal.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,1846
+LinearLayout | layout_content |  |  | 45,257,990,1812
+LinearLayout | prompt_section |  |  | 45,257,990,746
+TextView | tv_prompt_title | アイデアを入力してください |  | 45,257,990,62
+LinearLayout | layout_prompt_card |  |  | 45,342,990,661
+ViewGroup | layout_prompt_text |  |  | 79,376,922,338
+EditText | et_prompt | アコースティック |  | 79,376,922,338
+ViewGroup | layout_prompt_control |  |  | 79,748,922,59
+TextView | tv_vocal | Vocal |  | 79,751,98,53
+Switch | switch_vocal |  |  | 200,748,112,59 | checked
+TextView | tv_word_count | 8/5000 |  | 802,755,109,46
+ImageView | iv_trash |  |  | 945,750,56,56
+View | view_prompt_divider |  |  | 79,841,922,3
+LinearLayout | category_pills |  |  | 79,878,769,80
+LinearLayout | layout_genre_pill |  |  | 79,878,265,80
+TextView | tv_genre_pill | ジャンル |  | 113,889,147,58
+ImageView | iv_genre_chevron |  |  | 271,895,45,45
+LinearLayout | layout_mood_pill |  |  | 367,878,229,80
+TextView | tv_mood_pill | ムード |  | 401,889,111,58
+ImageView | iv_mood_chevron |  |  | 523,895,45,45
+LinearLayout | layout_theme_pill |  |  | 619,878,229,80
+TextView | tv_theme_pill | テーマ |  | 653,889,111,58
+ImageView | iv_theme_chevron |  |  | 775,895,45,45
+LinearLayout | reference_image_section |  |  | 45,1059,990,226
+LinearLayout | layout_reference_image_title |  |  | 45,1059,990,57
+TextView | tv_reference_image_title | Import Reference Image(0/10) |  | 45,1059,577,57
+TextView | tv_reference_image_optional | (Optional) |  | 633,1062,163,51
+LinearLayout | layout_reference_image_empty |  |  | 45,1139,990,146
+ImageView | iv_reference_image_empty_add |  |  | 79,1178,68,68
+TextView | tv_reference_image_empty_hint | Add images to shape your music’s style and mood. |  | 170,1191,831,42
+LinearLayout | settings_section |  |  | 45,1341,990,728
+TextView | tv_settings_title | 設定 |  | 45,1341,990,62
+LinearLayout | layout_settings_card |  |  | 45,1426,990,643
+ViewGroup | layout_vocal_gender_row |  |  | 79,1471,922,67
+TextView | tv_vocal_gender | Vocal Gender |  | 79,1479,221,51
+ImageView | iv_vocal_gender_info |  |  | 311,1482,45,45
+LinearLayout | layout_vocal_gender_dropdown |  |  | 834,1471,167,67
+TextView | tv_vocal_gender_value | 女性 |  | 862,1483,54,42
+ImageView | iv_vocal_gender_chevron |  |  | 939,1482,45,45
+ViewGroup | layout_language_row |  |  | 79,1594,922,67
+TextView | tv_language | Language |  | 79,1602,162,51
+ImageView | iv_language_info |  |  | 252,1605,45,45
+LinearLayout | layout_language_dropdown |  |  | 807,1594,194,67
+TextView | tv_language_value | 日本語 |  | 835,1606,81,42
+ImageView | iv_language_chevron |  |  | 939,1605,45,45
+LinearLayout | layout_length_row |  |  | 79,1717,922,127
+ViewGroup | layout_length_header |  |  | 79,1717,922,54
+TextView | tv_length_title | 推定曲の長さ |  | 79,1717,829,54
+TextView | tv_length_value | 01:30 |  | 908,1717,93,51
+SeekBar | slider_length | 60.0 |  | 79,1774,922,70
+LinearLayout | layout_song_count_row |  |  | 79,1900,922,124
+ViewGroup | layout_song_count_header |  |  | 79,1900,922,51
+TextView | tv_song_count_title | Number of song |  | 79,1900,901,51
+TextView | tv_song_count_value | 2 |  | 980,1900,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,1954,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+clicked id layout_vocal_gender_dropdown
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-220-menu-gender.png
+tapped 540 160
+waited 1
+clicked id layout_language_dropdown
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-220-menu-language.png
+finger-dragged 12 steps
+waited 1
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-220-menu-language-2.png
+finger-dragged 12 steps
+waited 1
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-220-menu-language-3.png
+tapped 540 160
+waited 1
+clicked id iv_vocal_gender_info
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-220-hint-gender.png
+tapped 540 160
+waited 1
+clicked id iv_language_info
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-220-hint-language.png
+tapped 540 160
+waited 1
+expect ok: switch_vocal
+✓ 60 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-1-form.steps)
+## mui-walk-2-images
+clicked id layout_reference_image_empty
+found after 3 s: source_image_view | source_image_view | 40,599,317,317
+waited 2
+メディアの追加
+画像
+すべて
+→ screenshots/TC-220-addmedia.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+RelativeLayout | picker_area |  |  | 0,88,1080,2177
+ViewGroup | toolbarTop |  |  | 0,88,1080,155
+ImageView | top_toolbar_back |  |  | 23,98,135,135
+TextView | top_toolbar_title | メディアの追加 |  | 195,125,368,82
+ImageView | btn_camera |  |  | 914,88,135,155
+View | divider |  |  | 0,243,1080,2
+LinearLayout | appBar |  |  | 0,245,1080,341
+LinearLayout | pickerTabs |  |  | 28,268,1024,318
+RelativeLayout | media_tag_container |  |  | 28,268,1024,149
+ViewGroup | switcher_view |  |  | 28,268,1024,149
+LinearLayoutCompat | media_switcher_button_row |  |  | 28,268,1024,149
+LinearLayoutCompat | photo_switch |  |  | 34,274,871,137 | selected
+ImageView | library_menu_photo_icon |  |  | 427,279,84,84 | selected
+TextView | library_menu_photo_text | 画像 |  | 442,363,54,42 | selected
+LinearLayoutCompat | sort_button |  |  | 917,268,135,149
+ImageView | iv_sort_button |  |  | 917,275,135,135
+ViewGroup | pickerCategoryTabs |  |  | 28,417,1024,169
+HorizontalScrollView | category_scroll_view |  |  | 28,417,1024,169
+LinearLayout | tabsContainer |  |  | 42,417,1010,169
+ViewGroup | select_album_area |  |  | 65,434,192,135 | selected
+TextView | album_text | すべて |  | 76,466,125,66 | selected
+ImageView | album_arrow |  |  | 218,496,28,14 | selected
+LinearLayout | thirdPartyMediaTabsArea |  |  | 313,417,739,169
+ViewGroup | pickerGetty |  |  | 313,434,528,135
+ImageView | icon_try_gettyimages |  |  | 324,445,70,34
+ImageView | pickerGettyTitle |  |  | 324,450,506,98
+ViewGroup | pickerPexels |  |  | 841,434,211,135
+ImageView | pickerPexelsTitle |  |  | 852,450,200,98
+View | pexelsWebsiteBtn |  |  | 1021,435,31,134
+View | fade_mask |  |  | 968,417,84,169
+RelativeLayout | album_area |  |  | 0,566,1080,1699
+GridView | pickerDeviceLibrary |  |  | 17,586,1046,1679
+ImageView | select_view |  |  | 39,598,319,319
+ViewGroup | btn_play_container |  |  | 39,598,319,316
+ImageView | source_image_view |  |  | 40,599,317,317
+ImageView | btn_preview |  |  | 257,598,101,101
+ImageView | ratio_image |  |  | 50,861,45,45
+ImageView | select_view |  |  | 380,598,319,319
+ViewGroup | btn_play_container |  |  | 380,598,319,316
+ImageView | source_image_view |  |  | 381,599,317,317
+ImageView | btn_preview |  |  | 598,598,101,101
+ImageView | ratio_image |  |  | 391,861,45,45
+ImageView | select_view |  |  | 721,597,320,320
+ViewGroup | btn_play_container |  |  | 721,597,320,317
+ImageView | source_image_view |  |  | 722,598,318,318
+ImageView | btn_preview |  |  | 940,597,101,101
+ImageView | ratio_image |  |  | 732,861,45,45
+ImageView | select_view |  |  | 39,940,319,319
+ViewGroup | btn_play_container |  |  | 39,940,319,316
+ImageView | source_image_view |  |  | 40,941,317,317
+ImageView | btn_preview |  |  | 257,940,101,101
+ImageView | ratio_image |  |  | 50,1203,45,45
+ImageView | select_view |  |  | 380,940,319,319
+ViewGroup | btn_play_container |  |  | 380,940,319,316
+ImageView | source_image_view |  |  | 381,941,317,317
+ImageView | btn_preview |  |  | 598,940,101,101
+ImageView | ratio_image |  |  | 391,1203,45,45
+ImageView | select_view |  |  | 721,939,320,320
+ViewGroup | btn_play_container |  |  | 721,939,320,317
+ImageView | source_image_view |  |  | 722,940,318,318
+ImageView | btn_preview |  |  | 940,939,101,101
+ImageView | ratio_image |  |  | 732,1203,45,45
+ImageView | select_view |  |  | 39,1282,319,319
+ViewGroup | btn_play_container |  |  | 39,1282,319,316
+ImageView | source_image_view |  |  | 40,1283,317,317
+ImageView | btn_preview |  |  | 257,1282,101,101
+ImageView | ratio_image |  |  | 50,1545,45,45
+ImageView | select_view |  |  | 380,1282,319,319
+ViewGroup | btn_play_container |  |  | 380,1282,319,316
+ImageView | source_image_view |  |  | 381,1283,317,317
+ImageView | btn_preview |  |  | 598,1282,101,101
+ImageView | ratio_image |  |  | 391,1545,45,45
+ImageView | select_view |  |  | 721,1281,320,320
+ViewGroup | btn_play_container |  |  | 721,1281,320,317
+ImageView | source_image_view |  |  | 722,1282,318,318
+ImageView | btn_preview |  |  | 940,1281,101,101
+ImageView | ratio_image |  |  | 732,1545,45,45
+ImageView | select_view |  |  | 39,1624,319,319
+ViewGroup | btn_play_container |  |  | 39,1624,319,316
+ImageView | source_image_view |  |  | 40,1625,317,317
+ImageView | btn_preview |  |  | 257,1624,101,101
+ImageView | ratio_image |  |  | 50,1887,45,45
+ImageView | select_view |  |  | 380,1624,319,319
+ViewGroup | btn_play_container |  |  | 380,1624,319,316
+ImageView | source_image_view |  |  | 381,1625,317,317
+ImageView | btn_preview |  |  | 598,1624,101,101
+ImageView | ratio_image |  |  | 391,1887,45,45
+ImageView | select_view |  |  | 721,1623,320,320
+ViewGroup | btn_play_container |  |  | 721,1623,320,317
+ImageView | source_image_view |  |  | 722,1624,318,318
+ImageView | btn_preview |  |  | 940,1623,101,101
+ImageView | ratio_image |  |  | 732,1887,45,45
+ImageView | select_view |  |  | 39,1966,319,299
+ViewGroup | btn_play_container |  |  | 39,1966,319,299
+ImageView | source_image_view |  |  | 40,1967,317,298
+ImageView | btn_preview |  |  | 257,1966,101,101
+ImageView | ratio_image |  |  | 50,2229,45,36
+ImageView | select_view |  |  | 380,1966,319,299
+ViewGroup | btn_play_container |  |  | 380,1966,319,299
+ImageView | source_image_view |  |  | 381,1967,317,298
+ImageView | btn_preview |  |  | 598,1966,101,101
+ImageView | ratio_image |  |  | 391,2229,45,36
+ImageView | select_view |  |  | 721,1965,320,300
+ViewGroup | btn_play_container |  |  | 721,1965,320,300
+ImageView | source_image_view |  |  | 722,1966,318,299
+ImageView | btn_preview |  |  | 940,1965,101,101
+ImageView | ratio_image |  |  | 732,2229,45,36
+tapped 150 800
+waited 1
+tapped 540 800
+tapped 880 800
+tapped 150 1140
+tapped 540 1140
+tapped 880 1140
+tapped 150 1480
+tapped 540 1480
+tapped 880 1480
+tapped 150 1740
+waited 1
+メディアの追加
+画像
+すべて
+次へ
+10 枚までアップロード可能 (10/10)
+→ screenshots/TC-220-addmedia-10.png/.txt
+ViewGroup | mediaPickerStoryboardArea |  |  | 0,1851,1080,414
+ViewGroup | mediaPickerStoryboardToolbar |  |  | 0,1851,1080,414
+TextView | mediaPickerStoryboardTip | 10 枚までアップロード可能 (10/10) |  | 68,1896,650,78
+TextView | mediaPickerStoryboardOK | 次へ |  | 888,1854,136,135
+RecyclerView | mediaPickerStoryboard |  |  | 42,1993,996,253
+tapped 540 1740
+waited 0.6
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-220-addmedia-11.png
+clicked id mediaPickerStoryboardOK
+found after 2 s: tv_reference_image_hint | Shapes your music’s style and mood. | 79,1173,922,42
+waited 1
+24656
+アイデアを入力してください
+[EditText] アコースティック
+Vocal
+8/5000
+ジャンル
+ムード
+テーマ
+Import Reference Image(10/10)
+(Optional)
+Shapes your music’s style and mood.
+設定
+Vocal Gender
+女性
+Language
+日本語
+推定曲の長さ
+01:30
+60.0
+Generate Song
+10
+Number of song
+2
+Charge 5 credits per song
+1.0
+→ screenshots/TC-220-images.png/.txt
+LinearLayout | reference_image_section |  |  | 45,1059,990,404
+LinearLayout | layout_reference_image_title |  |  | 45,1059,990,57
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 45,1059,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 657,1062,163,51
+LinearLayout | layout_reference_image_expanded |  |  | 45,1139,990,324
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 79,1173,922,42
+FrameLayout | layout_reference_image_close |  |  | 222,1235,51,51
+ImageView | iv_reference_image_close |  |  | 230,1243,34,34
+FrameLayout | layout_reference_image_close |  |  | 424,1235,51,51
+ImageView | iv_reference_image_close |  |  | 432,1243,34,34
+FrameLayout | layout_reference_image_close |  |  | 626,1235,51,51
+ImageView | iv_reference_image_close |  |  | 634,1243,34,34
+FrameLayout | layout_reference_image_close |  |  | 828,1235,51,51
+ImageView | iv_reference_image_close |  |  | 836,1243,34,34
+finger-dragged 10 steps
+waited 1
+24656
+[EditText] アコースティック
+Vocal
+8/5000
+ジャンル
+ムード
+テーマ
+Import Reference Image(10/10)
+(Optional)
+Shapes your music’s style and mood.
+設定
+Vocal Gender
+女性
+Language
+日本語
+推定曲の長さ
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-220-form-bottom.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_root |  |  | 0,88,1080,2177
+ViewGroup | layout_top_bar |  |  | 0,88,1080,135
+ImageView | iv_back |  |  | 45,122,68,68
+LinearLayout | layout_credit |  |  | 699,112,234,87
+ImageView | iv_credit |  |  | 733,133,45,45
+TextView | tv_credit | 24656 |  | 789,129,110,53
+ImageView | iv_history |  |  | 967,122,68,68
+ScrollView | scroll_content |  |  | 0,223,1080,2042
+ViewGroup | layout_content_container |  |  | 0,223,1080,1676
+LinearLayout | layout_content |  |  | 45,223,990,1676
+LinearLayout | prompt_section |  |  | 45,223,990,432
+LinearLayout | layout_prompt_card |  |  | 45,223,990,432
+ViewGroup | layout_prompt_text |  |  | 79,223,922,143
+EditText | et_prompt | アコースティック |  | 79,223,922,143
+ViewGroup | layout_prompt_control |  |  | 79,400,922,59
+TextView | tv_vocal | Vocal |  | 79,403,98,53
+Switch | switch_vocal |  |  | 200,400,112,59 | checked
+TextView | tv_word_count | 8/5000 |  | 802,407,109,46
+ImageView | iv_trash |  |  | 945,402,56,56
+View | view_prompt_divider |  |  | 79,493,922,3
+LinearLayout | category_pills |  |  | 79,530,769,80
+LinearLayout | layout_genre_pill |  |  | 79,530,265,80
+TextView | tv_genre_pill | ジャンル |  | 113,541,147,58
+ImageView | iv_genre_chevron |  |  | 271,547,45,45
+LinearLayout | layout_mood_pill |  |  | 367,530,229,80
+TextView | tv_mood_pill | ムード |  | 401,541,111,58
+ImageView | iv_mood_chevron |  |  | 523,547,45,45
+LinearLayout | layout_theme_pill |  |  | 619,530,229,80
+TextView | tv_theme_pill | テーマ |  | 653,541,111,58
+ImageView | iv_theme_chevron |  |  | 775,547,45,45
+LinearLayout | reference_image_section |  |  | 45,711,990,404
+LinearLayout | layout_reference_image_title |  |  | 45,711,990,57
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 45,711,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 657,714,163,51
+LinearLayout | layout_reference_image_expanded |  |  | 45,791,990,324
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 79,825,922,42
+HorizontalScrollView | scroll_reference_images |  |  | 79,887,922,194
+LinearLayout | layout_reference_images |  |  | 79,887,922,194
+ImageView | iv_reference_image |  |  | 79,912,169,169
+FrameLayout | layout_reference_image_close |  |  | 222,887,51,51
+ImageView | iv_reference_image_close |  |  | 230,895,34,34
+ImageView | iv_reference_image |  |  | 281,912,169,169
+FrameLayout | layout_reference_image_close |  |  | 424,887,51,51
+ImageView | iv_reference_image_close |  |  | 432,895,34,34
+ImageView | iv_reference_image |  |  | 483,912,169,169
+FrameLayout | layout_reference_image_close |  |  | 626,887,51,51
+ImageView | iv_reference_image_close |  |  | 634,895,34,34
+ImageView | iv_reference_image |  |  | 685,912,169,169
+FrameLayout | layout_reference_image_close |  |  | 828,887,51,51
+ImageView | iv_reference_image_close |  |  | 836,895,34,34
+ImageView | iv_reference_image |  |  | 887,912,114,169
+LinearLayout | settings_section |  |  | 45,1171,990,728
+TextView | tv_settings_title | 設定 |  | 45,1171,990,62
+LinearLayout | layout_settings_card |  |  | 45,1256,990,643
+ViewGroup | layout_vocal_gender_row |  |  | 79,1301,922,67
+TextView | tv_vocal_gender | Vocal Gender |  | 79,1309,221,51
+ImageView | iv_vocal_gender_info |  |  | 311,1312,45,45
+LinearLayout | layout_vocal_gender_dropdown |  |  | 834,1301,167,67
+TextView | tv_vocal_gender_value | 女性 |  | 862,1313,54,42
+ImageView | iv_vocal_gender_chevron |  |  | 939,1312,45,45
+ViewGroup | layout_language_row |  |  | 79,1424,922,67
+TextView | tv_language | Language |  | 79,1432,162,51
+ImageView | iv_language_info |  |  | 252,1435,45,45
+LinearLayout | layout_language_dropdown |  |  | 807,1424,194,67
+TextView | tv_language_value | 日本語 |  | 835,1436,81,42
+ImageView | iv_language_chevron |  |  | 939,1435,45,45
+LinearLayout | layout_length_row |  |  | 79,1547,922,127
+ViewGroup | layout_length_header |  |  | 79,1547,922,54
+TextView | tv_length_title | 推定曲の長さ |  | 79,1547,829,54
+TextView | tv_length_value | 01:30 |  | 908,1547,93,51
+SeekBar | slider_length | 60.0 |  | 79,1604,922,70
+LinearLayout | layout_song_count_row |  |  | 79,1730,922,124
+ViewGroup | layout_song_count_header |  |  | 79,1730,922,51
+TextView | tv_song_count_title | Number of song |  | 79,1730,901,51
+TextView | tv_song_count_value | 2 |  | 980,1730,21,51
+SeekBar | slider_song_count | 1.0 |  | 79,1784,922,70
+ViewGroup | layout_bottom_bar |  |  | 0,1899,1080,366
+LinearLayout | generate_section |  |  | 113,1978,854,193
+LinearLayout | btn_generate |  |  | 113,1978,854,124
+LinearLayout | layout_generate_content |  |  | 314,2007,451,65
+TextView | tv_generate | Generate Song |  | 314,2007,319,65
+ImageView | iv_generate_credit |  |  | 644,2011,56,56
+TextView | tv_generate_credit | 10 |  | 711,2007,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 113,2125,854,46
+✓ 31 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-2-images.steps)
+## mui-walk-3-my-music
+clicked id iv_history
+found after 0 s: iv_my_music_song_more | iv_my_music_song_more | 978,1224,68,68
+waited 2
+マイ AI 音楽
+タスクはクラウド上に 1 年間保存されます。保存しておきたいものは、ローカル ストレージにダウンロードしてください。
+管理
+お気に入り
+生成済み
+12月 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+詳細の表示
+00:30
+2. Failed song sample, short acoustic guitar tune
+12月 29
+コピーして生成
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+→ screenshots/TC-220-generated.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | fragment_container |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | マイ AI 音楽 |  | 147,118,786,75
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,305
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,181
+TextView | tv_my_music_storage_note | タスクはクラウド上に 1 年間保存されます。保存しておきたいものは、ローカル ストレージにダウンロードしてください。 |  | 45,234,882,159
+TextView | tv_my_music_manage | 管理 |  | 961,234,74,58
+ViewGroup | layout_my_music_tabs |  |  | 0,404,1080,124
+TextView | tv_my_music_tab_favorite | お気に入り |  | 45,404,237,124
+TextView | tv_my_music_tab_generated | 生成済み |  | 316,404,194,124 | selected
+RecyclerView | recycler_my_music |  |  | 0,562,1080,1703
+ViewGroup | layout_my_music_header_root |  |  | 0,562,1080,84
+TextView | tv_my_music_header_date | 12月 29 - Failed |  | 45,573,295,62
+ImageView | iv_my_music_header_info |  |  | 351,582,45,45
+ViewGroup | layout_my_music_song_root |  |  | 0,646,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,695,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,703,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 174,685,610,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,744,610,45
+TextView | tv_my_music_song_view_details | 詳細の表示 |  | 818,695,228,84
+ViewGroup | layout_my_music_song_root |  |  | 0,828,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,877,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,885,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 174,867,610,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,926,610,45
+TextView | tv_my_music_song_view_details | 詳細の表示 |  | 818,877,228,84
+ViewGroup | layout_my_music_header_root |  |  | 0,1066,1080,101
+TextView | tv_my_music_header_date | 12月 29 |  | 45,1086,146,62
+LinearLayout | layout_my_music_copy_generate |  |  | 225,1077,287,79
+TextView | tv_my_music_copy_generate | コピーして生成 |  | 242,1094,203,45
+ImageView | iv_my_music_copy_generate |  |  | 456,1097,39,39
+ViewGroup | layout_my_music_song_root |  |  | 0,1167,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1216,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1216,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1206,566,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,1265,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,1224,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,1224,68,68
+ImageView | iv_my_music_song_add |  |  | 876,1224,68,68
+ImageView | iv_my_music_song_more |  |  | 978,1224,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,1349,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1398,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1398,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1388,566,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,1447,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,1406,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,1406,68,68
+ImageView | iv_my_music_song_add |  |  | 876,1406,68,68
+ImageView | iv_my_music_song_more |  |  | 978,1406,68,68
+clicked id iv_my_music_header_info
+found after 2 s: btn_message_positive | OK | 161,1269,759,124
+waited 1
+エラーが発生しました
+サーバーエラーが発生しました。もう一度お試しください。
+OK
+→ screenshots/TC-220-failinfo.png/.txt
+expect-not ok
+clicked id btn_message_positive
+waited 1
+clicked id tv_my_music_song_view_details
+found after 2 s: btn_message_positive | OK | 161,1269,759,124
+waited 1
+エラーが発生しました
+サーバーエラーが発生しました。もう一度お試しください。
+OK
+→ screenshots/TC-220-viewdetails.png/.txt
+ViewGroup | layout_message_mask |  |  | 0,88,1080,2177
+ViewGroup | layout_message_panel |  |  | 161,961,759,432
+TextView | tv_message_title | エラーが発生しました |  | 206,1017,669,70
+TextView | tv_message_description | サーバーエラーが発生しました。もう一度お試しください。 |  | 206,1098,669,112
+View | divider_message_horizontal |  |  | 161,1266,759,3
+TextView | btn_message_positive | OK |  | 161,1269,759,124
+expect-not ok
+clicked id btn_message_positive
+waited 1
+clicked id iv_my_music_song_more
+found after 2 s: layout_more_rename | layout_more_rename | 0,1764,1080,135
+waited 1
+共有
+名前の変更
+削除
+通報
+→ screenshots/TC-220-more.png/.txt
+TextView | tv_more_share | 共有 |  | 147,1663,888,66
+TextView | tv_more_rename | 名前の変更 |  | 147,1798,888,66
+TextView | tv_more_delete | 削除 |  | 147,1933,888,66
+TextView | tv_more_report | 通報 |  | 147,2068,888,66
+clicked id layout_more_rename
+found after 2 s: btn_rename_cancel | キャンセル | 161,1285,378,124
+waited 1
+名前の変更
+[EditText] 1. A calm instrumental piano tune with soft strings, slow and warm
+キャンセル
+OK
+→ screenshots/TC-220-rename.png/.txt
+ViewGroup | layout_rename_mask |  |  | 0,88,1080,2177
+ViewGroup | layout_rename_panel |  |  | 161,944,759,465
+TextView | tv_rename_title | 名前の変更 |  | 426,1000,230,70
+EditText | et_rename_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 206,1104,669,122 | focused
+View | divider_rename_horizontal |  |  | 161,1282,759,3
+TextView | btn_rename_cancel | キャンセル |  | 161,1285,378,124
+View | divider_rename_vertical |  |  | 539,1285,3,124
+TextView | btn_rename_ok | OK |  | 542,1285,378,124
+clicked id btn_rename_cancel
+waited 1
+clicked id iv_my_music_song_more
+found after 2 s: layout_more_delete | layout_more_delete | 0,1899,1080,135
+waited 1
+clicked id layout_more_delete
+found after 0 s: btn_message_negative | キャンセル | 187,1278,352,115
+waited 1
+完全に削除
+You will not be able to retrieve the music once deleted. Please make sure you have saved a copy.
+キャンセル
+削除
+→ screenshots/TC-220-delete.png/.txt
+ViewGroup | layout_message_mask |  |  | 0,88,1080,2177
+ViewGroup | layout_message_panel |  |  | 161,944,759,465
+TextView | tv_message_title | 完全に削除 |  | 206,1000,669,70
+TextView | tv_message_description | You will not be able to retrieve the music once deleted. Please make sure you have saved a copy. |  | 206,1081,669,145
+View | divider_message_horizontal |  |  | 161,1282,759,3
+TextView | btn_message_negative | キャンセル |  | 161,1285,378,124
+View | divider_message_vertical |  |  | 539,1285,3,124
+TextView | btn_message_positive | 削除 |  | 542,1285,378,124
+clicked id btn_message_negative
+waited 1
+clicked id tv_my_music_manage
+found after 0 s: tv_my_music_select_all | すべて選択 | 635,234,181,58
+waited 1
+マイ AI 音楽
+すべて選択
+キャンセル
+お気に入り
+生成済み
+12月 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+12月 29
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+曲を選択
+→ screenshots/TC-220-manage.png/.txt
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | マイ AI 音楽 |  | 147,118,786,75
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,250
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,126
+TextView | tv_my_music_select_all | すべて選択 |  | 635,234,181,58
+TextView | tv_my_music_cancel | キャンセル |  | 850,234,185,58
+ViewGroup | layout_my_music_tabs |  |  | 0,349,1080,124
+TextView | tv_my_music_tab_favorite | お気に入り |  | 45,349,237,124 | disabled
+TextView | tv_my_music_tab_generated | 生成済み |  | 316,349,194,124 | selected disabled
+RecyclerView | recycler_my_music |  |  | 0,507,1080,1606
+ViewGroup | layout_my_music_header_root |  |  | 0,507,1080,84
+TextView | tv_my_music_header_date | 12月 29 - Failed |  | 45,518,295,62
+ImageView | iv_my_music_header_info |  |  | 351,527,45,45
+ViewGroup | layout_my_music_song_root |  |  | 0,591,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,640,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,648,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 174,630,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,689,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,648,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,773,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,822,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,830,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 174,812,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,871,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,830,68,68
+ViewGroup | layout_my_music_header_root |  |  | 0,1011,1080,84
+TextView | tv_my_music_header_date | 12月 29 |  | 45,1022,146,62
+ViewGroup | layout_my_music_song_root |  |  | 0,1095,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1144,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1144,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1134,759,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,1193,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1152,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,1277,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1326,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1326,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1316,759,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,1375,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1334,68,68
+ViewGroup | layout_my_music_manage_bottom |  |  | 0,2113,1080,152
+ImageView | iv_my_music_manage_delete |  |  | 45,2155,68,68 | disabled
+TextView | tv_my_music_manage_count | 曲を選択 |  | 466,2160,148,58
+ImageView | iv_my_music_manage_share |  |  | 967,2155,68,68 | disabled
+clicked id iv_my_music_song_checkbox
+waited 1
+マイ AI 音楽
+すべて選択
+キャンセル
+お気に入り
+生成済み
+12月 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+12月 29
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+1 曲選択済み
+→ screenshots/TC-220-manage-1.png/.txt
+TextView | tv_my_music_manage_count | 1 曲選択済み |  | 432,2160,217,58
+clicked id tv_my_music_select_all
+waited 1
+マイ AI 音楽
+すべて選択解除
+キャンセル
+お気に入り
+生成済み
+12月 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+12月 29
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+4 曲選択済み
+→ screenshots/TC-220-manage-all.png/.txt
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | マイ AI 音楽 |  | 147,118,786,75
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,250
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,126
+TextView | tv_my_music_select_all | すべて選択解除 |  | 561,234,255,58
+TextView | tv_my_music_cancel | キャンセル |  | 850,234,185,58
+ViewGroup | layout_my_music_tabs |  |  | 0,349,1080,124
+TextView | tv_my_music_tab_favorite | お気に入り |  | 45,349,237,124 | disabled
+TextView | tv_my_music_tab_generated | 生成済み |  | 316,349,194,124 | selected disabled
+ViewGroup | layout_my_music_header_root |  |  | 0,507,1080,84
+TextView | tv_my_music_header_date | 12月 29 - Failed |  | 45,518,295,62
+ImageView | iv_my_music_header_info |  |  | 351,527,45,45
+ViewGroup | layout_my_music_song_root |  |  | 0,591,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,640,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,648,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 174,630,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,689,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,648,68,68 | selected
+ViewGroup | layout_my_music_song_root |  |  | 0,773,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,822,84,84
+ImageView | iv_my_music_song_warning |  |  | 53,830,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 174,812,759,53
+TextView | tv_my_music_song_duration | 00:30 |  | 174,871,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,830,68,68 | selected
+ViewGroup | layout_my_music_header_root |  |  | 0,1011,1080,84
+TextView | tv_my_music_header_date | 12月 29 |  | 45,1022,146,62
+ViewGroup | layout_my_music_song_root |  |  | 0,1095,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1144,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1144,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1134,759,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,1193,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1152,68,68 | selected
+ViewGroup | layout_my_music_song_root |  |  | 0,1277,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,1326,84,84
+ImageView | iv_my_music_song_play |  |  | 45,1326,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,1316,759,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,1375,759,45
+ImageView | iv_my_music_song_checkbox |  |  | 967,1334,68,68 | selected
+ViewGroup | layout_my_music_manage_bottom |  |  | 0,2113,1080,152
+ImageView | iv_my_music_manage_delete |  |  | 45,2155,68,68
+TextView | tv_my_music_manage_count | 4 曲選択済み |  | 432,2160,217,58
+ImageView | iv_my_music_manage_share |  |  | 967,2155,68,68 | disabled
+clicked id tv_my_music_cancel
+waited 1
+clicked id tv_my_music_tab_favorite
+found after 0 s: iv_my_music_sort | iv_my_music_sort | 967,432,68,68
+waited 1
+マイ AI 音楽
+タスクはクラウド上に 1 年間保存されます。保存しておきたいものは、ローカル ストレージにダウンロードしてください。
+管理
+お気に入り
+生成済み
+2. A calm instrumental piano tune with soft strings, slow and warm
+01:00
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+→ screenshots/TC-220-favorite.png/.txt
+ViewGroup | layout_my_music_root |  |  | 0,88,1080,2177
+ViewGroup | layout_my_music_top_bar |  |  | 0,88,1080,135
+ImageView | iv_my_music_back |  |  | 45,122,68,68
+TextView | tv_my_music_title | マイ AI 音楽 |  | 147,118,786,75
+ImageView | iv_my_music_home |  |  | 967,122,68,68
+ViewGroup | layout_my_music_header |  |  | 0,223,1080,305
+ViewGroup | layout_my_music_manage_row |  |  | 0,223,1080,181
+TextView | tv_my_music_storage_note | タスクはクラウド上に 1 年間保存されます。保存しておきたいものは、ローカル ストレージにダウンロードしてください。 |  | 45,234,882,159
+TextView | tv_my_music_manage | 管理 |  | 961,234,74,58
+ViewGroup | layout_my_music_tabs |  |  | 0,404,1080,124
+TextView | tv_my_music_tab_favorite | お気に入り |  | 45,404,237,124 | selected
+TextView | tv_my_music_tab_generated | 生成済み |  | 316,404,194,124
+ImageView | iv_my_music_sort |  |  | 967,432,68,68
+RecyclerView | recycler_my_music |  |  | 0,562,1080,1703
+ViewGroup | layout_my_music_song_root |  |  | 0,562,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,611,84,84
+ImageView | iv_my_music_song_play |  |  | 45,611,84,84
+TextView | tv_my_music_song_title | 2. A calm instrumental piano tune with soft strings, slow and warm |  | 174,601,566,53
+TextView | tv_my_music_song_duration | 01:00 |  | 174,660,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,619,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,619,68,68
+ImageView | iv_my_music_song_add |  |  | 876,619,68,68
+ImageView | iv_my_music_song_more |  |  | 978,619,68,68
+ViewGroup | layout_my_music_song_root |  |  | 0,744,1080,182
+FrameLayout | layout_my_music_song_leading |  |  | 45,793,84,84
+ImageView | iv_my_music_song_play |  |  | 45,793,84,84
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 174,783,566,53
+TextView | tv_my_music_song_duration | 01:02 |  | 174,842,566,45
+LinearLayout | layout_my_music_song_buttons |  |  | 774,801,272,68
+ImageView | iv_my_music_song_favorite |  |  | 774,801,68,68
+ImageView | iv_my_music_song_add |  |  | 876,801,68,68
+ImageView | iv_my_music_song_more |  |  | 978,801,68,68
+clicked id iv_my_music_sort
+found after 2 s: iv_sort_confirm | iv_sort_confirm | 967,1518,68,68
+waited 1
+Sort By
+新しい順
+Oldest
+Name (A → Z)
+Name (Z → A)
+→ screenshots/TC-220-sort.png/.txt
+TextView | tv_sort_title | Sort By |  | 478,1522,147,61
+TextView | tv_sort_newest | 新しい順 |  | 147,1654,888,66
+TextView | tv_sort_oldest | Oldest |  | 147,1795,888,61
+TextView | tv_sort_name_ascending | Name (A → Z) |  | 147,1930,888,66
+TextView | tv_sort_name_descending | Name (Z → A) |  | 147,2068,888,66
+clicked id iv_sort_confirm
+waited 1
+clicked id tv_my_music_tab_generated
+waited 1
+expect ok: tv_my_music_manage
+✓ 72 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-3-my-music.steps)
+## mui-walk-4-landscape
+waited 1
+マイ AI 音楽
+タスクはクラウド上に 1 年間保存されます。保存しておきたいものは、ローカル ストレージにダウンロードしてください。
+管理
+お気に入り
+生成済み
+12月 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+詳細の表示
+00:30
+2. Failed song sample, short acoustic guitar tune
+12月 29
+コピーして生成
+1. A calm instrumental piano tune with soft strings, slow and warm
+01:02
+→ screenshots/TC-220-land-generated.png/.txt
+ViewGroup | layout_my_music_root |  |  | 88,0,2177,1080
+ViewGroup | layout_my_music_top_bar |  |  | 88,0,2177,135
+ImageView | iv_my_music_back |  |  | 156,34,68,68
+TextView | tv_my_music_title | マイ AI 音楽 |  | 258,30,1837,75
+ImageView | iv_my_music_home |  |  | 2129,34,68,68
+ViewGroup | layout_my_music_header |  |  | 88,135,2177,204
+ViewGroup | layout_my_music_manage_row |  |  | 88,135,2177,80
+TextView | tv_my_music_storage_note | タスクはクラウド上に 1 年間保存されます。保存しておきたいものは、ローカル ストレージにダウンロードしてください。 |  | 257,146,1832,50
+TextView | tv_my_music_manage | 管理 |  | 2123,146,74,58
+ViewGroup | layout_my_music_tabs |  |  | 88,215,2177,124
+TextView | tv_my_music_tab_favorite | お気に入り |  | 257,215,237,124
+TextView | tv_my_music_tab_generated | 生成済み |  | 528,215,194,124 | selected
+RecyclerView | recycler_my_music |  |  | 88,373,2177,707
+ViewGroup | layout_my_music_header_root |  |  | 223,373,1974,84
+TextView | tv_my_music_header_date | 12月 29 - Failed |  | 268,384,295,62
+ImageView | iv_my_music_header_info |  |  | 574,393,45,45
+ViewGroup | layout_my_music_song_root |  |  | 223,457,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,506,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,514,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 397,496,1504,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,555,1504,45
+TextView | tv_my_music_song_view_details | 詳細の表示 |  | 1935,506,228,84
+ViewGroup | layout_my_music_song_root |  |  | 223,639,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,688,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,696,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 397,678,1504,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,737,1504,45
+TextView | tv_my_music_song_view_details | 詳細の表示 |  | 1935,688,228,84
+ViewGroup | layout_my_music_header_root |  |  | 223,877,1974,101
+TextView | tv_my_music_header_date | 12月 29 |  | 268,897,146,62
+LinearLayout | layout_my_music_copy_generate |  |  | 448,888,287,79
+TextView | tv_my_music_copy_generate | コピーして生成 |  | 465,905,203,45
+ImageView | iv_my_music_copy_generate |  |  | 679,908,39,39
+ViewGroup | layout_my_music_song_root |  |  | 223,978,1974,102
+FrameLayout | layout_my_music_song_leading |  |  | 268,1027,84,53
+ImageView | iv_my_music_song_play |  |  | 268,1027,84,53
+TextView | tv_my_music_song_title | 1. A calm instrumental piano tune with soft strings, slow and warm |  | 397,1017,1460,53
+TextView | tv_my_music_song_duration | 01:02 |  | 397,1076,1460,4
+LinearLayout | layout_my_music_song_buttons |  |  | 1891,1035,272,45
+ImageView | iv_my_music_song_favorite |  |  | 1891,1035,68,45
+ImageView | iv_my_music_song_add |  |  | 1993,1035,68,45
+ImageView | iv_my_music_song_more |  |  | 2095,1035,68,45
+clicked id tv_my_music_manage
+waited 1.5
+マイ AI 音楽
+すべて選択
+キャンセル
+お気に入り
+生成済み
+12月 29 - Failed
+1. Failed song sample, short acoustic guitar tune
+00:30
+2. Failed song sample, short acoustic guitar tune
+12月 29
+曲を選択
+→ screenshots/TC-220-land-manage.png/.txt
+ViewGroup | layout_my_music_root |  |  | 88,0,2177,1080
+ViewGroup | layout_my_music_top_bar |  |  | 88,0,2177,135
+ImageView | iv_my_music_back |  |  | 156,34,68,68
+TextView | tv_my_music_title | マイ AI 音楽 |  | 258,30,1837,75
+ImageView | iv_my_music_home |  |  | 2129,34,68,68
+ViewGroup | layout_my_music_header |  |  | 88,135,2177,204
+ViewGroup | layout_my_music_manage_row |  |  | 88,135,2177,80
+TextView | tv_my_music_select_all | すべて選択 |  | 1797,146,181,58
+TextView | tv_my_music_cancel | キャンセル |  | 2012,146,185,58
+ViewGroup | layout_my_music_tabs |  |  | 88,215,2177,124
+TextView | tv_my_music_tab_favorite | お気に入り |  | 257,215,237,124 | disabled
+TextView | tv_my_music_tab_generated | 生成済み |  | 528,215,194,124 | selected disabled
+RecyclerView | recycler_my_music |  |  | 88,373,2177,560
+ViewGroup | layout_my_music_header_root |  |  | 223,373,1974,84
+TextView | tv_my_music_header_date | 12月 29 - Failed |  | 268,384,295,62
+ImageView | iv_my_music_header_info |  |  | 574,393,45,45
+ViewGroup | layout_my_music_song_root |  |  | 223,457,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,506,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,514,68,68
+TextView | tv_my_music_song_title | 1. Failed song sample, short acoustic guitar tune |  | 397,496,1653,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,555,1653,45
+ImageView | iv_my_music_song_checkbox |  |  | 2084,514,68,68
+ViewGroup | layout_my_music_song_root |  |  | 223,639,1974,182
+FrameLayout | layout_my_music_song_leading |  |  | 268,688,84,84
+ImageView | iv_my_music_song_warning |  |  | 276,696,68,68
+TextView | tv_my_music_song_title | 2. Failed song sample, short acoustic guitar tune |  | 397,678,1653,53
+TextView | tv_my_music_song_duration | 00:30 |  | 397,737,1653,45
+ImageView | iv_my_music_song_checkbox |  |  | 2084,696,68,68
+ViewGroup | layout_my_music_header_root |  |  | 223,877,1974,56
+TextView | tv_my_music_header_date | 12月 29 |  | 268,888,146,45
+ViewGroup | layout_my_music_manage_bottom |  |  | 88,933,2177,147
+ImageView | iv_my_music_manage_delete |  |  | 257,956,68,68 | disabled
+TextView | tv_my_music_manage_count | 曲を選択 |  | 1131,961,148,58
+ImageView | iv_my_music_manage_share |  |  | 2084,956,68,68 | disabled
+clicked id tv_my_music_cancel
+waited 1
+clicked id iv_my_music_back
+found after 0 s: tv_credit_hint | Charge 5 credits per song | 474,979,1406,46
+waited 1
+finger-dragged 8 steps
+finger-dragged 8 steps
+finger-dragged 8 steps
+waited 1
+AI 音楽生成
+24656
+設定
+Vocal Gender
+女性
+Language
+日本語
+推定曲の長さ
+01:30
+60.0
+Number of song
+2
+1.0
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-220-land-bottom.png/.txt
+TextView | tv_title | AI 音楽生成 |  | 258,30,1558,75
+TextView | tv_credit | 24656 |  | 1940,41,110,53
+TextView | tv_settings_title | 設定 |  | 257,135,1935,9
+TextView | tv_vocal_gender | Vocal Gender |  | 291,220,221,51
+TextView | tv_vocal_gender_value | 女性 |  | 2019,224,54,42
+TextView | tv_language | Language |  | 291,343,162,51
+TextView | tv_language_value | 日本語 |  | 1992,347,81,42
+TextView | tv_length_title | 推定曲の長さ |  | 291,458,1774,54
+TextView | tv_length_value | 01:30 |  | 2065,458,93,51
+TextView | tv_song_count_title | Number of song |  | 291,641,1846,51
+TextView | tv_song_count_value | 2 |  | 2137,641,21,51
+TextView | tv_generate | Generate Song |  | 951,873,319,65
+TextView | tv_generate_credit | 10 |  | 1348,873,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 474,979,1406,46
+clicked id iv_language_info
+waited 1.5
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-220-land-hint.png
+tapped 230 600
+waited 1
+finger-dragged 8 steps
+finger-dragged 8 steps
+finger-dragged 8 steps
+waited 1
+AI 音楽生成
+24656
+アイデアを入力してください
+[EditText] アコースティック
+Vocal
+8/5000
+ジャンル
+ムード
+テーマ
+Import Reference Image(10/10)
+(Optional)
+Shapes your music’s style and mood.
+Generate Song
+10
+Charge 5 credits per song
+→ screenshots/TC-220-land-top.png/.txt
+TextView | tv_title | AI 音楽生成 |  | 258,30,1558,75
+TextView | tv_credit | 24656 |  | 1940,41,110,53
+TextView | tv_prompt_title | アイデアを入力してください |  | 257,135,1935,62
+TextView | tv_vocal | Vocal |  | 291,426,98,53
+TextView | tv_word_count | 8/5000 |  | 1959,430,109,46
+TextView | tv_genre_pill | ジャンル |  | 325,564,147,58
+TextView | tv_mood_pill | ムード |  | 613,564,111,58
+TextView | tv_theme_pill | テーマ |  | 865,564,111,58
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 257,723,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 869,726,163,51
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 291,837,1867,42
+TextView | tv_generate | Generate Song |  | 951,873,319,65
+TextView | tv_generate_credit | 10 |  | 1348,873,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 474,979,1406,46
+clicked id layout_genre_pill
+waited 1.5
+AI 音楽生成
+24656
+アイデアを入力してください
+[EditText] アコースティック
+Vocal
+8/5000
+ジャンル
+ムード
+テーマ
+アンビエント
+クリスマス
+カントリー
+ドリル
+ドラムンベース
+エレクトロニカ
+Import Reference Image(10/10)
+(Optional)
+Generate Song
+10
+Shapes your music’s style and mood.
+Charge 5 credits per song
+→ screenshots/TC-220-land-genre.png/.txt
+TextView | tv_title | AI 音楽生成 |  | 258,30,1558,75
+TextView | tv_credit | 24656 |  | 1940,41,110,53
+TextView | tv_prompt_title | アイデアを入力してください |  | 257,135,1935,62
+TextView | tv_vocal | Vocal |  | 291,426,98,53
+TextView | tv_word_count | 8/5000 |  | 1959,430,109,46
+TextView | tv_genre_pill | ジャンル |  | 325,564,147,58 | selected
+TextView | tv_mood_pill | ムード |  | 613,564,111,58
+TextView | tv_theme_pill | テーマ |  | 865,564,111,58
+TextView | tv_tag_chip | アコースティック |  | 324,681,253,50 | selected
+TextView | tv_tag_chip | アンビエント |  | 701,681,191,50
+TextView | tv_tag_chip | クリスマス |  | 1016,681,159,50
+TextView | tv_tag_chip | カントリー |  | 1299,681,160,50
+TextView | tv_tag_chip | ドリル |  | 1583,681,96,50
+TextView | tv_tag_chip | ドラムンベース |  | 1803,681,222,50
+TextView | tv_tag_chip | エレクトロニカ |  | 2149,681,9,50
+TextView | tv_reference_image_title | Import Reference Image(10/10) |  | 257,836,601,57
+TextView | tv_reference_image_optional | (Optional) |  | 869,839,163,51
+TextView | tv_reference_image_hint | Shapes your music’s style and mood. |  | 291,950,1867,42
+TextView | tv_generate | Generate Song |  | 951,873,319,65
+TextView | tv_generate_credit | 10 |  | 1348,873,54,65
+TextView | tv_credit_hint | Charge 5 credits per song |  | 474,979,1406,46
+clicked id layout_genre_pill
+waited 1
+✓ 35 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-4-landscape.steps)
+## mui-walk-4-search-notice
+tapped 199 849
+found after 3 s: top_toolbar_back | top_toolbar_back | 23,98,135,135
+clicked id top_toolbar_back
+found after 2 s: empty_project_tips | empty_project_tips | 0,248,1080,1141
+waited 1
+tapped 650 1857
+found after 2 s: first_title | テーマ別 | 113,562,172,56
+waited 2
+音楽
+キーワードで検索
+クリエイター ミュージック
+AI 音楽生成
+テーマ別
+すべて表示
+旅行
+壮大
+普段の生活
+パーティー
+ロマンス
+スポーツ
+ムード別
+幸せな気分
+のんびり
+温もり
+活気あふれる
+懐かしさ
+遊び心
+自分のライブラリー
+マイ音源
+お気に入り
+最近の再生
+→ screenshots/TC-220-music.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | full_screen_container |  |  | 0,88,1080,2177
+ImageView | action_back |  |  | 11,88,135,135
+TextView | title_music | 音楽 |  | 146,88,788,135
+LinearLayout | creatorMusicSearchArea |  |  | 45,234,990,113
+ImageView | creatorMusicSearchIcon |  |  | 73,263,56,56
+TextView | creatorMusicSearchText | キーワードで検索 |  | 152,264,883,54
+HorizontalScrollView | tab_scroll_view |  |  | 0,347,1080,147
+LinearLayout | tab_container |  |  | 0,381,1080,113
+ViewGroup | tab_creator_music_sound_clip |  |  | 45,381,474,113 | selected
+TextView | creator_music | クリエイター ミュージック |  | 45,384,474,107 | selected
+ViewGroup | tab_meta_sound |  |  | 553,381,287,113
+ImageView | icon_meta_sound_try |  |  | 553,406,65,31
+ImageView | tab_meta_sound_text |  |  | 632,415,152,45
+ImageView | tab_meta_sound_info |  |  | 795,415,45,45
+ViewGroup | tab_ai_music |  |  | 874,381,206,113
+ImageView | tab_ai_music_icon |  |  | 874,415,45,45
+TextView | tab_ai_music_text | AI 音楽生成 |  | 930,410,150,56
+ImageView | bottom_line_ai |  |  | 874,488,206,6
+LinearLayout | library_message_area |  |  | 0,494,1080,1771
+ViewGroup | album_area |  |  | 0,494,1080,1771
+FrameLayout | fragment_container |  |  | 0,562,1080,1205
+ImageView | first_icon |  |  | 46,562,56,56
+TextView | first_title | テーマ別 |  | 113,562,172,56
+TextView | first_see_all | すべて表示 |  | 863,563,171,54
+GridView | first_recycler_view |  |  | 46,652,988,414
+FrameLayout | library_unit_card_view |  |  | 46,652,306,173
+ImageView | library_unit_background |  |  | 46,652,306,173
+ImageView | library_unit_thumbnail |  |  | 46,652,306,173
+TextView | library_unit_caption | 旅行 |  | 69,668,64,50
+FrameLayout | library_unit_card_view |  |  | 386,652,306,173
+ImageView | library_unit_background |  |  | 386,652,306,173
+ImageView | library_unit_thumbnail |  |  | 386,652,306,173
+TextView | library_unit_caption | 壮大 |  | 409,668,64,50
+FrameLayout | library_unit_card_view |  |  | 726,652,306,173
+ImageView | library_unit_background |  |  | 726,652,306,173
+ImageView | library_unit_thumbnail |  |  | 726,652,306,173
+TextView | library_unit_caption | 普段の生活 |  | 749,668,160,50
+FrameLayout | library_unit_card_view |  |  | 46,859,306,173
+ImageView | library_unit_background |  |  | 46,859,306,173
+ImageView | library_unit_thumbnail |  |  | 46,859,306,173
+TextView | library_unit_caption | パーティー |  | 69,875,158,50
+FrameLayout | library_unit_card_view |  |  | 386,859,306,173
+ImageView | library_unit_background |  |  | 386,859,306,173
+ImageView | library_unit_thumbnail |  |  | 386,859,306,173
+TextView | library_unit_caption | ロマンス |  | 409,875,128,50
+FrameLayout | library_unit_card_view |  |  | 726,859,306,173
+ImageView | library_unit_background |  |  | 726,859,306,173
+ImageView | library_unit_thumbnail |  |  | 726,859,306,173
+TextView | library_unit_caption | スポーツ |  | 749,875,128,50
+ImageView | second_icon |  |  | 46,1100,56,56
+TextView | second_title | ムード別 |  | 113,1100,172,56
+TextView | second_see_all | すべて表示 |  | 863,1101,171,54
+GridView | second_recycler_view |  |  | 46,1190,988,414
+FrameLayout | library_unit_card_view |  |  | 46,1190,306,173
+ImageView | library_unit_background |  |  | 46,1190,306,173
+ImageView | library_unit_thumbnail |  |  | 46,1190,306,173
+TextView | library_unit_caption | 幸せな気分 |  | 69,1206,160,50
+FrameLayout | library_unit_card_view |  |  | 386,1190,306,173
+ImageView | library_unit_background |  |  | 386,1190,306,173
+ImageView | library_unit_thumbnail |  |  | 386,1190,306,173
+TextView | library_unit_caption | のんびり |  | 409,1206,128,50
+FrameLayout | library_unit_card_view |  |  | 726,1190,306,173
+ImageView | library_unit_background |  |  | 726,1190,306,173
+ImageView | library_unit_thumbnail |  |  | 726,1190,306,173
+TextView | library_unit_caption | 温もり |  | 749,1206,96,50
+FrameLayout | library_unit_card_view |  |  | 46,1397,306,173
+ImageView | library_unit_background |  |  | 46,1397,306,173
+ImageView | library_unit_thumbnail |  |  | 46,1397,306,173
+TextView | library_unit_caption | 活気あふれる |  | 69,1413,192,50
+FrameLayout | library_unit_card_view |  |  | 386,1397,306,173
+ImageView | library_unit_background |  |  | 386,1397,306,173
+ImageView | library_unit_thumbnail |  |  | 386,1397,306,173
+TextView | library_unit_caption | 懐かしさ |  | 409,1413,128,50
+FrameLayout | library_unit_card_view |  |  | 726,1397,306,173
+ImageView | library_unit_background |  |  | 726,1397,306,173
+ImageView | library_unit_thumbnail |  |  | 726,1397,306,173
+TextView | library_unit_caption | 遊び心 |  | 749,1413,96,50
+ViewGroup | personal_area |  |  | 0,1767,1080,498
+ImageView | icon_profile |  |  | 45,1812,56,56
+TextView | tv_personal_library | 自分のライブラリー |  | 124,1803,432,75
+ViewGroup | audio_source_area |  |  | 45,1934,307,247
+ViewGroup | card_audio_source |  |  | 45,1934,307,170
+ImageView | icon_audio_source |  |  | 165,1985,68,68
+TextView | tv_audio | マイ音源 |  | 129,2127,140,54
+ViewGroup | favorite_area |  |  | 386,1934,308,247
+ViewGroup | card_favorite |  |  | 386,1934,308,170
+ImageView | icon_favorite |  |  | 506,1985,68,68
+TextView | tv_favorite | お気に入り |  | 453,2127,175,54
+ViewGroup | recent_area |  |  | 728,1934,307,247
+ViewGroup | card_recent |  |  | 728,1934,307,170
+ImageView | icon_recent |  |  | 848,1985,68,68
+TextView | tv_recent | 最近の再生 |  | 794,2127,175,54
+clicked id creatorMusicSearchArea
+waited 4
+音楽を検索
+Back
+Filter
+キーワードで検索
+Search
+キーワードを追加 (複数選択)
+テーマ
+旅行
+壮大
+普段の生活
+家族
+Add
+パーティー
+ロマンス
+スポーツ
+ムード
+Can't find the right music?
+Generate one with Google Lyria 3.
+幸せな気分
+のんびり
+温もり
+閉じる
+Try it
+活気あふれる
+懐かしさ
+遊び心
+→ screenshots/TC-220-search.png/.txt
+LinearLayout | action_bar_root |  |  | 0,0,1080,2400
+FrameLayout | content |  |  | 0,0,1080,2400
+FrameLayout | full_screen_container |  |  | 0,88,1080,2177
+ImageView |  |  | Search | 73,263,56,56
+TextView |  | キーワードで検索 |  | 152,253,292,75
+TextView |  | キーワードを追加 (複数選択) |  | 45,426,556,76
+TextView |  | テーマ |  | 45,547,143,74
+View |  |  | Add | 79,684,45,45
+TextView |  | 旅行 |  | 135,668,85,76
+View |  |  | Add | 79,808,45,45
+TextView |  | パーティー |  | 135,792,210,76
+View |  |  | Add | 311,684,45,45
+TextView |  | 壮大 |  | 367,668,85,76
+View |  |  | Add | 436,808,45,45
+TextView |  | ロマンス |  | 492,792,169,76
+View |  |  | Add | 543,684,45,45
+TextView |  | 普段の生活 |  | 599,668,213,76
+View |  |  | Add | 752,808,45,45
+TextView |  | スポーツ |  | 808,792,169,76
+View |  |  | Add | 903,684,45,45
+TextView |  | 家族 |  | 959,668,85,76
+View |  |  | Add | 1068,808,12,45
+TextView |  | ムード |  | 45,948,143,74
+TextView |  | 幸せな気分 |  | 135,1069,213,76
+View |  |  | Add | 79,1215,45,39
+TextView |  | 活気あふれる |  | 135,1193,255,76
+View |  |  | Add | 439,1085,45,45
+TextView |  | のんびり |  | 495,1069,170,76
+View |  |  | Add | 481,1209,45,45
+TextView |  | 懐かしさ |  | 537,1193,170,76
+View |  |  | Add | 756,1085,45,45
+TextView |  | 温もり |  | 812,1069,128,76
+View |  |  | Add | 798,1209,45,45
+TextView |  | 遊び心 |  | 854,1215,128,54
+View |  |  | Add | 1031,1085,45,45
+View |  |  | Add | 1073,1209,7,45
+TextView |  | Can't find the right music? |  | 192,974,431,43
+TextView |  | Generate one with Google Lyria 3. |  | 192,1017,557,43
+TextView |  | 閉じる |  | 70,1080,135,135
+TextView |  | Try it |  | 874,1126,85,43
+View |  |  | Back | 45,122,68,68
+TextView |  | 音楽を検索 |  | 146,116,788,79
+View |  |  | Filter | 968,122,68,68
+back
+waited 2
+back
+waited 2
+✓ 18 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/mui-walk-4-search-notice.steps)
+## ai-magic-music-card-any-language
+clicked id layout_ai_magic
+waited 6
+finger-dragged 12 steps
+waited 3
+/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-29-mui/screenshots/TC-220-card.png
+✓ 5 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/recipes/ai-magic-music-card-any-language.steps)

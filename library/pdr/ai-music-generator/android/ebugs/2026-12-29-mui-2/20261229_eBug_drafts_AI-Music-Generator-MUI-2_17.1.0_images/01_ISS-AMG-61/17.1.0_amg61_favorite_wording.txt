@@ -1,0 +1,128 @@
+AI Music Generator Android 17.1.0.2612281: the Favorite tab and its empty texts
+Suggested wordings are proposals by QA. No translation sheet or native speaker confirmed them: PC-Doc to confirm.
+
+1. CHT, audio_picker_no_favorite_music_content
+   English: Tap the heart to add it to "Favorite"!
+   Build text: 點選愛心將其加入「我的最愛」！
+   Suggested: 點選愛心將其加入「收藏」！
+   Why it looks wrong: Names a tab 「我的最愛」; the tab on screen reads 「收藏」
+   Evidence: read from the string files, not seen on screen
+
+2. CHT, audio_picker_no_favorite_music_title
+   English: No favorite music yet.
+   Build text: 你還沒有收藏任何音樂。
+   Suggested: 您還沒有收藏任何音樂。
+   Why it looks wrong: 「你」 here, 「您」 in the other texts of the form
+   Evidence: read from the string files, not seen on screen
+
+3. CHS, audio_picker_no_favorite_music_content
+   English: Tap the heart to add it to "Favorite"!
+   Build text: 轻点心形图标即可将其添加到“收藏夹”！
+   Suggested: 轻点心形图标即可将其添加到“收藏”！
+   Why it looks wrong: Names a tab 「收藏夹」; the tab on screen reads 「收藏」
+   Evidence: read from the string files, not seen on screen
+
+4. ESP, btn_favorite
+   English: Favorite
+   Build text: Favorito
+   Suggested: Favoritos
+   Why it looks wrong: The opening 「¡」 is missing; the text says Favoritos, the tab is singular
+   Evidence: seen on screen
+
+5. ESP, audio_picker_no_favorite_music_content
+   English: Tap the heart to add it to "Favorite"!
+   Build text: Pulse en el corazón para añadirla a sus Favoritos!
+   Suggested: ¡Pulse en el corazón para añadirla a Favoritos!
+   Why it looks wrong: The opening 「¡」 is missing; the text says Favoritos, the tab is singular
+   Evidence: read from the string files, not seen on screen
+
+6. FRA, audio_picker_no_favorite_music_title
+   English: No favorite music yet.
+   Build text: Encore aucune musique favorite.
+   Suggested: Aucune musique favorite pour le moment.
+   Why it looks wrong: Looks like a word-for-word translation
+   Evidence: read from the string files, not seen on screen
+
+7. NLD, btn_favorite
+   English: Favorite
+   Build text: Favoriet
+   Suggested: Favorieten
+   Why it looks wrong: Singular; a list is usually 「Favorieten」
+   Evidence: seen on screen
+
+8. NLD, audio_picker_no_favorite_music_content
+   English: Tap the heart to add it to "Favorite"!
+   Build text: Tik op het hart om het aan Favoriet toe te voegen!
+   Suggested: Tik op het hart om het aan Favorieten toe te voegen!
+   Why it looks wrong: Singular; a list is usually 「Favorieten」
+   Evidence: read from the string files, not seen on screen
+
+9. ESM, btn_favorite
+   English: Favorite
+   Build text: Favorito
+   Suggested: Favoritos
+   Why it looks wrong: Singular; a list is usually 「Favoritos」
+   Evidence: seen on screen
+
+10. TRK, audio_picker_no_favorite_music_content
+   English: Tap the heart to add it to "Favorite"!
+   Build text: Kalbe dokun, Favori olarak ekle!
+   Suggested: Favorilere eklemek için kalbe dokunun!
+   Why it looks wrong: Informal, while the rest of the form is formal
+   Evidence: read from the string files, not seen on screen
+
+11. HEB, audio_picker_no_favorite_music_content
+   English: Tap the heart to add it to "Favorite"!
+   Build text: הקש על הלב כדי להוסיף אותו לFavorite!
+   Suggested: הקש על הלב כדי להוסיף אותו למועדפים!
+   Why it looks wrong: The list name is left in English; the tab on screen reads 「מועדף」
+   Evidence: read from the string files, not seen on screen
+
+12. SVE, btn_favorite
+   English: Favorite
+   Build text: Favorit
+   Suggested: Favoriter
+   Why it looks wrong: Singular with no article; a list is usually 「Favoriter」
+   Evidence: seen on screen
+
+13. SVE, audio_picker_no_favorite_music_content
+   English: Tap the heart to add it to "Favorite"!
+   Build text: Tryck på hjärtat för att lägga till det i favorit!
+   Suggested: Tryck på hjärtat för att lägga till den i Favoriter!
+   Why it looks wrong: Singular with no article; a list is usually 「Favoriter」
+   Evidence: read from the string files, not seen on screen
+
+14. DAN, btn_favorite
+   English: Favorite
+   Build text: Favorit
+   Suggested: Favoritter
+   Why it looks wrong: Singular with no article; a list is usually 「Favoritter」
+   Evidence: seen on screen
+
+15. DAN, audio_picker_no_favorite_music_content
+   English: Tap the heart to add it to "Favorite"!
+   Build text: Tryk på hjertet for at føje det til favorit!
+   Suggested: Tryk på hjertet for at føje den til Favoritter!
+   Why it looks wrong: Singular with no article; a list is usually 「Favoritter」
+   Evidence: read from the string files, not seen on screen
+
+16. NOR, btn_favorite
+   English: Favorite
+   Build text: Favoritt
+   Suggested: Favoritter
+   Why it looks wrong: Singular with no article; a list is usually 「Favoritter」
+   Evidence: seen on screen
+
+17. NOR, audio_picker_no_favorite_music_content
+   English: Tap the heart to add it to "Favorite"!
+   Build text: Trykk på hjertet for å legge den til favoritt!
+   Suggested: Trykk på hjertet for å legge den til i Favoritter!
+   Why it looks wrong: Singular with no article; a list is usually 「Favoritter」
+   Evidence: read from the string files, not seen on screen
+
+18. UKR, audio_picker_no_favorite_music_content
+   English: Tap the heart to add it to "Favorite"!
+   Build text: Торкніться серця, щоб додати його до Вибране!
+   Suggested: Торкніться серця, щоб додати її до «Обраного»!
+   Why it looks wrong: Another name than the tab on screen (「Обране」), and the case after 「до」 looks wrong
+   Evidence: read from the string files, not seen on screen

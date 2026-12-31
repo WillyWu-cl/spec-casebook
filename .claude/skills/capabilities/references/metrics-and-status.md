@@ -17,7 +17,7 @@ Flag missing data. Commands assume the repo root and placeholders replaced.
 ## Does coverage mean a test passed?
 
 **Pressed (tap proof)** means a logged tap matched a control. **Pressed (row ran)** means a linked row
-ran with Pass, Fail or Inconclusive and no matching tap proved the press. An arrow is walked when its
+ran with Pass, Fail, UI Difference, Observation or Inconclusive and no matching tap proved the press. An arrow is walked when its
 requirement's row runs. Check the case in Coverage for its requirement and board, then Results for the
 actual outcome. **No row** indicates a gap in the table. **Planned**, **Blocked** and **Excluded** have
 different causes. Check the [coverage rules](../../../../scripts/coverage-page.ts) and the reason on the board.
@@ -32,6 +32,10 @@ different causes. Check the [coverage rules](../../../../scripts/coverage-page.t
   `release.json` against the product's `releases.json` and `skipped.json`. Past GMs and skipped items
   leave the work list. See [roadmap links](../../../../scripts/lib/roadmap-links.ts).
 - `node scripts/summary.ts <product> <platform> owner <feature>` shows where the owner came from.
+- One person listed under two names on To do: add the other spelling to `library/people.json` › `aliases`. The
+  page and the next saved summary then use the team's name.
+- `node scripts/summary.ts all show` gives the overview across products. It is out of date once a summary it was
+  written from has been saved again, not when figures move.
   A manual assignment wins over eBug filers. Unassigned QA work and AT build results can have separate
   [platform owners](../../../../scripts/lib/summary.ts). Passing names changes the assignment.
 

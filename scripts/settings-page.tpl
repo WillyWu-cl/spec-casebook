@@ -21,7 +21,7 @@ h3 { font: 700 var(--fs-lg) var(--display); margin: 0 0 4px }
 .kept { margin: 0 0 12px; padding-left: 18px; color: var(--muted); font-size: var(--fs-md) }
 .ghost { font: inherit; font-weight: 600; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); padding: 6px 14px; cursor: pointer }
 .ghost:hover { border-color: var(--muted) } .ghost:disabled { color: var(--muted); cursor: default }
-.done { color: var(--pass); font-size: var(--fs-md); margin-left: 8px }
+.done { color: var(--pass); font-size: var(--fs-md); margin-left: 8px } .done.bad { color: var(--fail) }
 section + h2.grp { margin-top: 32px }
 @media (pointer: coarse) { .opts label, .ghost, #qby { min-height: 44px } }
 @media (max-width: 600px) { #qby { font-size: max(16px, 1em) } }
@@ -40,6 +40,12 @@ section + h2.grp { margin-top: 32px }
 <section>
   <h3 id="seat-h"></h3>
   <p class="why" id="seat-why"></p>
+</section>
+<section id="hs-sec" hidden>
+  <h3 id="hs-h"></h3>
+  <p class="why" id="hs-why"></p>
+  <div class="opts" id="hs" role="radiogroup"></div><span class="done" id="hs-ok" role="status" hidden></span>
+  <p class="why" id="hs-note" style="margin:0"></p>
 </section>
 <h2 class="grp" id="g-br"></h2>
 <section>
@@ -89,8 +95,34 @@ function render() {
   $('seat-h').textContent = tx(`Usage is shown as a share of a ${CB_SEAT}× Team seat`, `用量以 ${CB_SEAT}× Team 席位的比例顯示`);
   $('seat-why').textContent = tx(`The team works on ${CB_SEAT}× seats only, so the seat is fixed and there is nothing to set here: every usage reading is taken on that seat, and Progress and Design give every figure as a share of it. An older reading taken on another account size is converted to it.`,
     `團隊只使用 ${CB_SEAT}× 席位，所以席位是固定的，這裡沒有需要設定的項目：每筆用量讀數都取自這個席位，Progress 與 Design 頁的每個數字都是它的比例。在其他大小的帳號上取得的舊讀數會換算成它。`);
+  hubSend();
   browser();
 }
+// Files to the hub (user, 2026-12-30): the team's rule is that they go by themselves, and it stays the default; a
+// person may set their own computer to be asked first or to send by hand. Shown where a hub is named and these are
+// not the hub's own pages; changed only on the computer itself (the server refuses the others).
+const HS = [['always', 'By itself', '自動傳送'], ['ask', 'Ask me first', '先問我'], ['manual', 'By hand only', '僅手動']];
+let hsSaid = '', hsBad = false;
+function hubSend() {
+  const h = D.hub ?? {}; $('hs-sec').hidden = !h.named || h.is_hub; if ($('hs-sec').hidden) return;
+  $('hs-h').textContent = tx('Files to the hub', '傳送檔案到 Hub');
+  $('hs-why').textContent = tx('How this computer sends its results, screenshots and logs to the shared Dashboard. The team\'s rule is 「By itself」: during a run and at its wrap-up, with nothing to confirm. 「Ask me first」 sends nothing in the background; the agent shows the list of files and waits for your yes. 「By hand only」 sends nothing until you run the push or ask for it. It holds for this computer only.',
+    '這台電腦如何把結果、截圖與紀錄傳到共用的 Dashboard。團隊規則是「自動傳送」：執行期間與收尾時自動傳送，不需確認。「先問我」不會在背景傳送任何檔案；Agent 會先列出檔案清單，等你同意後才傳送。「僅手動」則在你自己執行或要求傳送之前都不會傳送。此設定只對這台電腦有效。');
+  $('hs').setAttribute('aria-label', tx('Files to the hub', '傳送檔案到 Hub'));
+  $('hs').innerHTML = HS.map(([v, en, zh]) => `<label><input type="radio" name="hubsend" value="${v}"${h.send === v ? ' checked' : ''}${D.local ? '' : ' disabled'}> ${tx(en, zh)}</label>`).join('');
+  $('hs-note').textContent = D.local ? tx('From a terminal: node scripts/hub.ts send <always|ask|manual>. Files already sent stay on the hub.', '也可在終端機設定：node scripts/hub.ts send <always|ask|manual>。已傳送的檔案會留在 Hub 上。')
+    : tx('Shown for the computer that serves these pages. It is changed on that computer itself.', '此為提供這些頁面的電腦的設定，只能在那台電腦上變更。');
+  $('hs-ok').hidden = !hsSaid; $('hs-ok').textContent = hsSaid; $('hs-ok').classList.toggle('bad', hsBad);
+}
+$('hs').onchange = async e => {
+  const was = D.hub.send, mode = e.target.value;
+  try {
+    const r = await fetch('/settings/hub-send', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mode }) }), j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
+    D.hub.send = j.send; hsSaid = tx('Saved', '已儲存'); hsBad = false;
+  } catch (x) { D.hub.send = was; hsSaid = tx(`Not saved: ${x.message}`, `未儲存：${x.message}`); hsBad = true; }
+  hubSend();
+};
 // This browser (user, 2026-11-27): kept in this browser's storage, so they work from any computer that opens the pages
 // and never reach the repo or this computer's settings file. Each applies at once; there is nothing to save.
 const get = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
@@ -113,7 +145,7 @@ function browser() {
   $('lg').setAttribute('aria-label', tx('Language', '語言'));
   $('lg').innerHTML = pills('lang', L, [['en', 'English', 'English'], ['zh', '中文 (Traditional Chinese)', '中文']]);
   $('by-h').textContent = tx('Your name', '你的名字');
-  $('by-why').textContent = tx('Signed under the answers you give to the Open questions on a Cases page, so the team sees who ruled. Optional; the Cases page has the same box.', '在 Cases 頁回答待答問題時署名，讓團隊知道是誰決定的。選填；Cases 頁也有同一個欄位。');
+  $('by-why').textContent = tx('Kept with what you save from another computer or on the hub: tables, design decisions, AT and CS marks. Also signs your comments and your answers to Open questions, so the team sees who ruled.', '從其他電腦或在 Hub 上儲存時，會與儲存的內容一起保存：表格、設計決定、AT 與 CS 標記。留言與待答問題的回答也用它署名，讓團隊知道是誰決定的。');
   $('qby').placeholder = tx('Optional', '選填');
   if (document.activeElement !== $('qby')) $('qby').value = get('spec-agent-v2-q-by');
   $('rv-h').textContent = tx('Remembered views', '記住的檢視');

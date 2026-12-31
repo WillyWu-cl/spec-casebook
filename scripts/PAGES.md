@@ -49,8 +49,9 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   Where remaining cases can be identified, group them by test area in `analysis.remainingAreas`, appending
   the matching amounts to each run's `activity.parts` in the same order. These groups must reconcile to
   the whole run. Otherwise explain the unassigned balance in `analysis.otherWork`.
-- **「To do」, the Dashboard's first tab (user, 2026-12-07).** Left of Agentic runs, and where a first visit
-  lands: per product and platform, the tasks to plan or do now. **Named 「To do / 待辦事項」 (user, 2026-12-08)**,
+- **「To do」 (user, 2026-12-07; the Dashboard's first tab until 2026-12-29, a section of its own since: see
+  「To do」 is a section of its own, below).** Where a first visit lands: per product and platform, the tasks to
+  plan or do now. **Named 「To do / 待辦事項」 (user, 2026-12-08)**,
   formerly 「What's next / 下一步」; section headings 「Agentic runs: to do」「Regression (AT): to do」; internal names
   (`whats-next` skill, `summary.ts`, tab id `next`) unchanged. **Do now / Plan (user, 2026-12-08):** each card's steps
   come in two groups, 「Do now / 現在執行」 in the agent's order, then 「Plan / 排入計畫」 sorted by the date each must be
@@ -65,7 +66,7 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   table's owners come from its eBug filing (user, 2026-12-16:** "use the ebug filing when running the case to mark
   them … alternatively before running new tests ask the user for the name"**):** the Creator of every ticket in the
   table's `filed_bugcodes.json`, most tickets first, shown by the name the team uses (the login's first part;
-  `library/people.json` › `names` where that differs); a table with nothing filed is asked about before its run
+  `library/people.json` › `names` where that differs, and since 2026-12-29 its `aliases` for another spelling of the same person); a table with nothing filed is asked about before its run
   starts (`run.md` › *Before a run*), and a name given by hand (`feature.json` › `owners` › `<platform>`,
   `node scripts/summary.ts <product> <platform> owner <feature> ["<Name>, <Name>"]`; with no names it prints who and
   why) wins over the filers. They are given to the agent in the facts and left out of the fingerprint; `save` refuses
@@ -93,7 +94,10 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   open). The summary is never written by the server and never edited by hand: `scripts/summary.ts … facts` → a draft →
   `save`, which checks it (every version under way covered, both languages, known features) before it shows
   (the `whats-next` skill, run as the last step of every completed run). **Comments:** anyone who can open the page writes under the summary, signed with the
-  name from Settings; a comment is deleted by the browser that wrote it or by this computer, with an Undo. Each
+  name from Settings; a comment is deleted by the browser that wrote it or by this computer, with an Undo. An Undo
+  puts the comment back for the browser that wrote it, also when the pages computer deleted and undid it: the server
+  keeps the deleted comment's key in memory (up to 200, gone at a restart) and never sends it to a page, as the
+  Wishlist does (`lib/summary.ts`, 2026-12-29). Each
   comment is a block of its own (initial, name, time, the words at reading size; user, 2026-12-07: the plain list
   was hard to see) and says 「Read for the <date> summary」 or, in apricot, 「New since the summary」 (a saved summary
   lists the comments it was written with, `comments_read`). **Steps:** a reader marks a step 「Done」 or 「Not relevant」
@@ -122,6 +126,102 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   figure (`launchBand`); the suite's row stays the tests no table was converted into. Pass, Fail,
   Blocked and Skipped each have a colour (green, rose, apricot, indigo `--skip`): the figures above 0 in the
   table, the bar under a name and the heading's gauge (`stackGauge`) all use the same four.
+- **「To do」 is one concise page of every product and platform (user, 2026-12-29:** "make it a global thing and no
+  longer a per product/platform combination thing", then, on seeing every full list stacked on one page: "making a
+  page that includes all products and platforms together, so they're all on one page and is more concise and only
+  include key points for each combination"**).** To do opens on a
+  **compact card per product and platform**, in the first menu's order, in as many equal columns as fit (two on a desktop,
+  one on a phone). A card holds the key points and nothing else: its name (「PowerDirector Android」), when the
+  summary was written and 「Up to date」 or 「Figures changed since」; the headline the summary opens with, at reading
+  size; then per version the Version menu shows (the next GM by default) a hairline, the version, 「Next GM」, the GM
+  date and the days left, the cases-run gauge, and one line of facts: 「Blocks the GM n」 with who has those steps as
+  name-and-count badges (the one with the most first), 「Can wait n」, and only the figures that are not zero (Fail,
+  Blocked, Open eBugs, PM questions, roadmap items without a table, 「No table yet」, 「Not run yet」, Running); one
+  line for the AT side (steps to do, the newest launch's tests and failures); and 「Open the full list, with why and
+  comments」. No step text, no why, no marks, no comments and no 「Ask for an update」 on this page. **The full list is
+  one click away:** a card's name or that link opens the product's and platform's full list, which is the tab as it
+  was before 2026-12-29 (the line on top, 「Agentic runs: to do」 with its version cards, 「Regression (AT): to do」,
+  「Comments」); its top line opens with 「All products and platforms」, which leads back, and each move has its own
+  history entry so Back returns. **No product or platform filter (the same day, when To do became a section of
+  its own, below):** the page lists every product and platform, and one's full list is opened from its card; the
+  「All products」 and 「All platforms」 choices the two menus had on this tab for a few hours are gone. A link on a
+  full list to Agentic runs or Regression (AT) opens that tab of the list's own product and platform. **The name
+  goes home:** 「Spec Agent v2」 in the top bar opens this page for every product and platform
+  and for everyone. **Version menu:** each card goes by its own roadmap, so 「Next GM」 is each one's own next GM, a
+  longer choice is offered when it adds a version to at least one card, and the choice is remembered apart for the
+  page of every product and platform (`all/all/next`) and for each full list (`pdr/android/next`, as before). **Each card is still its own (user,
+  2026-12-07):** the summary is written, saved, asked for, commented on and marked per product and platform as
+  before; `lib/summary.ts`, `summary.ts` and the draft did not change for this. The headline is the one text a card
+  shows, so the skill keeps it short (`TODO`, `renderNext`, `briefHtml`, `pairHtml` in `scripts/boards-page.tpl`;
+  `whats-next/SKILL.md` › *Wording*).
+- **「To do」: what blocks a GM across products, and whose steps (user, 2026-12-29, phase 2 of the global tab).**
+  **「Blocks a GM: handle first」** is a card under the compact ones on the page of every product and platform,
+  **folded to its heading and counts until asked for** so the page stays the key points, and open when a person is
+  chosen: every step its summary marks as blocking the GM (`gm`), for the versions the Version menu shows, a group per
+  version in the order of their GM dates (the nearest first, one with no date last). A group's head is the version by
+  its full name (「PowerDirector Android 17.0.5」), the GM date, the days left and how many steps; the name opens that
+  product's and platform's full list on the version's card, with every version shown. Each step is one row as the
+  full list has it (what to do, who, 「By」 for a planned one, the page to open), the steps to do now first; why and
+  the 「Mark done」 controls stay on the full list, and a step marked there shows struck through here. It is computed in the page from the saved summaries: no agent writes
+  it and nothing is stored. It folds from its heading, and is left out when one product on one platform is chosen
+  (that card says the same). **Whose steps:** a second menu beside Version, 「Everyone's steps」 first, then every name
+  the steps listed carry with how many it would list as the other menus stand (`Willy (16)`), people under 「By
+  person」 and the kinds of work nobody is named for under 「No one named yet」 (「QA」, 「PM」, 「RD」). A name chosen
+  keeps the page to the steps that name it (a step two people share is listed for each): a compact card counts
+  their steps only and one with none is left out, the list of what blocks a GM opens, a full list shows only the
+  cards that hold a step of theirs, a line says how many steps are theirs, and the choice is in the address (`who=<name>`, read whatever its case); it is not
+  remembered by the browser. A name chosen stays in the menu with 0 when the versions shown hold nothing of theirs,
+  and one note says so and points at 「All versions」. **One spelling per person:** a step's owner reaches the page in
+  the team's spelling, whatever the saved summary wrote: `library/people.json` › `aliases` gives the name the team
+  uses for another spelling (「Ethan Hsu」: 「Ethan」; a full name from Jira, a name typed by hand), read whatever its
+  case; `save`, a table's owners (`feature.json`, `summary.ts … owner`), `qa_owner` and the AT results owner go
+  through it too, so new summaries are saved with one spelling (`teamName`, `teamOwner` in `lib/summary.ts`). When a
+  person shows under two names in the menu, add the alias; never merge two names on a guess. PowerDirector's QA steps
+  with no tester stay 「QA」 (user, 2026-12-22: 「for now leave them as QA」), so they are listed under 「No one named
+  yet」 (`renderNext`, `stepPeople`, `forWho` in `scripts/boards-page.tpl`).
+- **「To do」: the overview across products (user, 2026-12-29, the last phase of the global tab).** On top of the page
+  of every product and platform, over the cards, 「Across products / 跨產品總覽」: a label line with who wrote it and when and 「Up to date」
+  or, in apricot, 「Summaries rewritten since」 (its hover names which), then two or three sentences at the size of a
+  section's headline. Shown only on the page of every product and platform, for everyone: a full list, or a
+  person chosen, leaves it out, since it speaks of all of them; with none saved nothing is shown. **Made of the
+  summaries, not of the facts:** an agent writes it after them from `node scripts/summary.ts all facts` (each saved
+  summary's headlines and, per version under way today, the steps that block its GM with who has each) and saves it
+  with `all save <draft.json> --by`, which takes a draft only when its `written_from` is the fingerprint of the
+  summaries as saved now and every product and platform listed has one. It is `library/summary.json` (committed,
+  never edited by hand): the headline in both languages, who and when, and the summaries it stands on with the time
+  each was saved. **Out of date** means one of those was saved again, added or dropped since; a summary whose own
+  figures moved on is that summary's matter until it is written again. `summary.ts due` lists it as `all`, after
+  the summaries, and the session-start note says so. No comments, marks or 「Ask for an update」 of its own: those
+  stay with each product and platform. It reaches the page with the Dashboard's data (`overview`; `overviewView`
+  in `lib/summary.ts`), so it shows without a reload like a saved summary (`renderNext` in
+  `scripts/boards-page.tpl`, `whats-next/SKILL.md` › *The overview across products*).
+- **「To do」 is a section of its own, like GAI (user, 2026-12-29:** "would it be better to just remove todo tab from
+  all the combinations and make it its own thing like the GAI one?", then 「Yes, build it」**).** 「To do / 待辦事項」
+  is the **first choice of the top bar's first menu**, before the products (GAI is the last); the menu is labelled
+  「Section or product」. While it is chosen the platform menu and the tab row are gone, as on GAI; the toolbar holds
+  the Version menu and 「Whose steps」, with no search box, sort or legend. It opens on the page of every product and
+  platform (the compact cards, above). **A full list says whose it is:** opened from a card, it starts with a line
+  of its own, 「All products and platforms」 (the way back), a slash and the product and platform in larger type
+  (「PowerDirector Android」), since the top bar names only the section; the page's main region is named 「To do」 or
+  「To do: PowerDirector Android」 for a screen reader. A full list is shown only for a product and platform that has
+  a summary; any other address gives the page of every one. **A product's tab row has five tabs** (Agentic runs,
+  Regression (AT), Crashes & known bugs, CS issues, Wishlist) and no To do tab; a product opens on Agentic runs
+  unless the browser remembers another of its tabs. **「To do」 at the end of the tab row** is a link, not a tab: it
+  opens that product's and platform's full list in the To do section, with its own history entry so Back returns to
+  the tab left; it is shown only where that product and platform has a summary, and the whole end of the row takes
+  the tap. **The way back (user, 2026-12-30):** where a product has its tab row, To do has a line 「‹ Back to
+  PowerDirector Android」. A full list leads to its own product and platform, on the tab last open; the page of every one
+  leads to the view left (GAI too), and has no such line when nothing was open before it in that browser tab (`backRow`,
+  `backTo`). **Address:** `?prod=todo`, with `of=<product>&plat=<platform>` while a full list is open, `ver=` and
+  `who=<name>`. An address written while To do was a tab keeps working: `?prod=pdr&plat=android&tab=next` opens that
+  full list, `?prod=all&plat=all&tab=next` or `?tab=next` the page of every one (a product named with no platform,
+  too: there is no product filter any more). A link that names a product's tab and no product (the AT pages' way
+  back, `/?tab=at`) is never read as To do. **Where a visit lands:** with no address, on To do when the browser has
+  nothing kept or was last on To do (kept as tab `next`, as before), else on the product tab it was last on.
+  **The name goes home** to this section's page of every product and platform, for everyone, from anywhere, GAI
+  included. Decided by the agent and open to change: the link's place and its one-word label, the larger name on a
+  full list, and that choosing To do in the menu always opens the page of every one (`TODO_SEC`, `inTodo`, `TODO`,
+  `fromUrl`, `toUrl`, `render`, `renderNext`, `pairHtml` in `scripts/boards-page.tpl`; `scripts/test/pages.test.ts`).
 - **「Crashes & known bugs」, the Dashboard's last tab (user, 2026-12-10).** Right of Regression (AT) (tab id `live`),
   for the product and platform chosen; no toolbar or legend of the Dashboard's own. **Crash rate first** (the figure
   that matters most from iDelphiva): iDelphiva is an MCP connector of an agent's session, so the server cannot read
@@ -192,11 +292,12 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   See **Release KPIs and CS summary** below for the current defaults.
   **Under the table**, each version's escaped bugs folded (code, S, status, title, filed) with two menus per bug:
   why it was missed (no case covered it / a case covered it and the run missed it / outside what is tested) and the
-  table that should have caught it (the one its title names is marked); set from this computer only, kept in git
+  table that should have caught it (the one its title names is marked); set from any computer that has the page open, and on the hub (user, 2026-12-29: *Saves from any computer and on the hub*, below), kept in git
   (`library/<product>/escapes.<platform>.json`, also `scripts/quality.ts … tag`); the server never guesses a
   reason. **Then one line chart**: the open bugs on each Monday of the last 26 weeks, all and S1+S2, rebuilt from
   create and close times, with a note that it is not the eBug report's count. Notes under it state the definitions
-  and what is not available: FCS days and a hotfix record (the roadmap has GM days only), and fatal crashes apart
+  and what is not available: FCS days and a hotfix record (the reader keeps one day per release: its GM day, else,
+  since 2026-12-29, its FCS day, marked as that), and fatal crashes apart
   from ANRs (GA4 has no such field; Crashlytics and Play Console are not connected).
   **What escaped, by source and by fix (user, 2026-12-16:** how many critical CS / VIP issues each version had
   after it went out, those a hotfix fixed and those a later version fixed listed apart, read automatically where
@@ -221,8 +322,9 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   than the window and were scrolled out of sight; nothing a person must set sits in a scrolled table now. The first
   option of Came from and Fix is what eCL shows (「From eCL: CS」); choosing another is a person's word, 「Not an
   escape」 keeps the bug listed, dimmed and out of every figure. A form adds a bug the list lacks by its code to that
-  version, with its source (forum by default), and such a bug has 「Take off the list」. All of it from this computer
-  only (`POST /escapes/tag` sends the one field that changed), kept in git in
+  version, with its source (forum by default), and such a bug has 「Take off the list」. All of it from any computer
+  that has the page open, and on the hub (user, 2026-12-29), under the name typed (`POST /escapes/tag` sends the one
+  field that changed, and `by`), kept in git in
   `library/<product>/escapes.<platform>.json` (`reason`, `table`, `source`, `fix`, `version`; also
   `scripts/quality.ts … mark`). The store keeps each bug's build and 「Close to build」 since 2026-12-16; a store read
   before shows the fix after its next read, and the notes say so.
@@ -240,8 +342,10 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   **Per version**, always open: a heading with the counts, the written summary of what users reported (`escapes.<platform>.json` ›
   `summaries`, with the bugs it was written from, so the page says 「2 reported since this was written」), one line on
   the critical ones; folded under it, one list of the escaped bugs with chips by who found them and by fix, and those left out. **The menus**
-  can be set by anyone who reached the page, with the name typed once (`/escapes/tag` keeps `by`); the hub saves
-  nothing (`can_set`).
+  can be set by anyone who reached the page, with the name typed once (`/escapes/tag` keeps `by`), on the hub too
+  since 2026-12-29 (user; `can_set` is always true now). A menu whose save is refused is drawn again from what is stored (`tagEscape` clears the tab's
+  key, as `fixCs` does; 2026-12-29); a refused 「Add a CS eBug」 or 「Take off the list」 redraws nothing, so the code
+  typed into the form stays for another try.
 - **Compare releases and open a release brief (user, 2026-12-22).** This is the default layout for Released
   versions, replacing the wide table above. Show the next GM beside the heading. Compare the seven most recent
   released versions with an option to show all. Keep the GM date, KPI, escaped total, S1+S2, unfixed S1+S2,
@@ -354,11 +458,14 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   fix users have are told apart. **Period:** the ranking's first chips are 「Newest week (WK50)」, 「Last 4 weeks」 and
   「Last 12 weeks」; a period sums the weeks read in it per concern, says which weeks those are (「WK48, WK50 (2 of
   4)」) and how many of them each concern appeared in, and shows a platform's own share of a combined item only when
-  every week gave it. **PC, Mac and a product with no table:** on this tab alone the platform menu also offers the
+  every week gave it. **PC, Mac and a product with no table:** on this tab the platform menu also offers the
   platforms the product has customer-support data for (`product.json` › `cs`; the Dashboard's data carries them as
-  `cs`), so PowerDirector and PhotoDirector on PC and Mac and MyEdit can be opened; with no eCL product name the
-  card says no eBugs are read and shows the two blocks only; leaving the tab goes back to a platform with tables.
-  **Corrections:** under each issue of the newest week, on this computer only, two menus: 「Version」 (as the report
+  `cs`); with no eCL product name the card says no eBugs are read and shows the two blocks only. Until 2026-12-29
+  this tab alone opened PowerDirector and PhotoDirector on PC and Mac and MyEdit; since then a platform whose
+  Kanban is read is offered on every tab (below), so only a platform with support data and no roadmap (MyEdit Web
+  on Android and iOS) is this tab's alone, and leaving the tab goes back to a platform with tables or a roadmap.
+  **Corrections:** under each issue of the newest week, from any computer that has the page open and on the hub
+  (user, 2026-12-29; `cs-corrections.json` keeps `by`), two menus: 「Version」 (as the report
   says / tied to no version / a version) and 「Category」; the first choice says what the report says and takes the
   correction back; a corrected issue says 「corrected here」. Kept in git
   (`library/<product>/cs-corrections.json`, also `scripts/cs.ts <product> correct`), applied to that issue in every
@@ -374,7 +481,7 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   in place of a list of platforms.
 - **AT pages and Confirm (user, 2026-12-01).** A table's conversion lives in `at/<platform>/<product>/<feature>/` at the repo root
   (moved out of the library 2026-12-04). Once its `conversion.json` exists the Dashboard lists the table under Regression (AT) as 「Waiting to be confirmed」
-  while it stays under Agentic runs, where its AT cell is 「Confirm AT」 (this computer only): the checklist is
+  while it stays under Agentic runs, where its AT cell is 「Confirm AT」 (from any computer that has the page open, and on the hub; user, 2026-12-29): the checklist is
   accepted, and the whole table leaves Agentic runs. On the Regression (AT) tab a converted feature opens its AT
   pages, a page set of its own apart from the five agentic tabs: Coverage (each chosen case: in the
   checklist, partly, left out, not ready), Checklist and AT results in that order (user, 2026-12-02: Coverage first; the
@@ -393,11 +500,12 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   Every step with a filter and search kept in the address (`?show=F|S|N|flaky&q=`); the open [AT Found] eBugs; the
   AT code. On the Dashboard a converted table's line links 「AT results」 and its Fail figure opens the failures.
 - **The name goes home (user, 2026-12-07).** 「Spec Agent v2」 in the Dashboard's top bar is a link to where the
-  Dashboard starts: To do, with no version filter or search, on the product and platform shown.
+  Dashboard starts: To do, with no version filter or search, on the product and platform shown (since 2026-12-29: on
+  the page of every product and platform, for everyone).
 - **Dashboard (user, 2026-11-25).** The pages server's first page is the Dashboard: To do (2026-12-07, above), then two tabs, Agentic runs (tables
   waiting for their conversion to AT) and Regression (AT) (converted), then Crashes & known bugs (2026-12-10, above) and CS issues (2026-12-23, above), above them the product switch and then its platform switch (user, 2026-11-26: product first, then platform;
-  PowerDirector, PhotoDirector, Promeo, MyEdit Web · PC, Mac, Android, iOS, one without a table dimmed; platforms are
-  never listed together), one toolbar (Version, Sort, Search), then per product and app version
+  PowerDirector, PhotoDirector, Promeo, MyEdit Web, MyEdit Biz (2026-12-29) · PC, Mac, Android, iOS, one with neither a table nor a roadmap dimmed (2026-12-29; one without a table until then); platforms are
+  never listed together, except on To do, which lists every product and platform since 2026-12-29, above), one toolbar (Version, Sort, Search), then per product and app version
   (16.9.0, never the build or the TR, and no build number anywhere on the page) one aligned line per feature: Cases,
   Last run, Pass, Fail, Blocked (a column each), eBugs open / filed, Questions, MUI, Design, AT, and a total line.
   **Running (2026-12-04):** the last run recorded a result or stamped a device command in its `activity.log` in the
@@ -412,9 +520,11 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   its number is, and every figure opens the exact place behind it (Questions opens the Cases page's question panel,
   a result count opens Results on that run and result). **MUI stays out of the counts:** cases, run tallies and eBugs
   leave out MUI rows, runs and eBugs, which show only in the MUI column. **eBugs are open / filed** in three kinds
-  that never overlap: functional and UX (eBugs column), MUI (MUI column), [UI] (Design column); 「Refresh eBugs」 on a
+  that never overlap: functional and UX (eBugs column), MUI (MUI column), [UI] (Design column), existing tickets
+  included since 2026-12-30 (*Existing eBugs in the Dashboard's eBug figures*, below); 「Refresh eBugs」 on a
   version group reads their status from eCL (this computer only, statuses only, `lib/ebug-status.ts`; reading, never
-  commenting). A table is marked converted with 「Mark as AT」 on its line (this computer only) or
+  commenting). A table is marked converted with 「Mark as AT」 on its line (from any computer that has the page open, and on the
+  hub; user, 2026-12-29) or
   `node scripts/regression.ts <feature> <ios|android|pc|mac|both>` (`regression.json` in the feature folder, committed), only
   when the user says it is converted (`scripts/boards-page.tpl`, `lib/boards.ts`, `lib/regression.ts`).
   **2026-11-26:** no feature/table totals under the title and no counts on the product and platform switches or the two tabs; the
@@ -454,10 +564,25 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   the harsher red and lemon amber; green is the Signal accent (above), blue only the Running badge and focus ring.
 - **Every dropdown opens on hover (user, 2026-12-02; first the product and platform switches, then every page).**
   With a mouse, resting the pointer on any dropdown opens its list at once (option groups as headings, the chosen one
-  marked, unavailable ones dimmed, e.g. a platform with no table) and one click chooses. One shared script does it for
+  marked, unavailable ones dimmed, e.g. a platform with no table and no roadmap) and one click chooses. One shared script does it for
   every native `<select>` on every page, drawn later too: `scripts/hover-menu.js.tpl`, added by `lib/page-shared.ts`
   and inlined by `ebug-review.ts`; its look uses each page's own tokens. The select stays for keyboard, touch and
   screen readers. No page builds its own hover list (`page-checks.md`).
+- **eBug review: what the browser keeps (2026-12-29).** The eBug review page keeps in this browser's localStorage
+  (key `ebug-review-<product>-<feature>-<platform>-<batch>-v2`) only the fields the reviewer changed, each beside the
+  proposal it was changed from; a page nobody touched stores no choice. On a page built again (`ebug-review.ts` run
+  again after the drafts changed), per field: where the proposal is the same, the reviewer's value stays; where the
+  proposal changed and the reviewer had changed that field too, the new proposal is shown and a notice on the card
+  (above the batch fields for account, tag, TRCode and method) says what it was, what it is now and what the reviewer
+  chose, with 「Use my choice」 and 「Keep the new proposal」; the notice stays over reloads until one is pressed or the
+  field is set again. A reviewer's value equal to the new proposal needs no notice, and 「Reset to proposal」 clears
+  the cards' notices too. A translation doubt keeps its decision while its language, screen, English, app text and
+  better wording are the same; once reworded it is to be decided again, with the earlier decision named in its cell.
+  State kept before 2026-12-29 (key `…-v1`) held every control from the first render, so a choice could not be told
+  from a proposal: only its notes and translation decisions are taken; its other values that differ from the page's
+  proposals are listed once in a notice (OK dismisses) and never applied; one that names a card the page no longer has is
+  dropped. The page's sentences are English only (it
+  has no `T()` table), the new notices too.
 - **Dashboard columns, AT states and the AT tab (user, 2026-11-27).** Cases is its own column on Agentic runs (not under
   the feature's name); a visit without a view in its address lands on PowerDirector · Android. **The Version menu is remembered per
   product, platform and tab (user, 2026-12-28):** each browser keeps its own choice for every one (PowerDirector
@@ -563,6 +688,66 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   whatever version is chosen (a search still filters it), never under the version its runs or TR name, and not in the
   Version menu; To do gives it its own card, shown whatever version is chosen, its steps as Do now / Plan (no GM); `autoLink` leaves the entry alone and the link check asks no version of
   it (`lib/boards.ts` › `standalone`).
+  **The other products' Kanbans (user, 2026-12-29:** 「for the dashboard for the other features」, with the workbooks
+  of 「PDR / PHD PC」, 「MyEdit / BIz」 and 「Promeo PC」**).** The roadmap of PowerDirector and PhotoDirector on PC and
+  Mac, of MyEdit Web, of MyEdit Biz (a product of its own, `myedit-biz`) and of Promeo on PC is read the same way as
+  the mobile one, each from its own tab. **Several tabs for one product:** `product.json` › `roadmap.sources` lists
+  more tabs, each `{ sheet_id, tab, gid, platforms, stop? }`; a tab gives only the platforms it names and the first
+  tab (the `roadmap` object itself) the ones no other tab names, so PowerDirector is PDRM Roadmap for iOS and
+  Android, 「PDR PC」 for PC and 「PDR Mac」 for Mac, and PhotoDirector's one 「PhD PC_Mac」 tab gives PC and Mac by its
+  OS column. All of them are written into the product's one `releases.json` (it lists the tabs under `sources`). A
+  tab that cannot be read, or that gives no release at all, changes nothing for its platforms: their rows stay as
+  stored, the note under the toolbar says 「not read」 on those platforms only, and the read is tried again after an
+  hour. **A web product** has no OS column: every release is listed under each platform its tab names (MyEdit Web
+  and MyEdit Biz: PC and Mac, where the web is used; a line of `product.json` to change). For a product read from
+  one tab, `platforms` on the `roadmap` object itself says so (without it a lone tab is every platform's). The two
+  lists are the same rows twice, and Skip is per platform: an item skipped on PC stays listed on Mac. **How the other layouts
+  are read** (`lib/roadmap.ts`): heads by their names (「GM」, 「FCS」, 「Ver. Effort」, 「Type」, 「Pr.」, 「Features/Tasks」
+  beside the mobile ones); a day as m/d/yy or yyyy/m/d; a version beside its month (「Jul. (25.0.7)」), two parts
+  padded to three as on mobile (Promeo 「8.26」 is 8.26.0, MyEdit 「v6.1」 is 6.1.0), a fourth part kept (25.0.10.4);
+  a release row may carry its first item; an item that names its own OS and version goes to that release (PC rows
+  listed under a Mac release at the end of the PhotoDirector tab) or, when no dated row gives that release, nowhere;
+  in a tab with no OS column a row with no description and no category that has text where a release's date goes,
+  or in a first column the reader does not read (「Backlog」, 「2027 Q3」, 「TBD … Q4~」), ends the scheduled part, as a
+  stop label does; a stop label is the whole cell as on mobile, and one written with a closing `*` in
+  `product.json` also ends at a label that goes on (「這是分隔線 ----> …」 on the PowerDirector desktop tabs).
+  **Left out, as on mobile:** a dated row with no version number, with the items under it (the desktop tabs'
+  server-side model and content updates, which name no OS either; 「Aug.」, 「Dec.」 on PDR Mac; MyEdit's drops
+  between two monthly versions and 「v5.5.x」); nothing is guessed for them, and they never join the release above.
+  No page shows them: `roadmap.ts … fetch` names the ones dated today or later (「left out, no version number on
+  the sheet」). A version listed twice is one release with the later day (Promeo
+  「8.29」 on two days). **FCS where there is no GM date:** a release whose sheet gives no GM day takes its FCS day,
+  `releases.json` marks it `gm_from: "fcs"`, and the page labels that date 「FCS」 instead of 「GM」 (every Promeo
+  release: its tab has FCS dates only; a desktop patch whose GM cell is 「-」). The To do cards still say 「GM」: no
+  platform with a summary has such a release. **Not read:** the workbooks'
+  other tabs (MyEdit App Kanban, whose 2027 rows repeat old version numbers; Promeo's iOS and Android Kanbans,
+  which give no version since 2025; AIPC, AudioDirector, the engine and SEO lists).
+  A tab that still gives one of its platforms and no longer any release of the other counts as not read for that
+  one (`no release of mac in the tab any more`), so stored rows are never dropped unsaid.
+  **A product or platform with only a roadmap (the same day):** it has no table, so it was dimmed; it is now
+  offered in both menus whenever `releases.json` has rows for it (the server lists a product with a roadmap and no
+  feature folder after the others, `listBoards`); the tab stays the one the reader is on, and Agentic runs shows
+  the next GM open with its roadmap items listed 「No table yet」 (Skip works). The toolbar there has the search and the Version menu, no Sort: 「Next N
+  GMs」 opens N versions, 「All versions」 lists every version still before its date, the next one open and the later
+  ones folded, and a search looks in all of them whatever the menu shows. The line under the toolbar says 「No
+  Promeo PC table yet: 1 roadmap version listed」; with nothing to list the box says 「No roadmap item matches.」 or
+  「… and no coming version on its roadmap.」, never that tables are converted or waiting. Regression (AT) says 「No
+  … table yet: its roadmap is under Agentic runs.」; Crashes & known bugs and CS issues say what is not set up (no crash reading, no eCL product name)
+  and show what there is, CS issues as before; Wishlist works. **No To do card:** under way still needs a table or
+  a draft, so a roadmap-only platform has no summary, no card and is never due. **The platform chosen stays the
+  reader's:** a product that lacks it shows the platform it has (Promeo from Android: PC) without changing the
+  choice, so the next product is on Android again and not on its PC roadmap; a platform picked in the menu, named
+  by a link or by the address is a choice, and while the page shows a platform it fell to the address carries the
+  choice as `want=`, so a reload, Back or a copied link keeps it (`PICK` in `boards-page.tpl`). **FCS on the page:** the date beside a
+  version on Agentic runs and Regression, the CS issues picker, brief and 「Next GM」 chip and the eBug report's
+  「current」 line say 「FCS」 for such a release, with the tooltip 「FCS date on the Kanban roadmap: the sheet gives
+  this release no GM date」 (`gmWord`); the 「Next GM」 badge and menu keep their words. **The note under the
+  toolbar** links the tab of the platform shown and says 「not read」 only where that platform's tab failed
+  (`roadmap.by`, `roadmap-checked.json` › `errors`); its button posts the product and the platform, the server
+  reads every tab of the product and answers 502 with the tab's reason when that platform's tab could not be read.
+  The page's data leaves out the items of releases already past their date, which no tab lists (`forPage` in
+  `pages.ts`). (`lib/roadmap.ts` `sourcesOf`, `readSources`, `updateRoadmap`; `lib/boards.ts` `roadmapInfo`,
+  `listBoards`; `scripts/test/roadmap.test.ts`, `scripts/test/pages.test.ts`).
   **Links checked (user, 2026-12-09):** every table with a `cases.csv` needs its platform's entry in `release.json`
   (each platform its own: its own roadmap's titles, never the other platform's), and `node scripts/roadmap.ts
   <product|all> links` (`lib/roadmap-links.ts`) lists what would misplace one: no entry (with the item of that
@@ -578,12 +763,75 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   (「… (Portrait)」, 「… (Landscape)」) are one feature. An entry that is there is never changed by it. `links` lists
   first drafts too.
   An empty figure is 「–」 when it never had a value and 0 when it had one and is now none (questions all settled: 0).
+- **Existing eBugs in the Dashboard's eBug figures (a tester's wish, 2026-12-30).** A Mac run of 89 cases had 7
+  Fail, all on 3 tickets that were already in eCL and still open; nothing new was filed, and Agentic runs showed 「–」
+  under eBugs while Results listed the three: the figures counted only what the table's own runs filed
+  (`filed_bugcodes.json`). **What is counted.** `bugCounts` (`lib/boards.ts`) gives per kind `filed` and `open` as
+  before, and `known` / `known_open`: the existing tickets the table's results are linked to and its runs did not
+  file (`knownBugs`), read from the same links a Fail follows and Results shows (`lib/closed-bugs.ts` `linkedCases`:
+  the batches' dedupe.txt, draft tables and dispositions, `case-bugs.json`). One per BugCode, however many cases or
+  batches name it; a ticket the table filed (or its design home filed for its screens) is never existing. The kinds
+  still never overlap: a ticket only MUI rows are linked to is an MUI bug, one only a Design item names (the design
+  check's 「already filed」) is a Design bug, every other one is in the eBugs column; an existing ticket's title is
+  not read. One eCL was never asked about counts as open until 「Refresh eBugs」 reads it (the button already read
+  the linked tickets; a group whose tables hold only existing tickets now shows it, and 「not read from eCL yet」
+  until then). **What is shown.** A pair is open / all tickets, new and existing; where a table has existing ones,
+  two short lines under the pair say 「n new」 and 「n existing」 (`bugNew`; below 1060px they follow the pair as
+  「n new + n existing」), and the hover
+  gives both with their open counts. A table with none reads exactly as before. The wish's run reads 7 Fail and
+  3 / 3 with 「0 new, 3 existing」. **Totals.** A group's total and the To do facts count a ticket once over their
+  tables (`sumBugs`, in `lib/boards.ts` and the page; each kind carries its `list` of `[code, existing, open]`): one
+  a table filed and another is linked to is filed. **To do.** A table's facts carry `known` and `known_open` where
+  there are some, a version `existing_bugs` (`linked`, `open`), and a version's 「Open eBugs」 adds the open ones; no
+  list is saved in a summary. A summary saved before this is not out of date for it alone (`existing_counted`,
+  `isStale`); one saved since goes out of date when an existing ticket is linked or closed
+  (`scripts/test/existing-bugs.test.ts`).
+- **UI diff and Observation; other results; unreviewed tables (user, 2026-12-30, after a colleague's feedback).** A
+  desktop run recorded outside the run log held 「UI Difference」 on 12 and 「Observation」 on 8 of its 76 cases, and its
+  table had not been saved: the Dashboard showed nothing for it, and Results gave those 20 no chip. The user made the
+  two words results of the log (`scripts/lib/results.ts`: a UI Difference behaves like a Fail, an Observation like
+  a Pass with a note) and chose columns for them. **Columns.** Agentic runs' Results band is Cases, Pass, Fail,
+  **UI diff**, **Observation**, Blocked (six columns under one band); each figure opens Results on that result, a
+  figure above 0 sits on its tint (orchid `--ui` for UI diff, teal `--obs` for Observation), the bar under a name
+  has a share for each in the same order, and the legend names them. A UI Difference follows its eBugs as a Fail
+  does (`latestTally`: closed or ruled not a bug → Pass). The group's total adds them; the To do cards name them
+  only where there are some. The eleven tracks of `.line` are `minmax()` so the line is as narrow as the nine were
+  at 1061 px. **On Results, Progress and Coverage** the two have their own colour from the shared palette
+  (`--uidiff`, `--obs`); on Results a UI Difference counts under 「Needs attention」, shows its Problem block and its
+  eBugs and is in the 「with no eBug」 filter, and an Observation does none of that. **Other results.** A newest result
+  that is none of the five the columns count (Inconclusive, or a word of a results.csv written outside the log) is
+  in `latestTally` › `other` and `others` (by word). The Dashboard says it under the table's name, in the line of
+  facts: 「2 other results」, a link to Results' `res=other`, with each word's count on hover; the bar's label names
+  them apart from 「not run」. On Results such a word has a chip, a share of the bar and a filter after the log's
+  own, in the colour of Inconclusive, with a hover that says it is not one of the log's words, and counts under
+  「Needs attention」; 「Other」 is drawn when the address asks for it or when it groups more than one word.
+  **Unreviewed tables.** A table with no approved version and a run shows that run's results against its newest
+  draft's rows (`draft_results`, `draft_cases` in `/boards.json`; never in `latest`): its figures in the muted
+  colour, an apricot 「Unreviewed table」 badge beside the draft link, and nothing of it in the group's total, the To
+  do figures or a version's header. Results reads the same draft for its case text and 「Latest results」 and says
+  「Table not reviewed yet (draft …)」 in the line under the run. Once the table is saved the approved rows count as
+  before and a later draft is never read for results (`lib/boards.ts` › `latestTally`, `draftCases`;
+  `boards-page.tpl` › `COLS`, `subLine`, `tableLine`, `resultBar`; `results-page.ts` › `draftOf`;
+  `results-page.tpl` › `RES`, `shownRes`).
 - **Design tab: filed eBugs where they came from (user, 2026-12-02).** Like Results shows a failed case's eBugs, each
   Design item shows the eBug it became once its batch is filed (「Filed as DRA…」, or 「Already filed as」 the ticket it was
   left off for), linked to eCL, and each screen card counts its eBugs; read from the batch's files by
   `lib/design-ebugs.ts`, nothing recorded by hand. The [UI] eBugs filed from spec agent v2 runs instead are one folded list
   below the usage box (status, title, cases opening Results), so the Dashboard's Design bugs figure, which opens the
   Design tab, finds all of them there.
+- **Design Save never drops a line silently (2026-12-29).** The page's Save runs `design.ts decide|scope --strict`: a
+  line that cannot be read or applied to this table's own plan fails the whole save, nothing is written, the page
+  shows the server's `skipped:` lines under 「Could not save」 and keeps the reader's choices. A screen only the twin
+  platform's plan lacks is saved for this platform and named in a notice before the reload (`skipped` in the answer
+  of `apply/scope`). Run by hand without `--strict`, a line left out stays a note beside the rest.
+- **Design item ids are not one word (2026-12-29).** `extra:<label>` and `unspecced:<label>` carry the app's own text
+  (spaces, colons, `|`, even a verdict word); `design.ts decide` takes as the id the longest one the screen has in
+  compare.json or findings.json that is followed by `: <verdict>`, and the page splits its `run|screen|id` key on the
+  first two bars only.
+- **A reason needs a verdict (2026-12-29).** On the Design comparison a reason is kept only while the item's verdict
+  is bug, OK or N/A; going back to a question or unreviewed item drops it, so Save counts only what can be saved.
+  An item that has a saved reason shows its field whatever the verdict: what is typed there before a verdict is
+  pressed is kept in this browser, not counted and not sent, and a Save of other decisions leaves it (`decSends`).
 - **Results: one run menu, two tool rows (user, 2026-12-03).** The run is one dropdown (「Latest results」, then every
   run newest first with its date and size), not a card per run: with seven runs the cards had grown to two rows. A
   page opened with no run named shows Latest results, whose line names the runs its results come from (「from R5」).
@@ -604,8 +852,9 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   a table's Open questions sit on Cases above the table with answer boxes, applied as rulings (`SKILL.md` step 4,
   Question answers). PM questions show their local Knowledge Center delivery state or verified question number
   here (2026-12-22). A page load or Save never sends a question to Knowledge Center.
-  **Anyone who has the page open may save an answer (user, 2026-12-28)**, from another computer and on the hub; the
-  table's Save stays with the computer running the server. A saved answer is read as text with an **Edit** button
+  **Anyone who has the page open may save an answer (user, 2026-12-28)**, from another computer and on the hub; and since
+  2026-12-29 (user: 「save should be made to work on any computer like the pm question save, same for other buttons」)
+  the table's Save too, like every other write a page makes (*Saves from any computer and on the hub*, below). A saved answer is read as text with an **Edit** button
   (the box returns with Cancel; saved empty, the answer is removed; an applied answer that is changed is open again).
   An edit started from an answer somebody else has changed since is not written: the page says so and keeps the text.
   On the hub an answer goes to the hub's state folder (`answers/<product>/<feature>.json`), never into the pushed
@@ -628,7 +877,9 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   `/boards.json?v=<its version>` (204 while the list is the same) and redraws inside `cbQuiet`, so only the nodes
   that differ are touched and focus, selection, a typed comment, folds and the search stay; version sections and
   feature rows carry ids (`s-…`, `r-…`) so they are kept as nodes, and the first row in view is put back where it was
-  when rows came or went above it (`redraw` in `boards-page.tpl`); an open hover menu is waited for. A hidden tab
+  when rows came or went above it (`redraw` in `boards-page.tpl`); an open hover menu is waited for. The patcher
+  reads a textarea's new text before it moves the new nodes in, so a box drawn empty keeps what was typed into it
+  (2026-12-29, `QUIET_JS` in `pages.ts`). A hidden tab
   asks for nothing and catches up when shown. The 10 s read while a run is going stays. **One build for everyone:**
   the lists are built once and kept until `dash` moves, at most 10 s while a run is going and a minute otherwise
   (a run going quiet, the day turning over), never while a page is writing a change (`boardsLists` in `pages.ts`):
@@ -644,7 +895,8 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   dialog or menu is open, with the scroll position kept (`cbFresh`, `cbReload`). Cases and Design hold unsaved edits
   and keep the button (a page can say otherwise with `SPEC_AGENT_V2.busy`); the Dashboard waits for a comment being
   written. Any other scripts change, and a server that started again, only makes open pages read their data again:
-  no button.
+  no button. A scripts change does not stop a page process that is answering a write (a Save, answers, Design's
+  decisions); it is marked and stops when that request is answered (`staleStop` in `pages.ts`, 2026-12-29).
   **Cases updates in place while nothing is unsaved (user, 2026-12-21).** The page takes new data like the others
   (`review.ts` `/data.json`, `applyData` in `templates/table.html`), the row being read staying where it is inside
   the table's own scroll box; with an edit, a deletion or a new-case note not saved yet it changes nothing and the
@@ -656,6 +908,17 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   rows themselves changed, it asks whether to drop the edits for the current cases or keep them for 「Copy
   decisions」. Nothing is written either way (`review.ts` `save`, 409). The template is outside `scripts/`
   (`templates/table.html`): `pages.ts` watches that folder too.
+  **After its own Save (2026-12-29).** A Cases page takes an update as that Save only when the version is the one it
+  saved and the rows file hash (`src`) is the one it already has; a draft rewritten on disk since shows the Reload
+  button and the next Save is refused with 409 (`ownSave` in `templates/table.html`). A draft reads 「Saved as version
+  N」 only while `draft.csv` is still what was approved: a draft's Save keeps the file's hash in `manifest.json` as
+  `draft_src` (`Manifest` in `lib/library.ts`; taken with CRLF folded to LF, since it travels in git and a checkout
+  may convert line ends), and `review.ts` compares it. A manifest without it (every table saved before 2026-12-29) is
+  decided from the files: saved only while the draft's rows, less the ones it marks removed, are the rows of
+  `cases.csv`; a draft approved with edits made on the page then offers Save again, which writes the same version.
+  A working copy's edits are kept per approved version, and the key moves at the Save itself (`rekey`), not at the
+  next in-place update; its rows are then measured from what was saved (`rebase`), so a row saved just before is not
+  「edited」 again after one more edit and a reload.
   **Images are sent with `sendFile` (2026-12-21).** A page's server sends a screenshot, a board or its small copy
   with `scripts/lib/send-file.ts`: streamed, with its length and date, and answered 304 with no bytes when the
   browser's copy is still the file. Never `res.end(readFileSync(image))`. Pages are compressed off the server's own
@@ -669,19 +932,41 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   computers for nothing unless a passcode is set: `--passcode <code>`, or on the hub `hub.ts on --passcode <code>`
   (`--no-passcode` drops it). This computer never needs one (`lib/passcode.ts`). Startup and discovery
   report only whether a passcode is required. Keep its value out of logs and status responses.
+- **A push's scope, and what a dry run says (a colleague's feedback, passed on by the user, 2026-12-30).** A first
+  push of one desktop run would have sent 143 files, the feature's spec originals and analysis files among them, and
+  the dry run said only the total. **Scopes:** `hub.ts push <product>/<feature>/<platform>` sends one table (its
+  platform folder and AT folder: no `specs/`, not the other platform); `--run <run dir>` sends the run, its plans
+  and the table it ran (`cases.csv`, `manifest.json`; for a table not saved yet its drafts' `draft.csv` and
+  `spec.json`), so a run sent alone still lists on the hub's Dashboard. **A dry run lists** how many files are new
+  on the hub and how many are newer here, where they are (each run, eBug batch or spec set with count and size),
+  then each file as new or newer with its size, 200 of them unless `--all`. **`--offline`** lists what the scope
+  holds with the hub not asked (no network, no hub named): every file, since what the hub has cannot be known; a
+  dry run that cannot reach the hub names this command. **How a computer sends is its own setting (user, the same
+  day).** Asked whether a push should wait for a yes, the user kept the rule (files go by themselves, nothing is
+  confirmed) and let each person change it for their own computer: `settings.json` › `hubSend`, set with `node
+  scripts/hub.ts send <always|ask|manual>` or on **Settings › This computer › 「Files to the hub」** (three choices:
+  By itself, Ask me first, By hand only; a line that says what each does; 「Saved」 beside them). `ask` and `manual`
+  stop every background push from that computer; in `ask`, `hub.ts push` lists and sends only with `--yes`. The
+  section shows where a hub is named, is changed only from the computer itself (`POST /settings/hub-send` refuses
+  the others, and a visitor from another computer sees the choices disabled with a line saying so), and is not
+  offered on the hub's own pages, which send nothing. The rules an agent follows (which scope, what to do under
+  each setting, what `SPEC_AGENT_V2_NO_HUB` turns off) are in `spec-agent-v2/references/hub.md` (`lib/hub.ts` ›
+  SCOPES, LISTED, HOW THIS COMPUTER SENDS).
 - **The hub (user, 2026-12-11).** One computer holds every computer's files and hosts the pages, so its Dashboard is
   the complete one. **Files travel by rsync over SSH, never by git** (user, the same day: "it shouldn't be using git
   to sync"; expected on the hub: logs, key images, cases, results, design boards): `node scripts/hub.ts push` sends a
   checkout's `library/` and `at/`, git-ignored files included, `-a -u` with no delete, so a file newer on the hub is
-  never replaced; session and pid files, app builds and evidence ZIPs are left out; each push leaves a mark the hub's
+  never replaced (and a file git wrote never goes over work git never had: 2026-12-30, next line); session and pid files, app builds and evidence ZIPs are left out; each push leaves a mark the hub's
   `hub.ts` lists. **The hub's folder** (`hub.json` › `folder`, `~/spec-agent-v2-hub`) is its own clone, not a working
   checkout: sparse, with `library/` and `at/` outside git's hands, so git only keeps the code on `origin/main`
   (`lib/hub.ts` › `pullOnce`, fast-forward only, every 5 minutes from the server) and never meets the synced files.
   **A computer marks itself** (`hub.ts on`: its own `settings.json`, a passcode only if its owner chose one; nothing in git can make a
   hub); **where the hub is, is committed** (`hub.json`: address, SSH account, folder; never a passcode or key).
-  `hub.ts serve` runs `pages.ts --hub` from the folder: `--lan` (with that passcode, if any) on the address's port, and
-  table saves are refused there. The hub stores its own To do comments, requests and step marks, and the answers
-  readers save to Open questions (Live pages, above). A plain `pages.ts` on the same
+  `hub.ts serve` runs `pages.ts --hub` from the folder: `--lan` (with that passcode, if any) on the address's port. Every
+  write its pages make is saved in the hub's own folder at once and travels back to the working computers (user,
+  2026-12-29: *Saves from any computer and on the hub*, below; until then table saves were refused there). The hub
+  also stores its own To do comments, requests and step marks, and the answers readers save to Open questions (Live
+  pages, above), in its state folder. A plain `pages.ts` on the same
   computer stays that checkout's own server on the next port.
   **One start for both, and while a run is going (user, 2026-12-17).** `node scripts/pages.ts --hub` from a working
   checkout on the hub computer keeps that checkout's own pages and starts the hub's beside them (`hub.ts on
@@ -704,6 +989,153 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   pulls again before each new try, so a fix on main still arrives. Not built yet: a key limited to the hub's folder for the SSH account, a way in from
   outside the office network, a limit on how long the hub keeps originals; and still: the state folder's data (To do
   summaries and comments, crash readings, known bugs, AT and Skip marks) and runs in progress reaching the hub.
+- **A file git wrote goes only over a copy git knows (2026-12-30).** rsync `-u` believes a file's time, and git
+  gives every file it writes the time it wrote it, so after a pull (a checkout, a stash, a reset, a fresh clone or
+  worktree) committed content looked newer than what another computer sent to the hub after that content was made.
+  Found on the hub computer that day: a push after a pull of 7 commits would have put the committed
+  `library/pdr/summary.android.json` and `knowledge/inbox.md` (committed 09:52 UTC the day before) over the hub's
+  copies of 10:48 and 10:27, another computer's work that git never had; it was stopped by hand.
+  **The rule** (`lib/hub.ts` › PULLED, inside `pushOnce`, so the pushes a running `pages.ts` and a run start by
+  themselves follow it too): a tracked file with no change against HEAD whose time is later than the commit that
+  last changed it was written there by git. It is sent where the hub has no copy, the same content, or an earlier
+  committed version of that file (one of the versions in this checkout's history of the path: the checkout's is
+  then the later one, whatever the two times say). Over any other copy it is not sent: that copy is work git never
+  had, it stays with its time, and the push's line counts the files held back and names the first three
+  (`--dry-run` says the same and lists every name). Untracked files, changed files, and a file written and then
+  committed on this computer (older than its commit) go by their time as before.
+  **Why not the commit's time.** 「Use the time of the last commit instead of the file's」 was weighed and not
+  taken: a day's files are committed here in one commit, so content written at 08:00 and committed at 11:00 would
+  still replace another computer's work of 09:00; and a copy the hub got from a pull before this rule carries that
+  pull's time, later than the commit of the version that should replace it. Content decides, times do not.
+  **What the hub holds** is read in its folder on the hub computer and asked of its pages from any other: `POST
+  /__copies` with the paths, answered with each file's content as git names it (files under `library/` and `at/`
+  only, nothing through a link; behind the passcode like `/__saves`; it changes nothing). A hub that cannot be
+  asked (pages off, code from before this, a passcode) keeps those files out of that push, the line says why, and
+  they go with the next push that can ask. **Also:** the roadmap's own output (`releases.json`, a feature's
+  `release.json`) is held the same way and counted apart, since the hub reads the sheet itself; a person who looked
+  at both sends git's version with `node scripts/hub.ts push … --git-over-hub` (never a background push); a file a
+  person kept with `hub.ts saves keep` is sent. **Cost:** one more rsync dry run per push, and git (one `ls-files`,
+  one `diff`, one `log`) only when that run names a file: on a 12,000-file library 0.4 s more for everything, 0.05 s
+  for one feature; a fresh clone's first push compares every file once (about 5 s). **Not covered:** a rebase made
+  on this computer gives its own commits' files the time of the rebase, so they go by time as before; and a file
+  that is sent still carries the time git wrote it, so work another computer wrote before that time and sends
+  later is refused as 「newer on the hub」 and named there, as it always was.
+- **Saves from any computer and on the hub (user, 2026-12-29).** The user: 「save should be made to work on any
+  computer like the pm question save, same for other buttons」; where a Save made on the hub should go: 「save it on
+  the hub, is it possible to send a https package back or something to the related device to mark them saved?」;
+  which of the buttons the hub refused: 「All of them」. This reverses the earlier lines that kept the table's Save
+  with the computer running the server, refused table saves and library marks on the hub (「The hub saves nothing」)
+  and made Design's buttons copy there.
+  **Who may write.** Every write a page makes is accepted from any computer that has the page open, on a working
+  computer's pages and on the hub: the table's Save, Design's decisions and scope, AT mark, Not AT-capable, Confirm
+  AT, Skip, Link job, a CS issue's version and category, the escaped bugs' tags. Unchanged: nothing from a page of
+  another site (`crossSite`), JSON only where the page sends JSON, the passcode session where one is set, the size
+  limits (Save and Design bodies 24 MB). 「This computer」 (`atThisComputer` in `lib/local.ts`) still decides what
+  the owner alone may do: delete any To do comment or wish, hand over a run plan, skip the passcode. pages.ts marks
+  what it forwards for a reader on another computer with `x-spec-agent-v2-remote: 1` (a page's own server sees every
+  request as loopback) and drops a client's own copy of the header otherwise; naming oneself remote only gives
+  rights up.
+  **Whose name.** A write from another computer, or any write on the hub, is recorded under the name its reader
+  typed, never silently the owner's; with no name it is 「someone on another computer」 / 「someone at the hub」
+  (`writerName`). The pages remember one name per browser (`spec-agent-v2-q-by`: `cbBy`, `cbByKeep` in
+  `page-shared.js.tpl`), the same the answers and comments use. **It is set on Settings › Your name, and no page
+  carries a standing field for it (user, 2026-12-30:** 「putting it on every page looks really bad」**; from 2026-12-29
+  until then the Dashboard, Cases, Design and the AT pages each did).** With none set, and only when `remote` or `hub`,
+  Cases and Design ask for it once at Save and keep it (not given: nothing is saved); the Dashboard's and the AT pages'
+  marks (`markBy`, `cbBy`) go without one. Design sends it as `x-spec-agent-v2-by`, URI-encoded, passed on as
+  `design.ts decide|scope --by`. The forms that sign a comment, a wish or an answer keep their own field. Where it is kept: a table Save in
+  `manifest.json › approved_by`, its history entry and the decisions log (`saved_by`); Design in `findings.json ›
+  decided` (`<name> <day>`) and `plan.json › scope_review.by`; `cs-corrections.json` and `escapes.<platform>.json`
+  in the mark's `by`; the other marks in the hub's journal only. The owner's own write on a working computer is
+  recorded as before (`user`, no `approved_by`).
+  **On the hub** a write is saved at once in the hub's own folder, where that write normally goes (all of them under
+  `library/`), so every reader of the hub sees it, and pages.ts puts it in a journal: it looks at the files that
+  kind of save may touch before the write and again after (whichever process writes: review.ts, design.ts or
+  pages.ts itself), one write at a time, and keeps what changed as one entry in `<state folder>/hub-saves/` (who,
+  what, each file's hash before, its new bytes and its time on the hub; 45 days). A stale Save is refused 409 against
+  the hub's own files as anywhere. A Save is checked whole before anything is written (rows with an ID, notes that
+  are text, and, from another computer or on the hub, the table it started from: 400 otherwise); its body is taken
+  whole first, counted as it arrives (24 MB, also for a body sent in chunks: 413) and within 20 s (408), so the
+  turn every hub write waits for is held only while the page's server works. A write its server refused or failed
+  is not a save: the hub puts the files back as they were and journals nothing. One table page serves every
+  reader, so the same version is written again only by the same writer going on; another writer makes the next
+  version, with the one before copied to `history/`.
+  **The way back.** The hub cannot reach a working computer, so they ask, as for answers: `GET /__saves?after=<n>` on
+  the address in the committed `hub.json`, plain http on the office network, the same passcode rule as
+  `/__answers` (a hub that asks other computers for a passcode answers 401 and nothing travels back). Asked by
+  `hub.ts push` before it sends, by a running pages server 20 s after its start and every 2 minutes, and by
+  `node scripts/hub.ts saves`. An entry is applied whole or not at all (a table Save is cases.csv, manifest.json,
+  history/, decisions, the Excel and HTML views, the feature README). Per file: already the hub's, nothing; still
+  what the hub's save started from, the hub's bytes with the hub's time (so rsync `-u` sees one file); a view built
+  from the others, replaced; a JSON file of many marks that differs, only the marks the hub changed are set, each
+  only where this computer still has what the hub had (a table's AT mark and its job link are one mark per
+  platform: opposite decisions of the same day are a conflict, never a mix of fields); a file a later save already
+  settled here, nothing. Anything else is this computer's own newer work: **a conflict**. Nothing of the entry is
+  written, the computer keeps its own, the conflict is kept in `hub-saves-taken.json`, looked at again at every
+  fetch (the entries are asked for by id, `GET /__saves?ids=`), shown by `node scripts/hub.ts`, in the server's log
+  once and on the pages, and its files are left out of that computer's pushes until a person chooses:
+  `node scripts/hub.ts saves take <id>` (the hub's; a design decision, an AT mark and a job link are taken whole)
+  or `saves keep <id>` (this computer's, which the next push sends). `take` never puts an older save over a newer
+  one: files a later save settled here are left alone, and an older conflict leads on to the later ones. A conflict
+  that a later save, taken or kept, covers is one no longer. **Behind is not a conflict of two versions**: a
+  checkout whose table is an earlier version of the one the hub saved (its manifest is in the saved manifest's
+  history) is told `BEHIND`, its files stay out of its pushes, and `keep` is refused (`keep <id> --older` insists).
+  After each fetch the computer tells the hub what it did with each entry (`POST /__saves/ack`), which only
+  informs: the lists on the hub's pages are what the computers reported (a name is not taken over from another
+  address within a day).
+  **Taken is checked again.** A save a checkout took is a change to tracked files, and `git checkout`, `stash` or
+  `reset` puts the old files back with new times, which the next push would send over the hub's save. So every
+  fetch (and so every push) compares the files of the newest save taken per file with what they were left as: back
+  at what they were before the save (or at an earlier state the journal knows), applied again and said; changed to
+  anything else, this checkout's own later work, which goes to the hub as before; a mark this computer's own pages
+  set or took off since is its own too. A taken save is uncommitted in every checkout until one computer commits
+  it: `node scripts/hub.ts` and `hub.ts saves` name those files and the way out (commit on one computer; on the
+  others stash or check the files out before `git pull`, nothing is lost, the next fetch puts back what the pull
+  did not bring).
+  **A push that could not ask.** `hub.ts push` reads the journal first. When it cannot (the hub's pages are down or
+  did not answer, another fetch is going), the files a hub save could own (`SAVE_GLOBS`: tables, their views, the
+  marks) stay out of that push and one line says so; results, screenshots and the rest go. A hub whose pages run
+  code from before the journal has no save to replace, so everything goes. On the hub, a file of a save that a
+  push put back to what it was before it (a checkout that never took the save) is named in `node scripts/hub.ts`
+  and on the pages, and `node scripts/hub.ts saves restore <id>` puts the save back.
+  **Safety of the way back.** A fetched entry writes only the files its kind of save writes (`RULES` in
+  `lib/hub-saves.ts`, one pattern list per kind, all under `library/`; a page that starts writing another file gets
+  a pattern there), never through an absolute path, a backslash, 「..」 or a link (on the way or as the file), only
+  plain files inside `library/` or `at/`, and only bytes whose hash is the one the entry names; the same patterns
+  choose what the hub journals. No write a page makes goes to `at/` or to a mark file of the state folder today, so
+  no pattern names them. What the hub's address answers is not believed as it is: an answer is read to a size
+  limit, an entry that is not shaped as one (or of no known kind) is refused by itself and the later ones are still
+  taken, a file's time is never later than now, and a feature's README comes only with that table's own files. The
+  files are written beside their places first and then moved in (`*.hubsave.tmp`, never pushed), with a note in the
+  state folder that lets the next fetch finish an apply a stopped process left half done. rsync pushes keep a newer
+  file on the hub, and `tidy` and `mergeState` touch neither a saved file nor the journal.
+  **Who else can write through these routes.** Design's decisions name a run of the table by its name only (never a
+  path: a block line naming a folder elsewhere fails the save). 「Link job」 from another computer or on the hub
+  takes a suite folder, or a job address on a Jenkins this checkout already names (a suite of `product.json › at`,
+  an origin in this computer's credentials file, `JENKINS_URL`); `JENKINS_USER` / `JENKINS_TOKEN` and `RP_TOKEN`
+  go only to such an address (`lib/at-results.ts › trustedOrigin`), never to whatever a table's `at.json` holds.
+  **What the pages show.** On the hub: the newest save with the computers that have taken it, have not yet, or are
+  in conflict or kept their own, earlier ones folded (Cases in the footer beside Save, `hubLine` in
+  `templates/table.html`; Design under the tools of both views). **On the Dashboard and the AT pages it is one small
+  button in the top bar (user, 2026-12-30:** 「putting it there is taking up too much space」**):** 「Hub saves 3」 opens
+  a list of the saves, each with what it was, when, by whom, who has taken it and who has not (short computer names, the
+  whole one in the hover); on a working computer it is 「1 hub save not applied」. It takes the warning colour when a
+  save needs a person and is not there with nothing to say (`cbHubBox`, from `cbHubLines`, in `page-shared.js.tpl`,
+  English and 中文). On a hub that asks other computers for its passcode (`hub_state.closed`) the line says that other computers
+  cannot fetch the save, instead of 「not yet taken」; files of a save that a push put back (`replaced`) are said in
+  the warning colour with the restore command. On a working computer: each hub save it could not take, in the
+  warning colour, with `node scripts/hub.ts saves`. `hub` and `hub_state` count in the __check version, so an acknowledgement redraws the line. No served page
+  says it cannot save; a page opened as a file from disk cannot, and says so.
+  **Not part of it:** To do comments, step marks, 「Ask for an update」, wishes and Open-question answers stay in the
+  state folder of the server that took them, as before. Known limits: a hub with a passcode gives working computers
+  nothing back until they can sign in (to be decided: its pages say so, and a push to it sends everything all the
+  same, so a table or mark saved there can be replaced by a checkout's file; the hub names the ones a push put back
+  and `saves restore` returns them); a checkout that runs code from before this never asks, with the same effect;
+  a checkout that is behind by a version the journal and the saved manifest's history do not know reads as a
+  conflict; a mark taken from the hub and put back to exactly what it was before by hand or by a script (not on
+  this computer's pages) is taken for a file that went back, and set again; two computers with marks of their own
+  in one mark file still replace each other's file on the hub by rsync; the journal's labels and a conflict's
+  reason are English.
 - **Full images where things are compared (user, 2026-11-06).** Coverage boards and Design comparisons stay full quality and
   load in the background behind a small copy; only Design's screen cards use the small copy itself.
 - **Usage table stays on top (user, 2026-11-06).** Progress and Design open with the time and plan usage, clear and
@@ -818,7 +1250,8 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   `lib/wishlist.ts`, `scripts/test/wishlist.test.ts`).
 - **Skipped roadmap items (user, 2026-12-08).** A roadmap item with no table that the team will not give cases
   (small enough, or another reason, to be tested by hand and filed by hand) is marked skipped, per product and
-  platform: 「Skip」 beside its 「No table yet」 line on Agentic runs (this computer only; it asks for the reason,
+  platform: 「Skip」 beside its 「No table yet」 line on Agentic runs (from any computer that has the page open, and on
+  the hub, user 2026-12-29; it asks for the reason,
   optional, and offers an Undo) or `node scripts/skip.ts <product> <platform> "<item title>" [--note "<why>"]`
   (`--off` lists it again). The mark is `library/<product>/skipped.json`, committed (`lib/skipped.ts`); it follows the
   item by its title whatever version the roadmap moves it to, and each platform is its own. On Agentic runs a skipped
@@ -843,6 +1276,10 @@ code named in each is where it lives.
   come as id, result and why Blocked only; a segment's rows are fetched when it is opened, picked at the top or
   reached by a case link (`segment.json?phase=&seg=`, `plan-page.ts` `slim`), and again only when they changed. The
   static `plan.html` keeps every row inline.
+- **Results: a run that could not be read (2026-12-29).** Only a list of cases from an ok answer is kept as a run's
+  cases; a refusal (sign-in ended, the run gone, the server stopped) leaves the page on the run it shows, names the
+  run in the header's note in both languages, and the next choice of that run asks the server again (`ensure`, `have`
+  in `results-page.tpl`).
 - **Progress asks again by itself only while a run is going (2026-12-28).** Every 10 seconds while the newest run
   activity (recorded steps and the transcript messages counted for the run) is under 15 minutes old, once a minute
   while the current run still has cases to run, otherwise not at all; a change of the files still arrives at once by
@@ -867,25 +1304,43 @@ code named in each is where it lives.
 - A tab that cannot open (no run plan yet, or a page that failed to start) is a greyed name that takes keyboard focus
   and shows its reason as text of the bar on hover, focus and tap, in English and 中文 and in plain words; file names,
   flags and a failed start's error go to the server's log, never to a hover title (2026-12-28).
-- On the hub no mark kept in the library is saved, from the hub's own computer either: AT mark, Not AT-capable,
-  Confirm AT, Skip, Link job, a CS issue's version and category, and the escaped bugs' tags are refused with 「The hub
-  saves nothing」, and the pages are told so (`edit` in boards.json, `local` in the AT pages' data, `can_set` in
-  quality.json); `local` alone still means the pages computer, which may delete any To do comment (2026-12-28).
+- Every mark kept in the library is set from any computer that has the page open, and on the hub (user, 2026-12-29;
+  reverses the 2026-12-28 line that refused them on the hub with 「The hub saves nothing」): AT mark, Not AT-capable,
+  Confirm AT, Skip, Link job, a CS issue's version and category, and the escaped bugs' tags. The data still carries
+  the flags the page scripts read, all true on a served page (`edit` in boards.json, `local` in the AT pages' data,
+  `can_set` in quality.json), beside `hub`, `remote` (per reader, the AT pages' data too) and `saves`; `local` in
+  boards.json alone still means the pages computer, which may delete any To do comment or wish. 「Confirm AT」 on the
+  AT pages is never dimmed and no page says it cannot save (*Saves from any computer and on the hub*, above).
 - Every request that is not a GET or HEAD is refused when it comes from a page of another site (Sec-Fetch-Site other
   than same-origin, or an Origin whose host is not the Host asked; `crossSite` in lib/local.ts), on the pages server
   and on review.ts and design-page.ts alone; requests with neither header (curl, scripts, agents) pass as before. The
   Dashboard's POST routes and a table's Save are taken as application/json only (415 otherwise); a new POST route is
   added to JSON_POSTS in pages.ts and its page sends that header. A run plan is handed to a running server (GET
   /__hub?feature=…) only with the x-spec-agent-v2-hand-over header (2026-12-28).
-- A page told it cannot save (the hub, another computer) is told so in all three places its data comes from: the page,
-  data.json and the in-place update's data (__check?data=1) (2026-12-28).
-- Once a sign-in has ended, background requests answer 401 as JSON ({error, signin:true}); the Dashboard then shows
-  「Signed out · Sign in again / 已登出 · 重新登入」 in its top bar, which opens the sign-in in a new tab so typed text is kept
-  (2026-12-28).
+- What the pages server adds to a Cases or Design page's data is added in all three places the data comes from: the
+  page, data.json and the in-place update's data (__check?data=1) (2026-12-28). Since 2026-12-29 (user) that is never
+  「cannot save」: every served page has `save` true and `save_off` no longer exists. Added are `hub` (these are the
+  hub's pages), `hub_state` (on the hub the newest saves of this table with the computers that took each; on a
+  working computer the hub's saves it could not take) and, per reader and outside the __check version, `remote` (the
+  reader is on another computer, so Save asks for a name). They go in as the last members of the data object (the
+  last of a repeated name wins), for the page in the literal after 「const D=」 / 「let D =」, never by replacing a
+  member of the body (`addJson`, `addPage` in pages.ts). Only a page opened as a file from disk cannot save, and it
+  says so truthfully: Cases beside the Save button and in the note under the table, Design in the title of its
+  buttons, which then copy the block (`CANSAVE` in `templates/table.html`; `canSave`, `noSaveFile` in
+  `design-page.tpl`). At phone width the Cases footer stays one row of buttons.
+- Once a sign-in has ended, background requests answer 401 as JSON ({error, signin:true}); the Dashboard and the AT
+  pages then show 「Signed out · Sign in again / 已登出 · 重新登入」 in the top bar (`cbSignin` in
+  `scripts/page-shared.js.tpl`), which opens the sign-in in a new tab so typed text is kept (2026-12-28); a button
+  press refused this way says to press it and try again, never to reload (the server's own sentence, which says
+  reload, is replaced on the page; 2026-12-29).
 - A page's process that sends nothing for 120 s, stops before its answer is whole, or does not start within 60 s is an
   error for the request (one retry for a page load), never a wait without end; a page answering a request is not
   stopped to make room for another; page processes start with Node's compile cache
   (node_modules/.cache/spec-agent-v2-compile) (2026-12-28).
+- A write (any request that is not a GET or HEAD) to a page whose process is not running is refused 503 as JSON
+  ({error: "Nothing was saved: ..."}), and one cut off mid-answer 502 as JSON that says to reload to see whether it
+  was saved; a GET still gets the 「not available」 page. Save reads its answer through `saveReply`
+  (`templates/table.html`), which gives a sentence for an answer that is not JSON (2026-12-29).
 - /quality.json is built once per product and platform for everyone and kept until the quality, dash or crash stamp
   moves, a minute at most; `can_set` is added per request (2026-12-28).
 - Text on an accent or status fill (2026-12-28): a rule that puts text on a token background (`--accent`, a status or
@@ -893,9 +1348,9 @@ code named in each is where it lives.
   defined in `scripts/page-shared.css.tpl` (white in the light palette, the dark page background `#111a1b` in both
   dark blocks, 4.5:1 or more (AA) on every dark fill), and a page with a palette of its own (the QA Report page)
   defines its own. White stays only on fixed dark backgrounds.
-- The scope button, like the decisions button, saves only when the page can (`canSave`: served live and `save` not
-  false); on the hub and from another computer it copies the DESIGN SCOPE block instead, and the page's `save` flag is
-  kept when its data is updated in place (2026-12-28).
+- The scope button, like the decisions button, saves wherever the page is served, the hub and another computer
+  included (user, 2026-12-29; `canSave`: served live, `save` not false, not `file:`, decided once at load); only a
+  file opened from disk copies the DESIGN SCOPE block instead. The in-place update takes the new data as it is.
 - Every page sets `document.documentElement.lang` (`zh-Hant` / `en`) when the language changes, and the aria-labels of
   unlabelled menus follow the language; Design and the sign-in page do so since 2026-12-28.
 - Coverage's unmatched-taps list ends with 「The first 400 of N are listed.」 when the page carries fewer than the

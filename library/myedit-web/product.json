@@ -1,7 +1,14 @@
 {
   "name": "MyEdit Web",
+  "roadmap": {
+    "_note": "The Kanban roadmap tab this product's releases and items are read from (user, 2026-12-29): scripts/roadmap.ts and the pages server read its CSV export (no sign-in; lib/roadmap.ts says how the tab is read). The tab has no OS column: a web product, so every release is listed under each of platforms (web on PC and Mac). platforms here, on the roadmap itself, is what keeps a tab with no OS column off the other platforms. The MyEdit App Kanban tab of the same workbook (iOS, Android) is not read. The tab's release rows hold people's names beside effort sizes in the Features/Tasks cell: they are not items (no category) and nothing of them is kept.",
+    "sheet_id": "125YKSjlJHrdyP2rj_IJR3wzLOf0V6psiG8jwLnxZ_nQ",
+    "tab": "MyEdit Web Kanban",
+    "gid": "0",
+    "platforms": ["pc", "mac"]
+  },
   "cs": {
-    "_note": "Customer support on the Dashboard's Released versions tab (user, 2026-12-21). MyEdit has no table, roadmap or eCL product here yet: this file exists for its support report and suggestion sheet. The report counts every environment together (web on PC and Mac, the mobile apps), so it covers all four platforms and is shown as combined on each.",
+    "_note": "Customer support on the Dashboard's Released versions tab (user, 2026-12-21). MyEdit has no table or eCL product here yet (its roadmap since 2026-12-29, above): this block is its support report and suggestion sheet. The report counts every environment together (web on PC and Mac, the mobile apps), so it covers all four platforms and is shown as combined on each.",
     "reports": [
       {
         "id": "desktop-weekly",

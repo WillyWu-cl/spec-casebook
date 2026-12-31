@@ -116,7 +116,7 @@ switch (cmd) {
     const notRun = results(orderRun).filter(r => !ran(r)).length;
     console.log(notRun ? `  ${orderRun} still has ${notRun} rows 「Not run」: the run is not finished.` : `  ${orderRun}: every row has a result.`);
     for (const p of ['P1', 'P2', 'P3']) { const c = byPriority(p), n = (re: RegExp) => c.filter(r => re.test(state(r.ID))).length;
-      console.log(`  ${p}: ${c.length} cases · Pass ${n(/^pass/i)} · Fail ${n(/^fail/i)} · Blocked ${n(/^block/i)} · no result ${n(/^not/i)}`); }
+      console.log(`  ${p}: ${c.length} cases · Pass ${n(/^pass/i)} · Fail ${n(/^fail/i)}${n(/^ui difference/i) ? ` · UI Difference ${n(/^ui difference/i)}` : ''}${n(/^observation/i) ? ` · Observation ${n(/^observation/i)}` : ''} · Blocked ${n(/^block/i)} · no result ${n(/^not/i)}`); }
     const other = rows.filter(r => !['P1', 'P2', 'P3'].includes(r.Priority)).length; if (other) console.log(`  other priorities: ${other} cases`);
     const withEls = runs.filter(r => existsSync(join(runsDir, r, IOS ? 'taps.jsonl' : 'actions.jsonl')));
     if (IOS) console.log(withEls.length ? `  Elements recorded (taps.jsonl) in: ${withEls.join(', ')}` : '  No run has taps.jsonl: only the commands in activity.log are known, so `id` presses give accessibility ids, `lbl` gives a text and `tap X Y` gives nothing; take those from the AT reference or a page source.');
@@ -141,8 +141,9 @@ switch (cmd) {
       const l = latest.get(r.ID), res = l?.rec.Result ?? '';
       if (!l) { not_ready.push({ case: r.ID, why: 'no run has a result for it' }); continue; }
       if (/^fail/i.test(res) && failed === 'leave-out') { const b = bugsIn(`${l.rec.Actual} ${l.rec.Disposition} ${l.rec.Evidence}`); not_ready.push({ case: r.ID, why: `failed in ${l.run}${b.length ? ` (${b.join(', ')})` : ''}: left out until it is fixed (user's choice)` }); continue; }
-      if (!/^(pass|fail)/i.test(res)) { not_ready.push({ case: r.ID, why: `${res.split(/[:(]/)[0].trim()} in ${l.run}: the run did not walk it, so nothing is recorded` }); continue; }
-      cases.push({ id: r.ID, priority: r.Priority, section: r.Section, result: res.split(/[\s:(]/)[0], run: l.run, segment: results(orderRun).find(x => x.ID === r.ID)?.Segment || undefined, ebugs: bugsIn(`${l.rec.Actual} ${l.rec.Disposition} ${l.rec.Evidence}`) });
+      // (a UI Difference or an Observation was walked like a pass: its function worked, so it converts; 2026-12-30)
+      if (!/^(pass|fail|ui difference|observation)/i.test(res)) { not_ready.push({ case: r.ID, why: `${res.split(/[:(]/)[0].trim()} in ${l.run}: the run did not walk it, so nothing is recorded` }); continue; }
+      cases.push({ id: r.ID, priority: r.Priority, section: r.Section, result: /^ui difference/i.test(res) ? 'UI Difference' : res.split(/[\s:(]/)[0], run: l.run, segment: results(orderRun).find(x => x.ID === r.ID)?.Segment || undefined, ebugs: bugsIn(`${l.rec.Actual} ${l.rec.Disposition} ${l.rec.Evidence}`) });
     }
     const sel: Selection = { feature, platform: PLATFORM, priorities: want, table_version: readManifest(feature, PLATFORM)?.version ?? null, order_from: orderRun, failed, made: new Date().toISOString().slice(0, 10), cases, not_ready };
     mkdirSync(AT, { recursive: true }); writeJson(join(AT, 'selection.json'), sel);

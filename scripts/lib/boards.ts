@@ -1,5 +1,6 @@
 // What the pages server knows about the library without opening a table: the navigation page's list (a few small
 // files per table, each read once per change), which run plan a table's Progress tab shows, and which drafts are still open.
+import { isBlocked, isFinding, isObs, isPass, isUi } from './results.ts';
 import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { readRecords } from './csv.ts';
@@ -7,11 +8,12 @@ import { readSkipped } from './skipped.ts';
 import { LIBRARY, PLATFORMS, atDir, draftsDir, listFeatures, readManifest, tableDir } from './library.ts';
 import { parseQuestions, readAnswers, readSettled } from './questions.ts';
 import { bugStatus, isOpenStatus } from './ebug-status.ts';
-import { settledBy } from './closed-bugs.ts';
+import { linkedCases, settledBy } from './closed-bugs.ts';
 import { readRegression } from './regression.ts';
 import { atBugFigures, atLink, atReading, readSuites, suiteOf } from './at-results.ts';
 import { tableTr, trInfo } from './tr-info.ts';
-import { roadmapChecked, roadmapConfig } from './roadmap.ts';
+import { roadmapChecked, roadmapConfig, roadmapSources, versionOf } from './roadmap.ts';
+import { products as productFolders } from './profile.ts';
 import { designHomes, designSource as designSourceOf } from './design-home.ts';
 import { designEbugs } from './design-ebugs.ts';
 
@@ -63,7 +65,7 @@ function tallyOf(csv: string, mui = false) {
   for (const r of readRecords(readFileSync(csv, 'utf8'))) { const at = Date.parse(r['Recorded At']) || 0; if (r.ID && (r.Section === 'MUI') === mui && (latest.get(r.ID)?.at ?? -1) <= at) latest.set(r.ID, { at, result: r.Result ?? '' }); }
   const n = (re: RegExp) => [...latest.values()].filter(x => re.test(x.result)).length;
   // recorded: the newest Recorded At among the counted rows (0 when the column is empty), the run's own time
-  return { total: latest.size, pass: n(/^pass/i), fail: n(/^fail/i), blocked: n(/^block/i), recorded: Math.max(0, ...[...latest.values()].map(x => x.at)) };
+  return { total: latest.size, pass: n(/^pass/i), fail: n(/^fail/i), ui: n(/^ui difference/i), obs: n(/^observation/i), blocked: n(/^block/i), recorded: Math.max(0, ...[...latest.values()].map(x => x.at)) };
 }
 
 /** The table's latest run: the one whose newest result was recorded last, each case counted at its newest result.
@@ -151,18 +153,22 @@ export function planned(feature: string, platform: string): { version: string; i
   if (standalone(feature, platform)) return null;
   const file = join(LIBRARY, feature, 'release.json');
   const v = (byFile(file, () => JSON.parse(readFileSync(file, 'utf8')), 'release:') as Record<string, any> | undefined)?.[platform];
-  const m = String(typeof v === 'string' ? v : v?.version ?? '').match(/^v?(\d+)\.(\d+)(?:\.(\d+))?$/);
-  return m ? { version: `${m[1]}.${m[2]}.${m[3] ?? '0'}`, items: Array.isArray(v?.items) ? v.items.map(String) : [] } : null;
+  // the roadmap's own reading of a version (lib/roadmap.ts versionOf; user, 2026-12-29): 17.2 → 17.2.0, a fourth part kept (25.0.10.4)
+  const version = versionOf(String(typeof v === 'string' ? v : v?.version ?? ''));
+  return version ? { version, items: Array.isArray(v?.items) ? v.items.map(String) : [] } : null;
 }
 /** The GM date of each app version of a product, per platform (`library/<product>/releases.json`, from the Kanban
  *  roadmap; user, 2026-11-26). */
 /** Where the product's releases come from and when they were read (the sheet's tab, the date releases.json last
- *  changed, this computer's last read and its error), for the Dashboard's roadmap note. */
-export function roadmapInfo(product: string): { tab: string; url: string; read: string; checked: string; error: string } | null {
+ *  changed, this computer's last read and its error), for the Dashboard's roadmap note. `tab`, `url` and `error` are
+ *  the product's first tab and a read that failed as a whole; `by` (user, 2026-12-29: a product read from several
+ *  Kanbans) says for every platform a tab gives which tab that is, its link, and why it could not be read last time. */
+export function roadmapInfo(product: string): { tab: string; url: string; read: string; checked: string; error: string; by: Record<string, { tab: string; url: string; error?: string }> } | null {
   const cfg = roadmapConfig(product); if (!cfg) return null;
   const file = join(LIBRARY, product, 'releases.json'), rj = byFile(file, () => JSON.parse(readFileSync(file, 'utf8')), 'releases-file:') as any;
-  const c = roadmapChecked()[product];
-  return { tab: cfg.tab, url: `https://docs.google.com/spreadsheets/d/${cfg.sheet_id}/edit?gid=${cfg.gid}#gid=${cfg.gid}`, read: rj?.read ?? '', checked: c?.at ?? '', error: c?.error ?? '' };
+  const c = roadmapChecked()[product], link = (s: { sheet_id: string; gid: string }) => `https://docs.google.com/spreadsheets/d/${s.sheet_id}/edit?gid=${s.gid}#gid=${s.gid}`;
+  const by = Object.fromEntries(roadmapSources(product).flatMap(s => s.platforms.map(p => { const error = c?.errors?.[p] ?? c?.error; return [p, { tab: s.tab, url: link(s), ...(error ? { error } : {}) }]; })));
+  return { tab: cfg.tab, url: link(cfg), read: rj?.read ?? '', checked: c?.at ?? '', error: c?.error ?? '', by };
 }
 export function releases(product: string): { platform: string; version: string; gm: string }[] {
   const file = join(LIBRARY, product, 'releases.json');
@@ -192,6 +198,12 @@ export function caseCounts(feature: string, platform: string): { cases: number; 
   return byFile(csv, () => { const rows = readRecords(readFileSync(csv, 'utf8')).filter(r => r.ID), mui = rows.filter(r => r.Section === 'MUI').length; return { cases: rows.length - mui, mui }; });
 }
 
+/** The rows of a draft that would be its table's cases (no MUI section, none marked removed). */
+export function draftCases(feature: string, platform: string, draft: string): number {
+  const csv = join(draftsDir(feature, platform), draft, 'draft.csv');
+  return byFile(csv, () => readRecords(readFileSync(csv, 'utf8')).filter(r => r.ID && r.Section !== 'MUI' && r.Change !== 'removed').length, 'draftn:') ?? 0;
+}
+
 /** How many of the approved table's cases (MUI left out) have a Pass, Fail or Blocked result from any run on a device
  *  (user, 2026-11-26: a version's header says how many of the cases created have been run). A case that only an older
  *  run reached still counts; one removed from the table since does not. */
@@ -202,7 +214,7 @@ export function ranCases(feature: string, platform: string): number {
   for (const n of names(dir)) {
     if (n.startsWith('_')) continue;
     const c = join(dir, n, 'results.csv');
-    for (const id of byFile(c, () => [...new Set(readRecords(readFileSync(c, 'utf8')).filter(r => r.ID && r.Section !== 'MUI' && /^(pass|fail|block)/i.test(r.Result ?? '')).map(r => r.ID))], 'ran:') ?? []) ran.add(id);
+    for (const id of byFile(c, () => [...new Set(readRecords(readFileSync(c, 'utf8')).filter(r => r.ID && r.Section !== 'MUI' && /^(pass|fail|block|ui difference|observation)/i.test(r.Result ?? '')).map(r => r.ID))], 'ran:') ?? []) ran.add(id);
   }
   return ids.filter(id => ran.has(id)).length;
 }
@@ -236,17 +248,68 @@ function homeDesignBugs(feature: string, platform: string): Filed[] {
   // every eBug the design check filed is a Design bug here, as the Design tab lists it (user, 2026-12-08), whatever its type
   return filedBugs(src.feature, platform).filter(b => codes.has(b.code) && !own.has(b.code)).map(b => b.kind === 'mui' ? b : { ...b, kind: 'ui' as const });
 }
-/** Per kind: how many were filed and how many are still open; `checked` = the oldest eCL reading among them (0 = some
- *  were never refreshed and count by their status at filing). */
+/** The existing tickets a table's results are linked to and its own runs did not file (wish, 2026-12-30: a run whose
+ *  7 failures repeated 3 tickets already in eCL showed 「–」 under eBugs, because only filings were counted). One entry
+ *  per BugCode, whatever the number of cases or batches that name it, and never a ticket the table (or its design
+ *  home, for this feature's screens) filed. The kinds do not overlap, as for filed ones: a ticket only MUI rows are
+ *  linked to is `mui`; one only a Design item names (the design check's 「already filed」, lib/design-ebugs.ts) is
+ *  `ui`; every other one is `fn`. What an existing ticket's title says is not read: only its status is kept. */
+export function knownBugs(feature: string, platform: string): { code: string; kind: 'fn' | 'ui' | 'mui' }[] {
+  const up = (c: string) => c.toUpperCase(), own = new Set([...filedBugs(feature, platform), ...homeDesignBugs(feature, platform)].map(b => up(b.code)));
+  const csv = join(tableDir(feature, platform), 'cases.csv');
+  const section = byFile(csv, () => new Map<string, string>(readRecords(readFileSync(csv, 'utf8')).filter(r => r.ID).map(r => [r.ID, r.Section ?? ''])), 'sections:') ?? new Map<string, string>();
+  const out = new Map<string, 'fn' | 'ui' | 'mui'>();
+  for (const [code, ids] of linkedCases(feature, platform)) {
+    if (own.has(up(code))) continue;
+    const rows = ids.filter(id => section.has(id));
+    out.set(up(code), rows.length && rows.every(id => section.get(id) === 'MUI') ? 'mui' : 'fn');
+  }
+  const src = designSource(feature, platform);
+  if (existsSync(join(src.table, 'design', 'plan.json')) && existsSync(join(src.table, 'ebugs'))) {
+    const screens = src.home ? byFile(join(src.table, 'design', 'plan.json'), () => new Map<string, string>((json(join(src.table, 'design', 'plan.json'))?.screens ?? []).map((x: any) => [String(x.id), String(x.name ?? '')])), 'names:') ?? new Map<string, string>() : null;
+    for (const [k, list] of designEbugs(src.table)) if (!screens || src.keep(screens.get(k.split(' ')[0]) ?? '')) for (const b of list) if (b.kind === 'known' && !own.has(up(b.code)) && !out.has(up(b.code))) out.set(up(b.code), 'ui');
+  }
+  return [...out].map(([code, kind]) => ({ code, kind }));
+}
+/** Per kind: how many eBugs the table's runs filed (`filed`) and how many of those are still open (`open`); how many
+ *  existing tickets its results are linked to (`known`, above) and how many of those are still open (`known_open`:
+ *  one eCL was never asked about counts as open until 「Refresh eBugs」 reads it). `list` names them all, a line each
+ *  `[code, 1 when existing, 1 when open]`, so a total over several tables counts a ticket once (the Dashboard's total
+ *  line, the To do facts). `checked` = the oldest eCL reading among them (0 = some were never refreshed: a filed one
+ *  then counts by its status at filing). */
+export type BugList = [code: string, existing: 0 | 1, open: 0 | 1][];
+export type BugFigures = { filed: number; open: number; known: number; known_open: number; list: BugList };
 export function bugCounts(feature: string, platform: string) {
-  const out = { fn: { filed: 0, open: 0 }, ui: { filed: 0, open: 0 }, mui: { filed: 0, open: 0 }, checked: Infinity as number };
+  const none = (): BugFigures => ({ filed: 0, open: 0, known: 0, known_open: 0, list: [] });
+  const out = { fn: none(), ui: none(), mui: none(), checked: Infinity as number };
   for (const b of [...filedBugs(feature, platform), ...homeDesignBugs(feature, platform)]) {
-    const now = bugStatus(b.code);
-    out[b.kind].filed++; if (isOpenStatus(now?.status ?? b.filedStatus)) out[b.kind].open++;
+    const now = bugStatus(b.code), open = isOpenStatus(now?.status ?? b.filedStatus);
+    out[b.kind].filed++; if (open) out[b.kind].open++;
+    out[b.kind].list.push([b.code.toUpperCase(), 0, open ? 1 : 0]);
+    out.checked = Math.min(out.checked, now?.at ?? 0);
+  }
+  for (const b of knownBugs(feature, platform)) {
+    const now = bugStatus(b.code), open = isOpenStatus(now?.status ?? '');
+    out[b.kind].known++; if (open) out[b.kind].known_open++;
+    out[b.kind].list.push([b.code, 1, open ? 1 : 0]);
     out.checked = Math.min(out.checked, now?.at ?? 0);
   }
   if (out.checked === Infinity) out.checked = 0;
   return out;
+}
+/** Several tables' eBugs of one kind as one figure, each ticket once (by BugCode): a ticket one table filed and another
+ *  is linked to counts as filed; one two tables are linked to counts as one existing ticket. */
+export function sumBugs(figures: (Partial<BugFigures> | null | undefined)[]): Omit<BugFigures, 'list'> {
+  const seen = new Map<string, { existing: boolean; open: boolean }>();
+  let loose = { filed: 0, open: 0, known: 0, known_open: 0 };
+  for (const f of figures) {
+    if (!f) continue;
+    // figures saved before the lists were kept (a summary's facts) add up as they are
+    if (!f.list) { loose = { filed: loose.filed + (f.filed ?? 0), open: loose.open + (f.open ?? 0), known: loose.known + (f.known ?? 0), known_open: loose.known_open + (f.known_open ?? 0) }; continue; }
+    for (const [code, existing, open] of f.list) { const was = seen.get(code); seen.set(code, { existing: was ? was.existing && !!existing : !!existing, open: was ? was.open || !!open : !!open }); }
+  }
+  const all = [...seen.values()], filed = all.filter(b => !b.existing), known = all.filter(b => b.existing);
+  return { filed: loose.filed + filed.length, open: loose.open + filed.filter(b => b.open).length, known: loose.known + known.length, known_open: loose.known_open + known.filter(b => b.open).length };
 }
 
 /** Open questions a filed eBug already carries to its owner: Q-id → the eBug codes whose text, draft entry or dedupe
@@ -314,10 +377,18 @@ export function designStatus(feature: string, platform: string) {
  *  `only` (user, 2026-12-17): one run's own results from zero, for the run going now: the Dashboard's Pass, Fail and
  *  Blocked start at 0 0 0 when a run starts and rise as it records. They are the run's results as recorded, the same
  *  figures Progress shows (user, 2026-12-18): no Fail follows its eBugs while the run goes; that rule counts again
- *  when the run has stopped and the newest results from any run are shown. */
-export function latestTally(feature: string, platform: string, only?: string): { pass: number; fail: number; blocked: number; other: number; fixed: number; ruled: number; run?: string } | null {
-  const csv = join(tableDir(feature, platform), 'cases.csv'), dir = join(tableDir(feature, platform), 'runs');
-  const ids = new Set(byFile(csv, () => readRecords(readFileSync(csv, 'utf8')).filter(r => r.ID && r.Section !== 'MUI').map(r => r.ID), 'ids:') ?? []);
+ *  when the run has stopped and the newest results from any run are shown.
+ *  `ui` and `obs` (user, 2026-12-30; lib/results.ts): the cases whose newest result is UI Difference or Observation,
+ *  each a column of its own. A UI Difference follows its eBugs as a Fail does (closed or ruled not a bug → Pass); an
+ *  Observation is counted as recorded.
+ *  `other` is every newest result that is none of the five (Inconclusive, or a word a results.csv written outside the
+ *  run log holds); `others` names them with their counts (2026-12-30: 20 of a run's 76 cases had a word of their own
+ *  and were shown nowhere).
+ *  `draft` (2026-12-30): the cases of a table not saved yet, read from that draft's rows, so a run made before the
+ *  review can be shown; listBoards keeps it apart from `latest` (`draft_results`), out of every total. */
+export function latestTally(feature: string, platform: string, only?: string, draft?: string): { pass: number; fail: number; ui: number; obs: number; blocked: number; other: number; others?: Record<string, number>; fixed: number; ruled: number; run?: string; draft?: string } | null {
+  const csv = draft ? join(draftsDir(feature, platform), draft, 'draft.csv') : join(tableDir(feature, platform), 'cases.csv'), dir = join(tableDir(feature, platform), 'runs');
+  const ids = new Set(byFile(csv, () => readRecords(readFileSync(csv, 'utf8')).filter(r => r.ID && r.Section !== 'MUI' && (!draft || r.Change !== 'removed')).map(r => r.ID), 'ids:') ?? []);
   const best = new Map<string, { at: number; result: string; run: string; carried: string }>();
   for (const n of names(dir).sort()) {
     if (n.startsWith('_') || (only && n !== only)) continue;
@@ -325,14 +396,16 @@ export function latestTally(feature: string, platform: string, only?: string): {
     const recs = byFile(c, () => readRecords(readFileSync(c, 'utf8')).filter(r => r.ID && r.Section !== 'MUI' && r.Result && !/^not run/i.test(r.Result)).map(r => ({ id: r.ID, at: Date.parse(r['Recorded At']) || 0, result: r.Result, carried: r.Carried ?? '' })), 'latest2:') ?? [];
     for (const r of recs) if (ids.has(r.id) && (best.get(r.id)?.at ?? -1) <= r.at) best.set(r.id, { at: r.at, result: r.result, run: n, carried: r.carried });
   }
-  if (!best.size) return only ? { pass: 0, fail: 0, blocked: 0, other: 0, fixed: 0, ruled: 0, run: only } : null;
+  if (!best.size) return only ? { pass: 0, fail: 0, ui: 0, obs: 0, blocked: 0, other: 0, fixed: 0, ruled: 0, run: only } : null;
   const settled = only ? () => null : settledBy(feature, platform);
-  let pass = 0, fail = 0, blocked = 0, fixed = 0, ruled = 0;
+  let pass = 0, fail = 0, ui = 0, obs = 0, blocked = 0, fixed = 0, ruled = 0; const others: Record<string, number> = {};
   for (const [id, x] of best) {
-    if (/^pass/i.test(x.result)) pass++; else if (/^block/i.test(x.result)) blocked++;
-    else if (/^fail/i.test(x.result)) { const s = settled(id, x.at); if (s?.state === 'fixed') { pass++; fixed++; } else if (s) { pass++; ruled++; } else fail++; }
+    if (isPass(x.result)) pass++; else if (isBlocked(x.result)) blocked++; else if (isObs(x.result)) obs++;
+    else if (isFinding(x.result)) { const s = settled(id, x.at); if (s?.state === 'fixed') { pass++; fixed++; } else if (s) { pass++; ruled++; } else if (isUi(x.result)) ui++; else fail++; }
+    else others[x.result] = (others[x.result] ?? 0) + 1;
   }
-  return { pass, fail, blocked, other: best.size - pass - fail - blocked, fixed, ruled, ...(only ? { run: only } : {}) };
+  const other = best.size - pass - fail - ui - obs - blocked;
+  return { pass, fail, ui, obs, blocked, other, ...(other ? { others } : {}), fixed, ruled, ...(only ? { run: only } : {}), ...(draft ? { draft } : {}) };
 }
 
 /** A table's AT side (user, 2026-11-27): its Jenkins job (at.json), the latest build read from it and its [AT] eBugs
@@ -349,16 +422,21 @@ export function listBoards() {
 }
 function listBoardsNow() {
   const products = new Map<string, { id: string; name: string; releases: unknown[]; skipped: unknown; roadmap: unknown; at_suites: unknown[]; features: unknown[] }>();
+  const entry = (product: string) => ({ id: product, name: json(join(LIBRARY, product, 'product.json'))?.name ?? NAMES[product] ?? product, releases: releases(product), skipped: readSkipped(product), roadmap: roadmapInfo(product), at_suites: PLATFORMS.flatMap(pl => readSuites(product, pl).map(x => suiteOf(product, pl, x))), features: [] as unknown[] });
   for (const id of listFeatures()) {
     const product = id.split('/')[0];
-    if (!products.has(product)) products.set(product, { id: product, name: json(join(LIBRARY, product, 'product.json'))?.name ?? NAMES[product] ?? product, releases: releases(product), skipped: readSkipped(product), roadmap: roadmapInfo(product), at_suites: PLATFORMS.flatMap(pl => readSuites(product, pl).map(x => suiteOf(product, pl, x))), features: [] });
+    if (!products.has(product)) products.set(product, entry(product));
     let title = '';
     // a table being saved right now (a half-written file) sits out this view; the rest of the list still shows
     const platforms = PLATFORMS.filter(p => existsSync(tableDir(id, p))).flatMap(platform => { try {
       const m = readManifest(id, platform), drafts = openDrafts(id, platform), plan = newestPlan(id, platform), last = lastRun(id, platform);
       title ||= m?.title ?? json(join(draftsDir(id, platform), drafts.at(-1) ?? '', 'spec.json'))?.title ?? '';
       const n = m ? caseCounts(id, platform) : null, plannedFor = planned(id, platform), ran = testedVersion(id, platform), apart = standalone(id, platform);
-      return [{ platform, version: m?.version ?? null, cases: n?.cases ?? m?.cases ?? null, mui_cases: n?.mui ?? 0, ran_cases: m ? ranCases(id, platform) : 0, approved_at: m?.approved_at ?? null, drafts, plan: !!(plan.md && plan.draft), runs: runCount(id, platform), last, latest: m ? latestTally(id, platform) : null, ...(m && last?.live ? { running: latestTally(id, platform, last.id) } : {}), waiting: waiting(id, platform, m ? undefined : drafts.at(-1)), app: apart ? '' : plannedFor?.version || ran, ...(apart ? { standalone: true } : {}), ran, items: plannedFor?.items ?? [], tested: lastTested(id, platform), at: readRegression(id)[platform] ?? null, ...atOf(id, platform),
+      // a table not saved yet that has been run (2026-12-30): its results against the newest draft's rows, kept apart
+      // from `latest` so no total, summary or version figure counts a table nobody has reviewed
+      const draftResults = !m && drafts.length ? latestTally(id, platform, undefined, drafts.at(-1)) : null;
+      return [{ platform, version: m?.version ?? null, cases: n?.cases ?? m?.cases ?? null, mui_cases: n?.mui ?? 0, ran_cases: m ? ranCases(id, platform) : 0, approved_at: m?.approved_at ?? null, drafts, plan: !!(plan.md && plan.draft), runs: runCount(id, platform), last, latest: m ? latestTally(id, platform) : null, ...(m && last?.live ? { running: latestTally(id, platform, last.id) } : {}),
+        ...(draftResults ? { draft_results: draftResults, draft_cases: draftCases(id, platform, drafts.at(-1)!) } : {}), waiting: waiting(id, platform, m ? undefined : drafts.at(-1)), app: apart ? '' : plannedFor?.version || ran, ...(apart ? { standalone: true } : {}), ran, items: plannedFor?.items ?? [], tested: lastTested(id, platform), at: readRegression(id)[platform] ?? null, ...atOf(id, platform),
         // a table the at-conversion skill has converted (at/<platform>/<product>/<feature>/conversion.json, scripts/at.ts): listed under Regression (AT)
         // as waiting to be confirmed until its AT mark is set (user, 2026-12-01)
         conversion: json(join(atDir(id, platform), 'conversion.json')) ?? null,
@@ -380,5 +458,10 @@ function listBoardsNow() {
       // the whole launch as ReportPortal shows it (user, 2026-12-07: its 「Total」 is the figure people check against)
       launch_all: { total: r.total, pass: r.pass, fail: r.fail, skip: r.skip, blocked: r.blocked ?? 0 } };
   }
-  return [...products.values()].filter(p => p.features.length);
+  // A product with a Kanban roadmap and no table or draft yet is listed too (user, 2026-12-29: the desktop and web
+  // products), after the ones with features and with none of its own: its releases, roadmap note and skipped items reach
+  // the Dashboard, and no To do summary is made of it (lib/summary.ts needs a table). Never gai or a reserved folder
+  // (lib/profile.ts products), nor a folder the tests make for themselves (library/zz…).
+  const listed = [...products.values()].filter(p => p.features.length);
+  return [...listed, ...productFolders().filter(id => !listed.some(p => p.id === id) && !/^zz/.test(id) && roadmapConfig(id)).map(id => products.get(id) ?? entry(id))];
 }

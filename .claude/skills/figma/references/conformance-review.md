@@ -52,9 +52,14 @@ a superseded frame is not the spec, and a conflict is a question (`preferences/a
 
 - The user answers on the Design tab: Bug / OK / N/A on every measured item (the passes' verdict pressed), an eBug
   tick on each bug to file (or taken off), and a reason once an item is OK or N/A, required when it overturns a bug
-  (user, 2026-11-04), then **Save decisions** (served live; opened as a file it copies the block and the agent passes
+  (user, 2026-11-04), then **Save decisions** (served live, from any computer that has the page open and on the hub, user 2026-12-29;
+  opened as a file it copies the block and the agent passes
   it to `design.ts … decide`, stdin or a file: `<run> <screen> <id>: bug|ok|n/a[: <why>]`, `…: eBug`, `…: no eBug`).
-  It writes each choice into the run's `findings.json` with `decided: user <date>` and the reason as `why`. A verdict
+  It writes each choice into the run's `findings.json` with `decided: <who> <date>` (`user` for the owner at the
+  working computer; the name typed by a reader on another computer or on the hub, `--by <name>`) and the reason as `why`. An id
+  may hold spaces and colons (`extra:<label>`): the longest id the screen has before `: <verdict>` is taken. From the
+  page (`--strict`) a line that cannot be read fails the whole save and nothing is written; by hand it is a
+  `skipped:` note beside the rest (2026-12-29). A reason is kept only with a verdict of bug, OK or N/A. A verdict
   on a candidate the check no longer makes (an area left out since) is not shown, settled or drafted.
 - **One problem, one eBug (user, 2026-11-30).** The same problem on several screens is filed once. `settle` gives
   the bugs and questions that repeat on two or more screens one `problem_key`: a pass may name a repeated problem

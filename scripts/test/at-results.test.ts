@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { folderShare, pytestTally, readAllureTests, readJenkins } from '../lib/at-results.ts';
+import { folderShare, pytestTally, readAllureTests, readJenkins, trustedOrigin } from '../lib/at-results.ts';
 
 test('AT results: Allure, ReportPortal and JUnit builds are counted and linked to their report', async () => {
   const seen: string[] = [];
@@ -29,7 +29,7 @@ test('AT results: Allure, ReportPortal and JUnit builds are counted and linked t
   });
   await new Promise<void>(ok => server.listen(0, '127.0.0.1', ok));
   const B = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
-  process.env.JENKINS_USER = 'u'; process.env.JENKINS_TOKEN = 't'; process.env.RP_TOKEN = 'r';
+  process.env.JENKINS_USER = 'u'; process.env.JENKINS_TOKEN = 't'; process.env.RP_TOKEN = 'r'; process.env.JENKINS_URL = B; process.env.RP_URL = B;
   try {
     const a = await readJenkins({ jenkins: `${B}/job/a` });
     assert.deepEqual([a.kind, a.total, a.pass, a.fail, a.blocked, a.skip, a.report], ['allure', 47, 40, 3, 3, 1, `${B}/job/a/42/allure/`]);
@@ -41,6 +41,13 @@ test('AT results: Allure, ReportPortal and JUnit builds are counted and linked t
     await assert.rejects(readJenkins({ jenkins: `${B}/job/aborted` }), /No finished build/);
     // Jenkins gets the Jenkins sign-in, ReportPortal its own token
     assert.ok(seen.includes('/job/a/42/api/json Basic') && seen.includes('/api/v1/qa/launch/77 Bearer'));
+    // ... and only at an address this checkout or this computer names itself (2026-12-29: 「Link job」 is any reader's
+    // now, and the user and API token of JENKINS_USER / JENKINS_TOKEN went to whatever address a table's at.json held)
+    delete process.env.JENKINS_URL; delete process.env.RP_URL; seen.length = 0;
+    assert.equal(trustedOrigin('jenkins', `${B}/job/a`), false); assert.equal(trustedOrigin('jenkins', 'file:///etc/hosts'), false);
+    await readJenkins({ jenkins: `${B}/job/a` }); await readJenkins({ jenkins: `${B}/job/rp` });
+    assert.ok(seen.length > 3 && seen.every(l => l.endsWith(' -')), `no sign-in was sent: ${seen.filter(l => !l.endsWith(' -')).join(', ')}`);
+    process.env.JENKINS_URL = `${B}/`; assert.equal(trustedOrigin('jenkins', `${B}/job/a`), true); assert.equal(trustedOrigin('reportportal', `${B}/x`), false);
   } finally { server.close(); }
 });
 

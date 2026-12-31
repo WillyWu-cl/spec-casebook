@@ -14,6 +14,7 @@ export const CAPS: Capability[] = [
   { id: 'run-analysis', name: 'Audit times, waits, results and Claude or Codex usage, or analyze tool calls in Claude transcripts', need: ['node'] },
   { id: 'replay', name: 'Preview repeat-run routes and backtest replay and known failures', need: ['node'] },
   { id: 'credits', name: 'Estimate in-app credits for open cases or one segment', need: ['node'] },
+  { id: 'effort', name: 'Forecast the AI tokens and phone time of a run from its table (test-effort, effort.ts)', need: ['node'] },
   { id: 'run-comparison', name: 'Render a bilingual management comparison of completed runs', need: ['node'] },
   { id: 'ebugs', name: 'Draft and file eBugs (ebug-draft-generator, ebug-tr-filer)', need: ['node', 'python', 'ecl'] },
   { id: 'qr', name: 'Verify a TR\'s bugs and file its QA Report (qa-report)', phone: 'both', need: ['node', 'python', 'ecl'] },

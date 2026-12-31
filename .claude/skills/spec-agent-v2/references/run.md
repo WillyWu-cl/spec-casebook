@@ -98,8 +98,8 @@ the phase is not reported complete while it does, and each item is done, not exp
 3. **The run plan.** Its Status reads 「phase <id> complete: <tally>; wrap-up done」 (with each step not done), names
    no next case, and its `| Segment | Cases | Status |` table has a row per segment, each `done`.
 
-`finish` also fails on a case Not run or Inconclusive, an empty Actual, a Fail that does not name each step of a row
-with several steps (run step 2), a device question with no outcome (`ebugs.md` step 1), an observation with no
+`finish` also fails on a case Not run or Inconclusive, an empty Actual, a Fail or UI Difference with no disposition or
+that does not name each step of a row with several steps (run step 2), a device question with no outcome (`ebugs.md` step 1), an observation with no
 category or outcome (run step 5), and AI usage that is in no ledger of the run. A run started before
 2026-12-15 is held to the content only (a hand-written table that names every item counts); `--strict` holds it to
 this rule.
@@ -162,6 +162,11 @@ top-up. During the run each segment still reads its balance at the start; when i
   retried in a loop and never holds the wrap-up. Record it: `run-log.ts <run dir> wrapup hub done "<its line>"`
   (`n/a` with no hub named). During the run nothing is asked of a segment: each recorded case sends the run's small
   files and small copies of its screenshots in the background, and each `checkpoint` the originals and logs.
+  **This computer's own setting comes first (user, 2026-12-30):** `node scripts/hub.ts send` says `always` (the
+  rule above), `ask` (run the push, which then only lists; show the list and wait for the user's yes, then the same
+  command with `--yes`) or `manual` (no push, no question: `wrapup hub not-done "this computer sends by hand only"`).
+  The narrower scopes for a user who wants only this run's results on the hub (`--run <run dir>`,
+  `<product>/<feature>/<platform>`), `--dry-run` and what `SPEC_AGENT_V2_NO_HUB` turns off are in `hub.md`.
 
 ## Tap log and coverage proof
 
@@ -410,8 +415,9 @@ list in `carry-dry.json`)
   (`~/.codex/sessions/`) and adds the run's responses to `<run dir>/tokens-codex.jsonl`: every response of a
   worker thread that worked on the run, of its approval reviewer, and the orchestrator's inside the run's active
   spans. Run it on the computer that ran the run and commit the file with it. `run-log.ts <run dir> usage` prints
-  both ledgers per segment, each message weighed by its own model's price ratios (`scripts/lib/codex-usage.ts`
-  `MODEL_WEIGHTS`; Codex's are an assumption until the team sets them), and `run-compare.ts … --ledger` compares
+  both ledgers per segment, each message weighed by its own vendor's fixed weights (`scripts/lib/codex-usage.ts`
+  `MODEL_WEIGHTS`; Claude's are the units of the seat calibration, not the current prices; Codex's are an assumption
+  until the team sets them), and `run-compare.ts … --ledger` compares
   two runs on those figures. The Progress page shows a Codex run's tokens beside Claude's (「AI tokens」, a Codex
   line in each row) and tops up the ledger of a run active in the last 36 hours; a run made mostly with Codex shows its share of
   the Codex plan where a Claude run shows its share of the seat. Codex logs the account's limit reading with every
@@ -446,8 +452,15 @@ list in `carry-dry.json`)
    (no results.csv), never in a phase's run folder, whose `activity.log` decides the run's time and tokens; move
    stray commands out. The device script, its units and how the session is kept alive: the platform file, step 1.
 2. `node scripts/run-log.ts <run dir> init <cases.csv> --phase <draft>/phases.json <phase id>`, then record every case
-   as it is exercised: `set <ID> <Pass|Fail|Blocked|Inconclusive|Not run> "<what was seen>" [--as <disposition>]
-   screenshots/<file>.png …` (verdict rule 4). Quote on-screen strings exactly. **A Fail says the problem first
+   as it is exercised: `set <ID> <Pass|Fail|UI Difference|Observation|Blocked|Inconclusive|Not run> "<what was seen>" [--as <disposition>]
+   screenshots/<file>.png …` (verdict rule 4; a result may be typed in any case with a hyphen for its space:
+   `ui-difference`). Quote on-screen strings exactly. **Which result (user, 2026-12-30).** The row's function does
+   not happen or happens wrong: Fail. The function works and the screen differs from the spec or the Design: UI
+   Difference, with `--as` like a Fail, its text opening with what differs (「the star is 20 px; the Design shows
+   24」) and naming each step. The expected result was met and something else was seen that a person should know
+   (slow, an odd but allowed state, behavior the spec does not mention): Observation, its text saying first that
+   the expected result was met, then what was seen; if what was seen breaks the spec it is a Fail or a UI
+   Difference instead, and if it belongs to no row it is `observe` (run step 5). **A Fail says the problem first
    (user, 2026-11-25):** its text opens with one sentence naming what is wrong (what the app does against what was
    expected), then the details; a row with several steps writes `Step N (…): … pass.` / `Step N: … defect …` per
    step, so the Results page can list the steps and mark the failing one under 「What happened」 (`set` prints a

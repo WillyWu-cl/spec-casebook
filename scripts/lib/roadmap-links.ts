@@ -15,7 +15,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { LIBRARY, PLATFORMS, draftsDir, listFeatures, tableDir } from './library.ts';
-import { findItem, likeness, roadmapConfig, wordsOf, type Release } from './roadmap.ts';
+import { findItem, likeness, roadmapConfig, sourceLabel, sourceOf, wordsOf, type Release } from './roadmap.ts';
 import { planned, testedVersion } from './boards.ts';
 
 export type LinkProblem = {
@@ -77,10 +77,10 @@ export function autoLink(feature: string, platform: string, rels?: Release[]): {
   const all = rels ?? storedReleases(product);
   const hit = sureItems(feature.split('/')[1], ticketTitles(feature), all.filter(r => r.platform === platform));
   if (!hit) return null;
-  const cfg = roadmapConfig(product)!;
+  const cfg = sourceOf(product, platform) ?? roadmapConfig(product)!;   // the tab this platform is read from
   const head = Object.keys(rj).length ? rj : {
     _note: 'Where the Kanban roadmap puts this feature, per platform (user, 2026-11-26): the app version and the roadmap items it covers (titles as on the sheet). The Dashboard lists the feature under that version.',
-    source: `Kanban App Compiled Roadmap (Google Sheets ${cfg.sheet_id})`, tab: cfg.tab };
+    source: sourceLabel(cfg), tab: cfg.tab };
   const read = json(join(LIBRARY, product, 'releases.json'))?.read;
   writeFileSync(file, JSON.stringify({ ...head, ...(read ? { read } : {}), [platform]: hit }, null, 2) + '\n');
   return hit;

@@ -1,0 +1,841 @@
+﻿﻿編號,區塊,前置條件,操作步驟,預期結果,優先度,規格對應,備註,變更,變更原因
+TC-001,進入點與工具列,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 專案的主軌上有一張從未增強過的照片，並選取該照片",點照片工具列上的「Enhance」,"工具列上方展開第二層選單，有「Photo Enhance」和「AI Color」
+「Photo Enhance」左上角有「Pro+」標籤
+「Photo Enhance」圖示上方沒有小白點",P1,"R-001, R-003",,新增,新表格（REQ-001）
+TC-002,進入點與工具列,專案的主軌上有一段影片，並選取該片段,"1. 點影片工具列上的「Enhance」
+2. 查看第二層選單",沒有「Photo Enhance」項目：只有照片才提供,P3,R-004,,新增,新表格（REQ-001）
+TC-003,確認視窗,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 專案的主軌上有一張從未增強過的照片，並選取該照片
+3. 本次安裝從未關閉過確認視窗","1. 點「Enhance」
+2. 點「Photo Enhance」","編輯畫面變暗，上面跳出確認視窗
+標題為「Ready to Enhance?」
+內文為「Your image will look even better in just a few seconds.」
+有一個未勾選的核取方塊「Don’t show again」
+按鈕為「Cancel」和「Continue」",P1,R-005,PM 的畫面沒有核取方塊；較新的 Design 有畫。,新增,新表格（REQ-001）
+TC-004,確認視窗,確認視窗已開啟（TC-003）,點「Cancel」,"確認視窗關閉，回到編輯畫面
+照片沒有任何變化：沒有 toast、片段上沒有圖示、沒有小白點",P1,R-006,,新增,新表格（REQ-001）
+TC-005,確認視窗,"1. 方案 Pro+（Launcher › Pink › ☰ › [0] IAP › status = Pro+，在 Mine 確認）
+2. 已在 Mine 記下點數餘額
+3. 專案的主軌上有一張從未增強過的照片，並選取該照片","1. 點「Enhance」 › 「Photo Enhance」，查看確認視窗
+2. 點「Continue」，等結果出來
+3. 到 Mine 查看餘額","步驟 1：確認視窗沒有顯示點數費用
+步驟 3：餘額和之前相同",P2,R-008,Design 沒有畫費用；先前的 Launcher 工具也不扣點。,新增,新表格（REQ-001）
+TC-006,確認視窗,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 專案中有兩張從未增強過的照片
+3. 本次安裝從未關閉過確認視窗","1. 選取第一張照片，點「Enhance」 › 「Photo Enhance」
+2. 勾選「Don’t show again」
+3. 點「Continue」，等結果出來
+4. 選取第二張照片，點「Enhance」 › 「Photo Enhance」
+5. 關閉 App 後重新開啟
+6. 在新專案中對一張照片套用 Photo Enhance","步驟 2：核取方塊呈勾選狀態
+步驟 4：不跳確認視窗，直接開始處理
+步驟 6：同樣不跳確認視窗",P1,R-007,此狀態無法復原：只有重新安裝，確認視窗才會再出現，所以要排在所有需要確認視窗的案例之後執行。,新增,新表格（REQ-001）
+TC-007,處理中,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 專案的主軌上有一張從未增強過的照片，並選取該照片","1. 點「Enhance」 › 「Photo Enhance」
+2. 點「Continue」
+3. 觀察畫面直到結果出來（要錄影：可能只有 3–5 s）","跳出處理中視窗，圓環上的百分比持續增加
+顯示文字「Processing...」，下方有「Cancel」
+後方的編輯畫面變暗",P1,R-009,PM 的畫面寫的是「Enhancing...」；以 Design 為準。,新增,新表格（REQ-001）
+TC-008,處理中,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 專案的主軌上有一張從未增強過的照片，並選取該照片
+3. 使用大尺寸照片（12 MP 以上），才有時間取消","1. 點「Enhance」 › 「Photo Enhance」 › 「Continue」
+2. 圓環還在跑時點「Cancel」
+3. 等 30 s","步驟 2：處理中視窗關閉，回到編輯畫面
+步驟 3：照片維持原樣：沒有「Applied Photo Enhance」toast、片段上沒有圖示、沒有小白點",P1,R-010,,新增,新表格（REQ-001）
+TC-009,處理中,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 使用 TC-008 取消後的那張照片，並選取",點「Enhance」 › 「Photo Enhance」 › 「Continue」,"重新開始處理並跑到完成
+出現 toast「Applied Photo Enhance」",P2,"R-009, R-012",,新增,新表格（REQ-001）
+TC-010,套用後狀態,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 專案的主軌上有一張從未增強過的照片，並選取該照片","1. 點「Enhance」 › 「Photo Enhance」 › 「Continue」
+2. 處理中視窗關閉後查看編輯畫面","預覽畫面上出現 toast「Applied Photo Enhance」
+預覽顯示增強後的照片（比原圖清晰，構圖不變）
+「Photo Enhance」圖示上方出現小白點",P1,"R-012, R-013",,新增,新表格（REQ-001）
+TC-011,套用後狀態,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 主軌照片片段上已有其他圖示（例如已套用濾鏡和調整），並選取該照片","1. 套用 Photo Enhance
+2. 查看片段上的圖示","片段上出現增強圖示（圖片加閃光）
+它排在該列圖示的最後一個",P2,R-014,,新增,新表格（REQ-001）
+TC-012,套用後狀態,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 確認視窗仍會跳出","1. 在主軌加入兩張照片
+2. 對第一張套用 Photo Enhance
+3. 點第二張照片，開啟「Enhance」","只有第一個片段有增強圖示
+步驟 3：第二張照片的「Photo Enhance」沒有小白點
+預覽中第二張照片沒有變化",P2,R-018,,新增,新表格（REQ-001）
+TC-013,套用後狀態,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 專案主軌照片已套用 Photo Enhance，並選取該照片",查看預覽畫面左上角,顯示「Pro+ Only Upgrade Now」標籤,P1,R-016,,新增,新表格（REQ-001）
+TC-014,套用後狀態,"1. 方案 Pro（Launcher › Pink › ☰ › [0] IAP › status = Pro，在 Mine 確認）
+2. 專案主軌照片已套用 Photo Enhance，並選取該照片",查看預覽畫面左上角,顯示「Pro+ Only Upgrade Now」標籤：Pro 不包含此功能,P1,R-016,,新增,新表格（REQ-001）
+TC-015,套用後狀態,"1. 方案 Pro+（Launcher › Pink › ☰ › [0] IAP › status = Pro+，在 Mine 確認）
+2. 專案主軌照片已套用 Photo Enhance，並選取該照片",查看預覽畫面左上角,沒有「Pro+ Only Upgrade Now」標籤,P1,R-016,,新增,新表格（REQ-001）
+TC-016,套用後狀態,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 專案主軌照片已套用 Photo Enhance，並選取該照片","1. 點「Pro+ Only Upgrade Now」標籤
+2. 關閉付費頁","步驟 1：開啟付費頁，停在 Pro+ 分頁
+步驟 2：回到編輯畫面，Photo Enhance 仍是套用狀態",P2,R-017,,新增,新表格（REQ-001）
+TC-017,套用後狀態,"1. 方案 Pro+（Launcher › Pink › ☰ › [0] IAP › status = Pro+，在 Mine 確認）
+2. 專案主軌照片已套用 Photo Enhance，並選取該照片","1. 點 Undo
+2. 點 Redo","步驟 1：照片變回原圖，片段上沒有圖示，也沒有小白點
+步驟 2：增強後的照片、片段圖示和小白點都回來，且不跳處理中視窗",P2,R-021,Q-7：規格未說明 Undo / Redo；記錄此版本的實際行為。,新增,新表格（REQ-001）
+TC-018,套用後狀態,"1. 方案 Pro+（Launcher › Pink › ☰ › [0] IAP › status = Pro+，在 Mine 確認）
+2. 專案主軌照片已套用 Photo Enhance，並選取該照片","1. 從中間分割照片
+2. 分別選取兩段，開啟「Enhance」
+3. 點 Undo 把照片合併回去
+4. 點「Duplicate」
+5. 選取複製出的片段，開啟「Enhance」","步驟 2：兩段都保留片段圖示、小白點和增強後的畫面
+步驟 5：複製出的片段也都保留",P3,R-021,Q-8：規格未說明分割／複製；記錄此版本的實際行為。,新增,新表格（REQ-001）
+TC-019,套用後狀態,"1. 方案 Pro+（Launcher › Pink › ☰ › [0] IAP › status = Pro+，在 Mine 確認）
+2. 專案主軌照片已套用 Photo Enhance，並選取該照片","1. 點 ⌂ 離開編輯畫面
+2. 從 Project 分頁開啟同一個專案
+3. 選取照片，開啟「Enhance」","預覽仍顯示增強後的照片
+片段圖示和小白點都還在",P1,R-019,,新增,新表格（REQ-001）
+TC-020,套用後狀態,"1. 方案 Pro+（Launcher › Pink › ☰ › [0] IAP › status = Pro+，在 Mine 確認）
+2. 專案主軌照片已套用 Photo Enhance，並選取該照片","1. 點「Export」，以 1080p 輸出影片
+2. 在「照片」App 開啟該檔案","輸出完成，過程中沒有跳付費頁
+影片中是增強後的照片，不是原圖",P1,R-020,,新增,新表格（REQ-001）
+TC-021,Photo Enhance 頁面,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 專案主軌照片已套用 Photo Enhance，並選取該照片
+3. 本次安裝從未開啟過此頁面","1. 點「Enhance」
+2. 點「Photo Enhance」","直接開啟 Photo Enhance 頁面：不跳確認視窗，也沒有處理中視窗
+上方列：左邊是 ‹，右邊是「Reset」
+增強後的照片填滿頁面
+比較按鈕在右下角，帶有藍色提示泡泡「Tap to view before and after」
+「Pro+ Only Upgrade Now」標籤在左上角",P1,"R-022, R-023",此狀態無法復原：提示泡泡每次安裝只出現一次，所以要在其他頁面案例和 TC-044 之前執行。PM 的畫面畫的是 ✕ 和 Original / Result 切換；以 Design 為準。,新增,新表格（REQ-001）
+TC-022,Photo Enhance 頁面,此頁面已開啟過一次（TC-021）,"1. 點 ‹
+2. 再點一次「Photo Enhance」",頁面開啟時沒有「Tap to view before and after」提示泡泡,P2,R-023,,新增,新表格（REQ-001）
+TC-023,Photo Enhance 頁面,Photo Enhance 頁面已開啟,"1. 點比較按鈕
+2. 再點一次","步驟 1：顯示原始照片
+步驟 2：變回增強後的照片",P1,R-024,Q-9：提示泡泡寫的是點一下；舊版 Launcher 工具只在按住按鈕時比較。記錄此版本採用哪一種。,新增,新表格（REQ-001）
+TC-024,Photo Enhance 頁面,Photo Enhance 頁面已開啟,點 ‹,"回到編輯畫面，照片仍是選取狀態
+Photo Enhance 仍是套用狀態：預覽為增強後畫面、有片段圖示和小白點
+沒有 toast",P1,R-025,,新增,新表格（REQ-001）
+TC-025,Reset 與重新套用,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. Photo Enhance 頁面已開啟","1. 點「Reset」
+2. 對同一張照片開啟「Enhance」","步驟 1：回到編輯畫面，出現 toast「Removed Photo Enhance」
+步驟 1：預覽顯示原始照片
+步驟 1：片段上的增強圖示消失
+步驟 2：「Photo Enhance」沒有小白點",P1,"R-026, R-027",,新增,新表格（REQ-001）
+TC-026,Reset 與重新套用,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 剛用「Reset」移除 Photo Enhance（TC-025）
+3. 關閉 Wi-Fi","1. 點「Enhance」 › 「Photo Enhance」，若跳出確認視窗就點「Continue」
+2. 開啟 Wi-Fi","增強後的照片立即回來，並出現 toast「Applied Photo Enhance」
+不跳處理中視窗
+離線也能運作：沿用上次的結果，不會傳任何資料到伺服器",P1,R-028,只有第一次套用需要伺服器運算。,新增,新表格（REQ-001）
+TC-027,截圖防護,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 專案主軌照片已套用 Photo Enhance，並選取該照片
+3. 編輯畫面在時間軸模式",按側邊鍵加音量調高鍵（要實機截圖；工具擷取可能不會觸發阻擋）,"跳出「Looks Perfect!」視窗蓋住預覽畫面
+內文為「Join PowerDirector Pro+ to view your perfect result.」
+按鈕為「Start 7 Days Free Trial」和「Not now」",P1,R-029,,新增,新表格（REQ-001）
+TC-028,截圖防護,"1. 方案 Pro（Launcher › Pink › ☰ › [0] IAP › status = Pro，在 Mine 確認）
+2. 專案主軌照片已套用 Photo Enhance，並選取該照片
+3. 編輯畫面在時間軸模式",按側邊鍵加音量調高鍵（要實機截圖；工具擷取可能不會觸發阻擋）,跳出「Looks Perfect!」視窗，有「Start 7 Days Free Trial」和「Not now」,P2,R-029,帳號沒有免費試用資格時，按鈕文字可能不同：記錄下來。,新增,新表格（REQ-001）
+TC-029,截圖防護,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 專案主軌照片已套用 Photo Enhance，並選取該照片","1. 點預覽畫面下方的全螢幕按鈕
+2. 點播放
+3. 按側邊鍵加音量調高鍵（要實機截圖；工具擷取可能不會觸發阻擋）","步驟 1–2：增強後的照片以全螢幕播放
+步驟 3：全螢幕預覽上跳出「Looks Perfect!」視窗",P1,R-030,,新增,新表格（REQ-001）
+TC-030,截圖防護,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 專案中沒有套用 Photo Enhance，也沒有其他 Pro+ 內容","1. 點預覽畫面下方的全螢幕按鈕
+2. 按側邊鍵加音量調高鍵（要實機截圖；工具擷取可能不會觸發阻擋）",跳出「Looks Perfect!」視窗：任何專案在全螢幕下都會阻擋截圖,P2,R-031,依據 PDRIOS-103 上 PM 於 2025-02-13 的留言（不只限於 Photo Enhance）。,新增,新表格（REQ-001）
+TC-031,截圖防護,「Looks Perfect!」視窗已開啟（TC-027）,點「Not now」,"視窗關閉，回到原本的畫面
+Photo Enhance 仍是套用狀態",P2,R-032,,新增,新表格（REQ-001）
+TC-032,截圖防護,「Looks Perfect!」視窗已開啟（TC-027）,"1. 點「Start 7 Days Free Trial」
+2. 在商店購買視窗取消，或關閉付費頁","步驟 1：開啟 Pro+ 購買流程（付費頁或 App Store 購買視窗）
+步驟 2：回到編輯畫面，Photo Enhance 仍是套用狀態",P2,R-032,,新增,新表格（REQ-001）
+TC-033,網路連線與速度,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 專案的主軌上有一張從未增強過的照片，並選取該照片
+3. 關閉 Wi-Fi 和行動數據","1. 點「Enhance」 › 「Photo Enhance」，若跳出確認視窗就點「Continue」
+2. 等 60 s
+3. 開啟 Wi-Fi，再套用一次","步驟 1–2：照片維持原樣，編輯畫面可繼續操作：處理中視窗不會一直卡住，也不會閃退
+步驟 3：出現「Applied Photo Enhance」",P2,R-011,規格沒有定義訊息（Q-4）：記錄此版本顯示的文字。,新增,新表格（REQ-001）
+TC-034,網路連線與速度,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 專案的主軌上有一張從未增強過的照片，並選取該照片
+3. 使用大尺寸照片（12 MP 以上）","1. 點「Enhance」 › 「Photo Enhance」 › 「Continue」
+2. 圓環還在跑時關閉 Wi-Fi
+3. 等 60 s
+4. 開啟 Wi-Fi",照片維持原樣，編輯畫面可繼續操作：處理中視窗不會一直卡住，也不會閃退,P2,R-011,規格沒有定義訊息（Q-4）：記錄此版本顯示的文字。,新增,新表格（REQ-001）
+TC-035,網路連線與速度,"1. 方案 Pro+（Launcher › Pink › ☰ › [0] IAP › status = Pro+，在 Mine 確認）
+2. 同一個專案中有五張不同且從未增強過的照片
+3. Wi-Fi 穩定","1. 依序對每張照片套用 Photo Enhance
+2. 從 App log 記下每張的上傳時間和處理時間","五張的平均上傳時間低於 30 s
+五張的平均處理時間低於 30 s",P2,R-033,要用五張不同的照片：增強過的照片會直接沿用先前結果。,新增,新表格（REQ-001）
+TC-036,進入點 › 子母畫面（PiP）照片 › Enhance › Photo Enhance,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 專案的主軌有一段片段，另有一張從未增強過的子母畫面（PiP）照片，並選取該子母畫面","1. 點子母畫面照片工具列上的「Enhance」
+2. 點「Photo Enhance」，若跳出確認視窗就點「Continue」
+3. 處理結束後查看編輯畫面","步驟 1：第二層選單有帶「Pro+」標籤的「Photo Enhance」，以及「AI Color」
+步驟 2：顯示「Processing...」和百分比
+步驟 3：出現 toast「Applied Photo Enhance」，且只有子母畫面照片被增強
+步驟 3：「Photo Enhance」上出現小白點
+步驟 3：預覽畫面顯示「Pro+ Only Upgrade Now」標籤",P1,"R-002, R-003, R-009, R-012, R-013",,新增,新表格（REQ-001）
+TC-037,進入點 › 子母畫面（PiP）照片 › Enhance › Photo Enhance,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 子母畫面照片已套用 Photo Enhance，且有另一個片段圖示（例如濾鏡）",查看子母畫面片段上的圖示,增強圖示排在第一個，位於片段最前面、縮圖之前,P2,R-015,和主軌不同，主軌是排在最後（Design 註記「0617_update position」）。,新增,新表格（REQ-001）
+TC-038,進入點 › 子母畫面（PiP）照片 › Enhance › Photo Enhance,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 子母畫面照片已套用 Photo Enhance，並選取","1. 點「Enhance」 › 「Photo Enhance」
+2. 點兩次比較按鈕
+3. 點 ‹
+4. 再次開啟頁面，點「Reset」","步驟 1：頁面開啟後顯示的是子母畫面照片，不是主軌片段
+步驟 2：先顯示原圖，再回到增強後
+步驟 3：回到編輯畫面，子母畫面仍是增強狀態
+步驟 4：出現 toast「Removed Photo Enhance」，片段圖示和小白點消失",P1,"R-002, R-022, R-024, R-025, R-026, R-027",,新增,新表格（REQ-001）
+TC-039,Launcher 捷徑,方案 Pro+（Launcher › Pink › ☰ › [0] IAP › status = Pro+，在 Mine 確認）,"1. 在 Launcher 點「Photo Enhance」捷徑
+2. 在「Add Media」選一張照片","步驟 1：開啟「Add Media」並顯示照片
+步驟 2：「Add Media」上顯示「Enhancing...」、百分比和「Cancel」
+開啟 Photo Enhance 頁面，有 ‹、「Export」和比較按鈕，沒有「Pro+ Only Upgrade Now」標籤",P2,"R-034, R-035",迴歸測試：時間軸頁面是以此頁為基礎做的。舊版本的 Launcher 有兩個「Photo Enhance」方塊；請用圖片加閃光的那個。,新增,新表格（REQ-001）
+TC-040,Launcher 捷徑,"1. 方案 Pro+（Launcher › Pink › ☰ › [0] IAP › status = Pro+，在 Mine 確認）
+2. 已從「Photo Enhance」捷徑開啟「Add Media」","1. 選一張大尺寸照片
+2. 顯示「Enhancing...」時點「Cancel」",回到「Add Media」，且不開啟結果頁,P3,R-034,,新增,新表格（REQ-001）
+TC-041,Launcher 捷徑,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 從「Photo Enhance」捷徑開啟的 Photo Enhance 頁面","1. 點兩次比較按鈕
+2. 點「Export」","顯示「Pro+ Only Upgrade Now」標籤
+步驟 1：先顯示原圖，再回到增強後
+步驟 2：開啟付費頁，沒有儲存任何檔案",P2,"R-035, R-036",,新增,新表格（REQ-001）
+TC-042,Launcher 捷徑,"1. 方案 Pro（Launcher › Pink › ☰ › [0] IAP › status = Pro，在 Mine 確認）
+2. 從「Photo Enhance」捷徑開啟的 Photo Enhance 頁面",點「Export」,開啟付費頁，沒有儲存任何檔案,P2,R-036,,新增,新表格（REQ-001）
+TC-043,Launcher 捷徑,"1. 方案 Pro+（Launcher › Pink › ☰ › [0] IAP › status = Pro+，在 Mine 確認）
+2. 從「Photo Enhance」捷徑開啟的 Photo Enhance 頁面","1. 點「Export」
+2. 開啟「照片」App","步驟 1：開啟輸出完成頁，有「Saved to photos」、「Share Photo」和「Continue with another」
+步驟 2：增強後的照片已儲存",P2,R-036,,新增,新表格（REQ-001）
+TC-044,Launcher 捷徑,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 本次安裝第一次從捷徑開啟 Photo Enhance 頁面","1. 查看頁面
+2. 按側邊鍵加音量調高鍵（要實機截圖；工具擷取可能不會觸發阻擋）","步驟 1：顯示「Tap to view before and after」提示泡泡
+步驟 2：跳出「Looks Perfect!」視窗，和時間軸中的相同",P3,"R-035, R-037",若因時間軸頁面已顯示過（TC-021）而沒有提示泡泡，不算 Fail：記錄下來。,新增,新表格（REQ-001）
+TC-045,照片比例,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 一張 9:16 照片已從 Launcher 捷徑增強，同一張照片也在時間軸上增強過",分別開啟兩者的 Photo Enhance 頁面,"完整顯示 9:16 照片：從上方列往下填滿頁面、置中、四周為黑色，不裁切也不變形
+左上角的標籤和右下角的比較按鈕位置不變",P3,R-038,Design 的各種比例是畫在捷徑頁面（「Export」）上；時間軸頁面的同一位置是「Reset」。,新增,新表格（REQ-001）
+TC-046,照片比例,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 一張 21:9 照片已從 Launcher 捷徑增強，同一張照片也在時間軸上增強過",分別開啟兩者的 Photo Enhance 頁面,"完整顯示 21:9 照片：橫跨整個寬度的細長帶狀、置中、四周為黑色，不裁切也不變形
+左上角的標籤和右下角的比較按鈕位置不變",P3,R-038,Design 的各種比例是畫在捷徑頁面（「Export」）上；時間軸頁面的同一位置是「Reset」。,新增,新表格（REQ-001）
+TC-047,照片比例,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 一張 16:9 照片已從 Launcher 捷徑增強，同一張照片也在時間軸上增強過",分別開啟兩者的 Photo Enhance 頁面,"完整顯示 16:9 照片：橫跨整個寬度的帶狀、置中、四周為黑色，不裁切也不變形
+左上角的標籤和右下角的比較按鈕位置不變",P3,R-038,Design 的各種比例是畫在捷徑頁面（「Export」）上；時間軸頁面的同一位置是「Reset」。,新增,新表格（REQ-001）
+TC-048,照片比例,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 一張 1:1 照片已從 Launcher 捷徑增強，同一張照片也在時間軸上增強過",分別開啟兩者的 Photo Enhance 頁面,"完整顯示 1:1 照片：與畫面同寬的正方形、置中、四周為黑色，不裁切也不變形
+左上角的標籤和右下角的比較按鈕位置不變",P3,R-038,Design 的各種比例是畫在捷徑頁面（「Export」）上；時間軸頁面的同一位置是「Reset」。,新增,新表格（REQ-001）
+TC-049,照片比例,"1. 方案 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，在 Mine 確認）
+2. 一張 4:5 照片已從 Launcher 捷徑增強，同一張照片也在時間軸上增強過",分別開啟兩者的 Photo Enhance 頁面,"完整顯示 4:5 照片：與畫面同寬的直式畫面、置中、四周為黑色，不裁切也不變形
+左上角的標籤和右下角的比較按鈕位置不變",P3,R-038,Design 的各種比例是畫在捷徑頁面（「Export」）上；時間軸頁面的同一位置是「Reset」。,新增,新表格（REQ-001）
+TC-050,MUI 多國語系,"1. App 語言設為繁體中文（`launch --lang zh-Hant-TW`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以繁體中文顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+8. 第二層選單：「Photo Enhance」、「AI Color」
+9. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+10. 處理中：「Processing...」、「Cancel」
+11. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+12. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+13. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI CHT（zh-Hant-TW）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-051,MUI 多國語系,"1. App 語言設為簡體中文（`launch --lang zh-Hans-CN`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以簡體中文顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+8. 第二層選單：「Photo Enhance」、「AI Color」
+9. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+10. 處理中：「Processing...」、「Cancel」
+11. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+12. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+13. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI CHS（zh-Hans-CN）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-052,MUI 多國語系,"1. App 語言設為日文（`launch --lang ja-JP`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以日文顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+8. 第二層選單：「Photo Enhance」、「AI Color」
+9. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+10. 處理中：「Processing...」、「Cancel」
+11. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+12. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+13. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI JPN（ja-JP）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-053,MUI 多國語系,"1. App 語言設為西班牙文（`launch --lang es-ES`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以西班牙文顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+8. 第二層選單：「Photo Enhance」、「AI Color」
+9. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+10. 處理中：「Processing...」、「Cancel」
+11. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+12. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+13. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI ESP（es-ES）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-054,MUI 多國語系,"1. App 語言設為韓文（`launch --lang ko-KR`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以韓文顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+8. 第二層選單：「Photo Enhance」、「AI Color」
+9. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+10. 處理中：「Processing...」、「Cancel」
+11. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+12. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+13. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI KOR（ko-KR）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-055,MUI 多國語系,"1. App 語言設為德文（`launch --lang de-DE`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以德文顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+8. 第二層選單：「Photo Enhance」、「AI Color」
+9. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+10. 處理中：「Processing...」、「Cancel」
+11. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+12. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+13. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI DEU（de-DE）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-056,MUI 多國語系,"1. App 語言設為法文（`launch --lang fr-FR`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以法文顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+8. 第二層選單：「Photo Enhance」、「AI Color」
+9. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+10. 處理中：「Processing...」、「Cancel」
+11. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+12. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+13. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI FRA（fr-FR）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-057,MUI 多國語系,"1. App 語言設為義大利文（`launch --lang it-IT`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以義大利文顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+8. 第二層選單：「Photo Enhance」、「AI Color」
+9. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+10. 處理中：「Processing...」、「Cancel」
+11. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+12. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+13. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI ITA（it-IT）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-058,MUI 多國語系,"1. App 語言設為俄文（`launch --lang ru-RU`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以俄文顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+8. 第二層選單：「Photo Enhance」、「AI Color」
+9. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+10. 處理中：「Processing...」、「Cancel」
+11. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+12. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+13. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI RUS（ru-RU）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-059,MUI 多國語系,"1. App 語言設為葡萄牙文（巴西）（`launch --lang pt-BR`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以葡萄牙文（巴西）顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+8. 第二層選單：「Photo Enhance」、「AI Color」
+9. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+10. 處理中：「Processing...」、「Cancel」
+11. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+12. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+13. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI PTB（pt-BR）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-060,MUI 多國語系,"1. App 語言設為荷蘭文（`launch --lang nl-NL`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以荷蘭文顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+8. 第二層選單：「Photo Enhance」、「AI Color」
+9. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+10. 處理中：「Processing...」、「Cancel」
+11. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+12. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+13. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI NLD（nl-NL）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-061,MUI 多國語系,"1. App 語言設為印尼文（`launch --lang id-ID`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以印尼文顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+8. 第二層選單：「Photo Enhance」、「AI Color」
+9. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+10. 處理中：「Processing...」、「Cancel」
+11. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+12. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+13. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI IND（id-ID）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-062,MUI 多國語系,"1. App 語言設為泰文（`launch --lang th-TH`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以泰文顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+8. 第二層選單：「Photo Enhance」、「AI Color」
+9. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+10. 處理中：「Processing...」、「Cancel」
+11. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+12. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+13. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI THA（th-TH）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-063,MUI 多國語系,"1. App 語言設為馬來文（`launch --lang ms-MY`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以馬來文顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+8. 第二層選單：「Photo Enhance」、「AI Color」
+9. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+10. 處理中：「Processing...」、「Cancel」
+11. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+12. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+13. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI MAY（ms-MY）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-064,MUI 多國語系,"1. App 語言設為印地文（`launch --lang hi-IN`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以印地文顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+8. 第二層選單：「Photo Enhance」、「AI Color」
+9. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+10. 處理中：「Processing...」、「Cancel」
+11. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+12. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+13. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI HIN（hi-IN）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-065,MUI 多國語系,"1. App 語言設為西班牙文（墨西哥）（`launch --lang es-MX`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以西班牙文（墨西哥）顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+8. 第二層選單：「Photo Enhance」、「AI Color」
+9. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+10. 處理中：「Processing...」、「Cancel」
+11. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+12. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+13. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI ESM（es-MX）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-066,MUI 多國語系,"1. App 語言設為阿拉伯文（`launch --lang ar-SA`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以阿拉伯文顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 版面順序和英文版一樣，只有每個標籤裡的文字由右往左排
+8. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+9. 第二層選單：「Photo Enhance」、「AI Color」
+10. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+11. 處理中：「Processing...」、「Cancel」
+12. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+13. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+14. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI ARA（ar-SA）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-067,MUI 多國語系,"1. App 語言設為越南文（`launch --lang vi-VN`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以越南文顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+8. 第二層選單：「Photo Enhance」、「AI Color」
+9. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+10. 處理中：「Processing...」、「Cancel」
+11. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+12. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+13. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI VIT（vi-VN）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-068,MUI 多國語系,"1. App 語言設為波蘭文（`launch --lang pl-PL`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以波蘭文顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+8. 第二層選單：「Photo Enhance」、「AI Color」
+9. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+10. 處理中：「Processing...」、「Cancel」
+11. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+12. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+13. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI PLK（pl-PL）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-069,MUI 多國語系,"1. App 語言設為土耳其文（`launch --lang tr-TR`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以土耳其文顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+8. 第二層選單：「Photo Enhance」、「AI Color」
+9. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+10. 處理中：「Processing...」、「Cancel」
+11. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+12. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+13. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI TRK（tr-TR）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-070,MUI 多國語系,"1. App 語言設為波斯文（`launch --lang fa-IR`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以波斯文顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 版面順序和英文版一樣，只有每個標籤裡的文字由右往左排
+8. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+9. 第二層選單：「Photo Enhance」、「AI Color」
+10. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+11. 處理中：「Processing...」、「Cancel」
+12. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+13. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+14. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI FAR（fa-IR）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-071,MUI 多國語系,"1. App 語言設為希伯來文（`launch --lang he-IL`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以希伯來文顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 版面順序和英文版一樣，只有每個標籤裡的文字由右往左排
+8. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+9. 第二層選單：「Photo Enhance」、「AI Color」
+10. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+11. 處理中：「Processing...」、「Cancel」
+12. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+13. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+14. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI HEB（he-IL）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-072,MUI 多國語系,"1. App 語言設為瑞典文（`launch --lang sv-SE`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以瑞典文顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+8. 第二層選單：「Photo Enhance」、「AI Color」
+9. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+10. 處理中：「Processing...」、「Cancel」
+11. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+12. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+13. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI SVE（sv-SE）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-073,MUI 多國語系,"1. App 語言設為丹麥文（`launch --lang da-DK`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以丹麥文顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+8. 第二層選單：「Photo Enhance」、「AI Color」
+9. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+10. 處理中：「Processing...」、「Cancel」
+11. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+12. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+13. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI DAN（da-DK）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-074,MUI 多國語系,"1. App 語言設為挪威文（書面語）（`launch --lang nb-NO`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以挪威文（書面語）顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+8. 第二層選單：「Photo Enhance」、「AI Color」
+9. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+10. 處理中：「Processing...」、「Cancel」
+11. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+12. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+13. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI NOR（nb-NO）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
+TC-075,MUI 多國語系,"1. App 語言設為烏克蘭文（`launch --lang uk-UA`）
+2. 這列做完後，用不帶參數的 `launch` 把語言還原
+3. Tier 為 Free（Launcher › Pink › ☰ › [0] IAP › status = Free，並在 Mine 確認）
+4. 有一個專案，主軌上有一張從沒增強過的照片，和一張已經增強的照片
+5. 確認視窗還沒被關掉（在 TC-006 之前，或重裝之後）","1. 選從沒增強過的照片，點「Enhance」，看第二層選單（TC-001）
+2. 點「Photo Enhance」，看確認視窗（TC-003）
+3. 點「Continue」，看處理中視窗和提示（TC-007、TC-010）
+4. 看預覽上的標記（TC-013）
+5. 再點一次「Photo Enhance」，看頁面（TC-021）
+6. 點「Reset」，看提示（TC-025）
+7. 選已經增強的照片，截圖，看跳出的視窗（TC-027）
+8. 點「Not now」","1. 每個字串都以烏克蘭文顯示，意思和英文一致
+2. 沒有任何字串還是英文
+3. 沒有任何字串顯示 key、佔位符（%@、{0}）或別的語言
+4. 沒有翻譯表：只是看起來怪的翻譯記成 run 的 mui-doubts.md 裡的翻譯疑點，不算 Fail
+5. 每個字串都完整顯示：沒有以「…」結尾、沒有被邊緣切掉，也沒有少一行
+6. 沒有字串壓到別的元件，或超出它的按鈕、標記、泡泡、提示或視窗
+7. 先看最長的字串：「Your image will look even better in just a few seconds.」、「Join PowerDirector Pro+ to view your perfect result.」、「Start 7 Days Free Trial」、「Pro+ Only Upgrade Now」
+8. 第二層選單：「Photo Enhance」、「AI Color」
+9. 確認視窗：「Ready to Enhance?」、內文、「Don’t show again」、「Cancel」、「Continue」
+10. 處理中：「Processing...」、「Cancel」
+11. 提示：「Applied Photo Enhance」、「Removed Photo Enhance」
+12. 頁面：「Reset」；泡泡還會出現時，也看「Tap to view before and after」
+13. 截圖視窗：「Looks Perfect!」、內文、「Start 7 Days Free Trial」、「Not now」",P2,"R-039, R-040",MUI UKR（uk-UA）。每個畫面讀一次 `texts` 並截圖。,新增,新表格（REQ-001）
