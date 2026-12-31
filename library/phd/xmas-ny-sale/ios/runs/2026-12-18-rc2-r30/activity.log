@@ -1,0 +1,348 @@
+2026-12-18T09:24:37.337Z status 
+2026-12-18T09:24:41.745Z start 00008120-000628103452201E
+2026-12-18T09:24:47.689Z restart 
+2026-12-18T09:25:03.623Z shot setup_start
+2026-12-18T09:25:09.875Z id btnSettings
+2026-12-18T09:25:13.397Z lbl About
+2026-12-18T09:25:21.010Z els 
+2026-12-18T09:25:25.013Z shot setup_r30_about_build
+2026-12-18T09:25:25.285Z els 
+2026-12-18T09:25:32.571Z id btnBack
+2026-12-18T09:25:35.294Z els 
+2026-12-18T09:25:42.574Z id btnBack
+2026-12-18T09:25:45.644Z case TC-070
+2026-12-18T09:25:45.848Z terminate 
+2026-12-18T09:25:47.596Z launch 
+2026-12-18T09:26:21.124Z shot TC-070_r30_launcher_after
+2026-12-18T09:26:21.575Z run-log set TC-070 Fail
+2026-12-18T09:26:25.038Z case TC-010
+2026-12-18T09:26:25.115Z id btnIAP
+2026-12-18T09:26:29.251Z shot TC-010_r30_iap
+2026-12-18T09:26:45.650Z drag 290 250 30 250 300
+2026-12-18T09:26:47.624Z shot TC-010_r30_slide2
+2026-12-18T09:26:48.064Z drag 290 250 30 250 300
+2026-12-18T09:26:49.965Z shot TC-010_r30_slide3
+2026-12-18T09:26:50.387Z drag 290 250 30 250 300
+2026-12-18T09:26:52.353Z shot TC-010_r30_slide4
+2026-12-18T09:26:59.153Z els 
+2026-12-18T09:27:06.518Z id btnClose
+2026-12-18T09:27:09.378Z id btnIAP
+2026-12-18T09:27:11.859Z els 
+2026-12-18T09:27:13.526Z els 
+2026-12-18T09:27:15.152Z els 
+2026-12-18T09:27:16.772Z els 
+2026-12-18T09:27:18.422Z els 
+2026-12-18T09:27:20.092Z els 
+2026-12-18T09:27:21.708Z els 
+2026-12-18T09:27:23.323Z els 
+2026-12-18T09:27:24.961Z els 
+2026-12-18T09:27:26.641Z els 
+2026-12-18T09:27:28.247Z els 
+2026-12-18T09:27:29.908Z els 
+2026-12-18T09:27:31.572Z els 
+2026-12-18T09:27:33.262Z els 
+2026-12-18T09:27:42.729Z id btnClose
+2026-12-18T09:27:45.668Z id btnIAP
+2026-12-18T09:27:52.898Z shot TC-010_r30_slide2_aieditagent
+2026-12-18T09:28:04.353Z run-log set TC-010 Fail
+2026-12-18T09:28:15.053Z case TC-014
+2026-12-18T09:28:15.131Z shot TC-014_r30_yearly_trial_policy
+2026-12-18T09:28:15.570Z els 
+2026-12-18T09:28:16.166Z tap 160 467
+2026-12-18T09:28:18.762Z shot TC-014_r30_monthly_policy
+2026-12-18T09:28:19.203Z els 
+2026-12-18T09:28:26.439Z run-log set TC-014 Pass
+2026-12-18T09:28:35.241Z case TC-046
+2026-12-18T09:28:35.316Z tap 160 409
+2026-12-18T09:28:36.842Z id btnClose
+2026-12-18T09:28:38.190Z waitfor campaignInterstitialCloseButton|interstitialCloseButton --timeout 25
+2026-12-18T09:29:03.945Z shot TC-046_r30_afterIAPclose
+2026-12-18T09:29:04.392Z els 
+2026-12-18T09:29:09.813Z launch 
+2026-12-18T09:29:12.267Z waitfor campaignInterstitialCloseButton|interstitialCloseButton --timeout 30
+2026-12-18T09:29:42.742Z shot TC-046_r30_coldlaunch
+2026-12-18T09:29:43.154Z els 
+2026-12-18T09:29:51.799Z run-log set TC-046 Blocked
+2026-12-18T09:29:55.826Z case TC-060
+2026-12-18T09:29:55.903Z lbl Mine
+2026-12-18T09:30:04.252Z shot TC-060_r30_mine
+2026-12-18T09:30:04.636Z els 
+2026-12-18T09:30:08.582Z id btnBuy
+2026-12-18T09:30:11.913Z shot TC-060_r30_s1_offercard
+2026-12-18T09:30:12.275Z els 
+2026-12-18T09:30:19.809Z tap 160 288
+2026-12-18T09:30:22.467Z els 
+2026-12-18T09:30:23.294Z shot TC-060_r30_s2_button
+2026-12-18T09:30:23.788Z id btnBuy
+2026-12-18T09:30:29.241Z shot TC-060_r30_s3_applesheet
+2026-12-18T09:30:36.164Z tap 289 280
+2026-12-18T09:30:42.860Z shot TC-060_r30_s4_back
+2026-12-18T09:30:43.209Z els 
+2026-12-18T09:31:16.430Z run-log set TC-046 Blocked
+2026-12-18T09:31:23.568Z run-log set TC-060 Fail
+2026-12-18T09:31:30.155Z case TC-065
+2026-12-18T09:31:30.231Z id btnBack
+2026-12-18T09:31:32.855Z els 
+2026-12-18T09:31:33.422Z shot TC-065_r30_s1_mine
+2026-12-18T09:31:33.879Z id btnBuy
+2026-12-18T09:31:36.822Z els 
+2026-12-18T09:31:37.655Z shot TC-065_r30_s2_reopened
+2026-12-18T09:31:38.022Z drag 1 300 280 600
+2026-12-18T09:31:39.409Z els 
+2026-12-18T09:31:40.280Z drag 3 300 300 400
+2026-12-18T09:31:41.660Z els 
+2026-12-18T09:31:42.499Z drag 8 350 290 300
+2026-12-18T09:31:43.881Z els 
+2026-12-18T09:31:44.757Z shot TC-065_r30_s3_after_edgeswipe
+2026-12-18T09:31:50.000Z drag 1 300 280 300 600
+2026-12-18T09:31:52.733Z els 
+2026-12-18T09:31:53.552Z drag 3 350 300 350 400
+2026-12-18T09:31:56.245Z els 
+2026-12-18T09:31:57.104Z drag 8 400 290 400 300
+2026-12-18T09:31:59.544Z els 
+2026-12-18T09:32:00.405Z shot TC-065_r30_s3_after_edgeswipe
+2026-12-18T09:32:09.047Z run-log set TC-065 Fail
+2026-12-18T09:32:09.266Z case TC-073
+2026-12-18T09:32:09.344Z id btnBack
+2026-12-18T09:32:11.766Z shot TC-073_r30_free_mine_card
+2026-12-18T09:32:12.148Z lbl Home
+2026-12-18T09:32:16.591Z id btnSettings
+2026-12-18T09:32:19.378Z lbl About
+2026-12-18T09:32:26.417Z burst 31 117 10
+2026-12-18T09:32:30.981Z els 
+2026-12-18T09:32:37.522Z shot TC-073_r30_developinfo_before
+2026-12-18T09:32:37.792Z tap 287 378
+2026-12-18T09:32:40.908Z els 
+2026-12-18T09:32:47.474Z tap 160 386
+2026-12-18T09:32:50.997Z els 
+2026-12-18T09:32:52.179Z shot TC-073_r30_developinfo_proplus
+2026-12-18T09:32:52.444Z els 
+2026-12-18T09:32:57.722Z lbl Back
+2026-12-18T09:33:04.568Z id btnBack
+2026-12-18T09:33:06.848Z id btnBack
+2026-12-18T09:33:09.867Z lbl Mine
+2026-12-18T09:33:19.115Z els 
+2026-12-18T09:33:21.079Z shot TC-073_r30_paid_mine_card
+2026-12-18T09:33:36.764Z run-log set TC-073 Fail
+2026-12-18T09:33:36.994Z lbl Home
+2026-12-18T09:33:47.233Z id btnSettings
+2026-12-18T09:33:50.039Z lbl About
+2026-12-18T09:33:57.268Z burst 31 117 10
+2026-12-18T09:34:02.391Z lbl Pro+
+2026-12-18T09:34:09.077Z els 
+2026-12-18T09:34:10.541Z tap 160 298
+2026-12-18T09:34:14.276Z els 
+2026-12-18T09:34:15.501Z shot TC-073_r30_developinfo_free_restored
+2026-12-18T09:34:15.752Z lbl Back
+2026-12-18T09:34:22.364Z id btnBack
+2026-12-18T09:34:24.849Z id btnBack
+2026-12-18T09:34:27.864Z lbl Mine
+2026-12-18T09:34:36.441Z els 
+2026-12-18T09:34:41.764Z case TC-011
+2026-12-18T09:34:41.841Z lbl Home
+2026-12-18T09:34:46.473Z deeplink clphd://uiTest?date=2026-12-30T10:00:00%2B08:00
+2026-12-18T09:34:48.723Z activate 
+2026-12-18T09:34:51.609Z activate 
+2026-12-18T09:34:55.608Z shot TC-011_r30_launcher_ny
+2026-12-18T09:35:03.426Z id btnIAP
+2026-12-18T09:35:06.554Z shot TC-011_r30_iap
+2026-12-18T09:35:07.018Z els 
+2026-12-18T09:35:08.712Z els 
+2026-12-18T09:35:10.420Z els 
+2026-12-18T09:35:12.101Z els 
+2026-12-18T09:35:13.800Z els 
+2026-12-18T09:35:15.542Z els 
+2026-12-18T09:35:17.229Z els 
+2026-12-18T09:35:18.974Z els 
+2026-12-18T09:35:20.671Z els 
+2026-12-18T09:35:33.737Z id btnClose
+2026-12-18T09:35:36.651Z id btnIAP
+2026-12-18T09:35:43.475Z shot TC-011_r30_slide2_aieditagent
+2026-12-18T09:35:43.881Z els 
+2026-12-18T09:35:44.548Z id btnClose
+2026-12-18T09:35:46.990Z run-log set TC-011 Fail
+2026-12-18T09:35:54.697Z case end
+2026-12-18T09:35:54.774Z launch 
+2026-12-18T09:36:03.273Z id btnSettings
+2026-12-18T09:36:06.134Z lbl About
+2026-12-18T09:36:13.170Z burst 31 117 10
+2026-12-18T09:36:17.966Z els 
+2026-12-18T09:36:19.041Z shot end_developinfo_plan
+2026-12-18T09:36:19.304Z lbl Back
+2026-12-18T09:36:25.345Z id btnBack
+2026-12-18T09:36:27.595Z id btnBack
+2026-12-18T09:36:31.998Z els 
+2026-12-18T09:36:33.326Z shot end_launcher
+2026-12-18T09:25:03.953Z file screenshots/setup_start.png
+2026-12-18T09:25:11.589Z file screenshots/taps/20261218-172511-01.jpg
+2026-12-18T09:25:19.378Z file screenshots/taps/20261218-172519-01.jpg
+2026-12-18T09:25:25.197Z file screenshots/setup_r30_about_build.png
+2026-12-18T09:25:34.163Z file screenshots/taps/20261218-172534-01.jpg
+2026-12-18T09:25:44.528Z file screenshots/taps/20261218-172544-01.jpg
+2026-12-18T09:25:45.758Z file logs/RC2-a-syslog
+2026-12-18T09:25:56.082Z file screenshots/TC-070_r30_splash/frame-000.jpg
+2026-12-18T09:25:56.083Z file screenshots/TC-070_r30_splash/frame-001.jpg
+2026-12-18T09:25:56.083Z file screenshots/TC-070_r30_splash/frame-002.jpg
+2026-12-18T09:25:56.084Z file screenshots/TC-070_r30_splash/frame-003.jpg
+2026-12-18T09:25:56.084Z file screenshots/TC-070_r30_splash/frame-004.jpg
+2026-12-18T09:25:56.085Z file screenshots/TC-070_r30_splash/frame-005.jpg
+2026-12-18T09:25:56.085Z file screenshots/TC-070_r30_splash/frame-006.jpg
+2026-12-18T09:25:56.085Z file screenshots/TC-070_r30_splash/frame-007.jpg
+2026-12-18T09:25:56.085Z file screenshots/TC-070_r30_splash/frame-008.jpg
+2026-12-18T09:25:56.086Z file screenshots/TC-070_r30_splash/frame-009.jpg
+2026-12-18T09:25:56.086Z file screenshots/TC-070_r30_splash/frame-010.jpg
+2026-12-18T09:25:56.086Z file screenshots/TC-070_r30_splash/frame-011.jpg
+2026-12-18T09:25:56.086Z file screenshots/TC-070_r30_splash/frame-012.jpg
+2026-12-18T09:25:56.086Z file screenshots/TC-070_r30_splash/frame-013.jpg
+2026-12-18T09:25:56.087Z file screenshots/TC-070_r30_splash/frame-014.jpg
+2026-12-18T09:25:56.087Z file screenshots/TC-070_r30_splash/frame-015.jpg
+2026-12-18T09:25:56.087Z file screenshots/TC-070_r30_splash/frame-016.jpg
+2026-12-18T09:25:56.087Z file screenshots/TC-070_r30_splash/frame-017.jpg
+2026-12-18T09:25:56.088Z file screenshots/TC-070_r30_splash/frame-018.jpg
+2026-12-18T09:25:56.088Z file screenshots/TC-070_r30_splash/frame-019.jpg
+2026-12-18T09:25:56.088Z file screenshots/TC-070_r30_splash/frame-020.jpg
+2026-12-18T09:25:56.088Z file screenshots/TC-070_r30_splash/frame-021.jpg
+2026-12-18T09:25:56.089Z file screenshots/TC-070_r30_splash/frame-022.jpg
+2026-12-18T09:25:56.089Z file screenshots/TC-070_r30_splash/frame-023.jpg
+2026-12-18T09:25:56.089Z file screenshots/TC-070_r30_splash/frame-024.jpg
+2026-12-18T09:25:56.089Z file screenshots/TC-070_r30_splash/frame-025.jpg
+2026-12-18T09:25:56.090Z file screenshots/TC-070_r30_splash/frame-026.jpg
+2026-12-18T09:25:56.090Z file screenshots/TC-070_r30_splash/frame-027.jpg
+2026-12-18T09:25:56.091Z file screenshots/TC-070_r30_splash/frame-028.jpg
+2026-12-18T09:25:56.091Z file screenshots/TC-070_r30_splash/frame-029.jpg
+2026-12-18T09:25:56.091Z file screenshots/TC-070_r30_splash/frame-030.jpg
+2026-12-18T09:25:56.091Z file screenshots/TC-070_r30_splash/frame-031.jpg
+2026-12-18T09:25:56.092Z file screenshots/TC-070_r30_splash/frame-032.jpg
+2026-12-18T09:25:56.092Z file screenshots/TC-070_r30_splash/frame-033.jpg
+2026-12-18T09:25:56.093Z file screenshots/TC-070_r30_splash/frame-034.jpg
+2026-12-18T09:25:56.093Z file screenshots/TC-070_r30_splash/frame-035.jpg
+2026-12-18T09:25:56.093Z file screenshots/TC-070_r30_splash/frame-036.jpg
+2026-12-18T09:25:56.093Z file screenshots/TC-070_r30_splash/frame-037.jpg
+2026-12-18T09:25:56.094Z file screenshots/TC-070_r30_splash/frame-038.jpg
+2026-12-18T09:25:56.094Z file screenshots/TC-070_r30_splash/frame-039.jpg
+2026-12-18T09:25:56.095Z file screenshots/TC-070_r30_splash/frame-040.jpg
+2026-12-18T09:25:56.095Z file screenshots/TC-070_r30_splash/frame-041.jpg
+2026-12-18T09:25:56.096Z file screenshots/TC-070_r30_splash/frame-042.jpg
+2026-12-18T09:25:56.096Z file screenshots/TC-070_r30_splash/frame-043.jpg
+2026-12-18T09:25:56.097Z file screenshots/TC-070_r30_splash/frame-044.jpg
+2026-12-18T09:25:56.098Z file screenshots/TC-070_r30_splash/frame-045.jpg
+2026-12-18T09:25:56.098Z file screenshots/TC-070_r30_splash/frame-046.jpg
+2026-12-18T09:25:56.098Z file screenshots/TC-070_r30_splash/frame-047.jpg
+2026-12-18T09:25:56.099Z file screenshots/TC-070_r30_splash/frame-048.jpg
+2026-12-18T09:25:56.099Z file screenshots/TC-070_r30_splash/frame-049.jpg
+2026-12-18T09:25:56.099Z file screenshots/TC-070_r30_splash/frame-050.jpg
+2026-12-18T09:25:56.099Z file screenshots/TC-070_r30_splash/frame-051.jpg
+2026-12-18T09:25:56.100Z file screenshots/TC-070_r30_splash/frame-052.jpg
+2026-12-18T09:25:56.100Z file screenshots/TC-070_r30_splash/frame-053.jpg
+2026-12-18T09:25:56.100Z file screenshots/TC-070_r30_splash/frame-054.jpg
+2026-12-18T09:25:56.101Z file screenshots/TC-070_r30_splash/frame-055.jpg
+2026-12-18T09:25:56.101Z file screenshots/TC-070_r30_splash/frame-056.jpg
+2026-12-18T09:25:56.101Z file screenshots/TC-070_r30_splash/frame-057.jpg
+2026-12-18T09:25:56.102Z file screenshots/TC-070_r30_splash/frame-058.jpg
+2026-12-18T09:25:56.102Z file screenshots/TC-070_r30_splash/frame-059.jpg
+2026-12-18T09:25:56.102Z file screenshots/TC-070_r30_splash/frame-060.jpg
+2026-12-18T09:25:56.102Z file screenshots/TC-070_r30_splash/frame-061.jpg
+2026-12-18T09:25:56.102Z file screenshots/TC-070_r30_splash/frame-062.jpg
+2026-12-18T09:25:56.103Z file screenshots/TC-070_r30_splash/frame-063.jpg
+2026-12-18T09:25:56.103Z file screenshots/TC-070_r30_splash/frame-064.jpg
+2026-12-18T09:25:56.103Z file screenshots/TC-070_r30_splash/frame-065.jpg
+2026-12-18T09:25:56.103Z file screenshots/TC-070_r30_splash/frame-066.jpg
+2026-12-18T09:25:56.104Z file screenshots/TC-070_r30_splash/frame-067.jpg
+2026-12-18T09:25:56.104Z file screenshots/TC-070_r30_splash/frame-068.jpg
+2026-12-18T09:25:56.104Z file screenshots/TC-070_r30_splash/frame-069.jpg
+2026-12-18T09:25:56.104Z file screenshots/TC-070_r30_splash/frame-070.jpg
+2026-12-18T09:25:56.105Z file screenshots/TC-070_r30_splash/frame-071.jpg
+2026-12-18T09:25:56.105Z file screenshots/TC-070_r30_splash/frame-072.jpg
+2026-12-18T09:25:56.105Z file screenshots/TC-070_r30_splash/frame-073.jpg
+2026-12-18T09:25:56.105Z file screenshots/TC-070_r30_splash/frame-074.jpg
+2026-12-18T09:25:56.106Z file screenshots/TC-070_r30_splash/frame-075.jpg
+2026-12-18T09:25:56.106Z file screenshots/TC-070_r30_splash/frame-076.jpg
+2026-12-18T09:25:56.106Z file screenshots/TC-070_r30_splash/frame-077.jpg
+2026-12-18T09:25:56.106Z file screenshots/TC-070_r30_splash/frame-078.jpg
+2026-12-18T09:25:56.106Z file screenshots/TC-070_r30_splash/frame-079.jpg
+2026-12-18T09:25:56.107Z file screenshots/TC-070_r30_splash/frame-080.jpg
+2026-12-18T09:25:56.107Z file screenshots/TC-070_r30_splash/frame-081.jpg
+2026-12-18T09:25:56.107Z file screenshots/TC-070_r30_splash/frame-082.jpg
+2026-12-18T09:25:56.108Z file screenshots/TC-070_r30_splash/frame-083.jpg
+2026-12-18T09:25:56.108Z file screenshots/TC-070_r30_splash/frame-084.jpg
+2026-12-18T09:25:56.108Z file screenshots/TC-070_r30_splash/frame-085.jpg
+2026-12-18T09:26:12.528Z file screenshots/TC-070_r30_splash.png
+2026-12-18T09:26:21.470Z file screenshots/TC-070_r30_launcher_after.png
+2026-12-18T09:26:26.626Z file screenshots/taps/20261218-172626-01.jpg
+2026-12-18T09:26:29.576Z file screenshots/TC-010_r30_iap.png
+2026-12-18T09:26:47.952Z file screenshots/TC-010_r30_slide2.png
+2026-12-18T09:26:50.276Z file screenshots/TC-010_r30_slide3.png
+2026-12-18T09:26:52.691Z file screenshots/TC-010_r30_slide4.png
+2026-12-18T09:27:07.751Z file screenshots/taps/20261218-172707-01.jpg
+2026-12-18T09:27:10.926Z file screenshots/taps/20261218-172710-01.jpg
+2026-12-18T09:27:44.038Z file screenshots/taps/20261218-172743-01.jpg
+2026-12-18T09:27:47.273Z file screenshots/taps/20261218-172747-01.jpg
+2026-12-18T09:27:53.188Z file screenshots/TC-010_r30_slide2_aieditagent.png
+2026-12-18T09:28:04.286Z file screenshots/TC-010_r30_planrows_nosparkles.png
+2026-12-18T09:28:15.458Z file screenshots/TC-014_r30_yearly_trial_policy.png
+2026-12-18T09:28:17.630Z file screenshots/taps/20261218-172817-01.jpg
+2026-12-18T09:28:19.094Z file screenshots/TC-014_r30_monthly_policy.png
+2026-12-18T09:28:36.760Z file screenshots/taps/20261218-172836-01.jpg
+2026-12-18T09:28:38.108Z file screenshots/taps/20261218-172838-01.jpg
+2026-12-18T09:29:03.858Z file screenshots/waitfor-timeout-20261218-172903.png
+2026-12-18T09:29:04.282Z file screenshots/TC-046_r30_afterIAPclose.png
+2026-12-18T09:29:42.654Z file screenshots/waitfor-timeout-20261218-172942.png
+2026-12-18T09:29:43.041Z file screenshots/TC-046_r30_coldlaunch.png
+2026-12-18T09:30:02.622Z file screenshots/taps/20261218-173002-01.jpg
+2026-12-18T09:30:04.519Z file screenshots/TC-060_r30_mine.png
+2026-12-18T09:30:09.780Z file screenshots/taps/20261218-173009-01.jpg
+2026-12-18T09:30:12.159Z file screenshots/TC-060_r30_s1_offercard.png
+2026-12-18T09:30:21.544Z file screenshots/taps/20261218-173021-01.jpg
+2026-12-18T09:30:23.549Z file screenshots/TC-060_r30_s2_button.png
+2026-12-18T09:30:25.109Z file screenshots/taps/20261218-173025-01.jpg
+2026-12-18T09:30:29.443Z file screenshots/TC-060_r30_s3_applesheet.png
+2026-12-18T09:30:39.725Z file screenshots/taps/20261218-173039-01.jpg
+2026-12-18T09:30:43.098Z file screenshots/TC-060_r30_s4_back.png
+2026-12-18T09:31:31.529Z file screenshots/taps/20261218-173131-01.jpg
+2026-12-18T09:31:33.763Z file screenshots/TC-065_r30_s1_mine.png
+2026-12-18T09:31:35.193Z file screenshots/taps/20261218-173135-01.jpg
+2026-12-18T09:31:37.904Z file screenshots/TC-065_r30_s2_reopened.png
+2026-12-18T09:32:00.754Z file screenshots/TC-065_r30_s3_after_edgeswipe.png
+2026-12-18T09:32:10.638Z file screenshots/taps/20261218-173210-01.jpg
+2026-12-18T09:32:12.036Z file screenshots/TC-073_r30_free_mine_card.png
+2026-12-18T09:32:15.462Z file screenshots/taps/20261218-173215-01.jpg
+2026-12-18T09:32:18.049Z file screenshots/taps/20261218-173217-01.jpg
+2026-12-18T09:32:25.088Z file screenshots/taps/20261218-173225-01.jpg
+2026-12-18T09:32:29.351Z file screenshots/taps/20261218-173229-01.jpg
+2026-12-18T09:32:37.703Z file screenshots/TC-073_r30_developinfo_before.png
+2026-12-18T09:32:39.780Z file screenshots/taps/20261218-173239-01.jpg
+2026-12-18T09:32:49.868Z file screenshots/taps/20261218-173249-01.jpg
+2026-12-18T09:32:52.356Z file screenshots/TC-073_r30_developinfo_proplus.png
+2026-12-18T09:33:03.440Z file screenshots/taps/20261218-173303-01.jpg
+2026-12-18T09:33:05.721Z file screenshots/taps/20261218-173305-01.jpg
+2026-12-18T09:33:08.242Z file screenshots/taps/20261218-173308-01.jpg
+2026-12-18T09:33:17.023Z file screenshots/taps/20261218-173316-01.jpg
+2026-12-18T09:33:21.368Z file screenshots/TC-073_r30_paid_mine_card.png
+2026-12-18T09:33:46.103Z file screenshots/taps/20261218-173346-01.jpg
+2026-12-18T09:33:48.720Z file screenshots/taps/20261218-173348-01.jpg
+2026-12-18T09:33:55.941Z file screenshots/taps/20261218-173355-01.jpg
+2026-12-18T09:34:00.764Z file screenshots/taps/20261218-173400-01.jpg
+2026-12-18T09:34:07.951Z file screenshots/taps/20261218-173407-01.jpg
+2026-12-18T09:34:13.148Z file screenshots/taps/20261218-173413-01.jpg
+2026-12-18T09:34:15.669Z file screenshots/TC-073_r30_developinfo_free_restored.png
+2026-12-18T09:34:21.236Z file screenshots/taps/20261218-173421-01.jpg
+2026-12-18T09:34:23.722Z file screenshots/taps/20261218-173423-01.jpg
+2026-12-18T09:34:26.234Z file screenshots/taps/20261218-173426-01.jpg
+2026-12-18T09:34:34.815Z file screenshots/taps/20261218-173434-01.jpg
+2026-12-18T09:34:45.344Z file screenshots/taps/20261218-173445-01.jpg
+2026-12-18T09:34:55.911Z file screenshots/TC-011_r30_launcher_ny.png
+2026-12-18T09:35:04.927Z file screenshots/taps/20261218-173504-01.jpg
+2026-12-18T09:35:06.900Z file screenshots/TC-011_r30_iap.png
+2026-12-18T09:35:33.663Z file screenshots/TC-011_r30_planrows_nosparkles.png
+2026-12-18T09:35:35.024Z file screenshots/taps/20261218-173534-01.jpg
+2026-12-18T09:35:38.348Z file screenshots/taps/20261218-173538-01.jpg
+2026-12-18T09:35:43.766Z file screenshots/TC-011_r30_slide2_aieditagent.png
+2026-12-18T09:35:45.868Z file screenshots/taps/20261218-173545-01.jpg
+2026-12-18T09:36:04.806Z file screenshots/taps/20261218-173604-01.jpg
+2026-12-18T09:36:11.838Z file screenshots/taps/20261218-173611-01.jpg
+2026-12-18T09:36:16.337Z file screenshots/taps/20261218-173616-01.jpg
+2026-12-18T09:36:19.216Z file screenshots/end_developinfo_plan.png
+2026-12-18T09:36:24.216Z file screenshots/taps/20261218-173624-01.jpg
+2026-12-18T09:36:26.466Z file screenshots/taps/20261218-173626-01.jpg
+2026-12-18T09:36:28.871Z file screenshots/taps/20261218-173628-01.jpg
+2026-12-18T09:36:33.662Z file screenshots/end_launcher.png

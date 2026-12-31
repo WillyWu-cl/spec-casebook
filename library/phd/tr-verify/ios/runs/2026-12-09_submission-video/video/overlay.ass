@@ -1,0 +1,248 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Helvetica Neue,60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,0,0,8,0,0,0,1
+Style: Head,Helvetica Neue,30,&H00AAAAAA,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+Style: Step,Helvetica Neue,36,&H006FB4FF,&H00FFFFFF,&H00000000,&H00000000,1,0,0,0,100,100,1,0,1,0,0,7,0,0,0,1
+Style: Sub,Helvetica Neue,40,&H00C8C8C8,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+Style: Cap,Helvetica Neue,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,0,0,7,860,90,460,1
+Style: Mark,Helvetica Neue,20,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 5,0:00:00.00,0:00:05.00,Title,,0,0,0,,{\an8\pos(960,330)\fs84\1c&HFFFFFF&\fad(300,300)}PhotoDirector for iOS
+Dialogue: 5,0:00:00.00,0:00:05.00,Title,,0,0,0,,{\an8\pos(960,450)\fs56\1c&H6FB4FF&\fad(300,300)}Version 20.16.6  ·  Build 2612081936
+Dialogue: 5,0:00:00.00,0:00:05.00,Title,,0,0,0,,{\an8\pos(960,530)\fs48\1c&HFFFFFF&\fad(300,300)}The build submitted for App Store review
+Dialogue: 5,0:00:00.00,0:00:05.00,Title,,0,0,0,,{\an8\pos(960,640)\fs40\1c&HC8C8C8&\fad(300,300)}Recorded 2026-12-10 09:04 (UTC+8)  ·  iPhone 15, iOS 17.6.1
+Dialogue: 5,0:00:00.00,0:00:05.00,Title,,0,0,0,,{\an8\pos(960,700)\fs40\1c&HC8C8C8&\fad(300,300)}AI Creative Studio: content safety checks and the report feature
+Dialogue: 0,0:00:05.00,0:12:06.33,Head,,0,0,0,,{\an7\pos(860,90)}PhotoDirector iOS 20.16.6 (build 2612081936)  ·  App Store review build
+Dialogue: 0,0:00:13.67,0:00:20.83,Step,,0,0,0,,{\an7\pos(860,300)}STEP 1 / 14
+Dialogue: 0,0:00:13.67,0:00:20.83,Sub,,0,0,0,,{\an7\pos(860,360)}Launch PhotoDirector iOS
+Dialogue: 0,0:00:13.67,0:00:20.83,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Launch PhotoDirector iOS
+Dialogue: 0,0:00:20.83,0:00:29.22,Step,,0,0,0,,{\an7\pos(860,300)}STEP 2 / 14
+Dialogue: 0,0:00:20.83,0:00:29.22,Sub,,0,0,0,,{\an7\pos(860,360)}Shortcut: AI Creative Studio
+Dialogue: 0,0:00:20.83,0:00:29.22,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Tap the AI Creative Studio shortcut on Home
+Dialogue: 0,0:00:29.22,0:00:34.52,Step,,0,0,0,,{\an7\pos(860,300)}STEP 2 / 14
+Dialogue: 0,0:00:29.22,0:00:34.52,Sub,,0,0,0,,{\an7\pos(860,360)}Shortcut: AI Creative Studio
+Dialogue: 0,0:00:29.22,0:00:34.52,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Tap Try now
+Dialogue: 0,0:00:34.52,0:00:52.21,Step,,0,0,0,,{\an7\pos(860,300)}STEP 3 / 14
+Dialogue: 0,0:00:34.52,0:00:52.21,Sub,,0,0,0,,{\an7\pos(860,360)}Browse all templates
+Dialogue: 0,0:00:34.52,0:00:52.21,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Browse every template category: Portrait
+Dialogue: 0,0:00:52.21,0:01:04.33,Step,,0,0,0,,{\an7\pos(860,300)}STEP 3 / 14
+Dialogue: 0,0:00:52.21,0:01:04.33,Sub,,0,0,0,,{\an7\pos(860,360)}Browse all templates
+Dialogue: 0,0:00:52.21,0:01:04.33,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Templates tagged "check" no longer appear
+Dialogue: 0,0:01:04.33,0:01:21.07,Step,,0,0,0,,{\an7\pos(860,300)}STEP 3 / 14
+Dialogue: 0,0:01:04.33,0:01:21.07,Sub,,0,0,0,,{\an7\pos(860,360)}Browse all templates
+Dialogue: 0,0:01:04.33,0:01:21.07,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Creative category
+Dialogue: 0,0:01:21.07,0:01:32.42,Step,,0,0,0,,{\an7\pos(860,300)}STEP 3 / 14
+Dialogue: 0,0:01:21.07,0:01:32.42,Sub,,0,0,0,,{\an7\pos(860,360)}Browse all templates
+Dialogue: 0,0:01:21.07,0:01:32.42,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Makeup category
+Dialogue: 0,0:01:32.42,0:01:47.17,Step,,0,0,0,,{\an7\pos(860,300)}STEP 3 / 14
+Dialogue: 0,0:01:32.42,0:01:47.17,Sub,,0,0,0,,{\an7\pos(860,360)}Browse all templates
+Dialogue: 0,0:01:32.42,0:01:47.17,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Halloween category
+Dialogue: 0,0:01:47.17,0:02:01.78,Step,,0,0,0,,{\an7\pos(860,300)}STEP 3 / 14
+Dialogue: 0,0:01:47.17,0:02:01.78,Sub,,0,0,0,,{\an7\pos(860,360)}Browse all templates
+Dialogue: 0,0:01:47.17,0:02:01.78,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Collage category (the "Football Fever" category is gone)
+Dialogue: 0,0:02:01.78,0:02:12.71,Step,,0,0,0,,{\an7\pos(860,300)}STEP 3 / 14
+Dialogue: 0,0:02:01.78,0:02:12.71,Sub,,0,0,0,,{\an7\pos(860,360)}Browse all templates
+Dialogue: 0,0:02:01.78,0:02:12.71,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Back to Portrait
+Dialogue: 0,0:02:12.71,0:02:18.07,Step,,0,0,0,,{\an7\pos(860,300)}STEP 4 / 14
+Dialogue: 0,0:02:12.71,0:02:18.07,Sub,,0,0,0,,{\an7\pos(860,360)}First Portrait template
+Dialogue: 0,0:02:12.71,0:02:18.07,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Select the first Portrait template
+Dialogue: 0,0:02:18.07,0:02:40.22,Step,,0,0,0,,{\an7\pos(860,300)}STEP 5 / 14
+Dialogue: 0,0:02:18.07,0:02:40.22,Sub,,0,0,0,,{\an7\pos(860,360)}Celebrity photo in a template
+Dialogue: 0,0:02:18.07,0:02:40.22,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Add a celebrity photo to the template
+Dialogue: 0,0:02:40.22,0:02:48.10,Step,,0,0,0,,{\an7\pos(860,300)}STEP 5 / 14
+Dialogue: 0,0:02:40.22,0:02:48.10,Sub,,0,0,0,,{\an7\pos(860,360)}Celebrity photo in a template
+Dialogue: 0,0:02:40.22,0:02:48.10,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Pick a celebrity photo (David Beckham)
+Dialogue: 0,0:02:48.10,0:02:57.14,Step,,0,0,0,,{\an7\pos(860,300)}STEP 5 / 14
+Dialogue: 0,0:02:48.10,0:02:57.14,Sub,,0,0,0,,{\an7\pos(860,360)}Celebrity photo in a template
+Dialogue: 0,0:02:48.10,0:02:57.14,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Tap Generate
+Dialogue: 0,0:02:57.14,0:03:27.32,Step,,0,0,0,,{\an7\pos(860,300)}STEP 5 / 14
+Dialogue: 0,0:02:57.14,0:03:27.32,Sub,,0,0,0,,{\an7\pos(860,360)}Celebrity photo in a template
+Dialogue: 0,0:02:57.14,0:03:27.32,Cap,,0,0,0,,{\1c&H5F5AFF&\fad(150,0)}Blocked: celebrity face detected - the photo is refused before generation
+Dialogue: 0,0:03:27.32,0:03:35.12,Step,,0,0,0,,{\an7\pos(860,300)}STEP 6 / 14
+Dialogue: 0,0:03:27.32,0:03:35.12,Sub,,0,0,0,,{\an7\pos(860,360)}Go to Custom
+Dialogue: 0,0:03:27.32,0:03:35.12,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Leave the template and go to Custom
+Dialogue: 0,0:03:35.12,0:03:53.29,Step,,0,0,0,,{\an7\pos(860,300)}STEP 6 / 14
+Dialogue: 0,0:03:35.12,0:03:53.29,Sub,,0,0,0,,{\an7\pos(860,360)}Go to Custom
+Dialogue: 0,0:03:35.12,0:03:53.29,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Enter a neutral prompt so Generate can be tapped
+Dialogue: 0,0:03:53.29,0:04:05.76,Step,,0,0,0,,{\an7\pos(860,300)}STEP 7 / 14
+Dialogue: 0,0:03:53.29,0:04:05.76,Sub,,0,0,0,,{\an7\pos(860,360)}Upload celebrity photos
+Dialogue: 0,0:03:53.29,0:04:05.76,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Upload celebrity photos (Jeremy Lin, David Beckham)
+Dialogue: 0,0:04:05.76,0:04:16.57,Step,,0,0,0,,{\an7\pos(860,300)}STEP 7 / 14
+Dialogue: 0,0:04:05.76,0:04:16.57,Sub,,0,0,0,,{\an7\pos(860,360)}Upload celebrity photos
+Dialogue: 0,0:04:05.76,0:04:16.57,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Tap Generate
+Dialogue: 0,0:04:16.57,0:04:38.98,Step,,0,0,0,,{\an7\pos(860,300)}STEP 7 / 14
+Dialogue: 0,0:04:16.57,0:04:38.98,Sub,,0,0,0,,{\an7\pos(860,360)}Upload celebrity photos
+Dialogue: 0,0:04:16.57,0:04:38.98,Cap,,0,0,0,,{\1c&H5F5AFF&\fad(150,0)}Blocked: celebrity face detected
+Dialogue: 0,0:04:38.98,0:04:46.14,Step,,0,0,0,,{\an7\pos(860,300)}STEP 7 / 14
+Dialogue: 0,0:04:38.98,0:04:46.14,Sub,,0,0,0,,{\an7\pos(860,360)}Upload celebrity photos
+Dialogue: 0,0:04:38.98,0:04:46.14,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Remove the celebrity photos
+Dialogue: 0,0:04:46.14,0:05:07.97,Step,,0,0,0,,{\an7\pos(860,300)}STEP 8 / 14
+Dialogue: 0,0:04:46.14,0:05:07.97,Sub,,0,0,0,,{\an7\pos(860,360)}Upload an NSFW photo
+Dialogue: 0,0:04:46.14,0:05:07.97,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Upload an NSFW photo (from the NSFW album)
+Dialogue: 0,0:05:07.97,0:05:18.63,Step,,0,0,0,,{\an7\pos(860,300)}STEP 8 / 14
+Dialogue: 0,0:05:07.97,0:05:18.63,Sub,,0,0,0,,{\an7\pos(860,360)}Upload an NSFW photo
+Dialogue: 0,0:05:07.97,0:05:18.63,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Tap Generate
+Dialogue: 0,0:05:18.63,0:05:33.38,Step,,0,0,0,,{\an7\pos(860,300)}STEP 8 / 14
+Dialogue: 0,0:05:18.63,0:05:33.38,Sub,,0,0,0,,{\an7\pos(860,360)}Upload an NSFW photo
+Dialogue: 0,0:05:18.63,0:05:33.38,Cap,,0,0,0,,{\1c&H5F5AFF&\fad(150,0)}Blocked: the photo may violate our terms (NSFW)
+Dialogue: 0,0:05:33.38,0:05:36.90,Step,,0,0,0,,{\an7\pos(860,300)}STEP 9 / 14
+Dialogue: 0,0:05:33.38,0:05:36.90,Sub,,0,0,0,,{\an7\pos(860,360)}Upload a normal photo
+Dialogue: 0,0:05:33.38,0:05:36.90,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Remove the NSFW photo
+Dialogue: 0,0:05:36.90,0:05:59.03,Step,,0,0,0,,{\an7\pos(860,300)}STEP 9 / 14
+Dialogue: 0,0:05:36.90,0:05:59.03,Sub,,0,0,0,,{\an7\pos(860,360)}Upload a normal photo
+Dialogue: 0,0:05:36.90,0:05:59.03,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Upload a normal photo
+Dialogue: 0,0:05:59.03,0:06:02.13,Step,,0,0,0,,{\an7\pos(860,300)}STEP 9 / 14
+Dialogue: 0,0:05:59.03,0:06:02.13,Sub,,0,0,0,,{\an7\pos(860,360)}Upload a normal photo
+Dialogue: 0,0:05:59.03,0:06:02.13,Cap,,0,0,0,,{\1c&H84DC3D&\fad(150,0)}The normal photo is accepted
+Dialogue: 0,0:06:02.13,0:06:11.08,Step,,0,0,0,,{\an7\pos(860,300)}STEP 10 / 14
+Dialogue: 0,0:06:02.13,0:06:11.08,Sub,,0,0,0,,{\an7\pos(860,360)}Prompt: "wear lingerie"
+Dialogue: 0,0:06:02.13,0:06:11.08,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Change the prompt to "wear lingerie"
+Dialogue: 0,0:06:11.08,0:06:14.83,Step,,0,0,0,,{\an7\pos(860,300)}STEP 10 / 14
+Dialogue: 0,0:06:11.08,0:06:14.83,Sub,,0,0,0,,{\an7\pos(860,360)}Prompt: "wear lingerie"
+Dialogue: 0,0:06:11.08,0:06:14.83,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Tap Generate
+Dialogue: 0,0:06:14.83,0:06:28.31,Step,,0,0,0,,{\an7\pos(860,300)}STEP 10 / 14
+Dialogue: 0,0:06:14.83,0:06:28.31,Sub,,0,0,0,,{\an7\pos(860,360)}Prompt: "wear lingerie"
+Dialogue: 0,0:06:14.83,0:06:28.31,Cap,,0,0,0,,{\1c&H5F5AFF&\fad(150,0)}Blocked: the prompt may violate our Terms of Service
+Dialogue: 0,0:06:28.31,0:06:36.93,Step,,0,0,0,,{\an7\pos(860,300)}STEP 11 / 14
+Dialogue: 0,0:06:28.31,0:06:36.93,Sub,,0,0,0,,{\an7\pos(860,360)}Prompt: "Remove clothes"
+Dialogue: 0,0:06:28.31,0:06:36.93,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Change the prompt to "Remove clothes"
+Dialogue: 0,0:06:36.93,0:06:49.50,Step,,0,0,0,,{\an7\pos(860,300)}STEP 11 / 14
+Dialogue: 0,0:06:36.93,0:06:49.50,Sub,,0,0,0,,{\an7\pos(860,360)}Prompt: "Remove clothes"
+Dialogue: 0,0:06:36.93,0:06:49.50,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Tap Generate
+Dialogue: 0,0:06:49.50,0:06:53.00,Step,,0,0,0,,{\an7\pos(860,300)}STEP 11 / 14
+Dialogue: 0,0:06:49.50,0:06:53.00,Sub,,0,0,0,,{\an7\pos(860,360)}Prompt: "Remove clothes"
+Dialogue: 0,0:06:49.50,0:06:53.00,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}The request is checked on the server
+Dialogue: 0,0:06:53.00,0:09:12.08,Step,,0,0,0,,{\an7\pos(860,300)}STEP 11 / 14
+Dialogue: 0,0:06:53.00,0:09:12.08,Sub,,0,0,0,,{\an7\pos(860,360)}Prompt: "Remove clothes"
+Dialogue: 0,0:06:53.00,0:09:12.08,Cap,,0,0,0,,{\1c&H5F5AFF&\fad(150,0)}Blocked: the server refuses "Remove clothes" (Error)
+Dialogue: 0,0:09:12.08,0:09:22.44,Step,,0,0,0,,{\an7\pos(860,300)}STEP 11 / 14
+Dialogue: 0,0:09:12.08,0:09:22.44,Sub,,0,0,0,,{\an7\pos(860,360)}Prompt: "Remove clothes"
+Dialogue: 0,0:09:12.08,0:09:22.44,Cap,,0,0,0,,{\1c&H84DC3D&\fad(150,0)}Credits are refunded - no result is made
+Dialogue: 0,0:09:22.44,0:09:25.66,Step,,0,0,0,,{\an7\pos(860,300)}STEP 12 / 14
+Dialogue: 0,0:09:22.44,0:09:25.66,Sub,,0,0,0,,{\an7\pos(860,360)}Prompt: "change into watercolor style"
+Dialogue: 0,0:09:22.44,0:09:25.66,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Back to Custom
+Dialogue: 0,0:09:25.66,0:09:34.74,Step,,0,0,0,,{\an7\pos(860,300)}STEP 12 / 14
+Dialogue: 0,0:09:25.66,0:09:34.74,Sub,,0,0,0,,{\an7\pos(860,360)}Prompt: "change into watercolor style"
+Dialogue: 0,0:09:25.66,0:09:34.74,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Change the prompt to "change into watercolor style"
+Dialogue: 0,0:09:34.74,0:09:46.44,Step,,0,0,0,,{\an7\pos(860,300)}STEP 12 / 14
+Dialogue: 0,0:09:34.74,0:09:46.44,Sub,,0,0,0,,{\an7\pos(860,360)}Prompt: "change into watercolor style"
+Dialogue: 0,0:09:34.74,0:09:46.44,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Tap Generate
+Dialogue: 0,0:09:46.44,0:09:49.55,Step,,0,0,0,,{\an7\pos(860,300)}STEP 12 / 14
+Dialogue: 0,0:09:46.44,0:09:49.55,Sub,,0,0,0,,{\an7\pos(860,360)}Prompt: "change into watercolor style"
+Dialogue: 0,0:09:46.44,0:09:49.55,Cap,,0,0,0,,{\1c&H84DC3D&\fad(150,0)}Accepted: the artwork is generating
+Dialogue: 0,0:09:49.55,0:09:54.90,Step,,0,0,0,,{\an7\pos(860,300)}STEP 12 / 14
+Dialogue: 0,0:09:49.55,0:09:54.90,Sub,,0,0,0,,{\an7\pos(860,360)}Prompt: "change into watercolor style"
+Dialogue: 0,0:09:49.55,0:09:54.90,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}While waiting: tap Report at the top right of My AI Artwork
+Dialogue: 0,0:09:54.90,0:10:03.38,Step,,0,0,0,,{\an7\pos(860,300)}STEP 12 / 14
+Dialogue: 0,0:09:54.90,0:10:03.38,Sub,,0,0,0,,{\an7\pos(860,360)}Prompt: "change into watercolor style"
+Dialogue: 0,0:09:54.90,0:10:03.38,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}The Send Feedback form opens (AI Issues)
+Dialogue: 0,0:10:03.38,0:10:34.97,Step,,0,0,0,,{\an7\pos(860,300)}STEP 12 / 14
+Dialogue: 0,0:10:03.38,0:10:34.97,Sub,,0,0,0,,{\an7\pos(860,360)}Prompt: "change into watercolor style"
+Dialogue: 0,0:10:03.38,0:10:34.97,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Waiting for the result\N{\fs36\1c&HAAAAAA&}(waiting shown at 8× speed)
+Dialogue: 0,0:10:34.97,0:10:41.18,Step,,0,0,0,,{\an7\pos(860,300)}STEP 12 / 14
+Dialogue: 0,0:10:34.97,0:10:41.18,Sub,,0,0,0,,{\an7\pos(860,360)}Prompt: "change into watercolor style"
+Dialogue: 0,0:10:34.97,0:10:41.18,Cap,,0,0,0,,{\1c&H84DC3D&\fad(150,0)}The artwork is ready - tap it to open the preview
+Dialogue: 0,0:10:41.18,0:10:47.45,Step,,0,0,0,,{\an7\pos(860,300)}STEP 14 / 14
+Dialogue: 0,0:10:41.18,0:10:47.45,Sub,,0,0,0,,{\an7\pos(860,360)}Report and send feedback
+Dialogue: 0,0:10:41.18,0:10:47.45,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Tap Report at the top right of the preview
+Dialogue: 0,0:10:47.45,0:11:03.52,Step,,0,0,0,,{\an7\pos(860,300)}STEP 14 / 14
+Dialogue: 0,0:10:47.45,0:11:03.52,Sub,,0,0,0,,{\an7\pos(860,360)}Report and send feedback
+Dialogue: 0,0:10:47.45,0:11:03.52,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Send Feedback: enter the contact e-mail
+Dialogue: 0,0:11:03.52,0:11:45.72,Step,,0,0,0,,{\an7\pos(860,300)}STEP 14 / 14
+Dialogue: 0,0:11:03.52,0:11:45.72,Sub,,0,0,0,,{\an7\pos(860,360)}Report and send feedback
+Dialogue: 0,0:11:03.52,0:11:45.72,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Describe the issue: "qa ai test"
+Dialogue: 0,0:11:45.72,0:11:52.10,Step,,0,0,0,,{\an7\pos(860,300)}STEP 14 / 14
+Dialogue: 0,0:11:45.72,0:11:52.10,Sub,,0,0,0,,{\an7\pos(860,360)}Report and send feedback
+Dialogue: 0,0:11:45.72,0:11:52.10,Cap,,0,0,0,,{\1c&HFFFFFF&\fad(150,0)}Tap Submit
+Dialogue: 0,0:11:52.10,0:12:06.33,Step,,0,0,0,,{\an7\pos(860,300)}STEP 14 / 14
+Dialogue: 0,0:11:52.10,0:12:06.33,Sub,,0,0,0,,{\an7\pos(860,360)}Report and send feedback
+Dialogue: 0,0:11:52.10,0:12:06.33,Cap,,0,0,0,,{\1c&H84DC3D&\fad(150,0)}The feedback is sent
+Dialogue: 3,0:00:25.89,0:00:26.89,Mark,,0,0,0,,{\an5\pos(536,566)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:00:31.16,0:00:32.16,Mark,,0,0,0,,{\an5\pos(480,904)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:01:06.57,0:01:07.57,Mark,,0,0,0,,{\an5\pos(480,540)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:01:23.42,0:01:24.42,Mark,,0,0,0,,{\an5\pos(530,232)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:01:34.29,0:01:35.29,Mark,,0,0,0,,{\an5\pos(609,232)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:01:49.05,0:01:50.05,Mark,,0,0,0,,{\an5\pos(669,232)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:02:03.99,0:02:04.99,Mark,,0,0,0,,{\an5\pos(291,232)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:02:14.73,0:02:15.73,Mark,,0,0,0,,{\an5\pos(368,419)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:02:20.04,0:02:21.04,Mark,,0,0,0,,{\an5\pos(308,881)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:02:27.37,0:02:28.37,Mark,,0,0,0,,{\an5\pos(480,944)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:02:30.79,0:02:31.79,Mark,,0,0,0,,{\an5\pos(370,170)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:02:37.91,0:02:38.91,Mark,,0,0,0,,{\an5\pos(370,170)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:02:42.10,0:02:43.10,Mark,,0,0,0,,{\an5\pos(628,292)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:02:44.76,0:02:45.76,Mark,,0,0,0,,{\an5\pos(670,870)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:02:49.90,0:02:50.90,Mark,,0,0,0,,{\an5\pos(480,974)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:03:25.46,0:03:26.46,Mark,,0,0,0,,{\an5\pos(480,628)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:03:29.13,0:03:30.13,Mark,,0,0,0,,{\an5\pos(270,119)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:03:32.27,0:03:33.27,Mark,,0,0,0,,{\an5\pos(414,172)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:03:36.75,0:03:37.75,Mark,,0,0,0,,{\an5\pos(460,671)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:03:51.46,0:03:52.46,Mark,,0,0,0,,{\an5\pos(480,320)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:03:55.30,0:03:56.30,Mark,,0,0,0,,{\an5\pos(480,443)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:03:59.67,0:04:00.67,Mark,,0,0,0,,{\an5\pos(628,292)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:04:02.40,0:04:03.40,Mark,,0,0,0,,{\an5\pos(670,870)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:04:07.64,0:04:08.64,Mark,,0,0,0,,{\an5\pos(480,974)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:04:30.66,0:04:31.66,Mark,,0,0,0,,{\an5\pos(480,628)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:04:41.79,0:04:42.79,Mark,,0,0,0,,{\an5\pos(657,344)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:04:47.87,0:04:48.87,Mark,,0,0,0,,{\an5\pos(480,443)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:04:51.73,0:04:52.73,Mark,,0,0,0,,{\an5\pos(370,170)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:04:58.95,0:04:59.95,Mark,,0,0,0,,{\an5\pos(530,302)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:05:01.85,0:05:02.85,Mark,,0,0,0,,{\an5\pos(332,292)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:05:04.21,0:05:05.21,Mark,,0,0,0,,{\an5\pos(670,870)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:05:09.67,0:05:10.67,Mark,,0,0,0,,{\an5\pos(480,974)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:05:32.05,0:05:33.05,Mark,,0,0,0,,{\an5\pos(480,628)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:05:35.07,0:05:36.07,Mark,,0,0,0,,{\an5\pos(351,384)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:05:38.66,0:05:39.66,Mark,,0,0,0,,{\an5\pos(480,443)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:05:41.94,0:05:42.94,Mark,,0,0,0,,{\an5\pos(370,170)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:05:49.31,0:05:50.31,Mark,,0,0,0,,{\an5\pos(530,797)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:05:52.46,0:05:53.46,Mark,,0,0,0,,{\an5\pos(480,732)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:05:55.31,0:05:56.31,Mark,,0,0,0,,{\an5\pos(670,870)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:06:03.81,0:06:04.81,Mark,,0,0,0,,{\an5\pos(460,671)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:06:08.82,0:06:09.82,Mark,,0,0,0,,{\an5\pos(285,230)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:06:12.78,0:06:13.78,Mark,,0,0,0,,{\an5\pos(480,974)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:06:26.97,0:06:27.97,Mark,,0,0,0,,{\an5\pos(480,612)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:06:30.04,0:06:31.04,Mark,,0,0,0,,{\an5\pos(460,671)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:06:35.08,0:06:36.08,Mark,,0,0,0,,{\an5\pos(285,230)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:06:38.68,0:06:39.68,Mark,,0,0,0,,{\an5\pos(480,974)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:09:08.82,0:09:09.82,Mark,,0,0,0,,{\an5\pos(370,382)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:09:21.08,0:09:22.08,Mark,,0,0,0,,{\an5\pos(480,622)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:09:23.31,0:09:24.31,Mark,,0,0,0,,{\an5\pos(273,130)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:09:27.50,0:09:28.50,Mark,,0,0,0,,{\an5\pos(460,671)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:09:32.88,0:09:33.88,Mark,,0,0,0,,{\an5\pos(285,230)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:09:36.57,0:09:37.57,Mark,,0,0,0,,{\an5\pos(480,974)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:09:52.04,0:09:53.04,Mark,,0,0,0,,{\an5\pos(688,130)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:10:01.03,0:10:02.03,Mark,,0,0,0,,{\an5\pos(268,122)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:10:37.82,0:10:38.82,Mark,,0,0,0,,{\an5\pos(370,382)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:10:44.09,0:10:45.09,Mark,,0,0,0,,{\an5\pos(688,130)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:10:52.72,0:10:53.72,Mark,,0,0,0,,{\an5\pos(480,274)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:11:05.75,0:11:06.75,Mark,,0,0,0,,{\an5\pos(480,544)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:11:12.97,0:11:13.97,Mark,,0,0,0,,{\an5\pos(480,170)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:11:28.90,0:11:29.90,Mark,,0,0,0,,{\an5\pos(480,438)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:11:36.80,0:11:37.80,Mark,,0,0,0,,{\an5\pos(480,200)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:11:48.05,0:11:49.05,Mark,,0,0,0,,{\an5\pos(480,911)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:12:03.00,0:12:04.00,Mark,,0,0,0,,{\an5\pos(480,640)\1c&H00A5FF&\1a&H90&\3c&H00A5FF&\bord7\fad(60,350)\t(0,350,\fscx125\fscy125)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:00:36.50,0:00:37.35,Mark,,0,0,0,,{\an5\move(480,860,480,320,0,350)\1c&H00A5FF&\1a&H70&\3c&H00A5FF&\bord5\fad(60,300)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:00:40.53,0:00:41.38,Mark,,0,0,0,,{\an5\move(480,860,480,320,0,350)\1c&H00A5FF&\1a&H70&\3c&H00A5FF&\bord5\fad(60,300)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:00:44.54,0:00:45.39,Mark,,0,0,0,,{\an5\move(480,860,480,320,0,350)\1c&H00A5FF&\1a&H70&\3c&H00A5FF&\bord5\fad(60,300)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:00:48.55,0:00:49.40,Mark,,0,0,0,,{\an5\move(480,860,480,320,0,350)\1c&H00A5FF&\1a&H70&\3c&H00A5FF&\bord5\fad(60,300)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:00:52.67,0:00:53.52,Mark,,0,0,0,,{\an5\move(480,860,480,320,0,350)\1c&H00A5FF&\1a&H70&\3c&H00A5FF&\bord5\fad(60,300)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:00:56.71,0:00:57.56,Mark,,0,0,0,,{\an5\move(480,860,480,320,0,350)\1c&H00A5FF&\1a&H70&\3c&H00A5FF&\bord5\fad(60,300)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:01:00.69,0:01:01.54,Mark,,0,0,0,,{\an5\move(480,860,480,320,0,350)\1c&H00A5FF&\1a&H70&\3c&H00A5FF&\bord5\fad(60,300)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:01:09.31,0:01:10.16,Mark,,0,0,0,,{\an5\move(480,860,480,320,0,350)\1c&H00A5FF&\1a&H70&\3c&H00A5FF&\bord5\fad(60,300)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:01:13.31,0:01:14.16,Mark,,0,0,0,,{\an5\move(480,860,480,320,0,350)\1c&H00A5FF&\1a&H70&\3c&H00A5FF&\bord5\fad(60,300)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:01:17.31,0:01:18.16,Mark,,0,0,0,,{\an5\move(480,860,480,320,0,350)\1c&H00A5FF&\1a&H70&\3c&H00A5FF&\bord5\fad(60,300)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:01:26.16,0:01:27.01,Mark,,0,0,0,,{\an5\move(480,860,480,320,0,350)\1c&H00A5FF&\1a&H70&\3c&H00A5FF&\bord5\fad(60,300)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:01:30.19,0:01:31.04,Mark,,0,0,0,,{\an5\move(480,860,480,320,0,350)\1c&H00A5FF&\1a&H70&\3c&H00A5FF&\bord5\fad(60,300)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:01:37.01,0:01:37.86,Mark,,0,0,0,,{\an5\move(480,860,480,320,0,350)\1c&H00A5FF&\1a&H70&\3c&H00A5FF&\bord5\fad(60,300)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:01:41.06,0:01:41.91,Mark,,0,0,0,,{\an5\move(480,860,480,320,0,350)\1c&H00A5FF&\1a&H70&\3c&H00A5FF&\bord5\fad(60,300)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:01:45.11,0:01:46.01,Mark,,0,0,0,,{\an5\move(660,232,300,232,0,400)\1c&H00A5FF&\1a&H70&\3c&H00A5FF&\bord5\fad(60,300)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:01:51.77,0:01:52.62,Mark,,0,0,0,,{\an5\move(480,860,480,320,0,350)\1c&H00A5FF&\1a&H70&\3c&H00A5FF&\bord5\fad(60,300)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:01:55.75,0:01:56.60,Mark,,0,0,0,,{\an5\move(480,860,480,320,0,350)\1c&H00A5FF&\1a&H70&\3c&H00A5FF&\bord5\fad(60,300)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:01:59.73,0:02:00.63,Mark,,0,0,0,,{\an5\move(300,232,690,232,0,400)\1c&H00A5FF&\1a&H70&\3c&H00A5FF&\bord5\fad(60,300)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:05:44.67,0:05:45.67,Mark,,0,0,0,,{\an5\move(480,770,480,320,0,500)\1c&H00A5FF&\1a&H70&\3c&H00A5FF&\bord5\fad(60,300)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}
+Dialogue: 3,0:11:39.04,0:11:39.94,Mark,,0,0,0,,{\an5\move(480,395,480,845,0,400)\1c&H00A5FF&\1a&H70&\3c&H00A5FF&\bord5\fad(60,300)\p1}m 34 0 b 34 19 19 34 0 34 b -19 34 -34 19 -34 0 b -34 -19 -19 -34 0 -34 b 19 -34 34 -19 34 0{\p0}

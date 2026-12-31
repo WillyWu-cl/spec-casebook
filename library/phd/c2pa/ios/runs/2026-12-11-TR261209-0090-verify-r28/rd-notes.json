@@ -1,0 +1,146 @@
+[
+  {
+    "bug": "PHI262612P0001",
+    "status": "TRCreated",
+    "creator": "WILLY_WU",
+    "resolvedIn": [
+      "20.16.6.2612091907"
+    ],
+    "resolve": {
+      "RootCause": "The 20.16.6 build (20.16.6.2612041948) already signs AI results with a C2PA manifest before saving them to the album. But the album save adds JPEG images with PHAssetCreationRequest addResource(with:data:). That API drops the JPEG APP11 (JUMBF) segment that carries the C2PA manifest. So every AI result saved as JPEG reaches Photos with no manifest.\n\nAffected flows: all JPEG AI-result saves, whether from the feature result page, from the Edit room after applying an AI feature, or from AI Edit Agent's download.\nAI Headshot has a second cause: the pack selection and pack preview pages save directly from their view controllers and never mark the result as AI-generated, so those images are not signed at all.",
+      "Solution": "Image album saves (single and multi-image) now write the signed data to a temporary file and add it with addResource(with:fileURL:). This keeps the APP11 segment and its C2PA manifest. The temporary folder is removed when the save completes.\nThe Headshot, Avatar and Fashion pack selection and pack preview pages, and the Save & Share photo and video pages, now mark the result as AI-generated right before saving, so those saves are signed too.",
+      "Function": "N/A",
+      "Changeset": "https://github.com/CyberLink-Team/photodirector-ios-app/pull/1541/changes/22080cd3ebc6da25f4e8311cd051db7c939d772a"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "PHI262612P0002",
+    "status": "TRCreated",
+    "creator": "WILLY_WU",
+    "resolvedIn": [
+      "20.16.6.2612091907"
+    ],
+    "resolve": {
+      "RootCause": "The 20.16.6 build (20.16.6.2612041948) already signs AI results with a C2PA manifest before saving them to the album. But the album save adds JPEG images with PHAssetCreationRequest addResource(with:data:). That API drops the JPEG APP11 (JUMBF) segment that carries the C2PA manifest. So every AI result saved as JPEG reaches Photos with no manifest.\n\nAffected flows: all JPEG AI-result saves, whether from the feature result page, from the Edit room after applying an AI feature, or from AI Edit Agent's download.\nAI Headshot has a second cause: the pack selection and pack preview pages save directly from their view controllers and never mark the result as AI-generated, so those images are not signed at all.",
+      "Solution": "Image album saves (single and multi-image) now write the signed data to a temporary file and add it with addResource(with:fileURL:). This keeps the APP11 segment and its C2PA manifest. The temporary folder is removed when the save completes.\nThe Headshot, Avatar and Fashion pack selection and pack preview pages, and the Save & Share photo and video pages, now mark the result as AI-generated right before saving, so those saves are signed too.",
+      "Function": "N/A",
+      "Changeset": "https://github.com/CyberLink-Team/photodirector-ios-app/pull/1541/changes/22080cd3ebc6da25f4e8311cd051db7c939d772a"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "PHI262612P0003",
+    "status": "TRCreated",
+    "creator": "WILLY_WU",
+    "resolvedIn": [
+      "20.16.6.2612091907"
+    ],
+    "resolve": {
+      "RootCause": "The 20.16.6 build (20.16.6.2612041948) already signs AI results with a C2PA manifest before saving them to the album. But the album save adds JPEG images with PHAssetCreationRequest addResource(with:data:). That API drops the JPEG APP11 (JUMBF) segment that carries the C2PA manifest. So every AI result saved as JPEG reaches Photos with no manifest.\n\nAffected flows: all JPEG AI-result saves, whether from the feature result page, from the Edit room after applying an AI feature, or from AI Edit Agent's download.\nAI Headshot has a second cause: the pack selection and pack preview pages save directly from their view controllers and never mark the result as AI-generated, so those images are not signed at all.",
+      "Solution": "Image album saves (single and multi-image) now write the signed data to a temporary file and add it with addResource(with:fileURL:). This keeps the APP11 segment and its C2PA manifest. The temporary folder is removed when the save completes.\nThe Headshot, Avatar and Fashion pack selection and pack preview pages, and the Save & Share photo and video pages, now mark the result as AI-generated right before saving, so those saves are signed too.",
+      "Function": "N/A",
+      "Changeset": "https://github.com/CyberLink-Team/photodirector-ios-app/pull/1541/changes/22080cd3ebc6da25f4e8311cd051db7c939d772a"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "PHI262612P0004",
+    "status": "TRCreated",
+    "creator": "WILLY_WU",
+    "resolvedIn": [
+      "20.16.6.2612091907"
+    ],
+    "resolve": {
+      "RootCause": "The 20.16.6 build (20.16.6.2612041948) already signs AI results with a C2PA manifest before saving them to the album. But the album save adds JPEG images with PHAssetCreationRequest addResource(with:data:). That API drops the JPEG APP11 (JUMBF) segment that carries the C2PA manifest. So every AI result saved as JPEG reaches Photos with no manifest.\n\nAffected flows: all JPEG AI-result saves, whether from the feature result page, from the Edit room after applying an AI feature, or from AI Edit Agent's download.\nAI Headshot has a second cause: the pack selection and pack preview pages save directly from their view controllers and never mark the result as AI-generated, so those images are not signed at all.",
+      "Solution": "Image album saves (single and multi-image) now write the signed data to a temporary file and add it with addResource(with:fileURL:). This keeps the APP11 segment and its C2PA manifest. The temporary folder is removed when the save completes.\nThe Headshot, Avatar and Fashion pack selection and pack preview pages, and the Save & Share photo and video pages, now mark the result as AI-generated right before saving, so those saves are signed too.",
+      "Function": "N/A",
+      "Changeset": "https://github.com/CyberLink-Team/photodirector-ios-app/pull/1541/changes/22080cd3ebc6da25f4e8311cd051db7c939d772a"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "PHI262612P0005",
+    "status": "TRCreated",
+    "creator": "WILLY_WU",
+    "resolvedIn": [
+      "20.16.6.2612091907"
+    ],
+    "resolve": {
+      "RootCause": "The 20.16.6 build (20.16.6.2612041948) already signs AI results with a C2PA manifest before saving them to the album. But the album save adds JPEG images with PHAssetCreationRequest addResource(with:data:). That API drops the JPEG APP11 (JUMBF) segment that carries the C2PA manifest. So every AI result saved as JPEG reaches Photos with no manifest.\n\nAffected flows: all JPEG AI-result saves, whether from the feature result page, from the Edit room after applying an AI feature, or from AI Edit Agent's download.\nAI Headshot has a second cause: the pack selection and pack preview pages save directly from their view controllers and never mark the result as AI-generated, so those images are not signed at all.",
+      "Solution": "Image album saves (single and multi-image) now write the signed data to a temporary file and add it with addResource(with:fileURL:). This keeps the APP11 segment and its C2PA manifest. The temporary folder is removed when the save completes.\nThe Headshot, Avatar and Fashion pack selection and pack preview pages, and the Save & Share photo and video pages, now mark the result as AI-generated right before saving, so those saves are signed too.",
+      "Function": "N/A",
+      "Changeset": "https://github.com/CyberLink-Team/photodirector-ios-app/pull/1541/changes/22080cd3ebc6da25f4e8311cd051db7c939d772a"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "PHI262612P0006",
+    "status": "TRCreated",
+    "creator": "WILLY_WU",
+    "resolvedIn": [
+      "20.16.6.2612091907"
+    ],
+    "resolve": {
+      "RootCause": "The 20.16.6 build (20.16.6.2612041948) already signs AI results with a C2PA manifest before saving them to the album. But the album save adds JPEG images with PHAssetCreationRequest addResource(with:data:). That API drops the JPEG APP11 (JUMBF) segment that carries the C2PA manifest. So every AI result saved as JPEG reaches Photos with no manifest.\n\nAffected flows: all JPEG AI-result saves, whether from the feature result page, from the Edit room after applying an AI feature, or from AI Edit Agent's download.\nAI Headshot has a second cause: the pack selection and pack preview pages save directly from their view controllers and never mark the result as AI-generated, so those images are not signed at all.",
+      "Solution": "Image album saves (single and multi-image) now write the signed data to a temporary file and add it with addResource(with:fileURL:). This keeps the APP11 segment and its C2PA manifest. The temporary folder is removed when the save completes.\nThe Headshot, Avatar and Fashion pack selection and pack preview pages, and the Save & Share photo and video pages, now mark the result as AI-generated right before saving, so those saves are signed too.",
+      "Function": "N/A",
+      "Changeset": "https://github.com/CyberLink-Team/photodirector-ios-app/pull/1541/changes/22080cd3ebc6da25f4e8311cd051db7c939d772a"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "PHI262612P0007",
+    "status": "TRCreated",
+    "creator": "WILLY_WU",
+    "resolvedIn": [
+      "20.16.6.2612091907"
+    ],
+    "resolve": {
+      "RootCause": "The 20.16.6 build (20.16.6.2612041948) already signs AI results with a C2PA manifest before saving them to the album. But the album save adds JPEG images with PHAssetCreationRequest addResource(with:data:). That API drops the JPEG APP11 (JUMBF) segment that carries the C2PA manifest. So every AI result saved as JPEG reaches Photos with no manifest.\n\nAffected flows: all JPEG AI-result saves, whether from the feature result page, from the Edit room after applying an AI feature, or from AI Edit Agent's download.\nAI Headshot has a second cause: the pack selection and pack preview pages save directly from their view controllers and never mark the result as AI-generated, so those images are not signed at all.",
+      "Solution": "Image album saves (single and multi-image) now write the signed data to a temporary file and add it with addResource(with:fileURL:). This keeps the APP11 segment and its C2PA manifest. The temporary folder is removed when the save completes.\nThe Headshot, Avatar and Fashion pack selection and pack preview pages, and the Save & Share photo and video pages, now mark the result as AI-generated right before saving, so those saves are signed too.",
+      "Function": "N/A",
+      "Changeset": "https://github.com/CyberLink-Team/photodirector-ios-app/pull/1541/changes/22080cd3ebc6da25f4e8311cd051db7c939d772a"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "PHI262612P0008",
+    "status": "TRCreated",
+    "creator": "WILLY_WU",
+    "resolvedIn": [
+      "20.16.6.2612091907"
+    ],
+    "resolve": {
+      "RootCause": "The 20.16.6 build (20.16.6.2612041948) already signs AI results with a C2PA manifest before saving them to the album. But the album save adds JPEG images with PHAssetCreationRequest addResource(with:data:). That API drops the JPEG APP11 (JUMBF) segment that carries the C2PA manifest. So every AI result saved as JPEG reaches Photos with no manifest.\n\nAffected flows: all JPEG AI-result saves, whether from the feature result page, from the Edit room after applying an AI feature, or from AI Edit Agent's download.\nAI Headshot has a second cause: the pack selection and pack preview pages save directly from their view controllers and never mark the result as AI-generated, so those images are not signed at all.",
+      "Solution": "Image album saves (single and multi-image) now write the signed data to a temporary file and add it with addResource(with:fileURL:). This keeps the APP11 segment and its C2PA manifest. The temporary folder is removed when the save completes.\nThe Headshot, Avatar and Fashion pack selection and pack preview pages, and the Save & Share photo and video pages, now mark the result as AI-generated right before saving, so those saves are signed too.",
+      "Function": "N/A",
+      "Changeset": "https://github.com/CyberLink-Team/photodirector-ios-app/pull/1541/changes/22080cd3ebc6da25f4e8311cd051db7c939d772a"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "PHI262612P0009",
+    "status": "TRCreated",
+    "creator": "WILLY_WU",
+    "resolvedIn": [
+      "20.16.6.2612091907"
+    ],
+    "resolve": {
+      "RootCause": "The 20.16.6 build (20.16.6.2612041948) already signs AI results with a C2PA manifest before saving them to the album. But the album save adds JPEG images with PHAssetCreationRequest addResource(with:data:). That API drops the JPEG APP11 (JUMBF) segment that carries the C2PA manifest. So every AI result saved as JPEG reaches Photos with no manifest.\n\nAffected flows: all JPEG AI-result saves, whether from the feature result page, from the Edit room after applying an AI feature, or from AI Edit Agent's download.\nAI Headshot has a second cause: the pack selection and pack preview pages save directly from their view controllers and never mark the result as AI-generated, so those images are not signed at all.",
+      "Solution": "Image album saves (single and multi-image) now write the signed data to a temporary file and add it with addResource(with:fileURL:). This keeps the APP11 segment and its C2PA manifest. The temporary folder is removed when the save completes.\nThe Headshot, Avatar and Fashion pack selection and pack preview pages, and the Save & Share photo and video pages, now mark the result as AI-generated right before saving, so those saves are signed too.",
+      "Function": "N/A",
+      "Changeset": "https://github.com/CyberLink-Team/photodirector-ios-app/pull/1541/changes/22080cd3ebc6da25f4e8311cd051db7c939d772a"
+    },
+    "resolveCount": 1,
+    "comments": []
+  }
+]

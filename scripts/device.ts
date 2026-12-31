@@ -1,6 +1,7 @@
 // Minimal Appium (W3C WebDriver) client for running cases on the real QA iPhone through Appium + WebDriverAgent.
 // Usage: node scripts/device.ts <run dir> <command> [args]
-//   start [udid]              create a session (noReset) and remember it in <run dir>/.session (+ .udid, .wda-started).
+//   start [udid]              create a session (noReset) and remember it in <run dir>/.session (+ .udid, .wda-started;
+//                             + .wda-port when SPEC_AGENT_V2_WDA_PORT gives a second phone its own local WDA port).
 //                             WDA owned here (2026-12-21, lib/wda-own.ts): the prebuilt WDA is launched by device.ts and
 //                             Appium gets only appium:webDriverAgentUrl, so it never builds, signs or uninstalls WDA and a
 //                             failed launch keeps the phone's trust (SPEC_AGENT_V2_WDA_APPIUM=1: the old Appium launch)
@@ -57,7 +58,8 @@
 //   hidekb                    dismiss the software keyboard
 //   clear NAME                clear the text of the element with accessibility id NAME
 //   setval NAME TEXT          clear then set the element's text in one call (fast for long strings)
-//   launch [--lang en|zh-Hant|ja] | terminate
+//   launch [--lang en|zh-Hant|ja] | terminate | activate
+//                             activate brings the app to the front without a relaunch;
 //                             (re)activate / terminate the app; --lang relaunches it in that language through
 //                             launch arguments (no iOS Settings change)
 //   appearance [light|dark]   read or set Light/Dark mode (restore dark after a Light-mode case)
@@ -104,7 +106,19 @@ if (!runDir || !cmd) { console.error('Usage: node scripts/device.ts <run dir> <c
 const BUNDLE = env('APP_BUNDLE', 'BUNDLE') ?? productValue(runDir, p => p.ios?.bundle_id, 'APP_BUNDLE');
 mkdirSync(runDir, { recursive: true });
 const SID = join(runDir, '.session');
-const UDID_FILE = join(runDir, '.udid'), WDA_FILE = join(runDir, '.wda-started');
+const UDID_FILE = join(runDir, '.udid'), WDA_FILE = join(runDir, '.wda-started'), PORT_FILE = join(runDir, '.wda-port');
+// Two phones at once (one run, e.g. one agent session, per phone, one Appium server): each phone needs its own WDA
+// port. SPEC_AGENT_V2_WDA_PORT (e.g. 8101) sets it, the run folder remembers it in .wda-port, and the screenshot
+// stream (port + 1000) and WDA's build folder follow it, so two WDA builds never share DerivedData. When
+// device.ts owns WDA (lib/wda-own.ts) it is the local end of the USB forward, and there is no screenshot stream.
+// Unset: the defaults (8200 owned; 8100, 9100 and Xcode's DerivedData when Appium launches WDA).
+const wdaPort = (): number | undefined => {
+  const v = env('WDA_PORT') ?? (existsSync(PORT_FILE) ? readFileSync(PORT_FILE, 'utf8').trim() : undefined);
+  if (!v) return undefined;
+  const n = Number(v); if (!Number.isInteger(n) || n < 1024 || n > 64535) throw new Error(`SPEC_AGENT_V2_WDA_PORT must be a port number (1024–64535), not "${v}"`);
+  return n;
+};
+const wdaDerivedData = (port: number) => join(process.env.HOME ?? '', 'Library/Developer/Xcode/DerivedData', `WebDriverAgent-port${port}`);
 // xcodebuild code 70 behind these texts means the phone must be unlocked (or replugged) before WDA can launch.
 const LOCKED = /unlocked|preparation error|passcode|Failed to allocate RSD|device is locked|xcodebuild failed with code 70/i;
 const WDA_GONE = /socket hang up|ECONNREFUSED|Connection was refused|invalid session id|terminated or not started|WDA is not listening|Could not proxy command/i;
@@ -295,6 +309,7 @@ switch (cmd) {
   case 'start': {
     const udid = (rest[0] && !rest[0].startsWith('--') ? rest[0] : undefined) ?? (existsSync(UDID_FILE) ? readFileSync(UDID_FILE, 'utf8').trim() : undefined) ?? env('UDID');
     if (!udid) throw new Error('Pass the device UDID (xcrun xctrace list devices) or set SPEC_AGENT_V2_UDID.');
+    const port = wdaPort();
     // Refuse an uninstallable WDA build before Appium sees it: its failed install would make Appium uninstall the WDA
     // that is on the phone, and the phone would drop its trust in that developer (2026-12-18, lib/wda-build.ts).
     // The shared iOS Appium server on BASE's port (2026-12-21): started here when none answers, as device-android.ts
@@ -312,7 +327,7 @@ switch (cmd) {
     // WDA owned by device.ts (2026-12-21, lib/wda-own.ts): launch the prebuilt WDA here and give Appium only its URL, so
     // Appium never builds, signs, installs or uninstalls it. SPEC_AGENT_V2_WDA_APPIUM=1 lets Appium launch it as before.
     if (wda?.xctestrun && !preinstalled && env('WDA_APPIUM') !== '1') {
-      const l = await launchOwnedWda(udid, wda);
+      const l = await launchOwnedWda(udid, wda, port);
       if ('kind' in l) ownedBlocker(l);
       let r;
       try {
@@ -320,6 +335,7 @@ switch (cmd) {
           'appium:udid': udid, 'appium:noReset': true, 'appium:newCommandTimeout': 7200, 'appium:webDriverAgentUrl': l.url } } }, 300_000);
       } catch (e) { stopOwnedWda(udid); throw e; }
       writeFileSync(SID, r.value.sessionId); writeFileSync(UDID_FILE, udid); writeFileSync(WDA_FILE, new Date().toISOString());
+      if (port) writeFileSync(PORT_FILE, String(port));
       console.log('session', r.value.sessionId, `(WDA launched by device.ts at ${l.url}; Appium never uninstalls it)`);
       console.log(wdaProfileLine());
       break;
@@ -340,7 +356,8 @@ switch (cmd) {
       // Since Xcode 27 the WDA project's own deployment target (12.0) no longer builds, so Appium's own build fails with
       // code 65 (2026-12-14). When the run-ios.md rebuild (IPHONEOS_DEPLOYMENT_TARGET=15.0) is in its derived data,
       // launch that build (test-without-building) instead of letting Appium build it again. lib/wda-build.ts picks it.
-      ...(wda ? { 'appium:usePrebuiltWDA': true, 'appium:derivedDataPath': wda.dir } : {}) };
+      ...(wda ? { 'appium:usePrebuiltWDA': true, 'appium:derivedDataPath': wda.dir } : port ? { 'appium:derivedDataPath': wdaDerivedData(port) } : {}),
+      ...(port ? { 'appium:wdaLocalPort': port, 'appium:mjpegServerPort': port + 1000 } : {}) };
     let r;
     try { r = await call('POST', '/session', { capabilities: { alwaysMatch: caps } }, 900_000); }
     catch (e: any) {
@@ -352,7 +369,8 @@ switch (cmd) {
       throw e;
     }
     writeFileSync(SID, r.value.sessionId); writeFileSync(UDID_FILE, udid); writeFileSync(WDA_FILE, new Date().toISOString());
-    console.log('session', r.value.sessionId);
+    if (port) writeFileSync(PORT_FILE, String(port));
+    console.log('session', r.value.sessionId, ...(port ? [`(WDA port ${port})`] : []));
     console.log(wdaProfileLine());
     break;
   }
@@ -407,6 +425,7 @@ switch (cmd) {
   case 'status': {
     console.log(JSON.stringify((await call('GET', '/status')).value));
     console.log(appiumServersLine());
+    { const p = wdaPort(); if (p) console.log(`WDA port ${p}`); }
     if (existsSync(SID)) { try { await s('GET', '/window/rect'); console.log('session alive', sid()); } catch (e) { console.log('session not alive:', String(e).slice(0, 200)); } }
     if (existsSync(WDA_FILE)) { const h = (Date.now() - Date.parse(readFileSync(WDA_FILE, 'utf8'))) / 3_600_000; console.log(`WDA started ${h.toFixed(1)} h ago${h > 3 ? ' — run `restart` at the next segment start' : ''}`); }
     console.log(wdaProfileLine());
@@ -549,6 +568,20 @@ switch (cmd) {
     if (cmd === 'setval') await s('POST', `/element/${id}/value`, { text: rest.slice(1).join(' ') });
     await logTap(cmd, b.at, b.el, b); console.log(cmd, rest[0]); break;
   }
+  case 'wheel': {
+    // wheel <n> <value>: set the n-th picker wheel on screen (0 = leftmost; e.g. the hour, minute and AM/PM wheels of
+    // Settings › Date & Time) to <value>: the wheel's item text without its unit ("11", "55", "PM"); reads it back.
+    const n = +rest[0]; const want = rest.slice(1).join(' ');
+    const all = await s('POST', '/elements', { using: 'class name', value: 'XCUIElementTypePickerWheel' });
+    const ids = (all.value as Record<string, string>[]).map(v => Object.values(v)[0]);
+    if (!ids[n]) throw new Error(`wheel: no picker wheel ${n} (${ids.length} on screen)`);
+    const b = await beforeElement(ids[n]);
+    await s('POST', `/element/${ids[n]}/value`, { text: want });
+    const got = (await s('GET', `/element/${ids[n]}/attribute/value`)).value;
+    await logTap('wheel', b.at, b.el, b); console.log(`wheel ${n} → ${got}`);
+    if (!String(got).startsWith(want)) throw new Error(`wheel ${n}: wanted "${want}", reads "${got}"`);
+    break;
+  }
   // dismissing the keyboard closes the input it served (inputs need a dismiss step, REQ-038)
   case 'hidekb': await s('POST', '/appium/device/hide_keyboard', {}); await logTap('hidekb', null); console.log('keyboard hidden'); break;
   case 'type': await mobile('keys', { keys: [...rest.join(' ')] }); await logTap('type', null); console.log('typed'); break;
@@ -576,6 +609,12 @@ switch (cmd) {
     console.log(JSON.stringify((await mobile('getAppearance')).value)); break;
   }
   case 'terminate': await mobile('terminateApp', { bundleId: BUNDLE }); console.log('terminated'); break;
+  // activate: bring the app back to the front without relaunching it (keeps in-memory state such as a debug
+  // subscription plan that a relaunch would turn off; added 2026-12-17, phd/xmas-ny-sale iOS R1-c)
+  case 'activate': await mobile('activateApp', { bundleId: BUNDLE }); console.log('activated (not relaunched)'); break;
+  // deeplink <url>: open a URL in the app under test (Appium mobile: deepLink), e.g. a debug date link such as
+  // clphd://uiTest?date=2026-12-15T10:00:00%2B08:00 (added 2026-12-18, phd/xmas-ny-sale iOS R1-e)
+  case 'deeplink': await mobile('deepLink', { url: rest[0], bundleId: BUNDLE }); console.log('opened', rest[0]); break;
   case 'appstate': console.log(JSON.stringify((await mobile('queryAppState', { bundleId: BUNDLE })).value)); break;
   case 'wait': case 'sleep': { const sec = +(rest[0] ?? 5); await new Promise(r => setTimeout(r, sec * 1000)); await s('GET', '/window/rect').catch(() => {}); console.log('waited', sec); break; }
   case 'logs': {

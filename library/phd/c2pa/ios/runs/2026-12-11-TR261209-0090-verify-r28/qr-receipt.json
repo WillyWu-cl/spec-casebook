@@ -1,0 +1,21 @@
+{
+  "qr": "QR261211-0024",
+  "url": "https://ecl.cyberlink.com/IF3/qr/BPM/FormView/QR261211-0024",
+  "tr": "TR261209-0090",
+  "filed": "2026-12-11T11:43:35",
+  "template": "Standard Report (QRTemplateID=15678)",
+  "tester": "WILLY_WU",
+  "testResult": "PHD-i - Bug verification [OK=9, Fail=0]",
+  "rows": {
+    "OK": 9,
+    "Fail": 0
+  },
+  "files": "none (text only, PHD team template)",
+  "readback": "every field, State and Reason matched qr-draft.json text",
+  "mismatch": [],
+  "trAfter": {
+    "verified": 9,
+    "notVerified": 0,
+    "bugStatus": "Close (all 9)"
+  }
+}

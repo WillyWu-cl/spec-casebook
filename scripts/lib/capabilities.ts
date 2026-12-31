@@ -24,6 +24,7 @@ export const CAPS: Capability[] = [
   { id: 'mui-strings', name: 'Check Android translations from an APK offline, without a phone', need: ['node', 'aapt2'] },
   { id: 'tracking', name: 'Event tracking (Mixpanel, UMA) against the tracking sheet (qa_log_check, log-check.ts)', phone: 'android', need: ['node', 'deps'] },
   { id: 'push', name: 'Push notification campaign from an MSR\'s QA Test Push (push-notification)', phone: 'both', need: ['node'] },
+  { id: 'ai-content', name: 'Every new AI template, style or sticker tried one by one (new_ai_content_testing)', need: ['python', 'adb'] },
   { id: 'knowledge', name: 'Domain knowledge: add to it, read a brief, check it (domain-knowledge, knowledge.ts)', need: ['node'] },
   { id: 'at', name: 'Convert a table to AT checklist and code; read an AT repo into the AT reference (at-conversion)', need: ['node', 'deps', 'python'], optional: ['atCreds'] },
   { id: 'whats-next', name: 'Refresh the Dashboard\'s To do summary (whats-next)', need: ['node'] },

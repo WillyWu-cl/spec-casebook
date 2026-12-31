@@ -1,7 +1,8 @@
 # PhotoDirector: QA Reports
 
-Read with `qa-report` (`node scripts/profile.ts phd qa-report`). These rules are for **PhotoDirector Android (PHD-A)
-TRs only** (user, 2026-11-13); a PhotoDirector iOS TR follows the skill as written.
+Read with `qa-report` (`node scripts/profile.ts phd qa-report`). These rules were for **PhotoDirector Android (PHD-A)
+TRs only** (user, 2026-11-13); since 2026-12-11 PhotoDirector iOS (PHD-i) QRs use the same template (*PHD-i QR*,
+below).
 
 ## PHD-A QR: the team template QR261102-0081
 
@@ -35,6 +36,15 @@ TRs only** (user, 2026-11-13); a PhotoDirector iOS TR follows the skill as writt
   ```
 - The build in a Reason is the build number alone (`202611111946`, no version, no device). The skill's *Wording*
   (Short Description, lettered Details, Account line) and `references/evidence.md` do not apply to PHD-A.
+
+## PHD-i QR: the same team template (user, 2026-12-11)
+
+PhotoDirector iOS TRs use the PHD-A template above too (the user pointed to QR261125-0009 and withdrew QR261208-0034
+as the model): `"style": "phd-a"`, `"textOnly": true`, Short Description = the TR's, `"testResult": "PHD-i - Bug
+verification [OK=n, Fail=n]"` (the script's phd-a prefix is PHD-A, so set it), Details = that line, Testing Date
+`YYYY-MM-DD`, Reason `Verified OK with <build> build.` + one sentence + `Risk test: n/a`. First filed: QR261211-0024
+(`library/phd/c2pa/ios/runs/2026-12-11-TR261209-0090-verify-r28/`). The iOS Standard Report is `QRTemplateID=15678`
+(`product.json` › `ios.qr_template_id`); the form is the same as Android's (one Create, then the page becomes the QR).
 
 ## RD's resolve note drives the check (user, 2026-11-25)
 
@@ -82,3 +92,11 @@ After Create the page may stay on the form with no redirect: reload the TR and l
 - New styles example (2026-12-17, TR261216-0041 → QR261217-0021): Test Result `PHD-A Summary: New Style *14 (Portrait *11, Creative *3) - OK`;
   Details `1. New Style *14 (…) - OK`, `2. Category & Display Order - OK`, `3. Fill-in Template *1 (New Year Frame) - OK`.
   Content-text slips the user waives (e.g. a year typo in a thumbnail) stay off the QR.
+
+## Content TRs (CMS content, no eBugs) (user, 2026-12-17)
+A content TR (Project 「PhotoDirector … content from CMS」) gets a Standard Report in the team's content format (model
+QR261123-0065, PHD-A sticker TR): Short Description = the TR's Short Description + ` - Test Report`; Test Result =
+`PHD-i Summary: 本次共更新 <n> 個 <功能> <內容> - OK` (PHD-A on Android); Test Result Details = the same line; Testing
+Date; no eBug rows, no attachments, everything else empty. The iOS form is `QRTemplateID=15678` too; the TR page's
+Create opens a new tab, so open `…/NewCreated?QRTemplateID=15678&TRCode=<TR>` directly. Issues the user chose not to
+file stay off the QR. First filed: QR261217-0018 (TR261217-0016, AI Hair Style Christmas × 12). Also QR261218-0048 (TR261218-0028, Launcher Update 1218: Test Result lists the launched items, not the TR's count, after PM pulled some). Also QR261221-0050 (TR261221-0008, Creative Studio 6 new models: still `- OK`, the Kling Pro+ bug filed on the R31 TR left off, user 2026-12-21). Also QR261221-0053 (TR261217-0049, I2V 3rd party AI Model, 5 new models: `- OK`, the Seedance Pro+ bug PHI262612P0023 filed on R31 left off, user 2026-12-21).

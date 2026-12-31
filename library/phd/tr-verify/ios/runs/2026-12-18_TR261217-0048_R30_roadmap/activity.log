@@ -1,0 +1,176 @@
+2026-12-18T02:14:11.808Z start 00008120-000924243C93C01E
+2026-12-18T02:14:21.079Z launch 
+2026-12-18T02:14:21.111Z restart (auto, after: HTTP 500: unknown error Could not proxy command to the remot)
+2026-12-18T02:15:38.873Z texts 01_launch
+2026-12-18T02:15:38.895Z restart (auto, after: HTTP 404: invalid session id A session is either terminated )
+2026-12-18T02:16:55.369Z restart --force
+2026-12-18T02:17:41.297Z status 
+2026-12-18T02:17:45.311Z start 00008120-000924243C93C01E
+2026-12-18T02:17:46.954Z activate 
+2026-12-18T02:17:54.609Z texts 01_launch
+2026-12-18T02:18:03.227Z id btnMyCredit
+2026-12-18T02:18:06.968Z texts 02_mine
+2026-12-18T02:18:11.648Z case AIE-default
+2026-12-18T02:18:11.725Z id btnHome
+2026-12-18T02:18:15.072Z lbl AI Enhance
+2026-12-18T02:18:25.453Z texts 03_aie_entry
+2026-12-18T02:18:31.556Z tap 290 190
+2026-12-18T02:18:39.970Z texts 04_aie_room
+2026-12-18T02:18:47.280Z lbl Try First
+2026-12-18T02:18:54.438Z texts 05_aie_after_tryfirst
+2026-12-18T02:18:55.519Z els 
+2026-12-18T02:18:59.360Z waitfor Enhancing --gone --timeout 120
+2026-12-18T02:19:53.865Z texts 06_aie_result
+2026-12-18T02:19:54.863Z els 
+2026-12-18T02:19:58.528Z id AlertDialog-btnPositive
+2026-12-18T02:20:01.780Z texts 07_aie_room
+2026-12-18T02:20:02.660Z els 
+2026-12-18T02:20:09.362Z id generateButton
+2026-12-18T02:20:12.686Z waitfor Enhancing --gone --timeout 150
+2026-12-18T02:20:58.317Z texts 08_aie_std_retry
+2026-12-18T02:21:05.013Z id aiEnhanceAdvancedModeButton
+2026-12-18T02:21:09.473Z texts 09_aie_advanced
+2026-12-18T02:21:37.443Z case GAI-trial
+2026-12-18T02:21:37.521Z id btn_cancel_n
+2026-12-18T02:21:41.314Z texts 10_after_cancel
+2026-12-18T02:21:42.882Z tapif Leave
+2026-12-18T02:21:44.556Z tapif Discard
+2026-12-18T02:21:47.162Z id btnStudio
+2026-12-18T02:21:50.465Z texts 11_ai_photos
+2026-12-18T02:21:54.753Z lbl btn top home n
+2026-12-18T02:22:02.972Z texts 12_home_prompt
+2026-12-18T02:22:09.935Z texts 13_home_prompt2
+2026-12-18T02:22:13.671Z lbl Close
+2026-12-18T02:22:18.660Z texts 14_after_iap
+2026-12-18T02:22:20.424Z id btnStudio
+2026-12-18T02:22:24.973Z texts 15_ai_photos
+2026-12-18T02:22:29.602Z lbl AI Creative Studio
+2026-12-18T02:22:38.844Z texts 16_cs_entry
+2026-12-18T02:22:42.035Z lbl Try now
+2026-12-18T02:22:48.989Z texts 17_cs_room
+2026-12-18T02:22:53.479Z lbl Custom
+2026-12-18T02:23:01.582Z texts 18_cs_custom
+2026-12-18T02:23:02.474Z els 
+2026-12-18T02:23:08.875Z id aiCreativeStudioRouter_backButton
+2026-12-18T02:23:12.429Z id btnHome
+2026-12-18T02:23:14.632Z id btnSettings
+2026-12-18T02:23:14.819Z lbl ic setting n
+2026-12-18T02:23:17.220Z lbl About
+2026-12-18T02:23:19.624Z els 
+2026-12-18T02:23:23.208Z id navBackButton
+2026-12-18T02:23:26.877Z id btnHome
+2026-12-18T02:23:30.433Z id btnSettings
+2026-12-18T02:23:34.317Z lbl About
+2026-12-18T02:23:43.069Z texts 19_about
+2026-12-18T02:23:44.280Z els 
+2026-12-18T02:23:49.161Z id btnBack
+2026-12-18T02:23:51.811Z id btnBack
+2026-12-18T02:23:53.721Z tapif ic back n
+2026-12-18T02:23:56.572Z id btnMyCredit
+2026-12-18T02:24:00.129Z els 
+2026-12-18T02:24:04.106Z shot 20_mine_before_reset
+2026-12-18T02:24:04.535Z hold 62 193 2
+2026-12-18T02:24:09.964Z texts 21_credit_longpress
+2026-12-18T02:24:17.766Z hold 58 193 5
+2026-12-18T02:24:26.147Z texts 22_credit_longpress2
+2026-12-18T02:24:30.568Z case UUID-reset
+2026-12-18T02:24:30.656Z lbl Clear UUID
+2026-12-18T02:24:35.919Z texts 23_after_clear_uuid
+2026-12-18T02:24:39.639Z terminate 
+2026-12-18T02:24:42.879Z activate 
+2026-12-18T02:24:52.616Z texts 24_relaunch
+2026-12-18T02:24:57.605Z id btnMyCredit
+2026-12-18T02:25:02.223Z texts 25_mine_new_user
+2026-12-18T02:25:07.041Z case GAI-trial-newuser
+2026-12-18T02:25:07.128Z id btnStudio
+2026-12-18T02:25:11.448Z lbl AI Creative Studio
+2026-12-18T02:25:20.666Z tapif Try now
+2026-12-18T02:25:27.506Z lbl Custom
+2026-12-18T02:25:35.630Z texts 26_cs_custom_new
+2026-12-18T02:25:40.912Z lbl Templates
+2026-12-18T02:25:47.594Z texts 27_cs_templates
+2026-12-18T02:25:48.897Z els 
+2026-12-18T02:25:52.264Z tap 95 300
+2026-12-18T02:25:58.593Z texts 28_cs_template_open
+2026-12-18T02:26:04.958Z tap 52 674
+2026-12-18T02:26:10.009Z texts 29_cs_picker
+2026-12-18T02:26:12.193Z tapif Continue
+2026-12-18T02:26:22.761Z tap 290 190
+2026-12-18T02:26:27.634Z tapif Done
+2026-12-18T02:26:28.907Z tapif Next
+2026-12-18T02:26:36.914Z texts 30_cs_template_photo
+2026-12-18T02:26:41.950Z lbl btn top home n
+2026-12-18T02:26:48.634Z tapif Leave
+2026-12-18T02:26:49.929Z tapif Discard
+2026-12-18T02:26:51.256Z tapif Yes
+2026-12-18T02:26:54.656Z id btnStudio
+2026-12-18T02:26:59.220Z lbl AI Hairstyle
+2026-12-18T02:27:08.494Z texts 31_hair_entry
+2026-12-18T02:27:12.233Z lbl Try now
+2026-12-18T02:27:17.921Z tapif Continue
+2026-12-18T02:27:23.067Z texts 32_hair_picker
+2026-12-18T02:27:24.780Z tap 290 190
+2026-12-18T02:27:33.629Z texts 33_hair_room
+2026-12-18T02:27:38.323Z lbl Continue
+2026-12-18T02:27:49.028Z tap 290 190
+2026-12-18T02:27:56.816Z texts 34_hair_room2
+2026-12-18T02:27:58.619Z els 
+2026-12-18T02:28:04.140Z els 
+2026-12-18T02:28:08.553Z id navBackButton
+2026-12-18T02:28:12.474Z tapif Leave
+2026-12-18T02:28:13.095Z tapif Discard
+2026-12-18T02:28:13.720Z tapif Yes
+2026-12-18T02:28:16.386Z id btnHome
+2026-12-18T02:28:18.578Z lbl AI Enhance
+2026-12-18T02:28:21.958Z tap 290 190
+2026-12-18T02:28:28.129Z texts 35_aie_newuser
+2026-12-18T02:28:31.567Z id navBackButton
+2026-12-18T02:28:34.976Z id btnHome
+2026-12-18T02:28:38.554Z lbl AI Enhance
+2026-12-18T02:28:48.860Z tap 290 190
+2026-12-18T02:28:56.174Z texts 35_aie_newuser
+2026-12-18T02:29:01.877Z lbl btn close outline n
+2026-12-18T02:29:08.049Z texts 36_aie_newuser_default
+2026-12-18T02:29:08.925Z els 
+2026-12-18T02:29:09.490Z id aiEnhanceAdvancedModeButton
+2026-12-18T02:29:12.707Z texts 37_aie_newuser_adv
+2026-12-18T02:37:27.764Z case ContentDialog
+2026-12-18T02:37:27.851Z terminate 
+2026-12-18T02:37:31.048Z activate 
+2026-12-18T02:37:42.866Z texts 40_launcher_relaunch1
+2026-12-18T02:37:44.729Z terminate 
+2026-12-18T02:37:47.902Z activate 
+2026-12-18T02:37:59.638Z texts 40_launcher_relaunch2
+2026-12-18T02:38:42.442Z case ClearAll
+2026-12-18T02:38:42.532Z id btnMyCredit
+2026-12-18T02:38:47.229Z hold 58 193 5
+2026-12-18T02:38:55.601Z texts 41_debug_before_clearall
+2026-12-18T02:38:56.360Z lbl Clear ALL and Close APP
+2026-12-18T02:39:06.910Z texts 42_after_clearall
+2026-12-18T02:39:10.823Z terminate 
+2026-12-18T02:39:13.988Z activate 
+2026-12-18T02:39:23.774Z texts 43_first_launch
+2026-12-18T02:39:30.387Z id btnMyCredit
+2026-12-18T02:39:35.011Z texts 44_mine_after_clearall
+2026-12-18T02:39:35.888Z id btnHome
+2026-12-18T02:39:39.169Z lbl AI Enhance
+2026-12-18T02:39:49.313Z tap 290 190
+2026-12-18T02:39:56.549Z texts 45_aie_intro_after_clearall
+2026-12-18T02:43:22.471Z case R28-launch
+2026-12-18T02:43:22.563Z activate 
+2026-12-18T02:43:37.061Z texts 50_r28_launch
+2026-12-18T02:43:43.238Z terminate 
+2026-12-18T02:43:46.423Z activate 
+2026-12-18T02:43:58.176Z texts 51_r28_relaunch
+2026-12-18T02:44:01.016Z terminate 
+2026-12-18T02:44:31.458Z case R30-update-launch
+2026-12-18T02:44:31.535Z activate 
+2026-12-18T02:44:45.974Z texts 52_r30_update_launch1
+2026-12-18T02:44:47.722Z terminate 
+2026-12-18T02:44:50.910Z activate 
+2026-12-18T02:45:04.654Z texts 52_r30_update_launch2
+2026-12-18T02:45:06.385Z terminate 
+2026-12-18T02:45:09.550Z activate 
+2026-12-18T02:45:23.282Z texts 52_r30_update_launch3
+2026-12-18T02:45:25.116Z terminate 
+2026-12-18T02:45:30.818Z look 51_r28_relaunch 52_r30_update_launch2 --h 800

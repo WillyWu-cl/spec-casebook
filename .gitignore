@@ -179,3 +179,6 @@ library/*/*/*/runs/*/.thumbs/
 library/*/*/*/runs/_*/wda-build*.log
 # A push test's phone token (push-notification skill) stays local: it is the phone's address and changes on reinstall
 library/*/*/*/runs/*/token.txt
+
+# Screen recordings of a submission or catalog video (gigabytes each) stay local, like other video (2026-12-23)
+*.mkv

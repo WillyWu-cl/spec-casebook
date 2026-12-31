@@ -63,7 +63,7 @@
     "state": "determined",
     "by": "R1 (2026-12-14-r1, 20.19.5)",
     "at": "2026-12-23",
-    "note": "User 2026-12-23: after a reinstall, copy the PhotoDirector folder onto the phone by hand before the first launch; that skips turning Test server on by hand, so the new-user launch (TC-004) can be logged. REQ-013, knowledge I-112. Earlier: TC-004 Blocked (observability), confirmed: after pm clear the app runs on Production and logs no [PHD-A] line until 「Test server」 is turned on in the About debug dialog; no switch can be set before the first launch. RD to provide a way (log on Production, or a preset). Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
+    "note": "User 2026-12-23: after a reinstall, copy the PhotoDirector folder onto the phone by hand before the first launch; that skips turning Test server on by hand, so the new-user launch (TC-004) can be logged. REQ-013, knowledge I-155. Earlier: TC-004 Blocked (observability), confirmed: after pm clear the app runs on Production and logs no [PHD-A] line until 「Test server」 is turned on in the About debug dialog; no switch can be set before the first launch. RD to provide a way (log on Production, or a preset). Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
   },
   "Q-12": {
     "state": "determined",

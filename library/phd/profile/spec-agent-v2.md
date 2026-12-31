@@ -14,6 +14,19 @@ from the skill, this file wins.
   (credits unchanged); screenshot it and record the tier in the checkpoint. Free rows turn it OFF instead of signing
   out. Change no other option in that dialog (KP-106).
 
+## Runs on iOS
+
+- **PhotoDirector subscriber mode on iOS (user, 2026-12-07; TR261204-0057, 20.16.6).** No sign-in or purchase:
+  1. Launcher gear (top right, `btnSettings`) › 「About」.
+  2. Tap the invisible `developerButton` just below 「‹」 about 10 times in a row (`device.ts burst 31 117 10` on a
+     320-pt-wide screen) until 「Develop Info」 opens.
+  3. 「Debug Subscription Plan」: tap its value (「Free」) › 「Select an Option」 › 「Pro+」 (or 「Pro」; 「Free」 to undo;
+     「As System」 = the real account). Read the value back.
+  4. Close Develop Info with 「Back」, then leave About and Settings with 「‹」. **Do not relaunch the app** (no
+     `launch`, `terminate` or `restart` in device.ts, no swipe-away): a relaunch turns the debug plan off again, so
+     redo steps 1–3 after any relaunch or crash and check the tier before the next row.
+  Change nothing else on Develop Info. Demo Server and Force Allow Screenshot on the same page do survive a relaunch.
+
 ## Analysis
 
 - **Reference comparison page (`spec-agent-v1-comparison.md`).** The design to copy is the team's first one,

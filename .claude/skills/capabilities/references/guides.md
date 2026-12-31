@@ -143,6 +143,29 @@ below). For one capability's software: `node scripts/install.ts <its id> --apply
 - **Use**: say "Run the MUI phase for <feature> on <platform>." The phone walks each language. Translation problems
   go to the documentation owner, truncation and layout to RD, through `ebugs`.
 
+## tracking: the app's events against the tracking sheet (`qa_log_check`, `log-check.ts`)
+
+- **Pick it when** you have the product's event sheet and want to know whether the app sends the right events and
+  values. A crash log or a bug's repro log is not this.
+- **Set up once**: the base set-up and an Android phone (`guides-android.md`).
+- **Use**: "Test the events in <sheet link> on Android." The sheet is read into an expectation file, journeys are
+  planned, the log is captured while they run, and every event is scored.
+
+## push: a push campaign from its MSR (`push-notification`)
+
+- **Pick it when** a campaign's MSR or TR is ready and you want each language checked on a phone before it goes out.
+  A notification a feature sends by itself belongs to that feature's table.
+- **Set up once**: a phone with the app and notifications allowed, and eCL signed in in the browser.
+- **Use**: "Test the push in <MSR or TR link> on Android." Each language is sent to the QA phone only. Text, icon and
+  deep link are checked, then you approve the QA Report before it is filed.
+
+## ai-content: every new AI template or sticker, one by one (`new_ai_content_testing`)
+
+- **Pick it when** a feature got new templates, styles or stickers and each one must be generated and looked at.
+- **Set up once**: the base set-up with Pillow, an Android phone over USB, and an account with enough credits.
+- **Use**: "Generate one of every <feature> style on the Android phone and check each." Progress is kept on disk, so
+  a new session can resume.
+
 ## ebugs: draft and file eBugs (`ebug-draft-generator`, then `ebug-tr-filer`)
 
 - **Pick it when** a run (or a list of verified findings) has failures to raise as tickets.

@@ -2,16 +2,20 @@
 
 ## KP-012 Android has one paid mode: VIP = Pro = paid user
 - kind: rule · platform: android · use: analysis, run, ebug · tags: entitlement, vip · authority: team
-- source: PHD domain confirmed-rules.md K36b (user, 2026-10-16) · aka: K36b, K36
+- source: PHD domain confirmed-rules.md K36b (user, 2026-10-16); Willy Wu (QA), chat 2026-12-14, PHDM Event sheet planning (inbox I-017) · aka: K36b, K36
 
 VIP, Pro and 「paid user」 in any PHD Android spec name the same Android VIP mode, not tiers; a naming difference is
-never an undefined entitlement. Prices and the out-of-credits path still come from each feature's spec.
+never an undefined entitlement. Prices and the out-of-credits path still come from each feature's spec. Android has
+no Pro+: an Android premium user is Pro, though the event sheet notes it returns
+`pro_plus_user_free_chats_exhausted` (KP-013).
 
 ## KP-013 iOS has two paid modes: Pro and Pro+
 - kind: rule · platform: ios · use: analysis, run, ebug · tags: entitlement, pro · authority: team
-- source: PHD domain confirmed-rules.md K36b (user, 2026-10-16) · aka: K36b
+- source: PHD domain confirmed-rules.md K36b (user, 2026-10-16); Willy Wu (QA), chat 2026-12-14, PHDM Event sheet planning (inbox I-017) · aka: K36b · verified: 20.16.7 (2612161920) (2026-12-17, xmas-ny-sale run 2026-12-17-r1: IAP page Pro and Pro+ tabs)
 
-Pro and Pro+ are distinct modes on iOS; never apply them to Android.
+Pro and Pro+ are distinct modes on iOS; never apply them to Android. So the event sheet's `pro_plus` values
+(`subscription_paid_plan=pro_plus`, `iap_layout` free_pro_pro_plus / pro_upgrade_pro_plus, `ai_enhance_pro_plus`,
+a Pro+ `AIEditAgent` state) are iOS states.
 
 ## KP-014 AI Exposure is paid-only
 - kind: rule · platform: android · tags: entitlement, ai-exposure, iap · authority: team

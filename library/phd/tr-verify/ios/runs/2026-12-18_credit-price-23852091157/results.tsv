@@ -1,0 +1,33 @@
+seq	sku	where in the app	expected	shown	verdict	evidence	note
+12	genimage_1_img_google_gemini3.1flashlite_enable_1k	CS Custom › Nano Banana 2 Lite (Gemini 3.1 Flash-Lite)	3	3	Pass	14_cs_before_gen	also generated once: 2000 → 1997 (charged 3, 17_artwork)
+13	genimage_1_img_google_gemini3.1flash_enable_2k	CS Custom › Nano Banana 2 (Gemini 3.1)	6	6	Pass	18_cs_nb2_ready
+10	genimage_1_img_google_gemini3pro_template	CS Templates › Christmas › Crimson Christmas (_Gemini)	8	8	Pass	24_cs_tpl_crimson_christmas	Halloween first template also 8 (25_cs_tpl_halloween1)
+6	genimage_1_img_google_gemini3.1flash_template	CS Templates › Christmas › Santa Whispered (Style_40302)	8	8	Pass	22_cs_tpl_santa_whispered
+11	genimage_1_img_openai_gptimage2_template	CS Templates › Creative › Silly Scribble (Style_40100)	8	8	Pass	23_cs_tpl_silly_scribble
+8	genimage_1_img_openai_gptimage2.5flare_template	CS Templates (Celestial Zodiac, MBTI, Luminous Guardian, Birthday In Bloom)	8	-	Not found	pg0-pg15	not seen in 16 screens of Portrait on the Demo server
+14	genimage_1_img_openai_gptimage2.5sunburst_template	CS Templates › Creative › Hello Little One (Style_40257)	8	-	Not found	cg0-cg5	not seen in Creative on the Demo server
+4	genimage_1_img_openai_gptimage2.6sunburst_template	no template uses it in the CMS sheet	8	-	N/A
+5	genimage_1_img_google_gemininanobanana2.1_template	no template uses it in the CMS sheet	8	-	N/A
+7	genimage_1_img_openai_gptimage2.6flare_template	no template uses it in the CMS sheet	8	-	N/A
+1	genimage_1_img_openai_gptimage2.6flare_enable_2k	not in the CS Custom model list	6	-	N/A
+2	genimage_1_img_openai_gptimage2.6sunburst_enable_2k	not in the CS Custom model list	6	-	N/A
+3	genimage_1_img_bytedance_seedream5.5_enable_2k	not in the CS Custom model list (list has Seedream 5.0 Pro 5, Seedream 5.0 Lite 3)	4	-	N/A
+9	genimage_1_img_kling_image4.0_enable_2k	not in the CS Custom model list	5	-	N/A
+35	genvideo_1_sec_kling_custom_4.0flash_enable_single_720p	I2V Custom › Kling 4.0 › 「I2V_3rd_party_flash」 + sound On	6/s	5s=30, 10s=60	Pass	k40_flash_on_5, k40_flash_on_10	sound Off greyed out on Kling 4.0
+18	genvideo_1_sec_kling_custom_4.0std_enable_single_1080p	I2V Custom › Kling 4.0 › Pro + sound On	14/s	10s=140	Pass	k40_pro_off_10 (panel shows Pro, On)
+15,16,17	genvideo_1_sec_kling_custom_4.0std_{none,enable}_single_720p, none_1080p	Kling 4.0 has no Off and no 720p choice for Pro	9/s, 14/s	-	N/A
+39,49	genvideo_1_sec_bytedance_custom_seedance2.0fast_none_single(_720p)	I2V Custom › Seedance 2.0 › Standard + Off	8/s	5s=40	Pass	sd20_std_off_5
+40,50	genvideo_1_sec_bytedance_custom_seedance2.0fast_enable_single(_720p)	I2V Custom › Seedance 2.0 › Standard + On	8/s	5s=40	Pass	sd20_std_on_5
+41,59	genvideo_1_sec_bytedance_custom_seedance2.0std_none_single(_1080p)	I2V Custom › Seedance 2.0 › Pro + Off	20/s	5s=100	Pass	sd20_pro_off_5
+42,60	genvideo_1_sec_bytedance_custom_seedance2.0std_enable_single(_1080p)	I2V Custom › Seedance 2.0 › Pro + On	20/s	5s=100	Pass	sd20_pro_on_5
+47	genvideo_1_sec_bytedance_custom_seedance2.5std_none_single_1080p	I2V Custom › Seedance 2.5 › Pro + Off	30/s	5s=150	Pass	sd25_pro_off_5
+48	genvideo_1_sec_bytedance_custom_seedance2.5std_enable_single_1080p	I2V Custom › Seedance 2.5 › Pro + On	30/s	5s=150	Pass	sd25_pro_on_5
+27-34	genvideo_1_sec_bytedance_custom_seedance2.5flash_*	Seedance 2.5 offers Pro only	4/s, 9/s	-	N/A
+24	genvideo_1_sec_google_custom_geminiomni1.2flash_enable_single_720p	I2V Custom › Gemini Omni Flash 1.2 › Standard + On	5/s	5s=25, 10s=50	Pass	gem_std_on_5, gem_std_on_10	sound Off greyed out
+23	genvideo_1_sec_google_custom_geminiomni1.2flash_none_single_720p	sound Off greyed out on Gemini Omni Flash 1.2	5/s	-	N/A
+44	genvideo_1_sec_alibaba_custom_wan3.0_enable_single_720p	I2V Custom › Wan 3.0 › Standard + On	5/s	5s=25	Pass	wan_std_on_5	sound Off greyed out
+46	genvideo_1_sec_alibaba_custom_wan3.0_enable_single_1080p	I2V Custom › Wan 3.0 › Pro + On	10/s	5s=50	Pass	wan_pro_on_5
+43,45	genvideo_1_sec_alibaba_custom_wan3.0_none_single_*	sound Off greyed out on Wan 3.0	5/s, 10/s	-	N/A
+19-22,25,26,28,30,32,34,36,51-58,61,62	*_startend_*	no start/end-frame input in the I2V screen (one photo only)	-	-	N/A
+37	gen-pixverseeffect-std_8_sec_tmpl	I2V Pixverse templates	40	see note	Open	i2v_tpl_*	templates show 20 (Ghost Step, BadBoy Dance, Pet Editorial), 30 (Xmas Globe, Xmas Magic, Chicken Heist, Snow Angel, Christmas Bauble, Santa, Santa Squad, Christmas Tree, Santa Robot), 35 (Bouncy Dance), 40 (Skyfall Vanguard), 55 (Ornament Me, Snowball Toss, Snow Globe Me; Kling: Santa Skydive, Santa Party), 60 (Santa Peek). The CMS sheet gives no Standard/Pro for these templates, so which ones use std_8 / pro_8 is unknown
+38	gen-pixverseeffect-pro_8_sec_tmpl	I2V Pixverse templates	60	see note	Open	i2v_tpl_475_Santa-Peek	as above
