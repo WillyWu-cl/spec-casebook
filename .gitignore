@@ -182,3 +182,6 @@ library/*/*/*/runs/*/token.txt
 
 # Screen recordings of a submission or catalog video (gigabytes each) stay local, like other video (2026-12-23)
 *.mkv
+# TR verification: raw tracking-sheet exports and CMS log dumps stay local; result.json and l10n/*.json hold what was checked (2026-12-31)
+library/*/tr-verify/**/sheet/
+library/*/tr-verify/**/l10n/*_cms.txt

@@ -1,0 +1,23 @@
+{
+ "status": "filed as QR261231-0015",
+ "tr": "TR261230-0040",
+ "template": 14830,
+ "tester": "WILLY_WU",
+ "textOnly": true,
+ "bug_rows": 0,
+ "short_description": "12/31 PHDA AI Creative Studio - Update Order - Test Report",
+ "test_result": "PHD-A Summary: New Category \"New Year\" *31 (Global *21, JP/TW only *10) & Update Order - OK",
+ "testing_date": "2026-12-31",
+ "details": [
+  "1. Update Category & Display Order (New Year, Portrait, Creative, Christmas, Collage, Makeup) - OK",
+  "2. New Category \"New Year\" *31 (Global *21, JP/TW only *10) - OK",
+  "3. Hide Halloween Category - OK",
+  "4. Category Name & Fill-in Field Name Localization *28 - OK"
+ ],
+ "format_source": "QR261230-0081, QR261224-0046; library/phd/profile/qa-report.md (CMS content TRs)",
+ "not_in_qr": [
+  "Style_40303 'Goodbye 2027' (accepted by the user, 2026-12-31)",
+  "Price shown as '--' once on 40324 (not reproduced)",
+  "Portrait / Creative / Collage names in English in 9 languages (no translation in the sheet)"
+ ]
+}

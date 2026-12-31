@@ -1,14 +1,15 @@
 {
   "product": "phd",
   "platform": "android",
-  "written_at": "2026-12-29T09:40:31.371Z",
+  "written_at": "2026-12-31T03:37:35.061Z",
   "by": "Claude",
-  "fingerprint": "7c99c90c4c86dd95",
+  "fingerprint": "174ac57348bc3a30",
   "facts": {
     "product": "phd",
     "product_name": "PhotoDirector",
     "platform": "android",
-    "today": "2026-12-29",
+    "today": "2026-12-31",
+    "existing_counted": true,
     "qa_owner": "Willy",
     "versions": [
       {
@@ -16,7 +17,7 @@
         "gm": "2027-01-13",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 15,
+        "days_to_gm": 13,
         "uncovered_items": [
           "Foldable Phone Support: Phase 1 (Google Play Requirement)",
           "AI-Generated Content Labels",
@@ -26,6 +27,10 @@
           "Text: UI Refinement",
           "Content dialog sunset"
         ],
+        "existing_bugs": {
+          "linked": 5,
+          "open": 5
+        },
         "tables": [
           {
             "feature": "phd/ai-edit-agent-feature-rooms",
@@ -44,16 +49,18 @@
             "answers_to_apply": 0,
             "notes_open": 0,
             "bugs": {
+              "open": 0,
               "filed": 0,
-              "open": 0
+              "known": 5,
+              "known_open": 5
             },
             "design_bugs": {
-              "filed": 0,
-              "open": 0
+              "open": 0,
+              "filed": 0
             },
             "mui_bugs": {
-              "filed": 0,
-              "open": 0
+              "open": 0,
+              "filed": 0
             },
             "mui": "none",
             "design": "none",
@@ -93,16 +100,16 @@
             "answers_to_apply": 0,
             "notes_open": 0,
             "bugs": {
-              "filed": 3,
-              "open": 3
+              "open": 3,
+              "filed": 3
             },
             "design_bugs": {
-              "filed": 0,
-              "open": 0
+              "open": 0,
+              "filed": 0
             },
             "mui_bugs": {
-              "filed": 0,
-              "open": 0
+              "open": 0,
+              "filed": 0
             },
             "mui": "none",
             "design": "none",
@@ -142,16 +149,16 @@
             "answers_to_apply": 0,
             "notes_open": 0,
             "bugs": {
-              "filed": 16,
-              "open": 15
+              "open": 15,
+              "filed": 16
             },
             "design_bugs": {
-              "filed": 0,
-              "open": 0
+              "open": 0,
+              "filed": 0
             },
             "mui_bugs": {
-              "filed": 0,
-              "open": 0
+              "open": 0,
+              "filed": 0
             },
             "mui": "none",
             "design": "none",
@@ -178,16 +185,18 @@
             "answers_to_apply": 0,
             "notes_open": 0,
             "bugs": {
+              "open": 3,
               "filed": 3,
-              "open": 3
+              "known": 2,
+              "known_open": 2
             },
             "design_bugs": {
-              "filed": 0,
-              "open": 0
+              "open": 0,
+              "filed": 0
             },
             "mui_bugs": {
-              "filed": 0,
-              "open": 0
+              "open": 0,
+              "filed": 0
             },
             "mui": "none",
             "design": "none",
@@ -214,16 +223,16 @@
             "answers_to_apply": 0,
             "notes_open": 0,
             "bugs": {
-              "filed": 3,
-              "open": 3
+              "open": 3,
+              "filed": 3
             },
             "design_bugs": {
-              "filed": 0,
-              "open": 0
+              "open": 0,
+              "filed": 0
             },
             "mui_bugs": {
-              "filed": 1,
-              "open": 1
+              "open": 1,
+              "filed": 1
             },
             "mui": "none",
             "design": "none",
@@ -250,16 +259,16 @@
             "answers_to_apply": 0,
             "notes_open": 0,
             "bugs": {
-              "filed": 28,
-              "open": 28
+              "open": 28,
+              "filed": 28
             },
             "design_bugs": {
-              "filed": 0,
-              "open": 0
+              "open": 0,
+              "filed": 0
             },
             "mui_bugs": {
-              "filed": 0,
-              "open": 0
+              "open": 0,
+              "filed": 0
             },
             "mui": "none",
             "design": "none",
@@ -270,12 +279,12 @@
                 "why": "No template with a cutout slot found on this build/server (Test server): browsed every card of the five tabs (Year-end Recap, Minimalist Aesthetic, Travel Memor"
               },
               {
-                "n": 3,
-                "why": "Needs the transparency dialog open (TC-090), which never appears on this build: 「Removal」 on the cut-out layer of the 「Custom my canvas」 canvas opens the Remova"
+                "n": 1,
+                "why": "No 2-page template exists on this build/server: all five tabs surveyed (Year-end Recap 1/6/9/3/7 pages; Minimalist Aesthetic 1 and 3; Travel Memories 1/5/6/7; C"
               },
               {
                 "n": 1,
-                "why": "No 2-page template exists on this build/server: all five tabs surveyed (Year-end Recap 1/6/9/3/7 pages; Minimalist Aesthetic 1 and 3; Travel Memories 1/5/6/7; C"
+                "why": "Needs an empty frame in frame select, which long-press does not give (TC-032 Fail: it opens the Pages view)."
               }
             ],
             "owners": [
@@ -289,11 +298,12 @@
         "gm": "2027-03-17",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 78,
+        "days_to_gm": 76,
         "uncovered_items": [
           "Makeup: Engine upgrade & content refinement",
           "AI Removal: Add Passerby segmentation",
           "Foldable Phone Support: Phase 2 (Google Play Requirement)",
+          "Cutout: Support aspect ratio adjustment, sync room exits, and auto-cutout on entry",
           "Image to video: new CMS type for template (action ID remote config)",
           "Settings: add option for users to clear download contents",
           "Artwork: Video result auto save",
@@ -317,16 +327,16 @@
             "answers_to_apply": 0,
             "notes_open": 0,
             "bugs": {
-              "filed": 0,
-              "open": 0
+              "open": 0,
+              "filed": 0
             },
             "design_bugs": {
-              "filed": 0,
-              "open": 0
+              "open": 0,
+              "filed": 0
             },
             "mui_bugs": {
-              "filed": 0,
-              "open": 0
+              "open": 0,
+              "filed": 0
             },
             "mui": "none",
             "design": "none",
@@ -360,16 +370,16 @@
             "answers_to_apply": 0,
             "notes_open": 0,
             "bugs": {
-              "filed": 31,
-              "open": 31
+              "open": 31,
+              "filed": 31
             },
             "design_bugs": {
-              "filed": 0,
-              "open": 0
+              "open": 0,
+              "filed": 0
             },
             "mui_bugs": {
-              "filed": 0,
-              "open": 0
+              "open": 0,
+              "filed": 0
             },
             "mui": "none",
             "design": "none",
@@ -380,12 +390,12 @@
                 "why": "Needs a generation with credits: the S23's stage-server (demo) balance is 0 (Mine 'My Credits 0' 10:50; every Generate tried in this segment opened 'Get Credit "
               },
               {
-                "n": 2,
-                "why": "Feature removed (user, 2026-12-23): the 「Wait, don't leave」 dialog has been taken out of the Android app, so this row can no longer run; removed from the table "
+                "n": 1,
+                "why": "Not a defect under the user's ruling of 2026-12-23: UMA has no user-property setting, so the user properties are expected only on Mixpanel (until 2027-01-01) an"
               },
               {
                 "n": 1,
-                "why": "Not a defect under the user's ruling of 2026-12-23: UMA has no user-property setting, so the user properties are expected only on Mixpanel (until 2027-01-01) an"
+                "why": "The Launcher on the stage server (10:40 and 10:48 launches, scrolled to the bottom) has no AI tool (Launcher_AITool_Appear) block: blocks shown are the top bann"
               }
             ],
             "owners": [
@@ -726,15 +736,15 @@
   "comments_read": [],
   "agentic": {
     "headline": {
-      "en": "20.20.0 is the next GM, on 01-13, and twelve things block it. The biggest are with RD: the seven S2 bugs of Swipe Collage Custom filed on 12-29, such as a whole collage lost when the app is closed while editing, and the Batch Editing Phase 2 bug that usually freezes Background from the second batch on. RD also has seven bugs from the 12-29 change log check, two of them S2. Ten older AI Edit Agent Phase 3 drafts are on hold with Willy Wu. The updated Swipe Collage Custom table has not run yet, PM owes answers, and seven roadmap items have no table.",
-      "zh": "20.20.0 是下一個 GM（01-13），有十二件事會擋 GM。最大的兩件在 RD 手上：Swipe Collage Custom 在 12-29 送出的七個 S2 bug，例如編輯中 App 被關閉會遺失整張拼貼；以及 Batch Editing Phase 2 從第二批照片起 Background 幾乎都會卡住。12-29 檢查 change log 後送出的七個 bug（兩個 S2）也在 RD 手上。AI Edit Agent Phase 3 另有十張較早的草稿，由 Willy Wu 暫緩送出。Swipe Collage Custom 更新後的測試表還沒跑，PM 有問題要回覆，另有七個路線圖項目還沒有測試表。"
+      "en": "20.20.0 is the next GM, on 01-13, and twelve things block it. The biggest is with RD: seven S2 bugs in Swipe Collage Custom, such as a whole collage lost when the app closes. Willy Wu has its updated table to run, and PM owes answers.",
+      "zh": "20.20.0 是下一個 GM（01-13），有十二件事會擋 GM。最大的一件在 RD 手上：Swipe Collage Custom 有七個 S2 bug，例如 App 被關閉時會遺失整張拼貼。更新後的測試表待 Willy Wu 執行，另有問題等 PM 回覆。"
     },
     "versions": [
       {
         "version": "20.20.0",
         "status": {
-          "en": "RD's change log for the newest build was checked on 12-29: no crash, and most changes work. Seven bugs were filed from it (PHA262026P0352 – P0358). RD still has to be asked if a transparent photo saved from the Edit Room should stay transparent. AI Edit Agent Phase 3 ran in full on 12-22: 16 failed, mostly because a room does not lead back to the chat, and 11 are blocked, 8 because no known request makes the Agent suggest a room. Open eBugs: Swipe Collage Custom 28 (RD marked 12 fixed), Batch Editing Phase 2 15 (nine wait for PM), Artwork: processing tasks shown in Recent 3, Batch editing UX Refinement 3. The Swipe Collage Custom table approved on 12-29 (119 cases, 50 new) has not run; nine questions for PM are unsent. Filter UI/UX Optimization was explored on 12-29: the main flow works, four bugs are filed (one S2); its 2",
-          "zh": "12-29 在最新的 build 上檢查了 RD 的 change log：沒有當機，大部分修改都正常。由此送出了七個 bug（PHA262026P0352 – P0358）。另外還要問 RD，從 Edit Room 儲存透明照片時是否應保留透明。AI Edit Agent Phase 3 在 12-22 跑完：16 個失敗，主要是功能頁回不到對話；11 個受阻，其中 8 個是因為不知道要怎麼問 Agent 才會建議功能頁。未解的 eBug：Swipe Collage Custom 28 個（RD 已標示修好 12 個）、Batch Editing Phase 2 15 個（九個等 PM 決定）、Artwork: processing tasks shown in Recent 3 個、Batch editing UX Refinement 3 個。Swipe Collage Custom 的新版測試表在 12-29 核准（119 個案例，50 個新增），還沒執行過，九個要問 PM 的問題也尚未送出。Filter UI/UX Optimization 在 12-29 做過探索測試：主流程正常，已送出四個 bug（一個 S2）；27 個案例還沒有正式執行紀錄，12 個問題待 PM 回覆。另有七個路線圖項目沒有測試表。"
+          "en": "RD's change log for the newest build was checked on 12-29: no crash, and most changes work. Seven bugs were filed from it (PHA262026P0352 – P0358). RD still has to be asked if a transparent photo saved from the Edit Room should stay transparent. AI Edit Agent Phase 3 ran in full on 12-22: 13 cases still count as failed, mostly because a room does not lead back to the chat, and 11 are blocked, 8 because no known request makes the Agent suggest a room. Open eBugs: Swipe Collage Custom 28 (RD marked 12 fixed), Batch Editing Phase 2 15 (nine wait for PM), Artwork: processing tasks shown in Recent 3, Batch editing UX Refinement 3. The Swipe Collage Custom table approved on 12-29 (119 cases, 50 new) has not run; nine questions for PM are unsent. Filter UI/UX Optimization was explored on 12-29: the main flow works, four bugs are filed (one S2); its 2",
+          "zh": "12-29 在最新的 build 上檢查了 RD 的 change log：沒有當機，大部分修改都正常。由此送出了七個 bug（PHA262026P0352 – P0358）。另外還要問 RD，從 Edit Room 儲存透明照片時是否應保留透明。AI Edit Agent Phase 3 在 12-22 跑完：仍有 13 個案例算失敗，主要是功能頁回不到對話；11 個受阻，其中 8 個是因為不知道要怎麼問 Agent 才會建議功能頁。未解的 eBug：Swipe Collage Custom 28 個（RD 已標示修好 12 個）、Batch Editing Phase 2 15 個（九個等 PM 決定）、Artwork: processing tasks shown in Recent 3 個、Batch editing UX Refinement 3 個。Swipe Collage Custom 的新版測試表在 12-29 核准（119 個案例，50 個新增），還沒執行過，九個要問 PM 的問題也尚未送出。Filter UI/UX Optimization 在 12-29 做過探索測試：主流程正常，已送出四個 bug（一個 S2）；27 個案例還沒有正式執行紀錄，12 個問題待 PM 回覆。另有七個路線圖項目沒有測試表。"
         },
         "next": [
           {
@@ -927,14 +937,14 @@
       {
         "version": "20.21.0",
         "status": {
-          "en": "GM is on 03-17. AI Creative Studio Inspiration (26 cases, 5 open PM questions) is the only table and has not been run. Seven items have no table: the Makeup engine upgrade, AI Removal passerby segmentation, Foldable Phone Support Phase 2, the new template type for Image to Video, the Settings option to clear downloaded contents, automatic saving of Artwork video results and the AI Removal retry flow.",
-          "zh": "GM 在 03-17。這個版本只有 AI Creative Studio Inspiration 一張表（26 個案例，5 個問題待 PM 回覆），還沒執行過。另有七個項目沒有測試表：Makeup 引擎升級、AI Removal 路人分割、Foldable Phone Support Phase 2、Image to Video 的新範本類型、Settings 清除已下載內容的選項、Artwork 影片結果自動儲存，以及 AI Removal 的重試流程。"
+          "en": "GM is on 03-17. AI Creative Studio Inspiration (26 cases, 5 open PM questions) is the only table and has not been run. Eight items have no table: the Makeup engine upgrade, AI Removal passerby segmentation, Foldable Phone Support Phase 2, the Cutout aspect ratio and auto-cutout changes, the new template type for Image to Video, the Settings option to clear downloaded contents, automatic saving of Artwork video results and the AI Removal retry flow.",
+          "zh": "GM 在 03-17。這個版本只有 AI Creative Studio Inspiration 一張表（26 個案例，5 個問題待 PM 回覆），還沒執行過。另有八個項目沒有測試表：Makeup 引擎升級、AI Removal 路人分割、Foldable Phone Support Phase 2、Cutout 的長寬比調整與自動去背、Image to Video 的新範本類型、Settings 清除已下載內容的選項、Artwork 影片結果自動儲存，以及 AI Removal 的重試流程。"
         },
         "next": [
           {
             "do": {
-              "en": "Hand the agent the specs of the seven 20.21.0 roadmap items with no table, starting with Foldable Phone Support Phase 2 and the Makeup engine upgrade.",
-              "zh": "把 20.21.0 七個沒有測試表的路線圖項目 spec 交給 agent 建表，先從 Foldable Phone Support Phase 2 與 Makeup 引擎升級開始。"
+              "en": "Hand the agent the specs of the eight 20.21.0 roadmap items with no table, starting with Foldable Phone Support Phase 2 and the Makeup engine upgrade.",
+              "zh": "把 20.21.0 八個沒有測試表的路線圖項目 spec 交給 agent 建表，先從 Foldable Phone Support Phase 2 與 Makeup 引擎升級開始。"
             },
             "why": {
               "en": "These items ship in 20.21.0 with no test cases; tables need time to be written and reviewed before the first 20.21.0 build arrives.",
@@ -985,8 +995,8 @@
       {
         "version": "standalone",
         "status": {
-          "en": "Event tracking (Mixpanel / UMA) is kept apart from every version: it is checked on every build. Its table moved to the final copy of the event sheet on 12-29 (91 cases; from now on PM keeps the event definitions in the Knowledge Center). The last runs, on 12-23, left 28 passed, 23 failed and 39 blocked, 8 of them because the test account had no generation credits; 31 tracking eBugs are open with RD.",
-          "zh": "Event tracking（Mixpanel / UMA）不歸屬任何版本，每個 build 都要檢查。測試表已在 12-29 改依事件表的最後一版（91 個案例；之後 PM 改在知識庫維護事件定義）。12-23 的最近一次執行結果是 28 通過、23 失敗、39 受阻，其中 8 個是因為測試帳號沒有生成點數；目前有 31 筆打點 eBug 在 RD 手上未修。"
+          "en": "Event tracking (Mixpanel / UMA) is kept apart from every version: it is checked on every build. Its table moved to the final copy of the event sheet on 12-29 (91 cases; from now on PM keeps the event definitions in the Knowledge Center). The last runs, on 12-23, left 28 passed, 23 failed and 39 blocked, 8 of them because the test account had no generation credits; 31 tracking eBugs are open with RD. Separately, the New Year category of AI Creative Studio (31 new templates) passed its content check on 12-31 and the QA Report is filed; its test request was closed with the result OK the same day.",
+          "zh": "Event tracking（Mixpanel / UMA）不歸屬任何版本，每個 build 都要檢查。測試表已在 12-29 改依事件表的最後一版（91 個案例；之後 PM 改在知識庫維護事件定義）。12-23 的最近一次執行結果是 28 通過、23 失敗、39 受阻，其中 8 個是因為測試帳號沒有生成點數；目前有 31 筆打點 eBug 在 RD 手上未修。另外，AI Creative Studio 的 New Year 分類（31 個新範本）已在 12-31 通過內容驗證，QA Report 也已送出，測試申請單同日以 OK 結案。"
         },
         "next": [
           {
@@ -995,14 +1005,13 @@
               "zh": "在最新的 build 上重跑 Event tracking（Mixpanel / UMA）：新增的 Swipe Collage 範本案例，以及 39 個受阻案例。"
             },
             "why": {
-              "en": "The table changed on 12-29 and no run has checked it since; Mixpanel stops on 12-31, so a run before then still compares both destinations. The run restores credits on the test account.",
-              "zh": "測試表 12-29 改過後還沒有跑過；Mixpanel 在 12-31 停用，在那之前跑還能比對兩邊的資料。執行時會補回測試帳號的點數。"
+              "en": "The table changed on 12-29 and no run has checked it since. Mixpanel stops on 12-31, so a later run can only check UMA. The run restores credits on the test account.",
+              "zh": "測試表 12-29 改過後還沒有跑過。Mixpanel 在 12-31 停用，之後再跑就只能檢查 UMA。執行時會補回測試帳號的點數。"
             },
             "who": "Agent",
             "owner": "Willy",
             "gm": false,
-            "when": "plan",
-            "by": "2026-12-31",
+            "when": "now",
             "feature": "phd/event-tracking",
             "link": "progress"
           },

@@ -6,7 +6,7 @@
  "test_time_limit": "none set",
  "test_strategy_summary": "One generation for each of the 21 Global New Year templates (en-US) and the 10 JP/TW-only ones (zh-TW), with one stock-style portrait (frontal, large face, nothing covering it). Each tile was matched by picture before opening, and each output viewed beside its template. Category lists, orders and names were read from the CMS data the app logs on fetch in 28 languages and compared with the sheets; the New Year order was also checked on screen in English.",
  "functional_vs_ux_balance_summary": "About 95% functional / content, 5% UX.",
- "overall_result": "FAIL (2 content issues)",
+ "overall_result": "PASS (2026-12-31: ISS-1 fixed and rechecked; ISS-2 known and accepted by the user). First run 2026-12-30: FAIL (2 content issues)",
  "generation_run_statistics": {
   "templates": 31,
   "groups": {
@@ -561,7 +561,7 @@
  ],
  "tr_item_results": {
   "1 Update order": "PASS for the 188 Portrait templates and for Creative, Christmas, Collage, Makeup (en-US)",
-  "2 New category New Year": "First category, 28/28 names right; 21/21 templates in order for 26 languages; zh-TW and ja FAIL (ISS-1)",
+  "2 New category New Year": "First category, 28/28 names right; 21/21 templates in order for 26 languages; zh-TW and ja FAIL on 2026-12-30 (ISS-1), PASS on 2026-12-31 (31 templates, sheet order)",
   "3 Hide Halloween": "PASS (not shown in 28 languages)",
   "Fill-in field names": "PASS 28/28 for the 4 New Year fill-in templates",
   "Fill-in text": "Typed text printed in the output for 40318 and 40326; 40327 and 40338 generated with their default text only"
@@ -2573,7 +2573,8 @@
     "sheet/newyear_jptw.csv"
    ],
    "reviewer_verification_notes": "The highlighted chip is 肖像 / 創意 and the last tiles are the 8 templates. zh-TW seen on screen; ja read from the CMS data the app logged (same list as zh-TW).",
-   "note": "The JP/TW tab is in the same workbook but is not linked in the TR, so confirm with the TR creator that it is the intended list."
+   "note": "The JP/TW tab is in the same workbook but is not linked in the TR, so confirm with the TR creator that it is the intended list.",
+   "recheck_status": "FIXED 2026-12-31"
   },
   {
    "id": "ISS-2",
@@ -2593,7 +2594,8 @@
     "refs/09.png",
     "outputs/09_result.png"
    ],
-   "reviewer_verification_notes": "Thumbnail: left bar of the frame. Output: the sign at the lower left."
+   "reviewer_verification_notes": "Thumbnail: left bar of the frame. Output: the sign at the lower left.",
+   "recheck_status": "KNOWN, ACCEPTED (user, 2026-12-31); still shows Goodbye 2027"
   }
  ],
  "issue_list": [
@@ -2619,9 +2621,31 @@
   "Template 20: the script was started from the Launcher",
   "40339: tile not found on the first try"
  ],
- "final_summary": "All 31 new templates generate correctly. Order, Halloween hiding and names match the sheets, except 8 templates filed under Portrait / Creative in zh-TW and ja, and a wrong year in the Golden Gala Booth template.",
+ "final_summary": "PASS. All 31 new templates generate correctly. Order, Halloween hiding and names match the sheets. The 8 templates missing from New Year in zh-TW and ja on 2026-12-30 were fixed and rechecked on 2026-12-31. The Goodbye 2027 text in Golden Gala Booth (40303) is still there; known and accepted by the user on 2026-12-31.",
  "top_3_fix_recommendations": [
-  "Move the 8 templates into New Year for zh-TW and ja, in the sheet order",
-  "Change 「Goodbye 2027」 to 「Goodbye 2026」 in the 40303 thumbnails and prompt"
- ]
+  "Optional: change 「Goodbye 2027」 to 「Goodbye 2026」 in the 40303 thumbnails and prompt (accepted as is)"
+ ],
+ "recheck_20261231": {
+  "time": "2026-12-31 11:10 - 11:20",
+  "device": "Pixel 8a, PhotoDirector 20.20.0 (90202000), Test Server",
+  "ISS-1": {
+   "status": "FIXED",
+   "detail": "New Year holds 31 templates in zh-TW and ja (was 23), same list and order as the sheet tab New Year (JP/TW). 40332, 40333, 40334 left Portrait (191 -> 188); 40336, 40337, 40339, 40340, 40341 left Creative (94 -> 89). Seen on screen in zh-TW; ja from the logged CMS data. Those 8 category fields are the only CMS difference from 2026-12-30 in en, zh-TW and ja.",
+   "evidence": [
+    "recheck_20261231_111033/l10n/CHT_ny_sheet.png",
+    "recheck_20261231_111033/l10n/CHT_cms.txt",
+    "recheck_20261231_111033/l10n/JPN_cms.txt"
+   ]
+  },
+  "ISS-2": {
+   "status": "KNOWN, ACCEPTED (user, 2026-12-31); still shows Goodbye 2027",
+   "detail": "Style_40303: the CMS data is unchanged; the template picture and a new output both still show 'Goodbye 2027' beside 'hello 2027'.",
+   "evidence": [
+    "recheck_20261231_111033/outputs/09_tpl.png",
+    "recheck_20261231_111033/outputs/40303_result.png"
+   ]
+  },
+  "not_rechecked": "The other 25 languages; the other templates were not generated again.",
+  "credits": "11 - 8 = 3"
+ }
 }
