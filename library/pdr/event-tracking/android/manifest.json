@@ -1,0 +1,30 @@
+{
+  "feature": "pdr/event-tracking",
+  "platform": "android",
+  "title": "Event tracking (Mixpanel)",
+  "version": 1,
+  "approved_at": "2026-12-31T03:15:23.213Z",
+  "draft": "20261231-103853",
+  "draft_src": "8d9c14ce2c72a44c",
+  "spec_folder": "specs/2026-12-31",
+  "spec_files": [
+    {
+      "name": "PDRM-Mixpanel-Event.xlsx",
+      "sha256": "db996756015a8df7593eee273309962621a31019a1a0079336c49c7e19795c2c",
+      "bytes": 576032
+    }
+  ],
+  "spec_set_sha256": "6efa3c9f4c868855e244f5fee5842c8b397e95f4709d8343eb7df03d7c6a93b9",
+  "cases": 112,
+  "history": [
+    {
+      "version": 1,
+      "approved_at": "2026-12-31T03:15:23.213Z",
+      "spec_set_sha256": "6efa3c9f4c868855e244f5fee5842c8b397e95f4709d8343eb7df03d7c6a93b9",
+      "draft": "20261231-103853",
+      "cases": 112,
+      "csv": "cases.csv",
+      "requirements": "requirements.md"
+    }
+  ]
+}

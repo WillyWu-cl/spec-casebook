@@ -1,0 +1,993 @@
+﻿編號,區塊,前置條件,操作步驟,預期結果,優先度,規格對應,備註,變更,變更原因
+TC-001,擷取方式與命名規則,Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件,"1. 關閉 App 再重新開啟
+2. 等 Launcher 出現後，在 live view 找這個事件","送出 Launcher_Wall_View
+這支裝置的事件出現在 live view，後面的案例都能在那裡查看",P1,"R-001, R-006, R-129","sheet 列號：Launcher & Shortcut 29
+QA 從未打勾的舊事件（Q-5）
+每一列的讀法：「事件 · 參數 = a / b」表示事件帶有該參數，值是與實際操作相符的那一個；「<…>」是會變動的 ID、文字或數量。
+這一列要最先做：看不到事件，其他案例都無法判定。若沒有任何事件進來，整張表先擋下並詢問 RD。",新增,新建表格
+TC-002,擷取方式與命名規則,Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件,"1. 執行本表其他案例
+2. 檢視這支裝置送出的所有事件與參數名稱","每個事件名稱都符合 ^(?:_?[A-Z][a-zA-Z0-9]+){3}$，sheet 本身拼法就不同的除外
+每個參數名稱都是小寫加底線
+沒有 sheet 未列出的事件或參數（有就列出來）",P2,"R-002, R-003, R-007",總結用案例，整輪跑完才判定。,新增,新建表格
+TC-003,擷取方式與命名規則,Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件,"1. 執行本表其他案例
+2. 在 live view 搜尋 sheet 標示「停送」的事件與參數","以下都沒有再送出：
+Timeline_MainToolbarButton_Tap · split = <number: counts>
+Launcher_custom_more · shortcut_from_what = more / user_custom
+Launcher_Item_View · gen_ai_banner_type = a_fancy / b_simple
+Launcher_Button_Tap · gen_ai_banner_type = a_fancy / b_simple
+Launcher_Button_Tap · thumbnails_type = ai_audio_tts / ai_audio_voice_changer / ai_audio_speech_enhance / ai_audio_ai_denoise
+Launcher_Audiopage_Tap · feature_type = tts / voice_changer / speech_enhance / ai_denoise
+Shortcut_Launcher_Tap · shortcut_type = <shortcut items>
+Shortcut_Launcher_Tap · ui_mode = portrait mode / landscape mode
+AIMusic_Download_Success · download_app = <number: song number>
+AIMusic_Save_Success · download_local = <number: song number>
+Monetize_Subscription_Success · from = <timeline_$feature_name> / <$(entry_name)_auto_edit>
+Monetize_Subscription_Success · Coupon_pop_up = newuser_coupon_produce
+Credit_View_Appear · from = shortcut_speed_curve
+Cloud_Upload_Tap · from = shortcut_trim
+Cloud_Upload_Success · from = shortcut_trim",P3,R-005,本表其他案例列出的 timeline_… from 值（例如 timeline_stabilizer）仍在使用，不算在內。,新增,新建表格
+TC-004,擷取方式與命名規則,Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件,"1. 把身分切到 Free，重新啟動並開啟 Mine
+2. 改成 Pro 再做一次
+3. 改成 Pro+ 再做一次","步驟 1：每個事件都帶 subscription_plan = free
+步驟 2：subscription_plan = pro
+步驟 3：subscription_plan = pro_plus",P2,R-004,sheet 列號：Super property 2–4,新增,新建表格
+TC-005,擷取方式與命名規則,Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件,"1. 到 ☰ › Preferences › Appearance，選「Light mode」
+2. 選「Dark mode」
+3. 手機設為淺色，選「Device Settings」
+4. 手機改成深色，再重新開啟 App",每一步之後送出的事件，display_mode_setting 依序為 light_mode、dark_mode、device_settings_light、device_settings_dark,P2,R-008,sheet 列號：Super property 8–11,新增,新建表格
+TC-006,首次啟動與開場介紹,"1. App 剛安裝好，還沒開啟過
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 App，走到通知權限視窗
+2. 點允許
+3. 重新安裝，走到同一個視窗，點不允許","Push Notification Consent · push_authorized = true / false
+步驟 2：push_authorized = true
+步驟 3：push_authorized = false",P2,R-249,sheet 列號：Global 2–3,新增,新建表格
+TC-007,首次啟動與開場介紹,"1. App 剛安裝好，還沒開啟過
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 App，進到 Open Intro
+2. 左右滑動瀏覽每一頁
+3. 點會導到功能的按鈕（Try now）
+4. 重新安裝，再點免費試用的按鈕","Open_Intro_Appear 與 Open_Intro_View 與 Open_Intro_ButtonClick · layout = 2025m12_original / 2025m12_old / 2025m12_new
+Open_Intro_View 與 Open_Intro_ButtonClick · deeplink = <set>
+Open_Intro_ButtonClick · button_type = try_now / free_trial",P2,"R-235, R-236, R-237","sheet 列號：Open Intro 3–14
+layout 是 A/B 分組，無法指定：記下這支手機分到的版本，必須是列出的其中一個值。",新增,新建表格
+TC-008,首次啟動與開場介紹,"1. App 剛安裝好，還沒開啟過
+2. 身分為 Free（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 App，走完 Open Intro，進到付費頁
+2. 重新安裝，改從 Open Intro 的某個功能頁進到付費頁","Monetize_Subscription_Appear · open_intro_layout = 2025m12_original / 2025m12_old / 2025m12_new
+Monetize_Subscription_Appear · open_intro_2025m12_deeplink = deeplink",P1,R-208,"sheet 列號：Monetize 194–197
+新項目，RD 已完成、QA 未驗：Monetize 194–197",新增,新建表格
+TC-009,首次啟動與開場介紹,"1. App 剛安裝好，還沒開啟過
+2. 身分為 Free（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+3. Sandbox 帳號：Apple 的付款視窗顯示「You will not be charged」
+4. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件",開啟 App，從 Open Intro 進到付費頁並訂閱,"Monetize_Subscription_Success · from = open_intro_new_user / open_intro
+Monetize_Subscription_Success · open_intro_new_user = 2024m7_o / 2025m8_a / 2025m8_7day_trial
+Monetize_Subscription_Success · open_intro_layout = 2025m12_original / 2025m12_old / 2025m12_new / deeplink",P2,R-206,"sheet 列號：Monetize 31–32, 116–118, 130–133
+A/B 分組無法指定：記下實際看到的版本。",新增,新建表格
+TC-010,Launcher 首頁,Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件,"1. 開啟 Launcher，停在上方 banner 直到它換張
+2. 點 banner",Launcher_Button_Tap · top_banner_type = <banner guid>,P3,R-124,"sheet 列號：Launcher & Shortcut 14
+QA 從未打勾的舊事件（Q-5）",新增,新建表格
+TC-011,Launcher 首頁,Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件,"1. 逐一點上方 banner 下的大按鈕，每次都返回
+2. 由上到下，在 Launcher 其他每個區塊各點一個項目","Launcher_Feature_Tap · launcher_feature_type = auto_edit / ai_storytelling / video_to_video / video_enhance
+Launcher_Button_Tap · type = top_banner / insta_edit / new_project / gen_ai_banner / thumbnails / old_project / see_all / cross_promote / footer / whats_new",P2,"R-118, R-124","sheet 列號：Launcher & Shortcut 2, 13",新增,新建表格
+TC-012,Launcher 首頁,Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件,"1. 逐一點 Launcher 上的每個捷徑，每次都返回
+2. 點 More，開啟不在 Launcher 上的其他工具","Launcher_custom_shortcut · shortcut_feature_type = trim / cutout / speed / mosaic / ai_video_enhancer / image_enhancer / stabilizer / auto_captions / ai_creation / ai_anime_video / crop_rotate / hq_audio_denoise / ai_face_art / voice_changer / face_reshape / body_reshape / ai_music / talking_avatar / image_to_video / auto_edit / image_to_image / motion_swap / ai_storytelling / text_to_video / object_removal / video_quick_action / video_to_video / cinematic_reel_creator
+Launcher_Button_Tap · insta_edit_type = <instant edit feature type + more & less + more_page>
+每點一次送一個事件，值為所點的工具",P2,"R-120, R-124","sheet 列號：Launcher & Shortcut 4, 15",新增,新建表格
+TC-013,Launcher 首頁,Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件,依序點底部列的 Home、AI Magic、Template、Project、Mine,"Launcher_Button_Tap · footer_type = home / project / ai_creation / template / mine
+Project 分頁送 project，AI Magic 送 ai_creation，Mine 送 mine，不可送 pro",P2,R-124,sheet 列號：Launcher & Shortcut 17,新增,新建表格
+TC-014,Launcher 首頁,Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件,"1. 點專案列表的 See all / View more
+2. 點交叉推廣卡片和上面的「Try now」","Launcher_Button_Tap · see_all_type = <ai_audio/project_list>
+Launcher_Button_Tap · cross_promote_type = vivid_ai / vivid_cut
+CrossPromote_ButtonClick · click = phd / vvg / vai",P2,"R-124, R-136","sheet 列號：Launcher & Shortcut 18–19, 125
+新版已不顯示的區塊，記為無法觸發。",新增,新建表格
+TC-015,Launcher 首頁,Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件,"1. 查看 What's new 區塊
+2. 點裡面的項目","Launcher_Item_View · whats_new_type = audio_ducking / speed_curve / christmas_sample_room / ai_music_generator / talking_avatar / image_to_video / auto_edit / image_to_image
+Launcher_Button_Tap · whats_new = audio_ducking / speed_curve / christmas_sample_room / ai_music / talking_avatar / image_to_video / auto_edit / image_to_image",P2,"R-123, R-124","sheet 列號：Launcher & Shortcut 11, 20
+sheet 已隱藏或依月份更換：沒有顯示這個區塊時，記為無法觸發。",新增,新建表格
+TC-016,Launcher 首頁,"1. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 在 Launcher 點「New Project」，建立專案後返回
+2. 從 Launcher 開啟舊專案後返回
+3. 到 Project 分頁，兩個動作再各做一次","Launcher_Project_Tap · project_type = new_project / old_project
+送出 Launcher_NewProject_Create",P3,"R-130, R-131","sheet 列號：Launcher & Shortcut 30, 32, 37
+QA 從未打勾的舊事件（Q-5）",新增,新建表格
+TC-017,Launcher 首頁,"1. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟專案的 ⋯ 選單，逐一點 Preview、Produce、Duplicate、Rename、Backup
+2. 刪除複製出來的專案",Launcher_Projectmore_Tap · more_option = preview / produce_save / duplicate_project / rename / backup_project / delete,P3,R-127,"sheet 列號：Launcher & Shortcut 26
+QA 從未打勾的舊事件（Q-5）",新增,新建表格
+TC-018,Launcher 首頁,Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件,"1. 從 Launcher 選單開啟 My Artwork
+2. 再從 Project、Mine、Template、AI Magic 分頁各開一次","Launcher_MyArtWork_Tap · from_what = launcher_menu / footer_project_tab / mine_footer / template_footer / ai_magic_footer
+每個入口各送一個事件，from_what 各不相同",P1,R-119,"sheet 列號：Launcher & Shortcut 3
+新項目，RD 已完成、QA 未驗：Launcher & Shortcut 3",新增,新建表格
+TC-019,Launcher 首頁,Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件,"1. 點 Launcher 上 AI 智慧工具列的一個項目
+2. 點該列的「View more」
+3. 返回，把該列滑到最底
+4. 在 AI Magic 頁逐一點每個工具","Launcher_Aipage_Tap · feature_type = ai_anime_video / tti / ai_art / ai_scene / ai_sketch / ai_cartoon / super_slow_motion / ai_video_upscaler / ai_video_enhancer / voice_changer / speech_enhance / ai_denoise / ai_music / talking_avatar / image_to_video / motion_swap / ai_storytelling / text_to_video / object_removal / video_quick_action / video_to_video / cinematic_reel_creator
+Launcher_Aipage_View · from = smart_tool_view_more / smart_tool_scroll_end
+Smart_Tool_ThumbnailClick · feature_type = <set>
+點一次縮圖只送一個事件，不會重複",P2,"R-125, R-126, R-138","sheet 列號：Launcher & Shortcut 22–24, 127",新增,新建表格
+TC-020,Launcher 首頁,Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件,"1. 從 Launcher 開啟 Mosaic、Stabilizer、Body Effect，每次都選範例影片
+2. 點一個教學縮圖","Launcher_Sample_Tap · sample_video_feature = mosaic / stabilizer / body_fx
+Launcher_Tutorial_Tap · tutorial_type = <tutorial_url>",P3,"R-121, R-122","sheet 列號：Launcher & Shortcut 6–7
+QA 從未打勾的舊事件（Q-5）",新增,新建表格
+TC-021,Launcher 首頁,"1. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+2. 已登入 CyberLink 測試帳號
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件",從專案的 ⋯ 選單備份,Launcher_Backup_Tap · backup_button = <number: counts>,P3,R-132,"sheet 列號：Launcher & Shortcut 39
+QA 從未打勾的舊事件（Q-5）",新增,新建表格
+TC-022,Launcher 首頁,"1. 裝有舊版 App，而且商店已有新版
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 App，在升級視窗點更新
+2. 當天裝好新版並開啟",Launcher_Upgrade_Success · upgrade_success = <number: counts>,P3,R-128,"sheet 列號：Launcher & Shortcut 28
+QA 從未打勾的舊事件（Q-5）",新增,新建表格
+TC-023,Launcher 首頁,Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件,"1. 讓 Launcher 跳出淺色模式的提示視窗
+2. 點「Go to Settings」",Lightmode_Dialog_Appear 與 Lightmode_Dialog_Tap · content = true,P2,"R-141, R-142","sheet 列號：Launcher & Shortcut 130–131
+每次安裝只會出現一次。",新增,新建表格
+TC-024,Launcher 首頁,Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件,"1. 開啟 Launcher，查看 AI Storytelling 按鈕
+2. 點它","Launcher_StorytellingNamingAB_Tap 與 Launcher_StorytellingNamingAB_View · eng_name = ai_storytelling / story_to_video / auto_vlog_maker / ai_producer / create_with_ai
+兩個事件帶同一個名稱，而且不論 App 語言都是該分組的英文名",P2,"R-144, R-145",sheet 列號：Launcher & Shortcut 133–134,新增,新建表格
+TC-025,範本與熱門內容,Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件,"1. 點 What's Trending 列的一張卡片
+2. 返回，點 Meme Dance Creator 列的一張卡片","Trending_ThumbnailClick · click = <content guid>
+Meme_Generator_ThumbnailClick · click = <style guid>",P2,"R-139, R-140",sheet 列號：Launcher & Shortcut 128–129,新增,新建表格
+TC-026,範本與熱門內容,Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件,"1. 從 What's Trending 的「View more」進入 Template 頁
+2. 從 Meme Dance Creator 的「View more」進入
+3. 分別把 trending 列和 meme 列滑到底進入
+4. 從底部列進入","Template_Page_Appear · from = trending_view_more / meme_generator_view_more / trending_scroll_end / meme_generator_scroll_end / footer
+每個入口各送一個事件，from 各不相同",P2,R-211,sheet 列號：Template 2–6,新增,新建表格
+TC-027,範本與熱門內容,Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件,"1. 在 Template 頁分別點 Image to Video、Motion Swap、Text to Video 的範本
+2. 點一個 Video to Video 範本","Template_Content_Tap · feature = image_to_video / motion_swap / text_to_video / video_to_video
+Template_Content_Tap · style = <guid>",P1,R-212,"sheet 列號：Template 7–11
+新項目，RD 已完成、QA 未驗：Template 10",新增,新建表格
+TC-028,範本與熱門內容,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 點數足夠這次生成，並先記下餘額
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 每種功能各選一個範本，從預覽頁生成
+2. 在結果頁點「Full Editor」
+3. 回到結果頁，點「Create More」","Template_Content_Generate · feature = image_to_video / motion_swap / text_to_video / video_to_video
+Template_Content_Generate · style = <guid>
+Template_ResultPageBtn_Tap · btn = full_editor / create_more
+真的扣到點數後，才會送出 Generate 事件",P1,"R-213, R-214","sheet 列號：Template 13–17, 19
+新項目，RD 已完成、QA 未驗：Template 16",新增,新建表格
+TC-029,捷徑工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 Trim，剪輯影片並匯出
+2. 開啟 Crop & Rotate，不開追蹤匯出一次
+3. 若有追蹤功能，開啟後再匯出一次","Shortcut_Produce_Tap 與 Shortcut_Produce_Save · trim = <number: counts>
+Shortcut_Produce_Tap 與 Shortcut_Produce_Save · crop = without_tracking / with_tracking
+Shortcut_Produce_Tap 與 Shortcut_Produce_Save · ratio = <aspect ratio>
+Shortcut_Produce_Tap 與 Shortcut_Produce_Save · duration = <number: sec>
+按下匯出時送 Produce_Tap，檔案存好後才送 Produce_Save",P3,"R-133, R-134","sheet 列號：Launcher & Shortcut 54, 61, 78–79, 90, 97, 114–115
+QA 從未打勾的舊事件（Q-5）",新增,新建表格
+TC-030,捷徑工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 Auto Captions，選語言並產生字幕
+2. 匯出影片
+3. 從時間軸再做一次；若有 VIP Benefit 入口也做一次","Shortcut_Produce_Tap 與 Shortcut_Produce_Save · auto_captions = <languages counts>
+AutoCaptions_Apply_Success · characters = <number: counts>
+AutoCaptions_Apply_Success · duration = <number: sec>
+AutoCaptions_Apply_Success · language = <languages (8/E+11 countries)>
+AutoCaptions_Apply_Success · from_what = Shortcut / All_videos_sound / Audio_Track_without_voiceover / Main_Track / Audio_Track_with_voiceover / Single_Track / vip_benefit",P2,"R-133, R-134, R-186","sheet 列號：Launcher & Shortcut 49, 85; Features Overall Usage 139–142",新增,新建表格
+TC-031,捷徑工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 用 AI Denoise、Speech Enhancer、Voice Changer 各匯出一次
+2. 在其中一個工具選超過 10 分鐘的片段","Shortcut_Produce_Tap · ai_audio_tools = ai_denoise / speech_enhance
+Shortcut_Produce_Tap 與 Shortcut_Produce_Save · audio_denoise = <number: sec>
+Shortcut_Produce_Tap 與 Shortcut_Produce_Save 與 AIAudioTool_Tool_Generate · speech_enhance = <number: sec>
+Shortcut_Produce_Tap 與 Shortcut_Produce_Save · voice_changer = <profile id>
+AIAudioTool_Tool_Generate · ai_denoise = <number: sec>
+AIAudioTool_Tool_Generate · human_voice_changer = <number: sec>
+ReachedLimit_AIAudioTool_Alert · limit_exceed = <number: counts>
+步驟 2：只送出上限提示事件，不會送 Produce_Save",P3,"R-133, R-134, R-190, R-245","sheet 列號：Launcher & Shortcut 50, 73–75, 109–111; Features Overall Usage 148–150; ReachedQuota 2
+QA 從未打勾的舊事件（Q-5）",新增,新建表格
+TC-032,捷徑工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 Speed，關閉畫面平滑並匯出
+2. 開啟畫面平滑再匯出一次",Shortcut_Produce_Tap 與 Shortcut_Produce_Save · speed = with_frame_smoothness / without_frame_smoothness,P3,"R-133, R-134","sheet 列號：Launcher & Shortcut 52, 88
+QA 從未打勾的舊事件（Q-5）",新增,新建表格
+TC-033,捷徑工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 從捷徑用影片特效、人體特效、色彩濾鏡各匯出一次
+2. 用 AI Color 匯出一次","Shortcut_Produce_Tap 與 Shortcut_Produce_Save · tempo_fx = <content guid>
+Shortcut_Produce_Tap 與 Shortcut_Produce_Save · video_fx = <content guid>
+Shortcut_Produce_Tap 與 Shortcut_Produce_Save · ai_color = <number: counts>
+Shortcut_Produce_Tap 與 Shortcut_Produce_Save · body_fx = <content guid>
+Shortcut_Produce_Tap 與 Shortcut_Produce_Save · lut = <content guid>",P3,"R-133, R-134","sheet 列號：Launcher & Shortcut 51, 53, 63–64, 68, 87, 89, 99–100, 104
+QA 從未打勾的舊事件（Q-5）",新增,新建表格
+TC-034,捷徑工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 從捷徑開啟 Cutout，更換背景並匯出
+2. 在時間軸片段上套用 Cutout
+3. 若有 VIP Benefit 入口，再從那裡套用","Shortcut_Produce_Tap 與 Shortcut_Produce_Save · cutout = <content guid>
+Cutout_Apply_Success · from_what = shortcut_cutout / timeline_cutout / vip_benefit",P3,"R-133, R-134, R-204","sheet 列號：Launcher & Shortcut 55, 91; Features Overall Usage 169
+QA 從未打勾的舊事件（Q-5）",新增,新建表格
+TC-035,捷徑工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 Mosaic，依序用自動臉部、自動身體、自動反向、手動各匯出一次
+2. 在時間軸片段上套用自動馬賽克","Shortcut_Produce_Tap 與 Shortcut_Produce_Save · mosaic = auto / auto_body / auto_face / auto_reversal / manual
+Shortcut_Produce_Tap 與 Shortcut_Produce_Save · manuel_mosaic_style = <style id>
+Shortcut_Produce_Tap 與 Shortcut_Produce_Save · auto_mosaic_style = <style id>
+AutoMosaic_Apply_Success · from_what = shortcut_mosaic / timeline_effects_mosaic_blur_auto_mosaic / vip_benefit",P3,"R-133, R-134, R-205","sheet 列號：Launcher & Shortcut 58, 66, 69, 94, 102, 105; Features Overall Usage 170
+QA 從未打勾的舊事件（Q-5）",新增,新建表格
+TC-036,捷徑工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 Stabilizer 並匯出
+2. 開啟 Video Enhance，每個選項各匯出一次","Shortcut_Produce_Tap 與 Shortcut_Produce_Save · stabilizer = <number: counts>
+Shortcut_Produce_Tap 與 Shortcut_Produce_Save · ai_enhancer = ai_color / stabilizer / video_denoise / frame_interpolation",P3,"R-133, R-134","sheet 列號：Launcher & Shortcut 56–57, 92–93
+QA 從未打勾的舊事件（Q-5）",新增,新建表格
+TC-037,捷徑工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 Face Reshape，調整每個滑桿並匯出
+2. 開啟 Body Reshape，調整每個滑桿並匯出
+3. 開啟 Photo Enhance 並套用","Shortcut_Produce_Tap 與 Shortcut_Produce_Save · face_reshape = thin_face / smoothness / nose_size / jaw / eye_size / nose_ala / lips_thickness / chin / forehead / mouth_size / brow_thickness / brow_height / eye_height / eye_span / mouth_height / brow_span
+Shortcut_Produce_Tap 與 Shortcut_Produce_Save · body_reshape = leg / slim / waist / head
+Photoenhance_Apply_Success · from_what = shortcut",P3,"R-133, R-134, R-185","sheet 列號：Launcher & Shortcut 62, 65, 98, 101; Features Overall Usage 138
+QA 從未打勾的舊事件（Q-5）",新增,新建表格
+TC-038,捷徑工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 點數足夠這次生成，並先記下餘額
+3. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+4. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 用照片，以 AI Art、動漫範本、AI Scene、AI Sketch 各產生一次
+2. 其中一個改用影片，並加上轉場","Shortcut_Produce_Tap 與 Shortcut_Produce_Save · ai_art = <style id>
+Shortcut_Produce_Tap 與 Shortcut_Produce_Save · anime_template = <template guid>
+Shortcut_Produce_Tap 與 Shortcut_Produce_Save · ai_scene = <style id>
+Shortcut_Produce_Tap 與 Shortcut_Produce_Save · gen_ai_transition = <transition id>
+Shortcut_Produce_Tap · ai_output = photo / video
+Shortcut_Produce_Tap 與 Shortcut_Produce_Save · ai_sketch = <style id>",P3,"R-133, R-134","sheet 列號：Launcher & Shortcut 59–60, 67, 70, 72, 76, 95–96, 103, 106, 112
+QA 從未打勾的舊事件（Q-5）
+新版已移除的風格工具，記為無法觸發。",新增,新建表格
+TC-039,捷徑工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 Video Quick Action，套用 Light Enhance、AI Color、Video Denoise、Sharpness、Audio Denoise、Stabilizer
+2. 匯出","Shortcut_Produce_Tap · video_quick_action = light_enhance / ai_color / video_denoise / sharpness / audio_denoise / stabilizer
+Shortcut_Produce_Save · video_quick_action = light_enhance / ai_color / video_denoise / sharpness / audio_denoise",P2,"R-133, R-134","sheet 列號：Launcher & Shortcut 80, 116",新增,新建表格
+TC-040,捷徑工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 點數足夠這次生成，並先記下餘額
+3. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+4. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 逐一開啟每個捷徑工具，點 Produce；點數工具則點 Generate
+2. 等檔案存好，或任務建立完成","Shortcut_Produce_Tap 與 Shortcut_Produce_Save · shortcut_type = trim / image_enhancer / ai_anime_video / face_reshape / body_reshape / ai_music / talking_avatar / image_to_video / auto_edit / image_to_image / motion_swap / ai_storytelling / text_to_video / object_removal / video_quick_action / video_to_video / cinematic_reel_creator
+每個工具各送一次 Tap 和一次 Save，shortcut_type 相同
+點數工具在任務建立時就送 Save，不是等結果完成",P2,"R-133, R-134","sheet 列號：Launcher & Shortcut 45, 81
+跑 AI 工具的案例時一併收集，不必重複生成。",新增,新建表格
+TC-041,捷徑工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 從捷徑匯出一段影片
+2. 在分享頁逐一點每個分享目標
+3. 點「You might also like」裡的一個工具
+4. 從工具頁和分享頁各進一次完整編輯器",Shortcut_YouMightAlsoLike_Tap · feature_type = <feature type>,P3,R-135,"sheet 列號：Launcher & Shortcut 119
+QA 從未打勾的舊事件（Q-5）",新增,新建表格
+TC-042,AI 工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 點數足夠這次生成，並先記下餘額
+3. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+4. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 從捷徑、AI Magic、時間軸各執行一次 Video Enhance
+2. 從 Video Quick Actions 的提示執行一次
+3. 執行 AI Video Upscaler
+4. 以 0.5x 執行 Super Slow Motion","AIVideoEnhance_Apply_Success · from_what = shorcut_ai_video_enhance / top_banner / ai_creation / timeline_ai_video_enhance / talking_avatar / vip_benefit / quick_action_exposure
+AIUpscaler_Apply_Success · from_what = shortcut_video_enhancer / timeline_video_enhancer / top_banner / ai_creation / vip_benefit
+AIUpscaler_Apply_Success · duration = <number: sec>
+SuperSlowMotion_Apply_Success · from_what = shortcut / shortcut_speed / timeline_speed / top_banner / ai_creation
+SuperSlowMotion_Apply_Success · speed_range = <speed, e.g. 0.5x>
+SuperSlowMotion_Apply_Success · input_duration = <number: sec>",P1,"R-182, R-183, R-184","sheet 列號：Features Overall Usage 129, 133–137
+複驗，sheet 的 QA 欄是 eBug 而不是打勾：Features Overall Usage 129（DRI261872-0015 已於 187316 關單）
+這是舊版（V1）工具的事件：若 build 已換成新版，記為無法觸發。",新增,新建表格
+TC-043,AI 工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 點數足夠這次生成，並先記下餘額
+3. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+4. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 Cinematic Reel Creator，點點數圖示後返回
+2. 選一個範本並生成
+3. 在結果頁逐一點 Save、Add Text、Edit Music、Full Editor","CinematicReelCreator_Generate_Click · template = <template_guid>
+CinematicReelCreator_ResultPage_Click · btn_type = full_editor / save / add_text / edit_music
+Credit_View_Appear · from = cinematic_reel_creator
+Credit_Generate_Success · credit_features = cinematic_reel_creator
+參數名稱是 template，不是 template_guid
+每點一次送一個 ResultPage_Click",P2,"R-146, R-147, R-215, R-217","sheet 列號：Features Overall Usage 9–10; Credit System 20, 39",新增,新建表格
+TC-044,AI 工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 點數足夠這次生成，並先記下餘額
+3. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+4. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 Video Edit by Chat，點點數圖示後返回
+2. 點一個靈感縮圖
+3. 輸入提示詞，加兩張參考照片並生成
+4. 在結果頁點 Save，再點 Full Editor
+5. 點 Generate Again，「use current video」開、關各一次
+6. 再從 AI Magic、時間軸工具列、Template 頁各啟動一次","VideotoVideo_Generate_Click · from_what = shortcut / ai_creation / timeline_ai_creation / timeline_master_toolbar / timeline_pip_toolbar / template_page
+VideotoVideo_Generate_Click · model = <guid>
+VideotoVideo_Generate_Click · description = <prompt>
+VideotoVideo_Generate_Click · reference_photo = <number: count>
+VideotoVideo_Generate_Click · input_duration = <number: sec>
+VideotoVideo_Inspiration_Click · inspiration = <guid>
+VideotoVideo_ResultPage_Click · btn_type = full_editor / save
+VideotoVideo_GenerateAgain_Click · use_current_video = true / false
+Credit_View_Appear · from = video_to_video
+Credit_Generate_Success · credit_features = video_to_video
+主軌與子母畫面工具列各送自己的 from_what，不是 timeline_ai_creation",P1,"R-148, R-149, R-150, R-151, R-215, R-217","sheet 列號：Features Overall Usage 11–18; Credit System 19, 38
+複驗，sheet 的 QA 欄是 eBug 而不是打勾：Features Overall Usage 11（DRI261881-0034 已於 188318 關單）",新增,新建表格
+TC-045,AI 工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 點數足夠這次生成，並先記下餘額
+3. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+4. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 Object Removal，點點數圖示後返回
+2. 選影片後點 Next，再點 Brush、Erase、Reset
+3. 生成
+4. 在結果頁點比較，再點 Save","ObjRemoval_Generate_Click · from_what = shortcut / ai_creation / timeline / vip_benefit
+ObjRemoval_Generate_Click · output_duration = <number: sec>
+ObjRemoval_Input_Length · input_duration = <number: sec>
+ObjRemoval_Button_Click · btn_type = erase / brush / reset
+ObjRemoval_ResultPage_Click · btn_type = save / compare_original
+Credit_View_Appear · from = object_removal
+Credit_Generate_Success · credit_features = object_removal",P2,"R-152, R-153, R-154, R-155, R-215, R-217","sheet 列號：Features Overall Usage 19–23; Credit System 18, 37",新增,新建表格
+TC-046,AI 工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 在 AI Storytelling 開啟聲音列表，點 My Voice 分頁
+2. 在那裡建立一個聲音
+3. 從 Talking Avatar 和 Text to Speech 各再做一次","VoiceClone_Create_Success · free_quantity = true / false
+VoiceClone_Create_Success 與 VoiceClone_Tab_Tap · from = ai_storytelling / talking_avatar / tts",P2,"R-156, R-157",sheet 列號：Features Overall Usage 24–26,新增,新建表格
+TC-047,AI 工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 點數足夠這次生成，並先記下餘額
+3. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+4. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 Text to Video，點點數圖示後返回
+2. 點一個靈感縮圖，不改文字直接生成
+3. 修改文字，換模型、比例、長度，關閉音樂後生成
+4. 模型支援時，加一張參考圖和一段參考影片再生成","TexttoVideo_Apply_Success · from_what = shortcut_text_to_video / ai_creation / timeline_ai_creation / template_page
+TexttoVideo_Apply_Success 與 TexttoVideo_Inspiration_Click · inspiration = <guid>
+TexttoVideo_Apply_Success · custom_generate = <prompt>
+TexttoVideo_Apply_Success · model = <guid>
+TexttoVideo_Apply_Success · aspect_ratio = 9:16 / 16:9
+TexttoVideo_Apply_Success · applied_details = 4s_standard / 6s_standard / 8s_standard / 4s_pro / 6s_pro / 8s_pro
+TexttoVideo_Apply_Success · apply_music = music_on / music_off
+TexttoVideo_Apply_Success · reference_image = <number: [number]>
+TexttoVideo_Apply_Success · reference_video = <number: [number]>
+Credit_View_Appear · from = text_to_video
+Credit_Generate_Success · credit_features = text_to_video
+步驟 2：送 inspiration，不送 custom_generate
+步驟 3：custom_generate 是修改後的文字",P1,"R-158, R-159, R-215, R-217","sheet 列號：Features Overall Usage 27–36; Credit System 17, 36
+複驗，sheet 的 QA 欄是 eBug 而不是打勾：Features Overall Usage 32（DRI261831-0018 已於 183228 關單）",新增,新建表格
+TC-048,AI 工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 AI Storytelling，點點數圖示後返回
+2. 逐一點教學、近期任務、影片主題提示、Describe Your Clips、設定
+3. 在選素材頁和 Describe Your Clips 各加到跳出上限提示","AIStorytelling_Media_ReachLimit · appear = <set>
+AIStorytelling_VideoTopicPage_Click · btn_type = tutorial / recent_task / video_topic_hint / describe_your_clips / settings
+Credit_View_Appear · from = ai_storytelling",P2,"R-160, R-161, R-215",sheet 列號：Features Overall Usage 37–38; Credit System 16,新增,新建表格
+TC-049,AI 工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 點數足夠這次生成，並先記下餘額
+3. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+4. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 選分類，加入兩段影片和一張照片，輸入主題和一則片段說明
+2. 開啟旁白，選英文，音樂用 AI 產生，然後生成
+3. 關閉旁白、字幕選日文、音樂用手機裡的檔案，再生成一次
+4. 關閉音樂再生成一次","AIStorytelling_Generate_Suceess · eng_name = ai_storytelling / story_to_video / auto_vlog_maker / ai_producer / create_with_ai
+AIStorytelling_Generate_Suceess · free_quantity = true / false
+AIStorytelling_Generate_Suceess · category = <category_guid>
+AIStorytelling_Generate_Suceess · media_video = <number: sec>
+AIStorytelling_Generate_Suceess · media_photo = <number: count>
+AIStorytelling_Generate_Suceess · input_duration = <number: sec>
+AIStorytelling_Generate_Suceess · video_topic = <prompt>
+AIStorytelling_Generate_Suceess · clip_note = <prompt>
+AIStorytelling_Generate_Suceess · output_length = 15, 20, 25, …, 120
+AIStorytelling_Generate_Suceess · voiceover = true
+AIStorytelling_Generate_Suceess · voiceover_language = en / jp / chs / deu / fra / kor / esp
+AIStorytelling_Generate_Suceess · voice_clone = true
+AIStorytelling_Generate_Suceess · subtitles_language = en / jp / chs / deu / fra / kor / esp
+AIStorytelling_Generate_Suceess · bgm_source = gen_by_ai / import_from_device
+Credit_Generate_Success · credit_features = ai_storytelling
+media_video 是陣列，列出每段影片的長度
+步驟 3：送 subtitles_language，不送 voiceover
+步驟 4：bgm_source 為 not set",P2,"R-162, R-217",sheet 列號：Features Overall Usage 39–52; Credit System 35,新增,新建表格
+TC-050,AI 工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 點數足夠這次生成，並先記下餘額
+3. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+4. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 在 AI Storytelling 結果中，點 Audio、Voiceover、Text、場景縮圖、Re-generate、Full Edit
+2. 替換場景、裁切、調整範圍，每次都按完成
+3. 調整音樂：替換、範圍、淡入、關閉淡出、重設
+4. 調整旁白的淡入淡出並重設
+5. 分別以新的旁白風格、新的文字、兩者都改，重新生成","AIStorytelling_EditRoom_Click · btn_type = audio / voiceover / text / full_edit / scene_thumbnail / re_generate
+AIStorytelling_EditScene_Success · btn_type = replace / crop / crop_range
+AIStorytelling_EditBGM_Success · btn_type = bgm_reset / bgm_fade_in / bgm_fade_out / bgm_range / bgm_replace
+AIStorytelling_EditVoiceover_Success · btn_type = bgm_reset / bgm_fade_in / bgm_fade_out
+AIStorytelling_Regenerate_Click · regenerate_type = voiceover_change_style / speech_text / both
+預設的淡出本身不會送出事件",P2,"R-163, R-164, R-165, R-166, R-167",sheet 列號：Features Overall Usage 53–57,新增,新建表格
+TC-051,AI 工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 點數足夠這次生成，並先記下餘額
+3. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+4. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 從近期任務開啟 AI Storytelling 結果，旁白、字幕、音樂、重點標題都開啟
+2. 選標題範本和字幕範本，然後匯出
+3. 從專案列表再匯出一個，文字用預設樣式","AIStorytelling_Produce_Tap · from_what = <project_list / recent_task>
+AIStorytelling_Produce_Tap · voice_clone = true
+AIStorytelling_Produce_Tap · voiceover_audio = <guid>
+AIStorytelling_Produce_Tap · subtitles = true
+AIStorytelling_Produce_Tap · bgm = true
+AIStorytelling_Produce_Tap · highlight_title = true
+AIStorytelling_Produce_Tap · highlight_title_template = <guid>
+AIStorytelling_Produce_Tap · subtitle_template = <guid>
+步驟 3：highlight_title_template 和 subtitle_template 為 not set",P1,R-168,"sheet 列號：Features Overall Usage 58–65
+新項目，RD 已完成、QA 未驗：Features Overall Usage 59",新增,新建表格
+TC-052,AI 工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 點數足夠這次生成，並先記下餘額
+3. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+4. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 從捷徑開啟 Motion Swap，點點數圖示後返回
+2. 用範例影片和範例照片生成，保留影片背景
+3. 用自己的素材並換模型生成，保留照片背景
+4. 儲存結果
+5. 再從智慧工具列、AI Magic、Template 頁各啟動一次","MotionSwap_Custom_Generate · from_what = shortcut / launcher_smart_tool / ai_creation / template_page
+MotionSwap_Custom_Generate · sample_video = <guid>
+MotionSwap_Custom_Generate · sample_photo = <guid>
+MotionSwap_Custom_Generate 與 MotionSwap_Save_Tap · duration = <number: sec>
+MotionSwap_Custom_Generate 與 MotionSwap_Save_Tap · mode = video_bg / photo_bg
+MotionSwap_Custom_Generate · model = <model guid>
+Credit_View_Appear · from = motion_swap
+Credit_Generate_Success · credit_features = motion_swap
+步驟 3：sample_video 和 sample_photo 是空值",P1,"R-169, R-170, R-215, R-217","sheet 列號：Features Overall Usage 66–73; Credit System 15, 34
+新項目，RD 已完成、QA 未驗：Features Overall Usage 67–68",新增,新建表格
+TC-053,AI 工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 從 Launcher 開啟 Auto Edit，加入兩段影片和一張照片，選長度和分類
+2. 套用兩個範本
+3. 點 Media（範圍裁切、替換、音量）、Text、Music（每種來源）
+4. 以全螢幕預覽
+5. 匯出
+6. 再從專案列表和 VIP Benefit 各開啟一次","Shortcut_Produce_Tap 與 Shortcut_Produce_Save · auto_edit_template = <content guid>
+AutoEdit_V1_SelectLengthCategory · video_length = 15 / 30 / 45 / 60
+AutoEdit_V1_SelectLengthCategory · category = <category_guid>
+AutoEdit_V1_Enter · media_video = <number: sec>
+AutoEdit_V1_Enter · media_photo = <number: count>
+AutoEdit_V1_Enter 與 AutoEdit_V1_Apply 與 AutoEdit_V1_Produce · from_what = <shortcut_auto_edit / whats_new / project_list / launcher_auto_edit (5/M) / vip_benefit>
+AutoEdit_V1_Apply 與 AutoEdit_V1_Produce · style = <template_guid>
+AutoEdit_V1_Click · btn_click = media / text / music / full_edit
+AutoEdit_V1_Click · media_click = crop_range / replace / volume
+AutoEdit_V1_Click · music_click = extract / audio_file / recorded / meta / mixtape / ai_music / free
+AutoEdit_V1_Click · full_screen_click = true
+Launcher 大按鈕送 launcher_auto_edit，不是 shortcut_auto_edit",P2,"R-133, R-134, R-171, R-173, R-174, R-175, R-176","sheet 列號：Launcher & Shortcut 47, 83; Features Overall Usage 74–75, 79–89",新增,新建表格
+TC-054,AI 工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 點數足夠這次生成，並先記下餘額
+3. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+4. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 Image to Video，點點數圖示後返回
+2. 用範本生成
+3. 用自己的提示詞、兩張照片、另一個模型、10 秒並開啟音樂生成
+4. 用兩張單人照生成雙人範本
+5. 在結果頁點 Save，再點 Full Editor","ImagetoVideo_Apply_Success · from_what = shortcut_image2video / ai_creation / timeline_ai_creation / whats_new / template_page
+ImagetoVideo_Apply_Success · style = <prompt>
+ImagetoVideo_Apply_Success · custom_generate = <set>
+ImagetoVideo_Apply_Success · human_template = duo_photo / 2solo_photo
+ImagetoVideo_Apply_Success · applied_details = 5s_standard / 10s_standard / 5s_pro / 10s_pro / 4s_master / 8s_master
+ImagetoVideo_Apply_Success · apply_music = music_on / music off
+ImagetoVideo_Apply_Success · custom_upload = 2_photo / 1_photo
+ImagetoVideo_Apply_Success · model = <model guid>
+ImagetoVideo_Apply_Success · free_quantity = true / false
+ImagetoVideo_ResultPage_Click · btn_type = full_editor / save
+Credit_View_Appear · from = image_to_video
+Credit_Generate_Success · credit_features = image_to_video",P2,"R-177, R-178, R-215, R-217","sheet 列號：Features Overall Usage 90–99; Credit System 12, 32",新增,新建表格
+TC-055,AI 工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 點數足夠這次生成，並先記下餘額
+3. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+4. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 從捷徑開啟 AI Art（Image to Image），點點數圖示後返回
+2. 套用一個風格
+3. 從 AI Magic 和時間軸各再做一次","AiArt_Apply_Success · free_quantity = true / false
+AiArt_Apply_Success · from_what = shortcut_image2image / ai_creation / timeline_ai_creation / whats_new
+AiArt_Apply_Success · style = <guid>
+Credit_View_Appear · from = image_to_image",P2,"R-172, R-215",sheet 列號：Features Overall Usage 76–78; Credit System 13,新增,新建表格
+TC-056,AI 工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 點數足夠這次生成，並先記下餘額
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 從時間軸開啟 Text to Speech，點點數圖示後返回
+2. 套用專業聲音
+3. 套用一般聲音
+4. 從文字工具列和音訊選單各再做一次","TTS_Apply_Success · free_quantity = true / false
+TTS_Apply_Success · professional_profile = <profile guid>
+TTS_Apply_Success · from_what = timeline_ai_creation / timeline_text / timeline_audio / text_toolbar
+Credit_View_Appear · from = tts_professional
+Credit_Generate_Success · credit_features = tts_professional",P2,"R-179, R-215, R-217","sheet 列號：Features Overall Usage 100–102; Credit System 11, 31",新增,新建表格
+TC-057,AI 工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 點數足夠這次生成，並先記下餘額
+3. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+4. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 Talking Avatar，用文字轉語音生成
+2. 用手機裡的音檔生成，再用影片的聲音生成
+3. 從時間軸的音訊片段和旁白各生成一次","TalkingAvatar_Apply_Success · from_what = shortcut_talking_avatar / whats_new / timeline_ai_creation / audio_clip_toolbar / voice_over_toolbar / ai_creation
+TalkingAvatar_Apply_Success · voice_from = tts / extract_from_video / user_uploaded / timeline_audio_clip / voice_over",P2,R-180,"sheet 列號：Features Overall Usage 104, 107",新增,新建表格
+TC-058,AI 工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 點數足夠這次生成，並先記下餘額
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 AI Music，描述歌曲，關閉人聲並生成
+2. 開啟人聲並加兩張參考照片再生成","AIMusic_Apply_Success · free_quantity = true / false
+AIMusic_Apply_Success · description = <prompt>
+AIMusic_Apply_Success · vocal = on / off
+AIMusic_Apply_Success · reference_image = <number: [number]>",P2,R-181,"sheet 列號：Features Overall Usage 115, 119–121
+sheet 中 RD 或 QA 打勾的值只有 iOS。",新增,新建表格
+TC-059,AI 工具,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 點數足夠這次生成，並先記下餘額
+3. 手機裡有一段 10–30 秒有人聲的影片和一張人像照
+4. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 在 Text to Image 用提示詞、風格、編輯精選各生成一次
+2. 換模型並加兩張參考照片生成
+3. 在 AI Cartoon、AI Anime、AI Scene、AI Sketch、AI Stickers 各用提示詞和風格生成一次
+4. 生成一段 AI Anime Video 並儲存
+5. 再生成一段 AI Anime Video，過程中關閉網路","AIAnimeVideo_Save_Tap · After / Collage / BeforeAfter = <number: counts>
+AICartoon_Custom_Generate 與 AIAnime_Custom_Generate 與 TTI_Custom_Generate 與 AIScene_Custom_Generate 與 AISketch_Custom_Generate 與 AISticker_Custom_Generate · prompt = <prompt>
+AICartoon_Style_Generate 與 TTI_Style_Generate 與 AIScene_Style_Generate 與 AISketch_Style_Generate 與 AISticker_Style_Generate · style = <style ID/custom#>
+AIAnime_Style_Generate · style = <style ID / customt#>
+TTI_Custom_Generate 與 TTI_Style_Generate 與 TTI_EditorChoice_Generate · free_quantity = true / false
+TTI_Custom_Generate · model = <guid>
+TTI_Custom_Generate · reference_image = <number: [number]>
+TTI_EditorChoice_Generate · editor_ choice = <content guid>
+AIAnimeVideo_Generate_Fail · <param defined by RD> = <number: counts>
+AIAnimeVideo_Style_Generate · style id = <List>
+步驟 5：AIAnimeVideo_Generate_Fail 只送一次",P1,"R-187, R-188, R-189, R-191, R-192, R-193, R-194, R-195, R-196, R-197, R-198, R-199, R-200, R-201, R-202, R-203","sheet 列號：Features Overall Usage 145–147, 151–168
+新項目，RD 已完成、QA 未驗：Features Overall Usage 159
+新版已移除的風格工具，記為無法觸發。",新增,新建表格
+TC-060,AI 工具,"1. 身分為 Free（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件",持續使用免費的 AI 功能（AI Scene、Text to Image、AI Sketch、AI Stickers、Voice Changer），直到跳出上限提示,ReachedQuota_AIFeatures_Alert · quota_exceed = AI Anime / AI Scene / Text to Image / AI Sketch / AI Stickers / VoiceChanger,P3,R-246,"sheet 列號：ReachedQuota 4
+QA 從未打勾的舊事件（Q-5）",新增,新建表格
+TC-061,時間軸編輯,"1. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟專案並記下時間
+2. 開啟 ⋯，逐一點每個選項
+3. 約 2 分鐘後返回 Launcher
+4. 再開啟一次，把 App 切到背景","Timeline_More_Tap · more_list = recent_task / recent_task_talking_avatar / recent_task_ai_video_upscaler / recent_task_ai_video_anime / recent_task_super_slow_motion / recent_task_smooth_speed_curve / recent_task_image_to_video / expand_or_shrink_track_height / aspect_ratio / audio_mixing / preferences / tutorials_tips
+Timeline_Editing_Spend · edit_spend = <number: sec>
+edit_spend 接近專案開啟的時間，每次離開送一次",P1,"R-101, R-104","sheet 列號：Timeline 3, 18
+複驗，sheet 的 QA 欄是 eBug 而不是打勾：Timeline 3（DRI251719-0064 未關單）",新增,新建表格
+TC-062,時間軸編輯,"1. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 直式畫面、不選任何片段，點主工具列的每個按鈕
+2. 打開每個群組，點裡面的每個工具","Timeline_Toolbar_Tap · portrait_main_toolbar = edit / text / text_add_text / text_stt / text_tts / overlay / overlay_video / overlay_photo / audio / audio_music / ai_creation_ai_music / audio_ai_music / audio_voice_over / audio_extract_audio / audio_audio_ducking / audio_voice_chnager / audio_speech_enhancer / audio_hq_denoise / audio_denoise / audio_soundfx / audio_tts / video_enhancer / ai_creation / ai_creation_tti / ai_creation_tts / ai_creation_talking_avatar / ai_creation_image_to_video / ai_creation_image_to_image / ai_creation_video_to_video / ai_creation_cinematic_reel_creator / effects / effects_video_effect / effects_body_effect / effects_mosaic_blur / effects_adjust / effects_filter / effects_effect_overlay / effects_magnifier / effects_highlight / sticker / effects_mosaic_blur_auto_mosaic / effects_mosaic_blur_add_mosaic / effects_mosaic_blur_add_blur / aspect_ratio / audio_mixing / auto_edit / master_mute / master_music
+群組內的工具：群組送一個事件，工具再送一個",P2,R-102,sheet 列號：Timeline 4,新增,新建表格
+TC-063,時間軸編輯,"1. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 選取主軌上的照片
+2. 點工具列的每個工具，並打開每個群組",Timeline_Toolbar_Tap · master_photo_toolbar = split / cinematic_reel_creator / duration / transform / transform_crop_rotate / transform_pan&zoom / transform_pan&zoom_random / transform_pan&zoom_custom / transform_fit / transform_fill / transform_flip / transform_transform_keyframe / opacity / adjustment / adjustment_ai_color / adjustment_brightness / adjustment_contrast / adjustment_saturation / adjustment_hue / adjustment_temp / adjustment_tint / adjustment_sharpness / transition / background / background_add_bg / background_cutout / background_change_bg / background_chroma_key / photo_enhance / transform_ill / effect / effect_tempo_effect / effect_video_effect / effect_filter / effect_ai_color / effect_ai_scene / tools / tools_replace / tools_cutout / tools_auto_mosaic / duplicate / mask / portrait / portrait_ai_art / portrait_ai_cartoon / portrait_ai_sketch / portrait_body_effect / portrait_people_background / portrait_face_smoother / portrait_body_reshape / portrait_face_reshape,P2,R-102,sheet 列號：Timeline 5,新增,新建表格
+TC-064,時間軸編輯,"1. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 選取主軌上的影片
+2. 點工具列的每個工具，並打開每個群組",Timeline_Toolbar_Tap · master_video_toolbar = split / video_to_video / volume / volume_volume / volume_mute / volume_audio_mixing / volume_fade_in / volume_fade_out / audio_tool / audio_tool_audio_ducking / audio_tool_extract_audio / audio_tool_denoise / audio_tool_hq_denoise / audio_tool_voice_changer / audio_tool_speech_enhancer / audio_tool_voice_over / audio_tool_beats_marker / speed / speed_standard_speed / speed_speed_curve / speed_super_slow_motion / transform / transform_crop_rotate / transform_pan&zoom / transform_pan&zoom_random / transform_pan&zoom_custom / transform_fit / transform_fill / transform_flip / transform_transform_keyframe / opacity / adjustment / adjustment_ai_color / adjustment_brightness / adjustment_contrast / adjustment_saturation / adjustment_hue / adjustment_temp / adjustment_tint / adjustment_sharpness / transition / background / background_add_bg / background_cutout / background_change_bg / background_chroma_key / effect / effect_filter / effect_video_effect / effect_body_effect / effect_tempo_effect / effect_ai_color / effect_ai_anime_video / enhance / enhance_video_enhancer / enhance_video_enhancer_ai_upscaler / enhance_stabilizer / enhance_ai_video_upscaler / tools / tools_cutout / tools_auto_mosaic / tools_replace / tools_reverse / tools_auto_captions / tools_freeze_frame / duplicate / mask / portrait / portrait_face_smoother / portrait_body_effect / portrait_people_background / portrait_body_reshape / portrait_face_reshape / object_removal / video_quick_action,P2,R-102,sheet 列號：Timeline 6,新增,新建表格
+TC-065,時間軸編輯,"1. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 加入一段影片作為子母畫面並選取
+2. 點工具列的每個工具，並打開每個群組",Timeline_Toolbar_Tap · pip_video_toolbar = split / video_to_video / volume / volume_volume / volume_mute / volume_audio_mixing / volume_fade_in / volume_fade_out / audio_tool / audio_tool_audio_ducking / audio_tool_extract_audio / audio_tool_denoise / audio_tool_hq_denoise / audio_tool_voice_changer / audio_tool_speech_enhancer / audio_tool_voice_over / audio_tool_beats_marker / speed / speed_standard_speed / speed_speed_curve / speed_super_slow_motion / transform / transform_crop_rotate / transform_border_shadow / transform_pan&zoom / transform_pan&zoom_random / transform_pan&zoom_custom / transform_fit / transform_ill / transform_flip / transform_transform_keyframe / opacity / in_out_motion / adjustment / adjustment_ai_color / adjustment_brightness / adjustment_contrast / adjustment_saturation / adjustment_hue / adjustment_temp / adjustment_tint / adjustment_sharpness / background / background_cutout / background_chroma_key / effect / effect_filter / effect_video_effect / effect_body_effect / effect_tempo_effect / effect_ai_color / effect_ai_anime_video / enhance / enhance_video_enhancer / enhance_video_enhancer_ai_upscaler / enhance_stabilizer / enhance_ai_video_upscaler / tools / tools_cutout / tools_auto_mosaic / tools_replace / tools_reverse / tools_auto_captions / tools_freeze_frame / tools_motion_tracking / duplicate / mask / blending / portrait / portrait_face_smoother / portrait_body_effect / portrait_body_reshape / portrait_face_reshape / object_removal / video_quick_action,P2,R-102,sheet 列號：Timeline 7,新增,新建表格
+TC-066,時間軸編輯,"1. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 加入一張照片作為子母畫面並選取
+2. 點工具列的每個工具，並打開每個群組",Timeline_Toolbar_Tap · pip_photo_toolbar = split / cinematic_reel_creator / duration / transform / transform_crop_rotate / transform_border_shadow / transform_pan&zoom / transform_pan&zoom_random / transform_pan&zoom_custom / transform_transform_keyframe / transform_flip / opacity / in_out_motion / adjustment / adjustment_ai_color / adjustment_brightness / adjustment_contrast / adjustment_saturation / adjustment_hue / adjustment_temp / adjustment_tint / adjustment_sharpness / background / background_cutout / background_chroma_key / photo_enhance / transform_fit / transform_ill / effect / effect_body_effect / effect_tempo_effect / effect_video_effect / effect_filter / effect_ai_color / effect_ai_scene / tools / tools_tti / tools_replace / tools_cutout / tools_motion_tracking / tools_auto_mosaic / duplicate / mask / blending / portrait / portrait_ai_art / portrait_ai_cartoon / portrait_ai_sketch / portrait_body_effect / portrait_face_smoother / portrait_body_reshape / portrait_face_reshape,P2,R-102,sheet 列號：Timeline 8,新增,新建表格
+TC-067,時間軸編輯,"1. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 持續加入子母畫面影片，直到跳出上限提示
+2. 持續加入其他類型的軌道，直到跳出軌道上限提示",Timeline_ExceedLimit_Alert · exceed_tracks_limit = exceed_PiP_video_tracks_limit / exceed_tracks_limit,P3,R-107,"sheet 列號：Timeline 215
+QA 從未打勾的舊事件（Q-5）",新增,新建表格
+TC-068,時間軸編輯,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 Sticker，搜尋關鍵字並加入一個結果
+2. 點一個分類並加入貼圖
+3. 若有 AI Match，點它並加入貼圖","Timeline_Sticker_Search · prompt = <set>
+Timeline_Sticker_Match · click = <set>
+Timeline_Sticker_Apply · from_what = sticker_search / sticker_match / category_click",P2,"R-110, R-111, R-112",sheet 列號：Timeline 223–225,新增,新建表格
+TC-069,時間軸編輯,"1. 身分為 Free（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件",使用免費的貼圖配對超過 10 次,"Timeline_Sticker_ReachLimit · appear = true
+跳出 Reach Limit 視窗時送出事件",P2,R-113,sheet 列號：Timeline 226,新增,新建表格
+TC-070,時間軸編輯,"1. 「照片」App 裡有一段影片和一張照片
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件",在「照片」中選取兩者，分享到 PowerDirector,"Import_To_Timeline · import_from_outside = true
+Import_To_Timeline · import_amount_from_outside = <number: counts>
+import_amount_from_outside = 2",P2,R-109,sheet 列號：Timeline 221–222,新增,新建表格
+TC-071,時間軸匯出,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟範例專案，記下長度、比例、軌道數和畫面模式
+2. 點匯出
+3. 等影片存好
+4. 用 1:1 專案以橫式再做一次","Timeline_Produce_Tap 與 Timeline_Produce_Save · feature_type = [the features used in the project]
+Timeline_Produce_Tap 與 Timeline_Produce_Save · sample_project = <sample project guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · project_duration = <number: sec>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · aspect_ratio = 9:16 / 16:9 / 1:1 / 4:5 / 21:9
+Timeline_Produce_Tap 與 Timeline_Produce_Save · ui_mode = portrait_mode / landscape_mode / auto_with_portrait / auto_with_landscape
+Timeline_Produce_Tap 與 Timeline_Produce_Save · layer_tracks_audio_count = <number: counts>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · layer_tracks_pip_total_count = <number: counts>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · layer_tracks_pip_video_count = <number: counts>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · timeline_mode = normal_mode / shrink_mode
+點匯出時送 Produce_Tap，匯出成功後送 Produce_Save，參數相同
+feature_type 中每個功能只列一次，不論用了幾次
+數值與專案相符",P1,"R-105, R-106","sheet 列號：Timeline 38, 106, 118–124, 126, 195, 207–213
+複驗，sheet 的 QA 欄是 eBug 而不是打勾：Timeline 38, 126（DRI251699-0019 已於 169980 關單、DRI251699-0021 已於 169980 關單）
+feature_type 共 92 個名稱：完整清單在 Timeline 分頁第 38、126 列",新增,新建表格
+TC-072,時間軸匯出,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 加入動態圖文標題、一般標題、特效標題、直排文字
+2. 其中一個加上進場、退場、整體動畫、字型、底框、混合模式
+3. 匯出
+4. 改用 My Favorites 的標題和字型再做一次","Timeline_Produce_Tap 與 Timeline_Produce_Save · title_animation_in = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · title_animation_out = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · title_animation_overall = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · motion_graphic_title = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · plain_text_template = <content guid>
+Timeline_Produce_Tap · title_effect = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · vertical_text = <content guid>
+Timeline_Produce_Tap · title_blending = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · font = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · title_backdrop = rectangle / bar / curvededge / rounded / ellipse
+Timeline_Produce_Tap 與 Timeline_Produce_Save · backdrop = bar / curvededge / ellipse / rectangle / rounded
+步驟 4：Produce_Save 中，來自 My Favorites 的內容記成 my_favorite_ID",P2,"R-105, R-106","sheet 列號：Timeline 48–56, 61, 95, 138–142, 144–145, 150, 184",新增,新建表格
+TC-073,時間軸匯出,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 在片段加上轉場和影片特效
+2. 每種特效圖層各加一個（特效、濾鏡、調整、模糊、馬賽克、醒目、放大鏡），形狀各不相同
+3. 匯出","Timeline_Produce_Tap 與 Timeline_Produce_Save · transition = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · videofx_style = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · magnifier_fxlayer = ellipse / rectangle / square
+Timeline_Produce_Tap 與 Timeline_Produce_Save · videofx_fxlayer = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · fx_layer = adjustment / filter / blur / mosaic / highlight / magnifier / video fx
+Timeline_Produce_Tap 與 Timeline_Produce_Save · fx_layer_shape = rectangle / round / square",P3,"R-105, R-106","sheet 列號：Timeline 42–47, 132–137
+QA 從未打勾的舊事件（Q-5）",新增,新建表格
+TC-074,時間軸匯出,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 在片段加上色彩濾鏡，再加一個濾鏡圖層
+2. 在片段開啟 AI Color
+3. 匯出
+4. 改用從 What's Trending 開啟的濾鏡再做一次","Timeline_Produce_Tap 與 Timeline_Produce_Save · luts = <content guid (preset ID)>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · luts_layer = <content guid (preset ID)>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · ai_color = adjustment_clip / adjustment_effect_layer
+步驟 4：濾鏡記成 trending_ 加上 preset ID",P2,"R-105, R-106","sheet 列號：Timeline 57–58, 109, 146–147, 198",新增,新建表格
+TC-075,時間軸匯出,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 加入片頭、片尾、貼圖、AI 貼圖、覆疊特效
+2. 將片段、片頭、片尾設為固定
+3. 匯出","Timeline_Produce_Tap 與 Timeline_Produce_Save · intro = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · outro = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · sticker_category = <category guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · sticker = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · overlay = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · pin = clip / intro / outro
+Timeline_Produce_Save · ai_sticker = <number: counts>",P2,"R-105, R-106","sheet 列號：Timeline 59–60, 62–64, 108, 148–149, 151–153, 182, 197",新增,新建表格
+TC-076,時間軸匯出,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 加入音效、一首 Creator Music、一首 Meta 音樂
+2. 在片段套用 Voice Changer、AI Denoise、Speech Enhancer
+3. 匯出","Timeline_Produce_Tap 與 Timeline_Produce_Save · sound_fx = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · bgm = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · mixtape = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · meta = bgm
+Timeline_Produce_Tap 與 Timeline_Produce_Save · voice_changer = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · ai_audio_tools = ai_voice_changer / ai_denoise / speech_enhance
+Meta 音樂要送出 content guid",P2,"R-105, R-106","sheet 列號：Timeline 65, 67, 88–90, 116, 154, 156, 177–179, 205",新增,新建表格
+TC-077,時間軸匯出,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 加入 Getty 影片和照片、Pexels 影片和照片、Pixabay 素材、Giphy 素材
+2. 若有提供，加入 Shutterstock 素材
+3. 匯出","Timeline_Produce_Tap 與 Timeline_Produce_Save · pixabay = image / photo / video
+Timeline_Produce_Tap · gettyimages_type = video / premium_video / photo / premium_photo / premium_music
+Timeline_Produce_Tap 與 Timeline_Produce_Save · gettyimages_video_counts = <number: counts>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · gettyimages_photo_counts = <number: counts>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · shutterstock_format = audio / video / photo
+Timeline_Produce_Tap 與 Timeline_Produce_Save · pexels_type = video / photo
+Timeline_Produce_Tap 與 Timeline_Produce_Save · pexels_video_counts = <number: counts>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · pexels_photo_counts = <number: counts>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · giphy_counts = <number: counts>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · giphy_video_counts = <number: counts>
+Timeline_Produce_Save · gettyimage_type = video / premium_video / photo / premium_photo / premium_music
+每個數量都等於專案中該來源的片段數",P3,"R-105, R-106","sheet 列號：Timeline 66, 79–81, 85, 111–115, 155, 168–170, 174, 200–204
+QA 從未打勾的舊事件（Q-5）",新增,新建表格
+TC-078,時間軸匯出,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+3. 點數足夠這次生成，並先記下餘額
+4. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 加入人體特效
+2. 加入用 AI Anime、Text to Image、AI Scene、AI Sketch、AI Anime Video 做的片段
+3. 匯出","Timeline_Produce_Tap 與 Timeline_Produce_Save · body_effect = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · ai_anime_format = photo_anime / video_anime
+Timeline_Produce_Tap 與 Timeline_Produce_Save · ai_anime_style = <content guid/custom#>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · text_to_image_style = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · text_to_image_result = <style id/editor choice#/custom#>
+Timeline_Produce_Tap · text_to_image_editor_choice = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · ai_scene_format = photo_scene / video_scene
+Timeline_Produce_Tap 與 Timeline_Produce_Save · ai_scene_style = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · ai_scene_result = style / custom#
+Timeline_Produce_Tap 與 Timeline_Produce_Save · ai_sketch_style = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · ai_anime_video_style = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · ai_anime_video_outputformat = after / beforeafter / collage
+Timeline_Produce_Tap 與 Timeline_Produce_Save · anime_template = <content guid>
+Timeline_Produce_Save · text_to_image_editor_ choice = <content guid>",P3,"R-105, R-106","sheet 列號：Timeline 68–77, 86–87, 94, 157–166, 175–176, 183
+QA 從未打勾的舊事件（Q-5）
+新版已移除的風格工具，記為無法觸發。",新增,新建表格
+TC-079,時間軸匯出,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 加入子母畫面，套用動畫、混合模式和遮罩
+2. 套用去背（移除、替換、色鍵）和圖案背景
+3. 套用自動馬賽克和手動馬賽克
+4. 匯出","Timeline_Produce_Tap 與 Timeline_Produce_Save · pip_animation = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · auto_mosaic = face / body / background
+Timeline_Produce_Tap 與 Timeline_Produce_Save · mosaic_manuel_style = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · mosaic_auto_style = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · blending = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · cutout_change_background_master = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · background_pattern = <content guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · cutout = chroma_key / remove_bg / replace_bg
+Timeline_Produce_Tap 與 Timeline_Produce_Save · mask = rectangle / radial / linear / parallel / curvededge / custom",P2,"R-105, R-106","sheet 列號：Timeline 78, 82–84, 91–92, 96–98, 167, 171–173, 180–181, 185–187",新增,新建表格
+TC-080,時間軸匯出,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 套用防手震、自動字幕、文字轉語音
+2. 套用 Video Enhance、臉部修飾、畫面平滑、動態追蹤、裁切追蹤
+3. 匯出","Timeline_Produce_Tap 與 Timeline_Produce_Save · face_retouch = thin_face / smoothness / nose_size / jaw / eye_size / nose_ala / lips_thickness / chin / forehead / mouth_size / brow_thickness / brow_height / eye_height / eye_span / mouth_height / brow_span
+Timeline_Produce_Tap 與 Timeline_Produce_Save · auto_caption = <languages>
+Timeline_Produce_Tap · speed_frame_smooth = <number: counts>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · motion_tracking = pip_photo / pip_video / sticker / text / effect_layer
+Timeline_Produce_Tap 與 Timeline_Produce_Save · crop_tracking = <number: counts>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · anime_template_auto_tracking = <template guid>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · text_to_speech = <languages>
+Timeline_Produce_Tap 與 Timeline_Produce_Save · stabilizer = <number: counts>
+Timeline_Produce_Save · video_enhance = ai_color / stabilizer / video_denoise / frame_interpolation / ai_upscaler
+Timeline_Produce_Save · speed_frame_smooth = <number: conuts>",P3,"R-105, R-106","sheet 列號：Timeline 100–105, 107, 110, 188–194, 196, 199
+QA 從未打勾的舊事件（Q-5）",新增,新建表格
+TC-081,時間軸匯出,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 在片段套用每一種 Video Quick Action
+2. 匯出",Timeline_Produce_Tap 與 Timeline_Produce_Save · video_quick_action = light_enhance / ai_color / video_denoise / sharpness / audio_denoise / stabilizer,P2,"R-105, R-106","sheet 列號：Timeline 125, 214",新增,新建表格
+TC-082,時間軸匯出,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 專案中加入一段雲端影片和一張雲端照片
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件",匯出專案,"Timeline_Produce_Save · my_cloud_video_counts = <number: counts>
+Timeline_Produce_Save · my_cloud_photo_counts = <number: counts>
+每個素材只計一次",P2,R-106,sheet 列號：Timeline 127–128,新增,新建表格
+TC-083,時間軸匯出,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 匯出後，逐一點每個分享目標
+2. 點交叉推廣卡片的「Try it now」
+3. 跳出評分視窗時點 Review；之後再匯出，分別點 Send feedback 和 ✕","Timeline_Share_Tap · share_to = More / Youtube / TikTok / Instagram / IG Reels / Facebook / FB Reels / What's app
+Timeline_CrossPromote_Tap · app_name = Phd
+TimelineExport_RatingDialog_Tap · click = review / send_feedback / x
+點評分視窗外的空白處也算 x",P2,"R-103, R-108, R-114","sheet 列號：Timeline 17, 220, 227
+DRI261889-0001（點 Send feedback 沒有送出事件，16.7.5）仍為 Assigned，但 sheet 的 QA 已打勾。",新增,新建表格
+TC-084,時間軸匯出,"1. Free Access 用戶（可在期限內免費使用付費功能的分組）
+2. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 使用一個付費功能
+2. 點匯出
+3. 在彈出視窗中匯出","Timeline_FreeAccessDialog_Appear 與 Timeline_FreeAccessProduce_Appear · appear = <set>
+Timeline_FreeAccessProduce_Tap · tap = <set>",P2,"R-115, R-116, R-117",sheet 列號：Timeline 228–230,新增,新建表格
+TC-085,時間軸匯出,"1. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件",開始匯出並讓它失敗（把儲存空間塞滿）,"Produce_Fail · produce_setting = <project setting>
+Produce_Fail · reason = <error msg>
+事件帶有匯出設定和錯誤訊息",P3,R-250,"sheet 列號：Produce_Fail 2–3
+QA 從未打勾的舊事件（Q-5）",新增,新建表格
+TC-086,音樂與音效,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 Music，瀏覽每個來源分頁
+2. 在 Creator Music、Meta、Getty 各點一個分類並加入一首歌
+3. 搜尋關鍵字並加入一個結果
+4. 開啟 My Audio、Favorites、Recently Played
+5. 加入檔案、擷取的聲音、AI 歌曲、錄音","Music_Apply_Success · from = creator_music / meta / getty / files / extract_from_video / ai_music / recorded_voices
+Music_Apply_Success · content_guid = <set>
+Music_Apply_Success 與 Music_Category_Tap · category_id = <set>
+Music_Apply_Success · prompt = true
+Music_Search_Prompt · prompt = <set>
+Music_Category_Tap · from = creator_music / meta / getty
+Personal_Library_Tap · library_type = my_audio / favorite / recently_played
+步驟 3：Music_Search_Prompt 帶輸入的關鍵字，Music_Apply_Success 的 prompt = true",P2,"R-230, R-231, R-232, R-233",sheet 列號：Music Room 2–9,新增,新建表格
+TC-087,音樂與音效,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件",開啟 Music，點 Creator Music、Meta、Getty、AI Music 分頁,"Music_Source_View · music_source_type = creator_music / meta / getty / ai_music
+每開一個分頁送一次",P2,R-234,sheet 列號：Music Room 10,新增,新建表格
+TC-088,音樂與音效,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 Sound FX，瀏覽 PowerDirector 和 Meta 分頁
+2. 各點一個分類並加入音效
+3. 搜尋關鍵字並加入一個結果","Soundfx_Apply_Success 與 Soundfx_Category_Tap · from = powerdirector / meta
+Soundfx_Apply_Success · content_guid = <set>
+Soundfx_Apply_Success 與 Soundfx_Category_Tap · category_id = <set>
+Soundfx_Apply_Success · prompt = true
+Soundfx_Search_Prompt · prompt = <set>
+Soundfx_Source_View · music_source_type = powerdirector / meta
+兩種來源都要送出 category_id
+步驟 3：Soundfx_Search_Prompt 帶輸入的關鍵字，Soundfx_Apply_Success 的 prompt = true",P1,"R-226, R-227, R-228, R-229","sheet 列號：Sound Fx Room 2–9
+複驗，sheet 的 QA 欄是 eBug 而不是打勾：Sound Fx Room 7（DRI261849-0024 已於 185409 關單）",新增,新建表格
+TC-089,點數,Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件,"1. 從 AI Magic、VIP Benefit 頁和每個 AI 工具的點數圖示開啟 My Credits
+2. 開啟 Details 後返回","Credit_View_Appear · from = ai_creation / t2img / animevideo / tts_professional / image_to_video / image_to_image
+從 Details 返回不會再送一次事件",P2,R-215,"sheet 列號：Credit System 2–4, 11–13",新增,新建表格
+TC-090,點數,"1. 身分為 Free（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 還沒領取當日免費點數
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 在 My Credits 領取每日點數
+2. 隔天改在點數商店領取",Credit_Free_Claim · from = my_credit / credit_shop,P2,R-216,sheet 列號：Credit System 22–23,新增,新建表格
+TC-091,點數,"1. 身分為 Free（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 點數少於這次生成所需
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件",在 Image to Video、Motion Swap、AI Storytelling、Text to Video 生成，直到跳出點數不足視窗,"Credit_Not_Enough_Appear · credit_features = image_to_video / motion_swap / ai_storytelling / text_to_video
+每跳出一次視窗送一個事件",P1,R-218,"sheet 列號：Credit System 41–42, 52–53
+複驗，sheet 的 QA 欄是 eBug 而不是打勾：Credit System 41（DRI251815-0005 非 bug）
+sheet 隱藏了這些列，但勾選還在。",新增,新建表格
+TC-092,點數,Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件,"1. 從 My Credits、Mine 和每個 AI 工具開啟點數商店
+2. 從某個工具的點數不足視窗開啟
+3. 有促銷時，從促銷頁開啟","Monetize_Credit_Appear · from = tti / ai_anime_video / video_upscaler / super_slow_motion / my_credits / ai_video_enhancer / speed_curve / ai_music / talking_avatar / tts_cloud / Image-to-Video / Image_to_image / vip_benefit / motion_swap / ai_storytelling / text_to_video / voice_clone / video_to_video / cinematic_reel_creator / mine / object_removal / promotion_interstitial
+Monetize_Credit_Appear · credit_not_enough_dialog = <$feature_name>",P1,R-209,"sheet 列號：Monetize 205–207
+複驗，sheet 的 QA 欄是 eBug 而不是打勾：Monetize 207（DRI251816-0012 已於 182857 關單）",新增,新建表格
+TC-093,點數,"1. Sandbox 帳號：Apple 的付款視窗顯示「You will not be charged」
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 從點數商店買一包點數
+2. 從某個工具的點數不足視窗再買一包
+3. 開啟購買視窗後取消","Monetize_Credit_Success · from = <same as the Appear event>
+Monetize_Credit_Success · sku = <$sku_id>
+Monetize_Credit_Success · credit_not_enough_dialog = <$feature_name>
+from 與 Appear 事件送出的值相同
+步驟 2：credit_not_enough_dialog 是該工具名稱
+取消購買不會送出 Success 事件",P1,R-210,"sheet 列號：Monetize 208–210
+複驗，sheet 的 QA 欄是 eBug 而不是打勾：Monetize 210（DRI251816-0012 已於 182857 關單）",新增,新建表格
+TC-094,Mine 與 VIP Benefit,"1. 身分為 Free（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 點 Mine
+2. 分別點試用泡泡、領取優惠按鈕、My Credits，每次都返回","送出 Mine_Wall_View
+Mine_Item_Tap · btn_type = mine_bubble / claim_offer / my_credit / vip_benefit
+每次進入 Mine 都會送 Mine_Wall_View",P2,"R-219, R-220",sheet 列號：Mine (& VIP Benefit) 2–3,新增,新建表格
+TC-095,Mine 與 VIP Benefit,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 Mine，逐一點 VIP benefit 區的每個功能
+2. 點該區的 View more","Mine_Item_Tap · btn_type = mine_bubble / claim_offer / my_credit / vip_benefit
+Mine_Item_Tap · vip_benefit_feature_type = ai_video_enhancer / auto_captions / auto_edit / cutout / ai_video_upscaler / mosaic / ai_storytelling / object_removal
+Mine_Item_Tap · view_more = <set>",P2,R-220,"sheet 列號：Mine (& VIP Benefit) 3–5
+這一區只有最高等級才會出現；Android 用 Pro 檢查。",新增,新建表格
+TC-096,Mine 與 VIP Benefit,"1. 身分為 Pro+（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 VIP Benefit 頁
+2. 滑到底兩次
+3. 逐一點每個功能，再點 View more
+4. 點右上角的點數圖示","送出 VIPBenefit_Scroll
+送出 VIPBenefit_View
+VIPBenefit_Item_Tap · vip_benefit_feature_type = ai_video_enhancer / auto_captions / auto_edit / cutout / ai_video_upscaler / mosaic / ai_storytelling
+VIPBenefit_Item_Tap · view_more = <set>
+VIPBenefit_Item_Tap · my_credit = <set>
+步驟 2：每次進頁面只送一次 VIPBenefit_Scroll",P2,"R-221, R-222, R-223",sheet 列號：Mine (& VIP Benefit) 6–10,新增,新建表格
+TC-097,帳號、雲端與推播,"1. 未登入
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 從設定登入
+2. 從設定登出
+3. 改從 Credit Details 登入
+4. 重新安裝後，在 Launcher 要求時登入
+5. 從點數系統跳出的視窗登入","Account_Signin_Success · from = <setting> / credit_detail / launcher_newinstall_and_reinstall / credit_system_dialog
+Account_Signout_Success · from = <setting>",P3,"R-247, R-248","sheet 列號：Account 2–6
+QA 從未打勾的舊事件（Q-5）
+密碼由測試者自行輸入。",新增,新建表格
+TC-098,帳號、雲端與推播,"1. 從未在這支裝置登入過的帳號
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟 My Cloud
+2. 點登入按鈕","送出 Login_View_Appear
+送出 Login_View_Click",P2,"R-243, R-244",sheet 列號：Cloud Storage 34–35,新增,新建表格
+TC-099,帳號、雲端與推播,"1. 已登入 CyberLink 測試帳號
+2. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 從 Launcher 和 Project 分頁各開啟 My Cloud
+2. 在裡面上傳一個專案、一段影片、一張照片
+3. 再從時間軸匯出頁、專案列表、已匯出的影片、Auto Edit 上傳","Cloud_View_Appear · from = Launcher / Project
+Cloud_Upload_Tap 與 Cloud_Upload_Success · from = my_cloud / timeline_produce / <project_list> / project_video / shortcut_auto_edit
+Cloud_Upload_Tap 與 Cloud_Upload_Success · upload_type = project / video / photo
+每個項目送一次 Upload_Tap，完成時送一次 Upload_Success",P2,"R-238, R-239, R-240","sheet 列號：Cloud Storage 2–7, 9–16, 18–21
+請用 CL-WiFi：My Cloud 在 QA Wi-Fi 上無法使用（KP-034）。",新增,新建表格
+TC-100,帳號、雲端與推播,"1. 已登入 CyberLink 測試帳號
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 上傳中點 Pause、Continue、Cancel、Cancel all
+2. 開啟上傳狀態
+3. 預覽、下載、刪除檔案，其中用一次 Select all",Cloud_Button_Tap · button_type = cancel / pause / continue / cancel_all / select_all / upload_status / download / delete / preview,P2,R-241,sheet 列號：Cloud Storage 22–30,新增,新建表格
+TC-101,帳號、雲端與推播,"1. 各等級都準備一個雲端空間已滿的帳號
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件",分別以 Free、Pro、Pro+ 再上傳一個檔案,Cloud_Dialog_Appear · dialog_type = pro_plus_reach_data / pro_reach_data / free_reach_data,P2,R-242,sheet 列號：Cloud Storage 31–33,新增,新建表格
+TC-102,帳號、雲端與推播,"1. 身分為 Free（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 已允許通知
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 傳送一則測試推播到手機，連結開啟付費頁或 VIP Benefit 頁
+2. 點通知
+3. 在開啟的頁面訂閱","Push_Notification_Tap 與 Push_Notification_WinbackSuccess · push_type = [$push_id]
+Push_Notification_Tap 與 Push_Notification_WinbackSuccess · deeplink = deeplink
+之後從其他入口訂閱，不會送出 WinbackSuccess",P2,"R-224, R-225",sheet 列號：Push 6–9,新增,新建表格
+TC-103,訂閱,"1. 身分為 Free（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 從 Mine 開啟付費頁
+2. 離開付費頁，等「Wait, don't leave」視窗出現後點優惠
+3. 重新啟動，直到出現節慶促銷頁
+4. 點上面的「More subscription plan」","IAP_Interstitial_MorePlan · click = <set>
+Monetize_Subscription_Appear · iap_layout = credit_iap / original / iap_interstitial / 2026m3_a / 2026m3_o / wait_dontleave_dialog / 2026m6_b / 2026m6_o
+Monetize_Subscription_Appear · iap_interstitial = <set>
+Monetize_Subscription_Appear · iap_trial_test = 2026m1_original / 2026m1_a / 2026m1_b / 2026m1_c",P1,"R-137, R-208","sheet 列號：Launcher & Shortcut 126; Monetize 180–187, 191, 201–204
+新項目，RD 已完成、QA 未驗：Monetize 182, 185
+複驗，sheet 的 QA 欄是 eBug 而不是打勾：Monetize 183–184（QA 欄寫「x (2026/03/11)」，沒有 eBug）
+layout 依 A/B 分組或檔期而定：記下實際顯示的版本，必須是列出的其中一個值。",新增,新建表格
+TC-104,訂閱,"1. 身分為 Free（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 從 Mine、設定、每個 AI 工具、時間軸各開啟付費頁，每次都關閉
+2. 從 What's Trending 的項目開啟
+3. 從點數不足視窗開啟
+4. 專案含付費內容時，從匯出開啟","Monetize_Subscription_Appear · from = <same as Monetize_Subscription_Success>
+Monetize_Subscription_Appear · used_premium_content_feature = <set>
+Monetize_Subscription_Appear · used_$feature_name = <set>
+Monetize_Subscription_Appear · credit_not_enough_dialog = <set>
+from 是實際使用的入口
+步驟 4：used_ 參數列出專案裡的付費內容",P2,R-208,"sheet 列號：Monetize 188–190, 193",新增,新建表格
+TC-105,訂閱,"1. 身分為 Free（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. Sandbox 帳號：Apple 的付款視窗顯示「You will not be charged」
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 開啟付費頁，選年方案並訂閱
+2. 訂閱結束後，改選月方案再做一次
+3. 開啟購買視窗後取消","Monetize_Subscription_Success · iap_layout = 2024m7_o / 2024m7_a / iap_interstitial / credit_iap / original / 2026m3_a / 2026m3_o / wait_dontleave_dialog / 2026m6_b / 2026m6_o
+Monetize_Subscription_Success · trial = true / false
+Monetize_Subscription_Success · sku = <$sku>
+Monetize_Subscription_Success · iap_trial_test = 2026m1_original / 2026m1_a / 2026m1_b / 2026m1_c
+trial 表示所買方案是否有免費試用
+sku 與商店付款視窗的商品相同
+取消購買不會送出 Success 事件",P1,R-206,"sheet 列號：Monetize 2–3, 10, 14–22, 134–137
+layout 依 A/B 分組或檔期而定：記下實際顯示的版本。",新增,新建表格
+TC-106,訂閱,"1. 身分為 Free（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. Sandbox 帳號：Apple 的付款視窗顯示「You will not be charged」
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 從 Mine 頁的優惠按鈕訂閱
+2. 再次以 Free 帳號，從 Mine 分頁上的免費試用泡泡訂閱","Monetize_Subscription_Success · from = Mine / Mine_bubble
+步驟 1：from = Mine
+步驟 2：from = Mine_bubble，不是 launcher_bubble",P1,R-206,sheet 列號：Monetize 26–27,新增,新建表格
+TC-107,訂閱,"1. 身分為 Free（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. Sandbox 帳號：Apple 的付款視窗顯示「You will not be charged」
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件",從 Launcher 上的 7 天免費試用泡泡訂閱,Monetize_Subscription_Success · from = launcher_bubble,P2,R-206,"sheet 列號：Monetize 65
+sheet 將這個泡泡（7/E）和 Mine 分頁上的泡泡（8/E）分開列。若 build 只有 Mine 的泡泡，這一列記為無法觸發。",新增,新建表格
+TC-108,訂閱,"1. 身分為 Free（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. Sandbox 帳號：Apple 的付款視窗顯示「You will not be charged」
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 從設定的浮水印、banner、4K、購物車入口訂閱，每個入口都要在 Free 狀態下進行
+2. 從挽回流失用戶的視窗訂閱",Monetize_Subscription_Success · from = churn_recovery / setting_watermark / setting_banner / setting_4k / setting_shopping_cart,P2,R-206,sheet 列號：Monetize 33–37,新增,新建表格
+TC-109,訂閱,Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件,"1. 訂閱過期後開啟 App
+2. 等挽回流失用戶的視窗出現",送出 ChurnRecovery_Dialog_Appear,P1,R-143,"sheet 列號：Launcher & Shortcut 132
+複驗，sheet 的 QA 欄是 eBug 而不是打勾：Launcher & Shortcut 132（DRI251815-0004 已於 181921 關單）",新增,新建表格
+TC-110,訂閱,"1. 身分為 Free（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. Sandbox 帳號：Apple 的付款視窗顯示「You will not be charged」
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 從捷徑工具的付費限制處訂閱
+2. 從該工具的浮水印、4K、匯出、完整編輯器、Pro 標籤入口各做一次
+3. 從貼圖配對的次數上限處訂閱",Monetize_Subscription_Success · from = shortcut_ai_anime_video / shortcut_video_upscaler / shortcut_super_slow_motion / shortcut_my_credits / shortcut_photo_enhancer / shortcut_face_reshape / shortcut_body_reshape / shortcut_ai_music / shortcut_image_to_video / shortcut_auto_edit / shortcut_image_to_image / shortcut_motion_swap / shortcut_text_to_video / shortcut_cinematic_reel_creator / shortcut_video_to_video / shortcut_object_removal / sticker_match / shortcut_4k / shortcut_watermark / shortcut_produce_watermark / shortcut_full_editor / shortcut_premium_tag,P2,R-206,"sheet 列號：Monetize 38–44
+每個入口都需要一次訂閱：整輪中抽樣進行；付費頁曝光的案例可在不購買的情況下檢查每個 from 值。",新增,新建表格
+TC-111,訂閱,"1. 身分為 Free（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. Sandbox 帳號：Apple 的付款視窗顯示「You will not be charged」
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件",在選素材頁，從 Getty、Getty Premium、Text to Image 訂閱,Monetize_Subscription_Success · from = media_picker_getty / media_picker_getty_premium / media_picker_tti,P3,R-206,"sheet 列號：Monetize 45–47
+QA 從未打勾的舊事件（Q-5）",新增,新建表格
+TC-112,訂閱,"1. 身分為 Free（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. Sandbox 帳號：Apple 的付款視窗顯示「You will not be charged」
+3. 有一個已存的專案，內含一段影片、一張照片和一段音訊
+4. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 在時間軸從浮水印訂閱
+2. 從匯出訂閱：4K、浮水印、付費功能清單，以及沒用付費功能時跳出的頁面
+3. 從 Pro 標籤、功能視窗、防手震訂閱","Monetize_Subscription_Success · from = timeline_watermark / timeline_produce_interstitial / timeline_produce_watermark / timeline_produce_4k / <timeline_tbb_produce_premium_list> / timeline_tbb_produce_premium_iap / timeline_tbb_premium_tag / <timeline_tbb_dialogue_$feature_name> / timeline_stabilizer
+Monetize_Subscription_Success · watermark = watermark_original / watermark_25m1",P2,R-206,"sheet 列號：Monetize 48–56, 114–115",新增,新建表格
+TC-113,訂閱,"1. 身分為 Free（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. Sandbox 帳號：Apple 的付款視窗顯示「You will not be charged」
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 從 Launcher 按鈕開啟 AI Storytelling 後訂閱，再從它的完整編輯器訂閱
+2. 從 What's Trending 開啟 Image to Video 後訂閱
+3. 從 AI 智慧工具訂閱","Monetize_Subscription_Success · from = <$(entry_name)_ai_storytelling> / timeline_ai_storytelling / trending_image_to_video / whats_new_image_to_video / <smart_tool_$(entry_name)>
+Monetize_Subscription_Success · launcher_trending = <$feature_name>",P1,R-206,"sheet 列號：Monetize 59–60, 62–63, 128
+複驗，sheet 的 QA 欄是 eBug 而不是打勾：Monetize 128（DRI251815-0023 已於 183499 關單）",新增,新建表格
+TC-114,訂閱,"1. 身分為 Free（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. 點數少於這次生成所需
+3. Sandbox 帳號：Apple 的付款視窗顯示「You will not be charged」
+4. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 從某個工具開啟 My Credits 並在那裡訂閱
+2. 從 Cinematic Reel Creator 的點數不足視窗訂閱
+3. 建立第二個聲音時訂閱","Monetize_Subscription_Success · from = <my_credits_page_$feature_name> / voice_clone
+Monetize_Subscription_Success · credit_not_enough_dialog = <$feature_name>
+步驟 2：credit_not_enough_dialog 和 from 是 Cinematic Reel Creator，不是 motion_swap",P1,R-206,"sheet 列號：Monetize 64, 70, 129
+複驗，sheet 的 QA 欄是 eBug 而不是打勾：Monetize 129（DRI261831-0021 已於 183267 關單）",新增,新建表格
+TC-115,訂閱,"1. 已登入 CyberLink 測試帳號
+2. 身分為 Free（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+3. Sandbox 帳號：Apple 的付款視窗顯示「You will not be charged」
+4. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 雲端空間未滿時，從 My Cloud 升級
+2. 從 80% 提醒和空間已滿視窗各升級一次",Monetize_Subscription_Success · from = my_cloud_storage_upgrade / my_cloud_storage_insufficient_upgrade / dialog_insufficient_alert_upgrade / dialog_insufficient_upgrade,P2,R-206,sheet 列號：Monetize 66–69,新增,新建表格
+TC-116,訂閱,"1. 身分為 Free（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. Sandbox 帳號：Apple 的付款視窗顯示「You will not be charged」
+3. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 重新啟動，直到出現每日優惠頁並從那裡訂閱
+2. 從節慶促銷頁訂閱","Monetize_Subscription_Success · iap_layout = iap_interstitial
+Monetize_Subscription_Success · from = iap_interstitial / launcher_interstitial
+Monetize_Subscription_Success · iap_interstitial = light / dark / 2025m9_halloween_o / 2025m9_halloween_video / 2025m9_halloween_image / 2025m9_halloween_IAP",P1,R-206,"sheet 列號：Monetize 10, 28, 30, 120–125
+新項目，RD 已完成、QA 未驗：Monetize 28
+依檔期而定：目前是聖誕與新年頁；其他只在各自檔期出現。",新增,新建表格
+TC-117,訂閱,"1. 身分為 Free（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. Sandbox 帳號：Apple 的付款視窗顯示「You will not be charged」
+3. 專案用到每一種付費內容
+4. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 匯出，並從付費功能清單訂閱
+2. 逐一比對 used_ 參數與專案內容","Monetize_Subscription_Success · used_premium_content_feature = <$feature_name>
+Monetize_Subscription_Success · used_ai_effect = [$effect_id]
+Monetize_Subscription_Success · used_anime_template = [$template_id]
+Monetize_Subscription_Success · used_auto_mosaic = body / bg / face
+Monetize_Subscription_Success · used_bg_pattern = [$background_id]
+Monetize_Subscription_Success · used_cl_music = [$music_id]
+Monetize_Subscription_Success · used_mixtape = [$music_id]
+Monetize_Subscription_Success · used_cl_soundfx = [$soundfx_id]
+Monetize_Subscription_Success · used_cutout = remove_bg / change_bg / chroma_key / video_remove_bg / video_change_bg / video_chroma_key / photo_remove_bg / photo_change_bg / photo_chroma_key
+Monetize_Subscription_Success · user_cutout_bg = [$background_id]
+Monetize_Subscription_Success · used_videofx = [$videofx_id]
+Monetize_Subscription_Success · used_videofx_layer = [$videofx_id]
+Monetize_Subscription_Success · used_fx_layer = videofx / filter / adjustment / mosaic / blur
+Monetize_Subscription_Success · used_filter = [$filter_id]
+Monetize_Subscription_Success · used_filter_layer = [$filter_id]
+Monetize_Subscription_Success · used_font = [$font_id]
+Monetize_Subscription_Success · used_meta = music / soundfx
+Monetize_Subscription_Success · used_motion_tracking = pip_photo / pip_video / sticker / text / fx_layer
+Monetize_Subscription_Success · used_overlay = [$overlay_id]
+Monetize_Subscription_Success · used_pip_animation = [$animation_id]
+Monetize_Subscription_Success · used_getty = photo / video
+Monetize_Subscription_Success · used_sticker = [$sticker_id]
+Monetize_Subscription_Success · used_title_animation_in = [$animation_id]
+Monetize_Subscription_Success · used_title_animation_out = [$animation_id]
+Monetize_Subscription_Success · used_title_animation_loop = [$animation_id]
+Monetize_Subscription_Success · used_mgt = [$title_id]
+Monetize_Subscription_Success · used_plain_text_template = [$title_id]
+Monetize_Subscription_Success · used_title_effect = [$title_id]
+Monetize_Subscription_Success · used_transition = [$transition_id]
+Monetize_Subscription_Success · used_video_enhancer = ai_color / frame_interpolation / video_denoise / stabilizer
+Monetize_Subscription_Success · used_voice_changer = [$profile_id]
+Monetize_Subscription_Success · used_auto_edit = [$auto_edit_id]
+Monetize_Subscription_Success · used_auto_edit_full_edit = <set>
+Monetize_Subscription_Success · used_tempofx = [$effect_id]
+Monetize_Subscription_Success · used_image_to_image = <guid>
+只列付費內容，不列免費內容
+同一內容用兩次，used_ 內容參數會列兩次
+used_premium_content_feature 每個功能只列一次",P2,R-206,"sheet 列號：Monetize 74–93, 95–108, 127",新增,新建表格
+TC-118,訂閱,"1. 身分為 Free（Pink › ☰ › [0] IAP › status 切換），並在 Mine 確認
+2. Sandbox 帳號：Apple 的付款視窗顯示「You will not be charged」
+3. 仍可使用免費試用的測試帳號
+4. Mixpanel（Stage）的 live view 已開啟，並只看這支裝置的事件","1. 訂閱有免費試用的方案
+2. 等試用結束並完成第一次付款
+3. 開啟 App","Monetize_TrialEnd_Pay · iap_layout = 2024_price_increase / original / iap_interstitial / 2026m3_a / 2026m3_o / wait_dontleave_dialog / 2026m6_b / 2026m6_o
+Monetize_TrialEnd_Pay · from = <same as Monetize_Subscription_Success>
+Monetize_TrialEnd_Pay · sku = <set>
+Monetize_TrialEnd_Pay · used_premium_content_feature = <set>
+Monetize_TrialEnd_Pay · used_$feature _name = <set>
+Monetize_TrialEnd_Pay · iap_interstitial = <set>
+Monetize_TrialEnd_Pay · credit_not_enough_dialog = <set>
+Monetize_TrialEnd_Pay · open_intro_layout = 2025m12_original / 2025m12_old / 2025m12_new
+Monetize_TrialEnd_Pay · open_intro_2025m12_deeplink = deeplink
+Monetize_TrialEnd_Pay · iap_trial_test = 2026m1_original / 2026m1_a / 2026m1_c
+事件只送一次，layout、from、sku 與訂閱時相同",P1,R-207,"sheet 列號：Monetize 145, 147–158, 160–164, 168–169, 171
+新項目，RD 已完成、QA 未驗：Monetize 148–151, 160, 168–169
+複驗，sheet 的 QA 欄是 eBug 而不是打勾：Monetize 154（DRI261881-0036 已於 188477 關單）
+sandbox 試用的長度目前未知：請記錄下來。",新增,新建表格

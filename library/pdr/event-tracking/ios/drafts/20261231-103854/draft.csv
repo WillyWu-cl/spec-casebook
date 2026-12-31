@@ -1,0 +1,993 @@
+﻿ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Capture and rules,The Mixpanel (Stage) live view is open and filtered on this device,"1. Close and relaunch the app
+2. Once the Launcher shows, look for the event in the live view","Launcher_Wall_View is sent
+The event appears for this device in the live view, so every later row can be read there",P1,"R-001, R-006, R-129","Sheet rows: Launcher & Shortcut 29
+Older event QA never ticked (Q-5)
+How to read every row: 「Event · param = a / b」 means the event carries the param and its value is the one that matches what was done; 「<…>」 is an ID, a text or a count that changes.
+Do this row first: no other row can be judged until the event can be read. If nothing arrives, block the table and ask RD.",new,New table
+TC-002,Capture and rules,The Mixpanel (Stage) live view is open and filtered on this device,"1. Run the other rows of this table
+2. Go through the list of distinct events and params this device sent","Every event name follows ^(?:_?[A-Z][a-zA-Z0-9]+){3}$, except the names the sheet itself spells differently
+Every param name is lower-case snake_case
+No event or param arrives that the sheet does not list (list any found)",P2,"R-002, R-003, R-007","Scoring row, judged at the end of the run.",new,New table
+TC-003,Capture and rules,The Mixpanel (Stage) live view is open and filtered on this device,"1. Run the other rows of this table
+2. Search the live view for the events and params the sheet marks 「停送」 (stopped)","None of these is sent:
+Timeline_MainToolbarButton_Tap · split = <number: counts>
+Launcher_custom_more · shortcut_from_what = more / user_custom
+Launcher_Item_View · gen_ai_banner_type = a_fancy / b_simple
+Launcher_Button_Tap · gen_ai_banner_type = a_fancy / b_simple
+Launcher_Button_Tap · thumbnails_type = ai_audio_tts / ai_audio_voice_changer / ai_audio_speech_enhance / ai_audio_ai_denoise
+Launcher_Audiopage_Tap · feature_type = tts / voice_changer / speech_enhance / ai_denoise
+Shortcut_Launcher_Tap · shortcut_type = <shortcut items>
+Shortcut_Launcher_Tap · ui_mode = portrait mode / landscape mode
+AIMusic_Download_Success · download_app = <number: song number>
+AIMusic_Save_Success · download_local = <number: song number>
+Monetize_Subscription_Success · from = <timeline_$feature_name> / <$(entry_name)_auto_edit>
+Monetize_Subscription_Success · Coupon_pop_up = newuser_coupon_produce
+Credit_View_Appear · from = shortcut_speed_curve
+Cloud_Upload_Tap · from = shortcut_trim
+Cloud_Upload_Success · from = shortcut_trim",P3,R-005,The from values timeline_… that other rows of this table name (such as timeline_stabilizer) are still in use and do not count here.,new,New table
+TC-004,Capture and rules,The Mixpanel (Stage) live view is open and filtered on this device,"1. Set the tier to Free, relaunch and open Mine
+2. Repeat with Pro
+3. Repeat with Pro+","Step 1: every event carries subscription_plan = free
+Step 2: subscription_plan = pro
+Step 3: subscription_plan = pro_plus",P2,R-004,Sheet rows: Super property 2–4,new,New table
+TC-005,Capture and rules,The Mixpanel (Stage) live view is open and filtered on this device,"1. Open ☰ › Preferences › Appearance and choose 「Light mode」
+2. Choose 「Dark mode」
+3. Choose 「Device Settings」 with the phone in light mode
+4. Switch the phone to dark mode and reopen the app","The events sent after each step carry display_mode_setting = light_mode, dark_mode, device_settings_light, device_settings_dark in that order",P2,R-008,Sheet rows: Super property 8–11,new,New table
+TC-006,First launch and Open Intro,"1. The app freshly installed and not yet opened
+2. The Mixpanel (Stage) live view is open and filtered on this device","1. Open the app and get to the notification permission dialog
+2. Tap Allow
+3. Reinstall, reach the same dialog and tap Don't allow","Push Notification Consent · push_authorized = true / false
+Step 2: push_authorized = true
+Step 3: push_authorized = false",P2,R-249,Sheet rows: Global 2–3,new,New table
+TC-007,First launch and Open Intro,"1. The app freshly installed and not yet opened
+2. The Mixpanel (Stage) live view is open and filtered on this device","1. Open the app and go to the Open Intro
+2. Swipe right and left through its pages
+3. Tap the button that opens a feature (Try now)
+4. After a reinstall, tap the free-trial button","Open_Intro_Appear and Open_Intro_View and Open_Intro_ButtonClick · layout = 2025m12_original / 2025m12_old / 2025m12_new
+Open_Intro_View and Open_Intro_ButtonClick · deeplink = <set>
+Open_Intro_ButtonClick · button_type = try_now / free_trial",P2,"R-235, R-236, R-237","Sheet rows: Open Intro 3–14
+The layout is an A/B group and cannot be chosen: record the one the phone got; it must be one of the listed values.",new,New table
+TC-008,First launch and Open Intro,"1. The app freshly installed and not yet opened
+2. Tier Free (Pink › ☰ › [0] IAP › status), shown in Mine
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Open the app, go through the Open Intro and reach the paywall
+2. Reinstall and open the paywall from one feature page of the Open Intro","Monetize_Subscription_Appear · open_intro_layout = 2025m12_original / 2025m12_old / 2025m12_new
+Monetize_Subscription_Appear · open_intro_2025m12_deeplink = deeplink",P1,R-208,"Sheet rows: Monetize 194–197
+New, RD done and QA not yet: Monetize 194–197",new,New table
+TC-009,First launch and Open Intro,"1. The app freshly installed and not yet opened
+2. Tier Free (Pink › ☰ › [0] IAP › status), shown in Mine
+3. Sandbox account: Apple's sheet says 「You will not be charged」
+4. The Mixpanel (Stage) live view is open and filtered on this device","Open the app, reach the paywall from the Open Intro and subscribe","Monetize_Subscription_Success · from = open_intro_new_user / open_intro
+Monetize_Subscription_Success · open_intro_new_user = 2024m7_o / 2025m8_a / 2025m8_7day_trial
+Monetize_Subscription_Success · open_intro_layout = 2025m12_original / 2025m12_old / 2025m12_new / deeplink",P2,R-206,"Sheet rows: Monetize 31–32, 116–118, 130–133
+The A/B group cannot be chosen: record the one seen.",new,New table
+TC-010,Launcher,The Mixpanel (Stage) live view is open and filtered on this device,"1. Open the Launcher and stay on the top banner until it changes
+2. Tap the banner",Launcher_Button_Tap · top_banner_type = <banner guid>,P3,R-124,"Sheet rows: Launcher & Shortcut 14
+Older event QA never ticked (Q-5)",new,New table
+TC-011,Launcher,The Mixpanel (Stage) live view is open and filtered on this device,"1. Tap each of the big buttons under the top banner, going back each time
+2. Tap one item in every other block of the Launcher, from top to bottom","Launcher_Feature_Tap · launcher_feature_type = auto_edit / ai_storytelling / video_to_video / video_enhance
+Launcher_Button_Tap · type = top_banner / insta_edit / new_project / gen_ai_banner / thumbnails / old_project / see_all / cross_promote / footer / whats_new",P2,"R-118, R-124","Sheet rows: Launcher & Shortcut 2, 13",new,New table
+TC-012,Launcher,The Mixpanel (Stage) live view is open and filtered on this device,"1. Tap every shortcut tile on the Launcher, going back each time
+2. Tap More and open the tools that are not on the Launcher","Launcher_custom_shortcut · shortcut_feature_type = trim / cutout / speed / mosaic / ai_video_enhancer / image_enhancer / stabilizer / auto_captions / ai_creation / ai_anime_video / crop_rotate / hq_audio_denoise / ai_face_art / voice_changer / face_reshape / body_reshape / ai_music / talking_avatar / image_to_video / auto_edit / image_to_image / motion_swap / ai_storytelling / text_to_video / object_removal / video_quick_action / video_to_video / cinematic_reel_creator
+Launcher_Button_Tap · insta_edit_type = <instant edit feature type + more & less + more_page>
+One event per tap, with the value of the tool tapped",P2,"R-120, R-124","Sheet rows: Launcher & Shortcut 4, 15",new,New table
+TC-013,Launcher,The Mixpanel (Stage) live view is open and filtered on this device,"Tap Home, AI Magic, Template, Project and Mine in the bottom bar","Launcher_Button_Tap · footer_type = home / project / ai_creation / template / mine
+The Project tab sends project, AI Magic sends ai_creation and Mine sends mine, never pro",P2,R-124,Sheet rows: Launcher & Shortcut 17,new,New table
+TC-014,Launcher,The Mixpanel (Stage) live view is open and filtered on this device,"1. Tap See all / View more of the project list
+2. Tap the cross-promotion card and its 「Try now」 button","Launcher_Button_Tap · see_all_type = <ai_audio/project_list>
+Launcher_Button_Tap · cross_promote_type = vivid_ai / vivid_cut
+CrossPromote_ButtonClick · click = phd / vvg / vai",P2,"R-124, R-136","Sheet rows: Launcher & Shortcut 18–19, 125
+A block the build no longer shows is recorded as not reachable.",new,New table
+TC-015,Launcher,The Mixpanel (Stage) live view is open and filtered on this device,"1. Look at the What's new block
+2. Tap its item","Launcher_Item_View · whats_new_type = audio_ducking / speed_curve / christmas_sample_room / ai_music_generator / talking_avatar / image_to_video / auto_edit / image_to_image
+Launcher_Button_Tap · whats_new = audio_ducking / speed_curve / christmas_sample_room / ai_music / talking_avatar / image_to_video / auto_edit / image_to_image",P2,"R-123, R-124","Sheet rows: Launcher & Shortcut 11, 20
+Hidden or month-dependent in the sheet: record it as not reachable if the block is not shown.",new,New table
+TC-016,Launcher,"1. A saved project with one video, one photo and one audio clip
+2. The Mixpanel (Stage) live view is open and filtered on this device","1. Tap 「New Project」 on the Launcher, create a project and go back
+2. Open an existing project from the Launcher and go back
+3. Do both again from the Project tab","Launcher_Project_Tap · project_type = new_project / old_project
+Launcher_NewProject_Create is sent",P3,"R-130, R-131","Sheet rows: Launcher & Shortcut 30, 32, 37
+Older event QA never ticked (Q-5)",new,New table
+TC-017,Launcher,"1. A saved project with one video, one photo and one audio clip
+2. The Mixpanel (Stage) live view is open and filtered on this device","1. Open the ⋯ menu of a project and tap Preview, Produce, Duplicate, Rename and Backup, one at a time
+2. Delete the duplicate",Launcher_Projectmore_Tap · more_option = preview / produce_save / duplicate_project / rename / backup_project / delete,P3,R-127,"Sheet rows: Launcher & Shortcut 26
+Older event QA never ticked (Q-5)",new,New table
+TC-018,Launcher,The Mixpanel (Stage) live view is open and filtered on this device,"1. Open My Artwork from the Launcher menu
+2. Open it from the Project, Mine, Template and AI Magic tabs","Launcher_MyArtWork_Tap · from_what = launcher_menu / footer_project_tab / mine_footer / template_footer / ai_magic_footer
+One event per entry, each with its own from_what",P1,R-119,"Sheet rows: Launcher & Shortcut 3
+New, RD done and QA not yet: Launcher & Shortcut 3",new,New table
+TC-019,Launcher,The Mixpanel (Stage) live view is open and filtered on this device,"1. Tap an item in the AI smart tools row of the Launcher
+2. Tap 「View more」 of that row
+3. Go back and scroll the row to its end
+4. Tap each tool on the AI Magic page","Launcher_Aipage_Tap · feature_type = ai_anime_video / tti / ai_art / ai_scene / ai_sketch / ai_cartoon / super_slow_motion / ai_video_upscaler / ai_video_enhancer / voice_changer / speech_enhance / ai_denoise / ai_music / talking_avatar / image_to_video / motion_swap / ai_storytelling / text_to_video / object_removal / video_quick_action / video_to_video / cinematic_reel_creator
+Launcher_Aipage_View · from = smart_tool_view_more / smart_tool_scroll_end
+Smart_Tool_ThumbnailClick · feature_type = <set>
+One thumbnail tap sends one event, never two",P2,"R-125, R-126, R-138","Sheet rows: Launcher & Shortcut 22–24, 127",new,New table
+TC-020,Launcher,The Mixpanel (Stage) live view is open and filtered on this device,"1. Open Mosaic, Stabilizer and Body Effect from the Launcher and choose the sample video each time
+2. Tap a tutorial thumbnail","Launcher_Sample_Tap · sample_video_feature = mosaic / stabilizer / body_fx
+Launcher_Tutorial_Tap · tutorial_type = <tutorial_url>",P3,"R-121, R-122","Sheet rows: Launcher & Shortcut 6–7
+Older event QA never ticked (Q-5)",new,New table
+TC-021,Launcher,"1. A saved project with one video, one photo and one audio clip
+2. Signed in to a CyberLink test account
+3. The Mixpanel (Stage) live view is open and filtered on this device",Back up a project from its ⋯ menu,Launcher_Backup_Tap · backup_button = <number: counts>,P3,R-132,"Sheet rows: Launcher & Shortcut 39
+Older event QA never ticked (Q-5)",new,New table
+TC-022,Launcher,"1. An older version installed, with a newer one in the store
+2. The Mixpanel (Stage) live view is open and filtered on this device","1. Open the app and tap Update in the upgrade dialog
+2. Install the new version the same day and open it",Launcher_Upgrade_Success · upgrade_success = <number: counts>,P3,R-128,"Sheet rows: Launcher & Shortcut 28
+Older event QA never ticked (Q-5)",new,New table
+TC-023,Launcher,The Mixpanel (Stage) live view is open and filtered on this device,"1. Bring up the light-mode dialog on the Launcher
+2. Tap 「Go to Settings」",Lightmode_Dialog_Appear and Lightmode_Dialog_Tap · content = true,P2,"R-141, R-142","Sheet rows: Launcher & Shortcut 130–131
+Shown once per install.",new,New table
+TC-024,Launcher,The Mixpanel (Stage) live view is open and filtered on this device,"1. Open the Launcher and look at the AI Storytelling button
+2. Tap it","Launcher_StorytellingNamingAB_Tap and Launcher_StorytellingNamingAB_View · eng_name = ai_storytelling / story_to_video / auto_vlog_maker / ai_producer / create_with_ai
+Both events carry the same name, the English one of the group, whatever the app language",P2,"R-144, R-145",Sheet rows: Launcher & Shortcut 133–134,new,New table
+TC-025,Templates and trending,The Mixpanel (Stage) live view is open and filtered on this device,"1. Tap a card in the What's Trending row
+2. Go back and tap a card in the Meme Dance Creator row","Trending_ThumbnailClick · click = <content guid>
+Meme_Generator_ThumbnailClick · click = <style guid>",P2,"R-139, R-140",Sheet rows: Launcher & Shortcut 128–129,new,New table
+TC-026,Templates and trending,The Mixpanel (Stage) live view is open and filtered on this device,"1. Open the Template page from 「View more」 of What's Trending
+2. Open it from 「View more」 of Meme Dance Creator
+3. Open it by scrolling the trending row, and later the meme row, to the end
+4. Open it from the bottom bar","Template_Page_Appear · from = trending_view_more / meme_generator_view_more / trending_scroll_end / meme_generator_scroll_end / footer
+One event per entry, each with its own from",P2,R-211,Sheet rows: Template 2–6,new,New table
+TC-027,Templates and trending,The Mixpanel (Stage) live view is open and filtered on this device,"1. On the Template page, tap an Image to Video, a Motion Swap and a Text to Video template
+2. Tap a Video to Video template","Template_Content_Tap · feature = image_to_video / motion_swap / text_to_video / video_to_video
+Template_Content_Tap · style = <guid>",P1,R-212,"Sheet rows: Template 7–11
+New, RD done and QA not yet: Template 10",new,New table
+TC-028,Templates and trending,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Enough credits for the generation, with the balance noted
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Generate from the preview page of one template of each feature
+2. On the result page tap 「Full Editor」
+3. Go back to the result and tap 「Create More」","Template_Content_Generate · feature = image_to_video / motion_swap / text_to_video / video_to_video
+Template_Content_Generate · style = <guid>
+Template_ResultPageBtn_Tap · btn = full_editor / create_more
+The Generate event is sent only once the credits are charged",P1,"R-213, R-214","Sheet rows: Template 13–17, 19
+New, RD done and QA not yet: Template 16",new,New table
+TC-029,Shortcut tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A 10–30 s video with speech and a portrait photo are on the phone
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Open Trim, trim the video and produce it
+2. Open Crop & Rotate and produce once without tracking
+3. Produce again with tracking, where the tool offers it","Shortcut_Produce_Tap and Shortcut_Produce_Save · trim = <number: counts>
+Shortcut_Produce_Tap and Shortcut_Produce_Save · crop = without_tracking / with_tracking
+Shortcut_Produce_Tap and Shortcut_Produce_Save · ratio = <aspect ratio>
+Shortcut_Produce_Tap and Shortcut_Produce_Save · duration = <number: sec>
+Produce_Tap is sent on the button tap, Produce_Save only when the file is saved",P3,"R-133, R-134","Sheet rows: Launcher & Shortcut 54, 61, 78–79, 90, 97, 114–115
+Older event QA never ticked (Q-5)",new,New table
+TC-030,Shortcut tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A 10–30 s video with speech and a portrait photo are on the phone
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Open Auto Captions, choose a language and generate the captions
+2. Produce the video
+3. Do the same from the timeline and, where shown, from VIP Benefit","Shortcut_Produce_Tap and Shortcut_Produce_Save · auto_captions = <languages counts>
+AutoCaptions_Apply_Success · characters = <number: counts>
+AutoCaptions_Apply_Success · duration = <number: sec>
+AutoCaptions_Apply_Success · language = <languages (8/E+11 countries)>
+AutoCaptions_Apply_Success · from_what = Shortcut / All_videos_sound / Audio_Track_without_voiceover / Main_Track / Audio_Track_with_voiceover / Single_Track / vip_benefit",P2,"R-133, R-134, R-186","Sheet rows: Launcher & Shortcut 49, 85; Features Overall Usage 139–142",new,New table
+TC-031,Shortcut tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A 10–30 s video with speech and a portrait photo are on the phone
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Produce once each with AI Denoise, Speech Enhancer and Voice Changer
+2. Pick a clip longer than 10 minutes in one of them","Shortcut_Produce_Tap · ai_audio_tools = ai_denoise / speech_enhance
+Shortcut_Produce_Tap and Shortcut_Produce_Save · audio_denoise = <number: sec>
+Shortcut_Produce_Tap and Shortcut_Produce_Save and AIAudioTool_Tool_Generate · speech_enhance = <number: sec>
+Shortcut_Produce_Tap and Shortcut_Produce_Save · voice_changer = <profile id>
+AIAudioTool_Tool_Generate · ai_denoise = <number: sec>
+AIAudioTool_Tool_Generate · human_voice_changer = <number: sec>
+ReachedLimit_AIAudioTool_Alert · limit_exceed = <number: counts>
+Step 2: only the limit alert event is sent, no Produce_Save",P3,"R-133, R-134, R-190, R-245","Sheet rows: Launcher & Shortcut 50, 73–75, 109–111; Features Overall Usage 148–150; ReachedQuota 2
+Older event QA never ticked (Q-5)",new,New table
+TC-032,Shortcut tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A 10–30 s video with speech and a portrait photo are on the phone
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Open Speed and produce with frame smoothing off
+2. Produce again with it on",Shortcut_Produce_Tap and Shortcut_Produce_Save · speed = with_frame_smoothness / without_frame_smoothness,P3,"R-133, R-134","Sheet rows: Launcher & Shortcut 52, 88
+Older event QA never ticked (Q-5)",new,New table
+TC-033,Shortcut tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A 10–30 s video with speech and a portrait photo are on the phone
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Produce once each with a video effect, a body effect and a colour filter from the shortcuts
+2. Produce once with AI Color","Shortcut_Produce_Tap and Shortcut_Produce_Save · tempo_fx = <content guid>
+Shortcut_Produce_Tap and Shortcut_Produce_Save · video_fx = <content guid>
+Shortcut_Produce_Tap and Shortcut_Produce_Save · ai_color = <number: counts>
+Shortcut_Produce_Tap and Shortcut_Produce_Save · body_fx = <content guid>
+Shortcut_Produce_Tap and Shortcut_Produce_Save · lut = <content guid>",P3,"R-133, R-134","Sheet rows: Launcher & Shortcut 51, 53, 63–64, 68, 87, 89, 99–100, 104
+Older event QA never ticked (Q-5)",new,New table
+TC-034,Shortcut tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A 10–30 s video with speech and a portrait photo are on the phone
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Open Cutout from the shortcut, change the background and produce
+2. Apply Cutout on a timeline clip
+3. Apply it from VIP Benefit, where shown","Shortcut_Produce_Tap and Shortcut_Produce_Save · cutout = <content guid>
+Cutout_Apply_Success · from_what = shortcut_cutout / timeline_cutout / vip_benefit",P3,"R-133, R-134, R-204","Sheet rows: Launcher & Shortcut 55, 91; Features Overall Usage 169
+Older event QA never ticked (Q-5)",new,New table
+TC-035,Shortcut tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A 10–30 s video with speech and a portrait photo are on the phone
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Open Mosaic and produce with auto face, auto body, auto reversal and manual, one at a time
+2. Apply auto mosaic on a timeline clip","Shortcut_Produce_Tap and Shortcut_Produce_Save · mosaic = auto / auto_body / auto_face / auto_reversal / manual
+Shortcut_Produce_Tap and Shortcut_Produce_Save · manuel_mosaic_style = <style id>
+Shortcut_Produce_Tap and Shortcut_Produce_Save · auto_mosaic_style = <style id>
+AutoMosaic_Apply_Success · from_what = shortcut_mosaic / timeline_effects_mosaic_blur_auto_mosaic / vip_benefit",P3,"R-133, R-134, R-205","Sheet rows: Launcher & Shortcut 58, 66, 69, 94, 102, 105; Features Overall Usage 170
+Older event QA never ticked (Q-5)",new,New table
+TC-036,Shortcut tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A 10–30 s video with speech and a portrait photo are on the phone
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Open Stabilizer and produce
+2. Open Video Enhance and produce with each option","Shortcut_Produce_Tap and Shortcut_Produce_Save · stabilizer = <number: counts>
+Shortcut_Produce_Tap and Shortcut_Produce_Save · ai_enhancer = ai_color / stabilizer / video_denoise / frame_interpolation",P3,"R-133, R-134","Sheet rows: Launcher & Shortcut 56–57, 92–93
+Older event QA never ticked (Q-5)",new,New table
+TC-037,Shortcut tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A 10–30 s video with speech and a portrait photo are on the phone
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Open Face Reshape, change every slider and produce
+2. Open Body Reshape, change every slider and produce
+3. Open Photo Enhance and apply it","Shortcut_Produce_Tap and Shortcut_Produce_Save · face_reshape = thin_face / smoothness / nose_size / jaw / eye_size / nose_ala / lips_thickness / chin / forehead / mouth_size / brow_thickness / brow_height / eye_height / eye_span / mouth_height / brow_span
+Shortcut_Produce_Tap and Shortcut_Produce_Save · body_reshape = leg / slim / waist / head
+Photoenhance_Apply_Success · from_what = shortcut",P3,"R-133, R-134, R-185","Sheet rows: Launcher & Shortcut 62, 65, 98, 101; Features Overall Usage 138
+Older event QA never ticked (Q-5)",new,New table
+TC-038,Shortcut tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Enough credits for the generation, with the balance noted
+3. A 10–30 s video with speech and a portrait photo are on the phone
+4. The Mixpanel (Stage) live view is open and filtered on this device","1. Produce once each with AI Art, the anime template, AI Scene and AI Sketch, using a photo
+2. Do one of them with a video and a transition","Shortcut_Produce_Tap and Shortcut_Produce_Save · ai_art = <style id>
+Shortcut_Produce_Tap and Shortcut_Produce_Save · anime_template = <template guid>
+Shortcut_Produce_Tap and Shortcut_Produce_Save · ai_scene = <style id>
+Shortcut_Produce_Tap and Shortcut_Produce_Save · gen_ai_transition = <transition id>
+Shortcut_Produce_Tap · ai_output = photo / video
+Shortcut_Produce_Tap and Shortcut_Produce_Save · ai_sketch = <style id>",P3,"R-133, R-134","Sheet rows: Launcher & Shortcut 59–60, 67, 70, 72, 76, 95–96, 103, 106, 112
+Older event QA never ticked (Q-5)
+A style tool the build no longer offers is recorded as not reachable.",new,New table
+TC-039,Shortcut tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A 10–30 s video with speech and a portrait photo are on the phone
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Open Video Quick Action and apply Light Enhance, AI Color, Video Denoise, Sharpness, Audio Denoise and Stabilizer
+2. Export","Shortcut_Produce_Tap · video_quick_action = light_enhance / ai_color / video_denoise / sharpness / audio_denoise / stabilizer
+Shortcut_Produce_Save · video_quick_action = light_enhance / ai_color / video_denoise / sharpness / audio_denoise",P2,"R-133, R-134","Sheet rows: Launcher & Shortcut 80, 116",new,New table
+TC-040,Shortcut tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Enough credits for the generation, with the balance noted
+3. A 10–30 s video with speech and a portrait photo are on the phone
+4. The Mixpanel (Stage) live view is open and filtered on this device","1. Open each shortcut tool in turn and tap Produce, or Generate in a credit tool
+2. Wait until the file is saved, or the task is created","Shortcut_Produce_Tap and Shortcut_Produce_Save · shortcut_type = trim / image_enhancer / ai_anime_video / face_reshape / body_reshape / ai_music / talking_avatar / image_to_video / auto_edit / image_to_image / motion_swap / ai_storytelling / text_to_video / object_removal / video_quick_action / video_to_video / cinematic_reel_creator
+One Tap and one Save per tool, with the same shortcut_type
+In a credit tool the Save is sent when the task is created, not when the result is ready",P2,"R-133, R-134","Sheet rows: Launcher & Shortcut 45, 81
+Collect these while running the AI tool rows; do not generate twice.",new,New table
+TC-041,Shortcut tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A 10–30 s video with speech and a portrait photo are on the phone
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Produce a video from a shortcut
+2. On the share page tap each share target
+3. Tap a tool under 「You might also like」
+4. Open the full editor once from the tool and once from the share page",Shortcut_YouMightAlsoLike_Tap · feature_type = <feature type>,P3,R-135,"Sheet rows: Launcher & Shortcut 119
+Older event QA never ticked (Q-5)",new,New table
+TC-042,AI tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Enough credits for the generation, with the balance noted
+3. A 10–30 s video with speech and a portrait photo are on the phone
+4. The Mixpanel (Stage) live view is open and filtered on this device","1. Run Video Enhance from the shortcut, AI Magic and the timeline
+2. Run it from the Video Quick Actions hint
+3. Run AI Video Upscaler
+4. Run Super Slow Motion at 0.5x","AIVideoEnhance_Apply_Success · from_what = shorcut_ai_video_enhance / top_banner / ai_creation / timeline_ai_video_enhance / talking_avatar / vip_benefit / quick_action_exposure
+AIUpscaler_Apply_Success · from_what = shortcut_video_enhancer / timeline_video_enhancer / top_banner / ai_creation / vip_benefit
+AIUpscaler_Apply_Success · duration = <number: sec>
+SuperSlowMotion_Apply_Success · from_what = shortcut / shortcut_speed / timeline_speed / top_banner / ai_creation
+SuperSlowMotion_Apply_Success · speed_range = <speed, e.g. 0.5x>
+SuperSlowMotion_Apply_Success · input_duration = <number: sec>",P1,"R-182, R-183, R-184","Sheet rows: Features Overall Usage 129, 133–137
+Retest, the sheet holds an eBug instead of a QA tick: Features Overall Usage 129 (DRI261872-0015 closed on 187316)
+Events of the older (V1) tool: if the build has replaced it, record them as not reachable.",new,New table
+TC-043,AI tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Enough credits for the generation, with the balance noted
+3. A 10–30 s video with speech and a portrait photo are on the phone
+4. The Mixpanel (Stage) live view is open and filtered on this device","1. Open Cinematic Reel Creator, tap its credit pill and go back
+2. Choose a template and generate
+3. On the result page tap Save, Add Text, Edit Music and Full Editor, one at a time","CinematicReelCreator_Generate_Click · template = <template_guid>
+CinematicReelCreator_ResultPage_Click · btn_type = full_editor / save / add_text / edit_music
+Credit_View_Appear · from = cinematic_reel_creator
+Credit_Generate_Success · credit_features = cinematic_reel_creator
+The param name is template, not template_guid
+One ResultPage_Click per tap",P2,"R-146, R-147, R-215, R-217","Sheet rows: Features Overall Usage 9–10; Credit System 20, 39",new,New table
+TC-044,AI tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Enough credits for the generation, with the balance noted
+3. A 10–30 s video with speech and a portrait photo are on the phone
+4. The Mixpanel (Stage) live view is open and filtered on this device","1. Open Video Edit by Chat, tap its credit pill and go back
+2. Tap an inspiration thumbnail
+3. Type a prompt, add two reference photos and generate
+4. On the result page tap Save and Full Editor in turn
+5. Tap Generate Again once with 「use current video」 on and once with it off
+6. Start it from AI Magic, the timeline toolbars and the Template page","VideotoVideo_Generate_Click · from_what = shortcut / ai_creation / timeline_ai_creation / timeline_master_toolbar / timeline_pip_toolbar / template_page
+VideotoVideo_Generate_Click · model = <guid>
+VideotoVideo_Generate_Click · description = <prompt>
+VideotoVideo_Generate_Click · reference_photo = <number: count>
+VideotoVideo_Generate_Click · input_duration = <number: sec>
+VideotoVideo_Inspiration_Click · inspiration = <guid>
+VideotoVideo_ResultPage_Click · btn_type = full_editor / save
+VideotoVideo_GenerateAgain_Click · use_current_video = true / false
+Credit_View_Appear · from = video_to_video
+Credit_Generate_Success · credit_features = video_to_video
+The master and PiP toolbars send their own from_what, not timeline_ai_creation",P1,"R-148, R-149, R-150, R-151, R-215, R-217","Sheet rows: Features Overall Usage 11–18; Credit System 19, 38
+Retest, the sheet holds an eBug instead of a QA tick: Features Overall Usage 11 (DRI261881-0034 closed on 188318)",new,New table
+TC-045,AI tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Enough credits for the generation, with the balance noted
+3. A 10–30 s video with speech and a portrait photo are on the phone
+4. The Mixpanel (Stage) live view is open and filtered on this device","1. Open Object Removal, tap its credit pill and go back
+2. Choose a video, tap Next and use Brush, Erase and Reset
+3. Generate
+4. On the result page tap Compare and Save in turn","ObjRemoval_Generate_Click · from_what = shortcut / ai_creation / timeline / vip_benefit
+ObjRemoval_Generate_Click · output_duration = <number: sec>
+ObjRemoval_Input_Length · input_duration = <number: sec>
+ObjRemoval_Button_Click · btn_type = erase / brush / reset
+ObjRemoval_ResultPage_Click · btn_type = save / compare_original
+Credit_View_Appear · from = object_removal
+Credit_Generate_Success · credit_features = object_removal",P2,"R-152, R-153, R-154, R-155, R-215, R-217","Sheet rows: Features Overall Usage 19–23; Credit System 18, 37",new,New table
+TC-046,AI tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. The Mixpanel (Stage) live view is open and filtered on this device","1. In AI Storytelling open the voice list and tap the My Voice tab
+2. Create a voice there
+3. Repeat from Talking Avatar and Text to Speech","VoiceClone_Create_Success · free_quantity = true / false
+VoiceClone_Create_Success and VoiceClone_Tab_Tap · from = ai_storytelling / talking_avatar / tts",P2,"R-156, R-157",Sheet rows: Features Overall Usage 24–26,new,New table
+TC-047,AI tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Enough credits for the generation, with the balance noted
+3. A 10–30 s video with speech and a portrait photo are on the phone
+4. The Mixpanel (Stage) live view is open and filtered on this device","1. Open Text to Video, tap its credit pill and go back
+2. Tap an inspiration thumbnail and generate without changing its text
+3. Edit the text, choose another model, ratio and length, turn music off and generate
+4. Generate with one reference image and one reference video, where the model takes them","TexttoVideo_Apply_Success · from_what = shortcut_text_to_video / ai_creation / timeline_ai_creation / template_page
+TexttoVideo_Apply_Success and TexttoVideo_Inspiration_Click · inspiration = <guid>
+TexttoVideo_Apply_Success · custom_generate = <prompt>
+TexttoVideo_Apply_Success · model = <guid>
+TexttoVideo_Apply_Success · aspect_ratio = 9:16 / 16:9
+TexttoVideo_Apply_Success · applied_details = 4s_standard / 6s_standard / 8s_standard / 4s_pro / 6s_pro / 8s_pro
+TexttoVideo_Apply_Success · apply_music = music_on / music_off
+TexttoVideo_Apply_Success · reference_image = <number: [number]>
+TexttoVideo_Apply_Success · reference_video = <number: [number]>
+Credit_View_Appear · from = text_to_video
+Credit_Generate_Success · credit_features = text_to_video
+Step 2: inspiration is sent and custom_generate is not
+Step 3: custom_generate holds the edited text",P1,"R-158, R-159, R-215, R-217","Sheet rows: Features Overall Usage 27–36; Credit System 17, 36
+Retest, the sheet holds an eBug instead of a QA tick: Features Overall Usage 32 (DRI261831-0018 closed on 183228)",new,New table
+TC-048,AI tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. The Mixpanel (Stage) live view is open and filtered on this device","1. Open AI Storytelling, tap its credit pill and go back
+2. Tap Tutorial, Recent Task, the video topic hint, Describe Your Clips and Settings
+3. Add media until the limit toast shows, in the media picker and in Describe Your Clips","AIStorytelling_Media_ReachLimit · appear = <set>
+AIStorytelling_VideoTopicPage_Click · btn_type = tutorial / recent_task / video_topic_hint / describe_your_clips / settings
+Credit_View_Appear · from = ai_storytelling",P2,"R-160, R-161, R-215",Sheet rows: Features Overall Usage 37–38; Credit System 16,new,New table
+TC-049,AI tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Enough credits for the generation, with the balance noted
+3. A 10–30 s video with speech and a portrait photo are on the phone
+4. The Mixpanel (Stage) live view is open and filtered on this device","1. Choose a category, add two videos and one photo, type a topic and one clip note
+2. Turn voiceover on, choose English, AI music, and generate
+3. Generate again with voiceover off, subtitles in Japanese and music from the phone
+4. Generate once more with music off","AIStorytelling_Generate_Suceess · eng_name = ai_storytelling / story_to_video / auto_vlog_maker / ai_producer / create_with_ai
+AIStorytelling_Generate_Suceess · free_quantity = true / false
+AIStorytelling_Generate_Suceess · category = <category_guid>
+AIStorytelling_Generate_Suceess · media_video = <number: sec>
+AIStorytelling_Generate_Suceess · media_photo = <number: count>
+AIStorytelling_Generate_Suceess · input_duration = <number: sec>
+AIStorytelling_Generate_Suceess · video_topic = <prompt>
+AIStorytelling_Generate_Suceess · clip_note = <prompt>
+AIStorytelling_Generate_Suceess · output_length = 15, 20, 25, …, 120
+AIStorytelling_Generate_Suceess · voiceover = true
+AIStorytelling_Generate_Suceess · voiceover_language = en / jp / chs / deu / fra / kor / esp
+AIStorytelling_Generate_Suceess · voice_clone = true
+AIStorytelling_Generate_Suceess · subtitles_language = en / jp / chs / deu / fra / kor / esp
+AIStorytelling_Generate_Suceess · bgm_source = gen_by_ai / import_from_device
+Credit_Generate_Success · credit_features = ai_storytelling
+media_video is an array with the length of each video
+Step 3: subtitles_language is sent and voiceover is not
+Step 4: bgm_source is not set",P2,"R-162, R-217",Sheet rows: Features Overall Usage 39–52; Credit System 35,new,New table
+TC-050,AI tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Enough credits for the generation, with the balance noted
+3. A 10–30 s video with speech and a portrait photo are on the phone
+4. The Mixpanel (Stage) live view is open and filtered on this device","1. In the AI Storytelling result tap Audio, Voiceover, Text, a scene thumbnail, Re-generate and Full Edit
+2. Replace a scene, crop it and change its range, pressing Done each time
+3. Change the music: replace, range, fade in, turn fade out off, reset
+4. Change the voiceover fades and reset them
+5. Regenerate with a new voice style, with new text, and with both","AIStorytelling_EditRoom_Click · btn_type = audio / voiceover / text / full_edit / scene_thumbnail / re_generate
+AIStorytelling_EditScene_Success · btn_type = replace / crop / crop_range
+AIStorytelling_EditBGM_Success · btn_type = bgm_reset / bgm_fade_in / bgm_fade_out / bgm_range / bgm_replace
+AIStorytelling_EditVoiceover_Success · btn_type = bgm_reset / bgm_fade_in / bgm_fade_out
+AIStorytelling_Regenerate_Click · regenerate_type = voiceover_change_style / speech_text / both
+The default fade out sends nothing by itself",P2,"R-163, R-164, R-165, R-166, R-167",Sheet rows: Features Overall Usage 53–57,new,New table
+TC-051,AI tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Enough credits for the generation, with the balance noted
+3. A 10–30 s video with speech and a portrait photo are on the phone
+4. The Mixpanel (Stage) live view is open and filtered on this device","1. Open an AI Storytelling result from Recent Task, with voiceover, subtitles, music and a highlight title on
+2. Choose a title template and a subtitle template, and export
+3. Export another one from the project list with the default text styles","AIStorytelling_Produce_Tap · from_what = <project_list / recent_task>
+AIStorytelling_Produce_Tap · voice_clone = true
+AIStorytelling_Produce_Tap · voiceover_audio = <guid>
+AIStorytelling_Produce_Tap · subtitles = true
+AIStorytelling_Produce_Tap · bgm = true
+AIStorytelling_Produce_Tap · highlight_title = true
+AIStorytelling_Produce_Tap · highlight_title_template = <guid>
+AIStorytelling_Produce_Tap · subtitle_template = <guid>
+Step 3: highlight_title_template and subtitle_template are not set",P1,R-168,"Sheet rows: Features Overall Usage 58–65
+New, RD done and QA not yet: Features Overall Usage 59",new,New table
+TC-052,AI tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Enough credits for the generation, with the balance noted
+3. A 10–30 s video with speech and a portrait photo are on the phone
+4. The Mixpanel (Stage) live view is open and filtered on this device","1. Open Motion Swap from the shortcut, tap its credit pill and go back
+2. Generate with a sample video and a sample photo, keeping the video background
+3. Generate with your own media and another model, keeping the photo background
+4. Save the result
+5. Start it from the smart tool row, AI Magic and the Template page","MotionSwap_Custom_Generate · from_what = shortcut / launcher_smart_tool / ai_creation / template_page
+MotionSwap_Custom_Generate · sample_video = <guid>
+MotionSwap_Custom_Generate · sample_photo = <guid>
+MotionSwap_Custom_Generate and MotionSwap_Save_Tap · duration = <number: sec>
+MotionSwap_Custom_Generate and MotionSwap_Save_Tap · mode = video_bg / photo_bg
+MotionSwap_Custom_Generate · model = <model guid>
+Credit_View_Appear · from = motion_swap
+Credit_Generate_Success · credit_features = motion_swap
+Step 3: sample_video and sample_photo are empty",P1,"R-169, R-170, R-215, R-217","Sheet rows: Features Overall Usage 66–73; Credit System 15, 34
+New, RD done and QA not yet: Features Overall Usage 67–68",new,New table
+TC-053,AI tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A 10–30 s video with speech and a portrait photo are on the phone
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Open Auto Edit from the Launcher, add two videos and one photo, choose a length and a category
+2. Apply two templates
+3. Tap Media (crop range, replace, volume), Text and Music (every source)
+4. Open the preview in full screen
+5. Export
+6. Open it again from the project list and from VIP Benefit","Shortcut_Produce_Tap and Shortcut_Produce_Save · auto_edit_template = <content guid>
+AutoEdit_V1_SelectLengthCategory · video_length = 15 / 30 / 45 / 60
+AutoEdit_V1_SelectLengthCategory · category = <category_guid>
+AutoEdit_V1_Enter · media_video = <number: sec>
+AutoEdit_V1_Enter · media_photo = <number: count>
+AutoEdit_V1_Enter and AutoEdit_V1_Apply and AutoEdit_V1_Produce · from_what = <shortcut_auto_edit / whats_new / project_list / launcher_auto_edit (5/M) / vip_benefit>
+AutoEdit_V1_Apply and AutoEdit_V1_Produce · style = <template_guid>
+AutoEdit_V1_Click · btn_click = media / text / music / full_edit
+AutoEdit_V1_Click · media_click = crop_range / replace / volume
+AutoEdit_V1_Click · music_click = extract / audio_file / recorded / meta / mixtape / ai_music / free
+AutoEdit_V1_Click · full_screen_click = true
+The Launcher button sends launcher_auto_edit, not shortcut_auto_edit",P2,"R-133, R-134, R-171, R-173, R-174, R-175, R-176","Sheet rows: Launcher & Shortcut 47, 83; Features Overall Usage 74–75, 79–89",new,New table
+TC-054,AI tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Enough credits for the generation, with the balance noted
+3. A 10–30 s video with speech and a portrait photo are on the phone
+4. The Mixpanel (Stage) live view is open and filtered on this device","1. Open Image to Video, tap its credit pill and go back
+2. Generate from a template
+3. Generate with your own prompt and two photos, another model, 10 s and music on
+4. Generate a two-person template from two solo photos
+5. On the result page tap Save and Full Editor in turn","ImagetoVideo_Apply_Success · from_what = shortcut_image2video / ai_creation / timeline_ai_creation / whats_new / template_page
+ImagetoVideo_Apply_Success · style = <prompt>
+ImagetoVideo_Apply_Success · custom_generate = <set>
+ImagetoVideo_Apply_Success · human_template = duo_photo / 2solo_photo
+ImagetoVideo_Apply_Success · applied_details = 5s_standard / 10s_standard / 5s_pro / 10s_pro / 4s_master / 8s_master
+ImagetoVideo_Apply_Success · apply_music = music_on / music off
+ImagetoVideo_Apply_Success · custom_upload = 2_photo / 1_photo
+ImagetoVideo_Apply_Success · model = <model guid>
+ImagetoVideo_Apply_Success · free_quantity = true / false
+ImagetoVideo_ResultPage_Click · btn_type = full_editor / save
+Credit_View_Appear · from = image_to_video
+Credit_Generate_Success · credit_features = image_to_video",P2,"R-177, R-178, R-215, R-217","Sheet rows: Features Overall Usage 90–99; Credit System 12, 32",new,New table
+TC-055,AI tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Enough credits for the generation, with the balance noted
+3. A 10–30 s video with speech and a portrait photo are on the phone
+4. The Mixpanel (Stage) live view is open and filtered on this device","1. Open AI Art (Image to Image) from the shortcut, tap its credit pill and go back
+2. Apply a style
+3. Repeat from AI Magic and from the timeline","AiArt_Apply_Success · free_quantity = true / false
+AiArt_Apply_Success · from_what = shortcut_image2image / ai_creation / timeline_ai_creation / whats_new
+AiArt_Apply_Success · style = <guid>
+Credit_View_Appear · from = image_to_image",P2,"R-172, R-215",Sheet rows: Features Overall Usage 76–78; Credit System 13,new,New table
+TC-056,AI tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Enough credits for the generation, with the balance noted
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Open Text to Speech from the timeline, tap its credit pill and go back
+2. Apply a professional voice
+3. Apply a casual voice
+4. Repeat from the text toolbar and the audio menu","TTS_Apply_Success · free_quantity = true / false
+TTS_Apply_Success · professional_profile = <profile guid>
+TTS_Apply_Success · from_what = timeline_ai_creation / timeline_text / timeline_audio / text_toolbar
+Credit_View_Appear · from = tts_professional
+Credit_Generate_Success · credit_features = tts_professional",P2,"R-179, R-215, R-217","Sheet rows: Features Overall Usage 100–102; Credit System 11, 31",new,New table
+TC-057,AI tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Enough credits for the generation, with the balance noted
+3. A 10–30 s video with speech and a portrait photo are on the phone
+4. The Mixpanel (Stage) live view is open and filtered on this device","1. Open Talking Avatar and generate with text to speech
+2. Generate with an audio file from the phone, and again with the sound of a video
+3. Generate from an audio clip and from a voice-over on the timeline","TalkingAvatar_Apply_Success · from_what = shortcut_talking_avatar / whats_new / timeline_ai_creation / audio_clip_toolbar / voice_over_toolbar / ai_creation
+TalkingAvatar_Apply_Success · voice_from = tts / extract_from_video / user_uploaded / timeline_audio_clip / voice_over",P2,R-180,"Sheet rows: Features Overall Usage 104, 107",new,New table
+TC-058,AI tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Enough credits for the generation, with the balance noted
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Open AI Music, describe a song, turn vocals off and generate
+2. Generate again with vocals on and two reference photos","AIMusic_Apply_Success · free_quantity = true / false
+AIMusic_Apply_Success · description = <prompt>
+AIMusic_Apply_Success · vocal = on / off
+AIMusic_Apply_Success · reference_image = <number: [number]>",P2,R-181,"Sheet rows: Features Overall Usage 115, 119–121
+iOS only in the sheet for the values RD or QA ticked.",new,New table
+TC-059,AI tools,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Enough credits for the generation, with the balance noted
+3. A 10–30 s video with speech and a portrait photo are on the phone
+4. The Mixpanel (Stage) live view is open and filtered on this device","1. In Text to Image generate with a prompt, a style and an editor's choice
+2. Generate with another model and two reference photos
+3. Generate once with a prompt and once with a style in AI Cartoon, AI Anime, AI Scene, AI Sketch and AI Stickers
+4. Generate an AI Anime Video and save it
+5. Turn the network off during another AI Anime Video","AIAnimeVideo_Save_Tap · After / Collage / BeforeAfter = <number: counts>
+AICartoon_Custom_Generate and AIAnime_Custom_Generate and TTI_Custom_Generate and AIScene_Custom_Generate and AISketch_Custom_Generate and AISticker_Custom_Generate · prompt = <prompt>
+AICartoon_Style_Generate and TTI_Style_Generate and AIScene_Style_Generate and AISketch_Style_Generate and AISticker_Style_Generate · style = <style ID/custom#>
+AIAnime_Style_Generate · style = <style ID / customt#>
+TTI_Custom_Generate and TTI_Style_Generate and TTI_EditorChoice_Generate · free_quantity = true / false
+TTI_Custom_Generate · model = <guid>
+TTI_Custom_Generate · reference_image = <number: [number]>
+TTI_EditorChoice_Generate · editor_ choice = <content guid>
+AIAnimeVideo_Generate_Fail · <param defined by RD> = <number: counts>
+AIAnimeVideo_Style_Generate · style id = <List>
+Step 5: AIAnimeVideo_Generate_Fail is sent once",P1,"R-187, R-188, R-189, R-191, R-192, R-193, R-194, R-195, R-196, R-197, R-198, R-199, R-200, R-201, R-202, R-203","Sheet rows: Features Overall Usage 145–147, 151–168
+New, RD done and QA not yet: Features Overall Usage 159
+A style tool the build no longer offers is recorded as not reachable.",new,New table
+TC-060,AI tools,"1. Tier Free (Pink › ☰ › [0] IAP › status), shown in Mine
+2. The Mixpanel (Stage) live view is open and filtered on this device","Use a free AI feature (AI Scene, Text to Image, AI Sketch, AI Stickers, Voice Changer) until the limit alert shows",ReachedQuota_AIFeatures_Alert · quota_exceed = AI Anime / AI Scene / Text to Image / AI Sketch / AI Stickers / VoiceChanger,P3,R-246,"Sheet rows: ReachedQuota 4
+Older event QA never ticked (Q-5)",new,New table
+TC-061,Timeline editing,"1. A saved project with one video, one photo and one audio clip
+2. The Mixpanel (Stage) live view is open and filtered on this device","1. Open the project and note the time
+2. Open ⋯ and tap every option, one at a time
+3. Go back to the Launcher after about 2 minutes
+4. Open it again and send the app to the background","Timeline_More_Tap · more_list = recent_task / recent_task_talking_avatar / recent_task_ai_video_upscaler / recent_task_ai_video_anime / recent_task_super_slow_motion / recent_task_smooth_speed_curve / recent_task_image_to_video / expand_or_shrink_track_height / aspect_ratio / audio_mixing / preferences / tutorials_tips
+Timeline_Editing_Spend · edit_spend = <number: sec>
+edit_spend is close to the time the project was open, once per exit",P1,"R-101, R-104","Sheet rows: Timeline 3, 18
+Retest, the sheet holds an eBug instead of a QA tick: Timeline 3 (DRI251719-0064 open)",new,New table
+TC-062,Timeline editing,"1. A saved project with one video, one photo and one audio clip
+2. The Mixpanel (Stage) live view is open and filtered on this device","1. In portrait, with no clip selected, tap every button of the main toolbar
+2. Open each group and tap every tool in it","Timeline_Toolbar_Tap · portrait_main_toolbar = edit / text / text_add_text / text_stt / text_tts / overlay / overlay_video / overlay_photo / audio / audio_music / ai_creation_ai_music / audio_ai_music / audio_voice_over / audio_extract_audio / audio_audio_ducking / audio_voice_chnager / audio_speech_enhancer / audio_hq_denoise / audio_denoise / audio_soundfx / audio_tts / video_enhancer / ai_creation / ai_creation_tti / ai_creation_tts / ai_creation_talking_avatar / ai_creation_image_to_video / ai_creation_image_to_image / ai_creation_video_to_video / ai_creation_cinematic_reel_creator / effects / effects_video_effect / effects_body_effect / effects_mosaic_blur / effects_adjust / effects_filter / effects_effect_overlay / effects_magnifier / effects_highlight / sticker / effects_mosaic_blur_auto_mosaic / effects_mosaic_blur_add_mosaic / effects_mosaic_blur_add_blur / aspect_ratio / audio_mixing / auto_edit / master_mute / master_music
+A tool inside a group sends one event for the group and one for the tool",P2,R-102,Sheet rows: Timeline 4,new,New table
+TC-063,Timeline editing,"1. A saved project with one video, one photo and one audio clip
+2. The Mixpanel (Stage) live view is open and filtered on this device","1. Select the photo on the main track
+2. Tap every tool of its toolbar, opening each group",Timeline_Toolbar_Tap · master_photo_toolbar = split / cinematic_reel_creator / duration / transform / transform_crop_rotate / transform_pan&zoom / transform_pan&zoom_random / transform_pan&zoom_custom / transform_fit / transform_fill / transform_flip / transform_transform_keyframe / opacity / adjustment / adjustment_ai_color / adjustment_brightness / adjustment_contrast / adjustment_saturation / adjustment_hue / adjustment_temp / adjustment_tint / adjustment_sharpness / transition / background / background_add_bg / background_cutout / background_change_bg / background_chroma_key / photo_enhance / transform_ill / effect / effect_tempo_effect / effect_video_effect / effect_filter / effect_ai_color / effect_ai_scene / tools / tools_replace / tools_cutout / tools_auto_mosaic / duplicate / mask / portrait / portrait_ai_art / portrait_ai_cartoon / portrait_ai_sketch / portrait_body_effect / portrait_people_background / portrait_face_smoother / portrait_body_reshape / portrait_face_reshape,P2,R-102,Sheet rows: Timeline 5,new,New table
+TC-064,Timeline editing,"1. A saved project with one video, one photo and one audio clip
+2. The Mixpanel (Stage) live view is open and filtered on this device","1. Select the video on the main track
+2. Tap every tool of its toolbar, opening each group",Timeline_Toolbar_Tap · master_video_toolbar = split / video_to_video / volume / volume_volume / volume_mute / volume_audio_mixing / volume_fade_in / volume_fade_out / audio_tool / audio_tool_audio_ducking / audio_tool_extract_audio / audio_tool_denoise / audio_tool_hq_denoise / audio_tool_voice_changer / audio_tool_speech_enhancer / audio_tool_voice_over / audio_tool_beats_marker / speed / speed_standard_speed / speed_speed_curve / speed_super_slow_motion / transform / transform_crop_rotate / transform_pan&zoom / transform_pan&zoom_random / transform_pan&zoom_custom / transform_fit / transform_fill / transform_flip / transform_transform_keyframe / opacity / adjustment / adjustment_ai_color / adjustment_brightness / adjustment_contrast / adjustment_saturation / adjustment_hue / adjustment_temp / adjustment_tint / adjustment_sharpness / transition / background / background_add_bg / background_cutout / background_change_bg / background_chroma_key / effect / effect_filter / effect_video_effect / effect_body_effect / effect_tempo_effect / effect_ai_color / effect_ai_anime_video / enhance / enhance_video_enhancer / enhance_video_enhancer_ai_upscaler / enhance_stabilizer / enhance_ai_video_upscaler / tools / tools_cutout / tools_auto_mosaic / tools_replace / tools_reverse / tools_auto_captions / tools_freeze_frame / duplicate / mask / portrait / portrait_face_smoother / portrait_body_effect / portrait_people_background / portrait_body_reshape / portrait_face_reshape / object_removal / video_quick_action,P2,R-102,Sheet rows: Timeline 6,new,New table
+TC-065,Timeline editing,"1. A saved project with one video, one photo and one audio clip
+2. The Mixpanel (Stage) live view is open and filtered on this device","1. Add a video as an overlay and select it
+2. Tap every tool of its toolbar, opening each group",Timeline_Toolbar_Tap · pip_video_toolbar = split / video_to_video / volume / volume_volume / volume_mute / volume_audio_mixing / volume_fade_in / volume_fade_out / audio_tool / audio_tool_audio_ducking / audio_tool_extract_audio / audio_tool_denoise / audio_tool_hq_denoise / audio_tool_voice_changer / audio_tool_speech_enhancer / audio_tool_voice_over / audio_tool_beats_marker / speed / speed_standard_speed / speed_speed_curve / speed_super_slow_motion / transform / transform_crop_rotate / transform_border_shadow / transform_pan&zoom / transform_pan&zoom_random / transform_pan&zoom_custom / transform_fit / transform_ill / transform_flip / transform_transform_keyframe / opacity / in_out_motion / adjustment / adjustment_ai_color / adjustment_brightness / adjustment_contrast / adjustment_saturation / adjustment_hue / adjustment_temp / adjustment_tint / adjustment_sharpness / background / background_cutout / background_chroma_key / effect / effect_filter / effect_video_effect / effect_body_effect / effect_tempo_effect / effect_ai_color / effect_ai_anime_video / enhance / enhance_video_enhancer / enhance_video_enhancer_ai_upscaler / enhance_stabilizer / enhance_ai_video_upscaler / tools / tools_cutout / tools_auto_mosaic / tools_replace / tools_reverse / tools_auto_captions / tools_freeze_frame / tools_motion_tracking / duplicate / mask / blending / portrait / portrait_face_smoother / portrait_body_effect / portrait_body_reshape / portrait_face_reshape / object_removal / video_quick_action,P2,R-102,Sheet rows: Timeline 7,new,New table
+TC-066,Timeline editing,"1. A saved project with one video, one photo and one audio clip
+2. The Mixpanel (Stage) live view is open and filtered on this device","1. Add a photo as an overlay and select it
+2. Tap every tool of its toolbar, opening each group",Timeline_Toolbar_Tap · pip_photo_toolbar = split / cinematic_reel_creator / duration / transform / transform_crop_rotate / transform_border_shadow / transform_pan&zoom / transform_pan&zoom_random / transform_pan&zoom_custom / transform_transform_keyframe / transform_flip / opacity / in_out_motion / adjustment / adjustment_ai_color / adjustment_brightness / adjustment_contrast / adjustment_saturation / adjustment_hue / adjustment_temp / adjustment_tint / adjustment_sharpness / background / background_cutout / background_chroma_key / photo_enhance / transform_fit / transform_ill / effect / effect_body_effect / effect_tempo_effect / effect_video_effect / effect_filter / effect_ai_color / effect_ai_scene / tools / tools_tti / tools_replace / tools_cutout / tools_motion_tracking / tools_auto_mosaic / duplicate / mask / blending / portrait / portrait_ai_art / portrait_ai_cartoon / portrait_ai_sketch / portrait_body_effect / portrait_face_smoother / portrait_body_reshape / portrait_face_reshape,P2,R-102,Sheet rows: Timeline 8,new,New table
+TC-067,Timeline editing,"1. A saved project with one video, one photo and one audio clip
+2. The Mixpanel (Stage) live view is open and filtered on this device","1. Add video overlays until the limit alert shows
+2. Add tracks of other kinds until the track limit alert shows",Timeline_ExceedLimit_Alert · exceed_tracks_limit = exceed_PiP_video_tracks_limit / exceed_tracks_limit,P3,R-107,"Sheet rows: Timeline 215
+Older event QA never ticked (Q-5)",new,New table
+TC-068,Timeline editing,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A saved project with one video, one photo and one audio clip
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Open Sticker, search a word and add a result
+2. Tap a category and add a sticker
+3. Tap AI Match, where shown, and add a sticker","Timeline_Sticker_Search · prompt = <set>
+Timeline_Sticker_Match · click = <set>
+Timeline_Sticker_Apply · from_what = sticker_search / sticker_match / category_click",P2,"R-110, R-111, R-112",Sheet rows: Timeline 223–225,new,New table
+TC-069,Timeline editing,"1. Tier Free (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A saved project with one video, one photo and one audio clip
+3. The Mixpanel (Stage) live view is open and filtered on this device",Use the free sticker match more than 10 times,"Timeline_Sticker_ReachLimit · appear = true
+The event is sent when the Reach Limit dialog shows",P2,R-113,Sheet rows: Timeline 226,new,New table
+TC-070,Timeline editing,"1. A video and a photo in the Photos app
+2. The Mixpanel (Stage) live view is open and filtered on this device",In Photos select both and share them to PowerDirector,"Import_To_Timeline · import_from_outside = true
+Import_To_Timeline · import_amount_from_outside = <number: counts>
+import_amount_from_outside = 2",P2,R-109,Sheet rows: Timeline 221–222,new,New table
+TC-071,Timeline export,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A saved project with one video, one photo and one audio clip
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Open a sample project, note its length, ratio, track counts and screen mode
+2. Tap Export
+3. Wait until the video is saved
+4. Repeat in landscape with a 1:1 project","Timeline_Produce_Tap and Timeline_Produce_Save · feature_type = [the features used in the project]
+Timeline_Produce_Tap and Timeline_Produce_Save · sample_project = <sample project guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · project_duration = <number: sec>
+Timeline_Produce_Tap and Timeline_Produce_Save · aspect_ratio = 9:16 / 16:9 / 1:1 / 4:5 / 21:9
+Timeline_Produce_Tap and Timeline_Produce_Save · ui_mode = portrait_mode / landscape_mode / auto_with_portrait / auto_with_landscape
+Timeline_Produce_Tap and Timeline_Produce_Save · layer_tracks_audio_count = <number: counts>
+Timeline_Produce_Tap and Timeline_Produce_Save · layer_tracks_pip_total_count = <number: counts>
+Timeline_Produce_Tap and Timeline_Produce_Save · layer_tracks_pip_video_count = <number: counts>
+Timeline_Produce_Tap and Timeline_Produce_Save · timeline_mode = normal_mode / shrink_mode
+Produce_Tap is sent on the tap and Produce_Save once the export succeeds, with the same params
+feature_type lists each feature once, however often it is used
+The numbers match the project",P1,"R-105, R-106","Sheet rows: Timeline 38, 106, 118–124, 126, 195, 207–213
+Retest, the sheet holds an eBug instead of a QA tick: Timeline 38, 126 (DRI251699-0019 closed on 169980, DRI251699-0021 closed on 169980)
+feature_type has 92 names: the full list is in the Timeline tab, rows 38 and 126",new,New table
+TC-072,Timeline export,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A saved project with one video, one photo and one audio clip
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Add a motion graphic title, a plain title, an effect title and a vertical text
+2. Give one an in, an out and an overall animation, a font, a backdrop and a blending mode
+3. Export
+4. Repeat with titles and a font taken from My Favorites","Timeline_Produce_Tap and Timeline_Produce_Save · title_animation_in = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · title_animation_out = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · title_animation_overall = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · motion_graphic_title = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · plain_text_template = <content guid>
+Timeline_Produce_Tap · title_effect = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · vertical_text = <content guid>
+Timeline_Produce_Tap · title_blending = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · font = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · title_backdrop = rectangle / bar / curvededge / rounded / ellipse
+Timeline_Produce_Tap and Timeline_Produce_Save · backdrop = bar / curvededge / ellipse / rectangle / rounded
+Step 4: the content from My Favorites is sent as my_favorite_ID in Produce_Save",P2,"R-105, R-106","Sheet rows: Timeline 48–56, 61, 95, 138–142, 144–145, 150, 184",new,New table
+TC-073,Timeline export,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A saved project with one video, one photo and one audio clip
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Add a transition and a video effect to a clip
+2. Add an effect layer of each kind (effect, filter, adjustment, blur, mosaic, highlight, magnifier) with different shapes
+3. Export","Timeline_Produce_Tap and Timeline_Produce_Save · transition = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · videofx_style = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · magnifier_fxlayer = ellipse / rectangle / square
+Timeline_Produce_Tap and Timeline_Produce_Save · videofx_fxlayer = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · fx_layer = adjustment / filter / blur / mosaic / highlight / magnifier / video fx
+Timeline_Produce_Tap and Timeline_Produce_Save · fx_layer_shape = rectangle / round / square",P3,"R-105, R-106","Sheet rows: Timeline 42–47, 132–137
+Older event QA never ticked (Q-5)",new,New table
+TC-074,Timeline export,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A saved project with one video, one photo and one audio clip
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Add a colour filter to a clip and one as a layer
+2. Turn on AI Color on a clip
+3. Export
+4. Repeat with the filter opened from What's Trending","Timeline_Produce_Tap and Timeline_Produce_Save · luts = <content guid (preset ID)>
+Timeline_Produce_Tap and Timeline_Produce_Save · luts_layer = <content guid (preset ID)>
+Timeline_Produce_Tap and Timeline_Produce_Save · ai_color = adjustment_clip / adjustment_effect_layer
+Step 4: the filter is sent as trending_ followed by its preset ID",P2,"R-105, R-106","Sheet rows: Timeline 57–58, 109, 146–147, 198",new,New table
+TC-075,Timeline export,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A saved project with one video, one photo and one audio clip
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Add an intro, an outro, a sticker, an AI sticker and an overlay
+2. Pin the clip, the intro and the outro
+3. Export","Timeline_Produce_Tap and Timeline_Produce_Save · intro = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · outro = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · sticker_category = <category guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · sticker = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · overlay = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · pin = clip / intro / outro
+Timeline_Produce_Save · ai_sticker = <number: counts>",P2,"R-105, R-106","Sheet rows: Timeline 59–60, 62–64, 108, 148–149, 151–153, 182, 197",new,New table
+TC-076,Timeline export,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A saved project with one video, one photo and one audio clip
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Add a sound effect, a Creator Music song and a Meta song
+2. Apply Voice Changer, AI Denoise and Speech Enhancer to clips
+3. Export","Timeline_Produce_Tap and Timeline_Produce_Save · sound_fx = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · bgm = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · mixtape = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · meta = bgm
+Timeline_Produce_Tap and Timeline_Produce_Save · voice_changer = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · ai_audio_tools = ai_voice_changer / ai_denoise / speech_enhance
+The Meta song sends its content guid",P2,"R-105, R-106","Sheet rows: Timeline 65, 67, 88–90, 116, 154, 156, 177–179, 205",new,New table
+TC-077,Timeline export,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A saved project with one video, one photo and one audio clip
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Add a Getty video and photo, a Pexels video and photo, a Pixabay item and a Giphy item
+2. Add a Shutterstock item, where offered
+3. Export","Timeline_Produce_Tap and Timeline_Produce_Save · pixabay = image / photo / video
+Timeline_Produce_Tap · gettyimages_type = video / premium_video / photo / premium_photo / premium_music
+Timeline_Produce_Tap and Timeline_Produce_Save · gettyimages_video_counts = <number: counts>
+Timeline_Produce_Tap and Timeline_Produce_Save · gettyimages_photo_counts = <number: counts>
+Timeline_Produce_Tap and Timeline_Produce_Save · shutterstock_format = audio / video / photo
+Timeline_Produce_Tap and Timeline_Produce_Save · pexels_type = video / photo
+Timeline_Produce_Tap and Timeline_Produce_Save · pexels_video_counts = <number: counts>
+Timeline_Produce_Tap and Timeline_Produce_Save · pexels_photo_counts = <number: counts>
+Timeline_Produce_Tap and Timeline_Produce_Save · giphy_counts = <number: counts>
+Timeline_Produce_Tap and Timeline_Produce_Save · giphy_video_counts = <number: counts>
+Timeline_Produce_Save · gettyimage_type = video / premium_video / photo / premium_photo / premium_music
+Each count equals the clips of that source in the project",P3,"R-105, R-106","Sheet rows: Timeline 66, 79–81, 85, 111–115, 155, 168–170, 174, 200–204
+Older event QA never ticked (Q-5)",new,New table
+TC-078,Timeline export,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A saved project with one video, one photo and one audio clip
+3. Enough credits for the generation, with the balance noted
+4. The Mixpanel (Stage) live view is open and filtered on this device","1. Add a body effect
+2. Add clips made with AI Anime, Text to Image, AI Scene, AI Sketch and AI Anime Video
+3. Export","Timeline_Produce_Tap and Timeline_Produce_Save · body_effect = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · ai_anime_format = photo_anime / video_anime
+Timeline_Produce_Tap and Timeline_Produce_Save · ai_anime_style = <content guid/custom#>
+Timeline_Produce_Tap and Timeline_Produce_Save · text_to_image_style = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · text_to_image_result = <style id/editor choice#/custom#>
+Timeline_Produce_Tap · text_to_image_editor_choice = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · ai_scene_format = photo_scene / video_scene
+Timeline_Produce_Tap and Timeline_Produce_Save · ai_scene_style = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · ai_scene_result = style / custom#
+Timeline_Produce_Tap and Timeline_Produce_Save · ai_sketch_style = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · ai_anime_video_style = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · ai_anime_video_outputformat = after / beforeafter / collage
+Timeline_Produce_Tap and Timeline_Produce_Save · anime_template = <content guid>
+Timeline_Produce_Save · text_to_image_editor_ choice = <content guid>",P3,"R-105, R-106","Sheet rows: Timeline 68–77, 86–87, 94, 157–166, 175–176, 183
+Older event QA never ticked (Q-5)
+A style tool the build no longer offers is recorded as not reachable.",new,New table
+TC-079,Timeline export,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A saved project with one video, one photo and one audio clip
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Add an overlay with an animation, a blending mode and a mask
+2. Apply cutout (remove, replace, chroma key) and a pattern background
+3. Apply auto mosaic and a manual mosaic
+4. Export","Timeline_Produce_Tap and Timeline_Produce_Save · pip_animation = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · auto_mosaic = face / body / background
+Timeline_Produce_Tap and Timeline_Produce_Save · mosaic_manuel_style = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · mosaic_auto_style = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · blending = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · cutout_change_background_master = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · background_pattern = <content guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · cutout = chroma_key / remove_bg / replace_bg
+Timeline_Produce_Tap and Timeline_Produce_Save · mask = rectangle / radial / linear / parallel / curvededge / custom",P2,"R-105, R-106","Sheet rows: Timeline 78, 82–84, 91–92, 96–98, 167, 171–173, 180–181, 185–187",new,New table
+TC-080,Timeline export,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A saved project with one video, one photo and one audio clip
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Apply the stabilizer, auto captions and text to speech
+2. Apply Video Enhance, face retouch, frame smoothing, motion tracking and crop tracking
+3. Export","Timeline_Produce_Tap and Timeline_Produce_Save · face_retouch = thin_face / smoothness / nose_size / jaw / eye_size / nose_ala / lips_thickness / chin / forehead / mouth_size / brow_thickness / brow_height / eye_height / eye_span / mouth_height / brow_span
+Timeline_Produce_Tap and Timeline_Produce_Save · auto_caption = <languages>
+Timeline_Produce_Tap · speed_frame_smooth = <number: counts>
+Timeline_Produce_Tap and Timeline_Produce_Save · motion_tracking = pip_photo / pip_video / sticker / text / effect_layer
+Timeline_Produce_Tap and Timeline_Produce_Save · crop_tracking = <number: counts>
+Timeline_Produce_Tap and Timeline_Produce_Save · anime_template_auto_tracking = <template guid>
+Timeline_Produce_Tap and Timeline_Produce_Save · text_to_speech = <languages>
+Timeline_Produce_Tap and Timeline_Produce_Save · stabilizer = <number: counts>
+Timeline_Produce_Save · video_enhance = ai_color / stabilizer / video_denoise / frame_interpolation / ai_upscaler
+Timeline_Produce_Save · speed_frame_smooth = <number: conuts>",P3,"R-105, R-106","Sheet rows: Timeline 100–105, 107, 110, 188–194, 196, 199
+Older event QA never ticked (Q-5)",new,New table
+TC-081,Timeline export,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A saved project with one video, one photo and one audio clip
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Apply every Video Quick Action to a clip
+2. Export",Timeline_Produce_Tap and Timeline_Produce_Save · video_quick_action = light_enhance / ai_color / video_denoise / sharpness / audio_denoise / stabilizer,P2,"R-105, R-106","Sheet rows: Timeline 125, 214",new,New table
+TC-082,Timeline export,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A cloud video and a cloud photo added to the project
+3. The Mixpanel (Stage) live view is open and filtered on this device",Export the project,"Timeline_Produce_Save · my_cloud_video_counts = <number: counts>
+Timeline_Produce_Save · my_cloud_photo_counts = <number: counts>
+Each media item is counted once",P2,R-106,Sheet rows: Timeline 127–128,new,New table
+TC-083,Timeline export,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A saved project with one video, one photo and one audio clip
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. After an export, tap each share target
+2. Tap 「Try it now」 on the cross-promotion card
+3. When the rating dialog shows, tap Review, and on later exports Send feedback and ✕","Timeline_Share_Tap · share_to = More / Youtube / TikTok / Instagram / IG Reels / Facebook / FB Reels / What's app
+Timeline_CrossPromote_Tap · app_name = Phd
+TimelineExport_RatingDialog_Tap · click = review / send_feedback / x
+Tapping outside the rating dialog counts as x",P2,"R-103, R-108, R-114","Sheet rows: Timeline 17, 220, 227
+Open eBug DRI261889-0001 (Send feedback sends nothing, 16.7.5) is still Assigned although the sheet ticks QA.",new,New table
+TC-084,Timeline export,"1. Free Access user (the group that may use premium features free for a time)
+2. A saved project with one video, one photo and one audio clip
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Use a premium feature
+2. Tap Export
+3. Export from the pop-up","Timeline_FreeAccessDialog_Appear and Timeline_FreeAccessProduce_Appear · appear = <set>
+Timeline_FreeAccessProduce_Tap · tap = <set>",P2,"R-115, R-116, R-117",Sheet rows: Timeline 228–230,new,New table
+TC-085,Timeline export,"1. A saved project with one video, one photo and one audio clip
+2. The Mixpanel (Stage) live view is open and filtered on this device",Start an export and make it fail (fill the storage),"Produce_Fail · produce_setting = <project setting>
+Produce_Fail · reason = <error msg>
+The event carries the export settings and the error message",P3,R-250,"Sheet rows: Produce_Fail 2–3
+Older event QA never ticked (Q-5)",new,New table
+TC-086,Music and Sound FX,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A saved project with one video, one photo and one audio clip
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Open Music and visit every source tab
+2. Tap a category in Creator Music, Meta and Getty and add a song from each
+3. Search a word and add a result
+4. Open My Audio, Favorites and Recently Played
+5. Add a file, an extracted sound, an AI song and a recording","Music_Apply_Success · from = creator_music / meta / getty / files / extract_from_video / ai_music / recorded_voices
+Music_Apply_Success · content_guid = <set>
+Music_Apply_Success and Music_Category_Tap · category_id = <set>
+Music_Apply_Success · prompt = true
+Music_Search_Prompt · prompt = <set>
+Music_Category_Tap · from = creator_music / meta / getty
+Personal_Library_Tap · library_type = my_audio / favorite / recently_played
+Step 3: Music_Search_Prompt carries the word typed and Music_Apply_Success has prompt = true",P2,"R-230, R-231, R-232, R-233",Sheet rows: Music Room 2–9,new,New table
+TC-087,Music and Sound FX,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A saved project with one video, one photo and one audio clip
+3. The Mixpanel (Stage) live view is open and filtered on this device","Open Music and tap the Creator Music, Meta, Getty and AI Music tabs","Music_Source_View · music_source_type = creator_music / meta / getty / ai_music
+One view per tab opened",P2,R-234,Sheet rows: Music Room 10,new,New table
+TC-088,Music and Sound FX,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. A saved project with one video, one photo and one audio clip
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Open Sound FX and visit the PowerDirector and Meta tabs
+2. Tap a category in each and add a sound
+3. Search a word and add a result","Soundfx_Apply_Success and Soundfx_Category_Tap · from = powerdirector / meta
+Soundfx_Apply_Success · content_guid = <set>
+Soundfx_Apply_Success and Soundfx_Category_Tap · category_id = <set>
+Soundfx_Apply_Success · prompt = true
+Soundfx_Search_Prompt · prompt = <set>
+Soundfx_Source_View · music_source_type = powerdirector / meta
+category_id is sent with both sources
+Step 3: Soundfx_Search_Prompt carries the word typed and Soundfx_Apply_Success has prompt = true",P1,"R-226, R-227, R-228, R-229","Sheet rows: Sound Fx Room 2–9
+Retest, the sheet holds an eBug instead of a QA tick: Sound Fx Room 7 (DRI261849-0024 closed on 185409)",new,New table
+TC-089,Credits,The Mixpanel (Stage) live view is open and filtered on this device,"1. Open My Credits from AI Magic, the VIP Benefit page and the credit pill of each AI tool
+2. Open Details and go back","Credit_View_Appear · from = ai_creation / t2img / animevideo / tts_professional / image_to_video / image_to_image
+Coming back from Details sends no second event",P2,R-215,"Sheet rows: Credit System 2–4, 11–13",new,New table
+TC-090,Credits,"1. Tier Free (Pink › ☰ › [0] IAP › status), shown in Mine
+2. The daily free credits not yet claimed
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Claim the daily credits in My Credits
+2. The next day, claim them in the credit shop",Credit_Free_Claim · from = my_credit / credit_shop,P2,R-216,Sheet rows: Credit System 22–23,new,New table
+TC-091,Credits,"1. Tier Free (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Fewer credits than the generation costs
+3. The Mixpanel (Stage) live view is open and filtered on this device","Generate in Image to Video, Motion Swap, AI Storytelling and Text to Video until the 「not enough credits」 dialog shows","Credit_Not_Enough_Appear · credit_features = image_to_video / motion_swap / ai_storytelling / text_to_video
+One event per dialog",P1,R-218,"Sheet rows: Credit System 41–42, 52–53
+Retest, the sheet holds an eBug instead of a QA tick: Credit System 41 (DRI251815-0005 Not a Bug)
+The sheet hides these rows but keeps their ticks.",new,New table
+TC-092,Credits,The Mixpanel (Stage) live view is open and filtered on this device,"1. Open the credit shop from My Credits, Mine and each AI tool
+2. Open it from the 「not enough credits」 dialog of a tool
+3. Open it from a promotion, when one runs","Monetize_Credit_Appear · from = tti / ai_anime_video / video_upscaler / super_slow_motion / my_credits / ai_video_enhancer / speed_curve / ai_music / talking_avatar / tts_cloud / Image-to-Video / Image_to_image / vip_benefit / motion_swap / ai_storytelling / text_to_video / voice_clone / video_to_video / cinematic_reel_creator / mine / object_removal / promotion_interstitial
+Monetize_Credit_Appear · credit_not_enough_dialog = <$feature_name>",P1,R-209,"Sheet rows: Monetize 205–207
+Retest, the sheet holds an eBug instead of a QA tick: Monetize 207 (DRI251816-0012 closed on 182857)",new,New table
+TC-093,Credits,"1. Sandbox account: Apple's sheet says 「You will not be charged」
+2. The Mixpanel (Stage) live view is open and filtered on this device","1. Buy a credit pack from the credit shop
+2. Buy one from the 「not enough credits」 dialog of a tool
+3. Open a purchase and cancel it","Monetize_Credit_Success · from = <same as the Appear event>
+Monetize_Credit_Success · sku = <$sku_id>
+Monetize_Credit_Success · credit_not_enough_dialog = <$feature_name>
+from is the same value the Appear event sent
+Step 2: credit_not_enough_dialog names the tool
+A cancelled purchase sends no Success event",P1,R-210,"Sheet rows: Monetize 208–210
+Retest, the sheet holds an eBug instead of a QA tick: Monetize 210 (DRI251816-0012 closed on 182857)",new,New table
+TC-094,Mine and VIP Benefit,"1. Tier Free (Pink › ☰ › [0] IAP › status), shown in Mine
+2. The Mixpanel (Stage) live view is open and filtered on this device","1. Tap Mine
+2. Tap the trial bubble, the claim-offer button and My Credits, going back each time","Mine_Wall_View is sent
+Mine_Item_Tap · btn_type = mine_bubble / claim_offer / my_credit / vip_benefit
+Every visit to Mine sends Mine_Wall_View",P2,"R-219, R-220",Sheet rows: Mine (& VIP Benefit) 2–3,new,New table
+TC-095,Mine and VIP Benefit,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. The Mixpanel (Stage) live view is open and filtered on this device","1. Open Mine and tap each feature in the VIP benefit area
+2. Tap its View more","Mine_Item_Tap · btn_type = mine_bubble / claim_offer / my_credit / vip_benefit
+Mine_Item_Tap · vip_benefit_feature_type = ai_video_enhancer / auto_captions / auto_edit / cutout / ai_video_upscaler / mosaic / ai_storytelling / object_removal
+Mine_Item_Tap · view_more = <set>",P2,R-220,"Sheet rows: Mine (& VIP Benefit) 3–5
+The area shows for the top tier only; on Android check it with Pro.",new,New table
+TC-096,Mine and VIP Benefit,"1. Tier Pro+ (Pink › ☰ › [0] IAP › status), shown in Mine
+2. The Mixpanel (Stage) live view is open and filtered on this device","1. Open the VIP Benefit page
+2. Scroll to the bottom twice
+3. Tap each feature and View more
+4. Tap the credit icon at the top right","VIPBenefit_Scroll is sent
+VIPBenefit_View is sent
+VIPBenefit_Item_Tap · vip_benefit_feature_type = ai_video_enhancer / auto_captions / auto_edit / cutout / ai_video_upscaler / mosaic / ai_storytelling
+VIPBenefit_Item_Tap · view_more = <set>
+VIPBenefit_Item_Tap · my_credit = <set>
+Step 2: VIPBenefit_Scroll is sent once per visit",P2,"R-221, R-222, R-223",Sheet rows: Mine (& VIP Benefit) 6–10,new,New table
+TC-097,"Account, cloud and push","1. Signed out
+2. The Mixpanel (Stage) live view is open and filtered on this device","1. Sign in from Settings
+2. Sign out from Settings
+3. Sign in again from Credit Details
+4. After a reinstall, sign in when the Launcher asks
+5. Sign in from the dialog the credit system shows","Account_Signin_Success · from = <setting> / credit_detail / launcher_newinstall_and_reinstall / credit_system_dialog
+Account_Signout_Success · from = <setting>",P3,"R-247, R-248","Sheet rows: Account 2–6
+Older event QA never ticked (Q-5)
+The tester types the password.",new,New table
+TC-098,"Account, cloud and push","1. An account never signed in on this device
+2. The Mixpanel (Stage) live view is open and filtered on this device","1. Open My Cloud
+2. Tap the sign-in button","Login_View_Appear is sent
+Login_View_Click is sent",P2,"R-243, R-244",Sheet rows: Cloud Storage 34–35,new,New table
+TC-099,"Account, cloud and push","1. Signed in to a CyberLink test account
+2. A saved project with one video, one photo and one audio clip
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Open My Cloud from the Launcher and from the Project tab
+2. Upload a project, a video and a photo there
+3. Upload from the timeline export, the project list, a produced video and Auto Edit","Cloud_View_Appear · from = Launcher / Project
+Cloud_Upload_Tap and Cloud_Upload_Success · from = my_cloud / timeline_produce / <project_list> / project_video / shortcut_auto_edit
+Cloud_Upload_Tap and Cloud_Upload_Success · upload_type = project / video / photo
+One Upload_Tap per item and one Upload_Success when it finishes",P2,"R-238, R-239, R-240","Sheet rows: Cloud Storage 2–7, 9–16, 18–21
+Use CL-WiFi: My Cloud fails on the QA Wi-Fi (KP-034).",new,New table
+TC-100,"Account, cloud and push","1. Signed in to a CyberLink test account
+2. The Mixpanel (Stage) live view is open and filtered on this device","1. During an upload tap Pause, Continue, Cancel and Cancel all
+2. Open the upload status
+3. Preview, download and delete a file, using Select all once",Cloud_Button_Tap · button_type = cancel / pause / continue / cancel_all / select_all / upload_status / download / delete / preview,P2,R-241,Sheet rows: Cloud Storage 22–30,new,New table
+TC-101,"Account, cloud and push","1. An account whose cloud space is full, for each tier
+2. The Mixpanel (Stage) live view is open and filtered on this device","As Free, Pro and Pro+, upload one more file",Cloud_Dialog_Appear · dialog_type = pro_plus_reach_data / pro_reach_data / free_reach_data,P2,R-242,Sheet rows: Cloud Storage 31–33,new,New table
+TC-102,"Account, cloud and push","1. Tier Free (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Notifications allowed
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Send the phone a test push whose link opens the paywall or the VIP Benefit page
+2. Tap the notification
+3. Subscribe on the page it opens","Push_Notification_Tap and Push_Notification_WinbackSuccess · push_type = [$push_id]
+Push_Notification_Tap and Push_Notification_WinbackSuccess · deeplink = deeplink
+Subscribing later from another entry does not send WinbackSuccess",P2,"R-224, R-225",Sheet rows: Push 6–9,new,New table
+TC-103,Subscription,"1. Tier Free (Pink › ☰ › [0] IAP › status), shown in Mine
+2. The Mixpanel (Stage) live view is open and filtered on this device","1. Open the paywall from Mine
+2. Leave it and wait for the 「Wait, don't leave」 dialog, and tap its offer
+3. Relaunch until the seasonal sale page shows
+4. Tap its 「More subscription plan」","IAP_Interstitial_MorePlan · click = <set>
+Monetize_Subscription_Appear · iap_layout = credit_iap / original / iap_interstitial / 2026m3_a / 2026m3_o / wait_dontleave_dialog / 2026m6_b / 2026m6_o
+Monetize_Subscription_Appear · iap_interstitial = <set>
+Monetize_Subscription_Appear · iap_trial_test = 2026m1_original / 2026m1_a / 2026m1_b / 2026m1_c",P1,"R-137, R-208","Sheet rows: Launcher & Shortcut 126; Monetize 180–187, 191, 201–204
+New, RD done and QA not yet: Monetize 182, 185
+Retest, the sheet holds an eBug instead of a QA tick: Monetize 183–184 (the QA cell reads 「x (2026/03/11)」, with no eBug)
+Layouts are A/B groups or seasonal: record the one shown; it must be one of the listed values.",new,New table
+TC-104,Subscription,"1. Tier Free (Pink › ☰ › [0] IAP › status), shown in Mine
+2. The Mixpanel (Stage) live view is open and filtered on this device","1. Open the paywall from Mine, Settings, each AI tool and the timeline, closing it each time
+2. Open it from an item of What's Trending
+3. Open it from the 「not enough credits」 dialog
+4. Open it on export with premium content in the project","Monetize_Subscription_Appear · from = <same as Monetize_Subscription_Success>
+Monetize_Subscription_Appear · used_premium_content_feature = <set>
+Monetize_Subscription_Appear · used_$feature_name = <set>
+Monetize_Subscription_Appear · credit_not_enough_dialog = <set>
+from names the entry really used
+Step 4: the used_ params list the premium content of the project",P2,R-208,"Sheet rows: Monetize 188–190, 193",new,New table
+TC-105,Subscription,"1. Tier Free (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Sandbox account: Apple's sheet says 「You will not be charged」
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Open the paywall, choose the yearly plan and subscribe
+2. After the subscription ends, do the same with the monthly plan
+3. Open the purchase and cancel it","Monetize_Subscription_Success · iap_layout = 2024m7_o / 2024m7_a / iap_interstitial / credit_iap / original / 2026m3_a / 2026m3_o / wait_dontleave_dialog / 2026m6_b / 2026m6_o
+Monetize_Subscription_Success · trial = true / false
+Monetize_Subscription_Success · sku = <$sku>
+Monetize_Subscription_Success · iap_trial_test = 2026m1_original / 2026m1_a / 2026m1_b / 2026m1_c
+trial tells whether the plan bought has a free trial
+sku is the product bought in the store sheet
+A cancelled purchase sends no Success event",P1,R-206,"Sheet rows: Monetize 2–3, 10, 14–22, 134–137
+Layouts are A/B groups or seasonal: record the one shown.",new,New table
+TC-106,Subscription,"1. Tier Free (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Sandbox account: Apple's sheet says 「You will not be charged」
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Subscribe from the offer button on the Mine page
+2. With a Free account again, subscribe from the free-trial bubble on the Mine tab","Monetize_Subscription_Success · from = Mine / Mine_bubble
+Step 1: from = Mine
+Step 2: from = Mine_bubble, not launcher_bubble",P1,R-206,Sheet rows: Monetize 26–27,new,New table
+TC-107,Subscription,"1. Tier Free (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Sandbox account: Apple's sheet says 「You will not be charged」
+3. The Mixpanel (Stage) live view is open and filtered on this device",Subscribe from the 7-day free-trial bubble on the Launcher,Monetize_Subscription_Success · from = launcher_bubble,P2,R-206,"Sheet rows: Monetize 65
+The sheet lists this bubble (7/E) apart from the one on the Mine tab (8/E). If the build shows only the Mine one, record this row as not reachable.",new,New table
+TC-108,Subscription,"1. Tier Free (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Sandbox account: Apple's sheet says 「You will not be charged」
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Subscribe from the watermark, banner, 4K and shopping-cart entries of Settings, one per Free account state
+2. Subscribe from the churn-recovery dialog",Monetize_Subscription_Success · from = churn_recovery / setting_watermark / setting_banner / setting_4k / setting_shopping_cart,P2,R-206,Sheet rows: Monetize 33–37,new,New table
+TC-109,Subscription,The Mixpanel (Stage) live view is open and filtered on this device,"1. Open the app after a subscription has lapsed
+2. Wait for the churn-recovery dialog",ChurnRecovery_Dialog_Appear is sent,P1,R-143,"Sheet rows: Launcher & Shortcut 132
+Retest, the sheet holds an eBug instead of a QA tick: Launcher & Shortcut 132 (DRI251815-0004 closed on 181921)",new,New table
+TC-110,Subscription,"1. Tier Free (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Sandbox account: Apple's sheet says 「You will not be charged」
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Subscribe from the Pro gate of a shortcut tool
+2. Do the same from its watermark, 4K, produce, full-editor and Pro-tag entries
+3. Subscribe from the sticker match limit",Monetize_Subscription_Success · from = shortcut_ai_anime_video / shortcut_video_upscaler / shortcut_super_slow_motion / shortcut_my_credits / shortcut_photo_enhancer / shortcut_face_reshape / shortcut_body_reshape / shortcut_ai_music / shortcut_image_to_video / shortcut_auto_edit / shortcut_image_to_image / shortcut_motion_swap / shortcut_text_to_video / shortcut_cinematic_reel_creator / shortcut_video_to_video / shortcut_object_removal / sticker_match / shortcut_4k / shortcut_watermark / shortcut_produce_watermark / shortcut_full_editor / shortcut_premium_tag,P2,R-206,"Sheet rows: Monetize 38–44
+One subscription per entry: sample the entries over the run; the paywall row checks every from value without buying.",new,New table
+TC-111,Subscription,"1. Tier Free (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Sandbox account: Apple's sheet says 「You will not be charged」
+3. The Mixpanel (Stage) live view is open and filtered on this device","In the media picker subscribe from Getty, Getty Premium and Text to Image",Monetize_Subscription_Success · from = media_picker_getty / media_picker_getty_premium / media_picker_tti,P3,R-206,"Sheet rows: Monetize 45–47
+Older event QA never ticked (Q-5)",new,New table
+TC-112,Subscription,"1. Tier Free (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Sandbox account: Apple's sheet says 「You will not be charged」
+3. A saved project with one video, one photo and one audio clip
+4. The Mixpanel (Stage) live view is open and filtered on this device","1. On the timeline subscribe from the watermark
+2. Subscribe from export: 4K, watermark, the premium list and the page shown when no premium feature was used
+3. Subscribe from a Pro tag, a feature dialog and the stabilizer","Monetize_Subscription_Success · from = timeline_watermark / timeline_produce_interstitial / timeline_produce_watermark / timeline_produce_4k / <timeline_tbb_produce_premium_list> / timeline_tbb_produce_premium_iap / timeline_tbb_premium_tag / <timeline_tbb_dialogue_$feature_name> / timeline_stabilizer
+Monetize_Subscription_Success · watermark = watermark_original / watermark_25m1",P2,R-206,"Sheet rows: Monetize 48–56, 114–115",new,New table
+TC-113,Subscription,"1. Tier Free (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Sandbox account: Apple's sheet says 「You will not be charged」
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Subscribe inside AI Storytelling opened from the Launcher button, and later inside its full editor
+2. Subscribe from Image to Video opened from What's Trending
+3. Subscribe from an AI smart tool","Monetize_Subscription_Success · from = <$(entry_name)_ai_storytelling> / timeline_ai_storytelling / trending_image_to_video / whats_new_image_to_video / <smart_tool_$(entry_name)>
+Monetize_Subscription_Success · launcher_trending = <$feature_name>",P1,R-206,"Sheet rows: Monetize 59–60, 62–63, 128
+Retest, the sheet holds an eBug instead of a QA tick: Monetize 128 (DRI251815-0023 closed on 183499)",new,New table
+TC-114,Subscription,"1. Tier Free (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Fewer credits than the generation costs
+3. Sandbox account: Apple's sheet says 「You will not be charged」
+4. The Mixpanel (Stage) live view is open and filtered on this device","1. Open My Credits from a tool and subscribe there
+2. Subscribe from the 「not enough credits」 dialog of Cinematic Reel Creator
+3. Subscribe when creating a second voice","Monetize_Subscription_Success · from = <my_credits_page_$feature_name> / voice_clone
+Monetize_Subscription_Success · credit_not_enough_dialog = <$feature_name>
+Step 2: credit_not_enough_dialog and from name Cinematic Reel Creator, not motion_swap",P1,R-206,"Sheet rows: Monetize 64, 70, 129
+Retest, the sheet holds an eBug instead of a QA tick: Monetize 129 (DRI261831-0021 closed on 183267)",new,New table
+TC-115,Subscription,"1. Signed in to a CyberLink test account
+2. Tier Free (Pink › ☰ › [0] IAP › status), shown in Mine
+3. Sandbox account: Apple's sheet says 「You will not be charged」
+4. The Mixpanel (Stage) live view is open and filtered on this device","1. Upgrade from My Cloud before the space is full
+2. Upgrade from the 80% warning and from the full-space dialog",Monetize_Subscription_Success · from = my_cloud_storage_upgrade / my_cloud_storage_insufficient_upgrade / dialog_insufficient_alert_upgrade / dialog_insufficient_upgrade,P2,R-206,Sheet rows: Monetize 66–69,new,New table
+TC-116,Subscription,"1. Tier Free (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Sandbox account: Apple's sheet says 「You will not be charged」
+3. The Mixpanel (Stage) live view is open and filtered on this device","1. Relaunch until the daily offer page shows and subscribe from it
+2. Subscribe from the seasonal sale page","Monetize_Subscription_Success · iap_layout = iap_interstitial
+Monetize_Subscription_Success · from = iap_interstitial / launcher_interstitial
+Monetize_Subscription_Success · iap_interstitial = light / dark / 2025m9_halloween_o / 2025m9_halloween_video / 2025m9_halloween_image / 2025m9_halloween_IAP",P1,R-206,"Sheet rows: Monetize 10, 28, 30, 120–125
+New, RD done and QA not yet: Monetize 28
+Seasonal: Christmas and New Year pages run now; others only in their own weeks.",new,New table
+TC-117,Subscription,"1. Tier Free (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Sandbox account: Apple's sheet says 「You will not be charged」
+3. A project that uses every kind of premium content
+4. The Mixpanel (Stage) live view is open and filtered on this device","1. Export, and subscribe from the premium list
+2. Compare each used_ param with the project","Monetize_Subscription_Success · used_premium_content_feature = <$feature_name>
+Monetize_Subscription_Success · used_ai_effect = [$effect_id]
+Monetize_Subscription_Success · used_anime_template = [$template_id]
+Monetize_Subscription_Success · used_auto_mosaic = body / bg / face
+Monetize_Subscription_Success · used_bg_pattern = [$background_id]
+Monetize_Subscription_Success · used_cl_music = [$music_id]
+Monetize_Subscription_Success · used_mixtape = [$music_id]
+Monetize_Subscription_Success · used_cl_soundfx = [$soundfx_id]
+Monetize_Subscription_Success · used_cutout = remove_bg / change_bg / chroma_key / video_remove_bg / video_change_bg / video_chroma_key / photo_remove_bg / photo_change_bg / photo_chroma_key
+Monetize_Subscription_Success · user_cutout_bg = [$background_id]
+Monetize_Subscription_Success · used_videofx = [$videofx_id]
+Monetize_Subscription_Success · used_videofx_layer = [$videofx_id]
+Monetize_Subscription_Success · used_fx_layer = videofx / filter / adjustment / mosaic / blur
+Monetize_Subscription_Success · used_filter = [$filter_id]
+Monetize_Subscription_Success · used_filter_layer = [$filter_id]
+Monetize_Subscription_Success · used_font = [$font_id]
+Monetize_Subscription_Success · used_meta = music / soundfx
+Monetize_Subscription_Success · used_motion_tracking = pip_photo / pip_video / sticker / text / fx_layer
+Monetize_Subscription_Success · used_overlay = [$overlay_id]
+Monetize_Subscription_Success · used_pip_animation = [$animation_id]
+Monetize_Subscription_Success · used_getty = photo / video
+Monetize_Subscription_Success · used_sticker = [$sticker_id]
+Monetize_Subscription_Success · used_title_animation_in = [$animation_id]
+Monetize_Subscription_Success · used_title_animation_out = [$animation_id]
+Monetize_Subscription_Success · used_title_animation_loop = [$animation_id]
+Monetize_Subscription_Success · used_mgt = [$title_id]
+Monetize_Subscription_Success · used_plain_text_template = [$title_id]
+Monetize_Subscription_Success · used_title_effect = [$title_id]
+Monetize_Subscription_Success · used_transition = [$transition_id]
+Monetize_Subscription_Success · used_video_enhancer = ai_color / frame_interpolation / video_denoise / stabilizer
+Monetize_Subscription_Success · used_voice_changer = [$profile_id]
+Monetize_Subscription_Success · used_auto_edit = [$auto_edit_id]
+Monetize_Subscription_Success · used_auto_edit_full_edit = <set>
+Monetize_Subscription_Success · used_tempofx = [$effect_id]
+Monetize_Subscription_Success · used_image_to_image = <guid>
+Only premium content is listed, free content is not
+Content used twice is listed twice in the used_ content params
+used_premium_content_feature lists each feature once",P2,R-206,"Sheet rows: Monetize 74–93, 95–108, 127",new,New table
+TC-118,Subscription,"1. Tier Free (Pink › ☰ › [0] IAP › status), shown in Mine
+2. Sandbox account: Apple's sheet says 「You will not be charged」
+3. A test account that can still take the free trial
+4. The Mixpanel (Stage) live view is open and filtered on this device","1. Subscribe to a plan with a free trial
+2. Wait until the trial ends and the first payment is made
+3. Open the app","Monetize_TrialEnd_Pay · iap_layout = 2024_price_increase / original / iap_interstitial / 2026m3_a / 2026m3_o / wait_dontleave_dialog / 2026m6_b / 2026m6_o
+Monetize_TrialEnd_Pay · from = <same as Monetize_Subscription_Success>
+Monetize_TrialEnd_Pay · sku = <set>
+Monetize_TrialEnd_Pay · used_premium_content_feature = <set>
+Monetize_TrialEnd_Pay · used_$feature _name = <set>
+Monetize_TrialEnd_Pay · iap_interstitial = <set>
+Monetize_TrialEnd_Pay · credit_not_enough_dialog = <set>
+Monetize_TrialEnd_Pay · open_intro_layout = 2025m12_original / 2025m12_old / 2025m12_new
+Monetize_TrialEnd_Pay · open_intro_2025m12_deeplink = deeplink
+Monetize_TrialEnd_Pay · iap_trial_test = 2026m1_original / 2026m1_a / 2026m1_c
+The event is sent once, with the same layout, from and sku as the subscription",P1,R-207,"Sheet rows: Monetize 145, 147–158, 160–164, 168–169, 171
+New, RD done and QA not yet: Monetize 148–151, 160, 168–169
+Retest, the sheet holds an eBug instead of a QA tick: Monetize 154 (DRI261881-0036 closed on 188477)
+How long the sandbox trial lasts is not known yet: record it.",new,New table

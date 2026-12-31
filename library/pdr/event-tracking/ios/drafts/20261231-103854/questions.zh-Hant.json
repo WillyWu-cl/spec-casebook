@@ -1,0 +1,8 @@
+{
+  "Q-1": "sheet 裡有些值和參數看起來拼錯：transform_ill、audio_voice_chnager、mangnifier、shorcut_…、local_notificaiton、「text_to_image_editor_ choice」與「editor_ choice」（名稱裡有空格）、AIStorytelling_Generate_Suceess。App 該送 sheet 的拼法，還是修正後的拼法？假設：兩種都算通過，並記下實際送出的拼法。",
+  "Q-2": "有些事件不符合 sheet 自己的命名規則（三個大寫開頭的字以 _ 連接），例如 Launcher_custom_shortcut、Launcher_custom_more、Popup_Appear、「Push Notification Consent」。這些是實際的名稱嗎？假設：以 sheet 寫的名稱為準。",
+  "Q-3": "iOS 有些列 QA 已打勾，但 RD 沒勾：Timeline 143, 151, 177–178, 227; Launcher & Shortcut 47, 83, 127–128; Features Overall Usage 30, 34–35, 66, 79–80, 82, 85–86, 88, 95, 104, 119–121, 155–156; Monetize 22, 27, 38, 61, 79–80, 106, 122, 145, 193; Credit System 15, 32, 34, 42。這些已實作了嗎？假設：已實作，只是 RD 忘了打勾，所以當作回歸項目測試。",
+  "Q-4": "from 的值 Mine 和 Mine_bubble 是大寫開頭，但命名規則要求小寫。大寫是刻意的嗎？假設：以 sheet 的拼法為準；大小寫不同只記錄，不判失敗。",
+  "Q-5": "iOS 有許多列 RD 已打勾，但 QA 從未打勾，多半是較舊的事件。這些都還需要嗎？假設：都需要，以最低優先度測試。",
+  "Q-6": "iOS 測試版的事件會進到哪個 Mixpanel 專案？Android 的單寫的是 Stage live view，iOS 的單只寫「Check Mixpanel」。需求 R-001，由 TC-001 觀察。假設：與 Android 相同，都是 Stage 專案。"
+}

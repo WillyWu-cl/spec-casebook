@@ -1,0 +1,12 @@
+{
+  "Q-1": "sheet 裡有些值和參數看起來拼錯：transform_ill、audio_voice_chnager、mangnifier、shorcut_…、local_notificaiton、「text_to_image_editor_ choice」與「editor_ choice」（名稱裡有空格）、AIStorytelling_Generate_Suceess。App 該送 sheet 的拼法，還是修正後的拼法？假設：兩種都算通過，並記下實際送出的拼法。",
+  "Q-2": "有些事件不符合 sheet 自己的命名規則（三個大寫開頭的字以 _ 連接），例如 Launcher_custom_shortcut、Launcher_custom_more、Popup_Appear、「Push Notification Consent」。這些是實際的名稱嗎？假設：以 sheet 寫的名稱為準。",
+  "Q-3": "Android 有些列 QA 已打勾，但 RD 沒勾：Timeline 62, 167; Launcher & Shortcut 2; Features Overall Usage 59; Monetize 22, 59–62, 106, 112, 115, 206, 209; Credit System 37; Mine (& VIP Benefit) 3–5; Open Intro 2。這些已實作了嗎？假設：已實作，只是 RD 忘了打勾，所以當作回歸項目測試。",
+  "Q-4": "使用者點 Launcher 上方 banner 進到某個功能，再於功能內訂閱時，Monetize_Subscription_Success 的 from 要記 banner（launcher_top_banner_<guid>）還是功能？RD 在 DRA262612P0211 要求定義。假設：只有直接開啟付費頁的 banner 才送 launcher_top_banner_<guid>。",
+  "Q-5": "from 的值 Mine 和 Mine_bubble 是大寫開頭，但命名規則要求小寫。大寫是刻意的嗎？假設：以 sheet 的拼法為準；大小寫不同只記錄，不判失敗。",
+  "Q-6": "Android 有許多列 RD 已打勾，但 QA 從未打勾，多半是較舊的事件。這些都還需要嗎？假設：都需要，以最低優先度測試。",
+  "Q-7": "sheet 註明 Android 維持 subscription_plan = free / paid，但 Android 的 RD 沒勾。Android 每個事件都會送這個屬性嗎？假設：尚未實作，所以不測；若看到就記下值。",
+  "Q-8": "兩個 Android 的回報沒修就結案：Shortcut_Produce_Save 缺 ai_mini_drama（DRA262611P0063，Cancelled），以及缺少推播 ID（DRA262607-0021、DRA262607-0025，Won't Fix）。sheet 還要保留這些值嗎？假設：不用；缺少時只註記，不再回報。",
+  "Q-9": "Object Removal 的 Credit_Generate_Success（Credit System 第 37 列）在 Android 的 QA 欄有打勾，但 Object Removal 的其他事件只有 iOS。Android 有這個扣點數的工具嗎？假設：沒有，是誤勾，Android 不測這一列。",
+  "Q-10": "Google Play 測試試用結束時，會收到 Monetize_TrialEnd_Pay 嗎？sheet 將其中部分列標為「Android 無法測試」，但 Google Play 的測試試用比真實試用短很多（曾看到約 3 分鐘，但也有一個測試方案一天後仍有效）。需求 R-194，由 TC-112 觀察。假設：第一次付款後再開啟 App 就會送出。"
+}

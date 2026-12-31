@@ -1,0 +1,19 @@
+{
+  "feature": "pdr/event-tracking",
+  "folder": "2026-12-31",
+  "received_at": "2026-12-31T02:38:53.922Z",
+  "spec_set_sha256": "6efa3c9f4c868855e244f5fee5842c8b397e95f4709d8343eb7df03d7c6a93b9",
+  "files": [
+    {
+      "name": "PDRM-Mixpanel-Event.xlsx",
+      "sha256": "db996756015a8df7593eee273309962621a31019a1a0079336c49c7e19795c2c",
+      "bytes": 576032
+    }
+  ],
+  "source": {
+    "title": "PDRM Mixpanel Event",
+    "link": "https://docs.google.com/spreadsheets/d/1JoPw6qjqp43wYxC-fnWyyQMlrfW3MpR68B5UyDNPD00/edit?gid=890744965",
+    "modified": "2026-12-28",
+    "note": "Google Sheet exported whole as .xlsx; shared by PowerDirector Android and iOS; parsed by tools/parse-sheet.ts"
+  }
+}
