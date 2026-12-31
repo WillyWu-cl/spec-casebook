@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { localRunMessages } from '../lib/run-ledger.ts';
+import { briefOwners, localRunMessages } from '../lib/run-ledger.ts';
 import { ownWords, transcriptRuns } from '../token-usage.ts';
 
 const RUN = 'library/demo/feature/android/runs/2000-01-01-r9-full';
@@ -119,4 +119,16 @@ test('identical run names on separate platforms follow explicit paths in the ses
   const bare = session([call(run)], {});
   assert.deepEqual(select(bare, 'ios'), [['parent', false]]);
   assert.deepEqual(select(bare, 'android'), [['parent', false]]);
+});
+
+test('a segment brief belongs to the run its opening names, not to other runs it mentions', () => {
+  const ios = 'library/demo/feature/ios/runs/2000-01-02-r5-full';
+  const brief = `Run segment R5-i of spec agent v2 run ${ios} (repo /x; table v11). Never touch the Android run 2000-01-01-r9-full, it belongs to another session. Routes: library/demo/feature/ios/runs/2000-01-01-r4-full/routes.json`;
+  assert.deepEqual([...briefOwners(brief).keys()], ['2000-01-02-r5-full']);
+  // both runs live at once, each with its own session: the iOS worker gives Android nothing
+  const files = [...session([], { iosWorker: brief }), ...session([], { androidWorker: `Run segment R9-d of run ${RUN} (repo /x).` })];
+  const got = localRunMessages(files, new Set(['2000-01-01-r9-full']), 'demo/feature', 'android').get('2000-01-01-r9-full') ?? [];
+  assert.deepEqual(got.filter(m => m.whole).map(m => m.id), ['androidWorker']);
+  // no run named by path in the opening: every run named still counts (a recheck names an example run first)
+  assert.deepEqual([...briefOwners(`Read AGENTS.md first. Work in ${RUN}, as 2000-01-03-recheck did.`).keys()], ['2000-01-01-r9-full', '2000-01-03-recheck']);
 });

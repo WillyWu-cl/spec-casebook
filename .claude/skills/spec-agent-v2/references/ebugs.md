@@ -7,7 +7,11 @@ controls, and the `decision` entries (Won't Fix, NAB, PM rulings) that make a fi
 
 1. Write `ebugs/<date>/<YYYYMMDD>_eBug_drafts_<Feature>_<version>.md` with `ebug-draft-generator` rules: merge
    failed cases that share one defect, cite the case IDs on each entry's `Report step:` line, and map every
-   failed case and observation in the reconciliation. **UI Difference and Observation (user, 2026-12-30).** A UI
+   failed case and observation in the reconciliation. **Rows blocked behind a failure (2026-12-31).** A row
+   recorded Blocked because that defect stops it goes on the same line, in brackets after the failed rows
+   (`TC-018 (TC-019, TC-020)`), and on the ticket's `dedupe.txt` line the same way when the defect repeats an
+   existing ticket (step 3): that is the link the Results page shows on the blocked row, with the ticket's status,
+   and the one that lists it to test again once the bug is fixed. A row blocked by anything else is not named. **UI Difference and Observation (user, 2026-12-30).** A UI
    Difference is a failed case here: disposition `defect` gets a draft entry tagged as the overlay tags a look
    (`[UI]`), `question` goes the way a Fail's question does. An Observation gets no draft: the reconciliation maps
    it like an observation, to a table change, a knowledge entry, a PM question or nothing, with why. A case carried forward as a known failure (results.csv ›
@@ -89,8 +93,8 @@ controls, and the `decision` entries (Won't Fix, NAB, PM rulings) that make a fi
    tested OS only) and read each candidate with `ecl_query.py bug <code>`. **Per OS (user, 2026-10-28):** a match on
    the other OS is not a duplicate (new entry; its BugCode may go in the Note); a match on the same OS's TRs, open or
    resolved, is left off the drafts and the review page entirely and recorded only in `dedupe.txt`, one line per
-   ticket written `<code>⇥<what the ticket covers>⇥<case IDs>` (tabs; a Q-id may lead the middle field), which is how
-   the Results page links those rows (user, 2026-12-07; candidates judged not duplicates go on `#` lines); a **closed**
+   ticket written `<code>⇥<what the ticket covers>⇥<case IDs>` (tabs; a Q-id may lead the middle field; rows blocked
+   behind the failure in brackets, step 1), which is how the Results page links those rows (user, 2026-12-07; candidates judged not duplicates go on `#` lines); a **closed**
    same-OS ticket whose bug is back stays a new entry naming the closed ticket as related. A **cancelled or declined**
    match is judged by why it ended, from the comments `dedupe` prints under it (user, 2026-11-27): wrongly filed →
    judge against the refiled ticket; a ruling → dropped unless a newer spec contradicts it; fixed / not reproducible →

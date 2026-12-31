@@ -74,6 +74,12 @@ belong. No comparison runs during an analysis or before a proposal.
 
 ## Workflow
 
+**Estimating from a spec?** For a request only about likely test duration or AI usage, use
+[test-effort](../test-effort/SKILL.md) directly. Read the supplied scope without starting a table or run.
+During a new or changed mobile spec analysis (steps 2 and 3), once the scope is understood and before writing
+rows, use the same spec estimate and give a short provisional forecast of phone hours, weighted tokens and
+weekly share with ranges per platform. Identify missing scope and continue the requested table work.
+
 **Comparing completed runs?** For a run comparison report, use `references/run-comparison.md` and
 `preferences/pages.md` directly. Use existing evidence. A comparison request alone starts no new run.
 

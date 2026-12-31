@@ -58,7 +58,7 @@ test('offline Android translations only need Node and aapt2, which full Android 
   assert.equal(inspect('mui-strings', ['aapt2']).ready, false);
   assert.equal(inspect('mui', ['aapt2'], 'android').ready, false);
   assert.equal(inspect('mui', ['aapt2'], 'ios').ready, true);
-  for (const id of ['run-analysis', 'replay', 'credits']) assert.deepEqual([...inspect(id, []).probed], ['node']);
+  for (const id of ['run-analysis', 'replay', 'credits', 'effort']) assert.deepEqual([...inspect(id, []).probed], ['node']);
 });
 
 test('the iPhone probe excludes simulators, unavailable devices, wireless connections and other Apple hardware', () => {

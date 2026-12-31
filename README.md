@@ -529,7 +529,7 @@ For machine readiness, name a workflow or request a full setup check.
 | Run a table | "Run the AI Mini Drama Android table on the phone, phase by phase" |
 | Continue a run | "Continue the run" (resumes from the last checkpoint) |
 | Estimate app credits (`credits`) | "How many credits will the remaining cases need, including a margin for retries?" |
-| Forecast a run (`effort`) | "How many tokens and phone hours will this table take, and how much of a seat's week is that?" |
+| Forecast a run (`effort`) | "From this Android spec alone, estimate one functional pass in phone hours, tokens and share of a seat's week." A draft or approved table also works. |
 | Inspect a run (`run-analysis`) | "Show raw tokens, estimated usage, account-wide percentages and time for this run. Compare segment A with the last round." |
 | Check repeat runs (`replay`) | "From past runs, which routes could we replay and what could carrying known failures forward miss?" |
 | Compare completed runs | "Compare the original and new test processes for managers" ([report format](.claude/skills/spec-agent-v2/references/run-comparison.md)) |
@@ -1078,7 +1078,7 @@ current list.
 | `push-notification` | Push campaign from its eCL MSR: read the localized content, get the phone's push token, send each language from 「QA Test Push」, check title, message, Action Name, image and deep link on the phone, then the TR's QA Report |
 | `cs-report` | CS summary opens ticket groups by default. Browse store reviews, linked issues, CS eBugs, unassigned issues and cumulative feature requests. Hub sync can include these readings. |
 | `gai-engines` | Microsoft 365 MCP supplies the original SharePoint workbook. The script extracts engine names, status, schedules and report links without opening a browser or registering a Graph app. Hub sync can include the reading. |
-| `test-effort` | Forecasts a run's AI tokens, share of a seat's week and phone time from its table, and checks the forecast after the run |
+| [`test-effort`](.claude/skills/test-effort/SKILL.md) | Estimates Claude test usage and active phone hours from a mobile spec before cases are written, forecasts from a draft or approved table, and checks a completed run. |
 | `capabilities` | [Ask anything about the repo](#what-to-ask-for), diagnose a problem, choose a workflow or check this computer. See the [guides](.claude/skills/capabilities/references/guides.md) for actions, phone setup and access. |
 | `install` | `/install`: installs the software this computer lacks (macOS and Windows), everything the repo can use on this OS or only what a named part needs; plan first, only what is missing, licences and anything with a password stay yours (`scripts/install.ts`) |
 
@@ -1151,6 +1151,7 @@ files by default. The internal helpers below are called by their owners.
 | `device-android.ts <run dir> <command>` | The same on Android, plus `back`, `wifi`, `build`, `logcat`, `pull-logs` |
 | `app-setup.ts <run dir> <command>` | Build check, reinstall, first launch, developer server, log pulls, sandbox credit top-up (`topup --need auto --confirm`) |
 | `credits.ts <run dir> [--segment <id>] [--balance <N>]` | Estimate credits for remaining cases. `--balance` also records the balance check. |
+| `effort.ts spec <platform> --scope <file.json> [--json]` | Estimate a mobile functional pass from [scenario counts](.claude/skills/test-effort/SKILL.md) before drafting a table. Use `--scope -` for standard input. The skill reads the spec and supplies the counts. |
 | `effort.ts <product>/<feature> <platform> [--csv <cases.csv>] [--cases IDs] [--heavy IDs] [--light IDs] [--list] [--json]` \| `effort.ts check <run dir> [--json]` | Forecast a run's AI tokens and phone time from its table, or set the forecast against a finished run. The figures are in `library/effort-model.json`. |
 | `phone-settings.ts <command> <serial> …` | Android notifications, permissions and gallery contents a row needs |
 | `run-log.ts <run dir> <command>` | Record results, dispositions, phases, gates, checkpoints and observations. Inspect `retest`, `time --cases` and `usage` (Claude and Codex by segment). `wait <ID> start\|end` records generation waits. At wrap-up use `wrapup`, `report-tables --write` and `finish` to check completeness. |

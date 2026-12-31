@@ -241,7 +241,9 @@ list in `carry-dry.json`)
 - **Where the links come from.** The table's eBug batches: each draft entry's `Report step:` line with the batch's
   `filed_bugcodes.json`, and the batch's `dedupe.txt` lines (`<code>⇥<what the ticket covers>⇥<case IDs>`,
   `ebugs.md` step 3). A link a batch says another way goes into `<table>/ebugs/case-bugs.json`
-  (`{ "TC-016": ["<code>"] }`) at the wrap-up. A failed case with no link always runs.
+  (`{ "TC-016": ["<code>"] }`) at the wrap-up. A failed case with no link always runs. A row Blocked behind a
+  defect is linked the same way (in brackets on its entry's or ticket's line, `ebugs.md` step 1, or in
+  `case-bugs.json`): the Results page shows that eBug on it and lists it to test again once the bug is fixed.
 - **Never on** a recheck, a verify run or an MUI run (they exist to run those cases), nor on a **release
   candidate**: there every case runs, which is also when a carried case that now fails another way is seen. The run
   plan says which kind the run is.
@@ -599,7 +601,8 @@ list in `carry-dry.json`)
    id), `table` (the question, row or fixture change for the next draft), `fixed` (what changed) or `none` (why).
    `finish` fails on an observation with no category or no outcome.
 6. Blocked needs an exact reason (missing fixture, upstream failure, account state). Never mark Pass on prior
-   evidence.
+   evidence. A row an earlier failure blocks is recorded `--as defect` and names that row; its eBug is linked at
+   the wrap-up (*Where the links come from*, above).
 7. **Logs (user, 2026-10-19).** Before the first test action turn on every logging switch the feature needs (the
    product profile lists them and where they are; `feature.json` names the ones `fresh` turns on) and screenshot
    them. Re-check them after any relaunch, reinstall or server change. The phone keeps time-stamped logs

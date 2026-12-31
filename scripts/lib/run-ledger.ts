@@ -80,10 +80,20 @@ export function runTime(dir: string, rows: Record<string, string>[], idleMin = 1
  *  (2026-12-02: Video Enhance and AIGC Watermark both had 2026-12-01-r5-full, and each page counted the other's segment
  *  subagents), so a brief that names the folder under another feature's path is not this feature's. */
 const briefMemo = new Map<string, { size: number; runs: Map<string, Set<string>> }>();
+/** The runs a brief names. A brief whose opening sentence names exactly one run by its table path (`Run segment R5-i of
+ *  … run library/…/runs/<run> (…)`) is that run's alone: what it says of other runs later ("never touch the Android run
+ *  …, it belongs to another session", the earlier run whose routes it reuses) gives them none of its messages. Four
+ *  iOS R5 segments counted 17.95M weighted tokens into Android R9, which ran at the same time (2026-12-30). A brief
+ *  that opens any other way keeps every run it names: a recheck or an eBug task often names an example run first. */
+export function briefOwners(text: string): Map<string, Set<string>> {
+  const collect = (t: string) => { const runs = new Map<string, Set<string>>(); for (const [, path = '', run] of runMentions(t)) (runs.get(run) ?? runs.set(run, new Set()).get(run)!).add(path); return runs; };
+  const opening = [...collect(text.trimStart().split(/\.\s|\n/, 1)[0])].filter(([, paths]) => [...paths].some(Boolean));
+  return opening.length === 1 ? new Map(opening) : collect(text);
+}
 function briefRuns(file: string): Map<string, Set<string>> {
   const size = statSync(file).size, c = briefMemo.get(file);
   if (c && c.size === size) return c.runs;
-  const runs = new Map<string, Set<string>>();
+  let runs = new Map<string, Set<string>>();
   // The brief is the first user line, near the top: read the first 256 KB and the whole file only when it is not
   // there (reading every subagent transcript whole made a cold Progress build take about 2.5 s, 2026-12-02).
   const head = (() => { const fd = openSync(file, 'r'); try { const buf = Buffer.alloc(Math.min(size, 256 * 1024)); const n = readSync(fd, buf, 0, buf.length, 0); return buf.toString('utf8', 0, n); } finally { closeSync(fd); } })();
@@ -94,8 +104,7 @@ function briefRuns(file: string): Map<string, Set<string>> {
     if (!line.includes('"user"')) continue;
     let o: any; try { o = JSON.parse(line); } catch { continue; }
     if (o.type !== 'user') continue;
-    for (const [, path = '', run] of runMentions(ownWords(o)))
-      (runs.get(run) ?? runs.set(run, new Set()).get(run)!).add(path);
+    runs = briefOwners(ownWords(o));
     break;
   }
   briefMemo.set(file, { size, runs });

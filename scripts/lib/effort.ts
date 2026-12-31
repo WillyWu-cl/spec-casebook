@@ -1,4 +1,4 @@
-// The estimate behind scripts/effort.ts: AI tokens and phone time of a run, from the table alone (user, 2026-12-30).
+// The estimate behind scripts/effort.ts: AI tokens and phone time from a table or a spec scope.
 // A case that needs evidence from outside the app's own screens counts for more points than one judged on screen; tokens
 // follow the points, phone time follows the number of cases. The figures are in library/effort-model.json, one file for
 // every feature, as library/usage-calibration.json is; how they were found: .claude/skills/test-effort/SKILL.md.
@@ -7,7 +7,9 @@ import { join } from 'node:path';
 import { LIBRARY } from './library.ts';
 import type { Calibration } from './usage-estimate.ts';
 
-export type Model = { measured: string; heavyPoints: number; tokensPerPoint: number; overhead: number; minutesPerCase: number; tokenRange: [number, number]; timeRange: [number, number]; platforms: string[]; basis: string[]; source: string };
+export type Model = { measured: string; heavyPoints: number; tokensPerPoint: number; overhead: number; minutesPerCase: number; tokenRange: [number, number]; timeRange: [number, number]; platforms: string[]; basis: string[]; source: string; spec: { casesPerScenario: number; casesPerRoute: number; source: string }; capacity: Record<'claude' | 'codex', Capacity> };
+/** What 100 executed cases take of one agent's week, for "how much can a week run" questions. */
+export type Capacity = { pctPer100Cases: number; pctRange: [number, number]; hoursPer100Cases: number; hoursRange: [number, number]; stepsPerCase: number };
 export type CaseRow = { ID: string; Section?: string; Action: string };
 export type Estimate = { cases: number; heavy: string[]; points: number; tokens: number; hours: number; weekPct: number };
 
@@ -24,9 +26,14 @@ export function weeklyTokens(cal: Calibration | null, seat: number): number {
   return fiveHour / cal.weekPerFiveHour;
 }
 
+/** The calibrated rates already include coordination and typical waits. */
+export function estimateCounts(normal: number, heavy: number, m: Model, week: number) {
+  const cases = normal + heavy, points = normal + heavy * m.heavyPoints, tokens = points * m.tokensPerPoint;
+  return { cases, points, tokens, hours: cases * m.minutesPerCase / 60, weekPct: tokens / week * 100 };
+}
+
 /** `heavy` / `light`: case IDs a person has judged, which win over the words of the Action. */
 export function estimate(rows: CaseRow[], m: Model, week: number, by: { heavy?: Set<string>; light?: Set<string> } = {}): Estimate {
   const heavy = rows.filter(r => by.heavy?.has(r.ID) || (!by.light?.has(r.ID) && isHeavy(r))).map(r => r.ID);
-  const points = rows.length + heavy.length * (m.heavyPoints - 1), tokens = points * m.tokensPerPoint;
-  return { cases: rows.length, heavy, points, tokens, hours: rows.length * m.minutesPerCase / 60, weekPct: tokens / week * 100 };
+  return { ...estimateCounts(rows.length - heavy.length, heavy.length, m, week), heavy };
 }

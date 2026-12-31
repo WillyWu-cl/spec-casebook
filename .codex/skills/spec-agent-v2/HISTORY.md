@@ -18,6 +18,7 @@ and request names were moved out of the skill files into this file and `library/
 
 | Date | Rule | What showed it |
 |---|---|---|
+| 2026-12-30 | A segment brief counts only for the run its opening sentence names (`lib/run-ledger.ts` briefOwners) | AIGC Watermark Android R9 ran beside iOS R5; six R5 briefs said not to touch R9, so `run-compare.ts` gave R9 their agents: 52.4M weighted tokens in its cases instead of 34.4M. Found by the user's parallel Codex analysis |
 | 2026-12-07 | run: segments cut by what each row needs, not by Section | Reel Creator AI Transition Android R1: TC-050 (a fixed-ratio template, step 2 checks the generated result) sat in the Preview-page segment R1-b, while generations ran only in R1-c, so its step 2 had to wait a segment |
 | 2026-12-04 | Started from a Jira ticket: its PM and Design links, text and attachments are the spec (`jira-ticket.ts`, reading-the-spec › *Jira ticket as the spec*) | User, with PDRA-700 / PDRA-701 (Reel Creator templates): the ticket's 「Figma PM Spec」 and 「Figma Design Final」 fields carry the links the description leaves out |
 | 2026-10-22 | New rows go where they belong; rounds list changed rows in their stage segments | User, REQ-033 (rounds also REQ-034) |

@@ -13,6 +13,13 @@
 // names the case → its ISS → filed_bugcodes.json) and `known` (dedupe.txt: the existing ticket a Fail row repeats);
 // any other eBug code in the row's Actual or Disposition is `mentioned`. Links use the eCL address the ebug-tr-filer
 // skill prescribes (HandleMainEbug.asp?BugCode=).
+// A Blocked case too (a tester's wish, 2026-12-31: one missing control gave 1 Fail and 2 Blocked, and only the Fail
+// showed its ticket): the eBug it is blocked behind, from the same links (a draft's Report step names blocked rows in
+// brackets; a dedupe.txt line or ebugs/case-bugs.json names them like any row) or named in its recorded reason. Every
+// eBug carries what eCL said at the last 「Refresh eBugs」 (`status`) and where that leaves the case (`state`:
+// lib/closed-bugs.ts › bugState), so the page can list the cases to run again once a bug is fixed. A Blocked row the
+// run log put down to something else (test-data, observability, a question) waits on no eBug: the table's links for it
+// are an earlier failure's (29 of 65 linked Blocked rows on 2026-12-31), so only a code its own reason names is shown.
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { networkInterfaces } from 'node:os';
@@ -24,8 +31,8 @@ import { thumbOf } from './lib/hub.ts';
 import { ROOT, arg, assertIds, readManifest, readTable, tableDir } from './lib/library.ts';
 import { zhCaseText } from './lib/zh.ts';
 import { withShared } from './lib/page-shared.ts';
-import { bugsOf, settledBy } from './lib/closed-bugs.ts';
-import { isFinding } from './lib/results.ts';
+import { bugState, bugsOf, settledBy, statusOf } from './lib/closed-bugs.ts';
+import { DISPOSITIONS, isBlocked, isFinding } from './lib/results.ts';
 
 const [feature, platform] = process.argv.slice(2);
 assertIds(feature, platform);
@@ -105,8 +112,10 @@ function ebugIndex() {
 
 function buildData(link: (abs: string) => string) {
   // a Fail's eBugs: what this page reads from the batches, and every other link the Dashboard counts by (lib/closed-bugs.ts)
-  const indexed = ebugIndex(), linked = bugsOf(feature, platform);
-  const ebugsOf = (run: string, id: string, text: string, carried: string) => { const list = indexed(run, id, text); for (const code of linked(id)) if (!list.some(b => b.code.toUpperCase() === code)) list.push({ code, kind: 'known', ...indexed.info(code) }); return list; };
+  const indexed = ebugIndex(), linked = bugsOf(feature, platform), status = statusOf(feature, platform);
+  const ebugsOf = (run: string, id: string, text: string, links = true) => { const list = indexed(run, id, text).filter(b => links || b.kind === 'mentioned'); if (links) for (const code of linked(id)) if (!list.some(b => b.code.toUpperCase() === code)) list.push({ code, kind: 'known', ...indexed.info(code) });
+    return list.map(b => { const s = status(b.code); return { ...b, status: s, state: bugState(s) }; }); };
+  const elsewhere = DISPOSITIONS.filter(x => x !== 'defect');   // what a Blocked row is put down to when no defect blocks it
   const draft = draftOf(), csv = draft ? join(table, 'drafts', draft, 'draft.csv') : join(table, 'cases.csv');
   const cases = existsSync(csv) ? readTable(csv).filter(r => !draft || r.Change !== 'removed') : [];
   const row = new Map(cases.map(r => [r.ID, r]));
@@ -132,7 +141,7 @@ function buildData(link: (abs: string) => string) {
         pre: t?.Precondition ?? '', prio: t?.Priority ?? '', action: r.Action || t?.Action || '', expected: r['Expected Result'] || t?.['Expected Result'] || '',
         result: r.Result || 'Not run', disp: r.Disposition ?? '', actual: r.Actual ?? '', carried: r.Carried ?? '', why: blocked[id]?.note ?? '', group: blocked[id]?.group ?? '',
         zh: zh[id] && (!r.Action || r.Action === t?.Action) ? zh[id] : undefined,
-        shots, files: other, ebugs: isFinding(r.Result) ? ebugsOf(d, id, `${r.Actual ?? ''} ${r.Disposition ?? ''}`, r.Carried ?? '') : [] });
+        shots, files: other, ebugs: isFinding(r.Result) ? ebugsOf(d, id, `${r.Actual ?? ''} ${r.Disposition ?? ''}`) : isBlocked(r.Result) ? ebugsOf(d, id, `${r.Actual ?? ''} ${r.Disposition ?? ''} ${blocked[id]?.note ?? ''}`, !elsewhere.includes((r.Disposition ?? '').trim())) : [] });
     }
     if (!latest.size) continue;
     const list = [...latest.values()].sort((a, b) => a.seg.localeCompare(b.seg, 'en', { numeric: true }) || a.id.localeCompare(b.id, 'en', { numeric: true }));

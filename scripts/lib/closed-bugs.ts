@@ -11,7 +11,9 @@
 // every Propose… / QA Propose…, RDResolved, BuildResolved, TRCreated, NeedMoreInfo and the other working states keep the
 // case Fail (ProposeNAB until eCL says NAB); Cancelled, CreatorClose and NotReproducible count as Pass as above.
 // Only a Fail is settled this way, and a UI Difference, which follows its eBugs as a Fail does (user, 2026-12-30;
-// lib/results.ts). A Blocked case stays Blocked: nobody has seen it pass.
+// lib/results.ts). A Blocked case stays Blocked: nobody has seen it pass. It is linked to the eBug it is blocked
+// behind like a Fail is (the links below take any row a batch names), so the Dashboard counts that eBug, once, and
+// Results shows it with its status (`statusOf`, `bugState`).
 // Rulings made on the eBug review page count the same way (user, 2026-12-16), read from the batch that holds them:
 //   - a draft entry's disposition 「已修正（重驗）」 (fixed and verified again before filing) → `fixed`, for a failure
 //     recorded no later than the batch's day
@@ -163,6 +165,21 @@ export function bugsOf(feature: string, platform: string): (id: string) => strin
   const t = tableLinks(feature, platform);
   return id => [...new Set((t?.links.get(id) ?? []).map(l => l.code))];
 }
+
+/** For one table: an eBug's status, as eCL said it at the last 「Refresh eBugs」, else as it was when the table filed
+ *  it, else '' (an existing ticket nobody has read yet). */
+export function statusOf(feature: string, platform: string): (code: string) => string {
+  const t = tableLinks(feature, platform);
+  return code => bugStatus(code.toUpperCase())?.status ?? t?.filed.get(code.toUpperCase()) ?? '';
+}
+// Where an eBug stands for a case that waits on it (a tester's wish, 2026-12-31: a Blocked case shows the eBug it is
+// blocked behind, and the cases to run again are found once the bug is fixed):
+//   - `fixed`: RD resolved it, a build or a TR holds the fix, or it is Close: its cases can be run again
+//   - `ended`: finished in eCL with no fix (NAB, Cancelled, Won't fix, Not reproducible, CreatorClose, External issue)
+//   - `open`: everything else, an unread ticket too: still waiting
+const FIX_READY = ['rdresolved', 'buildresolved', 'trcreated', 'close', 'closed'];
+export type BugState = 'open' | 'fixed' | 'ended';
+export const bugState = (status: string): BugState => { const s = status.trim().toLowerCase(); return !s ? 'open' : FIX_READY.includes(s) ? 'fixed' : isOpenStatus(s) ? 'open' : 'ended'; };
 
 // a ruling stands whenever it was made; a fix or 「not reproducible」 only settles a failure recorded before it
 const RULED = ['nab', 'cancelled', 'canceled', 'creatorclose'];

@@ -1,11 +1,11 @@
 {
   "measured": "2026-12-30",
   "heavyPoints": 4,
-  "tokensPerPoint": 86000,
-  "overhead": 0.13,
+  "tokensPerPoint": 84000,
+  "overhead": 0.09,
   "minutesPerCase": 1.85,
   "tokenRange": [
-    0.7,
+    0.5,
     1.8
   ],
   "timeRange": [
@@ -27,5 +27,39 @@
     "pdr/reel-creator-ai-transition/android/runs/2026-12-16-r7-full",
     "pdr/reel-creator-opus/android/runs/2026-12-16-r5-full"
   ],
-  "source": "Every Claude full run in the current run format from 2026-12-14 to 2026-12-24: 9 runs of 5 tables, one of them iOS, each table weighing the same. Tokens are weighted (input 1, cache write 1.25, cache read 0.1, output 5) and include the orchestrator (overhead: median of 12 runs over the segment agents alone). The ranges are actual / estimate when each table is forecast from the other four, rounded outward. Provisional: check each new run with scripts/effort.ts check and refit when there are more."
+  "source": "Every Claude full run in the current run format from 2026-12-14 to 2026-12-24: 9 runs of 5 tables, one of them iOS, each table weighing the same. Tokens are weighted (input 1, cache write 1.25, cache read 0.1, output 5) and include the orchestrator (overhead: median of these 9 runs, 3-24%: the dispatching sessions' own messages from the first segment to the last result, over the segment agents). The ranges are actual / estimate when each table is forecast from the other four, rounded outward. Refitted the same day, after run-compare stopped counting agents briefed for another run (AIGC Watermark Android R9 went from 52.4M to 34.4M). Provisional: check each new run with scripts/effort.ts check and refit when there are more.",
+  "spec": {
+    "casesPerScenario": 1.5,
+    "casesPerRoute": 4,
+    "source": "Blind spec readings of 13 Android features on 2026-12-30 (6 PowerDirector, 7 PhotoDirector), set against their finished tables, entry rows apart: geometric means 1.52 and 4.05. Forecasting each feature from the others, case counts were off by 26% on average (41% without the two factors), actual / estimate 0.6-2.0. For the four features with runs: tokens 33% (41% before), phone time 21% (45% before). Three of the six route counts came from readings that had seen case ids of the finished table."
+  },
+  "capacity": {
+    "claude": {
+      "pctPer100Cases": 3.1,
+      "pctRange": [
+        1.7,
+        4.6
+      ],
+      "hoursPer100Cases": 3.44,
+      "hoursRange": [
+        2.8,
+        4.4
+      ],
+      "stepsPerCase": 2.7
+    },
+    "codex": {
+      "pctPer100Cases": 3.6,
+      "pctRange": [
+        2.3,
+        4.9
+      ],
+      "hoursPer100Cases": 3.09,
+      "hoursRange": [
+        2.9,
+        3.3
+      ],
+      "stepsPerCase": 2.4
+    },
+    "source": "Cases really executed (carried and MUI rows left out), each table weighing the same. Claude: the basis runs above, 5 tables, a 6.25x seat's week; each run's own orchestrator use as measured in place of the median overhead. Codex: 4 runs of 2 tables (AI Music 2026-12-24 R2, AI Transition 2026-12-14 R4, 2026-12-15 R6, 2026-12-16 R8), cut to the run's own window, GPT-6.3 Astra, 2.593M weighted tokens (its own weights) per 1% of the Business week. On those same two tables Claude used 2.6%. Hours are active phone time on one phone."
+  }
 }

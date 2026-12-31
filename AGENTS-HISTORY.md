@@ -1015,3 +1015,19 @@ belongs to no skill.
   existing tickets (on the day: AI Mini Drama Android 13 / 45 became 41 / 132). The run's own files were on the
   hub, not on the computer the change was made on: it was checked against the hub's Dashboard data and a fixture
   with the wish's figures (`scripts/PAGES.md` › *Existing eBugs in the Dashboard's eBug figures*).
+- **A Blocked case shows the eBug it is blocked behind (2026-12-31).** A tester's wish from the Dashboard's Wishlist
+  (kind: Dashboard improvement), pasted to the agent by the user with no other words, the day after the wish above
+  and about the same run: the PowerDirector Mac build has no Local filter, which gave 1 Fail and 2 Blocked, all
+  three on one existing ticket; only a Fail could be linked to an eBug. Asked for: a Blocked case linked to its eBug,
+  showing why it is blocked, the bug's status and its link; a filter, so the cases to test again are found once the
+  bug is fixed; and each bug counted once. What was found: the link files already took any row (a Report step's
+  brackets, a dedupe line, `case-bugs.json`) and the Dashboard already counted each linked ticket once; Results
+  alone dropped the eBugs of every row that was not a Fail or a UI Difference, and no skill told the agent to write
+  a blocked row into the link. Built: Results shows them, with the status and an 「eBug」 menu, and the skills say
+  where a blocked row is written. The agent's own choices, for the user to correct: 「fixed」 is RDResolved,
+  BuildResolved, TRCreated or Close; a row Blocked as `test-data`, `observability` or a question shows no linked
+  eBug, because the library's own data had 29 such rows whose link was an earlier failure's; a ticket only named
+  in a reason is shown and counted in no figure; the Dashboard itself got no new figure for Blocked. Not seen on
+  the wish's own run: its files are on the hub, and its two Blocked rows name no ticket, so they show the eBug
+  only once the batch's line (or `case-bugs.json`) names them (`scripts/PAGES.md` › *A Blocked case and the eBug it
+  is blocked behind*).

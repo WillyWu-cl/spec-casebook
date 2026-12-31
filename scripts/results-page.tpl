@@ -37,6 +37,7 @@ h1 { font: 750 var(--fs-2xl) var(--display); margin: 0; letter-spacing: -0.01em;
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink) }
 .chip .n { font: var(--fs-xs) var(--mono); opacity: 0.8 }
 select, input[type="search"] { font: var(--fs-md) var(--body); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); padding: 6px 8px; min-width: 0 }
+select { max-width: 100% }
 input[type="search"] { flex: 1 1 200px }
 label.only { font-size: var(--fs-sm); color: var(--muted); display: inline-flex; gap: 6px; align-items: center }
 .count { font: var(--fs-sm) var(--mono); color: var(--muted) }
@@ -87,7 +88,13 @@ a.bug:hover { border-color: var(--fail); color: var(--fail) }
 /* What happened, for a failed case (user, 2026-11-25): first the problems, one line per eBug the case belongs to (its
    title in full, the ticket, how it is linked), then what the run recorded, one line per step when it names steps */
 .prob, .steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px }
-.prob li { overflow-wrap: anywhere }
+.prob li { overflow-wrap: anywhere; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline }
+.prob .pt { flex: 1 1 18em; min-width: 0 }
+/* an eBug's status in eCL, a tag at the right of its line (2026-12-31): red while the case still waits on it, green once
+   a fix is there, muted when it ended with no fix or was never read */
+.prob .st { margin-left: auto; font: 600 var(--fs-xs) var(--mono); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 1px 6px; white-space: nowrap; color: var(--muted) }
+.prob .st.open { color: var(--fail) } .prob .st.fixed { color: var(--pass) }
+.problem > h4.by { margin-top: 10px }
 .prob .kd { font: var(--fs-xs) var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); white-space: nowrap }
 .prob .none { color: var(--muted) }
 .prob .bug { white-space: nowrap }
@@ -130,7 +137,7 @@ html:has(dialog.lb[open]) { overflow: hidden }
   </header>
   <div class="tools" id="tools">
     <div class="trow"><span id="rchips" class="cb-cluster" role="group" aria-label="Result"></span><span class="end"><span class="count" id="count" role="status" aria-live="polite"></span><label class="only"><input type="checkbox" id="compact"> <span id="compactl"></span></label></span></div>
-    <div class="trow"><select id="seg" aria-label="Segment"></select><select id="disp" aria-label="Disposition"></select><select id="ev" aria-label="Evidence"></select><input type="search" id="q" autocomplete="off"></div>
+    <div class="trow"><select id="seg" aria-label="Segment"></select><select id="disp" aria-label="Disposition"></select><select id="ev" aria-label="Evidence"></select><select id="bug" aria-label="eBug" hidden></select><input type="search" id="q" autocomplete="off"></div>
   </div>
   <div class="list" id="list"></div>
 </div>
@@ -154,10 +161,14 @@ const T = {
     shown: (n, m) => `${n} of ${m}`, pre: 'Precondition', action: 'Action', expected: 'Expected result', actual: 'What happened', why: 'Blocked because',
     files: 'Other evidence', none: 'No case matches these filters.', noRuns: 'No run has recorded results yet (runs/*/results.csv).', runFail: n => `Could not read 「${n}」 from the server: the sign-in may have ended, or the server stopped. Reload the page to try again.`,
     review: 'cases', plan: 'progress', runPlan: 'Progress of this run', spec: 'coverage', report: 'report.md in the run folder', at: 'recorded', prio: 'priority', needs: 'needs', shot: 'screenshots',
-    aria: { lang: 'Language', rchips: 'Result', seg: 'Segment', disp: 'Disposition', ev: 'Evidence', lb: 'Screenshot', lbprev: 'Previous screenshot', lbnext: 'Next screenshot', lbclose: 'Close' },
+    aria: { lang: 'Language', rchips: 'Result', seg: 'Segment', disp: 'Disposition', ev: 'Evidence', bug: 'eBug', lb: 'Screenshot', lbprev: 'Previous screenshot', lbnext: 'Next screenshot', lbclose: 'Close' },
     problem: 'Problem', problems: 'Problems', seen: 'What the run recorded', ebug: 'eBug', kind: { filed: 'filed from this run', known: 'existing ticket', mentioned: 'named in the result' }, noBug: 'No eBug linked', held: 'PM question · not filed', withBug: 'With an eBug',
     kindT: { filed: 'Filed from this run: the eBug draft names this case as a report step.', known: 'An existing ticket this failure repeats (the batch\'s dedupe list), so no new eBug was filed.', mentioned: 'An eBug code named in the recorded result.' },
     noBugT: 'No filed batch names this case and its result names no eBug code.',
+    blockedBy: 'Blocked behind', kindTB: { filed: 'Filed from this run: the eBug draft names this case as blocked behind the failure it reports.', known: 'An existing ticket this case is blocked behind (the batch\'s dedupe list, or the table\'s case links).', mentioned: 'An eBug code named in the recorded reason.' },
+    unread: 'status not read', stateT: { open: 'Still waiting for a fix in eCL.', fixed: 'Fixed in eCL: RD resolved it, a build or a TR holds the fix, or it is closed.', ended: 'Finished in eCL with no fix.', none: 'Nobody has read this ticket from eCL yet: 「Refresh eBugs」 on the Dashboard reads it.' },
+    retestP: { Blocked: 'The eBugs this case waits on are fixed or finished in eCL: run it again on a build that has the fix.', Fail: 'The eBugs of this case are fixed or finished in eCL: check it again on a build that has the fix.' }, retestTag: 'check again',
+    allBugs: 'All eBugs', retestF: n => `To check again: eBug fixed (${n})`, bugGroup: { open: n => `Waiting for a fix (${n})`, fixed: n => `Fixed: check its cases again (${n})`, ended: n => `Ended with no fix (${n})` }, bugOpt: (code, status, n) => `${code} · ${status} · ${n} ${n === 1 ? 'case' : 'cases'}`,
     closedH: { fixed: 'eBug closed: counted as Pass', ruled: 'eBug ruled not a bug: counted as Pass' }, closedTag: { fixed: 'eBug closed', ruled: 'eBug ruled not a bug' },
     ruledH: { fixed: 'Fixed and verified again: counted as Pass', ruled: 'Ruled not a bug: counted as Pass' }, ruledTag: { fixed: 'fixed, verified', ruled: 'ruled not a bug' },
     closedP: { fixed: (was, run) => `${run} recorded ${was}, and the case has not been run since. Every eBug it failed on is closed in eCL (the fix was verified), so it counts as Pass.`,
@@ -172,10 +183,14 @@ const T = {
     shown: (n, m) => `${n} / ${m}`, pre: '前置條件', action: '操作', expected: '預期結果', actual: '實際情況', why: '受阻原因',
     files: '其他證據', none: '沒有符合篩選條件的案例。', noRuns: '還沒有任何執行記錄結果（runs/*/results.csv）。', runFail: n => `無法從伺服器讀取「${n}」：登入可能已過期，或伺服器已停止。請重新載入頁面再試一次。`,
     review: '案例', plan: '進度', runPlan: '這次執行的進度', spec: '覆蓋率', report: '執行資料夾內的 report.md', at: '記錄於', prio: '優先度', needs: '需要', shot: '張截圖',
-    aria: { lang: '語言', rchips: '結果', seg: '段落', disp: '歸類', ev: '證據', lb: '截圖', lbprev: '上一張截圖', lbnext: '下一張截圖', lbclose: '關閉' },
+    aria: { lang: '語言', rchips: '結果', seg: '段落', disp: '歸類', ev: '證據', bug: 'eBug', lb: '截圖', lbprev: '上一張截圖', lbnext: '下一張截圖', lbclose: '關閉' },
     problem: '問題', problems: '問題', seen: '執行紀錄', ebug: 'eBug', kind: { filed: '本次執行開立', known: '既有單', mentioned: '結果中提及' }, noBug: '未連結 eBug', held: 'PM 問題 · 未開單', withBug: '有 eBug 的',
     kindT: { filed: '本次執行開立：eBug 草稿把此案例列為報告步驟。', known: '此失敗重複的既有單（該批的去重清單），因此沒有另開新單。', mentioned: '記錄的結果中提到的 eBug 編號。' },
     noBugT: '沒有任何已開立的批次列出此案例，結果中也沒有 eBug 編號。',
+    blockedBy: '受阻於', kindTB: { filed: '本次執行開立：eBug 草稿把此案例列為受該失敗阻擋。', known: '此案例受阻於這張既有單（該批的去重清單，或表格的案例連結）。', mentioned: '記錄的受阻原因中提到的 eBug 編號。' },
+    unread: '狀態未讀取', stateT: { open: 'eCL 上仍在等待修正。', fixed: 'eCL 上已修正：RD 已解決、版本或 TR 已含修正，或已關閉。', ended: 'eCL 上已結案，沒有修正。', none: '還沒有人從 eCL 讀取這張單：在總覽按「重新整理 eBug」讀取。' },
+    retestP: { Blocked: '此案例所等的 eBug 在 eCL 都已修正或結案：請在含修正的版本上補測。', Fail: '此案例的 eBug 在 eCL 都已修正或結案：請在含修正的版本上再確認。' }, retestTag: '可補測',
+    allBugs: '全部 eBug', retestF: n => `可補測：eBug 已修正（${n}）`, bugGroup: { open: n => `等待修正（${n}）`, fixed: n => `已修正：可補測其案例（${n}）`, ended: n => `未修正即結案（${n}）` }, bugOpt: (code, status, n) => `${code} · ${status} · ${n} 個案例`,
     closedH: { fixed: 'eBug 已關閉：計為通過', ruled: 'eBug 判定非 bug：計為通過' }, closedTag: { fixed: 'eBug 已關閉', ruled: 'eBug 判定非 bug' },
     ruledH: { fixed: '已修正並重驗：計為通過', ruled: '判定非 bug：計為通過' }, ruledTag: { fixed: '已修正重驗', ruled: '判定非 bug' },
     ruledP: { fixed: (was, run) => `${run} 記錄為${RES_ZH[was] ?? was}，之後沒有再執行。eBug 審核時此問題已修正並重驗，因此沒有開單，計為通過。`,
@@ -221,12 +236,23 @@ function problems(c) {
     const li = [...x.bugs.map(b => { const e = c.ebugs.find(y => y.code === b.code); return `<li>${e?.title ? `<span class="pt">${esc(e.title)}</span> ` : ''}<a class="bug" href="${ECL(b.code)}" target="_blank" rel="noopener noreferrer">${esc(b.code)}</a> <span class="kd">${esc(b.status)}</span></li>`; }),
       ...(x.rulings ?? []).map(r => `<li><span class="pt">${bugs(r.text)}</span>${r.entry ? ` <span class="kd">${esc(r.entry)}</span>` : ''}</li>`)];
     return `<div class="problem Pass"><h4>${BUG_ICON}${t(`${by}H`)[x.state]}</h4><p>${esc(t(`${by}P`)[x.state](x.was, c.fromName ?? ''))}</p><ul class="prob">${li.join('')}</ul></div>`; }
-  if (c.result === 'Blocked' && c.why) return `<div class="problem Blocked"><h4>${t('why')}</h4><p>${esc(c.why)}${c.group ? ` <span class="disp">${esc(c.group)}</span>` : ''}</p></div>`;
+  // a blocked case (2026-12-31): why, in the run's words (the reason written for it, else the first sentence
+  // recorded), then the eBugs it is blocked behind, each with its status in eCL
+  if (c.result === 'Blocked') { const why = c.why || (c.ebugs.length ? firstSentence(c.actual) : '');
+    if (!why && !c.ebugs.length) return '';
+    return `<div class="problem Blocked">${why ? `<h4>${t('why')}</h4><p>${bugs(why)}${c.why && c.group ? ` <span class="disp">${esc(c.group)}</span>` : ''}</p>` : ''}${c.ebugs.length ? `<h4${why ? ' class="by"' : ''}>${BUG_ICON}${t('blockedBy')}</h4><ul class="prob">${c.ebugs.map(b => bugLine(c, b)).join('')}</ul>${retestLine(c)}` : ''}</div>`; }
   if (!FINDING.includes(c.result)) return '';
-  const li = c.ebugs.map(b => `<li title="${esc(t('kindT')[b.kind])}">${b.title ? `<span class="pt">${esc(b.title)}</span> ` : ''}<a class="bug" href="${ECL(b.code)}" target="_blank" rel="noopener noreferrer">${esc(b.code)}</a> <span class="kd">${esc(t('kind')[b.kind])}</span></li>`);
-  const body = li.length ? `<ul class="prob">${li.join('')}</ul>` : `<p>${bugs(firstSentence(c.actual)) || '—'}</p><div class="sub" title="${esc(t('noBugT'))}">${esc(c.disp === 'question' ? t('held') : t('noBug'))}</div>`;
+  const li = c.ebugs.map(b => bugLine(c, b));
+  const body = li.length ? `<ul class="prob">${li.join('')}</ul>${retestLine(c)}` : `<p>${bugs(firstSentence(c.actual)) || '—'}</p><div class="sub" title="${esc(t('noBugT'))}">${esc(c.disp === 'question' ? t('held') : t('noBug'))}</div>`;
   return `<div class="problem${c.result === 'UI Difference' ? ' UIDifference' : ''}"><h4>${BUG_ICON}${li.length > 1 ? t('problems') : t('problem')}</h4>${body}</div>`;
 }
+// one eBug of a failed or blocked case: its title, the ticket, how it is linked, and its status in eCL at the right
+const bugLine = (c, b) => { const st = b.status ? b.state ?? 'open' : 'none';
+  return `<li title="${esc(t(c.result === 'Blocked' ? 'kindTB' : 'kindT')[b.kind])}">${b.title ? `<span class="pt">${esc(b.title)}</span> ` : ''}<a class="bug" href="${ECL(b.code)}" target="_blank" rel="noopener noreferrer">${esc(b.code)}</a> <span class="kd">${esc(t('kind')[b.kind])}</span> <span class="st ${st}" title="${esc(t('stateT')[st])}">${esc(b.status || t('unread'))}</span></li>`; };
+// A case to check again (2026-12-31): failed or blocked, with eBugs, none of them still waiting in eCL and at least one
+// fixed. One whose tickets all ended with no fix is not: nothing changed in the app, so it needs a ruling, not a run.
+const retest = c => (c.result === 'Blocked' || FINDING.includes(c.result)) && c.ebugs.length > 0 && c.ebugs.every(b => b.status && b.state !== 'open') && c.ebugs.some(b => b.state === 'fixed');
+const retestLine = c => retest(c) ? `<div class="sub">${esc(t('retestP')[c.result === 'Blocked' ? 'Blocked' : 'Fail'])}</div>` : '';
 // what the run recorded: a result that names its steps ("Step 1 (…): … pass. Step 2: … defect …") reads one line per
 // step, a step that passed marked ✓ and one the text calls a defect, a failure or a PM question ✕; anything else as written
 const STEP = /^steps? \d/i;
@@ -238,7 +264,9 @@ function recorded(c) {
 }
 
 // ev: the Evidence filter, one of '', 'shots' (with screenshots), 'bug' (with an eBug), 'nobug' (failed with no eBug)
-let run = null, res = 'attention', seg = '', disp = '', q = '', ev = '', focus = '', shots = [], at = 0;
+// bug: the eBug filter (2026-12-31), '' or one eBug's code (its failed and blocked cases), or 'retest' (the cases to
+// check again, above)
+let run = null, res = 'attention', seg = '', disp = '', q = '', ev = '', bug = '', focus = '', shots = [], at = 0;
 // every case shows its whole record (user, 2026-11-06); Compact list folds them to one line each. flip: the cases opened
 // or closed by hand against that, kept across redraws
 let compact = false; try { compact = !!localStorage.getItem('results-compact'); } catch (e) {}
@@ -305,10 +333,20 @@ function tools() {
   // Evidence (user, 2026-12-03: three checkboxes made one choice); screenshots only where some are on this computer
   const evs = [['', t('anyEv')], ...(cs.some(c => c.shots.length) || ev === 'shots' ? [['shots', t('only')]] : []), ['bug', t('withBug')], ['nobug', t('noBugF')]];
   $('ev').innerHTML = evs.map(([v, l]) => `<option value="${v}"${v === ev ? ' selected' : ''}>${esc(l)}</option>`).join('');
+  // eBug: every ticket the run's failed and blocked cases are linked to, by where it stands in eCL, with how many
+  // cases wait on it; first the cases to check again. Shown when the run has a linked eBug.
+  const of = new Map();
+  for (const c of cs) if (c.result === 'Blocked' || FINDING.includes(c.result)) for (const b of c.ebugs) { const k = b.code.toUpperCase(), e = of.get(k) ?? of.set(k, { code: k, status: b.status, state: b.status ? b.state ?? 'open' : 'open', n: 0 }).get(k); e.n++; }
+  const opt = e => `<option value="${esc(e.code)}"${e.code === bug ? ' selected' : ''}>${esc(t('bugOpt')(e.code, e.status || t('unread'), e.n))}</option>`;
+  const groups = ['fixed', 'open', 'ended'].map(st => { const es = [...of.values()].filter(e => e.state === st).sort((a, b) => a.code.localeCompare(b.code)); return es.length ? `<optgroup label="${esc(t('bugGroup')[st](es.length))}">${es.map(opt).join('')}</optgroup>` : ''; }).join('');
+  $('bug').hidden = !of.size && !bug;
+  $('bug').innerHTML = `<option value="">${t('allBugs')}</option><option value="retest"${bug === 'retest' ? ' selected' : ''}>${esc(t('retestF')(cs.filter(retest).length))}</option>${groups}`
+    + (bug && bug !== 'retest' && !of.has(bug) ? `<option value="${esc(bug)}" selected>${esc(t('bugOpt')(bug, t('unread'), 0))}</option>` : '');
 }
 const match = c => (res === 'all' || (res === 'attention' ? attn(c.result) : res === 'other' ? isOther(c.result) : c.result === res)) && (!seg || c.seg === seg) && (!disp || c.disp === disp) && (ev !== 'shots' || c.shots.length)
   && (ev !== 'bug' || c.ebugs.length) && (ev !== 'nobug' || (FINDING.includes(c.result) && !c.ebugs.length))
-  && (!q || [c.id, c.section, c.action, c.expected, ...Object.values(c.zh ?? {}), c.actual, c.why, c.disp, ...c.ebugs.flatMap(b => [b.code, b.title])].join(' ').toLowerCase().includes(q));
+  && (!bug || (bug === 'retest' ? retest(c) : c.ebugs.some(b => b.code.toUpperCase() === bug)))
+  && (!q || [c.id, c.section, c.action, c.expected, ...Object.values(c.zh ?? {}), c.actual, c.why, c.disp, ...c.ebugs.flatMap(b => [b.code, b.title, b.status])].join(' ').toLowerCase().includes(q));
 function cardBody(c) {
   const links = [PAGES.review && `<a href="${esc(PAGES.review)}#${encodeURIComponent(c.id)}">${t('review')} →</a>`,
     PAGES.plan && `<a href="${esc(planOf(run) || PAGES.plan)}#case=${encodeURIComponent(c.id)}">${t('plan')} →</a>`,
@@ -329,7 +367,7 @@ const oneLine = c => { const s = String(((FINDING.includes(c.result) || c.closed
   const x = m ? m[0] : s; return x.length > 170 ? `${x.slice(0, 169)}…` : x; };
 function card(c) {
   const k = klass(c.result), on = isOpen(c.id), bug = c.ebugs[0];
-  return `<details class="case ${k}${c.id === focus ? ' focus' : ''}" id="c-${esc(c.id)}" data-id="${esc(c.id)}"${on ? ' open' : ''}><summary><span class="cid">${esc(c.id)}</span><span class="res ${k}"${c.result === 'UI Difference' ? ` title="${esc(resName(c.result))}"` : ''}>${esc(c.result === 'UI Difference' && L !== 'zh' ? 'UI diff' : resName(c.result))}</span><span class="one">${esc(oneLine(c))}</span><span class="facts">${c.from ? `<span class="disp" title="${esc(c.from)}">${t('from')} ${esc(c.fromName)}</span>` : ''}<span class="sec">${esc(ZT(c, 'section'))}</span>${c.prio ? `<span class="disp">${t('prio')} ${esc(c.prio)}</span>` : ''}${c.needs ? `<span class="disp">${t('needs')} ${esc(c.needs)}</span>` : ''}${c.disp ? `<span class="disp">${esc(c.disp)}</span>` : ''}${c.closed ? `<span class="disp">${esc(t(c.closed.bugs.length ? 'closedTag' : 'ruledTag')[c.closed.state])}</span>` : ''}</span>${bug ? `<a class="bug" href="${ECL(bug.code)}" target="_blank" rel="noopener noreferrer">${esc(bug.code)}</a>${c.ebugs.length > 1 ? `<span class="disp">+${c.ebugs.length - 1}</span>` : ''}` : ''}</summary><div class="cbody">${on ? cardBody(c) : ''}</div></details>`;
+  return `<details class="case ${k}${c.id === focus ? ' focus' : ''}" id="c-${esc(c.id)}" data-id="${esc(c.id)}"${on ? ' open' : ''}><summary><span class="cid">${esc(c.id)}</span><span class="res ${k}"${c.result === 'UI Difference' ? ` title="${esc(resName(c.result))}"` : ''}>${esc(c.result === 'UI Difference' && L !== 'zh' ? 'UI diff' : resName(c.result))}</span><span class="one">${esc(oneLine(c))}</span><span class="facts">${c.from ? `<span class="disp" title="${esc(c.from)}">${t('from')} ${esc(c.fromName)}</span>` : ''}<span class="sec">${esc(ZT(c, 'section'))}</span>${c.prio ? `<span class="disp">${t('prio')} ${esc(c.prio)}</span>` : ''}${c.needs ? `<span class="disp">${t('needs')} ${esc(c.needs)}</span>` : ''}${c.disp ? `<span class="disp">${esc(c.disp)}</span>` : ''}${c.closed ? `<span class="disp">${esc(t(c.closed.bugs.length ? 'closedTag' : 'ruledTag')[c.closed.state])}</span>` : ''}${retest(c) ? `<span class="disp">${esc(t('retestTag'))}</span>` : ''}</span>${bug ? `<a class="bug" href="${ECL(bug.code)}" target="_blank" rel="noopener noreferrer">${esc(bug.code)}</a>${c.ebugs.length > 1 ? `<span class="disp">+${c.ebugs.length - 1}</span>` : ''}` : ''}</summary><div class="cbody">${on ? cardBody(c) : ''}</div></details>`;
 }
 function list() {
   if (!run) { $('list').innerHTML = `<p class="empty">${t('noRuns')}</p>`; $('count').textContent = ''; return; }
@@ -352,7 +390,7 @@ const VIEW = `results-view:${D.feature}:${D.platform}`;
 function saveView() {
   const u = new URLSearchParams();
   if (run && run !== FIRST()) u.set('run', run.id);
-  for (const [k, v] of [['res', res === 'attention' ? '' : res], ['seg', seg], ['disp', disp], ['q', $('q').value.trim()]]) if (v) u.set(k, v);
+  for (const [k, v] of [['res', res === 'attention' ? '' : res], ['seg', seg], ['disp', disp], ['ebug', bug], ['q', $('q').value.trim()]]) if (v) u.set(k, v);
   if (ev) u.set({ shots: 'shots', bug: 'bugs', nobug: 'nobug' }[ev], '1');
   const s = u.toString();
   try { history.replaceState(history.state, '', location.pathname + (s ? `?${s}` : '') + location.hash); sessionStorage.setItem(VIEW, s); } catch (e) {}
@@ -365,6 +403,7 @@ async function loadView() {
   res = u.get('res') || 'attention'; seg = u.get('seg') ?? ''; disp = u.get('disp') ?? '';
   $('q').value = u.get('q') ?? ''; q = $('q').value.trim().toLowerCase();
   ev = u.has('nobug') ? 'nobug' : u.has('bugs') ? 'bug' : u.has('shots') ? 'shots' : '';
+  bug = u.get('ebug') ?? ''; if (bug !== 'retest') bug = bug.toUpperCase();
 }
 function render() { header(); tools(); list(); }
 // screenshot viewer, a modal <dialog> (2026-12-28): arrows step through the case's screenshots, Esc or a click beside
@@ -384,9 +423,10 @@ $('disp').onchange = e => { disp = e.target.value; list(); };
 let qT = 0;
 $('q').oninput = e => { q = e.target.value.trim().toLowerCase(); clearTimeout(qT); qT = setTimeout(list, 120); };
 $('ev').onchange = e => { ev = e.target.value; list(); };
+$('bug').onchange = e => { bug = e.target.value; list(); };
 $('run').onchange = async e => { const r = ALL()[+e.target.value];
   if (!await have(r)) { header(); return; }   // the picker goes back to the run shown, with the note saying why
-  run = r; seg = disp = ''; flip.clear(); render(); };
+  run = r; seg = disp = bug = ''; flip.clear(); render(); };
 $('list').addEventListener('toggle', e => { const d = e.target; if (!d.matches?.('details.case')) return; const id = d.dataset.id;
   if (d.open === compact) flip.add(id); else flip.delete(id);
   if (d.open) { const c = run.cases.find(x => x.id === id), b = d.querySelector('.cbody'); if (c && !b.firstChild) b.innerHTML = cardBody(c); } }, true);
@@ -402,7 +442,7 @@ async function showCase() {
   const r = want?.ids.includes(focus) ? want : D.runs.find(r => r.ids.includes(focus)); if (!r) return;
   if (!await have(r)) { header(); return; }
   if (compact) flip.add(focus); else flip.delete(focus);
-  run = r; res = 'all'; seg = disp = q = ev = ''; $('q').value = '';
+  run = r; res = 'all'; seg = disp = q = ev = bug = ''; $('q').value = '';
   render(); document.getElementById(`c-${focus}`)?.scrollIntoView({ block: 'start' });
 }
 const setLang = l => { L = l; try { localStorage.setItem('spec-agent-v2-lang', l); } catch (e) {} render(); };

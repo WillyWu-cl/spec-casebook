@@ -1,6 +1,8 @@
 // How much AI usage and phone time a run of a table will take, before it starts, and how close that was afterwards
 // (user, 2026-12-30; the `test-effort` skill). Reading only: it changes no table, run or model.
 // Usage:
+//   node scripts/effort.ts spec <platform> --scope <file.json|-> [--json]
+//     a rough estimate from the spec reader's scenario and entry-route counts, before any draft, table or run
 //   node scripts/effort.ts <product>/<feature> <platform> [--csv <cases.csv>] [--cases TC-001,TC-002]
 //        [--heavy TC-003] [--light TC-004] [--list] [--json]
 //     the approved table (or --csv, a draft's), its MUI rows left out; --cases takes a part of it; --heavy / --light
@@ -15,18 +17,20 @@ import { basename, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { readRecords } from './lib/csv.ts';
 import { estimate, readModel, weeklyTokens, type CaseRow } from './lib/effort.ts';
+import { estimateSpec } from './lib/spec-effort.ts';
 import { ROOT, assertIds, tableDir } from './lib/library.ts';
 import { SEAT } from './lib/settings.ts';
 import { readCalibration } from './lib/usage-estimate.ts';
 
-const USAGE = 'Usage: node scripts/effort.ts <product>/<feature> <platform> [--csv <cases.csv>] [--cases IDs] [--heavy IDs] [--light IDs] [--list] [--json]\n       node scripts/effort.ts check <run dir> [--json]';
+const USAGE = 'Usage: node scripts/effort.ts <product>/<feature> <platform> [--csv <cases.csv>] [--cases IDs] [--heavy IDs] [--light IDs] [--list] [--json]\n       node scripts/effort.ts spec <platform> --scope <file.json|-> [--json]\n       node scripts/effort.ts check <run dir> [--json]';
 const fail = (s: string): never => { console.error(s); process.exit(2); };
 const { values: opt, positionals: pos } = (() => {
   try {
-    return parseArgs({ allowPositionals: true, options: { csv: { type: 'string' }, cases: { type: 'string' }, heavy: { type: 'string' }, light: { type: 'string' }, list: { type: 'boolean' }, json: { type: 'boolean' } } });
+    return parseArgs({ allowPositionals: true, options: { scope: { type: 'string' }, csv: { type: 'string' }, cases: { type: 'string' }, heavy: { type: 'string' }, light: { type: 'string' }, list: { type: 'boolean' }, json: { type: 'boolean' } } });
   } catch (e) { return fail(`${(e as Error).message}\n${USAGE}`); }
 })();
 if (pos.length !== 2) fail(USAGE);
+if (pos[0] !== 'spec' && opt.scope !== undefined) fail('--scope is only for spec estimates.');
 
 const model = readModel(), week = weeklyTokens(readCalibration(), SEAT);
 const M = (n: number) => `${(n / 1e6).toFixed(1)}M`, h = (n: number) => `${n.toFixed(1)} h`;
@@ -54,7 +58,33 @@ const notes = (a: Actual) => [
   ...(a.noRecord ? [`${a.noRecord} cases have no token record: the real figure is higher`] : []),
 ];
 
-if (pos[0] === 'check') {
+if (pos[0] === 'spec') {
+  const scope = opt.scope || fail(USAGE);
+  if (Object.keys(opt).some(k => k !== 'scope' && k !== 'json')) fail(USAGE);
+  if (scope === '-' && process.stdin.isTTY) fail('Pipe the spec group JSON array to --scope - or use --scope <file.json>.');
+  try {
+    const raw = readFileSync(scope === '-' ? 0 : scope, 'utf8').replace(/^\uFEFF/, '');
+    const forecast = estimateSpec(JSON.parse(raw), pos[1], model, week);
+    if (opt.json) console.log(JSON.stringify({ ...forecast, seat: SEAT }, null, 2));
+    else {
+      const { groups, low, likely, high, planning } = forecast;
+      const tokens = (n: number) => n < 1e6 ? Math.round(n).toLocaleString('en-US') : M(n);
+      const hours = (n: number) => n < 1 ? `${+(n * 60).toFixed(1)} min` : h(n);
+      const pct = (n: number) => n > 0 && n < 0.01 ? '<0.01%' : `${n.toFixed(2)}%`;
+      console.log(`Spec estimate · Claude · ${forecast.platform} · one functional run`);
+      console.log('  Scope     scenarios + entry routes = expected cases (heavy) / weighted tokens / active phone time / estimated weekly share');
+      for (const [label, s] of [['Low', low], ['Likely', likely], ['High', high]] as const)
+        console.log(`  ${label.padEnd(9)} ${s.scenarios} + ${s.routes} = ${s.cases} (${s.heavy}) / ${tokens(s.tokens)} / ${hours(s.hours)} / ${pct(s.weekPct)}`);
+      const { low: a, high: b } = planning;
+      console.log(`  Planning range including model variation: ${tokens(a.tokens)}–${tokens(b.tokens)} weighted tokens, ${hours(a.hours)}–${hours(b.hours)}, ${pct(a.weekPct)}–${pct(b.weekPct)} of a ${SEAT}× seat's week.`);
+      for (const g of groups) console.log(`  ${g.source} — normal ${g.normal.join('/')}, heavy ${g.heavy.join('/')}${g.routes[2] ? `, routes ${g.routes.join('/')}` : ''}${g.extraMinutes[2] ? `, extra wait ${g.extraMinutes.join('/')} min` : ''}`);
+      console.log(`  With Codex instead: about ${pct(forecast.codex.weekPct)} of its week, ${hours(forecast.codex.hours)} (from the case count alone, two tables measured).`);
+      console.log('  ' + forecast.assumption);
+    }
+  } catch (e) {
+    fail(e instanceof SyntaxError ? 'Invalid JSON. Supply the scope array described in the test-effort skill.' : (e as Error).message);
+  }
+} else if (pos[0] === 'check') {
   const dir = resolve(pos[1]);
   if (!existsSync(join(dir, 'results.csv'))) fail(`No results.csv in ${pos[1]}`);
   if (usedCodex(dir)) fail('This run used Codex: the model is fitted on Claude runs only.');

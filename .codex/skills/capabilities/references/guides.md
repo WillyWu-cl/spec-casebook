@@ -257,7 +257,11 @@ below). For one capability's software: `node scripts/install.ts <its id> --apply
 
 - **Pick it when** you plan a run or a seat's week and need the AI tokens and phone hours in advance.
   - What a finished run used → `run-analysis`. In-app credits → `credits`.
-- **Set up once** with Node. Nothing else is needed for a forecast from a table.
+- **Set up once** with Node. A linked spec also requires read access to its source.
+- **Before a table exists**, give [test-effort](../../test-effort/SKILL.md) the spec and phone platform.
+  The agent counts independent scenarios by source and supplies the low, likely and high scope to
+  `node scripts/effort.ts spec <platform> --scope - --json`. It reports a rough Claude execution estimate
+  and its assumptions without creating a draft or starting a run.
 - **Use** "How many tokens and hours will this table take?" Run
   `node scripts/effort.ts <product>/<feature> <platform>`, with `--csv` for a draft's table. It prints the cases,
   the heavy ones, tokens, share of the week and phone time, each with its range, and the last full run's real figures.

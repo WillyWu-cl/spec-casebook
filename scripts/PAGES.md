@@ -786,6 +786,27 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   list is saved in a summary. A summary saved before this is not out of date for it alone (`existing_counted`,
   `isStale`); one saved since goes out of date when an existing ticket is linked or closed
   (`scripts/test/existing-bugs.test.ts`).
+- **A Blocked case and the eBug it is blocked behind (a tester's wish, 2026-12-31).** One missing control gave a Mac
+  run 1 Fail and 2 Blocked, all on one existing ticket; only the Fail showed it, since Results gave eBugs to failed
+  cases alone. **Results** now gives a Blocked case its eBugs from the same links as a Fail's (a draft entry's Report
+  step names blocked rows in brackets, `TC-044 (TC-045, TC-102)`; a `dedupe.txt` line or `ebugs/case-bugs.json`
+  names them like any row; a code in the recorded reason shows as 「named in the result」). Its Problem block reads
+  「Blocked because」 (the reason written for it, else the first sentence recorded) then 「Blocked behind」, one line
+  per eBug. A Blocked row the run log put down to something else (`test-data`, `observability`, `question`,
+  `spec-addition`) is not waiting on an eBug: the table's links for it are an earlier failure's, so only a code its
+  own reason names is shown (29 of the 65 linked Blocked rows in the library that day). **Status.** Every eBug line,
+  a Fail's too, ends with a tag of what eCL said at the last 「Refresh eBugs」 (else its status when the table filed
+  it, else 「status not read」): red while the case waits on it, green once a fix is there (RDResolved, BuildResolved,
+  TRCreated, Close), muted when it ended with no fix (`lib/closed-bugs.ts` `bugState`). **Filter.** An 「eBug」 menu
+  beside Evidence, shown when the run has a linked eBug: every ticket by where it stands (fixed, waiting, ended with
+  no fix) with its status and how many failed and blocked cases wait on it, and first 「To check again: eBug fixed」,
+  the failed and blocked cases whose eBugs are none of them waiting and at least one fixed; such a case says so in
+  its Problem block and carries a 「check again」 tag. One whose tickets all ended with no fix is not listed: nothing
+  changed in the app, so it needs a ruling, not a run. The choice is kept in the address (`ebug=<code>` or
+  `ebug=retest`). A Blocked case stays Blocked whatever its eBugs say: nobody has seen it pass. **Count.** The
+  Dashboard's eBug figures already took every link, so a ticket that failed and blocked rows name counts once (above);
+  a code only named in a reason is in no figure, as for a Fail (`scripts/results-page.ts` header,
+  `scripts/test/blocked-bugs.test.ts`).
 - **UI diff and Observation; other results; unreviewed tables (user, 2026-12-30, after a colleague's feedback).** A
   desktop run recorded outside the run log held 「UI Difference」 on 12 and 「Observation」 on 8 of its 76 cases, and its
   table had not been saved: the Dashboard showed nothing for it, and Results gave those 20 no chip. The user made the
@@ -845,7 +866,8 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   per step, is highlighted too; a Fail's recorded text starts with the problem sentence (`run.md` step 2,
   `scripts/results-page.ts`).
 - **eBugs on Results (user, 2026-11-04).** A failed case on the Results page links its eBugs (filed from the run,
-  the existing ticket it repeats, or named in the result) to eCL (`scripts/results-page.ts` header).
+  the existing ticket it repeats, or named in the result) to eCL (`scripts/results-page.ts` header); a Blocked case links the
+  eBug it is blocked behind since 2026-12-31 (*A Blocked case and the eBug it is blocked behind*).
 - **Live pages (user, 2026-10-28).** `scripts/pages.ts` serves Cases, Progress, Results, Coverage and Design with one
   shared tab bar holding the only language switch. `+ Add case` takes free text; the agent turns open notes into rows
   (`SKILL.md` step 4, New-case notes). No new tabs without asking (user, 2026-11-04: keep the pages few and readable);

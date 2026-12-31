@@ -93,7 +93,7 @@ language, English or Traditional Chinese.
 | Run analysis and optimization | Inspect usage, time, waits and outcomes, or review tool calls in Claude transcripts | `scripts/run-compare.ts`, `scripts/run-log.ts`, `scripts/run-calls.ts` | `run-analysis` |
 | Run analysis and optimization | Preview routes to replay and check what carrying known failures forward could miss | `scripts/replay.ts`, `scripts/carry-check.ts` | `replay` |
 | Run analysis and optimization | Estimate the in-app credits needed for remaining cases or one segment | `scripts/credits.ts` | `credits` |
-| Run analysis and optimization | Forecast the AI tokens, share of a seat's week and phone time of a run before it starts, and check the forecast afterwards | `test-effort` | `effort` |
+| Run analysis and optimization | Estimate AI tokens, share of a seat's week and phone time while reading a spec or from a table, and check the forecast afterwards | `test-effort` | `effort` |
 | Run analysis and optimization | Compare completed runs for managers in a bilingual HTML report | `spec-agent-v2` (run comparison) | `run-comparison` |
 | Bugs, verifies and reports | Draft eBugs from a run's failures and show them on a review page | `ebug-draft-generator` | `ebugs` |
 | Bugs, verifies and reports | Dedupe, format-check and file the reviewed eBugs on a TR | `ebug-tr-filer` | `ebugs` |
@@ -138,7 +138,7 @@ When a goal could belong to two capabilities, this is how they divide. The full 
 | Usage and time for a run or selected cases | `run-analysis` | `run-comparison` (a management report) |
 | What a repeat run could reuse | `replay` | Continuing the current run from its checkpoint |
 | In-app credits needed before testing | `credits` | `run-analysis` (AI usage and time) |
-| AI tokens and phone time a run will need, before it starts | `effort` | `run-analysis` (what a run used), `credits` (in-app credits) |
+| AI tokens and phone time from a spec or table, before testing | `effort` | `run-analysis` (what a run used), `credits` (in-app credits) |
 | Android translations from a local build alone | `mui-strings` | `mui` (also checks on-screen layout) |
 | Only translations and truncation | the MUI phase (on request only) | a full run (it never includes MUI) |
 | To know whether the app looks like the Design | `figma` conformance | a run (that checks what the feature does) |
@@ -288,10 +288,11 @@ When a goal could belong to two capabilities, this is how they divide. The full 
 - Say "How many app credits will the remaining cases need?"
 
 **Test effort** (`test-effort`)
-- Forecasts a run's AI tokens, share of a seat's week and phone time from the table's cases, with a range.
-- Bring: the feature and platform. A draft works too (`--csv`).
+- Forecasts AI tokens, share of a seat's week and active phone time, with ranges.
+- Bring a spec and mobile platform. The agent estimates the paths and evidence needed before any table exists.
+  A draft (`--csv`) or approved table also works.
 - Stays yours: the plan and the budget. The forecast is provisional and starts nothing.
-- Say: "How many tokens and hours will this table take?" `node scripts/effort.ts <product>/<feature> <platform>`
+- Say "Estimate one test pass from this spec before drafting cases." For a table, use `node scripts/effort.ts <product>/<feature> <platform>`.
 
 **Management comparison** ([spec-agent-v2 guide](../spec-agent-v2/references/run-comparison.md))
 - Bring: completed runs and the comparisons to make. The agent uses the Progress estimates and run evidence.
