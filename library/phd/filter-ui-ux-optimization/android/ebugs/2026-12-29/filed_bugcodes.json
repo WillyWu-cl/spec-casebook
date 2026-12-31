@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "creator": "WILLY_WU",
+    "creators_read_back": [
+      "WILLY_WU"
+    ],
+    "token_owner": "",
+    "method": "api",
+    "tr": "TR261223-0009",
+    "server": "Test",
+    "version": "20.20.0",
+    "build": "202612221949",
+    "filed_on": "2026-12-29"
+  },
+  "bugs": [
+    {
+      "bugcode": "PHA262026P0338",
+      "short": "PHD-A 20.20.0 - [AIFound] Filter: 「Favorites」 opens 「Trending」 when no style is a favorite",
+      "status": "Assigned",
+      "severity": 3,
+      "priority": 3,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "created": "2026-12-29T16:49:45",
+      "build": "202612221949",
+      "tr": "TR261223-0009",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.20",
+      "assignee": "LAURA_KUAN",
+      "handler": "LAURA_KUAN",
+      "version": "20.20.0",
+      "bug_source": "QA",
+      "reproduce": "3/3",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap Edit\n3. Select a photo\n4. Tap Enhance\n5. Tap Filter\n6. Tap 「Favorites」\n7. Check the result\n\nResult:\nThe strip moves to the first Trending style and 「Trending」 is highlighted.\n摘要：沒有收藏時點「Favorites」，會跳到並反白「Trending」。\n{20.20.0_filt01_empty_favorites.jpg}\n\nExpect Result:\n「Favorites」 is highlighted, even when it holds no style.\n摘要：即使沒有收藏，也應反白「Favorites」。\n\nNote:\nDevice: Google Pixel 8a / Android 16\nSpec Link: UX Issues, Filter: favorite hint & apply users’ image board (the mockups draw 「Favorites」 as a selectable first category; the empty state is not defined) -\nhttps://www.figma.com/design/NacadNfWFAGglU880DupER/?node-id=14763-2198\n<Claude Reviewed>",
+      "attachments": [
+        "20.20.0_filt01_empty_favorites.jpg"
+      ],
+      "key": "ISS-FILT-01",
+      "iss": "ISS-FILT-01",
+      "feature": "",
+      "problem_type": ""
+    },
+    {
+      "bugcode": "PHA262026P0339",
+      "short": "PHD-A 20.20.0 - [AIFound] Filter: HDR 05 thumbnail of the user photo does not match the applied result",
+      "status": "NewCreated",
+      "severity": 2,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "created": "2026-12-29T16:50:33",
+      "build": "202612221949",
+      "tr": "TR261223-0009",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.20",
+      "assignee": null,
+      "handler": "JANE_LAI",
+      "version": "20.20.0",
+      "bug_source": "QA",
+      "reproduce": "2/2",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap Edit\n3. Select a photo\n4. Tap Enhance\n5. Tap Filter\n6. Turn on 「Use your image in thumbnails」\n7. Tap 「HDR 05」\n8. Check the result\n\nResult:\nThe thumbnail is washed out with a pink top; the photo turns deep red with strong contrast.\n摘要：HDR 05 縮圖泛白、上衣粉紅，套用後卻是深紅、強對比。\n{20.20.0_filt02_hdr05_portrait.jpg}\n{20.20.0_filt02_hdr05_second_photo.jpg}\n\nExpect Result:\nThe thumbnail looks like the photo with the filter applied, as Vlogger 02 does.\n摘要：縮圖應與套用後的結果相近，如 Vlogger 02。\n\nNote:\nDevice: Google Pixel 8a / Android 16\nSpec Link: UX Issues, Filter: favorite hint & apply users’ image board (with the switch on, thumbnails show the user photo with each filter) -\nhttps://www.figma.com/design/NacadNfWFAGglU880DupER/?node-id=14763-2198\n<Claude Reviewed>",
+      "attachments": [
+        "20.20.0_filt02_hdr05_portrait.jpg",
+        "20.20.0_filt02_hdr05_second_photo.jpg"
+      ],
+      "key": "ISS-FILT-02",
+      "iss": "ISS-FILT-02",
+      "feature": "",
+      "problem_type": ""
+    },
+    {
+      "bugcode": "PHA262026P0340",
+      "short": "PHD-A 20.20.0 - [AIFound] Filter: Thumbnails stay on stock images after the network returns, switch still on",
+      "status": "NewCreated",
+      "severity": 3,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "created": "2026-12-29T16:50:41",
+      "build": "202612221949",
+      "tr": "TR261223-0009",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.20",
+      "assignee": null,
+      "handler": "JANE_LAI",
+      "version": "20.20.0",
+      "bug_source": "QA",
+      "reproduce": "2/2",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap Edit\n3. Select a photo\n4. Tap Enhance\n5. Tap Filter\n6. Turn off the network\n7. Scroll to 「Travel」\n8. Turn on 「Use your image in thumbnails」\n9. Turn on the network\n10. Wait 20 seconds\n11. Check the result\n\nResult:\nThe switch is on, but the visible thumbnails stay on stock images with download arrows.\n摘要：恢復網路後 toggle 仍為 ON，縮圖卻停在 stock 圖與下載箭頭。\n{20.20.0_filt03_reconnect.jpg}\n\nExpect Result:\nThe visible styles download and their thumbnails show the user photo.\n摘要：可見的 style 應自動下載，縮圖換成使用者照片。\n\nNote:\nDevice: Google Pixel 8a / Android 16\nSpec Link: UX Issues, Filter: favorite hint & apply users’ image board (with the switch on, the filters load automatically; recovery from offline is not defined) -\nhttps://www.figma.com/design/NacadNfWFAGglU880DupER/?node-id=14763-2198\n<Claude Reviewed>",
+      "attachments": [
+        "20.20.0_filt03_reconnect.jpg"
+      ],
+      "key": "ISS-FILT-03",
+      "iss": "ISS-FILT-03",
+      "feature": "",
+      "problem_type": ""
+    },
+    {
+      "bugcode": "PHA262026P0341",
+      "short": "PHD-A 20.20.0 - [AIFound][JPN][KOR][DEU][FRA] Filter: 「Use your image in thumbnails」 is not translated",
+      "status": "NewCreated",
+      "severity": 3,
+      "priority": 5,
+      "belong": "PC-Doc",
+      "creator": "WILLY_WU",
+      "created": "2026-12-29T16:50:49",
+      "build": "202612221949",
+      "tr": "TR261223-0009",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.20",
+      "assignee": null,
+      "handler": "JACKMH_LIN",
+      "version": "20.20.0",
+      "bug_source": "QA",
+      "reproduce": "4/4",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Change the app language to Japanese in Android Settings\n3. Return to the APP\n4. Tap Edit\n5. Select a photo\n6. Tap Enhance\n7. Tap Filter\n8. Check the result\n\nResult:\nThe label is in English in Japanese, Korean, German and French.\n摘要：日、韓、德、法四語的 toggle 文字仍為英文。\n{20.20.0_filt04_not_translated.jpg}\n\nExpect Result:\nThe label is shown in the app language, as in the other six languages.\n摘要：應顯示各語系的翻譯，如其他六語。\n\nNote:\nDevice: Google Pixel 8a / Android 16\nMUI: translation — JPN, KOR, DEU, FRA\nSpec Link: UX Issues, Filter: favorite hint & apply users’ image board (the switch label 「use your image in thumbnails」) -\nhttps://www.figma.com/design/NacadNfWFAGglU880DupER/?node-id=14763-2198\n<Claude Reviewed>",
+      "attachments": [
+        "20.20.0_filt04_not_translated.jpg"
+      ],
+      "key": "ISS-FILT-04",
+      "iss": "ISS-FILT-04",
+      "feature": "",
+      "problem_type": ""
+    }
+  ],
+  "dispositions": {}
+}

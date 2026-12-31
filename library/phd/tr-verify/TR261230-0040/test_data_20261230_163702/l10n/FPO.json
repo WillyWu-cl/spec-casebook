@@ -1,0 +1,73 @@
+{
+ "col": "FPO",
+ "loc": "fil-PH",
+ "templates": 935,
+ "newyear": 21,
+ "order": "global",
+ "chips": [
+  "Bagong Taon",
+  "Portrait",
+  "Creative",
+  "Pasko",
+  "Collage",
+  "Makeup"
+ ],
+ "chips_want": [
+  "Bagong Taon",
+  "",
+  "",
+  "Pasko",
+  "",
+  "Makeup"
+ ],
+ "chips_ok": false,
+ "fields": {
+  "40318": [
+   "Pagbati"
+  ],
+  "40326": [
+   "Pagbati",
+   "Pangalan"
+  ],
+  "40327": [
+   "Pagbati",
+   "Pangalan"
+  ],
+  "40338": [
+   "Karakter na Kanji"
+  ]
+ },
+ "fields_want": {
+  "40318": [
+   "Pagbati"
+  ],
+  "40326": [
+   "Pagbati",
+   "Pangalan"
+  ],
+  "40327": [
+   "Pagbati",
+   "Pangalan"
+  ],
+  "40338": [
+   "Karakter na Kanji"
+  ]
+ },
+ "fields_ok": true,
+ "defaults": {
+  "40318": [
+   "Happy New Year"
+  ],
+  "40326": [
+   "明けましておめでとうございます",
+   "鈴木 翔太・結衣"
+  ],
+  "40327": [
+   "あけましておめでとうございます",
+   "山田 花子"
+  ],
+  "40338": [
+   "休"
+  ]
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "col": "TRK",
+ "locale": "tr-TR",
+ "nav_ok": true,
+ "strip_seen": 25,
+ "items": [
+  {
+   "rank": 1,
+   "content": "Disco DJ",
+   "expected": "Disko ateşi",
+   "app": "Disko ateşi",
+   "strip_pos": 3,
+   "match": true,
+   "app_name_belongs_to": "Disco DJ",
+   "crop": "l10n/TRK_1.png"
+  },
+  {
+   "rank": 2,
+   "content": "Ukiyo-e Surf",
+   "expected": "Ukiyo-e sörf",
+   "app": "Kılıç sallama",
+   "strip_pos": 4,
+   "match": false,
+   "app_name_belongs_to": "Saber Swing",
+   "crop": "l10n/TRK_2.png"
+  },
+  {
+   "rank": 3,
+   "content": "NYC Night Run",
+   "expected": "NY gece turu",
+   "app": "NY gece turu",
+   "strip_pos": 5,
+   "match": true,
+   "app_name_belongs_to": "NYC Night Run",
+   "crop": "l10n/TRK_3.png"
+  },
+  {
+   "rank": 4,
+   "content": "Saber Swing",
+   "expected": "Kılıç sallama",
+   "app": "Kahraman dönüşümü",
+   "strip_pos": 23,
+   "match": false,
+   "app_name_belongs_to": "Hero Morph",
+   "crop": "l10n/TRK_4.png"
+  },
+  {
+   "rank": 5,
+   "content": "Hero Morph",
+   "expected": "Kahraman dönüşümü",
+   "app": "Ukiyo-e sörf",
+   "strip_pos": 24,
+   "match": false,
+   "app_name_belongs_to": "Ukiyo-e Surf",
+   "crop": "l10n/TRK_5.png"
+  }
+ ],
+ "names_present": true,
+ "pass": false
+}

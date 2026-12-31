@@ -1,0 +1,60 @@
+{
+ "col": "ko",
+ "locale": "ko-KR",
+ "nav_ok": true,
+ "strip_seen": 15,
+ "items": [
+  {
+   "rank": 1,
+   "content": "Ukiyo-e Surf",
+   "expected": "우키요에 서핑",
+   "app": "광검 휘두르기",
+   "strip_pos": 1,
+   "match": false,
+   "app_name_belongs_to": "Saber Swing",
+   "crop": "l10n/ko_1.png"
+  },
+  {
+   "rank": 2,
+   "content": "Disco DJ",
+   "expected": "디스코 나이트",
+   "app": "디스코 나이트",
+   "strip_pos": 7,
+   "match": true,
+   "app_name_belongs_to": "Disco DJ",
+   "crop": "l10n/ko_2.png"
+  },
+  {
+   "rank": 3,
+   "content": "NYC Night Run",
+   "expected": "뉴욕 나이트 질주",
+   "app": "뉴욕 나이트 질주",
+   "strip_pos": 8,
+   "match": true,
+   "app_name_belongs_to": "NYC Night Run",
+   "crop": "l10n/ko_3.png"
+  },
+  {
+   "rank": 4,
+   "content": "Hero Morph",
+   "expected": "히어로 변신",
+   "app": "우키요에 서핑",
+   "strip_pos": 11,
+   "match": false,
+   "app_name_belongs_to": "Ukiyo-e Surf",
+   "crop": "l10n/ko_4.png"
+  },
+  {
+   "rank": 5,
+   "content": "Saber Swing",
+   "expected": "광검 휘두르기",
+   "app": "히어로 변신",
+   "strip_pos": 14,
+   "match": false,
+   "app_name_belongs_to": "Hero Morph",
+   "crop": "l10n/ko_5.png"
+  }
+ ],
+ "names_present": true,
+ "pass": false
+}

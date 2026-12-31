@@ -1,0 +1,21 @@
+
+2 of 2 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[Event-Tracking-Recheck-01] PHD-A 20.19.7 - [AIAgent] AI Photos: Tracking: AI Hair Color / Try-On / Group Shot taps send no AIMagicStudio_Feature_Tap
+      feature='AI Photos'  terms=['AI Photos', 'Photos']  searched 72 candidate(s)
+    ! 73%  OPEN      PHA262026P0258  PHD-A 20.20.0 - [AIAgent] AI Photos: Tracking: AIMagicStudio_Feature_Appear never sent f
+              shares phrase "aimagicstudio feature", phrase "group shot", phrase "hair color"
+
+[Event-Tracking-Recheck-02] PHD-A 20.19.7 - [AIAgent] Video: Tracking: Video_Room_Appear from My AI Artwork reports stale from "Launcher_Shortcut"
+      feature='Video'  labels=['launcher shortcut']  terms=['Video']  searched 259 candidate(s)
+    ! 44%  closed    PHA242024-0736  PHD-A 19.3.0 - Makeup: The [Undo/Redo/Compare] buttons in Edit Room appear in Makeup aft
+              shares label "launcher shortcut", phrase "room appear"
+              why Close: old ASP ticket, no comment API — `bug PHA242024-0736 --log`
+    ! 22%  OPEN      PHA262026P0274  PHD-A 20.20.0 - [AIAgent] Video Editing: Tracking: Video_Result_Save video_duration is m
+              shares phrase "tracking video"
+    ! 22%  OPEN      PHA262026P0131  PHD-A 20.19.0 - [AIAgent][UI] Reel_Creator: Launcher shortcut and AI Videos card still r
+              shares label "launcher shortcut"
+    ! 22%  OPEN      PHA262026P0296  PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Launcher shortcut reads 「Batch Editing」, no
+              shares label "launcher shortcut"
+
+== Open in the pool on 20.19.7: 0 ticket(s) of 326 searched. Judge every entry against each one; the ranking above misses rewordings.

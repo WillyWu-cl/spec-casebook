@@ -1,0 +1,32 @@
+12-30 16:27:49.322 20881 21224 D ts5     : queryImageToVideoCategoryCMSDataFromServer Exception: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null ob
+12-30 16:27:49.332 20881 20881 D VRI[ImageToVideoActivity]@b5e55dc: mThreadedRenderer.initializeIfNeeded()#2 mSurface={isValid=true 0xb400007c0a2a3800}
+12-30 16:27:49.332 20881 20881 D InputMethodManagerUtils: startInputInner - Id : 0
+12-30 16:27:49.332 20881 20881 I InputMethodManager: startInputInner - IInputMethodManagerGlobalInvoker.startInputOrWindowGainedFocus
+12-30 16:27:49.333 20881 20881 D InsetsController: hide(ime())
+12-30 16:27:49.333 20881 20881 I ImeTracker: com.cyberlink.photodirector:217d23bd: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-30 16:27:49.334 20881 21205 D InputTransport: Input channel constructed: 'ClientS', fd=218
+12-30 16:27:49.415 20881 21216 D fq5     : insert successfully inserted data into ImageToVideoCustomModelContract DB. content: audioSettingToServer=vendor modelDescription=高品質映像とダイナミックな動きで
+12-30 16:27:49.415 20881 21216 D fq5     : プロモード: 高品質、詳細な仕上がり contentVer=2 noRefund=0 usageType=free vendorToServer=Pixverse promptCharLimit=2000 actionIdInfo=[{"Attr1":[],"Attr2":["720p",
+12-30 16:27:49.416 20881 21216 D fq5     : insert successfully inserted data into ImageToVideoCustomModelContract DB. content: audioSettingToServer=vendor modelDescription=一貫したキャラクター、シネマティ
+12-30 16:27:49.416 20881 21216 D fq5     : プロモード: 高品質、詳細な仕上がり contentVer=2 noRefund=0 usageType=purchase vendorToServer=Alibaba promptCharLimit=25000 actionIdInfo=[{"Attr1":[],"Attr2":["72
+12-30 16:27:49.417 20881 21216 D fq5     : insert successfully inserted data into ImageToVideoCustomModelContract DB. content: audioSettingToServer=vendor modelDescription=映画のような映像と滑らかなストー
+12-30 16:27:49.417 20881 21216 D fq5     : プロモード: 高品質、詳細な仕上がり contentVer=2 noRefund=0 usageType=purchase vendorToServer=Alibaba promptCharLimit=25000 actionIdInfo=[{"Attr1":[],"Attr2":["72
+12-30 16:27:49.418 20881 21216 D fq5     : insert successfully inserted data into ImageToVideoCustomModelContract DB. content: audioSettingToServer=vendor modelDescription=長く詳細なプロンプトにも正確に従
+12-30 16:27:49.418 20881 21216 D fq5     : プロモード: 高品質、詳細な仕上がり contentVer=2 noRefund=0 usageType=free vendorToServer=Kling promptCharLimit=22000 actionIdInfo=[{"Attr1":[],"Attr2":["480p","1
+--
+12-30 16:27:51.036 20881 20957 E c       : initImageToVideoDataList error: TEMPLATE_CONTENT_LIST_EMPTY
+12-30 16:27:51.036 20881 20957 E c       : java.lang.IllegalStateException: TEMPLATE_CONTENT_LIST_EMPTY
+12-30 16:27:51.036 20881 20957 E c       : 	at i8.t(SourceFile:2)
+12-30 16:27:51.036 20881 20957 E c       : 	at com.cyberlink.photodirector.pages.imageToVideo.c.c(SourceFile:433)
+12-30 16:27:51.036 20881 20957 E c       : 	at com.cyberlink.photodirector.pages.imageToVideo.ImageToVideoActivityViewModel$initImageToVideoDataList$2.invokeSuspend(SourceFile:69)
+12-30 16:27:51.036 20881 20957 E c       : 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(SourceFile:7)
+12-30 16:27:51.036 20881 20957 E c       : 	at cw3.run(SourceFile:113)
+12-30 16:27:51.036 20881 20957 E c       : 	at yw4.run(SourceFile:610)
+12-30 16:27:51.036 20881 20957 E c       : 	at lm9.run(SourceFile:2)
+12-30 16:27:51.036 20881 20957 E c       : 	at ta3.run(SourceFile:87)
+12-30 16:27:51.044 20881 20881 I Dialog  : mIsDeviceDefault = false, mIsSamsungBasicInteraction = false, isMetaDataInActivity = false
+12-30 16:27:51.046 20881 20881 I DecorView: setWindowBackground: isPopOver=false color=ff010102 d=android.graphics.drawable.NinePatchDrawable@f22c6d1
+12-30 16:27:51.046 20881 20881 I DecorView: setWindowBackground: isPopOver=false color=0 d=android.graphics.drawable.ColorDrawable@1088536
+12-30 16:27:51.047 20881 20881 I WindowManager: WindowManagerGlobal#addView, ty=2, view=com.android.internal.policy.DecorView{6fb5c37 V.ED..... R.....I. 0,0-0,0}[ImageToVideoActivity], caller=android.view.WindowManagerIm
+12-30 16:27:51.047 20881 20881 D ViewRootImpl: desktopMode is false
+12-30 16:27:51.047 20881 20881 I ViewRootImpl: dVRR is disabled

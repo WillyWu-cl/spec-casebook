@@ -1,0 +1,48 @@
+{
+ "すべて:新年": {
+  "expected": 8,
+  "app": 8,
+  "diff": [],
+  "new_in_list": [],
+  "new_flag_mismatch": []
+ },
+ "すべて:祭り": {
+  "expected": 12,
+  "app": 12,
+  "diff": [],
+  "new_in_list": [],
+  "new_flag_mismatch": []
+ },
+ "すべて:ライフ": {
+  "expected": 12,
+  "app": 12,
+  "diff": [],
+  "new_in_list": [
+   [
+    "Disco DJ",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "すべて:楽しい": {
+  "expected": 12,
+  "app": 12,
+  "diff": [],
+  "new_in_list": [
+   [
+    "Ukiyo-e Surf",
+    true
+   ],
+   [
+    "NYC Night Run",
+    true
+   ],
+   [
+    "Saber Swing",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ }
+}

@@ -124,4 +124,4 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   (`run.md` › *Before a run*).
 - **Event-tracking scope (user, 2026-12-23).** Before testing a tracking sheet, ask the tester by menu: (1) only rows RD
   ticked and QA has not (no RD tick, no test; 2026-12-23), ticking each passing row's QA cell after the run, or (2) everything, ticks untouched
-  (`qa_log_check/SKILL.md` step 0 and step 7).
+  (`qa_log_check/SKILL.md` step 0 and step 7), unless the product's profile turns the question off (2026-12-29).

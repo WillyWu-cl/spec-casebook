@@ -1,0 +1,7 @@
+# PhotoDirector Android 20.19.7.v202612231145 (90201970), Google Pixel 8a, Test server, Free. [PHD-A][UMA] lines (Mixpanel copies identical), 2026-12-23.
+# Before this: the Batch Editing launcher shortcut (TC-103, 12:53:51 BatchEdit_Room_Appear from Launcher_Shortcut). Then Mine > My Artwork > Recent > Video > 5 s video > Save & Share > Add Sticker (12:57:20) > sticker, text, music > export.
+2026-12-23 12:53:51.689  7698  7698 I [PHD-A][UMA]: BatchEdit_Room_Appear:{"subscription_plan":"free","from":"Launcher_Shortcut","photo_count":"3"}
+2026-12-23 12:56:33.050  7698  7698 I [PHD-A][UMA]: Credit_View_Appear:{"subscription_plan":"free","from":"tabBar_mine_credit"}
+2026-12-23 12:57:10.246  7698  7698 I [PHD-A][UMA]: SavePage_Xpromo_Appear:{"subscription_plan":"free","pdrm_install":"TRUE"}
+2026-12-23 12:57:20.940  7698  7698 I [PHD-A][UMA]: Video_Room_Appear:{"subscription_plan":"free","from":"Launcher_Shortcut"}
+2026-12-23 12:59:17.321  7698  7698 I [PHD-A][UMA]: Video_Result_Save:{"subscription_plan":"free","used_fonts":["I.Ngaan"],"video_duration":"5042","used_text_backgrounds":[],"used_features":["text","sticker","music"],"used_stickers":[],"used_text_styles":["default_Template_03_1_1"],"used_music":["Between Grooves"],"used_text_bubbles":[],"used_animated_stickers":["tw_cartoon_smile"],"from":"Launcher_Shortcut"}

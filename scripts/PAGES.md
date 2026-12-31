@@ -557,6 +557,12 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   2026-12-03):** a sheet row with only an OS (「iOS」, no GM date, no version) starts a block of that OS not scheduled
   yet, whose items are left out instead of joining the release above it; an item with its own OS goes only to that OS's
   release; a version listed again with no items keeps its GM date (`lib/roadmap.ts`, `scripts/test/roadmap.test.ts`).
+  **Kept apart from every version (user, 2026-12-29):** a table that belongs to no roadmap item (PHD event tracking,
+  tested on every build) has `{ "standalone": true, "note": "…" }` as its platform's entry in `release.json`. Agentic
+  runs and Regression (AT) list it in 「Not tied to a version / 不歸屬任何版本」, a section above the versions shown
+  whatever version is chosen (a search still filters it), never under the version its runs or TR name, and not in the
+  Version menu; To do gives it its own card, shown whatever version is chosen, its steps as Do now / Plan (no GM); `autoLink` leaves the entry alone and the link check asks no version of
+  it (`lib/boards.ts` › `standalone`).
   **Links checked (user, 2026-12-09):** every table with a `cases.csv` needs its platform's entry in `release.json`
   (each platform its own: its own roadmap's titles, never the other platform's), and `node scripts/roadmap.ts
   <product|all> links` (`lib/roadmap-links.ts`) lists what would misplace one: no entry (with the item of that

@@ -1,0 +1,9 @@
+# PhotoDirector Android 20.19.7.v202612231145 (90201970), Google Pixel 8a, Test server, Free. [PHD-A][UMA] lines (Mixpanel identical), 2026-12-23.
+# Batch Editing, 3 photos: Crop & Rotate applied to all, Adjustment > Light > Exposure 1.7 on one photo, Save.
+2026-12-23 12:53:51.689  7698  7698 I [PHD-A][UMA]: BatchEdit_Room_Appear:{"subscription_plan":"free","from":"Launcher_Shortcut","photo_count":"3"}
+2026-12-23 12:53:57.290  7698  7698 I [PHD-A][UMA]: BatchEdit_Feature_Appear:{"subscription_plan":"free","feature":"ai_enhance"}
+2026-12-23 12:55:05.234  7698  7698 I [PHD-A][UMA]: BatchEdit_Feature_Appear:{"subscription_plan":"free","feature":"crop_rotate"}
+2026-12-23 12:55:22.617  7698  7698 I [PHD-A][UMA]: BatchEdit_Feature_Apply:{"subscription_plan":"free","feature":"crop_rotate","apply_to_all":"TRUE","apply_to_all_count":"1"}
+2026-12-23 12:55:26.310  7698  7698 I [PHD-A][UMA]: BatchEdit_Feature_Appear:{"subscription_plan":"free","feature":"adjustment"}
+2026-12-23 12:55:34.657  7698  7698 I [PHD-A][UMA]: BatchEdit_Feature_Apply:{"subscription_plan":"free","feature":"adjustment","apply_to_all":"FALSE","apply_to_all_count":"0"}
+2026-12-23 12:55:44.795  7698  7698 I [PHD-A][UMA]: BatchEdit_Result_Save:{"subscription_plan":"free","used_features":["crop_rotate","adjustment"],"used_adjustment":["exposure"],"photo_count":"3"}

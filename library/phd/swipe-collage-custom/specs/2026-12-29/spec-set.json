@@ -1,0 +1,28 @@
+{
+  "feature": "phd/swipe-collage-custom",
+  "folder": "2026-12-29",
+  "received_at": "2026-12-29T07:11:12.859Z",
+  "spec_set_sha256": "e04f37c75d740c8d5481c56da19c428037e05b58d2174838c0c82cb98b64b14e",
+  "files": [
+    {
+      "name": "Swipe Collage Custom - Design Figma 644-9460.md",
+      "sha256": "3ee300a0602b527f42cbc3c74b6313647c690f770e07044967d1e3c5979af999",
+      "bytes": 7838
+    },
+    {
+      "name": "Swipe Collage Custom - PM Figma 2864-2.md",
+      "sha256": "7e8fb6f5cff249abcaf7bcabf8161c885b6453c64291993ed3380a3e6f79037e",
+      "bytes": 20113
+    }
+  ],
+  "figma_only": true,
+  "figma": {
+    "pm": "https://www.figma.com/design/zrl1BBEyqTvdLfjtaT8g6I/Collage?node-id=2864-2",
+    "design": "https://www.figma.com/design/iUy5kOrVNG7IjcyxGGnp9t/?node-id=644-9460"
+  },
+  "source_priority": [
+    "design",
+    "pm"
+  ],
+  "note": "Figma-only spec set (REQ-009, 2026-12-29): the spec files are the text snapshots of the live PM page 2864:2 「27 1M Swipe Collage supports Custom & Cutout」 (figma-pm, qa1) and of the Design page 644:9460 「261207_support_custom&cutout」 (figma-design, qa-dm), both read 2026-12-29. Design first, except where a PM item is dated later than the Design page (2026-12-07): the Pages buttons of 12/09 (D1-64)."
+}

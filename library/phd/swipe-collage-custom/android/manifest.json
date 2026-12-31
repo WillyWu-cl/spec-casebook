@@ -2,19 +2,24 @@
   "feature": "phd/swipe-collage-custom",
   "platform": "android",
   "title": "Swipe Collage Custom",
-  "version": 4,
-  "approved_at": "2026-12-22T01:47:32.401Z",
-  "draft": "20261222-093738",
-  "spec_folder": "specs/2026-12-02",
+  "version": 5,
+  "approved_at": "2026-12-29T07:26:05.956Z",
+  "draft": "20261229-151112",
+  "spec_folder": "specs/2026-12-29",
   "spec_files": [
     {
+      "name": "Swipe Collage Custom - Design Figma 644-9460.md",
+      "sha256": "3ee300a0602b527f42cbc3c74b6313647c690f770e07044967d1e3c5979af999",
+      "bytes": 7838
+    },
+    {
       "name": "Swipe Collage Custom - PM Figma 2864-2.md",
-      "sha256": "695008934bd1f75c487110eb21b1d35ab604b3addfc2cc36a3894be98a849721",
-      "bytes": 11455
+      "sha256": "7e8fb6f5cff249abcaf7bcabf8161c885b6453c64291993ed3380a3e6f79037e",
+      "bytes": 20113
     }
   ],
-  "spec_set_sha256": "f5a0aca5fc1348c667dd1645f53202e0be911518ce7bc65cc38425751538f205",
-  "cases": 79,
+  "spec_set_sha256": "e04f37c75d740c8d5481c56da19c428037e05b58d2174838c0c82cb98b64b14e",
+  "cases": 119,
   "history": [
     {
       "version": 1,
@@ -49,6 +54,15 @@
       "spec_set_sha256": "f5a0aca5fc1348c667dd1645f53202e0be911518ce7bc65cc38425751538f205",
       "draft": "20261222-093738",
       "cases": 79,
+      "csv": "history/v4.csv",
+      "requirements": "history/v4-requirements.md"
+    },
+    {
+      "version": 5,
+      "approved_at": "2026-12-29T07:26:05.956Z",
+      "spec_set_sha256": "e04f37c75d740c8d5481c56da19c428037e05b58d2174838c0c82cb98b64b14e",
+      "draft": "20261229-151112",
+      "cases": 119,
       "csv": "cases.csv",
       "requirements": "requirements.md"
     }

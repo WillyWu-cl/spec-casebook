@@ -34,7 +34,10 @@ journey table and runs. Each platform is its own feature, as everywhere in this 
       not changed.
 
    Not-implemented (RD not ticked) and other-platform-only rows are skipped in both. A run with no one to ask uses scope 2.
-1. **Get the sheet.** A Google Sheet is exported whole as `.xlsx` with the Google Drive connector
+   Skip this step when the product's profile turns it off (a sheet whose ticks are no longer kept): scope 2, no ticks.
+1. **Get the sheet.** Where the product's profile says the event definitions moved elsewhere (a knowledge base, a
+   spec system), follow it: a frozen sheet's last export may stay the base, with the new source winning wherever they
+   differ, and events found only there are added to the journeys by hand. Otherwise: a Google Sheet is exported whole as `.xlsx` with the Google Drive connector
    (`download_file_content`, export type
    `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`): every tab, hidden ones included. Keep the
    file in `specs/<date>/` (git-ignored) and note the sheet's link and title in `spec-set.json`. Never edit the sheet, except the ticks of step 7 under scope 1.

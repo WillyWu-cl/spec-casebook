@@ -2,7 +2,7 @@
  "_note": "The GM date of each app version per platform and its roadmap items (priority, category, title as on the sheet), read from the Kanban roadmap by scripts/roadmap.ts (user, 2026-12-02; the pages server re-reads it every few hours). Items are kept for releases whose GM is at most 90 days past, releases up to a year past. Do not edit by hand: the next read replaces it.",
  "source": "Kanban App Compiled Roadmap (Google Sheets 17ohWkcbvz9qhg-ZoYImtGWFcAxti4myKib4ePd1b74Q)",
  "tab": "PDRM Roadmap",
- "read": "2026-12-28",
+ "read": "2026-12-31",
  "releases": [
   {
    "platform": "android",
@@ -300,6 +300,14 @@
      "title": "(Mini Drama) Update engine to Terra/Luna"
     },
     {
+     "category": "Feature",
+     "title": "AI Music generator - 要能從server把user gen過的music download回來"
+    },
+    {
+     "category": "UI",
+     "title": "Drop Talking Avatar"
+    },
+    {
      "category": "MX",
      "title": "Launcher data跟AI Magic的data在cms上分開"
     },
@@ -310,6 +318,10 @@
     {
      "category": "UI",
      "title": "Storytelling template selection relayout for better understanding (to increase user retention)"
+    },
+    {
+     "category": "UX",
+     "title": "(Mini Drama Template) 瀏覽template左右加箭頭表示還有template"
     },
     {
      "category": "UX",
@@ -342,10 +354,6 @@
     {
      "category": "Content",
      "title": "Video Effect: Highlight (8)"
-    },
-    {
-     "category": "Content",
-     "title": "Title Animation: Loop >> Basic (1)"
     }
    ]
   },
@@ -373,10 +381,6 @@
     {
      "category": "Feature",
      "title": "Support foldable UI (EX: Samsung Fold) - Internal develop"
-    },
-    {
-     "category": "Server",
-     "title": "Image to Video Template改走新的 AppCMS type（I2V_Template）"
     },
     {
      "category": "UX",
@@ -423,8 +427,20 @@
      "title": "AI Voice Changer: Support My Favorites"
     },
     {
+     "category": "Content",
+     "title": "(Pixervse) Template串接新的action ID"
+    },
+    {
+     "category": "RD excellent",
+     "title": "MyEdit mock server to save cost and performance."
+    },
+    {
      "category": "MX",
      "title": "IAP Page Refinement: Price Cache"
+    },
+    {
+     "category": "Server",
+     "title": "Image to Video Template改走新的 AppCMS type（I2V_Template）"
     },
     {
      "category": "Content",
@@ -558,10 +574,6 @@
     },
     {
      "category": "UX",
-     "title": "The default should enable “Swap master clips by dragging thumbnails.”"
-    },
-    {
-     "category": "UX",
      "title": "Add Trim hint for first creating project"
     },
     {
@@ -630,33 +642,12 @@
     },
     {
      "priority": "1",
-     "category": "UI",
-     "title": "Template page support category"
-    },
-    {
-     "priority": "1",
-     "category": "UI",
-     "title": "Add model information in recent task (I2V/T2V/TTI)"
-    },
-    {
-     "priority": "1",
-     "category": "UI",
-     "title": "Result video, image with AIGC Watermark (visible) + 掛上 meta data"
-    },
-    {
-     "priority": "1",
-     "category": "UI",
-     "title": "Storytelling template selection relayout for better understanding (to increase user retention)"
-    },
-    {
-     "priority": "1",
-     "category": "UX",
-     "title": "Auto Captions UIUX Revamp"
-    },
-    {
-     "priority": "1",
      "category": "UX",
      "title": "Expand caption translation & to all supported UI languages"
+    },
+    {
+     "category": "UX",
+     "title": "Auto Captions UIUX Revamp"
     },
     {
      "category": "UX",
@@ -712,10 +703,6 @@
     },
     {
      "category": "UX",
-     "title": "Add Trim hint for first creating project"
-    },
-    {
-     "category": "UX",
      "title": "Support user to adjust detailed position/scale/rotate of object"
     },
     {
@@ -724,48 +711,14 @@
     },
     {
      "category": "UI",
-     "title": "Transition settings show floating slider should change to panel"
-    },
-    {
-     "category": "UI",
      "title": "Add + after credit number for better CTA"
-    },
-    {
-     "category": "Feature",
-     "title": "Support Podcast Enhancer: Pro Speech Enhancement (Cloud)"
-    },
-    {
-     "category": "Feature",
-     "title": "HeyGen: Photo-based virtual anchor"
-    },
-    {
-     "category": "Feature",
-     "title": "Auto Edit - add two categories Retro & Natural vibe"
-    },
-    {
-     "category": "UI",
-     "title": "Credit Shop & My Credit page refinement (Hide small credit package, each pack per credit $, wording refine) <dark&light mode> [landscape]"
-    },
-    {
-     "priority": "1",
-     "category": "MX",
-     "title": "Image to Video: set up free/paid style (only US)"
-    },
-    {
-     "category": "MX",
-     "title": "T2 Pricing ab test"
-    },
-    {
-     "priority": "1",
-     "category": "MX",
-     "title": "Timeline Export CTA directs to IAP (Pro)"
     }
    ]
   },
   {
-   "platform": "ios",
-   "version": "16.1.0",
-   "gm": "2025-12-30"
+   "platform": "android",
+   "version": "17.7.0",
+   "gm": "2027-09-22"
   },
   {
    "platform": "ios",
@@ -948,7 +901,7 @@
   },
   {
    "platform": "ios",
-   "version": "17.1.0",
+   "version": "16.9.5",
    "gm": "2027-01-18",
    "items": [
     {
@@ -966,8 +919,8 @@
      "title": "Support Photo Enhancer in Timeline"
     },
     {
-     "category": "RD excellent",
-     "title": "Credit security enhancement"
+     "category": "UI",
+     "title": "Drop Talking Avatar"
     },
     {
      "category": "UI",
@@ -978,8 +931,16 @@
      "title": "AI-Generated Content Labels"
     },
     {
+     "category": "UX",
+     "title": "(Mini Drama Template) 瀏覽template左右加箭頭表示還有template"
+    },
+    {
      "category": "MX",
      "title": "Switch data integration from Mixpanel to UMA"
+    },
+    {
+     "category": "RD excellent",
+     "title": "Credit security enhancement"
     },
     {
      "category": "Content",
@@ -993,8 +954,102 @@
   },
   {
    "platform": "ios",
+   "version": "17.1.0",
+   "gm": "2027-03-01",
+   "items": [
+    {
+     "category": "Feature",
+     "title": "AI Transition in Reel Creator and new templates"
+    },
+    {
+     "category": "Feature",
+     "title": "Opus5.5 in Reel Creator and new templates"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "AI Mini-drama Edit by Chat (Luna)"
+    },
+    {
+     "category": "Feature",
+     "title": "Mini Drama support Seedance 2.0, 2.5, mini"
+    },
+    {
+     "category": "Feature",
+     "title": "Mini Drama support changing character look by chatting"
+    },
+    {
+     "category": "Feature",
+     "title": "Mini Drama support TTS Gemini Flash 3.8 for better voice quality"
+    },
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "Template page support category"
+    },
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "Add model information in recent task (I2V/T2V/TTI)"
+    },
+    {
+     "category": "UI",
+     "title": "Storytelling template selection relayout for better understanding (to increase user retention)"
+    },
+    {
+     "category": "UX",
+     "title": "Title template panel支援拉滿全螢幕 (sync. Sticker)"
+    },
+    {
+     "category": "UX",
+     "title": "Support motion title template thumbnail"
+    },
+    {
+     "category": "UX",
+     "title": "(Mask) Sync invert behavior and button position with Capcut"
+    },
+    {
+     "category": "UX",
+     "title": "(Mask) Support on preview adjust feather (Sync. Capcut)"
+    },
+    {
+     "category": "UX",
+     "title": "(Mask) Rectangle and Parallel default mask size不要放滿全螢幕 (Invert會全黑，看起來像bug)"
+    },
+    {
+     "category": "UX",
+     "title": "(Mask) Add Heart and Star shapes"
+    },
+    {
+     "category": "UX",
+     "title": "Support add material from AI Creations"
+    },
+    {
+     "category": "Content",
+     "title": "(Pixervse) Template串接新的action ID"
+    },
+    {
+     "category": "RD excellent",
+     "title": "MyEdit mock server to save cost and performance."
+    },
+    {
+     "category": "MX",
+     "title": "Launcher data跟AI Magic的data在cms上分開"
+    },
+    {
+     "category": "Content",
+     "title": "Title Animation: In >> Emphasis & Spinning (5)"
+    },
+    {
+     "category": "Content",
+     "title": "Video Effect: Highlight (8)"
+    }
+   ]
+  },
+  {
+   "platform": "ios",
    "version": "17.2.0",
-   "gm": "2027-02-19",
+   "gm": "2027-04-12",
    "items": [
     {
      "category": "Feature",
@@ -1035,45 +1090,22 @@
     {
      "category": "MX",
      "title": "IAP Page Refinement: Price Cache"
-    }
-   ]
-  },
-  {
-   "platform": "ios",
-   "version": "17.3.0",
-   "gm": "2027-04-02",
-   "items": [
-    {
-     "category": "Feature",
-     "title": "AI Assistant (Entry in Timeline, assistant base)"
     },
     {
      "category": "Feature",
-     "title": "AI Transition in Reel Creator and new templates"
+     "title": "Image to Video (model list) [Landscape]"
     },
     {
      "category": "Feature",
-     "title": "Opus5.5 in Reel Creator and new templates"
-    },
-    {
-     "category": "Feature",
-     "title": "Cinematic Reel Creator supports seedance 2.0 templates"
+     "title": "Image to Video (custom support start end frame) [Portrait]"
     },
     {
      "category": "Feature",
      "title": "Mini Drama support 道具圖及人物定裝照"
     },
     {
-     "category": "Engine",
-     "title": "(STT) Model change to 11Labs"
-    },
-    {
-     "category": "UI",
-     "title": "統一功能面板設計"
-    },
-    {
-     "category": "UX",
-     "title": "Motion Tracking quality improvement"
+     "category": "Server",
+     "title": "Image to Video Template改走新的 AppCMS type（I2V_Template）"
     },
     {
      "category": "UX",
@@ -1089,7 +1121,7 @@
     },
     {
      "category": "UX",
-     "title": "Support switch music category by left, right swipe"
+     "title": "(Storytelling) 支援在大量素材中能夠指出哪些video/image含有名人畫面"
     },
     {
      "category": "UX",
@@ -1098,10 +1130,6 @@
     {
      "category": "UX",
      "title": "Enable Transition Room to expand upward and display more template styles"
-    },
-    {
-     "category": "UX",
-     "title": "Support Mosaic to choose \"auto\" & \"manual\""
     },
     {
      "category": "UX",
@@ -1116,45 +1144,40 @@
      "title": "AI Voice Changer: Support My Favorites"
     },
     {
-     "category": "MX",
-     "title": "IAP Page Refinement: Price Cache"
-    },
-    {
      "priority": "3",
      "category": "MX",
      "title": "Inapp-to-Appstore Review Guide"
     },
     {
      "category": "Content",
-     "title": "V2V Template (10)"
+     "title": "Video Effect: Motion (8)"
     },
     {
      "category": "Content",
-     "title": "Title Animation: Loop >> Basic (1)"
+     "title": "Title Animation: Out >> Bounce & Drop, Glow & Glitter (8)"
+    },
+    {
+     "category": "Content",
+     "title": "Video Effect: Light (7)"
     }
    ]
   },
   {
    "platform": "ios",
-   "version": "17.4.0",
-   "gm": "2027-05-14",
+   "version": "17.3.0",
+   "gm": "2027-05-24",
    "items": [
     {
-     "priority": "1",
      "category": "Feature",
-     "title": "Video Enhance add BytePlus solution + UIUX revamp [Portrait]"
+     "title": "AI Assistant (Entry in Timeline, assistant base)"
     },
     {
-     "category": "Feature",
-     "title": "Story to video"
+     "category": "Engine",
+     "title": "(STT) Model change to 11Labs"
     },
     {
-     "category": "Feature",
-     "title": "Text to SFX (11Labs)"
-    },
-    {
-     "category": "Feature",
-     "title": "Stylized Text (花字) with new templates"
+     "category": "UI",
+     "title": "統一功能面板設計"
     },
     {
      "category": "UI",
@@ -1170,6 +1193,10 @@
     },
     {
      "category": "UX",
+     "title": "Motion Tracking quality improvement"
+    },
+    {
+     "category": "UX",
      "title": "Filter/Effect Overlay(Decor)/ Background support my favorite"
     },
     {
@@ -1178,15 +1205,7 @@
     },
     {
      "category": "UX",
-     "title": "Make Tasks in My Artwork Easier to Manage (batch delete)"
-    },
-    {
-     "category": "UX",
      "title": "Cannot apply Motion for video/photo at master track"
-    },
-    {
-     "category": "UX",
-     "title": "Standardize Global Trim Component across Motion Swap, Slow Motion, Upscaler, Media Picker Trim Page"
     },
     {
      "category": "UX",
@@ -1197,17 +1216,8 @@
      "title": "(Beats Marker) PiP 對齊bearts marker時，要能snap/震動"
     },
     {
-     "priority": "1",
-     "category": "RD excellent",
-     "title": "Credit security enhancement"
-    },
-    {
      "category": "Content",
-     "title": "Title Animation: In >> Emphasis & Spinning (5)"
-    },
-    {
-     "category": "Content",
-     "title": "Video Effect: Motion (8)"
+     "title": "V2V Template (10)"
     },
     {
      "category": "Content",
@@ -1217,24 +1227,24 @@
   },
   {
    "platform": "ios",
-   "version": "17.5.0",
-   "gm": "2027-06-25",
+   "version": "17.4.0",
+   "gm": "2027-07-05",
    "items": [
     {
      "category": "Feature",
-     "title": "Cover Designer (Youtube Video Thumbnail)"
+     "title": "Story to video"
     },
     {
      "category": "Feature",
-     "title": "Effect search"
+     "title": "Stylized Text (花字) with new templates"
     },
     {
      "category": "Feature",
-     "title": "Transition search"
+     "title": "Text to SFX (11Labs)"
     },
     {
-     "category": "Feature",
-     "title": "AI Video Generator (Video Extend)(Makes video longer)"
+     "category": "UI",
+     "title": "local project list refinement & My Artwork tab in AI Magic"
     },
     {
      "category": "UX",
@@ -1251,10 +1261,6 @@
     {
      "category": "UX",
      "title": "Linked behavior for multi-layered content(fire)"
-    },
-    {
-     "category": "UI",
-     "title": "local project list refinement & My Artwork tab in AI Magic"
     },
     {
      "category": "UX",
@@ -1274,18 +1280,59 @@
     },
     {
      "category": "UX",
-     "title": "(Timeline) Master support Opacity"
-    },
-    {
-     "category": "UX",
      "title": "Support adjusting single character for a text (Static only)"
     }
    ]
   },
   {
    "platform": "ios",
+   "version": "17.5.0",
+   "gm": "2027-08-16",
+   "items": [
+    {
+     "category": "Feature",
+     "title": "Cover Designer (Youtube Video Thumbnail)"
+    },
+    {
+     "category": "Feature",
+     "title": "Effect search"
+    },
+    {
+     "category": "Feature",
+     "title": "Transition search"
+    },
+    {
+     "category": "Feature",
+     "title": "AI Video Generator (Video Extend)(Makes video longer)"
+    },
+    {
+     "category": "UI",
+     "title": "Transition settings show floating slider should change to panel"
+    },
+    {
+     "category": "UX",
+     "title": "Select the object on preview directly, even it’s covered by another object"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Auto Captions UIUX Revamp"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Expand caption translation & to all supported UI languages"
+    },
+    {
+     "category": "UX",
+     "title": "MGT: Text Color and Graphics Color panel layouts should be consistent"
+    }
+   ]
+  },
+  {
+   "platform": "ios",
    "version": "17.6.0",
-   "gm": "2027-08-06",
+   "gm": "2027-09-27",
    "items": [
     {
      "category": "Feature",
@@ -1306,50 +1353,52 @@
     },
     {
      "category": "UI",
-     "title": "Transition settings show floating slider should change to panel"
-    },
-    {
-     "priority": "1",
-     "category": "UX",
-     "title": "Should auto sync. captions and video after adjusting video speed"
+     "title": "Add + after credit number for better CTA"
     },
     {
      "category": "UX",
-     "title": "Select the object on preview directly, even it’s covered by another object"
-    },
-    {
-     "priority": "1",
-     "category": "UI",
-     "title": "Template page support category"
-    },
-    {
-     "priority": "1",
-     "category": "UI",
-     "title": "Add model information in recent task (I2V/T2V/TTI)"
-    },
-    {
-     "priority": "1",
-     "category": "UI",
-     "title": "Result video, image with AIGC Watermark (visible) + 掛上 meta data"
-    },
-    {
-     "priority": "1",
-     "category": "UI",
-     "title": "Storytelling template selection relayout for better understanding (to increase user retention)"
-    },
-    {
-     "priority": "1",
-     "category": "UX",
-     "title": "Auto Captions UIUX Revamp"
-    },
-    {
-     "priority": "1",
-     "category": "UX",
-     "title": "Expand caption translation & to all supported UI languages"
+     "title": "Support title template can save custom title setting"
     },
     {
      "category": "UX",
-     "title": "MGT: Text Color and Graphics Color panel layouts should be consistent"
+     "title": "Give more space to the content panel"
+    },
+    {
+     "category": "UX",
+     "title": "Support Live Photo imported (May ask video or photo)"
+    },
+    {
+     "category": "UX",
+     "title": "Support user to adjust detailed position/scale/rotate of object"
+    },
+    {
+     "category": "UX",
+     "title": "Text (In/Out/Overall Animation): The animation cannot be applied to all text at once"
+    },
+    {
+     "category": "Feature",
+     "title": "Support Podcast Enhancer: Pro Speech Enhancement (Cloud)"
+    },
+    {
+     "category": "Feature",
+     "title": "HeyGen: Photo-based virtual anchor"
+    },
+    {
+     "category": "Feature",
+     "title": "Auto Edit - add two categories Retro & Natural vibe"
+    },
+    {
+     "category": "MX",
+     "title": "User Onboarding Questionnaire & GDPR page refinement ?"
+    },
+    {
+     "category": "MX",
+     "title": "T2 Pricing ab test"
+    },
+    {
+     "priority": "1",
+     "category": "MX",
+     "title": "Timeline Export CTA directs to IAP (Pro)"
     }
    ]
   }

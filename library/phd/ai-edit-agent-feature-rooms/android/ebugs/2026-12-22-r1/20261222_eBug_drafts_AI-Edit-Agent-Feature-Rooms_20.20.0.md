@@ -6,62 +6,15 @@
 
 Rules: one action per Repro step, a Spec Link on every entry (URL on its own line), a red-boxed image on every entry, the logcat excerpt on every failure-related entry, no video. PhotoDirector tags: Functional untagged, `[AIAgent][UX]` for what other products tag [UI] (any owner); open questions go to PM with a proposal.
 
-**What is drafted:** 16 entries (ISS-AFR-01…17 without 13) from 16 Fail rows, the Blocked and Inconclusive rows behind them and 5 observations: 12 to RD, 4 to PM.
+**Changed 2026-12-29:** ISS-AFR-01, -04, -06, -07, -08 and -10 are withdrawn from this batch (section at the end); 10 entries remain (6 to RD, 4 to PM), renumbered, so the ISS-ID, not the number, identifies an entry.
+
+**What was drafted on 2026-12-22:** 16 entries (ISS-AFR-01…17 without 13) from 16 Fail rows, the Blocked and Inconclusive rows behind them and 5 observations: 12 to RD, 4 to PM.
 
 Legend — Class: Functional / UX · Severity: S1 critical and blocking only, S2 important, S3 moderate, S4 minor · Owner: RD / PM.
 
 ---
 
-## 1. ISS-AFR-01 — ✕ and system Back in a room opened from the Agent go to the Edit Room, not back to the chat  ·  Class: Functional  ·  Severity: S2  ·  Owner: RD
-
-**Report step:** TC-052, TC-048, TC-007 (step 1)  ·  **Reproduce:** 3/3 (✕ without a change, Back without a change, ✕ with a change; Beautify and Filter rooms)  ·  **Verified on:** 20.20.0.90202000
-
-> **QA note — not pasted into eBug.** Q-5 answered by PM Meg Chen (knowledge center #30b8d970b911, REQ-005): ✕ acts as back and returns to the original chat; RD still to confirm it can be built, so RD may answer with a plan rather than a fix. System Back (TC-048) and ✕ (TC-052) both open the Edit Room on its Portrait tab with the result image; the chat is reached only through the Edit Room's 「AI Edit Agent」. The same happens from the Filter room (TC-012 step 1). The room has no ‹ at all (ISS-AFR-03).
-
-**Short Description:**
-
-```
-PHD-A 20.20.0 - [AIAgent] AI_Edit_Agent: Room opened from a suggestion chip: ✕ and Back go to the Edit Room, not back to the chat
-```
-
-**Description:**
-
-```
-Repro Steps:
-1. Launch the APP
-2. Tap 「AI Edit Agent」 on the Launcher
-3. Attach a portrait photo
-4. Type 「Make it a watercolor painting」
-5. Tap the send arrow
-6. Send more requests until a result shows a room chip (e.g. 「Soften under-eye shadows」)
-7. Tap the room chip
-8. Tap 「✕」 in the room without changing anything
-9. Check the result
-
-Result:
-✕ (and system Back) in the room opened from the chip goes to the Edit Room (Portrait tab), not back to the chat.
-摘要：從建議開啟的房間按 ✕ 或系統返回，會進入 Edit Room，而不是回到原 chat。
-{20.20.0_afr01_room_from_chip.png} {20.20.0_afr01_x_lands_in_edit_room.png} {20.20.0_afr01_back_lands_in_edit_room.png}
-
-Expect Result:
-✕ and system Back act like ‹: with no change they return straight to the original chat with its history.
-摘要：✕ 與系統返回同 ‹：未修改時直接回到原 chat，保留歷史。
-Spec string: 「房間內 ‹ / ✕ 與離開提示 → 沿用 Edit Room 規則」 with the arrow 「‹ Back --> Agent chat I2I result」; PM answer #30b8d970b911: ✕ returns to the original chat like ‹
-
-Note:
-Device: Samsung Galaxy S23 (SM-S9110) / Android 16
-Related: Q-5 (PM answer #30b8d970b911; RD still to confirm it can be built)
-Spec Link: AI Edit Agent Phase 3 PM Figma (page 3419:161 「27 1M Guide users to feature rooms」), Spec - Flow board (其他路徑: ‹ / ✕ follow the Edit Room rules; red arrow ‹ Back to the chat) -
-https://www.figma.com/design/M4QN0nxq2VNRbg1dp0S3Ha/AI-Edit-Agent--Edit-by-Text-?node-id=3422-627
-Related: PM answer (Meg Chen) to Q-5, knowledge center question #30b8d970b911: ✕ returns to the chat like ‹, discard dialog first with a change
-<Claude Reviewed>
-```
-
-**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/01_ISS-AFR-01/`
-
----
-
-## 2. ISS-AFR-02 — With a change, ✕ and system Back in the room drop it with no discard dialog  ·  Class: Functional  ·  Severity: S3  ·  Owner: RD
+## 1. ISS-AFR-02 — With a change, ✕ and system Back in the room drop it with no discard dialog  ·  Class: Functional  ·  Severity: S3  ·  Owner: RD
 
 **Report step:** TC-007 (steps 1-4), TC-049  ·  **Reproduce:** 2/2 (✕ and system Back, Beautify room, Smooth applied)  ·  **Verified on:** 20.20.0.90202000
 
@@ -108,11 +61,11 @@ Related: PM answer (Meg Chen) to Q-5, knowledge center question #30b8d970b911: �
 <Claude Reviewed>
 ```
 
-**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/02_ISS-AFR-02/`
+**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/01_ISS-AFR-02/`
 
 ---
 
-## 3. ISS-AFR-03 — A room opened from the Agent has no ‹, while the flow draws ‹ back to the chat  ·  Class: UX  ·  Severity: S3  ·  Owner: PM
+## 2. ISS-AFR-03 — A room opened from the Agent has no ‹, while the flow draws ‹ back to the chat  ·  Class: UX  ·  Severity: S3  ·  Owner: PM
 
 **Report step:** TC-004; TC-005, TC-006 Blocked behind it  ·  **Reproduce:** 2/2 rooms (Beautify, Filter)  ·  **Verified on:** 20.20.0.90202000
 
@@ -155,60 +108,11 @@ Related: PM answer (Meg Chen) to Q-5, knowledge center question #30b8d970b911: �
 <Claude Reviewed>
 ```
 
-**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/03_ISS-AFR-03/`
+**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/02_ISS-AFR-03/`
 
 ---
 
-## 4. ISS-AFR-04 — Suggestion section titles are AI-written, not the spec's, and shown in Chinese in the English UI  ·  Class: UX  ·  Severity: S3  ·  Owner: RD
-
-**Report step:** TC-001, TC-003, TC-012, TC-018, TC-019  ·  **Reproduce:** 5/5 rows (every reply of the run, about 60 results)  ·  **Verified on:** 20.20.0.90202000
-
-> **QA note — not pasted into eBug.** The section titles come from the server reply (log: buttons group lead text; room header item value iris-action://section-header with label 「用其他工具編輯」), so they change per reply: 「Explore another style」, 「Explore another look」, 「Try another sketch style」, 「Explore another direction」 …, and in Chinese 「探索其他畫風」, 「接著探索畫面」, 「用其他工具編輯」, 「使用其他工具編輯」, 「繼續用其他工具」 in an English UI (O-4). The spec gives two fixed titles. Q-13 (which languages ship the two new strings) is named here: the fix needs app strings in every UI language. TC-001 / TC-012 also have no room section (4 + 0): that part is Q-9, ISS-AFR-15.
-
-**Short Description:**
-
-```
-PHD-A 20.20.0 - [AIAgent][UX] AI_Edit_Agent: Suggestion section titles are AI-written, not the spec titles; Chinese in the English UI
-```
-
-**Description:**
-
-```
-Repro Steps:
-1. Launch the APP
-2. Confirm the phone language is English
-3. Tap 「AI Edit Agent」 on the Launcher
-4. Attach a portrait photo
-5. Type 「Make it a watercolor painting」
-6. Tap the send arrow
-7. Tap the chip 「Soft pastel illustration」
-8. Tap the send arrow
-9. Check the section titles under the new result
-
-Result:
-Titles read 「Explore another style」 and 「用其他工具編輯」 (Chinese in the English UI) and change from reply to reply.
-摘要：建議區塊標題由 AI 產生且每次不同，英文介面下還出現中文「用其他工具編輯」。
-{20.20.0_afr04_titles_ai_written_chinese.png} {20.20.0_afr04_multi_result_title.png}
-
-Expect Result:
-Sections read 「Want to try something more creative?」 and 「Continue editing in other rooms」 in the UI language.
-摘要：兩區標題應為規格的固定字串，並依介面語言顯示。
-Spec string: 「Want to try something more creative?」
-Spec string: 「Continue editing in other rooms」
-
-Note:
-Device: Samsung Galaxy S23 (SM-S9110) / Android 16
-Related: Q-13 (which languages ship the two new section titles)
-Spec Link: AI Edit Agent Phase 3 PM Figma (page 3419:161 「27 1M Guide users to feature rooms」), Spec - UI board (Agent chat I2I result: the two section titles) -
-https://www.figma.com/design/M4QN0nxq2VNRbg1dp0S3Ha/AI-Edit-Agent--Edit-by-Text-?node-id=3423-510
-<Claude Reviewed>
-```
-
-**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/04_ISS-AFR-04/`
-
----
-
-## 5. ISS-AFR-05 — A room chip can sit inside the GAI section with no room-section title  ·  Class: UX  ·  Severity: S3  ·  Owner: RD
+## 3. ISS-AFR-05 — A room chip can sit inside the GAI section with no room-section title  ·  Class: UX  ·  Severity: S3  ·  Owner: RD
 
 **Report step:** O-13 (seen in the TC-038 chat; TC-026)  ·  **Reproduce:** 1/1  ·  **Verified on:** 20.20.0.90202000
 
@@ -248,151 +152,11 @@ https://www.figma.com/design/M4QN0nxq2VNRbg1dp0S3Ha/AI-Edit-Agent--Edit-by-Text-
 <Claude Reviewed>
 ```
 
-**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/05_ISS-AFR-05/`
+**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/03_ISS-AFR-05/`
 
 ---
 
-## 6. ISS-AFR-06 — AI-written chips and section titles come in Chinese (Traditional or Simplified) in the English UI  ·  Class: UX  ·  Severity: S3  ·  Owner: RD
-
-**Report step:** O-7 (TC-017, TC-025, TC-027 - TC-029, TC-031, TC-033, TC-035, TC-037, TC-039, TC-047)  ·  **Reproduce:** 11/11 rows listed (Chinese in at least one reply each; about 1 reply in 3)  ·  **Verified on:** 20.20.0.90202000
-
-> **QA note — not pasted into eBug.** English UI and English prompts throughout. Examples: TC-017 Result 3 「探索其他畫風」 with 「復古繪本封面」, 「柔和彩鉛插畫」, 「加上故事書標題」, 「製作橫幅構圖」; TC-028 Result 2 chips in Simplified Chinese under an English title (「Try another direction」: 绘本插画风, 月光剪影, 复古夜拍, 柔和暗部). Room chips are Chinese too (「柔化眼下陰影」, 「淡化黃色色偏」). ISS-AFR-04 covers the section titles; this entry is the chip labels, which the spec leaves to the AI but which must follow the UI language.
-
-**Short Description:**
-
-```
-PHD-A 20.20.0 - [AIAgent][UX] AI_Edit_Agent: Suggestion chips come in Chinese (Traditional or Simplified) in the English UI
-```
-
-**Description:**
-
-```
-Repro Steps:
-1. Launch the APP
-2. Confirm the phone language is English
-3. Tap 「AI Edit Agent」 on the Launcher
-4. Attach a photo of two children
-5. Type 「Make it a watercolor painting」
-6. Tap the send arrow
-7. Tap the chip 「Storybook illustration」
-8. Tap the send arrow
-9. Check the chips under the new result
-
-Result:
-The new result's section and its 4 chips are in Chinese (「探索其他畫風」 「復古繪本封面」 …) in the English UI.
-摘要：英文介面下，新結果的建議區塊與 4 個建議都是中文。
-{20.20.0_afr06_chips_traditional_chinese.png} {20.20.0_afr06_chips_simplified_chinese.png}
-
-Expect Result:
-Suggestion chips and their section are in the app's UI language (English here).
-摘要：建議與區塊標題應使用 App 的介面語言（此處為英文）。
-
-Note:
-Device: Samsung Galaxy S23 (SM-S9110) / Android 16
-Spec Link: AI Edit Agent Phase 3 PM Figma (page 3419:161 「27 1M Guide users to feature rooms」), Spec - UI board (Agent chat I2I result: English chips under English titles) -
-https://www.figma.com/design/M4QN0nxq2VNRbg1dp0S3Ha/AI-Edit-Agent--Edit-by-Text-?node-id=3423-510
-<Claude Reviewed>
-```
-
-**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/06_ISS-AFR-06/`
-
----
-
-## 7. ISS-AFR-07 — The Edit Room's 「Quick Actions」 tab has no 「AI Edit Agent」 as its first button  ·  Class: Functional  ·  Severity: S3  ·  Owner: RD
-
-**Report step:** TC-009 (step 1)  ·  **Reproduce:** 1/1  ·  **Verified on:** 20.20.0.90202000
-
-> **QA note — not pasted into eBug.** Edit, Enhance, Portrait and Effects all start with 「AI Edit Agent」 (steps 2-5 pass); Quick Actions starts with 「Auto」 (then Subject, Retouch, Background, Presets). A Quick Actions intro dialog opened on the first visit and was closed with ✕ before the check.
-
-**Short Description:**
-
-```
-PHD-A 20.20.0 - [AIAgent] AI_Edit_Agent: Edit Room 「Quick Actions」 tab has no 「AI Edit Agent」 first button
-```
-
-**Description:**
-
-```
-Repro Steps:
-1. Launch the APP
-2. Tap 「Edit」 on the Launcher
-3. Select a portrait photo
-4. Tap the 「Quick Actions」 tab
-5. Check the first button
-
-Result:
-The 「Quick Actions」 tab starts with 「Auto」; it has no 「AI Edit Agent」 button.
-摘要：Quick Actions 分頁第一顆是 Auto，沒有 AI Edit Agent。
-{20.20.0_afr07_quick_actions_no_agent.png} {20.20.0_afr07_edit_tab_has_agent.png}
-
-Expect Result:
-Every Edit Room tab, 「Quick Actions」 included, has 「AI Edit Agent」 as its first button.
-摘要：Edit Room 所有分頁（含 Quick Actions）的第一顆都是 AI Edit Agent。
-Spec string: 「Edit Room 所有 tab 第一顆為 Agent」
-
-Note:
-Device: Samsung Galaxy S23 (SM-S9110) / Android 16
-Spec Link: AI Edit Agent Phase 3 PM Figma (page 3419:161 「27 1M Guide users to feature rooms」), Spec - UI board (Feature room to Edit Room: D1-05 every tab starts with Agent) -
-https://www.figma.com/design/M4QN0nxq2VNRbg1dp0S3Ha/AI-Edit-Agent--Edit-by-Text-?node-id=3423-510
-<Claude Reviewed>
-```
-
-**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/07_ISS-AFR-07/`
-
----
-
-## 8. ISS-AFR-08 — Back in the chat from the Edit Room, the edited image is put in the composer as an attachment  ·  Class: Functional  ·  Severity: S3  ·  Owner: RD
-
-**Report step:** TC-010 (also TC-015, TC-041, TC-045, TC-047 step 7; O-5)  ·  **Reproduce:** 8/8 returns from the Edit Room  ·  **Verified on:** 20.20.0.90202000
-
-> **QA note — not pasted into eBug.** Q-6 answered on the Cases page (REQ-004): 「不會」, the edited image is not added to the chat. The history itself is unchanged (pass); the composer gets a thumbnail with ✕ above 「Tell AI Edit Agent your requirements」, and after two returns two attachments (@Image1 @Image2, O-15). The taller composer covers the lowest chips, so a chip tap lands on the composer (O-5).
-
-**Short Description:**
-
-```
-PHD-A 20.20.0 - [AIAgent] AI_Edit_Agent: Returning from the Edit Room puts the edited image into the chat input as an attachment
-```
-
-**Description:**
-
-```
-Repro Steps:
-1. Launch the APP
-2. Tap 「AI Edit Agent」 on the Launcher
-3. Attach a portrait photo
-4. Type 「Make it a watercolor painting」
-5. Tap the send arrow
-6. Tap the room chip 「Soften under-eye shadows」 under a result
-7. Tap 「Smooth」
-8. Brush over the face
-9. Tap the tool's 「✓」
-10. Tap 「✓」 in the room
-11. Tap 「AI Edit Agent」 in the Edit Room
-12. Check the chat input
-
-Result:
-The original chat opens, but the edited image sits in the input box as an attachment.
-摘要：回到原 chat 時，房間編輯後的圖被放進輸入框成為附件。
-{20.20.0_afr08_edited_image_in_composer.png}
-
-Expect Result:
-The chat is as it was: the image edited in the room is not added to the chat or its input.
-摘要：chat 維持原樣，房間編輯後的圖不加入 chat 或輸入框。
-Spec string: 「進房間後的編輯離開 Agent,不歸 Agent 管」; Q-6 answer 「不會」
-
-Note:
-Device: Samsung Galaxy S23 (SM-S9110) / Android 16
-Related: Q-6 (answered: 不會)
-Spec Link: AI Edit Agent Phase 3 PM Figma (page 3419:161 「27 1M Guide users to feature rooms」), Spec - Flow board (D2-16: edits made in the room are not the Agent's) -
-https://www.figma.com/design/M4QN0nxq2VNRbg1dp0S3Ha/AI-Edit-Agent--Edit-by-Text-?node-id=3422-402
-<Claude Reviewed>
-```
-
-**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/08_ISS-AFR-08/`
-
----
-
-## 9. ISS-AFR-09 — After another room is opened in the Edit Room, 「AI Edit Agent」 opens a new chat, not the original one  ·  Class: Functional  ·  Severity: S3  ·  Owner: RD
+## 4. ISS-AFR-09 — After another room is opened in the Edit Room, 「AI Edit Agent」 opens a new chat, not the original one  ·  Class: Functional  ·  Severity: S3  ·  Owner: RD
 
 **Report step:** O-15 (R1-c, TC-040)  ·  **Reproduce:** 1/1 (Free user)  ·  **Verified on:** 20.20.0.90202000
 
@@ -438,58 +202,11 @@ https://www.figma.com/design/M4QN0nxq2VNRbg1dp0S3Ha/AI-Edit-Agent--Edit-by-Text-
 <Claude Reviewed>
 ```
 
-**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/09_ISS-AFR-09/`
+**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/04_ISS-AFR-09/`
 
 ---
 
-## 10. ISS-AFR-10 — When the Agent was opened from the Edit Room, a room chip opens the Edit Room's Edit tab, not its room  ·  Class: Functional  ·  Severity: S2  ·  Owner: RD
-
-**Report step:** TC-047 (steps 3-6; O-15 second part)  ·  **Reproduce:** 3/3 taps (Beautify twice, Filter once); 1 more in R1-c (O-15)  ·  **Verified on:** 20.20.0.90202000
-
-> **QA note — not pasted into eBug.** Entry: Launcher, Edit, a portrait, 「AI Edit Agent」 (a new chat with the photo). Result 2 carried 柔化眼下陰影 (tool=beautify) and 調成復古繪本色 (tool=filter). Each tap closes the chat and shows the Edit Room on its 「Edit」 tab with Result 2's image; the log has 「IllegalStateException: Can not perform this action after onSaveInstanceState」 at each tap. From the Launcher entry the same chips open their rooms (TC-026, TC-032). In R1-c (Launcher entry, after an Edit Room trip) the first chip tap in a reopened chat did the same once (O-15). Steps 4 and 6 Blocked (no room). Credits unchanged by the taps (pass).
-
-**Short Description:**
-
-```
-PHD-A 20.20.0 - [AIAgent] AI_Edit_Agent: Agent opened from the Edit Room: a room chip shows the 「Edit」 tab, not its room
-```
-
-**Description:**
-
-```
-Repro Steps:
-1. Launch the APP
-2. Tap 「Edit」 on the Launcher
-3. Select a portrait photo
-4. Tap 「AI Edit Agent」
-5. Type 「Make it a watercolor painting」
-6. Tap the send arrow
-7. Send more requests until a result shows a room chip (e.g. 「Soften under-eye shadows」)
-8. Tap the room chip
-9. Check the result
-
-Result:
-The chat closes and the Edit Room shows its 「Edit」 tab; the Beautify room never opens (IllegalStateException).
-摘要：從 Edit Room 進入的 Agent 點房間建議，只回到 Edit Room 的 Edit 分頁，沒有開啟房間。
-{20.20.0_afr10_room_chips.png} {20.20.0_afr10_edit_tab_not_room.png} {20.20.0_afr10_log.txt}
-
-Expect Result:
-The chip opens its room at once with the result image, as it does from the Launcher entry.
-摘要：建議應直接開啟對應房間並帶入結果圖，與從 Launcher 進入時相同。
-Spec string: 「② 點 non-GAI 建議 → 開啟對應房間(房間層級 deeplink)」
-
-Note:
-Device: Samsung Galaxy S23 (SM-S9110) / Android 16
-Spec Link: AI Edit Agent Phase 3 PM Figma (page 3419:161 「27 1M Guide users to feature rooms」), Spec - Flow board (② a non-GAI chip opens its room) -
-https://www.figma.com/design/M4QN0nxq2VNRbg1dp0S3Ha/AI-Edit-Agent--Edit-by-Text-?node-id=3422-402
-<Claude Reviewed>
-```
-
-**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/10_ISS-AFR-10/`
-
----
-
-## 11. ISS-AFR-11 — Discard in the Edit Room reached from the Agent's room returns to the chat, not where the flow started  ·  Class: UX  ·  Severity: S3  ·  Owner: PM
+## 5. ISS-AFR-11 — Discard in the Edit Room reached from the Agent's room returns to the chat, not where the flow started  ·  Class: UX  ·  Severity: S3  ·  Owner: PM
 
 **Report step:** TC-050 (Q-14)  ·  **Reproduce:** 1/1  ·  **Verified on:** 20.20.0.90202000
 
@@ -536,11 +253,11 @@ https://www.figma.com/design/M4QN0nxq2VNRbg1dp0S3Ha/AI-Edit-Agent--Edit-by-Text-
 <Claude Reviewed>
 ```
 
-**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/11_ISS-AFR-11/`
+**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/05_ISS-AFR-11/`
 
 ---
 
-## 12. ISS-AFR-12 — No tracking tells a room opened from an Agent chip from one opened in the Edit Room  ·  Class: Functional  ·  Severity: S3  ·  Owner: PM
+## 6. ISS-AFR-12 — No tracking tells a room opened from an Agent chip from one opened in the Edit Room  ·  Class: Functional  ·  Severity: S3  ·  Owner: PM
 
 **Report step:** TC-043 (Q-7)  ·  **Reproduce:** 1/1 (logcat of the whole trip)  ·  **Verified on:** 20.20.0.90202000
 
@@ -584,11 +301,11 @@ https://www.figma.com/design/M4QN0nxq2VNRbg1dp0S3Ha/AI-Edit-Agent--Edit-by-Text-
 <Claude Reviewed>
 ```
 
-**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/12_ISS-AFR-12/`
+**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/06_ISS-AFR-12/`
 
 ---
 
-## 13. ISS-AFR-14 — The 7 credits of a request that failed with 「Network Error」 are not refunded  ·  Class: Functional  ·  Severity: S2  ·  Owner: RD
+## 7. ISS-AFR-14 — The 7 credits of a request that failed with 「Network Error」 are not refunded  ·  Class: Functional  ·  Severity: S2  ·  Owner: RD
 
 **Report step:** TC-044 (refund check)  ·  **Reproduce:** 2/2 failed requests  ·  **Verified on:** 20.20.0.90202000
 
@@ -636,11 +353,11 @@ Basis: In-product — KP-017: Credit Detail lists each AI use with its refund; a
 <Claude Reviewed>
 ```
 
-**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/13_ISS-AFR-14/`
+**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/07_ISS-AFR-14/`
 
 ---
 
-## 14. ISS-AFR-15 — Room suggestions are rare: most I2I results have 4 GAI chips and many rooms are never offered  ·  Class: Functional  ·  Severity: S3  ·  Owner: PM
+## 8. ISS-AFR-15 — Room suggestions are rare: most I2I results have 4 GAI chips and many rooms are never offered  ·  Class: Functional  ·  Severity: S3  ·  Owner: PM
 
 **Report step:** Q-9: TC-028, TC-029, TC-033 - TC-038 (Inconclusive); TC-001, TC-012 (no room section)  ·  **Reproduce:** 8/8 rows Inconclusive (3 requests each; room chips on about 1 result in 5)  ·  **Verified on:** 20.20.0.90202000
 
@@ -685,11 +402,11 @@ https://www.figma.com/design/M4QN0nxq2VNRbg1dp0S3Ha/AI-Edit-Agent--Edit-by-Text-
 <Claude Reviewed>
 ```
 
-**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/14_ISS-AFR-15/`
+**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/08_ISS-AFR-15/`
 
 ---
 
-## 15. ISS-AFR-16 — A new photo attached in an ongoing chat is ignored: the Agent edits the previous result  ·  Class: Functional  ·  Severity: S3  ·  Owner: RD
+## 9. ISS-AFR-16 — A new photo attached in an ongoing chat is ignored: the Agent edits the previous result  ·  Class: Functional  ·  Severity: S3  ·  Owner: RD
 
 **Report step:** O-8 (TC-025 first run)  ·  **Reproduce:** 1/1  ·  **Verified on:** 20.20.0.90202000
 
@@ -732,11 +449,11 @@ Basis: In-product — The Agent edits the photo the user attaches to the message
 <Claude Reviewed>
 ```
 
-**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/15_ISS-AFR-16/`
+**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/09_ISS-AFR-16/`
 
 ---
 
-## 16. ISS-AFR-17 — The chat keeps showing 「Thinking...」 for 10+ minutes after the reply has arrived  ·  Class: Functional  ·  Severity: S3  ·  Owner: RD
+## 10. ISS-AFR-17 — The chat keeps showing 「Thinking...」 for 10+ minutes after the reply has arrived  ·  Class: Functional  ·  Severity: S3  ·  Owner: RD
 
 **Report step:** O-16 (R1-c, TC-041 precondition)  ·  **Reproduce:** 1/1  ·  **Verified on:** 20.20.0.90202000
 
@@ -783,7 +500,310 @@ Basis: In-product — A completed Agent reply is shown in the chat (base Agent b
 <Claude Reviewed>
 ```
 
-**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/16_ISS-AFR-17/`
+**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/10_ISS-AFR-17/`
+
+---
+
+# ⛔ Withdrawn by QA — do not file
+
+Taken out on 2026-12-29 after the change-log check on build 202612221949. Kept with their full text for the record; paste nothing from here.
+
+---
+
+## 11. ⛔ WITHDRAWN — ISS-AFR-01 — ✕ and system Back in a room opened from the Agent go to the Edit Room, not back to the chat  ·  Class: Functional  ·  Severity: S2  ·  Owner: RD
+
+> **Withdrawn 2026-12-29:** moved to the batch `library/phd/tr-verify/android/ebugs/2026-12-29-tr261223-0009/` (entry 6) with evidence of build 202612221949 and filed from there on 2026-12-29 (ISS-AFR-01 → PHA262026P0357, ISS-AFR-08 → PHA262026P0358).
+
+**Report step:** TC-052, TC-048, TC-007 (step 1)  ·  **Reproduce:** 3/3 (✕ without a change, Back without a change, ✕ with a change; Beautify and Filter rooms)  ·  **Verified on:** 20.20.0.90202000
+
+> **QA note — not pasted into eBug.** Q-5 answered by PM Meg Chen (knowledge center #30b8d970b911, REQ-005): ✕ acts as back and returns to the original chat; RD still to confirm it can be built, so RD may answer with a plan rather than a fix. System Back (TC-048) and ✕ (TC-052) both open the Edit Room on its Portrait tab with the result image; the chat is reached only through the Edit Room's 「AI Edit Agent」. The same happens from the Filter room (TC-012 step 1). The room has no ‹ at all (ISS-AFR-03).
+
+**Short Description:**
+
+```
+PHD-A 20.20.0 - [AIAgent] AI_Edit_Agent: Room opened from a suggestion chip: ✕ and Back go to the Edit Room, not back to the chat
+```
+
+**Description:**
+
+```
+Repro Steps:
+1. Launch the APP
+2. Tap 「AI Edit Agent」 on the Launcher
+3. Attach a portrait photo
+4. Type 「Make it a watercolor painting」
+5. Tap the send arrow
+6. Send more requests until a result shows a room chip (e.g. 「Soften under-eye shadows」)
+7. Tap the room chip
+8. Tap 「✕」 in the room without changing anything
+9. Check the result
+
+Result:
+✕ (and system Back) in the room opened from the chip goes to the Edit Room (Portrait tab), not back to the chat.
+摘要：從建議開啟的房間按 ✕ 或系統返回，會進入 Edit Room，而不是回到原 chat。
+{20.20.0_afr01_room_from_chip.png} {20.20.0_afr01_x_lands_in_edit_room.png} {20.20.0_afr01_back_lands_in_edit_room.png}
+
+Expect Result:
+✕ and system Back act like ‹: with no change they return straight to the original chat with its history.
+摘要：✕ 與系統返回同 ‹：未修改時直接回到原 chat，保留歷史。
+Spec string: 「房間內 ‹ / ✕ 與離開提示 → 沿用 Edit Room 規則」 with the arrow 「‹ Back --> Agent chat I2I result」; PM answer #30b8d970b911: ✕ returns to the original chat like ‹
+
+Note:
+Device: Samsung Galaxy S23 (SM-S9110) / Android 16
+Related: Q-5 (PM answer #30b8d970b911; RD still to confirm it can be built)
+Spec Link: AI Edit Agent Phase 3 PM Figma (page 3419:161 「27 1M Guide users to feature rooms」), Spec - Flow board (其他路徑: ‹ / ✕ follow the Edit Room rules; red arrow ‹ Back to the chat) -
+https://www.figma.com/design/M4QN0nxq2VNRbg1dp0S3Ha/AI-Edit-Agent--Edit-by-Text-?node-id=3422-627
+Related: PM answer (Meg Chen) to Q-5, knowledge center question #30b8d970b911: ✕ returns to the chat like ‹, discard dialog first with a change
+<Claude Reviewed>
+```
+
+**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/11_ISS-AFR-01/`
+
+---
+
+## 12. ⛔ WITHDRAWN — ISS-AFR-06 — AI-written chips and section titles come in Chinese (Traditional or Simplified) in the English UI  ·  Class: UX  ·  Severity: S3  ·  Owner: RD
+
+> **Withdrawn 2026-12-29:** same-OS duplicate of an open ticket filed 2026-12-29 (`dedupe.txt`).
+
+**Report step:** O-7 (TC-017, TC-025, TC-027 - TC-029, TC-031, TC-033, TC-035, TC-037, TC-039, TC-047)  ·  **Reproduce:** 11/11 rows listed (Chinese in at least one reply each; about 1 reply in 3)  ·  **Verified on:** 20.20.0.90202000
+
+> **QA note — not pasted into eBug.** English UI and English prompts throughout. Examples: TC-017 Result 3 「探索其他畫風」 with 「復古繪本封面」, 「柔和彩鉛插畫」, 「加上故事書標題」, 「製作橫幅構圖」; TC-028 Result 2 chips in Simplified Chinese under an English title (「Try another direction」: 绘本插画风, 月光剪影, 复古夜拍, 柔和暗部). Room chips are Chinese too (「柔化眼下陰影」, 「淡化黃色色偏」). ISS-AFR-04 covers the section titles; this entry is the chip labels, which the spec leaves to the AI but which must follow the UI language.
+
+**Short Description:**
+
+```
+PHD-A 20.20.0 - [AIAgent][UX] AI_Edit_Agent: Suggestion chips come in Chinese (Traditional or Simplified) in the English UI
+```
+
+**Description:**
+
+```
+Repro Steps:
+1. Launch the APP
+2. Confirm the phone language is English
+3. Tap 「AI Edit Agent」 on the Launcher
+4. Attach a photo of two children
+5. Type 「Make it a watercolor painting」
+6. Tap the send arrow
+7. Tap the chip 「Storybook illustration」
+8. Tap the send arrow
+9. Check the chips under the new result
+
+Result:
+The new result's section and its 4 chips are in Chinese (「探索其他畫風」 「復古繪本封面」 …) in the English UI.
+摘要：英文介面下，新結果的建議區塊與 4 個建議都是中文。
+{20.20.0_afr06_chips_traditional_chinese.png} {20.20.0_afr06_chips_simplified_chinese.png}
+
+Expect Result:
+Suggestion chips and their section are in the app's UI language (English here).
+摘要：建議與區塊標題應使用 App 的介面語言（此處為英文）。
+
+Note:
+Device: Samsung Galaxy S23 (SM-S9110) / Android 16
+Spec Link: AI Edit Agent Phase 3 PM Figma (page 3419:161 「27 1M Guide users to feature rooms」), Spec - UI board (Agent chat I2I result: English chips under English titles) -
+https://www.figma.com/design/M4QN0nxq2VNRbg1dp0S3Ha/AI-Edit-Agent--Edit-by-Text-?node-id=3423-510
+<Claude Reviewed>
+```
+
+**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/12_ISS-AFR-06/`
+
+---
+
+## 13. ⛔ WITHDRAWN — ISS-AFR-08 — Back in the chat from the Edit Room, the edited image is put in the composer as an attachment  ·  Class: Functional  ·  Severity: S3  ·  Owner: RD
+
+> **Withdrawn 2026-12-29:** moved to the batch `library/phd/tr-verify/android/ebugs/2026-12-29-tr261223-0009/` (entry 7) with evidence of build 202612221949 and filed from there on 2026-12-29 (ISS-AFR-01 → PHA262026P0357, ISS-AFR-08 → PHA262026P0358).
+
+**Report step:** TC-010 (also TC-015, TC-041, TC-045, TC-047 step 7; O-5)  ·  **Reproduce:** 8/8 returns from the Edit Room  ·  **Verified on:** 20.20.0.90202000
+
+> **QA note — not pasted into eBug.** Q-6 answered on the Cases page (REQ-004): 「不會」, the edited image is not added to the chat. The history itself is unchanged (pass); the composer gets a thumbnail with ✕ above 「Tell AI Edit Agent your requirements」, and after two returns two attachments (@Image1 @Image2, O-15). The taller composer covers the lowest chips, so a chip tap lands on the composer (O-5).
+
+**Short Description:**
+
+```
+PHD-A 20.20.0 - [AIAgent] AI_Edit_Agent: Returning from the Edit Room puts the edited image into the chat input as an attachment
+```
+
+**Description:**
+
+```
+Repro Steps:
+1. Launch the APP
+2. Tap 「AI Edit Agent」 on the Launcher
+3. Attach a portrait photo
+4. Type 「Make it a watercolor painting」
+5. Tap the send arrow
+6. Tap the room chip 「Soften under-eye shadows」 under a result
+7. Tap 「Smooth」
+8. Brush over the face
+9. Tap the tool's 「✓」
+10. Tap 「✓」 in the room
+11. Tap 「AI Edit Agent」 in the Edit Room
+12. Check the chat input
+
+Result:
+The original chat opens, but the edited image sits in the input box as an attachment.
+摘要：回到原 chat 時，房間編輯後的圖被放進輸入框成為附件。
+{20.20.0_afr08_edited_image_in_composer.png}
+
+Expect Result:
+The chat is as it was: the image edited in the room is not added to the chat or its input.
+摘要：chat 維持原樣，房間編輯後的圖不加入 chat 或輸入框。
+Spec string: 「進房間後的編輯離開 Agent,不歸 Agent 管」; Q-6 answer 「不會」
+
+Note:
+Device: Samsung Galaxy S23 (SM-S9110) / Android 16
+Related: Q-6 (answered: 不會)
+Spec Link: AI Edit Agent Phase 3 PM Figma (page 3419:161 「27 1M Guide users to feature rooms」), Spec - Flow board (D2-16: edits made in the room are not the Agent's) -
+https://www.figma.com/design/M4QN0nxq2VNRbg1dp0S3Ha/AI-Edit-Agent--Edit-by-Text-?node-id=3422-402
+<Claude Reviewed>
+```
+
+**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/13_ISS-AFR-08/`
+
+---
+
+## 14. ⛔ WITHDRAWN — ISS-AFR-04 — Suggestion section titles are AI-written, not the spec's, and shown in Chinese in the English UI  ·  Class: UX  ·  Severity: S3  ·  Owner: RD
+
+> **Withdrawn 2026-12-29 (user: 「3 張都撤下」):** covered by an open same-OS ticket filed 2026-12-29 (`dedupe.txt`).
+
+**Report step:** TC-001, TC-003, TC-012, TC-018, TC-019  ·  **Reproduce:** 5/5 rows (every reply of the run, about 60 results)  ·  **Verified on:** 20.20.0.90202000
+
+> **QA note — not pasted into eBug.** The section titles come from the server reply (log: buttons group lead text; room header item value iris-action://section-header with label 「用其他工具編輯」), so they change per reply: 「Explore another style」, 「Explore another look」, 「Try another sketch style」, 「Explore another direction」 …, and in Chinese 「探索其他畫風」, 「接著探索畫面」, 「用其他工具編輯」, 「使用其他工具編輯」, 「繼續用其他工具」 in an English UI (O-4). The spec gives two fixed titles. Q-13 (which languages ship the two new strings) is named here: the fix needs app strings in every UI language. TC-001 / TC-012 also have no room section (4 + 0): that part is Q-9, ISS-AFR-15.
+
+**Short Description:**
+
+```
+PHD-A 20.20.0 - [AIAgent][UX] AI_Edit_Agent: Suggestion section titles are AI-written, not the spec titles; Chinese in the English UI
+```
+
+**Description:**
+
+```
+Repro Steps:
+1. Launch the APP
+2. Confirm the phone language is English
+3. Tap 「AI Edit Agent」 on the Launcher
+4. Attach a portrait photo
+5. Type 「Make it a watercolor painting」
+6. Tap the send arrow
+7. Tap the chip 「Soft pastel illustration」
+8. Tap the send arrow
+9. Check the section titles under the new result
+
+Result:
+Titles read 「Explore another style」 and 「用其他工具編輯」 (Chinese in the English UI) and change from reply to reply.
+摘要：建議區塊標題由 AI 產生且每次不同，英文介面下還出現中文「用其他工具編輯」。
+{20.20.0_afr04_titles_ai_written_chinese.png} {20.20.0_afr04_multi_result_title.png}
+
+Expect Result:
+Sections read 「Want to try something more creative?」 and 「Continue editing in other rooms」 in the UI language.
+摘要：兩區標題應為規格的固定字串，並依介面語言顯示。
+Spec string: 「Want to try something more creative?」
+Spec string: 「Continue editing in other rooms」
+
+Note:
+Device: Samsung Galaxy S23 (SM-S9110) / Android 16
+Related: Q-13 (which languages ship the two new section titles)
+Spec Link: AI Edit Agent Phase 3 PM Figma (page 3419:161 「27 1M Guide users to feature rooms」), Spec - UI board (Agent chat I2I result: the two section titles) -
+https://www.figma.com/design/M4QN0nxq2VNRbg1dp0S3Ha/AI-Edit-Agent--Edit-by-Text-?node-id=3423-510
+<Claude Reviewed>
+```
+
+**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/14_ISS-AFR-04/`
+
+---
+
+## 15. ⛔ WITHDRAWN — ISS-AFR-07 — The Edit Room's 「Quick Actions」 tab has no 「AI Edit Agent」 as its first button  ·  Class: Functional  ·  Severity: S3  ·  Owner: RD
+
+> **Withdrawn 2026-12-29 (user: 「3 張都撤下」):** covered by an open same-OS ticket filed 2026-12-29 (`dedupe.txt`).
+
+**Report step:** TC-009 (step 1)  ·  **Reproduce:** 1/1  ·  **Verified on:** 20.20.0.90202000
+
+> **QA note — not pasted into eBug.** Edit, Enhance, Portrait and Effects all start with 「AI Edit Agent」 (steps 2-5 pass); Quick Actions starts with 「Auto」 (then Subject, Retouch, Background, Presets). A Quick Actions intro dialog opened on the first visit and was closed with ✕ before the check.
+
+**Short Description:**
+
+```
+PHD-A 20.20.0 - [AIAgent] AI_Edit_Agent: Edit Room 「Quick Actions」 tab has no 「AI Edit Agent」 first button
+```
+
+**Description:**
+
+```
+Repro Steps:
+1. Launch the APP
+2. Tap 「Edit」 on the Launcher
+3. Select a portrait photo
+4. Tap the 「Quick Actions」 tab
+5. Check the first button
+
+Result:
+The 「Quick Actions」 tab starts with 「Auto」; it has no 「AI Edit Agent」 button.
+摘要：Quick Actions 分頁第一顆是 Auto，沒有 AI Edit Agent。
+{20.20.0_afr07_quick_actions_no_agent.png} {20.20.0_afr07_edit_tab_has_agent.png}
+
+Expect Result:
+Every Edit Room tab, 「Quick Actions」 included, has 「AI Edit Agent」 as its first button.
+摘要：Edit Room 所有分頁（含 Quick Actions）的第一顆都是 AI Edit Agent。
+Spec string: 「Edit Room 所有 tab 第一顆為 Agent」
+
+Note:
+Device: Samsung Galaxy S23 (SM-S9110) / Android 16
+Spec Link: AI Edit Agent Phase 3 PM Figma (page 3419:161 「27 1M Guide users to feature rooms」), Spec - UI board (Feature room to Edit Room: D1-05 every tab starts with Agent) -
+https://www.figma.com/design/M4QN0nxq2VNRbg1dp0S3Ha/AI-Edit-Agent--Edit-by-Text-?node-id=3423-510
+<Claude Reviewed>
+```
+
+**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/15_ISS-AFR-07/`
+
+---
+
+## 16. ⛔ WITHDRAWN — ISS-AFR-10 — When the Agent was opened from the Edit Room, a room chip opens the Edit Room's Edit tab, not its room  ·  Class: Functional  ·  Severity: S2  ·  Owner: RD
+
+> **Withdrawn 2026-12-29 (user: 「3 張都撤下」):** covered by an open same-OS ticket filed 2026-12-29 (`dedupe.txt`).
+
+**Report step:** TC-047 (steps 3-6; O-15 second part)  ·  **Reproduce:** 3/3 taps (Beautify twice, Filter once); 1 more in R1-c (O-15)  ·  **Verified on:** 20.20.0.90202000
+
+> **QA note — not pasted into eBug.** Entry: Launcher, Edit, a portrait, 「AI Edit Agent」 (a new chat with the photo). Result 2 carried 柔化眼下陰影 (tool=beautify) and 調成復古繪本色 (tool=filter). Each tap closes the chat and shows the Edit Room on its 「Edit」 tab with Result 2's image; the log has 「IllegalStateException: Can not perform this action after onSaveInstanceState」 at each tap. From the Launcher entry the same chips open their rooms (TC-026, TC-032). In R1-c (Launcher entry, after an Edit Room trip) the first chip tap in a reopened chat did the same once (O-15). Steps 4 and 6 Blocked (no room). Credits unchanged by the taps (pass).
+
+**Short Description:**
+
+```
+PHD-A 20.20.0 - [AIAgent] AI_Edit_Agent: Agent opened from the Edit Room: a room chip shows the 「Edit」 tab, not its room
+```
+
+**Description:**
+
+```
+Repro Steps:
+1. Launch the APP
+2. Tap 「Edit」 on the Launcher
+3. Select a portrait photo
+4. Tap 「AI Edit Agent」
+5. Type 「Make it a watercolor painting」
+6. Tap the send arrow
+7. Send more requests until a result shows a room chip (e.g. 「Soften under-eye shadows」)
+8. Tap the room chip
+9. Check the result
+
+Result:
+The chat closes and the Edit Room shows its 「Edit」 tab; the Beautify room never opens (IllegalStateException).
+摘要：從 Edit Room 進入的 Agent 點房間建議，只回到 Edit Room 的 Edit 分頁，沒有開啟房間。
+{20.20.0_afr10_room_chips.png} {20.20.0_afr10_edit_tab_not_room.png} {20.20.0_afr10_log.txt}
+
+Expect Result:
+The chip opens its room at once with the result image, as it does from the Launcher entry.
+摘要：建議應直接開啟對應房間並帶入結果圖，與從 Launcher 進入時相同。
+Spec string: 「② 點 non-GAI 建議 → 開啟對應房間(房間層級 deeplink)」
+
+Note:
+Device: Samsung Galaxy S23 (SM-S9110) / Android 16
+Spec Link: AI Edit Agent Phase 3 PM Figma (page 3419:161 「27 1M Guide users to feature rooms」), Spec - Flow board (② a non-GAI chip opens its room) -
+https://www.figma.com/design/M4QN0nxq2VNRbg1dp0S3Ha/AI-Edit-Agent--Edit-by-Text-?node-id=3422-402
+<Claude Reviewed>
+```
+
+**Images:** `20261222_eBug_drafts_AI-Edit-Agent-Feature-Rooms_20.20.0_images/16_ISS-AFR-10/`
 
 ---
 
@@ -806,7 +826,7 @@ Basis: In-product — A completed Agent reply is shown in the chat (base Agent b
 
 ## Reconciliation against the report
 
-Run counts: 16 Fail (11 defect, 5 question), 3 Blocked (2 question, 1 test-data), 8 Inconclusive, 17 observations. The run counts failed cases and this file counts defects, so the numbers differ by design: 16 entries.
+Run counts: 16 Fail (11 defect, 5 question), 3 Blocked (2 question, 1 test-data), 8 Inconclusive, 17 observations. The run counts failed cases and this file counts defects, so the numbers differ by design: 10 entries (6 more withdrawn on 2026-12-29).
 
 ### Delta
 
@@ -824,63 +844,65 @@ Run counts: 16 Fail (11 defect, 5 question), 3 Blocked (2 question, 1 test-data)
 | O-15 second part merged into ISS-AFR-10; O-4 header folded into ISS-AFR-04 | +0 | 17 |
 | Other observations not raised (knowledge, environment, not reproduced) | +0 | 17 |
 | TC-044's failure (ISS-AFR-13) is PHA262026-0422, open on the same OS: left to dedupe.txt | −1 | 16 |
+| ISS-AFR-01 and -08 moved to the 2026-12-29 batch, ISS-AFR-06 a duplicate | −3 | 13 |
+| ISS-AFR-04, -07 and -10 withdrawn, each covered by an open ticket | −3 | 10 |
 
 ### Row-by-row map
 
 | Item | Result | Disposition | Became |
 |---|---|---|---|
-| TC-001 | Fail | defect | 4. ISS-AFR-04 (title); the missing room section is 15. ISS-AFR-15 (Q-9) |
-| TC-003 | Fail | defect | 4. ISS-AFR-04 |
-| TC-004 | Fail | question | 3. ISS-AFR-03 |
-| TC-005 | Blocked | question | behind 3. ISS-AFR-03 |
-| TC-006 | Blocked | question | behind 3. ISS-AFR-03 |
-| TC-007 | Fail | defect | 1. ISS-AFR-01 (destination) and 2. ISS-AFR-02 (no dialog) |
-| TC-009 | Fail | defect | 7. ISS-AFR-07 |
-| TC-010 | Fail | question | 8. ISS-AFR-08 (Q-6 answered) |
-| TC-012 | Fail | defect | merged into 4. ISS-AFR-04 (title); no room section in 15. ISS-AFR-15 |
-| TC-018 | Fail | defect | merged into 4. ISS-AFR-04 |
-| TC-019 | Fail | defect | merged into 4. ISS-AFR-04 |
+| TC-001 | Fail | defect | 14. ISS-AFR-04 (withdrawn 2026-12-29) (title); the missing room section is 8. ISS-AFR-15 (Q-9) |
+| TC-003 | Fail | defect | 14. ISS-AFR-04 (withdrawn 2026-12-29) |
+| TC-004 | Fail | question | 2. ISS-AFR-03 |
+| TC-005 | Blocked | question | behind 2. ISS-AFR-03 |
+| TC-006 | Blocked | question | behind 2. ISS-AFR-03 |
+| TC-007 | Fail | defect | 11. ISS-AFR-01 (withdrawn 2026-12-29) (destination) and 1. ISS-AFR-02 (no dialog) |
+| TC-009 | Fail | defect | 15. ISS-AFR-07 (withdrawn 2026-12-29) |
+| TC-010 | Fail | question | 13. ISS-AFR-08 (withdrawn 2026-12-29) (Q-6 answered) |
+| TC-012 | Fail | defect | merged into 14. ISS-AFR-04 (withdrawn 2026-12-29) (title); no room section in 8. ISS-AFR-15 |
+| TC-018 | Fail | defect | merged into 14. ISS-AFR-04 (withdrawn 2026-12-29) |
+| TC-019 | Fail | defect | merged into 14. ISS-AFR-04 (withdrawn 2026-12-29) |
 | TC-023 | Blocked | test-data | not raised: no old build |
-| TC-028 | Inconclusive |  | 15. ISS-AFR-15 (Q-9) |
-| TC-029 | Inconclusive |  | 15. ISS-AFR-15 (Q-9) |
-| TC-033 | Inconclusive |  | 15. ISS-AFR-15 (Q-9) |
-| TC-034 | Inconclusive |  | 15. ISS-AFR-15 (Q-9) |
-| TC-035 | Inconclusive |  | 15. ISS-AFR-15 (Q-9) |
-| TC-036 | Inconclusive |  | 15. ISS-AFR-15 (Q-9) |
-| TC-037 | Inconclusive |  | 15. ISS-AFR-15 (Q-9) |
-| TC-038 | Inconclusive |  | 15. ISS-AFR-15 (Q-9) |
-| TC-043 | Fail | question | 12. ISS-AFR-12 (Q-7) |
+| TC-028 | Inconclusive |  | 8. ISS-AFR-15 (Q-9) |
+| TC-029 | Inconclusive |  | 8. ISS-AFR-15 (Q-9) |
+| TC-033 | Inconclusive |  | 8. ISS-AFR-15 (Q-9) |
+| TC-034 | Inconclusive |  | 8. ISS-AFR-15 (Q-9) |
+| TC-035 | Inconclusive |  | 8. ISS-AFR-15 (Q-9) |
+| TC-036 | Inconclusive |  | 8. ISS-AFR-15 (Q-9) |
+| TC-037 | Inconclusive |  | 8. ISS-AFR-15 (Q-9) |
+| TC-038 | Inconclusive |  | 8. ISS-AFR-15 (Q-9) |
+| TC-043 | Fail | question | 6. ISS-AFR-12 (Q-7) |
 | TC-044 | Fail | defect | failure: PHA262026-0422 (open, same OS; dedupe.txt); missing refund: ISS-AFR-14 |
-| TC-047 | Fail | defect | 10. ISS-AFR-10 |
-| TC-048 | Fail | defect | merged into 1. ISS-AFR-01 |
-| TC-049 | Fail | question | merged into 2. ISS-AFR-02 (Q-4 answered) |
-| TC-050 | Fail | question | 11. ISS-AFR-11 (Q-14) |
-| TC-052 | Fail | defect | 1. ISS-AFR-01 |
+| TC-047 | Fail | defect | 16. ISS-AFR-10 (withdrawn 2026-12-29) |
+| TC-048 | Fail | defect | merged into 11. ISS-AFR-01 (withdrawn 2026-12-29) |
+| TC-049 | Fail | question | merged into 1. ISS-AFR-02 (Q-4 answered) |
+| TC-050 | Fail | question | 5. ISS-AFR-11 (Q-14) |
+| TC-052 | Fail | defect | 11. ISS-AFR-01 (withdrawn 2026-12-29) |
 | O-1 | observation | environment | not raised (knowledge KP-194) |
 | O-2 | observation | finding | not raised (debug-switch artefact, needs a real subscription) |
 | O-3 | observation | spec | not raised (knowledge KF-001; row at the next draft) |
-| O-4 | observation | knowledge | untranslated header folded into 4. ISS-AFR-04; chip behaviour knowledge KP-197 |
-| O-5 | observation | tooling | symptom of 8. ISS-AFR-08 (knowledge KF-006) |
+| O-4 | observation | knowledge | untranslated header folded into 14. ISS-AFR-04 (withdrawn 2026-12-29); chip behaviour knowledge KP-197 |
+| O-5 | observation | tooling | symptom of 13. ISS-AFR-08 (withdrawn 2026-12-29) (knowledge KF-006) |
 | O-6 | observation | environment | not raised (knowledge KP-196) |
-| O-7 | observation | finding | 6. ISS-AFR-06 |
-| O-8 | observation | finding | 16. ISS-AFR-16 |
+| O-7 | observation | finding | 12. ISS-AFR-06 (withdrawn 2026-12-29) |
+| O-8 | observation | finding | 9. ISS-AFR-16 |
 | O-9 | observation | knowledge | not raised (knowledge KP-192) |
 | O-10 | observation | environment | not raised (knowledge KP-148, KP-195) |
 | O-11 | observation | knowledge | not raised (knowledge KP-193) |
 | O-12 | observation | environment | not raised (knowledge KP-192) |
-| O-13 | observation | finding | 5. ISS-AFR-05 |
+| O-13 | observation | finding | 3. ISS-AFR-05 |
 | O-14 | observation | finding | not raised (not reproduced) |
-| O-15 | observation | finding | 9. ISS-AFR-09 (new chat); chip to Edit tab merged into 10. ISS-AFR-10 |
-| O-16 | observation | finding | 17. ISS-AFR-17 |
+| O-15 | observation | finding | 4. ISS-AFR-09 (new chat); chip to Edit tab merged into 16. ISS-AFR-10 (withdrawn 2026-12-29) |
+| O-16 | observation | finding | 10. ISS-AFR-17 |
 | O-17 | observation | environment | not raised (knowledge KP-193) |
 
 ### Owner split
 
 | Owner | Entries |
 |---|---|
-| RD | 1, 2, 4, 5, 6, 7, 8, 9, 10, 13, 15, 16 |
-| PM | 3, 11, 12, 14 |
+| RD | 1, 3, 4, 7, 9, 10 |
+| PM | 2, 5, 6, 8 |
 
 ### Filing order
 
-**1**, **2**, **3**, **4**, **5**, **6**, **7**, **8**, **9**, **10**, **11**, **12**, **13**, **14**, **15**, **16** (run order of the main flow first). Nothing is filed until the review page's decisions come back.
+**1**, **2**, **3**, **4**, **5**, **6**, **7**, **8**, **9**, **10** (run order of the main flow first). Nothing is filed until the review page's decisions come back.

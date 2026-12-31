@@ -160,6 +160,9 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   every session, the preferences by kind of work, each product's rules, which files each skill reads per platform,
   and every knowledge entry with filters by product, platform and kind; it reads the repo and changes nothing
   (`scripts/PAGES.md`, `lib/rules.ts`).
+- **A table can stand apart from every version (2026-12-29).** `release.json` › `<platform>: { "standalone": true }`
+  lists it in 「Not tied to a version」 above the versions on the Dashboard, never under a version, and no Save or
+  roadmap read links it again (`scripts/PAGES.md` › *Kept apart from every version*, `lib/boards.ts`).
 - **Every table linked to the roadmap (2026-12-09).** A new table gets its platform's `release.json` entry when its
   draft is created (2026-12-22: `new-draft.ts`, Save and each roadmap read write it themselves when the match is sure,
   else the agent before the review), from that platform's roadmap only; `node scripts/roadmap.ts all links` must show no ERROR after a Save, a

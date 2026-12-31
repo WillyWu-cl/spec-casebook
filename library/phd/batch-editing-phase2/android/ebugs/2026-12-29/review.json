@@ -1,0 +1,17 @@
+{
+ "run": false,
+ "tr": "TR261223-0009",
+ "build": "202612221949",
+ "trNote": "R3. Its build is the one the findings were verified on (Pixel 8a, 2026-12-29). The previous batch used TR261216-0065 (R2, 202612161943).",
+ "lede": "Exploration on the Pixel 8a, 2026-12-29: 3 new entries to RD. All three were re-exercised on this build before drafting.",
+ "why": {
+  "ISS-BEP-14": "Second and later batches cannot use Background: 7 of 8 runs hang, on-screen controls are dead, system Back leaves.",
+  "ISS-BEP-15": "Every semi-transparent PNG tried gets wrong colours in preview and saved file. Also in single editing.",
+  "ISS-BEP-16": "Seen on one file only (3.png), 4 of 4; other transparent PNGs keep their size, so the trigger is unknown."
+ },
+ "related": {
+  "ISS-BEP-14": "PHA262026P0308 (open, PM) is a detection wait of about 14 s that ends; this one never ends.",
+  "ISS-BEP-15": "PHA262026P0013 (AI Exposure: transparent area turns black) and P0018 (AI Background: white areas of a subject) are other features and symptoms.",
+  "ISS-BEP-16": "No ticket on a reduced save size after Background. PHA262026-0350 (AI Face Swap, half resolution) is closed and another feature."
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "全部:生活": {
+  "expected": 18,
+  "app": 18,
+  "diff": [],
+  "new_in_list": [
+   [
+    "Disco DJ",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "全部:趣味": {
+  "expected": 18,
+  "app": 18,
+  "diff": [
+   [
+    "replace",
+    [
+     "#1 Ukiyo-e Surf"
+    ],
+    [
+     "app@1 Saber Swing"
+    ]
+   ],
+   [
+    "replace",
+    [
+     "#14 Saber Swing"
+    ],
+    [
+     "app@7 Hero Morph"
+    ]
+   ],
+   [
+    "insert",
+    [],
+    [
+     "app@13 Concert"
+    ]
+   ],
+   [
+    "delete",
+    [
+     "#53 Concert"
+    ],
+    []
+   ]
+  ],
+  "new_in_list": [
+   [
+    "Saber Swing",
+    true
+   ],
+   [
+    "NYC Night Run",
+    true
+   ],
+   [
+    "Hero Morph",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "全部:变身": {
+  "expected": 18,
+  "app": 18,
+  "diff": [
+   [
+    "replace",
+    [
+     "#11 Hero Morph"
+    ],
+    [
+     "app@1 Ukiyo-e Surf"
+    ]
+   ],
+   [
+    "delete",
+    [
+     "#275 Devil Me"
+    ],
+    []
+   ],
+   [
+    "insert",
+    [],
+    [
+     "app@18 Mythic Queen"
+    ]
+   ]
+  ],
+  "new_in_list": [
+   [
+    "Ukiyo-e Surf",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "女性:趣味": {
+  "expected": 18,
+  "app": 18,
+  "diff": [
+   [
+    "replace",
+    [
+     "#14 Saber Swing"
+    ],
+    [
+     "app@4 Hero Morph"
+    ]
+   ],
+   [
+    "insert",
+    [],
+    [
+     "app@8 Concert"
+    ]
+   ],
+   [
+    "delete",
+    [
+     "#122 Calorie Quest"
+    ],
+    []
+   ]
+  ],
+  "new_in_list": [
+   [
+    "NYC Night Run",
+    true
+   ],
+   [
+    "Hero Morph",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "男性:生活": {
+  "expected": 12,
+  "app": 12,
+  "diff": [],
+  "new_in_list": [
+   [
+    "Disco DJ",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "男性:变身": {
+  "expected": 6,
+  "app": 5,
+  "diff": [
+   [
+    "replace",
+    [
+     "#11 Hero Morph",
+     "#60 Cyber Breach"
+    ],
+    [
+     "app@1 Ukiyo-e Surf"
+    ]
+   ]
+  ],
+  "new_in_list": [
+   [
+    "Ukiyo-e Surf",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ }
+}

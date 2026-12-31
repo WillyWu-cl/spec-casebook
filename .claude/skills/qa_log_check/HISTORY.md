@@ -6,3 +6,6 @@
   `log-check.ts ticks` on the run's own log (a row whose event had any finding is held), so a tick always has a log
   line behind it.
   Same day: scope 1 tests only rows RD ticked; rows with no RD tick, tabs without the columns included, are out of it.
+- **Definitions moving off the sheet (user, 2026-12-29).** A product's PM stopped keeping the tracking sheet and moved
+  the event definitions to the team's knowledge base, so the sheet's ticks are no longer kept either. Step 1 now
+  follows the profile's source (frozen sheet as base, the new source wins), and a profile can turn step 0 off.

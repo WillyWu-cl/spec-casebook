@@ -1,14 +1,14 @@
 {
   "product": "phd",
   "platform": "ios",
-  "written_at": "2026-12-28T06:53:25.251Z",
+  "written_at": "2026-12-29T04:26:34.640Z",
   "by": "Claude",
-  "fingerprint": "48f7c146f48cdef0",
+  "fingerprint": "73dd7849c056bb0a",
   "facts": {
     "product": "phd",
     "product_name": "PhotoDirector",
     "platform": "ios",
-    "today": "2026-12-28",
+    "today": "2026-12-29",
     "qa_owner": "Willy",
     "versions": [
       {
@@ -16,7 +16,7 @@
         "gm": "2027-01-27",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 30,
+        "days_to_gm": 29,
         "uncovered_items": [
           "AI Edit Agent (Edit by Chat) Phase 2: Support I2V",
           "AI Edit Agent: switch I2I model to GPT Image 2.5, IRIS to GPT-6 Luna, Xpromo PDRM (Margin improvement)",
@@ -51,11 +51,76 @@
         "tables": []
       },
       {
+        "version": "20.18.0",
+        "gm": "2027-03-03",
+        "stage": "later",
+        "ongoing": true,
+        "days_to_gm": 64,
+        "uncovered_items": [
+          "Swipe Collage (TBD)",
+          "AI Expand: Upgrade to Qwen & move into Crop Rotate",
+          "AI Headshot V3 (Flux 1 sunset)",
+          "Character Motion Swap: supports SCAIL-2 & support model list (CMS config)",
+          "AI Glow Up: Upgrade to Flux 2 Klein (Flux 1 sunset)",
+          "New Installer 3 Day Free Premium Access (TBD)",
+          "Creative Reel (Opus 5.5)",
+          "AI Transition (Seedance 2.5)",
+          "Image to Video: Move generate button into model list & add a Quick-return button",
+          "Launcher Design Refinement",
+          "Launcher: support different ratio in trending banner",
+          "Portrait: Move AI Glow Up into Beautify",
+          "CMS Config Opening Intro Video & Feature Banner",
+          "Photopicker optimization: remember user's last opend photo",
+          "Camera UI refinement for 1:1, 3:4, 9:16",
+          "My Artwork: Handle AI Removal result errors",
+          "My Artwork: add category list & select all behavior",
+          "My Artwork: Video result auto save",
+          "AI Removal: Add retry flow",
+          "Add reset / undo / redo buttons for Cutout"
+        ],
+        "tables": [
+          {
+            "feature": "phd/ai-edit-agent-feature-rooms",
+            "title": "AI Edit Agent Phase 3: Guide users to feature rooms",
+            "cases": 0,
+            "ran": 0,
+            "pass": 0,
+            "fail": 0,
+            "blocked": 0,
+            "not_run": 0,
+            "last_run": "",
+            "tested_on": "",
+            "running": false,
+            "drafts": 1,
+            "questions_open": 13,
+            "answers_to_apply": 0,
+            "notes_open": 0,
+            "bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "design_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui": "none",
+            "design": "none",
+            "at": "waiting",
+            "blocked_why": [],
+            "owners": []
+          }
+        ]
+      },
+      {
         "version": "20.19.0",
         "gm": "2027-04-14",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 107,
+        "days_to_gm": 106,
         "uncovered_items": [
           "Year End Recap: Creative Reel (Opus 5.5)",
           "AI Transition feature: locate in (Cinematic) Reel Creator room",
@@ -71,15 +136,11 @@
           "AI Replace: Fix the flow of Ref. Image",
           "All Feature room：remove top bar feature naming",
           "Batch Editing: AI Enhance, Crop/Rotate, Adjustments, Text, Filter, Backgound, Stickers",
-          "AI Removal: Add Passerby segmentation",
-          "Makeup: Engine upgrade & content refinement",
           "Adjustment: supports subject detection",
           "Adjustment: AI Exposure",
           "Hair Color (Template & Custom, GPT Image 2.5 Flare)",
           "Image to Video: Add inspiration",
-          "Image to Video: supports start/end frame in Custom",
-          "Settings: add option for users to clear download contents",
-          "Photo picker: support (batch) crop in GAI features' ref. image flow"
+          "Image to Video: supports start/end frame in Custom"
         ],
         "tables": [
           {
@@ -262,6 +323,40 @@
             "owners": []
           },
           {
+            "feature": "phd/artwork-recent-task-status",
+            "title": "Artwork: processing tasks shown in Recent",
+            "cases": 0,
+            "ran": 0,
+            "pass": 0,
+            "fail": 0,
+            "blocked": 0,
+            "not_run": 0,
+            "last_run": "",
+            "tested_on": "",
+            "running": false,
+            "drafts": 1,
+            "questions_open": 6,
+            "answers_to_apply": 0,
+            "notes_open": 0,
+            "bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "design_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui": "none",
+            "design": "none",
+            "at": "waiting",
+            "blocked_why": [],
+            "owners": []
+          },
+          {
             "feature": "phd/swipe-collage-custom",
             "title": "Swipe Collage Custom",
             "cases": 0,
@@ -309,24 +404,24 @@
   "agentic": {
     "headline": {
       "en": "Four things block the 20.17.0 GM on 01-27, all for the same reason: none of its 29 roadmap items has an iOS test table. The first is with PM: Jane Lai has to give QA the specs, because RD is already building many of these items.",
-      "zh": "20.17.0 將於 01-27 GM，目前有四件事會擋住 GM，原因相同：29 個路線圖項目都沒有 iOS 測試表。第一件要由 PM 處理：Jane Lai 需要提供 spec 給 QA，因為其中許多項目 RD 已經在開發。"
+      "zh": "20.17.0 將於 01-27 GM，目前有四件事會擋住 GM，原因都一樣：29 個路線圖項目都還沒有 iOS 測試表。第一件在 PM 手上：Jane Lai 需要把 spec 交給 QA，因為其中許多項目 RD 已經在開發了。"
     },
     "versions": [
       {
         "version": "20.17.0",
         "status": {
-          "en": "GM is on 01-27 and no table covers this version. Of its 29 roadmap items, the largest are about AI: AI Edit Agent can make videos from photos and moves to new AI models, AI Enhance gets seven scenarios and a redesigned page, and AI Replace and AI Removal change their AI models. When Jira was read on 12-23, RD had started on many of them, mainly Laura Kuan and WeiCheng Huang. The roadmap added one small item since then, a refinement of the Text page. The version also drops support for iOS versions older than 17, which affects which phones are tested.",
-          "zh": "GM 在 01-27，這個版本沒有任何測試表。29 個路線圖項目中，較大的都與 AI 有關：AI Edit Agent 可以用照片生成影片並改用新的 AI 模型、AI Enhance 新增七種情境並改版頁面，AI Replace 與 AI Removal 更換 AI 模型。12-23 查看 Jira 時，RD 已開始開發其中許多項目，主要由 Laura Kuan 與 WeiCheng Huang 負責。之後路線圖又多了一個小項目：Text 頁面的介面調整。這個版本也不再支援 iOS 17 以前的系統，會影響要用哪些手機測試。"
+          "en": "GM is on 01-27 and no table covers this version. Of its 29 roadmap items, the largest are about AI: AI Edit Agent can make videos from photos and moves to new AI models, AI Enhance gets seven scenarios and a redesigned page, and AI Replace and AI Removal change their AI models. When Jira was read on 12-23, RD had started on many of them, mainly Laura Kuan and WeiCheng Huang. The version also drops support for iOS versions older than 17, which affects which phones are tested.",
+          "zh": "GM 在 01-27，這個版本目前沒有任何測試表。29 個路線圖項目中，份量較大的都和 AI 有關：AI Edit Agent 可以用照片生成影片並改用新的 AI 模型、AI Enhance 新增七種情境並改版頁面，AI Replace 與 AI Removal 也更換了 AI 模型。12-23 查 Jira 時，RD 已經開始做其中許多項目，主要是 Laura Kuan 與 WeiCheng Huang。這個版本也不再支援 iOS 17 以前的系統，會影響要用哪些手機測試。"
         },
         "next": [
           {
             "do": {
               "en": "Give QA the specs of the 29 roadmap items of 20.17.0, starting with AI Edit Agent, AI Enhance and AI Replace",
-              "zh": "提供 20.17.0 的 29 個路線圖項目的 spec 給 QA，先從 AI Edit Agent、AI Enhance 與 AI Replace 開始"
+              "zh": "把 20.17.0 的 29 個路線圖項目 spec 交給 QA，先從 AI Edit Agent、AI Enhance 與 AI Replace 開始"
             },
             "why": {
               "en": "No test case can be written without them, and a table, its first run and RD's fixes all have to fit before the GM on 01-27.",
-              "zh": "沒有 spec 就寫不出測試案例，而建表、第一次執行與 RD 的修正都必須在 01-27 GM 前完成。"
+              "zh": "沒有 spec 就寫不出測試案例，而建表、第一次執行和 RD 修正都得在 01-27 GM 前完成。"
             },
             "who": "PM",
             "owner": "Jane Lai",
@@ -336,11 +431,11 @@
           {
             "do": {
               "en": "Decide which of the 29 items get a test table and which are tested by hand",
-              "zh": "決定 29 個項目中哪些要建測試表、哪些以手動測試"
+              "zh": "決定 29 個項目裡哪些要建測試表、哪些用手動測試"
             },
             "why": {
               "en": "Many are small wording or layout changes that a short hand check covers. Deciding now leaves the time for the AI features that need full tables.",
-              "zh": "其中許多只是文字或版面的小調整，簡短的手動檢查就夠。現在決定，才能把時間留給需要完整測試表的 AI 功能。"
+              "zh": "其中不少只是文字或版面的小調整，簡單手動檢查就夠。現在先決定，才能把時間留給需要完整測試表的 AI 功能。"
             },
             "who": "QA",
             "owner": "Willy",
@@ -350,11 +445,11 @@
           {
             "do": {
               "en": "Hand the agent the specs that arrived and review the tables it writes",
-              "zh": "把收到的 spec 交給 agent 建表，並審查寫好的測試表"
+              "zh": "把收到的 spec 交給 agent 建表，並審查它寫好的測試表"
             },
             "why": {
               "en": "It waits on the specs. The tables have to be approved before the first 20.17.0 build can be tested against them.",
-              "zh": "要等 spec。測試表必須先核准，才能用來測試第一個 20.17.0 build。"
+              "zh": "要等 spec 到。測試表必須先核准，才能拿來測第一個 20.17.0 build。"
             },
             "who": "QA",
             "owner": "Willy",
@@ -369,7 +464,7 @@
             },
             "why": {
               "en": "It waits on the tables and the build. RD needs about a week after it to fix what the run finds before the GM on 01-27.",
-              "zh": "要等測試表與 build。執行後 RD 約需一週修正找到的問題，才趕得上 01-27 的 GM。"
+              "zh": "要等測試表和 build。執行完後 RD 大約需要一週修正找到的問題，才趕得上 01-27 的 GM。"
             },
             "who": "Agent",
             "owner": "Willy",
@@ -380,16 +475,88 @@
         ]
       },
       {
+        "version": "20.18.0",
+        "status": {
+          "en": "GM is on 03-03. One iOS feature is being prepared: AI Edit Agent Phase 3, which guides users from the chat to the matching feature room. Its table is still a draft with 13 questions waiting for PM, and no case is approved yet. 20 roadmap items have no iOS table, among them AI Headshot V3, AI Expand, AI Glow Up, Creative Reel, AI Transition and several My Artwork changes.",
+          "zh": "GM 在 03-03。目前有一個 iOS 功能在準備中：AI Edit Agent Phase 3，從聊天引導使用者進入對應的功能頁。它的測試表還是草稿，有 13 個問題等 PM 回覆，還沒有任何核准的案例。另有 20 個路線圖項目沒有 iOS 測試表，包括 AI Headshot V3、AI Expand、AI Glow Up、Creative Reel、AI Transition 以及幾項 My Artwork 的調整。"
+        },
+        "next": [
+          {
+            "do": {
+              "en": "Answer the 13 open questions on AI Edit Agent Phase 3 (guiding users to feature rooms).",
+              "zh": "回覆 AI Edit Agent Phase 3（引導使用者到功能頁）的 13 個待解問題。"
+            },
+            "why": {
+              "en": "They decide what several cases expect; answers after the first run mean running those cases again before the GM on 03-03.",
+              "zh": "這些答案決定多個案例的預期結果；若等第一次執行後才回覆，就得在 03-03 GM 前重跑這些案例。"
+            },
+            "who": "PM",
+            "owner": "Meg Chen",
+            "gm": true,
+            "when": "plan",
+            "by": "2027-02-10"
+          },
+          {
+            "do": {
+              "en": "Review and save the draft table of AI Edit Agent Phase 3.",
+              "zh": "審查並儲存 AI Edit Agent Phase 3 的草稿測試表。"
+            },
+            "why": {
+              "en": "It has no approved cases yet, so nothing can be run on a 20.18.0 build until it is saved.",
+              "zh": "目前還沒有核准的案例，儲存之前無法在 20.18.0 的 build 上執行。"
+            },
+            "who": "QA",
+            "owner": "Willy",
+            "gm": true,
+            "when": "now",
+            "feature": "phd/ai-edit-agent-feature-rooms",
+            "link": "cases"
+          },
+          {
+            "do": {
+              "en": "Hand the agent the specs of the 20 roadmap items of 20.18.0 with no iOS table, starting with AI Headshot V3, AI Expand and AI Glow Up.",
+              "zh": "把 20.18.0 沒有 iOS 測試表的 20 個路線圖項目 spec 交給 agent 建表，先從 AI Headshot V3、AI Expand 與 AI Glow Up 開始。"
+            },
+            "why": {
+              "en": "These items ship in 20.18.0 with no iOS test cases; tables, a run and RD's fixes have to fit before the GM on 03-03.",
+              "zh": "這些項目會隨 20.18.0 上架卻沒有 iOS 測試案例；建表、執行與 RD 修正都要在 03-03 GM 前完成。"
+            },
+            "who": "QA",
+            "owner": "Willy",
+            "gm": true,
+            "when": "plan",
+            "by": "2027-02-03"
+          },
+          {
+            "do": {
+              "en": "Run AI Edit Agent Phase 3 and the new 20.18.0 tables for the first time on a 20.18.0 build.",
+              "zh": "在 20.18.0 的 build 上第一次執行 AI Edit Agent Phase 3 和新的 20.18.0 測試表。"
+            },
+            "why": {
+              "en": "It waits on the approved tables and a build; RD needs time after the run to fix what it finds before 03-03.",
+              "zh": "要等核准的測試表與 build；執行後 RD 還需要時間修正，才趕得上 03-03。"
+            },
+            "who": "Agent",
+            "owner": "Willy",
+            "gm": true,
+            "when": "plan",
+            "by": "2027-02-17",
+            "feature": "phd/ai-edit-agent-feature-rooms",
+            "link": "progress"
+          }
+        ]
+      },
+      {
         "version": "20.19.0",
         "status": {
-          "en": "GM is on 04-14. Four tables are written and none has been run, because no 20.19.0 iOS build has been tested yet: Scrollable Collage (151 cases), Batch Editing (125), AI Background (49, moved here from 20.18.0 with its roadmap item) and Image to Video Reuse (47). 68 PM questions are open between them (17 on Batch Editing), and the design check is due on Scrollable Collage, Batch Editing and AI Background. Batch Editing has two drafts waiting for review: the Curve and HSL panels keeping their values when folded and opened again, Next with no photo ticked, and the ruling that ✕ or Back on the AI Enhance page asks to discard changes once an edit was made. 23 roadmap items have no iOS table, among them the Batch Editing item that adds text, filter, background and stickers, the Xmas & NY Sale, AI Hair Color custom and the Cutout reset, undo and redo buttons.",
-          "zh": "GM 在 04-14。四張測試表已寫好但都還沒執行，因為還沒有在 20.19.0 的 iOS build 上測過：Scrollable Collage（151 個案例）、Batch Editing（125 個）、AI Background（49 個，隨路線圖項目從 20.18.0 移到這個版本）與 Image to Video Reuse（47 個）。合計 68 個問題等 PM 回覆（其中 Batch Editing 有 17 個），Scrollable Collage、Batch Editing、AI Background 的設計比對也還沒做。Batch Editing 有兩份草稿待審：Curve 與 HSL 面板收合後再打開要保留數值、沒勾選照片時點 Next，以及「在 AI Enhance 頁做過編輯後按 ✕ 或返回要詢問是否捨棄變更」的裁定。有 23 個路線圖項目沒有 iOS 的測試表，包括加入文字、濾鏡、背景、貼圖的 Batch Editing 項目、Xmas & NY Sale、AI Hair Color 自訂，以及 Cutout 的重設、復原、重做按鈕。"
+          "en": "GM is on 04-14. Four tables are written and none has been run, because no 20.19.0 iOS build has been tested yet: Scrollable Collage (151 cases), Batch Editing (125), AI Background (49) and Image to Video Reuse (47). 68 PM questions are open between them (21 on Scrollable Collage, 17 on Batch Editing), and the design check is due on Scrollable Collage, Batch Editing and AI Background. Batch Editing has two drafts waiting for review. 19 roadmap items have no iOS table, among them the Batch Editing item that adds text, filter, background and stickers, the Xmas & NY Sale, AI Hair Color custom and the Cutout reset, undo and redo buttons.",
+          "zh": "GM 在 04-14。四張測試表已寫好但都還沒執行，因為還沒在 20.19.0 的 iOS build 上測過：Scrollable Collage（151 個案例）、Batch Editing（125 個）、AI Background（49 個）與 Image to Video Reuse（47 個）。四張表合計有 68 個問題等 PM 回覆（Scrollable Collage 21 個、Batch Editing 17 個），Scrollable Collage、Batch Editing、AI Background 的設計比對也還沒做。Batch Editing 另有兩份草稿待審。還有 19 個路線圖項目沒有 iOS 測試表，包括為 Batch Editing 加入文字、濾鏡、背景、貼圖的項目、Xmas & NY Sale、AI Hair Color 自訂，以及 Cutout 的重設、復原、重做按鈕。"
         },
         "next": [
           {
             "do": {
               "en": "Answer the open questions of Scrollable Collage (21), Batch Editing (17), Image to Video Reuse (16) and AI Background (14).",
-              "zh": "回覆這四張表的待解問題：Scrollable Collage（21 個）、Batch Editing（17 個）、Image to Video Reuse（16 個）、AI Background（14 個）。"
+              "zh": "回覆四張表的待解問題：Scrollable Collage（21 個）、Batch Editing（17 個）、Image to Video Reuse（16 個）、AI Background（14 個）。"
             },
             "why": {
               "en": "Until PM answers, those cases are judged against assumptions; answers after the first run mean running them again before the GM on 04-14.",
@@ -403,12 +570,12 @@
           },
           {
             "do": {
-              "en": "Hand the agent the specs of the 23 roadmap items of 20.19.0 with no iOS table, starting with Batch Editing's text, filter, background and stickers.",
-              "zh": "把 20.19.0 沒有 iOS 測試表的 23 個路線圖項目 spec 交給 agent 建表，先從 Batch Editing 的文字、濾鏡、背景、貼圖開始。"
+              "en": "Hand the agent the specs of the 19 roadmap items of 20.19.0 with no iOS table, starting with Batch Editing's text, filter, background and stickers.",
+              "zh": "把 20.19.0 沒有 iOS 測試表的 19 個路線圖項目 spec 交給 agent 建表，先從 Batch Editing 的文字、濾鏡、背景、貼圖開始。"
             },
             "why": {
               "en": "These items ship in 20.19.0 with no iOS test cases. The Batch Editing one extends a feature that already has a table, so its cases can join before the first run.",
-              "zh": "這些項目會隨 20.19.0 上架，卻沒有 iOS 測試案例。Batch Editing 那一項是已有測試表的功能的延伸，新案例可在第一次執行前併入。"
+              "zh": "這些項目會隨 20.19.0 上架，卻沒有 iOS 測試案例。Batch Editing 那一項是既有測試表功能的延伸，新案例可以在第一次執行前併入。"
             },
             "who": "QA",
             "owner": "Willy",
@@ -419,11 +586,11 @@
           {
             "do": {
               "en": "Run Scrollable Collage, Batch Editing, AI Background and Image to Video Reuse for the first time on a 20.19.0 build, with the three design checks that are due.",
-              "zh": "在 20.19.0 的 build 上第一次執行 Scrollable Collage、Batch Editing、AI Background 與 Image to Video Reuse，並完成三項尚未做的設計比對。"
+              "zh": "在 20.19.0 的 build 上第一次執行 Scrollable Collage、Batch Editing、AI Background 與 Image to Video Reuse，並完成三項待做的設計比對。"
             },
             "why": {
               "en": "372 cases wait only for a 20.19.0 build; the run and RD's fixes need time before the GM on 04-14.",
-              "zh": "372 個案例只等 20.19.0 的 build；執行與 RD 的修正都需要時間，必須在 04-14 GM 前完成。"
+              "zh": "372 個案例只等 20.19.0 的 build；執行和 RD 修正都需要時間，必須在 04-14 GM 前完成。"
             },
             "who": "Agent",
             "owner": "Willy",
@@ -438,7 +605,7 @@
             },
             "why": {
               "en": "The first run should start from the newest table. It can wait: it only has to be done before that run starts.",
-              "zh": "第一次執行應該從最新的表開始。這件事可以等，只要在那次執行開始前完成即可。"
+              "zh": "第一次執行應該用最新的表。這件事可以等，只要在那次執行開始前完成就好。"
             },
             "who": "QA",
             "owner": "Willy",
@@ -452,14 +619,14 @@
       {
         "version": "none",
         "status": {
-          "en": "Two iOS features are still drafts and have no place on the iOS roadmap, so no GM depends on them yet: AI Creative Studio Inspiration (5 open PM questions) and Swipe Collage Custom (11). Neither has approved cases.",
-          "zh": "有兩個 iOS 功能還是草稿，在 iOS 路線圖上也沒有對應的版本，所以目前沒有任何 GM 受它們影響：AI Creative Studio Inspiration（5 個問題等 PM 回覆）與 Swipe Collage Custom（11 個）。兩者都還沒有核准的案例。"
+          "en": "Three iOS features are still drafts and have no place on the iOS roadmap, so no GM depends on them yet: AI Creative Studio Inspiration (5 open PM questions), Swipe Collage Custom (11) and Artwork: processing tasks shown in Recent (6), whose roadmap item is listed for another platform only. None has approved cases.",
+          "zh": "有三個 iOS 功能還是草稿，在 iOS 路線圖上也沒有對應的版本，所以目前沒有 GM 受影響：AI Creative Studio Inspiration（5 個問題等 PM 回覆）、Swipe Collage Custom（11 個）以及 Artwork：處理中的任務顯示在 Recent（6 個），最後這項的路線圖項目只排在另一個平台。三者都還沒有核准的案例。"
         },
         "next": [
           {
             "do": {
-              "en": "Say which iOS version AI Creative Studio Inspiration and Swipe Collage Custom belong to.",
-              "zh": "指定 AI Creative Studio Inspiration 與 Swipe Collage Custom 各屬於哪個 iOS 版本。"
+              "en": "Say which iOS version AI Creative Studio Inspiration, Swipe Collage Custom and Artwork: processing tasks shown in Recent belong to.",
+              "zh": "指定 AI Creative Studio Inspiration、Swipe Collage Custom 與 Artwork：處理中的任務顯示在 Recent 各屬於哪個 iOS 版本。"
             },
             "why": {
               "en": "Until they have a version, the Dashboard cannot show them against a GM date and nobody knows which build to run them on.",
@@ -472,35 +639,33 @@
           },
           {
             "do": {
-              "en": "Review and save the draft table of Swipe Collage Custom.",
-              "zh": "審查並儲存 Swipe Collage Custom 的草稿表。"
+              "en": "Answer the 6 open questions on Artwork: processing tasks shown in Recent.",
+              "zh": "回覆 Artwork：處理中的任務顯示在 Recent 的 6 個待解問題。"
             },
             "why": {
-              "en": "The table has no approved cases yet, so nothing can be run until the draft is saved.",
-              "zh": "這張表還沒有任何核准的案例，草稿儲存之前無法執行。"
+              "en": "The draft cannot be approved while what the Recent list should show for a processing or failed task is still open.",
+              "zh": "處理中或失敗的任務在 Recent 該怎麼顯示還沒定案，草稿就無法核准。"
             },
-            "who": "QA",
-            "owner": "Willy",
+            "who": "PM",
+            "owner": "PM",
             "gm": false,
             "when": "now",
-            "feature": "phd/swipe-collage-custom",
+            "feature": "phd/artwork-recent-task-status",
             "link": "cases"
           },
           {
             "do": {
-              "en": "Review and save the draft table of AI Creative Studio Inspiration.",
-              "zh": "審查並儲存 AI Creative Studio Inspiration 的草稿表。"
+              "en": "Review and save the draft tables of Swipe Collage Custom, AI Creative Studio Inspiration and Artwork: processing tasks shown in Recent.",
+              "zh": "審查並儲存 Swipe Collage Custom、AI Creative Studio Inspiration 與 Artwork：處理中的任務顯示在 Recent 的草稿測試表。"
             },
             "why": {
-              "en": "It is also still a draft with no approved cases.",
-              "zh": "它同樣還是草稿，沒有核准的案例。"
+              "en": "None of them has approved cases, so nothing can be run until the drafts are saved.",
+              "zh": "三者都還沒有核准的案例，草稿儲存之前都無法執行。"
             },
             "who": "QA",
             "owner": "Willy",
             "gm": false,
-            "when": "now",
-            "feature": "phd/ai-creative-studio-inspiration",
-            "link": "cases"
+            "when": "now"
           }
         ]
       }

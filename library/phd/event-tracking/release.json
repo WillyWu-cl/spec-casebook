@@ -4,9 +4,7 @@
   "tab": "PhDM Roadmap",
   "read": "2026-12-17",
   "android": {
-    "version": "20.19.0",
-    "items": [
-      "Log events: AP send data to Uma for Mixpanel sunset project"
-    ]
+    "standalone": true,
+    "note": "Kept apart from every version (user, 2026-12-29): event tracking is tested on every build, not for one roadmap item. Was 20.19.0 「Log events: AP send data to Uma for Mixpanel sunset project」."
   }
 }

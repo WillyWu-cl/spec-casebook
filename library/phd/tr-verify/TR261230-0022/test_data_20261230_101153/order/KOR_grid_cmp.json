@@ -1,0 +1,153 @@
+{
+ "전체:라이프": {
+  "expected": 18,
+  "app": 18,
+  "diff": [
+   [
+    "insert",
+    [],
+    [
+     "app@15 Copy Room Cutie"
+    ]
+   ],
+   [
+    "delete",
+    [
+     "#89 Copy Room Cutie"
+    ],
+    []
+   ]
+  ],
+  "new_in_list": [
+   [
+    "Disco DJ",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "전체:재미": {
+  "expected": 18,
+  "app": 18,
+  "diff": [],
+  "new_in_list": [
+   [
+    "Ukiyo-e Surf",
+    true
+   ],
+   [
+    "NYC Night Run",
+    true
+   ],
+   [
+    "Saber Swing",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "전체:변신": {
+  "expected": 18,
+  "app": 18,
+  "diff": [
+   [
+    "insert",
+    [],
+    [
+     "app@7 Neo Vision"
+    ]
+   ],
+   [
+    "delete",
+    [
+     "#254 Neo Vision"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#275 Devil Me"
+    ],
+    []
+   ],
+   [
+    "insert",
+    [],
+    [
+     "app@18 Mythic Queen"
+    ]
+   ]
+  ],
+  "new_in_list": [
+   [
+    "Hero Morph",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "여성:재미": {
+  "expected": 18,
+  "app": 18,
+  "diff": [
+   [
+    "insert",
+    [],
+    [
+     "app@8 Concert"
+    ]
+   ],
+   [
+    "delete",
+    [
+     "#122 Calorie Quest"
+    ],
+    []
+   ]
+  ],
+  "new_in_list": [
+   [
+    "NYC Night Run",
+    true
+   ],
+   [
+    "Saber Swing",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "남성:라이프": {
+  "expected": 12,
+  "app": 12,
+  "diff": [],
+  "new_in_list": [
+   [
+    "Disco DJ",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "남성:변신": {
+  "expected": 6,
+  "app": 5,
+  "diff": [
+   [
+    "delete",
+    [
+     "#60 Cyber Breach"
+    ],
+    []
+   ]
+  ],
+  "new_in_list": [
+   [
+    "Hero Morph",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ }
+}

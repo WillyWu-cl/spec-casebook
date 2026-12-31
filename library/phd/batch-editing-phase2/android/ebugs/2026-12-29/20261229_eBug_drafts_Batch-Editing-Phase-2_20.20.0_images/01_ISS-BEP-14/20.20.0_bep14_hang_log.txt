@@ -1,0 +1,21 @@
+Hung entry (steps 131-135). onContentListUpdatedComplete never appears; X was tapped at 14:40:46.
+12-29 14:40:08.706 31653 31653 I [PHD-A][UMA]: BatchEdit_Room_Appear:{"subscription_plan":"paid","from":"Launcher_Shortcut","photo_count":"2"}
+12-29 14:40:14.199 31653 31653 I [PHD-A][UMA]: BatchEdit_Feature_Appear:{"subscription_plan":"paid","feature":"background"}
+12-29 14:40:15.110 31653 31653 D BackgroundArtPanel: [setCurrentView] initViewer, mViewer = null
+12-29 14:40:15.110 31653 31653 D BackgroundArtPanel: [initViewer]
+12-29 14:40:15.110 31653 31653 D BackgroundArtPanel: [initViewer] skip, mViewer = null, mActivityCreated = false
+12-29 14:40:15.132 31653 31653 D BackgroundArtPanel: [setCurrentView] initViewer, mViewer = com.cyberlink.photodirector.widgetpool.multilayeredit.GLPhotoEditView{637c61d V.E...... ......I. 0,0-0,0 #7f090fe2 app:id/photoEditView}
+12-29 14:40:15.132 31653 31653 D BackgroundArtPanel: [initViewer]
+12-29 14:40:15.132 31653 31653 D BackgroundArtPanel: [initViewer] skip, mViewer = com.cyberlink.photodirector.widgetpool.multilayeredit.GLPhotoEditView{637c61d V.E...... ......I. 0,0-0,0 #7f090fe2 app:id/photoEditView}, mActivityCreated = false
+12-29 14:40:15.339 31653 31653 D BackgroundArtPanel: featureType = Non_AI_Only
+12-29 14:40:15.341 31653 31653 D BackgroundArtPanel: [Performance] applyEffect: result 0ms
+12-29 14:40:15.341 31653 31653 D BackgroundArtPanel: [onActivityCreated] initViewer, mViewer = com.cyberlink.photodirector.widgetpool.multilayeredit.GLPhotoEditView{637c61d V.E...... ......I. 0,0-0,0 #7f090fe2 app:id/photoEditView}
+12-29 14:40:15.341 31653 31653 D BackgroundArtPanel: [initViewer]
+12-29 14:40:15.341 31653 31653 D BackgroundArtPanel: [initViewer] start
+12-29 14:40:15.396 31653 31653 D BackgroundArtPanel: setExportSize width = 1139, height = 1024, max = 2560 exportSize = (1139, 1024)
+12-29 14:40:15.398 31653 31653 D BackgroundArtPanel: [Performance] applyEffect: result 20ms
+12-29 14:40:15.432 31653 31653 I [PHD-A][UMA]: Photo_Feature_Appear:{"subscription_plan":"paid","feature":"background"}
+12-29 14:40:15.433 31653 31653 I [PHD-A][UMA]: Photo_Feature_Appear:{"subscription_plan":"paid","feature":"background"}
+12-29 14:40:19.481 31653 31653 D BackgroundArtPanel: setExportSize width = 1140, height = 1024, max = 2560 exportSize = (1140, 1024)
+12-29 14:40:19.503 31653 32157 D NativeDump: InitSkyReplacement Start
+12-29 14:40:19.503 31653 32157 D NativeDump: InitSkyReplacement Clair instance is created

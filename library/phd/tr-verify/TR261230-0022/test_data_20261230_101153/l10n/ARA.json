@@ -1,0 +1,60 @@
+{
+ "col": "ARA",
+ "locale": "ar-SA",
+ "nav_ok": true,
+ "strip_seen": 25,
+ "items": [
+  {
+   "rank": 1,
+   "content": "Disco DJ",
+   "expected": "حمى الديسكو",
+   "app": "حمى الديسكو",
+   "strip_pos": 3,
+   "match": true,
+   "app_name_belongs_to": "Disco DJ",
+   "crop": "l10n/ARA_1.png"
+  },
+  {
+   "rank": 2,
+   "content": "Ukiyo-e Surf",
+   "expected": "ركوب أمواج أوكييو",
+   "app": "ركوب أمواج أوكييو",
+   "strip_pos": 4,
+   "match": true,
+   "app_name_belongs_to": "Ukiyo-e Surf",
+   "crop": "l10n/ARA_2.png"
+  },
+  {
+   "rank": 3,
+   "content": "NYC Night Run",
+   "expected": "ليل نيويورك",
+   "app": "ليل نيويورك",
+   "strip_pos": 5,
+   "match": true,
+   "app_name_belongs_to": "NYC Night Run",
+   "crop": "l10n/ARA_3.png"
+  },
+  {
+   "rank": 4,
+   "content": "Saber Swing",
+   "expected": "تلويح بالسيف",
+   "app": "تلويح بالسيف",
+   "strip_pos": 23,
+   "match": true,
+   "app_name_belongs_to": "Saber Swing",
+   "crop": "l10n/ARA_4.png"
+  },
+  {
+   "rank": 5,
+   "content": "Hero Morph",
+   "expected": "تحول البطل",
+   "app": "تحول البطل",
+   "strip_pos": 24,
+   "match": true,
+   "app_name_belongs_to": "Hero Morph",
+   "crop": "l10n/ARA_5.png"
+  }
+ ],
+ "names_present": true,
+ "pass": true
+}

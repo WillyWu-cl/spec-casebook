@@ -1,0 +1,10 @@
+{"qr": "QR261224-0046", "url": "https://ecl.cyberlink.com/IF3/qr/BPM/FormView/QR261224-0046", "tr": "TR261224-0030",
+ "template": 14830, "filed_by": "WILLY_WU", "time": "2026-12-24", "textOnly": true, "bug_rows": 0,
+ "short_description": "PhDA Launcher Update 1224 - PhotoDirector Mobile for Android 1.0 Deluxe Android - Test Report",
+ "test_result": "PHD-A Summary: New Content *9 (Christmas Collection *4, Meet Me in 2027 *5) - OK",
+ "details": ["1. Seasonal Banner Order (Meet Me in 2027, Christmas Collection, Year-end Glam, Image Transitions, Creative Reels) - OK",
+             "2. New Category Meet Me in 2027 & Translation, Localization *28 - OK",
+             "3. Christmas Collection New Content *4 (Holiday Snap, Crimson Christmas, Christmas Pajama Card, Xmas Globe) - OK",
+             "4. Meet Me in 2027 New Content *5 (Warm Spark, Flash Party, Luminous Pop, Golden Countdown, Crimson Gala) - OK"],
+ "read_back": "all fields match; one QR in the TR list (no duplicate); page stayed on the form after Create",
+ "evidence": {"generation": "result.json, batch_log.jsonl", "l10n": "l10n/l10n_results.json (28/28)"}}

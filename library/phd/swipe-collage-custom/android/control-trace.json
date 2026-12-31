@@ -1,24 +1,621 @@
 {
-  "spec_folder": "specs/2026-12-02",
+  "spec_folder": "specs/2026-12-29",
   "platform": "android",
-  "inventory": "specs/2026-12-02/extracted/inventory.json",
+  "inventory": "specs/2026-12-29/extracted/inventory.json",
   "entries": [
     {
-      "group": "K-246911",
+      "group": "C-bfe33f",
+      "kind": "button",
+      "board": "d-dark",
+      "boards": [
+        "d-dark",
+        "d-light"
+      ],
+      "name": "btn_color",
+      "label": "choice of 20",
+      "set": true,
+      "instances": 40,
+      "screens": [
+        "11",
+        "cutout_room_remove_C_bottombar"
+      ],
+      "controls": [
+        "K-b6a6eb",
+        "K-b971a6",
+        "K-4cc46a",
+        "K-d918f0",
+        "K-8a275e",
+        "K-b43270",
+        "K-ea8708",
+        "K-39789b",
+        "K-2d24de",
+        "K-0d185d",
+        "K-93b45c",
+        "K-967f16",
+        "K-e37ead",
+        "K-b62660",
+        "K-6734ce",
+        "K-d655d9",
+        "K-9450f0",
+        "K-e34282",
+        "K-909b98",
+        "K-7d34a8"
+      ],
+      "app": [],
+      "press": "TC-149",
+      "how": "manual"
+    },
+    {
+      "group": "K-ce457c",
+      "kind": "button",
+      "board": "d-dark",
+      "boards": [
+        "d-dark",
+        "d-light"
+      ],
+      "name": "ic_filter",
+      "label": "",
+      "set": false,
+      "instances": 4,
+      "screens": [
+        "canvas_img_focus",
+        "cutout_photo_selected"
+      ],
+      "controls": [
+        "K-d8c57d",
+        "K-ea9c29"
+      ],
+      "app": [],
+      "press": "TC-081",
+      "how": "manual"
+    },
+    {
+      "group": "K-7d1f73",
+      "kind": "button",
+      "board": "d-dark",
+      "boards": [
+        "d-dark",
+        "d-light"
+      ],
+      "name": "round/ic_adjustment",
+      "label": "",
+      "set": false,
+      "instances": 4,
+      "screens": [
+        "canvas_img_focus",
+        "cutout_photo_selected"
+      ],
+      "controls": [
+        "K-9c520a",
+        "K-979069"
+      ],
+      "app": [],
+      "press": "TC-081",
+      "how": "manual"
+    },
+    {
+      "group": "K-f9661f",
+      "kind": "button",
+      "board": "d-dark",
+      "boards": [
+        "d-dark",
+        "d-light"
+      ],
+      "name": "round/ic_background",
+      "label": "",
+      "set": false,
+      "instances": 6,
+      "screens": [
+        "custom_default",
+        "Template cutout 格（未放圖)"
+      ],
+      "controls": [
+        "K-f57384",
+        "K-bc50dd"
+      ],
+      "app": [],
+      "press": "TC-007",
+      "how": "manual"
+    },
+    {
+      "group": "K-8fb549",
+      "kind": "button",
+      "board": "d-dark",
+      "boards": [
+        "d-dark",
+        "d-light"
+      ],
+      "name": "round/ic_cutout",
+      "label": "",
+      "set": false,
+      "instances": 4,
+      "screens": [
+        "canvas_img_focus",
+        "cutout_photo_selected"
+      ],
+      "controls": [
+        "K-528dd4",
+        "K-3be176"
+      ],
+      "app": [],
+      "press": "TC-042, TC-143",
+      "how": "manual"
+    },
+    {
+      "group": "K-97c8b4",
+      "kind": "button",
+      "board": "d-dark",
+      "boards": [
+        "d-dark",
+        "d-light"
+      ],
+      "name": "round/ic_edit_pen",
+      "label": "",
+      "set": false,
+      "instances": 4,
+      "screens": [
+        "11",
+        "cutout_room_remove_C_bottombar"
+      ],
+      "controls": [
+        "K-2b8b78",
+        "K-398429"
+      ],
+      "app": [],
+      "press": "n/a: the pencil opens the mask in the Design's older single panel; the PM split replaces it with 「Mask」 (Q-16)",
+      "how": "manual"
+    },
+    {
+      "group": "K-6bc24d",
+      "kind": "button",
+      "board": "d-dark",
+      "boards": [
+        "d-dark",
+        "d-light"
+      ],
+      "name": "round/ic_horizontal_flip",
+      "label": "",
+      "set": false,
+      "instances": 4,
+      "screens": [
+        "canvas_img_focus",
+        "cutout_photo_selected"
+      ],
+      "controls": [
+        "K-335b5a",
+        "K-7daf08"
+      ],
+      "app": [],
+      "press": "n/a: unchanged tool, pressed in the base table phd/swipe-collage",
+      "how": "manual"
+    },
+    {
+      "group": "K-b30c3d",
+      "kind": "button",
+      "board": "d-dark",
+      "boards": [
+        "d-dark",
+        "d-light"
+      ],
+      "name": "round/ic_layer_clip",
+      "label": "",
+      "set": false,
+      "instances": 6,
+      "screens": [
+        "custom_default",
+        "Template cutout 格（未放圖)"
+      ],
+      "controls": [
+        "K-b3c972",
+        "K-0cf1b9"
+      ],
+      "app": [],
+      "press": "TC-180",
+      "how": "manual"
+    },
+    {
+      "group": "K-9ccf8d",
+      "kind": "button",
+      "board": "d-dark",
+      "boards": [
+        "d-dark",
+        "d-light"
+      ],
+      "name": "round/ic_mask_overlay",
+      "label": "",
+      "set": false,
+      "instances": 2,
+      "screens": [
+        "GAI_removal"
+      ],
+      "controls": [
+        "K-839c8b",
+        "K-c0bb1c"
+      ],
+      "app": [],
+      "press": "n/a: other feature: the Removal room",
+      "how": "manual"
+    },
+    {
+      "group": "K-212a8d",
+      "kind": "button",
+      "board": "d-dark",
+      "boards": [
+        "d-dark",
+        "d-light"
+      ],
+      "name": "round/ic_none",
+      "label": "",
+      "set": false,
+      "instances": 4,
+      "screens": [
+        "11",
+        "cutout_room_remove_C_bottombar"
+      ],
+      "controls": [
+        "K-08acae",
+        "K-5272e1"
+      ],
+      "app": [],
+      "press": "TC-149",
+      "how": "manual"
+    },
+    {
+      "group": "K-99c78b",
+      "kind": "button",
+      "board": "d-dark",
+      "boards": [
+        "d-dark",
+        "d-light"
+      ],
+      "name": "round/ic_replace_image",
+      "label": "",
+      "set": false,
+      "instances": 4,
+      "screens": [
+        "canvas_img_focus",
+        "cutout_photo_selected"
+      ],
+      "controls": [
+        "K-beec39",
+        "K-09c306"
+      ],
+      "app": [],
+      "press": "TC-153",
+      "how": "manual"
+    },
+    {
+      "group": "K-c147a7",
+      "kind": "button",
+      "board": "d-dark",
+      "boards": [
+        "d-dark",
+        "d-light"
+      ],
+      "name": "round/ic_vertical_flip",
+      "label": "",
+      "set": false,
+      "instances": 4,
+      "screens": [
+        "canvas_img_focus",
+        "cutout_photo_selected"
+      ],
+      "controls": [
+        "K-05d1d6",
+        "K-d3c546"
+      ],
+      "app": [],
+      "press": "n/a: unchanged tool, pressed in the base table phd/swipe-collage",
+      "how": "manual"
+    },
+    {
+      "group": "K-7268e1",
+      "kind": "button",
+      "board": "d-dark",
+      "boards": [
+        "d-dark",
+        "d-light"
+      ],
+      "name": "slider_continous",
+      "label": "33",
+      "set": false,
+      "instances": 4,
+      "screens": [
+        "11",
+        "cutout_room_remove_C_bottombar"
+      ],
+      "controls": [
+        "K-4743bd",
+        "K-d8c45e"
+      ],
+      "app": [],
+      "press": "TC-149",
+      "how": "manual"
+    },
+    {
+      "group": "C-30a7e8",
+      "kind": "tab",
+      "board": "d-dark",
+      "boards": [
+        "d-dark",
+        "d-light"
+      ],
+      "name": "tab",
+      "label": "choice of 2: 「Ratio」 「Pages」",
+      "set": true,
+      "instances": 18,
+      "screens": [
+        "custom_default",
+        "Template cutout 格（未放圖)"
+      ],
+      "controls": [
+        "K-7fe11e",
+        "K-462eb6",
+        "K-16ffe0",
+        "K-3764ef",
+        "K-7aecfd",
+        "K-843486"
+      ],
+      "app": [],
+      "press": "TC-006, TC-009",
+      "how": "manual"
+    },
+    {
+      "group": "C-73a784",
+      "kind": "tab",
+      "board": "d-dark",
+      "boards": [
+        "d-dark",
+        "d-light"
+      ],
+      "name": "tab",
+      "label": "choice of 2: 「Brush」 「Removal」",
+      "set": true,
+      "instances": 4,
+      "screens": [
+        "GAI_removal"
+      ],
+      "controls": [
+        "K-c10b97",
+        "K-22987c",
+        "K-d10324",
+        "K-28e70b"
+      ],
+      "app": [],
+      "press": "TC-156, TC-159",
+      "how": "manual"
+    },
+    {
+      "group": "K-711f70",
+      "kind": "tab",
+      "board": "d-dark",
+      "boards": [
+        "d-dark",
+        "d-light"
+      ],
+      "name": "tab/text/content/set",
+      "label": "Year End",
+      "set": false,
+      "instances": 2,
+      "screens": [
+        "tap_custom"
+      ],
+      "controls": [
+        "K-dd87c2",
+        "K-a2feda"
+      ],
+      "app": [],
+      "press": "TC-002",
+      "how": "manual"
+    },
+    {
+      "group": "K-a0d999",
+      "kind": "button",
+      "board": "d-dark",
+      "boards": [
+        "d-dark",
+        "d-light"
+      ],
+      "name": "top/ic_back",
+      "label": "",
+      "set": false,
+      "instances": 2,
+      "screens": [
+        "tap_custom"
+      ],
+      "controls": [
+        "K-2795df",
+        "K-6c1be1"
+      ],
+      "app": [],
+      "press": "n/a: the Template page's own ‹, pressed in the base table phd/swipe-collage",
+      "how": "manual"
+    },
+    {
+      "group": "K-4c4c4c",
+      "kind": "button",
+      "board": "d-dark",
+      "boards": [
+        "d-dark",
+        "d-light"
+      ],
+      "name": "top/ic_info",
+      "label": "",
+      "set": false,
+      "instances": 2,
+      "screens": [
+        "GAI_removal"
+      ],
+      "controls": [
+        "K-3b5d13",
+        "K-67865a"
+      ],
+      "app": [],
+      "press": "n/a: other feature: the Removal room",
+      "how": "manual"
+    },
+    {
+      "group": "K-c1fc8f",
+      "kind": "button",
+      "board": "d-light",
+      "boards": [
+        "d-light",
+        "d-dark"
+      ],
+      "name": "manual/button",
+      "label": "Customize my canvas",
+      "set": false,
+      "instances": 2,
+      "screens": [
+        "tap_custom"
+      ],
+      "controls": [
+        "M-6dc409",
+        "M-6b85aa"
+      ],
+      "app": [],
+      "press": "TC-004, TC-141",
+      "how": "manual"
+    },
+    {
+      "group": "K-3fef0e",
+      "kind": "button",
+      "board": "d-light",
+      "boards": [
+        "d-light",
+        "d-dark"
+      ],
+      "name": "manual/button",
+      "label": "Design Remove cutout",
+      "set": false,
+      "instances": 2,
+      "screens": [
+        "cutout_room_remove_C_bottombar"
+      ],
+      "controls": [
+        "M-bc904a",
+        "M-94836c"
+      ],
+      "app": [],
+      "press": "TC-144",
+      "how": "manual"
+    },
+    {
+      "group": "C-3fa656",
+      "kind": "button",
+      "board": "d-light",
+      "boards": [
+        "d-light",
+        "d-dark"
+      ],
+      "name": "manual/button",
+      "label": "choice of 5: 「Design add layer」 「Canvas ✕」 「Canvas undo」 「Canvas redo」 …",
+      "set": true,
+      "instances": 10,
+      "screens": [
+        "custom_default"
+      ],
+      "controls": [
+        "M-e6235b",
+        "M-6c9847",
+        "M-233c2b",
+        "M-144097",
+        "M-5beebc",
+        "M-609fc6",
+        "M-5d54d4",
+        "M-a035d5",
+        "M-cc06c9",
+        "M-063f08"
+      ],
+      "app": [],
+      "press": "TC-040, TC-053",
+      "how": "manual"
+    },
+    {
+      "group": "K-15266c",
+      "kind": "button",
+      "board": "d-light",
+      "boards": [
+        "d-light",
+        "d-dark"
+      ],
+      "name": "manual/button",
+      "label": "Design cutout slot",
+      "set": false,
+      "instances": 2,
+      "screens": [
+        "Template cutout 格（未放圖)"
+      ],
+      "controls": [
+        "M-eac253",
+        "M-380bd2"
+      ],
+      "app": [],
+      "press": "TC-066, TC-151",
+      "how": "manual"
+    },
+    {
+      "group": "K-0e306e",
+      "kind": "item",
+      "board": "d-light",
+      "boards": [
+        "d-light",
+        "d-dark"
+      ],
+      "name": "manual/item",
+      "label": "Design template card",
+      "set": false,
+      "instances": 2,
+      "screens": [
+        "tap_custom"
+      ],
+      "controls": [
+        "M-2c75e6",
+        "M-f4e4c1"
+      ],
+      "app": [],
+      "press": "TC-013",
+      "how": "manual"
+    },
+    {
+      "group": "K-53624d",
+      "kind": "item",
+      "board": "d-light",
+      "boards": [
+        "d-light",
+        "d-dark"
+      ],
+      "name": "manual/item",
+      "label": "Design stroke style",
+      "set": false,
+      "instances": 2,
+      "screens": [
+        "11"
+      ],
+      "controls": [
+        "M-336dd2",
+        "M-5ed2ff"
+      ],
+      "app": [],
+      "press": "TC-149",
+      "how": "manual"
+    },
+    {
+      "group": "K-3eac54",
       "kind": "button",
       "board": "pm-1-custom-entry",
       "boards": [
         "pm-1-custom-entry"
       ],
       "name": "manual/button",
-      "label": "Custom my canvas",
+      "label": "Create Your Collage",
       "set": false,
       "instances": 1,
       "screens": [
         "Template Page · Custom my canvas (NEW)"
       ],
       "controls": [
-        "M-20149d"
+        "M-d6c1e2"
       ],
       "app": [],
       "press": "TC-004, TC-012",
@@ -46,8 +643,9 @@
         "M-3e8ffe"
       ],
       "app": [],
-      "press": "TC-007, TC-013, TC-010, TC-040, TC-006, TC-008",
-      "how": "label"
+      "press": "TC-007, TC-013, TC-180, TC-010, TC-040, TC-006",
+      "how": "label",
+      "carried_from": "20261222-093738"
     },
     {
       "group": "C-8e1f6a",
@@ -71,7 +669,8 @@
       ],
       "app": [],
       "press": "TC-011, TC-012, TC-052, TC-121, TC-122, TC-053",
-      "how": "label"
+      "how": "label",
+      "carried_from": "20261222-093738"
     },
     {
       "group": "K-b7ff6a",
@@ -92,7 +691,8 @@
       ],
       "app": [],
       "press": "TC-013",
-      "how": "manual"
+      "how": "manual",
+      "carried_from": "20261222-093738"
     },
     {
       "group": "K-db8b01",
@@ -114,7 +714,8 @@
       ],
       "app": [],
       "press": "TC-002",
-      "how": "manual"
+      "how": "manual",
+      "carried_from": "20261222-093738"
     },
     {
       "group": "K-418ce3",
@@ -135,33 +736,8 @@
       ],
       "app": [],
       "press": "TC-002",
-      "how": "manual"
-    },
-    {
-      "group": "C-7cd38c",
-      "kind": "button",
-      "board": "pm-2-cutout",
-      "boards": [
-        "pm-2-cutout"
-      ],
-      "name": "manual/button",
-      "label": "choice of 6: 「Cutout」 「Replace」 「Flip H」 「Flip V」 …",
-      "set": true,
-      "instances": 6,
-      "screens": [
-        "Canvas · free layer image select · Cutou"
-      ],
-      "controls": [
-        "M-221376",
-        "M-e0db4c",
-        "M-8e63ff",
-        "M-1dea23",
-        "M-60042c",
-        "M-9a443c"
-      ],
-      "app": [],
-      "press": "TC-042, TC-050, TC-051, TC-052, TC-066, TC-068",
-      "how": "label"
+      "how": "manual",
+      "carried_from": "20261222-093738"
     },
     {
       "group": "K-80b4c4",
@@ -181,8 +757,9 @@
         "M-866980"
       ],
       "app": [],
-      "press": "TC-082, TC-090, TC-094, TC-096, TC-097, TC-098",
-      "how": "label"
+      "press": "TC-082",
+      "how": "manual",
+      "carried_from": "20261222-093738"
     },
     {
       "group": "C-336b7d",
@@ -206,8 +783,166 @@
         "M-d19601"
       ],
       "app": [],
-      "press": "TC-066, TC-030, TC-032",
+      "press": "TC-066, TC-030",
+      "how": "manual",
+      "carried_from": "20261222-093738"
+    },
+    {
+      "group": "C-30b031",
+      "kind": "button",
+      "board": "pm-2-cutout",
+      "boards": [
+        "pm-2-cutout"
+      ],
+      "name": "manual/button",
+      "label": "choice of 6: 「Replace」 「Flip H」 「Flip V」 「Cutout」 …",
+      "set": true,
+      "instances": 6,
+      "screens": [
+        "Canvas · Add image grid select · Cutout "
+      ],
+      "controls": [
+        "M-70935e",
+        "M-948901",
+        "M-201061",
+        "M-e78f06",
+        "M-60042c",
+        "M-9a443c"
+      ],
+      "app": [],
+      "press": "TC-142, TC-042, TC-143, TC-043, TC-050, TC-051",
       "how": "label"
+    },
+    {
+      "group": "C-cb750b",
+      "kind": "button",
+      "board": "pm-2b-cutout-rules",
+      "boards": [
+        "pm-2b-cutout-rules"
+      ],
+      "name": "manual/button",
+      "label": "choice of 2: 「Stroke」 「Mask」",
+      "set": true,
+      "instances": 2,
+      "screens": [
+        "Canvas · Cutout expanded · Stroke / Mask"
+      ],
+      "controls": [
+        "M-971ef9",
+        "M-4f8470"
+      ],
+      "app": [],
+      "press": "TC-142, TC-043, TC-047, TC-149, TC-050, TC-051",
+      "how": "label"
+    },
+    {
+      "group": "C-cb525d",
+      "kind": "button",
+      "board": "pm-2b-cutout-rules",
+      "boards": [
+        "pm-2b-cutout-rules"
+      ],
+      "name": "manual/button",
+      "label": "choice of 2: 「Mask ✕」 「Mask ✓」",
+      "set": true,
+      "instances": 2,
+      "screens": [
+        "Canvas · Mask panel · Remove cutout (NEW"
+      ],
+      "controls": [
+        "M-b9bafb",
+        "M-47b17a"
+      ],
+      "app": [],
+      "press": "TC-049, TC-051",
+      "how": "manual"
+    },
+    {
+      "group": "C-e1a141",
+      "kind": "button",
+      "board": "pm-2b-cutout-rules",
+      "boards": [
+        "pm-2b-cutout-rules"
+      ],
+      "name": "manual/button",
+      "label": "choice of 2: 「Mask brush size」 「Remove cutout」",
+      "set": true,
+      "instances": 2,
+      "screens": [
+        "Canvas · Mask panel · Remove cutout (NEW"
+      ],
+      "controls": [
+        "M-29d9c0",
+        "M-2c2556"
+      ],
+      "app": [],
+      "press": "TC-144, TC-155",
+      "how": "label"
+    },
+    {
+      "group": "C-663dc9",
+      "kind": "button",
+      "board": "pm-2b-cutout-rules",
+      "boards": [
+        "pm-2b-cutout-rules"
+      ],
+      "name": "manual/button",
+      "label": "choice of 2: 「Stroke ✕」 「Stroke ✓」",
+      "set": true,
+      "instances": 2,
+      "screens": [
+        "Canvas · Mask panel · Remove cutout (NEW"
+      ],
+      "controls": [
+        "M-172e68",
+        "M-211ddd"
+      ],
+      "app": [],
+      "press": "TC-043, TC-048",
+      "how": "manual"
+    },
+    {
+      "group": "K-160247",
+      "kind": "item",
+      "board": "pm-2b-cutout-rules",
+      "boards": [
+        "pm-2b-cutout-rules"
+      ],
+      "name": "manual/item",
+      "label": "Stroke style",
+      "set": false,
+      "instances": 1,
+      "screens": [
+        "Canvas · Mask panel · Remove cutout (NEW"
+      ],
+      "controls": [
+        "M-d424ea"
+      ],
+      "app": [],
+      "press": "TC-047, TC-149",
+      "how": "label"
+    },
+    {
+      "group": "C-acac02",
+      "kind": "tab",
+      "board": "pm-2b-cutout-rules",
+      "boards": [
+        "pm-2b-cutout-rules"
+      ],
+      "name": "manual/tab",
+      "label": "choice of 2: 「Brush」 「Eraser」",
+      "set": true,
+      "instances": 2,
+      "screens": [
+        "Canvas · Mask panel · Remove cutout (NEW"
+      ],
+      "controls": [
+        "M-95f4ea",
+        "M-4cadb4"
+      ],
+      "app": [],
+      "press": "TC-046",
+      "how": "manual"
     },
     {
       "group": "C-89d0df",
@@ -228,8 +963,9 @@
         "M-2cdd1c"
       ],
       "app": [],
-      "press": "TC-091, TC-093, TC-097, TC-092, TC-094",
-      "how": "label"
+      "press": "n/a: the transparency dialog was cancelled 12/04 (D1-53)",
+      "how": "manual",
+      "carried_from": "20261222-093738"
     },
     {
       "group": "K-775c6a",
@@ -249,7 +985,181 @@
         "M-7ad7d5"
       ],
       "app": [],
-      "press": "TC-094, TC-097",
+      "press": "n/a: the transparency dialog was cancelled 12/04 (D1-53)",
+      "how": "manual",
+      "carried_from": "20261222-093738"
+    },
+    {
+      "group": "C-812521",
+      "kind": "button",
+      "board": "pm-9-pages",
+      "boards": [
+        "pm-9-pages"
+      ],
+      "name": "manual/button",
+      "label": "choice of 2: 「Pages ✕」 「Pages ✓」",
+      "set": true,
+      "instances": 2,
+      "screens": [
+        "Pages · insert left / right (NEW)"
+      ],
+      "controls": [
+        "M-17837d",
+        "M-1119cc"
+      ],
+      "app": [],
+      "press": "TC-176, TC-177",
+      "how": "manual"
+    },
+    {
+      "group": "C-ec2d75",
+      "kind": "button",
+      "board": "pm-9-pages",
+      "boards": [
+        "pm-9-pages"
+      ],
+      "name": "manual/button",
+      "label": "choice of 2: 「Move page」 「Page more」",
+      "set": true,
+      "instances": 2,
+      "screens": [
+        "Pages · insert left / right (NEW)"
+      ],
+      "controls": [
+        "M-07688e",
+        "M-f3e984"
+      ],
+      "app": [],
+      "press": "TC-173, TC-175",
+      "how": "manual"
+    },
+    {
+      "group": "K-053209",
+      "kind": "button",
+      "board": "pm-9-pages",
+      "boards": [
+        "pm-9-pages"
+      ],
+      "name": "manual/button",
+      "label": "Add page",
+      "set": false,
+      "instances": 1,
+      "screens": [
+        "Pages · insert left / right (NEW)"
+      ],
+      "controls": [
+        "M-dc2fa0"
+      ],
+      "app": [],
+      "press": "TC-169",
+      "how": "manual"
+    },
+    {
+      "group": "C-8858f9",
+      "kind": "button",
+      "board": "pm-9-pages",
+      "boards": [
+        "pm-9-pages"
+      ],
+      "name": "manual/button",
+      "label": "choice of 3: 「Insert left」 「Delete」 「Insert right」",
+      "set": true,
+      "instances": 3,
+      "screens": [
+        "Pages · insert left / right (NEW)"
+      ],
+      "controls": [
+        "M-1ebe5b",
+        "M-2f5153",
+        "M-68c91c"
+      ],
+      "app": [],
+      "press": "TC-167, TC-169, TC-175, TC-176, TC-170, TC-171",
+      "how": "label"
+    },
+    {
+      "group": "C-75c478",
+      "kind": "button",
+      "board": "pm-9-pages",
+      "boards": [
+        "pm-9-pages"
+      ],
+      "name": "manual/button",
+      "label": "choice of 2: 「Insert left (disabled)」 「Insert right (disabled)」",
+      "set": true,
+      "instances": 2,
+      "screens": [
+        "Pages · max_pages · insert disabled (NEW"
+      ],
+      "controls": [
+        "M-242809",
+        "M-d2f752"
+      ],
+      "app": [],
+      "press": "TC-175",
+      "how": "manual"
+    },
+    {
+      "group": "K-433341",
+      "kind": "button",
+      "board": "pm-9-pages",
+      "boards": [
+        "pm-9-pages"
+      ],
+      "name": "manual/button",
+      "label": "Add page (disabled)",
+      "set": false,
+      "instances": 1,
+      "screens": [
+        "Pages · max_pages · insert disabled (NEW"
+      ],
+      "controls": [
+        "M-50731c"
+      ],
+      "app": [],
+      "press": "TC-175",
+      "how": "manual"
+    },
+    {
+      "group": "K-4dd0a6",
+      "kind": "button",
+      "board": "pm-9-pages",
+      "boards": [
+        "pm-9-pages"
+      ],
+      "name": "manual/button",
+      "label": "Delete (disabled)",
+      "set": false,
+      "instances": 1,
+      "screens": [
+        "Pages · min_pages · delete disabled (NEW"
+      ],
+      "controls": [
+        "M-296dbc"
+      ],
+      "app": [],
+      "press": "TC-173",
+      "how": "manual"
+    },
+    {
+      "group": "K-81fcf5",
+      "kind": "item",
+      "board": "pm-9-pages",
+      "boards": [
+        "pm-9-pages"
+      ],
+      "name": "manual/item",
+      "label": "Page thumbnail",
+      "set": false,
+      "instances": 1,
+      "screens": [
+        "Pages · insert left / right (NEW)"
+      ],
+      "controls": [
+        "M-eed73a"
+      ],
+      "app": [],
+      "press": "TC-166",
       "how": "manual"
     }
   ]

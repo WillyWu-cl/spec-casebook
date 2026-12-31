@@ -1,0 +1,20 @@
+全部:生活 18 items, 1 NEW
+全部:趣味 18 items, 3 NEW
+全部:變身 18 items, 1 NEW
+女性:趣味 18 items, 2 NEW
+男性:生活 12 items, 1 NEW
+男性:變身 5 items, 1 NEW
+GRID DONE
+== 全部:生活 (All:Life) expected 18 app 18  NEW: ['Disco DJ']  NEW-mismatch: []
+== 全部:趣味 (All:Fun) expected 18 app 18  NEW: ['Ukiyo-e Surf', 'NYC Night Run', 'Saber Swing']  NEW-mismatch: []
+    ('insert', [], ['app@13 Concert'])
+    ('delete', ['#53 Concert'], [])
+== 全部:變身 (All:Transform) expected 18 app 18  NEW: ['Hero Morph']  NEW-mismatch: []
+    ('delete', ['#275 Devil Me'], [])
+    ('insert', [], ['app@18 Mythic Queen'])
+== 女性:趣味 (Female:Fun) expected 18 app 18  NEW: ['NYC Night Run', 'Saber Swing']  NEW-mismatch: []
+    ('insert', [], ['app@8 Concert'])
+    ('delete', ['#122 Calorie Quest'], [])
+== 男性:生活 (Male:Life) expected 12 app 12  NEW: ['Disco DJ']  NEW-mismatch: []
+== 男性:變身 (Male:Transform) expected 6 app 5  NEW: ['Hero Morph']  NEW-mismatch: []
+    ('delete', ['#60 Cyber Breach'], [])

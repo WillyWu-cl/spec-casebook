@@ -1,0 +1,60 @@
+{
+ "col": "ru",
+ "locale": "ru-RU",
+ "nav_ok": true,
+ "strip_seen": 25,
+ "items": [
+  {
+   "rank": 1,
+   "content": "Disco DJ",
+   "expected": "Диско-лихорадка",
+   "app": "Диско-лихорадка",
+   "strip_pos": 3,
+   "match": true,
+   "app_name_belongs_to": "Disco DJ",
+   "crop": "l10n/ru_1.png"
+  },
+  {
+   "rank": 2,
+   "content": "Ukiyo-e Surf",
+   "expected": "Серфинг укиё-э",
+   "app": "Взмах меча",
+   "strip_pos": 4,
+   "match": false,
+   "app_name_belongs_to": "Saber Swing",
+   "crop": "l10n/ru_2.png"
+  },
+  {
+   "rank": 3,
+   "content": "NYC Night Run",
+   "expected": "Ночной Нью-Йорк",
+   "app": "Ночной Нью-Йорк",
+   "strip_pos": 5,
+   "match": true,
+   "app_name_belongs_to": "NYC Night Run",
+   "crop": "l10n/ru_3.png"
+  },
+  {
+   "rank": 4,
+   "content": "Saber Swing",
+   "expected": "Взмах меча",
+   "app": "Трансформация",
+   "strip_pos": 23,
+   "match": false,
+   "app_name_belongs_to": "Hero Morph",
+   "crop": "l10n/ru_4.png"
+  },
+  {
+   "rank": 5,
+   "content": "Hero Morph",
+   "expected": "Трансформация",
+   "app": "Серфинг укиё-э",
+   "strip_pos": 24,
+   "match": false,
+   "app_name_belongs_to": "Ukiyo-e Surf",
+   "crop": "l10n/ru_5.png"
+  }
+ ],
+ "names_present": true,
+ "pass": false
+}

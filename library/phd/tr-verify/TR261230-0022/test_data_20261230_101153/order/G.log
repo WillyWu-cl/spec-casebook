@@ -1,0 +1,27 @@
+All:Life 32 items, 1 NEW
+All:Fun 32 items, 3 NEW
+All:Transform 27 items, 1 NEW
+Female:Fun 32 items, 2 NEW
+Male:Life 12 items, 1 NEW
+Male:Transform 5 items, 1 NEW
+GRID DONE
+== All:Life (All:Life) expected 30 app 30  NEW: ['Disco DJ']  NEW-mismatch: []
+    ('insert', [], ['app@19 Poolside Chill'])
+    ('delete', ['#192 Poolside Chill'], [])
+    ('delete', ['#235 Football Live'], [])
+    ('insert', [], ['app@30 Luck Omikuji'])
+== All:Fun (All:Fun) expected 30 app 30  NEW: ['Ukiyo-e Surf', 'NYC Night Run', 'Saber Swing']  NEW-mismatch: []
+== All:Transform (All:Transform) expected 34 app 27  NEW: ['Hero Morph']  NEW-mismatch: []
+    ('delete', ['#216 Dark Pact'], [])
+    ('delete', ['#276 Devil Me'], [])
+    ('insert', [], ['app@17 Golden Epoch'])
+    ('delete', ['#308 Golden Epoch'], [])
+    ('delete', ['#345 Fairy Me', '#346 Luna Guard'], [])
+    ('delete', ['#368 Academy Goth'], [])
+    ('delete', ['#389 Clayshot', '#395 Princess'], [])
+== Female:Fun (Female:Fun) expected 30 app 30  NEW: ['NYC Night Run', 'Saber Swing']  NEW-mismatch: []
+    ('insert', [], ['app@9 Concert'])
+    ('delete', ['#160 Dark Bio-Armor'], [])
+== Male:Life (Male:Life) expected 12 app 12  NEW: ['Disco DJ']  NEW-mismatch: []
+== Male:Transform (Male:Transform) expected 6 app 5  NEW: ['Hero Morph']  NEW-mismatch: []
+    ('delete', ['#91 Cyber Breach'], [])

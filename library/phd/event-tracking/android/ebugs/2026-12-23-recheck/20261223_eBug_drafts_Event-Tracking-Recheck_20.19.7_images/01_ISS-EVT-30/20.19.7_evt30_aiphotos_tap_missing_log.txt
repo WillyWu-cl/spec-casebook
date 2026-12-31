@@ -1,0 +1,12 @@
+# PhotoDirector Android 20.19.7.v202612231145 (90201970), Samsung Galaxy S23, Test server, Premium. [PHD-A][UMA] lines (Mixpanel copies identical), AI Photos tab 2026-12-23.
+# Tapped AI Hair Color 12:49:38, AI Try-On 12:53:29, AI Group Shot 13:08:24: no AIMagicStudio_Feature_Tap. Other tiles send it (ai_creative_studio, my_artwork, glow_up, ai_background, ai_expand, image_fusion, ai_replace).
+2026-12-23 12:50:38.411 25560 25560 I [PHD-A][UMA]: GenAI_Feature_Generate:{"subscription_plan":"paid","feature":"ai_hair_color","is_customize":"FALSE","style":"Style_6002_Solid-Cocoa_ChatGPT","from":"AIPhoto","free_quantity":"false"}
+2026-12-23 12:52:58.536 26487 26487 D [PHD-A][Analytics]: [setCurFrom] from = AIPhoto
+2026-12-23 12:53:03.017 26487 26487 I [PHD-A][UMA]: AIMagicStudio_Feature_Tap:{"subscription_plan":"paid","feature":"ai_creative_studio"}
+2026-12-23 12:53:16.843 26487 26487 I [PHD-A][UMA]: AIMagicStudio_Feature_Tap:{"subscription_plan":"paid","feature":"my_artwork"}
+2026-12-23 12:54:27.061 26487 27095 I [PHD-A][UMA]: GenAI_Feature_Generate:{"subscription_plan":"paid","feature":"ai_try_on","is_customize":"FALSE","from":"AIPhoto","style":"Style_21296_Female-Velvet-Eclipse_OutfitGemini","category":"female","free_quantity":"false"}
+2026-12-23 13:06:31.020 30232 30232 D [PHD-A][Analytics]: [setCurFrom] from = AIPhoto
+2026-12-23 13:06:37.726 30232 30232 I [PHD-A][UMA]: AIMagicStudio_Feature_Tap:{"subscription_plan":"paid","feature":"glow_up"}
+2026-12-23 13:08:24.484 30955 30955 D [PHD-A][Analytics]: [setCurFrom] from = AIPhoto
+2026-12-23 13:09:18.276 30955 31234 I [PHD-A][UMA]: GenAI_Feature_Generate:{"subscription_plan":"paid","feature":"ai_group_shot","is_customize":"FALSE","from":"AIPhoto"}
+2026-12-23 13:10:51.125 31722 31722 I [PHD-A][UMA]: AIMagicStudio_Feature_Tap:{"subscription_plan":"paid","feature":"ai_background"}

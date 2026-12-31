@@ -1,3 +1,4 @@
+# NOTE 2026-12-29: withdraw-20261229.py and withdraw-20261229b.py have since changed the draft file; re-running this script undoes that.
 # gen.py: writes the R1 eBug drafts of AI Edit Agent Phase 3 feature rooms (Android, 20.20.0) and copies each entry's files.
 # Usage (repo root): python -I library/phd/ai-edit-agent-feature-rooms/android/ebugs/2026-12-22-r1/generators/gen.py
 # Reads the run folder runs/2026-12-22-r1-s23 (screenshots, logs); writes the draft .md and its _images/<NN>_<ISS>/

@@ -1,0 +1,60 @@
+{
+ "col": "fr",
+ "locale": "fr-FR",
+ "nav_ok": true,
+ "strip_seen": 25,
+ "items": [
+  {
+   "rank": 1,
+   "content": "Disco DJ",
+   "expected": "Soirée disco",
+   "app": "Soirée disco",
+   "strip_pos": 3,
+   "match": true,
+   "app_name_belongs_to": "Disco DJ",
+   "crop": "l10n/fr_1.png"
+  },
+  {
+   "rank": 2,
+   "content": "Ukiyo-e Surf",
+   "expected": "Surf ukiyo-e",
+   "app": "Sabre laser",
+   "strip_pos": 4,
+   "match": false,
+   "app_name_belongs_to": "Saber Swing",
+   "crop": "l10n/fr_2.png"
+  },
+  {
+   "rank": 3,
+   "content": "NYC Night Run",
+   "expected": "Nuit new-yorkaise",
+   "app": "Nuit new-yorkaise",
+   "strip_pos": 5,
+   "match": true,
+   "app_name_belongs_to": "NYC Night Run",
+   "crop": "l10n/fr_3.png"
+  },
+  {
+   "rank": 4,
+   "content": "Saber Swing",
+   "expected": "Sabre laser",
+   "app": "Mode héros",
+   "strip_pos": 23,
+   "match": false,
+   "app_name_belongs_to": "Hero Morph",
+   "crop": "l10n/fr_4.png"
+  },
+  {
+   "rank": 5,
+   "content": "Hero Morph",
+   "expected": "Mode héros",
+   "app": "Surf ukiyo-e",
+   "strip_pos": 24,
+   "match": false,
+   "app_name_belongs_to": "Ukiyo-e Surf",
+   "crop": "l10n/fr_5.png"
+  }
+ ],
+ "names_present": true,
+ "pass": false
+}

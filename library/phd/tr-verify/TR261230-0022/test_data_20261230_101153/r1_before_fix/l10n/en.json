@@ -1,0 +1,60 @@
+{
+ "col": "en",
+ "locale": "en-US",
+ "nav_ok": true,
+ "strip_seen": 27,
+ "items": [
+  {
+   "rank": 1,
+   "content": "Disco DJ",
+   "expected": "Disco DJ",
+   "app": "Disco DJ",
+   "strip_pos": 3,
+   "match": true,
+   "app_name_belongs_to": "Disco DJ",
+   "crop": "l10n/en_1.png"
+  },
+  {
+   "rank": 2,
+   "content": "Ukiyo-e Surf",
+   "expected": "Ukiyo-e Surf",
+   "app": "Saber Swing",
+   "strip_pos": 4,
+   "match": false,
+   "app_name_belongs_to": "Saber Swing",
+   "crop": "l10n/en_2.png"
+  },
+  {
+   "rank": 3,
+   "content": "NYC Night Run",
+   "expected": "NYC Night Run",
+   "app": "NYC Night Run",
+   "strip_pos": 5,
+   "match": true,
+   "app_name_belongs_to": "NYC Night Run",
+   "crop": "l10n/en_3.png"
+  },
+  {
+   "rank": 4,
+   "content": "Saber Swing",
+   "expected": "Saber Swing",
+   "app": "Hero Morph",
+   "strip_pos": 23,
+   "match": false,
+   "app_name_belongs_to": "Hero Morph",
+   "crop": "l10n/en_4.png"
+  },
+  {
+   "rank": 5,
+   "content": "Hero Morph",
+   "expected": "Hero Morph",
+   "app": "Ukiyo-e Surf",
+   "strip_pos": 24,
+   "match": false,
+   "app_name_belongs_to": "Ukiyo-e Surf",
+   "crop": "l10n/en_5.png"
+  }
+ ],
+ "names_present": true,
+ "pass": false
+}

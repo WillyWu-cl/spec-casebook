@@ -1,0 +1,12 @@
+BAR J All PASS ['お気に入り', '人気', '新年', 'ライフ', '彼女のムード', '楽しい', 'ペット', 'クリスマス', '誕生日', '祭り', '変身', 'フィギュア']
+BAR J Female DIFF ['お気に入り', '人気', '新年', 'ライフ', '彼女のムード', '楽しい', 'クリスマス', '誕生日', '祭り', '変身', 'フィギュア']
+BAR J Male DIFF ['お気に入り', '人気', '新年', 'ライフ', '楽しい', 'クリスマス', '祭り', '変身', 'フィギュア']
+すべて:新年 8 items, 0 NEW
+すべて:祭り 14 items, 0 NEW
+すべて:ライフ 14 items, 1 NEW
+すべて:楽しい 14 items, 3 NEW
+GRID DONE
+== すべて:新年 (All:New Year) expected 8 app 8  NEW: []  NEW-mismatch: []
+== すべて:祭り (All:Festival) expected 12 app 12  NEW: []  NEW-mismatch: []
+== すべて:ライフ (All:Life) expected 12 app 12  NEW: ['Disco DJ']  NEW-mismatch: []
+== すべて:楽しい (All:Fun) expected 12 app 12  NEW: ['Ukiyo-e Surf', 'NYC Night Run', 'Saber Swing']  NEW-mismatch: []

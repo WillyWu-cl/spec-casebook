@@ -1,0 +1,60 @@
+{
+ "col": "VIT",
+ "locale": "vi-VN",
+ "nav_ok": true,
+ "strip_seen": 25,
+ "items": [
+  {
+   "rank": 1,
+   "content": "Disco DJ",
+   "expected": "Sốt disco",
+   "app": "Sốt disco",
+   "strip_pos": 3,
+   "match": true,
+   "app_name_belongs_to": "Disco DJ",
+   "crop": "l10n/VIT_1.png"
+  },
+  {
+   "rank": 2,
+   "content": "Ukiyo-e Surf",
+   "expected": "Lướt sóng ukiyo-e",
+   "app": "Lướt sóng ukiyo-e",
+   "strip_pos": 4,
+   "match": true,
+   "app_name_belongs_to": "Ukiyo-e Surf",
+   "crop": "l10n/VIT_2.png"
+  },
+  {
+   "rank": 3,
+   "content": "NYC Night Run",
+   "expected": "Đêm rong ruổi NY",
+   "app": "Đêm rong ruổi NY",
+   "strip_pos": 5,
+   "match": true,
+   "app_name_belongs_to": "NYC Night Run",
+   "crop": "l10n/VIT_3.png"
+  },
+  {
+   "rank": 4,
+   "content": "Saber Swing",
+   "expected": "Vung kiếm ánh sáng",
+   "app": "Vung kiếm ánh sáng",
+   "strip_pos": 23,
+   "match": true,
+   "app_name_belongs_to": "Saber Swing",
+   "crop": "l10n/VIT_4.png"
+  },
+  {
+   "rank": 5,
+   "content": "Hero Morph",
+   "expected": "Biến hình anh hùng",
+   "app": "Biến hình anh hùng",
+   "strip_pos": 24,
+   "match": true,
+   "app_name_belongs_to": "Hero Morph",
+   "crop": "l10n/VIT_5.png"
+  }
+ ],
+ "names_present": true,
+ "pass": true
+}

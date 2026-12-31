@@ -11,13 +11,15 @@ TC-003,Capture and sinks,"1. Free user (「Set to subscriber」 OFF)
 2. 「Test server」 ON, log capture running","1. Set Settings › Appearance to 「Light」
 2. Set it to 「Dark」
 3. Turn notifications off for the app in Android settings
-4. Reopen the app","appearance_mode = light / dark and push_authorized = false appear where the log shows user properties
-subscription_paid_plan = free",P3,R-005,Q-14
-TC-004,Capture and sinks,"1. App data cleared (`pm clear`)
-2. Log capture running","1. Launch the app
+4. Reopen the app","After a relaunch, appearance_mode = light / dark and push_authorized = false appear on the 「MixpanelAgentHelper setUserProperties」 line (KF-001)
+subscription_paid_plan = free
+No user property on the 「[PHD-A][UMA]」 lines is not a finding (UMA has no user-property setting)",P3,R-005,REQ-013: Q-14 answered.
+TC-004,Capture and sinks,"1. The app uninstalled and the build under test reinstalled
+2. The PhotoDirector folder (test-server and log settings) copied onto the phone by hand before the first launch
+3. Log capture running","1. Launch the app
 2. Go through the consent and notification steps
 3. Watch the new-user intro and its Premium page","「Launcher_Opening_End」 content = $content_id or IAP
-「Monetize_Subscription_Appear」 from = open_intro_new, feature = update_intro_new_user",P2,"R-101, R-155","Q-2, Q-11: on 20.19.5 nothing is logged on the first launch after a clear (Production)."
+「Monetize_Subscription_Appear」 from = open_intro_new, feature = update_intro_new_user",P2,"R-101, R-155","Q-2 (KC #b964da6831a3, no change yet). REQ-013: Q-11 answered, the copied folder replaces turning 「Test server」 on by hand."
 TC-005,Capture and sinks,"1. A previous release installed and used
 2. Log capture running","1. Update to the build under test
 2. Launch the app
@@ -33,8 +35,10 @@ TC-010,Launcher,"1. Free user (「Set to subscriber」 OFF)
 「Launcher_SeasonalBanner_Appear」 style = each card shown
 「Launcher_Content_Appear」, 「Launcher_Trendy_Appear」, 「Launcher_AITool_Appear」 and 「Launcher_Banner_Appear」 for the blocks shown",P1,"R-138, R-158, R-141, R-147, R-139, R-143, R-153, R-156",R0 (2026-12-14): each Launcher_Shortcut_Appear fired twice per show; report the count.
 TC-011,Launcher,"1. Free user (「Set to subscriber」 OFF)
-2. 「Test server」 ON, log capture running",Tap the 「AI Removal」 shortcut,"「Launcher_Shortcut_Tap」 shortcut = PHDM_Launcher_Shortcut_AI_Removal
-The room's next event with a from param has from = Launcher_Shortcut",P1,R-142,Q-7
+2. 「Test server」 ON, log capture running","1. Look at the Launcher shortcuts
+2. Tap the 「AI Removal」 shortcut","Step 1: 「Launcher_Shortcut_Appear」 shortcut = object_removal for the AI Removal shortcut (the feature name, not PHDM_Launcher_Shortcut_*)
+Step 2: 「Launcher_Shortcut_Tap」 shortcut = object_removal, the same value as Appear
+The room's next event with a from param has from = Launcher_Shortcut",P1,"R-141, R-142",Q-7 answered by KC #446fbc9af5cf. PHA262026P0322 (Appear sent PHDM_Launcher_Shortcut_AI_Removal on 20.19.7).
 TC-012,Launcher,"1. Free user (「Set to subscriber」 OFF)
 2. 「Test server」 ON, log capture running",Tap the top banner,"「Launcher_TopBanner_Tap」 banner = [$banner_id] of the banner shown
 The page it opens reports from = Launcher_TopBanner",P2,R-159,
@@ -57,16 +61,12 @@ TC-017,Launcher,"1. Free user (「Set to subscriber」 OFF)
 2. 「Test server」 ON, log capture running",Tap a Launcher content item (feature tryout / AI magic card),「Launcher_Content_Tap」 content = the item's $feature_name or $content_id,P2,R-140,Q-7
 TC-018,Launcher,"1. Free user (「Set to subscriber」 OFF)
 2. 「Test server」 ON, log capture running",Tap a Launcher banner,「Launcher_Banner_Tap」 banner = [$banner_id],P2,R-157,
-TC-020,Launcher,"1. Free user
-2. A sale promo popup is live",Tap the sale promo popup's CTA,「Launcher_EventPage_Appear」 from = sale_promo_popup,P3,R-152,Not reached when no promo is live.
 TC-021,Launcher,"1. Free user (「Set to subscriber」 OFF)
 2. 「Test server」 ON, log capture running","1. Tap the Launcher floating button
 2. Tap a feature on the collection page","Step 1: 「Launcher_FloatingButton_Tap」 once
 Step 1: 「Launcher_CollectionPage_Appear」 from = Launcher_FloatingButton
 Step 2: 「Launcher_CollectionPage_Tap」 feature = $feature_name
 Step 2: the feature opened reports from = Launcher_CollectionPage",P1,"R-160, R-162, R-163",
-TC-022,Launcher,"1. Free user (「Set to subscriber」 OFF)
-2. 「Test server」 ON, log capture running",Drag the floating button to another place,"「Launcher_FloatingButton_Drag」 once per drag, no params",P1,R-161,Q-5
 TC-023,Launcher,"1. Free user (「Set to subscriber」 OFF)
 2. 「Test server」 ON, log capture running","1. Open the bingo page from the collection page
 2. Complete one line
@@ -127,9 +127,9 @@ Step 4: 「GenAI_Result_Save」 feature = ai_creative_studio, style",P1,"R-173, 
 TC-041,GenAI features,"1. Free user with credits
 2. 「Test server」 ON, log capture running","1. Open AI Creative Studio 「Custom」
 2. Generate with GPT Image 2 and a typed prompt
-3. Generate with Nano Banana and a typed prompt","Step 2: style = Style_002_Custom_ChatGPT, prompt = the text typed
-Step 3: style = Style_001_Custom_Gemini, prompt = the text typed
-is_customize = true and customize_config = $json_string when the custom options are changed",P1,"R-173, R-212",
+3. Generate with Nano Banana and a typed prompt","Step 2: style names the model version picked (e.g. GPT Image 2, not only ChatGPT), prompt = the text typed
+Step 3: style names the model version picked (e.g. Nano Banana 2, not only Gemini), prompt = the text typed
+is_customize = true and customize_config = $json_string when the custom options are changed",P1,"R-173, R-212",KC #cb1553424801: RD proposes the exact style values (like Image to Video's mode and model); verify after RD changes it.
 TC-042,GenAI features,"1. Free user with credits
 2. 「Test server」 ON, log capture running","1. Generate AI Try-On with a Female style
 2. Generate with a Male style
@@ -138,7 +138,7 @@ TC-042,GenAI features,"1. Free user with credits
 5. Save one result","「GenAI_Feature_Generate」 feature = ai_try_on, category = female / male / pet&doll
 「AITryOn_Generate_Status」 category, style, generate_status = succeed
 Step 4: upload_apparel_photo_quantity = 2
-Step 5: 「GenAI_Result_Save」 feature = ai_try_on, model",P1,R-213,
+Step 5: 「GenAI_Result_Save」 feature = ai_try_on (no model: the sheet sends model for Wan 2.2 and Kling motion control only)",P1,R-213,
 TC-043,GenAI features,"1. Free user with credits
 2. 「Test server」 ON, log capture running","1. Generate AI Hairstyle with a Female style
 2. Generate with a Male style
@@ -164,9 +164,10 @@ TC-047,GenAI features,"1. Free user with credits
 2. Generate AI Expand
 3. Generate Image Fusion
 4. Generate AI Replace with a prompt
-5. Generate AI Replace with a reference image","feature = ai_background, ai_expand (expand_ratio), image_fusion (custom_add_image), ai_replace
+5. Generate AI Replace with a reference image","feature = ai_background, ai_expand (expand_ratio), image_fusion, ai_replace
 Step 4: replace_mode = prompt
-Step 5: replace_mode = ref_image",P2,R-173,
+Step 5: replace_mode = ref_image
+No custom_add_image on image_fusion (the sheet's note limits it to ai_creative_studio)",P2,R-173,
 TC-048,GenAI features,"1. Free user with credits
 2. 「Test server」 ON, log capture running","1. Open AI Art and generate with a style that replaced AI Sketch (Realistic or Artistic)
 2. Generate with a style that replaced AI Cartoon
@@ -278,7 +279,7 @@ TC-081,AI Edit Agent,"1. Free user with credits
 2. Install PowerDirector and repeat","「AIEditAgent_Xpromote_Appear」 and 「AIEditAgent_Xpromote_Tap」 pdrm_install = false, then true",P2,"R-192, R-191",Installing PowerDirector from Google Play is free; ask before installing.
 TC-090,Edit room,"1. Free user (「Set to subscriber」 OFF)
 2. 「Test server」 ON, log capture running","1. Import a photo with a face and sky into the edit room
-2. Tap each tab: Edit, Enhance, Portrait, Effect","「Photo_User_Import」 user_photo_background, user_photo_potrait and the sky / face values
+2. Tap each tab: Edit, Enhance, Portrait, Effect","「Photo_User_Import」 user_photo_background, user_photo_portrait (the sheet's 「potrait」 is a typo) and the sky / face values
 「Photo_Tab_Appear」 tab = Edit / Enhance / Portrait / Effect
 「Photo_Tab_Click」 tab = each tab tapped",P2,"R-204, R-205, R-200, R-201","R0 (12-10): Photo_Tab_Appear tab = ""Quick Action"", not in the sheet. Q-8"
 TC-091,Edit room,"1. Free user (「Set to subscriber」 OFF)
@@ -287,8 +288,8 @@ TC-091,Edit room,"1. Free user (「Set to subscriber」 OFF)
 3. AI Exposure
 4. AI Removal (GenAI)
 5. A custom filter
-6. Subject detection in Adjustment","「Photo_Feature_Appear」 feature = cutout_cut, ai_enhance, ai_exposure, ai_removal_gai
-「Photo_Feature_Apply」 feature = each applied, with std_general / std_portrait / advanced_* for the enhance mode, custom_filter, subject_detection",P2,"R-197, R-198",
+6. Subject detection in Adjustment","「Photo_Feature_Appear」 feature = cutout, ai_enhance, ai_exposure, ai_removal_gai
+「Photo_Feature_Apply」 feature = each applied (cutout, custom_filter, subject_detection), with std_general / std_portrait / advanced_* for the enhance mode",P2,"R-197, R-198","KC #762cb24496bc: Android sends cutout, not the sheet's cutout_cut. Photo_Feature_Apply ai_exposure is not in the sheet's list: information, not a finding (REQ-015)."
 TC-092,Edit room,"1. Free user (「Set to subscriber」 OFF)
 2. 「Test server」 ON, log capture running","1. Tap 「Remove」 in AI Removal
 2. Tap an uploaded custom filter
@@ -300,12 +301,10 @@ TC-093,Edit room,"1. Free user (「Set to subscriber」 OFF)
 TC-094,Edit room,"1. Free user, PowerDirector installed
 2. 「Test server」 ON, log capture running","1. Save a photo and stay on the save page
 2. Tap a social media icon
-3. Tap the PowerDirector promotion
-4. Tap 「to video」 on the save page","Step 1: 「SavePage_Media_Appear」 social_media = instagram / facebook / X / line / snapchat / tiktok / threads / pinterest / more
+3. Tap 「to video」 on the save page","Step 1: 「SavePage_Media_Appear」 social_media = instagram / facebook / X / line / snapchat / tiktok / threads / pinterest / more
 Step 1: 「SavePage_Xpromo_Appear」 pdrm_install = true
 Step 2: 「SavePage_Media_Tap」
-Step 3: 「SavePage_Xpromo_Tap」
-Step 4: 「Photo_Feature_Click」 feature = save_page_2video",P1,"R-125, R-126, R-127, R-128",Q-4
+Step 3: 「Photo_Feature_Click」 feature = save_page_2video",P1,"R-125, R-126, R-127",REQ-013: the Xpromo tap (Q-4) does not matter.
 TC-095,Edit room,"1. Free user (「Set to subscriber」 OFF)
 2. 「Test server」 ON, log capture running",Tap 「Reuse」 on a result in My Artwork,「Artwork_Reuse_Click」 once,P3,R-203,
 TC-096,Edit room,"1. Free user (「Set to subscriber」 OFF)
@@ -317,9 +316,15 @@ TC-100,"Swipe Collage, Collage and Batch Edit","1. Free user (「Set to subscrib
 2. From the top banner
 3. From a seasonal banner card and from 「View all」
 4. From the collage room","「SwipeCollage_Room_Appear」 from = Launcher_Shortcut, Launcher_TopBanner, Launcher_SeasonalBanner, seasonal_banner_view_all, collage_room",P1,R-175,Q-6
+TC-164,"Swipe Collage, Collage and Batch Edit","1. Free user (「Set to subscriber」 OFF)
+2. 「Test server」 ON, log capture running","1. Open Swipe Collage and scroll its template list
+2. Tap a template","Step 1: 「SwipeCollage_Content_Appear」 style = $style_id for each template shown
+Step 2: 「SwipeCollage_Content_Tap」 style = the tapped template's id",P2,R-908,"New in the 2026-12-29 snapshot with RD not ticked; KC (Android code) says the template impression and tap events carry the style id, so it is tested."
 TC-101,"Swipe Collage, Collage and Batch Edit","1. Free user (「Set to subscriber」 OFF)
-2. 「Test server」 ON, log capture running","1. In Swipe Collage use stickers, frame, text, filter, a background, AI Enhance, AI Removal and add an image
-2. Save","「SwipeCollage_Result_Save」 used_feature = each used, used_background = texture_background / solid_background, used_filter = [$filter_id], used_fonts, used_text_backgrounds",P1,R-176,
+2. 「Test server」 ON, log capture running","1. In Swipe Collage use stickers, frame, text, filter, a background, AI Enhance, AI Removal and add an image, over two pages
+2. Save both pages","「SwipeCollage_Result_Save」 used_feature = each used, used_background = texture_background / solid_background, used_filter = [$filter_id], used_fonts, used_text_backgrounds, used_stickers
+ratio = $ratio, pages = 2 (the pages saved)
+No style (not implemented on Android in the sheet)",P1,R-176,
 TC-102,"Swipe Collage, Collage and Batch Edit","1. Free user (「Set to subscriber」 OFF)
 2. 「Test server」 ON, log capture running","1. In Collage open and apply replace, flip horizontal, flip vertical, adjust and filter
 2. Save with a stock photo","「Collage_Feature_Appear」 and 「Collage_Feature_Apply」 feature = each
@@ -353,7 +358,10 @@ TC-120,My Artwork,"1. Free user (「Set to subscriber」 OFF)
 Step 3: 「Artwork_FeatureList_Select」 selected_feature = the feature picked, tab = the tab open when tapped",P1,"R-177, R-178",
 TC-121,My Artwork,"1. Free user with results in two features
 2. 「Test server」 ON, log capture running","1. Save a result on the 「AI Creative Studio」 tab
-2. Save a result on another tab",「Artwork_Result_Save」 tab = the tab open at the save,P1,R-179,"Q-9. R0: tab = ""AI Creative Studio""."
+2. Save a result on another tab
+3. Save a result on the 「Recent」 tab","Step 1: 「Artwork_Result_Save」 tab = ai_creative_studio (the feature code, not the tab name)
+Step 2: tab = that tab's feature code (e.g. ai_try_on)
+Step 3: tab = the feature code of the artwork saved, not Recent",P1,R-179,"Q-9 answered by KC #5deda74d16c2. RD (Jane Lai) to change; 20.19.7.1145 still sends the tab names; no eBug until RD changes it (user, 2026-12-23)."
 TC-130,Subscription (Free user),"1. Free user (「Set to subscriber」 OFF)
 2. 「Test server」 ON, log capture running","1. Open the Premium page from the Launcher crown
 2. From Settings

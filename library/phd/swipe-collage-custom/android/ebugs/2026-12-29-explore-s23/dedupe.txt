@@ -1,0 +1,71 @@
+
+3 of 11 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[Swipe_Collage_Custom_Cutout-01] PHD-A 20.20.0 - [AIAgent] Swipe_Collage: No 「Continue editing?」 after the app is killed on the canvas; the whole collage is lost
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 70 candidate(s)
+    ! 62%  closed    PHA262026P0106  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: No 「Continue editing?」 after the app is killed 
+              shares phrase "continue editing"
+              why Close: no reason recognised  (1 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-24 WILLY_WU: Verified OK with 202611232103 build. After the app is closed with a Swipe Collage edit open, 「Continue editing?」 appears on entering Swipe Collage and Continue restores the edit. …
+    ! 12%  OPEN      PHA262026P0278  PHD-A 20.20.0 - [AIAgent] Swipe Collage: Tracking: every paywall sends from "collage", n
+              shares label "collage"
+
+[Swipe_Collage_Custom_Cutout-02] PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Reopening the app from its icon closes the canvas and shows the Home page
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 70 candidate(s)
+      no likely duplicate
+
+[Swipe_Collage_Custom_Cutout-03] PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Change Mask has no 「Remove cutout」, so the photo background cannot be brought back
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 70 candidate(s)
+      no likely duplicate
+
+[Swipe_Collage_Custom_Cutout-04] PHD-A 20.20.0 - [AIAgent][UX] Swipe_Collage: Cutout icon is not highlighted in orange on a photo that is already cut out
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 70 candidate(s)
+      no likely duplicate
+
+[Swipe_Collage_Custom_Cutout-05] PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Pages still shows − / + instead of Insert left / Delete / Insert right
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 70 candidate(s)
+      no likely duplicate
+
+[Swipe_Collage_Custom_Cutout-06] PHD-A 20.20.0 - [AIAgent][UX] Swipe_Collage: Tapping the disabled + at 10 pages shows no 「up to 10 pages」 message
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 70 candidate(s)
+      40%  closed    PHA262026P0097  PHD-A 20.19.0 - [AIAgent][UI] Swipe_Collage: Pages move button selects on a tap; draggin
+              why Close: no reason recognised  (3 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-13 AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Scrollable Collage」（Jira PHDA-642：Year End Recap: Scrollable Collage），repro 步驟為 Scrollable Collage 的 Pages 頁面（≡ 移動按鈕），故先指派給 Archer Chen。若判斷有誤，請直接改派給正…
+                2026-11-19 WILLY_WU: Verified Fail with 202611181947 build. Result: Tapping the move button under a page still selects that page (orange frame, Insert Left / Insert Right / Delete enabled). Dragging n…
+                2026-11-25 WILLY_WU: Verified OK with 202611241407 build. A dragged page is now enlarged, tilted and translucent, and long-press-and-drag reorders pages, as RD's fix describes. Risk test: n/a
+
+[Swipe_Collage_Custom_Cutout-07] PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Cutout of a photo with no subject erases its corners and shows no message
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 70 candidate(s)
+      no likely duplicate
+
+[Swipe_Collage_Custom_Cutout-08] PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Stroke of a cutout disappears while Filter, Adjustments or AI Enhance is open
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 70 candidate(s)
+      no likely duplicate
+
+[Swipe_Collage_Custom_Cutout-09] PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Duplicate in Adjustments with an unsaved change closes the panel and copies nothing
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 70 candidate(s)
+      no likely duplicate
+
+[Swipe_Collage_Custom_Cutout-10] PHD-A 20.20.0 - [AIAgent][UX] Swipe_Collage: Added portrait photo sits below the page centre and hangs outside the page
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 70 candidate(s)
+      no likely duplicate
+
+[Swipe_Collage_Custom_Cutout-11] PHD-A 20.20.0 - [AIAgent][UX] Swipe_Collage: AI Enhance has no crown for a Free user, but applying it opens the Premium page
+      feature='Swipe_Collage'  terms=['Swipe_Collage']  searched 70 candidate(s)
+    ! 29%  OPEN      PHA262026P0228  PHD-A 20.20.0 - [AIFound][Foldable][Inner-Portrait] Swipe Collage: Closing the Premium p
+              shares phrase "premium page"
+
+
+=== Second search, 2026-12-29: every feature, not only Swipe_Collage ===
+Product PhotoDirector Mobile for Android, created since 2026-01-01, all statuses, Short Description only.
+Words: Continue editing, Collage, Cutout, cut out, Remove cutout, no subject, Stroke, Duplicate, crown, app icon, 10 pages, Insert left, draft,
+background app, relaunch, Home page, launcher icon, Recents, resume, killed, Enhance, Premium page, IAP, mask, outline, border, Add Photo, off-center, center, toast, Adjust, Delete, Custom my canvas.
+No ticket reports the same defect as an open one. Related, judged by hand:
+  ISS-SWC-07  PHA262026P0106 closed, same symptom, back on this build -> new ticket naming it
+  ISS-SWC-09  PHA262026P0289, PHA262026P0291 RDResolved, same area, different defects
+  ISS-SWC-11  PHA262026P0094 closed, asked for the - / + stepper the 12/09 spec replaces
+  ISS-SWC-12  PHA262026P0166 NewCreated, button size at 10 pages, different defect
+  ISS-SWC-17  PHA262026-0388 NewCreated, no crown on paid tools in the Edit Room (another room); PHA262026P0299 the opposite case
+  ISS-SWC-08, 10, 13, 14, 15, 16  nothing similar

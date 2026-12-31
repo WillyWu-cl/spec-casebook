@@ -1,0 +1,190 @@
+{
+ "All:Life": {
+  "expected": 30,
+  "app": 30,
+  "diff": [
+   [
+    "insert",
+    [],
+    [
+     "app@19 Poolside Chill"
+    ]
+   ],
+   [
+    "delete",
+    [
+     "#192 Poolside Chill"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#235 Football Live"
+    ],
+    []
+   ],
+   [
+    "insert",
+    [],
+    [
+     "app@30 Luck Omikuji"
+    ]
+   ]
+  ],
+  "new_in_list": [
+   [
+    "Disco DJ",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "All:Fun": {
+  "expected": 30,
+  "app": 30,
+  "diff": [],
+  "new_in_list": [
+   [
+    "Ukiyo-e Surf",
+    true
+   ],
+   [
+    "NYC Night Run",
+    true
+   ],
+   [
+    "Saber Swing",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "All:Transform": {
+  "expected": 34,
+  "app": 27,
+  "diff": [
+   [
+    "delete",
+    [
+     "#216 Dark Pact"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#276 Devil Me"
+    ],
+    []
+   ],
+   [
+    "insert",
+    [],
+    [
+     "app@17 Golden Epoch"
+    ]
+   ],
+   [
+    "delete",
+    [
+     "#308 Golden Epoch"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#345 Fairy Me",
+     "#346 Luna Guard"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#368 Academy Goth"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#389 Clayshot",
+     "#395 Princess"
+    ],
+    []
+   ]
+  ],
+  "new_in_list": [
+   [
+    "Hero Morph",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "Female:Fun": {
+  "expected": 30,
+  "app": 30,
+  "diff": [
+   [
+    "insert",
+    [],
+    [
+     "app@9 Concert"
+    ]
+   ],
+   [
+    "delete",
+    [
+     "#160 Dark Bio-Armor"
+    ],
+    []
+   ]
+  ],
+  "new_in_list": [
+   [
+    "NYC Night Run",
+    true
+   ],
+   [
+    "Saber Swing",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "Male:Life": {
+  "expected": 12,
+  "app": 12,
+  "diff": [],
+  "new_in_list": [
+   [
+    "Disco DJ",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "Male:Transform": {
+  "expected": 6,
+  "app": 5,
+  "diff": [
+   [
+    "delete",
+    [
+     "#91 Cyber Breach"
+    ],
+    []
+   ]
+  ],
+  "new_in_list": [
+   [
+    "Hero Morph",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ }
+}

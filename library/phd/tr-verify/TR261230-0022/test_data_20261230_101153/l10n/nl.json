@@ -1,0 +1,60 @@
+{
+ "col": "nl",
+ "locale": "nl-NL",
+ "nav_ok": true,
+ "strip_seen": 25,
+ "items": [
+  {
+   "rank": 1,
+   "content": "Disco DJ",
+   "expected": "Discokoorts",
+   "app": "Discokoorts",
+   "strip_pos": 3,
+   "match": true,
+   "app_name_belongs_to": "Disco DJ",
+   "crop": "l10n/nl_1.png"
+  },
+  {
+   "rank": 2,
+   "content": "Ukiyo-e Surf",
+   "expected": "Ukiyo-e surfen",
+   "app": "Ukiyo-e surfen",
+   "strip_pos": 4,
+   "match": true,
+   "app_name_belongs_to": "Ukiyo-e Surf",
+   "crop": "l10n/nl_2.png"
+  },
+  {
+   "rank": 3,
+   "content": "NYC Night Run",
+   "expected": "Nachtrit door NY",
+   "app": "Nachtrit door NY",
+   "strip_pos": 5,
+   "match": true,
+   "app_name_belongs_to": "NYC Night Run",
+   "crop": "l10n/nl_3.png"
+  },
+  {
+   "rank": 4,
+   "content": "Saber Swing",
+   "expected": "Lichtzwaardzwaai",
+   "app": "Lichtzwaardzwaai",
+   "strip_pos": 23,
+   "match": true,
+   "app_name_belongs_to": "Saber Swing",
+   "crop": "l10n/nl_4.png"
+  },
+  {
+   "rank": 5,
+   "content": "Hero Morph",
+   "expected": "Transformatie",
+   "app": "Transformatie",
+   "strip_pos": 24,
+   "match": true,
+   "app_name_belongs_to": "Hero Morph",
+   "crop": "l10n/nl_5.png"
+  }
+ ],
+ "names_present": true,
+ "pass": true
+}

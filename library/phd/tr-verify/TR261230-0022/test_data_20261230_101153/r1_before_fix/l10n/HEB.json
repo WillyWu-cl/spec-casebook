@@ -1,0 +1,60 @@
+{
+ "col": "HEB",
+ "locale": "iw-IL",
+ "nav_ok": true,
+ "strip_seen": 25,
+ "items": [
+  {
+   "rank": 1,
+   "content": "Disco DJ",
+   "expected": "קדחת דיסקו",
+   "app": "קדחת דיסקו",
+   "strip_pos": 3,
+   "match": true,
+   "app_name_belongs_to": "Disco DJ",
+   "crop": "l10n/HEB_1.png"
+  },
+  {
+   "rank": 2,
+   "content": "Ukiyo-e Surf",
+   "expected": "גלישת אוקיו-אה",
+   "app": "נפנוף חרב אור",
+   "strip_pos": 4,
+   "match": false,
+   "app_name_belongs_to": "Saber Swing",
+   "crop": "l10n/HEB_2.png"
+  },
+  {
+   "rank": 3,
+   "content": "NYC Night Run",
+   "expected": "לילה בניו יורק",
+   "app": "לילה בניו יורק",
+   "strip_pos": 5,
+   "match": true,
+   "app_name_belongs_to": "NYC Night Run",
+   "crop": "l10n/HEB_3.png"
+  },
+  {
+   "rank": 4,
+   "content": "Saber Swing",
+   "expected": "נפנוף חרב אור",
+   "app": "השתנות הגיבור",
+   "strip_pos": 23,
+   "match": false,
+   "app_name_belongs_to": "Hero Morph",
+   "crop": "l10n/HEB_4.png"
+  },
+  {
+   "rank": 5,
+   "content": "Hero Morph",
+   "expected": "השתנות הגיבור",
+   "app": "גלישת אוקיו-אה",
+   "strip_pos": 24,
+   "match": false,
+   "app_name_belongs_to": "Ukiyo-e Surf",
+   "crop": "l10n/HEB_5.png"
+  }
+ ],
+ "names_present": true,
+ "pass": false
+}

@@ -1,0 +1,22 @@
+전체:라이프 18 items, 1 NEW
+전체:재미 18 items, 3 NEW
+전체:변신 18 items, 1 NEW
+여성:재미 18 items, 2 NEW
+남성:라이프 12 items, 1 NEW
+남성:변신 5 items, 1 NEW
+GRID DONE
+== 전체:라이프 (All:Life) expected 18 app 18  NEW: ['Disco DJ']  NEW-mismatch: []
+    ('insert', [], ['app@15 Copy Room Cutie'])
+    ('delete', ['#89 Copy Room Cutie'], [])
+== 전체:재미 (All:Fun) expected 18 app 18  NEW: ['Ukiyo-e Surf', 'NYC Night Run', 'Saber Swing']  NEW-mismatch: []
+== 전체:변신 (All:Transform) expected 18 app 18  NEW: ['Hero Morph']  NEW-mismatch: []
+    ('insert', [], ['app@7 Neo Vision'])
+    ('delete', ['#254 Neo Vision'], [])
+    ('delete', ['#275 Devil Me'], [])
+    ('insert', [], ['app@18 Mythic Queen'])
+== 여성:재미 (Female:Fun) expected 18 app 18  NEW: ['NYC Night Run', 'Saber Swing']  NEW-mismatch: []
+    ('insert', [], ['app@8 Concert'])
+    ('delete', ['#122 Calorie Quest'], [])
+== 남성:라이프 (Male:Life) expected 12 app 12  NEW: ['Disco DJ']  NEW-mismatch: []
+== 남성:변신 (Male:Transform) expected 6 app 5  NEW: ['Hero Morph']  NEW-mismatch: []
+    ('delete', ['#60 Cyber Breach'], [])

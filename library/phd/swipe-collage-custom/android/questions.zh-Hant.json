@@ -4,9 +4,17 @@
   "Q-6": "「保留 mask 直到儲存（Export）才壓平」：匯出後專案裡的去背 mask 還能再改嗎？假設：只有存出的檔案被壓平。",
   "Q-7": "跨在兩頁交界的元件怎麼匯出：各頁只有自己範圍內的部分嗎？假設：各頁各自保留自己範圍內的部分。",
   "Q-8": "D1-54：Cutout 提示泡泡顏色和其他地方不一致，請 RD / Yvonne 檢查，day-1 沿用現有樣式。假設：沿用現有 Cutout 房間的樣式。",
-  "Q-9": "D1-55：cutout grid 元件由 Archer 提供、實作方式待討論，空格外觀可能會變；哪些版型有 cutout 格也沒寫（測試素材）。假設：PM mockup 的外觀。",
-  "Q-10": "Alpha 偵測是全 app 全房間的改動：哪些房間、哪個版本會有？本表只測 Collage 房間與照片編輯的 Removal。假設：所有房間。",
-  "Q-11": "這次沒有提供 Design spec；「Custom my canvas」與提示視窗文案取自 PM mockup。假設：以 PM 文字為準（提示視窗文案已標 PM 確認）。",
+  "Q-9": "D1-55：哪些版型有 cutout 格沒有寫明（測試素材），Archer 的 cutout grid 元件也還待討論。假設：任何看得到 cutout 格的版型。",
   "Q-13": "Custom 畫布新增的頁面也是 1:1 白底嗎？假設：沿用第一頁的比例與背景。",
-  "Q-14": "Cutout、Adjust、Filter 面板、透明區域提示視窗與空相框的 frame select，spec 都沒畫系統返回鍵。假設：返回鍵等同 ✕ /「Cancel」；frame select 則記錄實際行為。"
+  "Q-14": "Mask、Adjust、Filter 面板與空相框的 frame select，spec 都沒畫系統返回鍵。假設：在面板上返回鍵等同 ✕，在 frame select 則取消選取。",
+  "Q-15": "Swipe Collage 的 Template 頁上，開啟空白自訂畫布的長條按鈕該用哪個文字？PM mockup 畫「Create Your Collage」，旁邊說明寫「Custom my canvas」，Design 畫「Customize my canvas」。",
+  "Q-16": "Swipe Collage 把 Cutout 拆成「Stroke」和「Mask」兩顆子 icon、各有自己的面板（PM D1-63），這是定案嗎？12/07 的 Design 頁仍畫單一 Cutout 面板：用鉛筆按鈕改 mask，下方是描邊的滑桿、顏色與樣式。",
+  "Q-17": "Swipe Collage 的「Remove cutout」該放在哪裡？PM 文字（D1-60、D1-63）只放在 Mask 面板，PM 有一張 mockup 在 stroke 面板也畫了，Design 則畫在單一 Cutout 面板底列的 ✕ 和 ✓ 中間。",
+  "Q-18": "Swipe Collage 版型的空 cutout 格該長什麼樣子？PM 頁（D1-46）是虛線方形，+ 上有人像剪影 icon；12/07 的 Design 是透明棋盤格加一般黑色 +，和其他空相框一樣。",
+  "Q-19": "Swipe Collage › Pages 到 10 頁時，點灰色的新增按鈕會跳 toast「最多 10 頁」（D1-64），英文文案是什麼？頁面上只有中文。",
+  "Q-20": "Swipe Collage 的去背圖做完 Enhance 或 Removal 再去背一次後（D1-57），原本的描邊要保留嗎？頁面只寫手修的 mask 不保留。",
+  "Q-21": "Swipe Collage 的圖做完 Enhance 或 Removal、再去背時如果偵測不到主體，使用者該看到什麼：整張照片加上 toast「No subject detected. Please select the area manually.」，還是其他做法（D1-57、D1-58）？",
+  "Q-22": "Swipe Collage 用 Add Layer 加的圖，點 Cutout 卻偵測不到主體時，除了直接開 Mask 面板，要不要也顯示訊息（D1-58）？toast「No subject detected. Please select the area manually.」只寫在版型 cutout 格的規則裡。",
+  "Q-23": "12/09 才加進 PM 頁的 Pages 按鈕 Insert left / Delete / Insert right（D1-64，晚於 12/07 的 Design 頁），有包含在 PhotoDirector Android 20.20.0 嗎？Design 頁還沒有 Pages 畫面。",
+  "Q-24": "展開的「Stroke」/「Mask」icon 和新的 Stroke 面板，spec 都沒畫系統返回鍵。假設：在 Stroke 面板返回鍵等同 ✕；展開的 icon 則記錄實際行為。"
 }

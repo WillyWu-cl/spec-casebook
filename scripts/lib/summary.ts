@@ -164,9 +164,9 @@ export function summaryFacts(product: string, platform: string, products: any[] 
   const today = taipeiToday(), rels: any[] = (pr.releases ?? []).filter((r: any) => r.platform === platform), relOf = (v: string) => rels.find(r => r.version === v);
   const upcoming = rels.filter(r => r.gm >= today).sort((a, b) => a.gm.localeCompare(b.gm) || verKey(a.version).localeCompare(verKey(b.version)));
   const next = upcoming[0]?.version ?? '';
-  const stageOf = (v: string): VersionFacts['stage'] => v === 'none' ? 'none' : v === next ? 'next' : relOf(v)?.gm ? (relOf(v).gm < today ? 'past' : 'later') : next && verKey(v) > verKey(next) ? 'later' : 'past';
+  const stageOf = (v: string): VersionFacts['stage'] => v === 'none' || v === 'standalone' ? 'none' : v === next ? 'next' : relOf(v)?.gm ? (relOf(v).gm < today ? 'past' : 'later') : next && verKey(v) > verKey(next) ? 'later' : 'past';
   const isAt = (p: any) => !!(p.version && p.at && p.at.state !== 'na'), awaiting = (p: any) => !!(p.conversion && p.version && !p.at);
-  const vOf = (x: { p: any }) => x.p.app || 'none';
+  const vOf = (x: { p: any }) => x.p.standalone ? 'standalone' : x.p.app || 'none';   // 'standalone': in no version (boards.ts › standalone)
   const agentic = tables.filter(x => x.p.version && !isAt(x.p)), drafted = tables.filter(x => !x.p.version);
   const tableFacts = ({ f, p }: { f: any; p: any }): TableFacts => {
     const l = p.latest ?? { pass: 0, fail: 0, blocked: 0 }, cases = p.cases ?? 0;

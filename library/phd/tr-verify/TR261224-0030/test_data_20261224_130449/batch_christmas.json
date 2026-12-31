@@ -1,0 +1,131 @@
+[
+ {
+  "group": "Christmas",
+  "item": "Holiday Snap (Cozy-Holiday-Snap) [Style_40286_Dyn-Portrait-Cozy-Holiday-Snap_Gemini]",
+  "index": "X1",
+  "status": "success",
+  "attempts": [
+   {
+    "t_start": "13:51:32",
+    "t_end": "",
+    "result": "ok",
+    "ledger_before": 200,
+    "ledger_after": 192,
+    "ledger_delta": -8,
+    "state": "ok",
+    "duration_s": 45,
+    "action_url": "/navigate/page?name=ai_creative_studio&style_guid=Style_40286_Dyn-Portrait-Cozy-Holiday-Snap_Gemini",
+    "screen_text": "",
+    "note": "manual first pass (flow discovery)"
+   }
+  ],
+  "screenshots": [
+   "X1_result.png"
+  ]
+ },
+ {
+  "group": "Christmas",
+  "item": "Crimson Christmas [Style_40296_Dyn-Creative-Crimson-Christmas_Gemini]",
+  "index": "X2",
+  "status": "success",
+  "attempts": [
+   {
+    "t_start": "13:54:18",
+    "t_end": "",
+    "result": "ok",
+    "ledger_before": 192,
+    "ledger_after": 184,
+    "ledger_delta": -8,
+    "state": "ok",
+    "duration_s": 38,
+    "action_url": "/navigate/page?name=ai_creative_studio&style_guid=Style_40296_Dyn-Creative-Crimson-Christmas_Gemini",
+    "screen_text": "",
+    "note": ""
+   }
+  ],
+  "screenshots": [
+   "X2_entry.png",
+   "X2_result.png",
+   "X2_result_tile.png"
+  ]
+ },
+ {
+  "group": "Christmas",
+  "item": "Christmas Pajama Card [Style_40300_Creative-Christmas-Pajama-Card_Gemini]",
+  "index": "X3",
+  "status": "success",
+  "attempts": [
+   {
+    "t_start": "13:55:41",
+    "t_end": "",
+    "result": "ok",
+    "ledger_before": 184,
+    "ledger_after": 176,
+    "ledger_delta": -8,
+    "state": "ok",
+    "duration_s": 28,
+    "action_url": "/navigate/page?name=ai_creative_studio&style_guid=Style_40300_Creative-Christmas-Pajama-Card_Gemini",
+    "screen_text": "",
+    "note": ""
+   }
+  ],
+  "screenshots": [
+   "X3_entry.png",
+   "X3_result.png"
+  ]
+ },
+ {
+  "group": "Christmas",
+  "item": "Xmas Globe (Image to Video) [Example_474_Xmas-Globe]",
+  "index": "X4",
+  "status": "success",
+  "attempts": [
+   {
+    "t_start": "14:05:29",
+    "t_end": "",
+    "result": "input_rejected",
+    "ledger_before": 136,
+    "ledger_after": 136,
+    "ledger_delta": null,
+    "state": "input_rejected",
+    "duration_s": null,
+    "action_url": "",
+    "screen_text": "Please choose another photo | The uploaded image should meet the image requirements | Avoid: Overly Large Face",
+    "note": "pre-submit photo validation; no charge; same photo accepted by all 8 Creative Studio styles"
+   },
+   {
+    "t_start": "14:06:32",
+    "t_end": "",
+    "result": "input_rejected",
+    "ledger_before": 136,
+    "ledger_after": 136,
+    "ledger_delta": null,
+    "state": "input_rejected",
+    "duration_s": null,
+    "action_url": "",
+    "screen_text": "Please choose another photo | Avoid: Overly Large Face",
+    "note": "half-body selfie (cherry blossoms) also rejected; no charge"
+   },
+   {
+    "t_start": "14:07:10",
+    "t_end": "",
+    "result": "ok",
+    "ledger_before": 136,
+    "ledger_after": 116,
+    "ledger_delta": -20,
+    "state": "ok",
+    "duration_s": 180,
+    "action_url": "/navigate/page?name=image_to_video&style_guid=Example_474_Xmas-Globe",
+    "screen_text": "",
+    "note": "full-body photo accepted"
+   }
+  ],
+  "screenshots": [
+   "X4_entry.png",
+   "X4_after_generate.png",
+   "X4_a2_after_generate.png",
+   "X4_frames.png",
+   "X4_xmas_globe.mp4"
+  ]
+ }
+]

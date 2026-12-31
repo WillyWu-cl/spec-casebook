@@ -1,0 +1,2627 @@
+{
+ "tested_feature": "AI Creative Studio",
+ "tr": "TR261230-0040 (12/31 PHDA AI Creative Studio - Update Order)",
+ "device": "Pixel 8a (42201JEKB02229), Android 16, PhotoDirector 20.20.0 (90202000), Test Server",
+ "test_start_point": "Launcher > AI Creative Studio > Template",
+ "test_time_limit": "none set",
+ "test_strategy_summary": "One generation for each of the 21 Global New Year templates (en-US) and the 10 JP/TW-only ones (zh-TW), with one stock-style portrait (frontal, large face, nothing covering it). Each tile was matched by picture before opening, and each output viewed beside its template. Category lists, orders and names were read from the CMS data the app logs on fetch in 28 languages and compared with the sheets; the New Year order was also checked on screen in English.",
+ "functional_vs_ux_balance_summary": "About 95% functional / content, 5% UX.",
+ "overall_result": "FAIL (2 content issues)",
+ "generation_run_statistics": {
+  "templates": 31,
+  "groups": {
+   "Global": 21,
+   "JP/TW only": 10
+  },
+  "success": 31,
+  "product_failures": 0,
+  "charged_generations": 31,
+  "unit_cost": 8,
+  "ledger": "159 + 100 (pack NT$600, Google Play test card, not charged) - 31 x 8 = 11, matches the balance shown",
+  "time": "16:42 - 18:06"
+ },
+ "all_step_records": [
+  {
+   "step_id": "S001",
+   "group": "New Year (Global, en-US)",
+   "template": "Style_40311_Portrait-Golden-Countdown_Gemini",
+   "photo_quantity": "Upload 1 Photo",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 151,
+   "submitted_at": "16:46:34",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/01.png",
+   "output_shot": "outputs/01_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S002",
+   "group": "New Year (Global, en-US)",
+   "template": "Style_40323_Portrait-Warm-Spark_Gemini",
+   "photo_quantity": "Upload 1 Photo",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 143,
+   "submitted_at": "16:47:50",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/02.png",
+   "output_shot": "outputs/02_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S003",
+   "group": "New Year (Global, en-US)",
+   "template": "Style_40306_Creative-Crimson-Gala_Gemini",
+   "photo_quantity": "Upload 1 Photo",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 135,
+   "submitted_at": "16:48:59",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/03.png",
+   "output_shot": "outputs/03_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S004",
+   "group": "New Year (Global, en-US)",
+   "template": "Style_40315_Portrait-Luminous-Pop_Gemini",
+   "photo_quantity": "Upload 1 Photo",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 127,
+   "submitted_at": "16:50:09",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/04.png",
+   "output_shot": "outputs/04_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S005",
+   "group": "New Year (Global, en-US)",
+   "template": "Style_40318_Portrait-New-Year-Frame_customized_Gemini",
+   "photo_quantity": "Upload 1 – 4 Photos",
+   "customize": true,
+   "text_entered": [
+    "Cheers Willow"
+   ],
+   "cost": 8,
+   "ledger_before": 119,
+   "submitted_at": "16:51:36",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/05.png",
+   "output_shot": "outputs/05_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S006",
+   "group": "New Year (Global, en-US)",
+   "template": "Style_40324_Portrait-Flash-Party_Gemini",
+   "photo_quantity": "Upload 1 Photo",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 111,
+   "submitted_at": "16:57:36",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [
+    "TOOL: tile not opened",
+    "TOOL: tile not opened"
+   ],
+   "template_shot": "refs/06.png",
+   "output_shot": "outputs/06_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S007",
+   "group": "New Year (Global, en-US)",
+   "template": "Style_40310_Creative-Midnight-Martini_Gemini",
+   "photo_quantity": "Upload 1 Photo",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 103,
+   "submitted_at": "16:59:04",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/07.png",
+   "output_shot": "outputs/07_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S008",
+   "group": "New Year (Global, en-US)",
+   "template": "Style_40304_Dyn-Creative-Silver-Countdown_Gemini",
+   "photo_quantity": "Upload 1 – 4 Photos",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 95,
+   "submitted_at": "17:00:18",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/08.png",
+   "output_shot": "outputs/08_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S009",
+   "group": "New Year (Global, en-US)",
+   "template": "Style_40303_Dyn-Creative-Golden-Gala-Booth_Gemini",
+   "photo_quantity": "Upload 1 – 4 Photos",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 87,
+   "submitted_at": "17:01:40",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/09.png",
+   "output_shot": "outputs/09_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S010",
+   "group": "New Year (Global, en-US)",
+   "template": "Style_40325_Portrait-Hello-2027_Gemini",
+   "photo_quantity": "Upload 1 Photo",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 79,
+   "submitted_at": "17:02:52",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/10.png",
+   "output_shot": "outputs/10_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S011",
+   "group": "New Year (Global, en-US)",
+   "template": "Style_40305_Creative-Champagne-Glow_Gemini",
+   "photo_quantity": "Upload 1 Photo",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 71,
+   "submitted_at": "17:04:02",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/11.png",
+   "output_shot": "outputs/11_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S012",
+   "group": "New Year (Global, en-US)",
+   "template": "Style_40321_Portrait-Glam-Reflection_Gemini",
+   "photo_quantity": "Upload 1 Photo",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 63,
+   "submitted_at": "17:05:19",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/12.png",
+   "output_shot": "outputs/12_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S013",
+   "group": "New Year (Global, en-US)",
+   "template": "Style_40338_Portrait-Kanji-Of-Year_customized_Gemini",
+   "photo_quantity": "Upload 1 Photo",
+   "customize": true,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 55,
+   "submitted_at": "17:06:31",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/13.png",
+   "output_shot": "outputs/13_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S014",
+   "group": "New Year (Global, en-US)",
+   "template": "Style_40320_Portrait-Frost-Spark_Gemini",
+   "photo_quantity": "Upload 1 Photo",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 47,
+   "submitted_at": "17:07:40",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/14.png",
+   "output_shot": "outputs/14_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S015",
+   "group": "New Year (Global, en-US)",
+   "template": "Style_40335_Portrait-Lucky-Snapshot_Gemini",
+   "photo_quantity": "Upload 1 Photo",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 39,
+   "submitted_at": "17:08:56",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/15.png",
+   "output_shot": "outputs/15_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S016",
+   "group": "New Year (Global, en-US)",
+   "template": "Style_40319_Portrait-Firework-Night_Gemini",
+   "photo_quantity": "Upload 1 Photo",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 31,
+   "submitted_at": "17:10:07",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/16.png",
+   "output_shot": "outputs/16_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S017",
+   "group": "New Year (Global, en-US)",
+   "template": "Style_40326_Portrait-Red-Japan-Card_customized_Gemini",
+   "photo_quantity": "Upload 1 – 4 Photos",
+   "customize": true,
+   "text_entered": [
+    "Happy 2027",
+    "Mia Chen"
+   ],
+   "cost": 8,
+   "ledger_before": 23,
+   "submitted_at": "17:11:47",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/17.png",
+   "output_shot": "outputs/17_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S018",
+   "group": "New Year (Global, en-US)",
+   "template": "Style_40327_Portrait-Sheep-Japan-Card_customized_Gemini",
+   "photo_quantity": "Upload 1 Photo",
+   "customize": true,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 159,
+   "submitted_at": "16:42",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/18.png",
+   "output_shot": "outputs/18_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S019",
+   "group": "New Year (Global, en-US)",
+   "template": "Style_40322_Portrait-First-Sunrise_Gemini",
+   "photo_quantity": "Upload 1 Photo",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 15,
+   "submitted_at": "17:13:03",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/19.png",
+   "output_shot": "outputs/19_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S020",
+   "group": "New Year (Global, en-US)",
+   "template": "Style_40308_Creative-Pink-Velvet-Lounge_Gemini",
+   "photo_quantity": "Upload 1 Photo",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 107,
+   "submitted_at": "17:46:24",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/20.png",
+   "output_shot": "outputs/20_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S021",
+   "group": "New Year (Global, en-US)",
+   "template": "Style_40309_Creative-Starry-Slumber_Gemini",
+   "photo_quantity": "Upload 1 Photo",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 99,
+   "submitted_at": "17:47:46",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/21.png",
+   "output_shot": "outputs/21_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S022",
+   "group": "JP/TW only (zh-TW)",
+   "template": "Style_40329_Creative-Vintage-Poster-Blessing_ChatGPT",
+   "photo_quantity": "上傳 1 張相片",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 91,
+   "submitted_at": "17:52:52",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/40329.png",
+   "output_shot": "outputs/40329_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S023",
+   "group": "JP/TW only (zh-TW)",
+   "template": "Style_40328_Creative-Lantern-Glow_ChatGPT",
+   "photo_quantity": "上傳 1 張相片",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 83,
+   "submitted_at": "17:54:06",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/40328.png",
+   "output_shot": "outputs/40328_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S024",
+   "group": "JP/TW only (zh-TW)",
+   "template": "Style_40333_Portrait-Mahjong-Vibe_Gemini",
+   "photo_quantity": "上傳 1 張相片",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 75,
+   "submitted_at": "17:55:37",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/40333.png",
+   "output_shot": "outputs/40333_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S025",
+   "group": "JP/TW only (zh-TW)",
+   "template": "Style_40334_Portrait-Lucky-Blessing_Gemini",
+   "photo_quantity": "上傳 1 張相片",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 67,
+   "submitted_at": "17:56:46",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/40334.png",
+   "output_shot": "outputs/40334_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S026",
+   "group": "JP/TW only (zh-TW)",
+   "template": "Style_40332_Portrait-Lion-Dance-Portrait_Gemini",
+   "photo_quantity": "上傳 1 張相片",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 59,
+   "submitted_at": "17:58:01",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/40332.png",
+   "output_shot": "outputs/40332_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S027",
+   "group": "JP/TW only (zh-TW)",
+   "template": "Style_40336_Creative-Doufang-Portrait_ChatGPT",
+   "photo_quantity": "上傳 1 張相片",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 51,
+   "submitted_at": "17:59:31",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/40336.png",
+   "output_shot": "outputs/40336_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S028",
+   "group": "JP/TW only (zh-TW)",
+   "template": "Style_40340_Creative-Gold-Family-Envelope_ChatGPT",
+   "photo_quantity": "請上傳 1 – 4 張相片",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 43,
+   "submitted_at": "18:00:44",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/40340.png",
+   "output_shot": "outputs/40340_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S029",
+   "group": "JP/TW only (zh-TW)",
+   "template": "Style_40341_Creative-Red-Family-Envelope_ChatGPT",
+   "photo_quantity": "請上傳 1 – 4 張相片",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 35,
+   "submitted_at": "18:01:57",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/40341.png",
+   "output_shot": "outputs/40341_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S030",
+   "group": "JP/TW only (zh-TW)",
+   "template": "Style_40339_Creative-CNY-Knit-Feast_ChatGPT",
+   "photo_quantity": "上傳 1 張相片",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 27,
+   "submitted_at": "18:04:46",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [
+    "TOOL: tile not opened"
+   ],
+   "template_shot": "refs/40339.png",
+   "output_shot": "outputs/40339_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  },
+  {
+   "step_id": "S031",
+   "group": "JP/TW only (zh-TW)",
+   "template": "Style_40337_Creative-Retro-Red-Envelope_ChatGPT",
+   "photo_quantity": "上傳 1 張相片",
+   "customize": false,
+   "text_entered": null,
+   "cost": 8,
+   "ledger_before": 19,
+   "submitted_at": "18:06:00",
+   "generation": "success",
+   "product_retries": 0,
+   "tooling_or_price_retries": [],
+   "template_shot": "refs/40337.png",
+   "output_shot": "outputs/40337_result.png",
+   "output_check": "matches the template; the person in the photo is kept"
+  }
+ ],
+ "tr_item_results": {
+  "1 Update order": "PASS for the 188 Portrait templates and for Creative, Christmas, Collage, Makeup (en-US)",
+  "2 New category New Year": "First category, 28/28 names right; 21/21 templates in order for 26 languages; zh-TW and ja FAIL (ISS-1)",
+  "3 Hide Halloween": "PASS (not shown in 28 languages)",
+  "Fill-in field names": "PASS 28/28 for the 4 New Year fill-in templates",
+  "Fill-in text": "Typed text printed in the output for 40318 and 40326; 40327 and 40338 generated with their default text only"
+ },
+ "localization": [
+  {
+   "col": "ARA",
+   "loc": "ar-SA",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "رأس السنة الجديدة",
+    "بورتريه",
+    "إبداعي",
+    "عيد الميلاد",
+    "تركيب الصور",
+    "مكياج"
+   ],
+   "chips_want": [
+    "رأس السنة الجديدة",
+    "",
+    "",
+    "عيد الميلاد",
+    "",
+    "مكياج"
+   ],
+   "chips_ok": false,
+   "fields": {
+    "40318": [
+     "تحية"
+    ],
+    "40326": [
+     "تحية",
+     "الاسم"
+    ],
+    "40327": [
+     "تحية",
+     "الاسم"
+    ],
+    "40338": [
+     "حرف كانجي"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "تحية"
+    ],
+    "40326": [
+     "تحية",
+     "الاسم"
+    ],
+    "40327": [
+     "تحية",
+     "الاسم"
+    ],
+    "40338": [
+     "حرف كانجي"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "CHS",
+   "loc": "zh-CN",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "新年",
+    "肖像",
+    "创意",
+    "圣诞节",
+    "拼贴艺术",
+    "妆容"
+   ],
+   "chips_want": [
+    "新年",
+    "肖像",
+    "创意",
+    "圣诞节",
+    "拼贴艺术",
+    "妆容"
+   ],
+   "chips_ok": true,
+   "fields": {
+    "40318": [
+     "祝福语"
+    ],
+    "40326": [
+     "祝福语",
+     "姓名"
+    ],
+    "40327": [
+     "祝福语",
+     "姓名"
+    ],
+    "40338": [
+     "指定汉字"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "祝福语"
+    ],
+    "40326": [
+     "祝福语",
+     "姓名"
+    ],
+    "40327": [
+     "祝福语",
+     "姓名"
+    ],
+    "40338": [
+     "指定汉字"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "CHT",
+   "loc": "zh-TW",
+   "templates": 945,
+   "newyear": 23,
+   "order": "OTHER",
+   "chips": [
+    "新年",
+    "肖像",
+    "創意",
+    "聖誕節",
+    "拼貼藝術",
+    "妝容"
+   ],
+   "chips_want": [
+    "新年",
+    "肖像",
+    "創意",
+    "聖誕節",
+    "拼貼藝術",
+    "妝容"
+   ],
+   "chips_ok": true,
+   "fields": {
+    "40318": [
+     "祝福語"
+    ],
+    "40326": [
+     "祝福語",
+     "姓名"
+    ],
+    "40327": [
+     "祝福語",
+     "姓名"
+    ],
+    "40338": [
+     "指定漢字"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "祝福語"
+    ],
+    "40326": [
+     "祝福語",
+     "姓名"
+    ],
+    "40327": [
+     "祝福語",
+     "姓名"
+    ],
+    "40338": [
+     "指定漢字"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "DAN",
+   "loc": "da-DK",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "Nytår",
+    "Portrait",
+    "Creative",
+    "Jul",
+    "Collage",
+    "Makeup"
+   ],
+   "chips_want": [
+    "Nytår",
+    "",
+    "",
+    "Jul",
+    "",
+    "Makeup"
+   ],
+   "chips_ok": false,
+   "fields": {
+    "40318": [
+     "Hilsen"
+    ],
+    "40326": [
+     "Hilsen",
+     "Navn"
+    ],
+    "40327": [
+     "Hilsen",
+     "Navn"
+    ],
+    "40338": [
+     "Kanji-tegn"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "Hilsen"
+    ],
+    "40326": [
+     "Hilsen",
+     "Navn"
+    ],
+    "40327": [
+     "Hilsen",
+     "Navn"
+    ],
+    "40338": [
+     "Kanji-tegn"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "DEU",
+   "loc": "de-DE",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "Neujahr",
+    "Porträt",
+    "Kreativität",
+    "Weihnachten",
+    "Collage",
+    "Make-up"
+   ],
+   "chips_want": [
+    "Neujahr",
+    "Porträt",
+    "Kreativität",
+    "Weihnachten",
+    "Collage",
+    "Make-up"
+   ],
+   "chips_ok": true,
+   "fields": {
+    "40318": [
+     "Grüße"
+    ],
+    "40326": [
+     "Grüße",
+     "Name"
+    ],
+    "40327": [
+     "Grüße",
+     "Name"
+    ],
+    "40338": [
+     "Kanji-Zeichen"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "Grüße"
+    ],
+    "40326": [
+     "Grüße",
+     "Name"
+    ],
+    "40327": [
+     "Grüße",
+     "Name"
+    ],
+    "40338": [
+     "Kanji-Zeichen"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "ESM",
+   "loc": "es-MX",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "Año Nuevo",
+    "Retrato",
+    "Creativo",
+    "Navidad",
+    "Collage",
+    "Maquillaje"
+   ],
+   "chips_want": [
+    "Año Nuevo",
+    "Retrato",
+    "Creativo",
+    "Navidad",
+    "Collage",
+    "Maquillaje"
+   ],
+   "chips_ok": true,
+   "fields": {
+    "40318": [
+     "Saludo"
+    ],
+    "40326": [
+     "Saludo",
+     "Nombre"
+    ],
+    "40327": [
+     "Saludo",
+     "Nombre"
+    ],
+    "40338": [
+     "Carácter kanji"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "Saludo"
+    ],
+    "40326": [
+     "Saludo",
+     "Nombre"
+    ],
+    "40327": [
+     "Saludo",
+     "Nombre"
+    ],
+    "40338": [
+     "Carácter kanji"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "ESP",
+   "loc": "es-ES",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "Año Nuevo",
+    "Retrato",
+    "Creatividad",
+    "Navidad",
+    "Collage",
+    "Maquillaje"
+   ],
+   "chips_want": [
+    "Año Nuevo",
+    "Retrato",
+    "Creatividad",
+    "Navidad",
+    "Collage",
+    "Maquillaje"
+   ],
+   "chips_ok": true,
+   "fields": {
+    "40318": [
+     "Saludo"
+    ],
+    "40326": [
+     "Saludo",
+     "Nombre"
+    ],
+    "40327": [
+     "Saludo",
+     "Nombre"
+    ],
+    "40338": [
+     "Carácter kanji"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "Saludo"
+    ],
+    "40326": [
+     "Saludo",
+     "Nombre"
+    ],
+    "40327": [
+     "Saludo",
+     "Nombre"
+    ],
+    "40338": [
+     "Carácter kanji"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "FAR",
+   "loc": "fa-IR",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "سال نو",
+    "Portrait",
+    "Creative",
+    "کریسمس",
+    "Collage",
+    "میکاپ"
+   ],
+   "chips_want": [
+    "سال نو",
+    "",
+    "",
+    "کریسمس",
+    "",
+    "میکاپ"
+   ],
+   "chips_ok": false,
+   "fields": {
+    "40318": [
+     "درود"
+    ],
+    "40326": [
+     "درود",
+     "نام"
+    ],
+    "40327": [
+     "درود",
+     "نام"
+    ],
+    "40338": [
+     "کاراکتر کانجی"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "درود"
+    ],
+    "40326": [
+     "درود",
+     "نام"
+    ],
+    "40327": [
+     "درود",
+     "نام"
+    ],
+    "40338": [
+     "کاراکتر کانجی"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "FPO",
+   "loc": "fil-PH",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "Bagong Taon",
+    "Portrait",
+    "Creative",
+    "Pasko",
+    "Collage",
+    "Makeup"
+   ],
+   "chips_want": [
+    "Bagong Taon",
+    "",
+    "",
+    "Pasko",
+    "",
+    "Makeup"
+   ],
+   "chips_ok": false,
+   "fields": {
+    "40318": [
+     "Pagbati"
+    ],
+    "40326": [
+     "Pagbati",
+     "Pangalan"
+    ],
+    "40327": [
+     "Pagbati",
+     "Pangalan"
+    ],
+    "40338": [
+     "Karakter na Kanji"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "Pagbati"
+    ],
+    "40326": [
+     "Pagbati",
+     "Pangalan"
+    ],
+    "40327": [
+     "Pagbati",
+     "Pangalan"
+    ],
+    "40338": [
+     "Karakter na Kanji"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "FRA",
+   "loc": "fr-FR",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "Nouvel An",
+    "Portrait",
+    "Créativité",
+    "Noël",
+    "Collage",
+    "Maquillage"
+   ],
+   "chips_want": [
+    "Nouvel An",
+    "Portrait",
+    "Créativité",
+    "Noël",
+    "Collage",
+    "Maquillage"
+   ],
+   "chips_ok": true,
+   "fields": {
+    "40318": [
+     "Message de vœux"
+    ],
+    "40326": [
+     "Message de vœux",
+     "Prénom"
+    ],
+    "40327": [
+     "Message de vœux",
+     "Prénom"
+    ],
+    "40338": [
+     "Caractère Kanji"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "Message de vœux"
+    ],
+    "40326": [
+     "Message de vœux",
+     "Prénom"
+    ],
+    "40327": [
+     "Message de vœux",
+     "Prénom"
+    ],
+    "40338": [
+     "Caractère Kanji"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "HEB",
+   "loc": "iw-IL",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "ראש השנה האזרחית",
+    "Portrait",
+    "Creative",
+    "חג המולד",
+    "Collage",
+    "איפור"
+   ],
+   "chips_want": [
+    "ראש השנה האזרחית",
+    "",
+    "",
+    "חג המולד",
+    "",
+    "איפור"
+   ],
+   "chips_ok": false,
+   "fields": {
+    "40318": [
+     "ברכה"
+    ],
+    "40326": [
+     "ברכה",
+     "שם"
+    ],
+    "40327": [
+     "ברכה",
+     "שם"
+    ],
+    "40338": [
+     "תו קאנג'י"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "ברכה"
+    ],
+    "40326": [
+     "ברכה",
+     "שם"
+    ],
+    "40327": [
+     "ברכה",
+     "שם"
+    ],
+    "40338": [
+     "תו קאנג'י"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "HIN",
+   "loc": "hi-IN",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "नया साल",
+    "पोर्ट्रेट",
+    "रचनात्मकता",
+    "क्रिसमस",
+    "कोलाज",
+    "मेकअप"
+   ],
+   "chips_want": [
+    "नया साल",
+    "पोर्ट्रेट",
+    "रचनात्मकता",
+    "क्रिसमस",
+    "कोलाज",
+    "मेकअप"
+   ],
+   "chips_ok": true,
+   "fields": {
+    "40318": [
+     "अभिवादन"
+    ],
+    "40326": [
+     "अभिवादन",
+     "नाम"
+    ],
+    "40327": [
+     "अभिवादन",
+     "नाम"
+    ],
+    "40338": [
+     "कांजी अक्षर"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "अभिवादन"
+    ],
+    "40326": [
+     "अभिवादन",
+     "नाम"
+    ],
+    "40327": [
+     "अभिवादन",
+     "नाम"
+    ],
+    "40338": [
+     "कांजी अक्षर"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "IDN",
+   "loc": "in-ID",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "Tahun Baru",
+    "Portrait",
+    "Kreativitas",
+    "Natal",
+    "Kolase",
+    "Makeup"
+   ],
+   "chips_want": [
+    "Tahun Baru",
+    "Portrait",
+    "Kreativitas",
+    "Natal",
+    "Kolase",
+    "Makeup"
+   ],
+   "chips_ok": true,
+   "fields": {
+    "40318": [
+     "Salam"
+    ],
+    "40326": [
+     "Salam",
+     "Nama"
+    ],
+    "40327": [
+     "Salam",
+     "Nama"
+    ],
+    "40338": [
+     "Karakter Kanji"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "Salam"
+    ],
+    "40326": [
+     "Salam",
+     "Nama"
+    ],
+    "40327": [
+     "Salam",
+     "Nama"
+    ],
+    "40338": [
+     "Karakter Kanji"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "ITA",
+   "loc": "it-IT",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "Capodanno",
+    "Ritratto",
+    "Creatività",
+    "Natale",
+    "Collage",
+    "Trucco"
+   ],
+   "chips_want": [
+    "Capodanno",
+    "Ritratto",
+    "Creatività",
+    "Natale",
+    "Collage",
+    "Trucco"
+   ],
+   "chips_ok": true,
+   "fields": {
+    "40318": [
+     "Saluto"
+    ],
+    "40326": [
+     "Saluto",
+     "Nome"
+    ],
+    "40327": [
+     "Saluto",
+     "Nome"
+    ],
+    "40338": [
+     "Carattere Kanji"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "Saluto"
+    ],
+    "40326": [
+     "Saluto",
+     "Nome"
+    ],
+    "40327": [
+     "Saluto",
+     "Nome"
+    ],
+    "40338": [
+     "Carattere Kanji"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "JPN",
+   "loc": "ja-JP",
+   "templates": 945,
+   "newyear": 23,
+   "order": "OTHER",
+   "chips": [
+    "新年",
+    "人物",
+    "創造性",
+    "クリスマス",
+    "コラージュ",
+    "メイク"
+   ],
+   "chips_want": [
+    "新年",
+    "人物",
+    "創造性",
+    "クリスマス",
+    "コラージュ",
+    "メイク"
+   ],
+   "chips_ok": true,
+   "fields": {
+    "40318": [
+     "挨拶"
+    ],
+    "40326": [
+     "挨拶",
+     "名前"
+    ],
+    "40327": [
+     "挨拶",
+     "名前"
+    ],
+    "40338": [
+     "漢字"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "挨拶"
+    ],
+    "40326": [
+     "挨拶",
+     "名前"
+    ],
+    "40327": [
+     "挨拶",
+     "名前"
+    ],
+    "40338": [
+     "漢字"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "KOR",
+   "loc": "ko-KR",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "새해",
+    "인물",
+    "창의성",
+    "크리스마스",
+    "콜라주",
+    "메이크업"
+   ],
+   "chips_want": [
+    "새해",
+    "인물",
+    "창의성",
+    "크리스마스",
+    "콜라주",
+    "메이크업"
+   ],
+   "chips_ok": true,
+   "fields": {
+    "40318": [
+     "인사"
+    ],
+    "40326": [
+     "인사",
+     "이름"
+    ],
+    "40327": [
+     "인사",
+     "이름"
+    ],
+    "40338": [
+     "한자 문자"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "인사"
+    ],
+    "40326": [
+     "인사",
+     "이름"
+    ],
+    "40327": [
+     "인사",
+     "이름"
+    ],
+    "40338": [
+     "한자 문자"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "MAY",
+   "loc": "ms-MY",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "Tahun Baru",
+    "Potret",
+    "Kreativiti",
+    "Krismas",
+    "Kolaj",
+    "Solekan"
+   ],
+   "chips_want": [
+    "Tahun Baru",
+    "Potret",
+    "Kreativiti",
+    "Krismas",
+    "Kolaj",
+    "Solekan"
+   ],
+   "chips_ok": true,
+   "fields": {
+    "40318": [
+     "Salam"
+    ],
+    "40326": [
+     "Salam",
+     "Nama"
+    ],
+    "40327": [
+     "Salam",
+     "Nama"
+    ],
+    "40338": [
+     "Aksara Kanji"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "Salam"
+    ],
+    "40326": [
+     "Salam",
+     "Nama"
+    ],
+    "40327": [
+     "Salam",
+     "Nama"
+    ],
+    "40338": [
+     "Aksara Kanji"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "NLD",
+   "loc": "nl-NL",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "Nieuwjaar",
+    "Portret",
+    "Creativiteit",
+    "Kerstmis",
+    "Collage",
+    "Make-up"
+   ],
+   "chips_want": [
+    "Nieuwjaar",
+    "Portret",
+    "Creativiteit",
+    "Kerstmis",
+    "Collage",
+    "Make-up"
+   ],
+   "chips_ok": true,
+   "fields": {
+    "40318": [
+     "Groet"
+    ],
+    "40326": [
+     "Groet",
+     "Naam"
+    ],
+    "40327": [
+     "Groet",
+     "Naam"
+    ],
+    "40338": [
+     "Kanji-teken"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "Groet"
+    ],
+    "40326": [
+     "Groet",
+     "Naam"
+    ],
+    "40327": [
+     "Groet",
+     "Naam"
+    ],
+    "40338": [
+     "Kanji-teken"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "NOR",
+   "loc": "nb-NO",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "Nyttår",
+    "Portrait",
+    "Creative",
+    "Jul",
+    "Collage",
+    "Sminke"
+   ],
+   "chips_want": [
+    "Nyttår",
+    "",
+    "",
+    "Jul",
+    "",
+    "Sminke"
+   ],
+   "chips_ok": false,
+   "fields": {
+    "40318": [
+     "Hilsen"
+    ],
+    "40326": [
+     "Hilsen",
+     "Navn"
+    ],
+    "40327": [
+     "Hilsen",
+     "Navn"
+    ],
+    "40338": [
+     "Kanji-tegn"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "Hilsen"
+    ],
+    "40326": [
+     "Hilsen",
+     "Navn"
+    ],
+    "40327": [
+     "Hilsen",
+     "Navn"
+    ],
+    "40338": [
+     "Kanji-tegn"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "PLK",
+   "loc": "pl-PL",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "Nowy Rok",
+    "Portrait",
+    "Creative",
+    "Boże Narodzenie",
+    "Collage",
+    "Makijaż"
+   ],
+   "chips_want": [
+    "Nowy Rok",
+    "",
+    "",
+    "Boże Narodzenie",
+    "",
+    "Makijaż"
+   ],
+   "chips_ok": false,
+   "fields": {
+    "40318": [
+     "Pozdrowienie"
+    ],
+    "40326": [
+     "Pozdrowienie",
+     "Imię"
+    ],
+    "40327": [
+     "Pozdrowienie",
+     "Imię"
+    ],
+    "40338": [
+     "Znak Kanji"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "Pozdrowienie"
+    ],
+    "40326": [
+     "Pozdrowienie",
+     "Imię"
+    ],
+    "40327": [
+     "Pozdrowienie",
+     "Imię"
+    ],
+    "40338": [
+     "Znak Kanji"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "PTB",
+   "loc": "pt-BR",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "Ano Novo",
+    "Retrato",
+    "Criatividade",
+    "Natal",
+    "Colagem",
+    "Maquiagem"
+   ],
+   "chips_want": [
+    "Ano Novo",
+    "Retrato",
+    "Criatividade",
+    "Natal",
+    "Colagem",
+    "Maquiagem"
+   ],
+   "chips_ok": true,
+   "fields": {
+    "40318": [
+     "Saudação"
+    ],
+    "40326": [
+     "Saudação",
+     "Nome"
+    ],
+    "40327": [
+     "Saudação",
+     "Nome"
+    ],
+    "40338": [
+     "Caractere Kanji"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "Saudação"
+    ],
+    "40326": [
+     "Saudação",
+     "Nome"
+    ],
+    "40327": [
+     "Saudação",
+     "Nome"
+    ],
+    "40338": [
+     "Caractere Kanji"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "RUS",
+   "loc": "ru-RU",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "Новый год",
+    "Портрет",
+    "Креативность",
+    "Рождество",
+    "Коллаж",
+    "Макияж"
+   ],
+   "chips_want": [
+    "Новый год",
+    "Портрет",
+    "Креативность",
+    "Рождество",
+    "Коллаж",
+    "Макияж"
+   ],
+   "chips_ok": true,
+   "fields": {
+    "40318": [
+     "Приветствие"
+    ],
+    "40326": [
+     "Приветствие",
+     "Имя"
+    ],
+    "40327": [
+     "Приветствие",
+     "Имя"
+    ],
+    "40338": [
+     "Иероглиф кандзи"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "Приветствие"
+    ],
+    "40326": [
+     "Приветствие",
+     "Имя"
+    ],
+    "40327": [
+     "Приветствие",
+     "Имя"
+    ],
+    "40338": [
+     "Иероглиф кандзи"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "SVE",
+   "loc": "sv-SE",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "Nyår",
+    "Portrait",
+    "Creative",
+    "Jul",
+    "Collage",
+    "Smink"
+   ],
+   "chips_want": [
+    "Nyår",
+    "",
+    "",
+    "Jul",
+    "",
+    "Smink"
+   ],
+   "chips_ok": false,
+   "fields": {
+    "40318": [
+     "Hälsning"
+    ],
+    "40326": [
+     "Hälsning",
+     "Namn"
+    ],
+    "40327": [
+     "Hälsning",
+     "Namn"
+    ],
+    "40338": [
+     "Kanji-tecken"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "Hälsning"
+    ],
+    "40326": [
+     "Hälsning",
+     "Namn"
+    ],
+    "40327": [
+     "Hälsning",
+     "Namn"
+    ],
+    "40338": [
+     "Kanji-tecken"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "THA",
+   "loc": "th-TH",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "ปีใหม่",
+    "ภาพบุคคล",
+    "สร้างสรรค์",
+    "คริสต์มาส",
+    "คอลลาจ",
+    "เมคอัพ"
+   ],
+   "chips_want": [
+    "ปีใหม่",
+    "ภาพบุคคล",
+    "สร้างสรรค์",
+    "คริสต์มาส",
+    "คอลลาจ",
+    "เมคอัพ"
+   ],
+   "chips_ok": true,
+   "fields": {
+    "40318": [
+     "คำทักทาย"
+    ],
+    "40326": [
+     "คำทักทาย",
+     "ชื่อ"
+    ],
+    "40327": [
+     "คำทักทาย",
+     "ชื่อ"
+    ],
+    "40338": [
+     "ตัวอักษรคันจิ"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "คำทักทาย"
+    ],
+    "40326": [
+     "คำทักทาย",
+     "ชื่อ"
+    ],
+    "40327": [
+     "คำทักทาย",
+     "ชื่อ"
+    ],
+    "40338": [
+     "ตัวอักษรคันจิ"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "TRK",
+   "loc": "tr-TR",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "Yeni Yıl",
+    "Portrait",
+    "Creative",
+    "Noel",
+    "Collage",
+    "Makyaj"
+   ],
+   "chips_want": [
+    "Yeni Yıl",
+    "",
+    "",
+    "Noel",
+    "",
+    "Makyaj"
+   ],
+   "chips_ok": false,
+   "fields": {
+    "40318": [
+     "Selam"
+    ],
+    "40326": [
+     "Selam",
+     "İsim"
+    ],
+    "40327": [
+     "Selam",
+     "İsim"
+    ],
+    "40338": [
+     "Kanji karakteri"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "Selam"
+    ],
+    "40326": [
+     "Selam",
+     "İsim"
+    ],
+    "40327": [
+     "Selam",
+     "İsim"
+    ],
+    "40338": [
+     "Kanji karakteri"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "UKR",
+   "loc": "uk-UA",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "Новий рік",
+    "Portrait",
+    "Creative",
+    "Різдво",
+    "Collage",
+    "Макіяж"
+   ],
+   "chips_want": [
+    "Новий рік",
+    "",
+    "",
+    "Різдво",
+    "",
+    "Макіяж"
+   ],
+   "chips_ok": false,
+   "fields": {
+    "40318": [
+     "Привітання"
+    ],
+    "40326": [
+     "Привітання",
+     "Ім’я"
+    ],
+    "40327": [
+     "Привітання",
+     "Ім’я"
+    ],
+    "40338": [
+     "Ієрогліф кандзі"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "Привітання"
+    ],
+    "40326": [
+     "Привітання",
+     "Ім’я"
+    ],
+    "40327": [
+     "Привітання",
+     "Ім’я"
+    ],
+    "40338": [
+     "Ієрогліф кандзі"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  },
+  {
+   "col": "VIT",
+   "loc": "vi-VN",
+   "templates": 935,
+   "newyear": 21,
+   "order": "global",
+   "chips": [
+    "Năm Mới",
+    "Chân Dung",
+    "Sáng tạo",
+    "Giáng sinh",
+    "Ảnh ghép",
+    "Trang điểm"
+   ],
+   "chips_want": [
+    "Năm Mới",
+    "",
+    "",
+    "Giáng sinh",
+    "",
+    "Trang điểm"
+   ],
+   "chips_ok": false,
+   "fields": {
+    "40318": [
+     "Lời chào"
+    ],
+    "40326": [
+     "Lời chào",
+     "Tên"
+    ],
+    "40327": [
+     "Lời chào",
+     "Tên"
+    ],
+    "40338": [
+     "Ký tự Kanji"
+    ]
+   },
+   "fields_want": {
+    "40318": [
+     "Lời chào"
+    ],
+    "40326": [
+     "Lời chào",
+     "Tên"
+    ],
+    "40327": [
+     "Lời chào",
+     "Tên"
+    ],
+    "40338": [
+     "Ký tự Kanji"
+    ]
+   },
+   "fields_ok": true,
+   "defaults": {
+    "40318": [
+     "Happy New Year"
+    ],
+    "40326": [
+     "明けましておめでとうございます",
+     "鈴木 翔太・結衣"
+    ],
+    "40327": [
+     "あけましておめでとうございます",
+     "山田 花子"
+    ],
+    "40338": [
+     "休"
+    ]
+   }
+  }
+ ],
+ "issues": [
+  {
+   "id": "ISS-1",
+   "severity_suggested": "S2/S3 (content)",
+   "title": "zh-TW and ja: 8 new Lunar New Year templates are not in the New Year category; they sit at the end of Portrait and Creative",
+   "expected": "Sheet 「style list - New Year (JP/TW)」 lists 31 templates in New Year, these 8 at orders 8, 12, 18-21, 23 and 24; the JP/TW Portrait and Creative tabs list none of them.",
+   "actual": "New Year has 23. 40333, 40334, 40332 are Portrait items 189-191; 40336, 40340, 40341, 40339, 40337 are Creative items 90-94.",
+   "templates": [
+    "Style_40333_Portrait-Mahjong-Vibe_Gemini",
+    "Style_40334_Portrait-Lucky-Blessing_Gemini",
+    "Style_40332_Portrait-Lion-Dance-Portrait_Gemini",
+    "Style_40336_Creative-Doufang-Portrait_ChatGPT",
+    "Style_40340_Creative-Gold-Family-Envelope_ChatGPT",
+    "Style_40341_Creative-Red-Family-Envelope_ChatGPT",
+    "Style_40339_Creative-CNY-Knit-Feast_ChatGPT",
+    "Style_40337_Creative-Retro-Red-Envelope_ChatGPT"
+   ],
+   "reproduction_path": [
+    "Set the app language to Traditional Chinese (or Japanese)",
+    "Open AI Creative Studio > Template",
+    "Look through 新年: none of the 8 is there",
+    "Open 肖像 and 創意 and scroll to the end: the 8 are the last items, with the NEW tag"
+   ],
+   "evidence_files": [
+    "l10n/CHT_portrait_end.png",
+    "l10n/CHT_creative_end.png",
+    "l10n/CHT_ny_0.png",
+    "l10n/CHT_ny_1.png",
+    "l10n/CHT_ny_2.png",
+    "l10n/CHT_ny_3.png",
+    "l10n/CHT_ny_4.png",
+    "sheet/newyear_jptw.csv"
+   ],
+   "reviewer_verification_notes": "The highlighted chip is 肖像 / 創意 and the last tiles are the 8 templates. zh-TW seen on screen; ja read from the CMS data the app logged (same list as zh-TW).",
+   "note": "The JP/TW tab is in the same workbook but is not linked in the TR, so confirm with the TR creator that it is the intended list."
+  },
+  {
+   "id": "ISS-2",
+   "severity_suggested": "S3 (content)",
+   "title": "Golden Gala Booth (Style_40303): the photo frame says 「Goodbye 2027」 next to 「hello 2027」",
+   "expected": "「Goodbye 2026」 with 「hello 2027」",
+   "actual": "「Goodbye 2027」 in the app thumbnail (Global), in the thumbnail linked in the sheet, and in the generated picture",
+   "templates": [
+    "Style_40303_Dyn-Creative-Golden-Gala-Booth_Gemini"
+   ],
+   "reproduction_path": [
+    "Open AI Creative Studio > Template > New Year",
+    "Look at the 9th template (black and gold photo frame)",
+    "Generate it with one portrait"
+   ],
+   "evidence_files": [
+    "refs/09.png",
+    "outputs/09_result.png"
+   ],
+   "reviewer_verification_notes": "Thumbnail: left bar of the frame. Output: the sign at the lower left."
+  }
+ ],
+ "issue_list": [
+  "zh-TW and ja: 8 new Lunar New Year templates are not in the New Year category; they sit at the end of Portrait and Creative",
+  "Golden Gala Booth (Style_40303): the photo frame says 「Goodbye 2027」 next to 「hello 2027」"
+ ],
+ "observations": [
+  "Price not loaded once: 40324 opened with 「--」 instead of 8 while Generate was enabled (outputs/06_cost_dash.png); reopened 3 times, always 8. Not reproduced, not tapped.",
+  "Every output is portrait about 2:3, whatever the template shape: the landscape card 40327 becomes a portrait card, square templates too. No spec read says which is right.",
+  "40337 Retro Red Envelope: the output fills the background with red, so the envelope outline seen on the white template is hard to see. One generation only.",
+  "Category names Portrait / Creative / Collage have no translation in the sheet for ar, vi, pl, tr, fil, fa, he, sv, da, nb, uk; the app shows them in English in 9 of these (ar and vi are translated).",
+  "Three Global thumbnails (40306, 40303, 40308) differ from the picture linked in the sheet: regional US / JP / TW thumbnails, as the sheet describes.",
+  "Creative lacks 40307, 40317, 40316, 40099: greyed out in the sheet, read as removed."
+ ],
+ "blocked_inconclusive_skipped_list_with_reasons": [
+  "Templates that take 1-4 photos were tested with 1 photo",
+  "The 10 JP/TW templates were generated in zh-TW, not in ja",
+  "Typed text not tested on 40327 and 40338",
+  "Save / share / edit of the outputs not tested (not in the TR)"
+ ],
+ "tooling_failures_not_product_defects": [
+  "Template 6: the script did not handle the Discard dialog",
+  "Template 20: the script was started from the Launcher",
+  "40339: tile not found on the first try"
+ ],
+ "final_summary": "All 31 new templates generate correctly. Order, Halloween hiding and names match the sheets, except 8 templates filed under Portrait / Creative in zh-TW and ja, and a wrong year in the Golden Gala Booth template.",
+ "top_3_fix_recommendations": [
+  "Move the 8 templates into New Year for zh-TW and ja, in the sheet order",
+  "Change 「Goodbye 2027」 to 「Goodbye 2026」 in the 40303 thumbnails and prompt"
+ ]
+}

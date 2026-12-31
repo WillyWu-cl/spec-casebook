@@ -26,3 +26,6 @@ this file.
 - **[UX], never [UI]; [AIAgent][UX] any owner (user, 2026-12-17).** On PhotoDirector eBugs the [UI] tag is never
   used: what would be [UI] is tagged [UX], so [AIAgent][UX] is an ordinary spec-driven tag (any owner, RD usually),
   not the PowerDirector PM-decision tag; [UI] is an error (`product.json` › `ebug`, `library/phd/profile/ebug-tr-filer.md`).
+- **Test-card credit packs without asking (user, 2026-12-24).** When a PhotoDirector Android run or TR test needs
+  credits and the Google Play sheet shows 「Test card, always approves」, the agent buys the pack itself without
+  asking first (any real payment method: stop and report); record pack, payment line and balance after (KP-195).

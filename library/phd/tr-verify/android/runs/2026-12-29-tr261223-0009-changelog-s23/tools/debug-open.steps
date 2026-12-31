@@ -1,0 +1,8 @@
+# From the Launcher Home: opens Settings > About > the Debug settings dialog (then tap switches by position).
+id btnSetting
+wait 2
+scrollto About
+lbl About
+waitfor Version --timeout 8
+burst 61 289 8
+waitfor "Debug settings" --timeout 8

@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "creator": "WILLY_WU",
+    "creators_read_back": [
+      "WILLY_WU"
+    ],
+    "token_owner": "",
+    "method": "api",
+    "tr": "TR261223-0009",
+    "server": "",
+    "version": "20.20.0",
+    "build": "202612221949",
+    "filed_on": "2026-12-29"
+  },
+  "bugs": [
+    {
+      "bugcode": "PHA262026P0335",
+      "short": "PHD-A 20.20.0 - [AIFound] Batch_Editing: Background hangs on an endless spinner after Edit Next Batch",
+      "status": "NewCreated",
+      "severity": 2,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "created": "2026-12-29T15:27:45",
+      "build": "202612221949",
+      "tr": "TR261223-0009",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.20",
+      "assignee": null,
+      "handler": "JANE_LAI",
+      "version": "20.20.0",
+      "bug_source": "QA",
+      "reproduce": "7/8",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap Batch Editing on Home\n3. Select 2 photos\n4. Tap Next\n5. Tap Filter\n6. Tap a filter\n7. Tap ✓\n8. Tap the Save icon\n9. Tap Edit Next Batch\n10. Select 2 photos\n11. Tap Next\n12. Tap Background\n13. Wait 60 seconds\n14. Tap ✕\n15. Check the result\n\nResult:\nThe spinner never stops and ✕, ✓, All and the backgrounds do not respond.\n摘要：轉圈不停，✕、✓、All 與背景都沒有反應，只能按系統返回離開。\n{20.20.0_bep14_hang_60s.png}\n{20.20.0_bep14_x_no_response.png}\n{20.20.0_bep14_empty_list.png}\n{20.20.0_bep14_hang_log.txt}\n\nExpect Result:\nBackground becomes usable after subject detection, as it does from Home.\n摘要：主體偵測完成後即可選背景，與從首頁進入時相同。\n\nNote:\nDevice: Google Pixel 8a / Android 16\nSpec Link: Batch Edit PM spec, Phase 2 board (Main 「Background」 opens the Background Art Room) -\nhttps://www.figma.com/design/iWlQTjlmfykHfmlNvg9J4p/Batch-Edit?node-id=606-1932\n<Claude Reviewed>",
+      "attachments": [
+        "20.20.0_bep14_hang_60s.png",
+        "20.20.0_bep14_x_no_response.png",
+        "20.20.0_bep14_empty_list.png",
+        "20.20.0_bep14_hang_log.txt"
+      ],
+      "key": "Batch-Editing-Phase-2-01",
+      "iss": "ISS-BEP-14",
+      "feature": "Batch-Editing-Phase-2",
+      "problem_type": "Functional"
+    },
+    {
+      "bugcode": "PHA262026P0336",
+      "short": "PHD-A 20.20.0 - [AIFound] Batch_Editing: Semi-transparent areas of a PNG turn to false colours with a background",
+      "status": "NewCreated",
+      "severity": 3,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "created": "2026-12-29T15:28:13",
+      "build": "202612221949",
+      "tr": "TR261223-0009",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.20",
+      "assignee": null,
+      "handler": "JANE_LAI",
+      "version": "20.20.0",
+      "bug_source": "QA",
+      "reproduce": "4/4",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap Batch Editing on Home\n3. Select a PNG with semi-transparent areas\n4. Select a JPG photo\n5. Tap Next\n6. Tap Background\n7. Wait until subject detection ends\n8. Tap the first background\n9. Check the result\n\nResult:\nSemi-transparent fire and smoke turn green, blue and purple in the preview and the saved file.\n摘要：半透明的火焰與煙霧變成綠、藍、紫色雜色，存檔也相同。\n{20.20.0_bep15_preview.png}\n{20.20.0_bep15_original_vs_saved.jpg}\n\nExpect Result:\nSemi-transparent areas keep their own colours over the new background.\n摘要：半透明區域維持原色並正確疊在新背景上。\n\nNote:\nDevice: Google Pixel 8a / Android 16\nSpec Link: Batch Edit PM spec, Phase 2 UI board (Background Art keeps the Edit Room behaviour; transparent input not described) -\nhttps://www.figma.com/design/iWlQTjlmfykHfmlNvg9J4p/Batch-Edit?node-id=596-2356\nBasis: In-product — the original image keeps its colours; no spec describes transparent input.\n<Claude Reviewed>",
+      "attachments": [
+        "20.20.0_bep15_preview.png",
+        "20.20.0_bep15_original_vs_saved.jpg"
+      ],
+      "key": "Batch-Editing-Phase-2-02",
+      "iss": "ISS-BEP-15",
+      "feature": "Batch-Editing-Phase-2",
+      "problem_type": "Functional"
+    },
+    {
+      "bugcode": "PHA262026P0337",
+      "short": "PHD-A 20.20.0 - [AIFound] Batch_Editing: A 2500 x 2248 transparent PNG is saved at 1140 x 1024 after Background",
+      "status": "NewCreated",
+      "severity": 3,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "created": "2026-12-29T15:28:20",
+      "build": "202612221949",
+      "tr": "TR261223-0009",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.20",
+      "assignee": null,
+      "handler": "JANE_LAI",
+      "version": "20.20.0",
+      "bug_source": "QA",
+      "reproduce": "4/4",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap Batch Editing on Home\n3. Select 3.png (2500 x 2248, transparent) in 00PHDa_Testing_Material\n4. Select a JPG photo\n5. Tap Next\n6. Tap Background\n7. Wait until subject detection ends\n8. Tap the first background\n9. Tap ✓\n10. Tap the Save icon\n11. Check the size of the saved photo\n\nResult:\nThe photo is saved at 1140 x 1024 instead of 2500 x 2248.\n摘要：照片以 1140 x 1024 存檔，面積約剩原圖的五分之一。\n{20.20.0_bep16_saved_size.jpg}\n\nExpect Result:\nThe photo keeps 2500 x 2248, as it does when saved without a background.\n摘要：維持 2500 x 2248，與未換背景時的存檔相同。\n\nNote:\nDevice: Google Pixel 8a / Android 16\nSpec Link: Batch Edit PM spec, Phase 2 UI board (Background Art; no reduced size is described) -\nhttps://www.figma.com/design/iWlQTjlmfykHfmlNvg9J4p/Batch-Edit?node-id=596-2356\nBasis: In-product — the same photo without Background keeps its size; no spec describes a smaller one.\n<Claude Reviewed>",
+      "attachments": [
+        "20.20.0_bep16_saved_size.jpg"
+      ],
+      "key": "Batch-Editing-Phase-2-03",
+      "iss": "ISS-BEP-16",
+      "feature": "Batch-Editing-Phase-2",
+      "problem_type": "Functional"
+    }
+  ],
+  "dispositions": {
+    "ISS-BEP-17": "不開單（S4）"
+  }
+}

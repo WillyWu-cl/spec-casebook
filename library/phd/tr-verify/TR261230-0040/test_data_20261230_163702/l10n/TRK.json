@@ -1,0 +1,73 @@
+{
+ "col": "TRK",
+ "loc": "tr-TR",
+ "templates": 935,
+ "newyear": 21,
+ "order": "global",
+ "chips": [
+  "Yeni Yıl",
+  "Portrait",
+  "Creative",
+  "Noel",
+  "Collage",
+  "Makyaj"
+ ],
+ "chips_want": [
+  "Yeni Yıl",
+  "",
+  "",
+  "Noel",
+  "",
+  "Makyaj"
+ ],
+ "chips_ok": false,
+ "fields": {
+  "40318": [
+   "Selam"
+  ],
+  "40326": [
+   "Selam",
+   "İsim"
+  ],
+  "40327": [
+   "Selam",
+   "İsim"
+  ],
+  "40338": [
+   "Kanji karakteri"
+  ]
+ },
+ "fields_want": {
+  "40318": [
+   "Selam"
+  ],
+  "40326": [
+   "Selam",
+   "İsim"
+  ],
+  "40327": [
+   "Selam",
+   "İsim"
+  ],
+  "40338": [
+   "Kanji karakteri"
+  ]
+ },
+ "fields_ok": true,
+ "defaults": {
+  "40318": [
+   "Happy New Year"
+  ],
+  "40326": [
+   "明けましておめでとうございます",
+   "鈴木 翔太・結衣"
+  ],
+  "40327": [
+   "あけましておめでとうございます",
+   "山田 花子"
+  ],
+  "40338": [
+   "休"
+  ]
+ }
+}

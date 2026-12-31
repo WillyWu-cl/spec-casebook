@@ -1,0 +1,139 @@
+{
+ "全部:生活": {
+  "expected": 18,
+  "app": 18,
+  "diff": [
+   [
+    "insert",
+    [],
+    [
+     "app@15 Copy Room Cutie"
+    ]
+   ],
+   [
+    "delete",
+    [
+     "#89 Copy Room Cutie"
+    ],
+    []
+   ]
+  ],
+  "new_in_list": [
+   [
+    "Disco DJ",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "全部:趣味": {
+  "expected": 18,
+  "app": 18,
+  "diff": [],
+  "new_in_list": [
+   [
+    "Ukiyo-e Surf",
+    true
+   ],
+   [
+    "NYC Night Run",
+    true
+   ],
+   [
+    "Saber Swing",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "全部:变身": {
+  "expected": 18,
+  "app": 18,
+  "diff": [
+   [
+    "delete",
+    [
+     "#275 Devil Me"
+    ],
+    []
+   ],
+   [
+    "insert",
+    [],
+    [
+     "app@18 Mythic Queen"
+    ]
+   ]
+  ],
+  "new_in_list": [
+   [
+    "Hero Morph",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "女性:趣味": {
+  "expected": 18,
+  "app": 18,
+  "diff": [
+   [
+    "insert",
+    [],
+    [
+     "app@8 Concert"
+    ]
+   ],
+   [
+    "delete",
+    [
+     "#122 Calorie Quest"
+    ],
+    []
+   ]
+  ],
+  "new_in_list": [
+   [
+    "NYC Night Run",
+    true
+   ],
+   [
+    "Saber Swing",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "男性:生活": {
+  "expected": 12,
+  "app": 12,
+  "diff": [],
+  "new_in_list": [
+   [
+    "Disco DJ",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "男性:变身": {
+  "expected": 6,
+  "app": 5,
+  "diff": [
+   [
+    "delete",
+    [
+     "#60 Cyber Breach"
+    ],
+    []
+   ]
+  ],
+  "new_in_list": [
+   [
+    "Hero Morph",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ }
+}

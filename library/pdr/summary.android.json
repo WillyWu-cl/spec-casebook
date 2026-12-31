@@ -1,21 +1,21 @@
 {
   "product": "pdr",
   "platform": "android",
-  "written_at": "2026-12-28T06:57:27.686Z",
+  "written_at": "2026-12-29T04:26:54.390Z",
   "by": "Claude",
-  "fingerprint": "3d9ec7fe1bfae824",
+  "fingerprint": "36e774eb50f25439",
   "facts": {
     "product": "pdr",
     "product_name": "PowerDirector",
     "platform": "android",
-    "today": "2026-12-28",
+    "today": "2026-12-29",
     "versions": [
       {
         "version": "17.0.5",
         "gm": "2026-12-30",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 2,
+        "days_to_gm": 1,
         "uncovered_items": [
           "Switch data integration from Mixpanel to UMA",
           "Mariana Project: Lower Media Picker memory use when switching tabs",
@@ -29,10 +29,11 @@
         "gm": "2027-01-13",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 16,
+        "days_to_gm": 15,
         "uncovered_items": [
           "Support foldable UI (EX: Samsung Fold) - Internal develop",
           "(Mini Drama) Update engine to Terra/Luna",
+          "Drop Talking Avatar",
           "Launcher data跟AI Magic的data在cms上分開",
           "AI-Generated Content Labels",
           "Storytelling template selection relayout for better understanding (to increase user retention)",
@@ -43,8 +44,7 @@
           "(Mask) Rectangle and Parallel default mask size不要放滿全螢幕 (Invert會全黑，看起來像bug)",
           "(Mask) Add Heart and Star shapes",
           "Support add material from AI Creations",
-          "Video Effect: Highlight (8)",
-          "Title Animation: Loop >> Basic (1)"
+          "Video Effect: Highlight (8)"
         ],
         "tables": [
           {
@@ -116,12 +116,12 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 814,
-          "build_on": "2026-12-23",
-          "tests": 725,
-          "pass": 358,
-          "fail": 18,
-          "skip": 349,
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
+          "fail": 0,
+          "skip": 0,
           "bugs_open": 0,
           "checklist": {
             "steps": 725,
@@ -131,58 +131,7 @@
             "not_ready": 4
           },
           "agentic_fail": 47,
-          "failures": [
-            {
-              "test": "Test_aigc_watermark_on_my_artwork_results_from_launcher_ai_magic::test_031",
-              "step": "Scroll to 'Image to Video' → Show the 'Image to Video' row",
-              "msg": "AssertionError: No 'Image to Video' row in My Artwork",
-              "bugs": []
-            },
-            {
-              "test": "Test_aigc_watermark_on_my_artwork_results_from_launcher_ai_magic::test_121",
-              "step": "Read its Content Credentials → One valid C2PA manifest",
-              "msg": "AssertionError: c2patool not found on the test computer, or the file could not be read",
-              "bugs": []
-            },
-            {
-              "test": "Test_aigc_watermark_on_my_artwork_results_from_launcher_ai_magic::test_136",
-              "step": "Scroll to 'Image to Video' → Show the 'Image to Video' row",
-              "msg": "AssertionError: No 'Image to Video' row in My Artwork",
-              "bugs": []
-            },
-            {
-              "test": "Test_aigc_watermark_on_ai_music_from_launcher::test_011",
-              "step": "Tap recent task button → Enter 'My AI Music'",
-              "msg": "AssertionError: No song in My AI Music",
-              "bugs": []
-            },
-            {
-              "test": "Test_aigc_watermark_on_ai_music_from_launcher::test_044",
-              "step": "Tap 'Generate for' → Pop up 'AIGC Watermark' dialog",
-              "msg": "AssertionError: No 'AIGC Watermark' dialog after 'Generate for'",
-              "bugs": [
-                "DRA262611P0229"
-              ]
-            },
-            {
-              "test": "Test_aigc_watermark_on_export_of_saved_ai_projects_from_launcher::test_007",
-              "step": "Tap the AI Text to Speech project → Enter timeline",
-              "msg": "AssertionError: Project 'AT AIGC Text to Speech' not found",
-              "bugs": []
-            },
-            {
-              "test": "Test_aigc_watermark_entries_from_launcher::test_028",
-              "step": "Scroll to 'Image to Video' → Show the 'Image to Video' row",
-              "msg": "AssertionError: No 'Image to Video' row in My Artwork",
-              "bugs": []
-            },
-            {
-              "test": "Test_aigc_watermark_entries_from_launcher::test_044",
-              "step": "Scroll to 'Image to Video' → Show the 'Image to Video' row",
-              "msg": "AssertionError: No 'Image to Video' row in My Artwork",
-              "bugs": []
-            }
-          ]
+          "failures": []
         },
         {
           "feature": "pdr/cinematic-reel-recommendation",
@@ -194,12 +143,12 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 814,
-          "build_on": "2026-12-23",
-          "tests": 222,
-          "pass": 16,
-          "fail": 3,
-          "skip": 203,
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
+          "fail": 0,
+          "skip": 0,
           "bugs_open": 0,
           "checklist": {
             "steps": 222,
@@ -209,26 +158,7 @@
             "not_ready": 1
           },
           "agentic_fail": 11,
-          "failures": [
-            {
-              "test": "Test_cinematic_reel_creator_from_launcher::test_004",
-              "step": "Tap 'Reel Creator' → Enter template page",
-              "msg": "AssertionError: Template page not opened",
-              "bugs": []
-            },
-            {
-              "test": "Test_cinematic_reel_creator_from_launcher_ai_magic::test_004",
-              "step": "Tap 'Reel Creator' → Enter template page with no tutorial",
-              "msg": "AssertionError: Template page not opened from the AI Magic tab",
-              "bugs": []
-            },
-            {
-              "test": "Test_cinematic_reel_creator_from_editor::test_011",
-              "step": "Tap 'Reel Creator' → Enter template page with no tutorial",
-              "msg": "AssertionError: Template page not opened",
-              "bugs": []
-            }
-          ]
+          "failures": []
         },
         {
           "feature": "pdr/recent-task-model-info",
@@ -240,12 +170,12 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 814,
-          "build_on": "2026-12-23",
-          "tests": 340,
-          "pass": 48,
-          "fail": 18,
-          "skip": 274,
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
+          "fail": 0,
+          "skip": 0,
           "bugs_open": 0,
           "checklist": {
             "steps": 340,
@@ -255,56 +185,7 @@
             "not_ready": 3
           },
           "agentic_fail": 27,
-          "failures": [
-            {
-              "test": "Test_recent_task_model_info_from_ai_magic::test_006",
-              "step": "Select a photo → Show 'Generate for ~ 25'",
-              "msg": "AssertionError: Cannot select the template 'Breakthrough'",
-              "bugs": []
-            },
-            {
-              "test": "Test_recent_task_model_info_from_mine::test_003",
-              "step": "Tap 'My Artwork' → Enter 'My Artwork' page",
-              "msg": "AssertionError: My Artwork page not opened",
-              "bugs": []
-            },
-            {
-              "test": "Test_recent_task_model_info_from_home_menu::test_004",
-              "step": "Tap 'My Artwork' → Enter 'My Artwork' tab",
-              "msg": "AssertionError: My Artwork not opened",
-              "bugs": []
-            },
-            {
-              "test": "Test_recent_task_model_info_from_editor::test_014",
-              "step": "Check the order of the cards → Cards are newest first",
-              "msg": "AssertionError: No card on the Recent tasks",
-              "bugs": []
-            },
-            {
-              "test": "Test_recent_task_model_info_from_editor::test_015",
-              "step": "Check the tag of the first card → Show 'Vidu Q2'",
-              "msg": "IndexError: list index out of range",
-              "bugs": []
-            },
-            {
-              "test": "Test_recent_task_model_info_from_editor::test_016",
-              "step": "Check the template card → No model tag",
-              "msg": "AssertionError: No 'Breakthrough' template card in the list",
-              "bugs": []
-            },
-            {
-              "test": "Test_recent_task_model_info_from_editor::test_019",
-              "step": "Check the card heights → Every card is equally tall",
-              "msg": "AssertionError: Card heights differ: [] px",
-              "bugs": []
-            },
-            {
-              "test": "Test_recent_task_model_info_from_editor::test_020",
-              "step": "Tap 'View' on the first card → Enter result page",
-              "msg": "AssertionError: No 'View' on the first card",
-              "bugs": []
-            }
-          ]
+          "failures": []
         },
         {
           "feature": "pdr/reel-creator-ai-transition",
@@ -372,12 +253,12 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 814,
-          "build_on": "2026-12-23",
-          "tests": 657,
-          "pass": 625,
-          "fail": 6,
-          "skip": 26,
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
+          "fail": 0,
+          "skip": 0,
           "bugs_open": 0,
           "checklist": {
             "steps": 657,
@@ -387,95 +268,10 @@
             "not_ready": 1
           },
           "agentic_fail": 85,
-          "failures": [
-            {
-              "test": "Test_ai_video_enhance_from_shortcut::test_119",
-              "step": "Check 'fps' → '30fps' is selected",
-              "msg": "AssertionError: '30fps' is not selected (selected: {'60fps', '720p', 'Standard', 'Natural'})",
-              "bugs": []
-            },
-            {
-              "test": "Test_ai_video_enhance_from_shortcut::test_156",
-              "step": "Check 'fps' → '30fps' is selected",
-              "msg": "AssertionError: '30fps' is not selected (selected: {'1080p', 'Standard', 'Natural'})",
-              "bugs": [
-                "DRA262611P0115"
-              ]
-            },
-            {
-              "test": "Test_ai_video_enhance_from_shortcut::test_157",
-              "step": "Check the fps buttons → Buttons are enabled",
-              "msg": "AssertionError: '30fps' is disabled for a 1 fps source",
-              "bugs": [
-                "DRA262611P0115"
-              ]
-            },
-            {
-              "test": "Test_ai_video_enhance_generate_and_result_from_shortcut::test_042",
-              "step": "Check the saved video frame rate → Frame rate is 30 fps",
-              "msg": "AssertionError: Frame rate not read: ffprobe is needed on the test computer",
-              "bugs": []
-            },
-            {
-              "test": "Test_ai_video_enhance_generate_and_result_from_shortcut::test_061",
-              "step": "Check credit button → Balance is 4 less",
-              "msg": "AssertionError: Balance is 664106, expected 664102 (credits are not restored)",
-              "bugs": []
-            },
-            {
-              "test": "Test_ai_video_enhance_generate_and_result_from_shortcut::test_066",
-              "step": "Tap 'Details' → Show a debit of 4",
-              "msg": "AssertionError: No debit of 4 among the newest entries: ['Loyalty Credit Bonus (for PowerDirector Subscribers)', 'PowerDirector (Android)', '+30', '2026/12/01 0",
-              "bugs": []
-            }
-          ]
+          "failures": []
         }
       ],
-      "suite": {
-        "name": "Core AT suite",
-        "build": 815,
-        "build_on": "2026-12-24",
-        "version": "17.1.0",
-        "tests": 5666,
-        "pass": 2134,
-        "fail": 1209,
-        "skip": 2323,
-        "launch": {
-          "name": "SFT #350",
-          "tests": 7610,
-          "pass": 2942,
-          "fail": 1258,
-          "blocked": 0,
-          "skip": 3410
-        },
-        "worst": [
-          {
-            "folder": "bft",
-            "fail": 968,
-            "tests": 1745
-          },
-          {
-            "folder": "2_timeline_editing",
-            "fail": 161,
-            "tests": 237
-          },
-          {
-            "folder": "text_to_image",
-            "fail": 35,
-            "tests": 777
-          },
-          {
-            "folder": "ai_video_upscaler",
-            "fail": 13,
-            "tests": 430
-          },
-          {
-            "folder": "1_import",
-            "fail": 7,
-            "tests": 113
-          }
-        ]
-      },
+      "suite": null,
       "candidates": [
         {
           "feature": "pdr/ai-music-generator",
@@ -494,15 +290,15 @@
   "comments_read": [],
   "agentic": {
     "headline": {
-      "en": "Two QA decisions block the 17.0.5 GM on 12-30. QA needs to agree on coverage for three Mariana stability fixes and the move from Mixpanel to UMA.",
-      "zh": "17.0.5 預計 12-30 GM，還有兩項測試安排待 QA 決定。請先確認 Mariana 三項穩定性修正的測試方式，再確認使用數據從 Mixpanel 移轉到 UMA 要怎麼驗證。"
+      "en": "Two QA decisions block the 17.0.5 GM on 12-30: how to test the three Mariana stability fixes, and how to check the move from Mixpanel to UMA. For 17.1.0, 38 AI Music Generator eBugs are still open with RD.",
+      "zh": "17.0.5 將於 12-30 GM，目前還有兩項 QA 決定會擋住 GM：Mariana 三項穩定性修正要怎麼測，以及使用數據從 Mixpanel 移到 UMA 要怎麼驗證。17.1.0 方面，AI Music Generator 還有 38 個 eBug 在 RD 手上未結案。"
     },
     "versions": [
       {
         "version": "17.0.5",
         "status": {
-          "en": "All four roadmap items for 17.0.5 lack test tables. QA needs to decide which items to cover with tables and which to test by hand.",
-          "zh": "17.0.5 的四項功能都還沒有測試表，QA 需要決定哪些要建表、哪些要手動驗證。"
+          "en": "None of the four roadmap items of 17.0.5 has a test table, and the GM is on 12-30. QA needs to decide today which items get a table and which are tested by hand.",
+          "zh": "17.0.5 的四個路線圖項目都還沒有測試表，而 GM 就在 12-30。QA 今天就要決定哪些項目建表、哪些改用手動測試。"
         },
         "next": [
           {
@@ -725,18 +521,18 @@
   },
   "at": {
     "headline": {
-      "en": "The newest AT launch, on 12-24 with build 815, covered 7,610 tests: 2,942 passed, 1,258 failed and 3,410 were skipped. Of the 5,666 tests that come from no converted table, 1,209 failed, 968 of them in the basic function tests. The four converted tables still show build 814 of 12-23, with 45 failures and 852 skips. Both Reel Creator checklists await confirmation.",
-      "zh": "最新一次 AT 測試在 12-24 以版本 815 執行，共 7,610 項：2,942 項通過、1,258 項失敗、3,410 項略過。不屬於任何已轉換測試表的 5,666 項中有 1,209 項失敗，其中 968 項集中在基本功能測試。四份已轉換的測試表目前顯示的仍是 12-23 版本 814 的結果，合計 45 項失敗、852 項略過。兩份 Reel Creator 清單都還待確認。"
+      "en": "No AT results can be read on this computer at the moment: the four converted tables and the core suite show no build, so whether the failures last seen on 12-24 are still there is unknown. Both Reel Creator checklists still await confirmation, and AI Music Generator is ready for its conversion.",
+      "zh": "目前這台電腦讀不到任何 AT 結果：四份已轉換的測試表和核心測試組都沒有顯示任何 build，所以無法得知 12-24 看到的失敗是否仍存在。兩份 Reel Creator 清單還在等確認，AI Music Generator 已經可以開始轉換。"
     },
     "next": [
       {
         "do": {
-          "en": "Find out why 968 of 1,745 basic function tests and 161 of 237 timeline editing tests failed in the 12-24 AT run",
-          "zh": "查明 12-24 的 AT 測試中，1,745 項基本功能測試為何有 968 項失敗，237 項時間軸編輯測試為何有 161 項失敗"
+          "en": "Read the newest AT build results again for the four converted tables and the core suite",
+          "zh": "重新讀取四份已轉換測試表與核心測試組最新一次 AT build 的結果"
         },
         "why": {
-          "en": "Failures among the 5,666 core tests rose from 350 on build 814 to 1,209 on build 815. A jump this large usually has one shared cause, such as setup, sign-in or the first screen, so check that before reading single tests.",
-          "zh": "5,666 項核心測試的失敗數，從版本 814 的 350 項增加到版本 815 的 1,209 項。增加這麼多通常是同一個原因造成的，例如前置設定、登入或第一個畫面，請先確認這一點，再逐項看個別測試。"
+          "en": "The Dashboard shows no AT figures now. On 12-24 the core suite had many failures in the basic function and timeline editing tests; until the results are read again nobody can tell whether that is fixed.",
+          "zh": "Dashboard 目前完全沒有 AT 數字。12-24 時核心測試組在基本功能和時間軸編輯測試有大量失敗，結果沒重新讀進來之前，沒人能確認問題是否已解決。"
         },
         "who": "QA",
         "owner": "Allen",
@@ -744,72 +540,12 @@
       },
       {
         "do": {
-          "en": "Prepare the missing Image to Video task, song and saved project for AIGC Watermark AT",
-          "zh": "為 AIGC Watermark AT 備妥缺少的 Image to Video 任務、歌曲與已存專案"
-        },
-        "why": {
-          "en": "Of 725 tests, 18 failed and 349 were skipped. Several failures involve a missing Image to Video row. Also check why the watermark dialog did not open and the exported file’s credentials could not be read.",
-          "zh": "725 項測試中，18 項失敗、349 項略過。多項失敗是因為找不到 Image to Video 這一列。另需確認浮水印對話框未開啟及無法讀取匯出檔內容憑證的原因。"
-        },
-        "who": "QA",
-        "owner": "Allen",
-        "when": "now",
-        "feature": "pdr/aigc-watermark",
-        "link": "at-results"
-      },
-      {
-        "do": {
-          "en": "Check the frame rate and credit deductions behind the six Video Enhance AT failures",
-          "zh": "檢查 Video Enhance AT 六項失敗涉及的影格率設定和點數扣款"
-        },
-        "why": {
-          "en": "Three checks failed on frame rate controls, one lacked the tool to read the exported frame rate, and two could not confirm the four-credit charge. Of 657 tests, 26 were skipped.",
-          "zh": "三項失敗與影格率選項有關，一項缺少讀取匯出影片影格率的工具，另兩項無法確認是否扣了 4 點。657 項測試中有 26 項略過。"
-        },
-        "who": "QA",
-        "owner": "Allen",
-        "when": "now",
-        "feature": "pdr/video-enhance",
-        "link": "at-results"
-      },
-      {
-        "do": {
-          "en": "Find out why the Cinematic Reel Creator AT tests do not reach the template page from 「Reel Creator」",
-          "zh": "查明 Cinematic Reel Creator 的 AT 測試點「Reel Creator」後為何沒有進入範本頁"
-        },
-        "why": {
-          "en": "The tests now tap the renamed entry, but all three failures stop because the template page is not recognised as open, so 203 of 222 tests are skipped. The test may still expect the old page.",
-          "zh": "測試已改點新名稱的入口，但三個失敗都停在偵測不到範本頁開啟，所以 222 個測試中有 203 個被略過。測試可能還在等舊的頁面。"
-        },
-        "who": "QA",
-        "owner": "Allen",
-        "when": "now",
-        "feature": "pdr/cinematic-reel-recommendation",
-        "link": "at-results"
-      },
-      {
-        "do": {
-          "en": "Check why Recent Task Model Info tests cannot open My Artwork or find completed task cards",
-          "zh": "查明 Recent Task Model Info 測試為何無法開啟 My Artwork 或找不到已完成的任務卡片"
-        },
-        "why": {
-          "en": "Check the account’s task history and access to the Breakthrough template before retesting the cards. Of 340 tests, 18 failed and 274 were skipped.",
-          "zh": "重測卡片前先確認帳號的任務紀錄，以及能否選擇 Breakthrough 範本。340 項測試中，18 項失敗、274 項略過。"
-        },
-        "who": "QA",
-        "owner": "Allen",
-        "when": "now",
-        "feature": "pdr/recent-task-model-info",
-        "link": "at-results"
-      },
-      {
-        "do": {
           "en": "Review the AT checklist of Reel Creator AI Transition and confirm it",
-          "zh": "檢查 Reel Creator AI Transition 的 AT 清單並確認"
+          "zh": "檢查並確認 Reel Creator AI Transition 的 AT 清單"
         },
         "why": {
-          "en": "Its 226 steps cover 28 of the 34 P1 cases, 21 of them only in part. Three cases were left out and three were blocked in the last run. Once it is confirmed, the code can be copied to the AT project for its first run on a phone.",
-          "zh": "226 個步驟涵蓋 34 個 P1 案例中的 28 個，其中 21 個只涵蓋一部分；另有三個案例未納入、三個在上次測試時受阻。確認後，就能把程式碼放進 AT 專案，第一次在手機上執行。"
+          "en": "Its 226 steps cover the 34 chosen cases; three cases were left out and three are not ready. Once confirmed, the code can go into the AT project for its first run on a phone.",
+          "zh": "清單共 226 個步驟，涵蓋選定的 34 個案例；另有三個案例未納入、三個尚未就緒。確認後就能把程式碼放進 AT 專案，第一次在手機上執行。"
         },
         "who": "QA",
         "owner": "Ethan / Allen",
@@ -820,11 +556,11 @@
       {
         "do": {
           "en": "Review the AT checklist of Reel Creator Opus5.5 and confirm it",
-          "zh": "檢查 Reel Creator Opus5.5 的 AT 清單並確認"
+          "zh": "檢查並確認 Reel Creator Opus5.5 的 AT 清單"
         },
         "why": {
-          "en": "Its 216 steps cover 26 of the 33 P1 cases, 19 of them only in part. One case was left out and six were blocked in the last run. Once it is confirmed, the code can be copied to the AT project for its first run on a phone.",
-          "zh": "216 個步驟涵蓋 33 個 P1 案例中的 26 個，其中 19 個只涵蓋一部分；另有一個案例未納入、六個在上次測試時受阻。確認後，就能把程式碼放進 AT 專案，第一次在手機上執行。"
+          "en": "Its 216 steps cover the 33 chosen cases; one case was left out, six are not ready and eight steps have no code yet. Once confirmed, the code can go into the AT project.",
+          "zh": "清單共 216 個步驟，涵蓋選定的 33 個案例；一個案例未納入、六個尚未就緒，還有八個步驟沒有程式碼。確認後就能把程式碼放進 AT 專案。"
         },
         "who": "QA",
         "owner": "Ethan / Allen",
@@ -835,11 +571,11 @@
       {
         "do": {
           "en": "Add the 8 videos and 27 photos that the Reel Creator Opus5.5 file-limit tests need to the AT album",
-          "zh": "把 Reel Creator Opus5.5 檔案上限測試所需的 8 支影片與 27 張相片加入 AT 相簿"
+          "zh": "把 Reel Creator Opus5.5 檔案上限測試需要的 8 支影片和 27 張相片放進 AT 相簿"
         },
         "why": {
-          "en": "Without them, the part that checks the limits on file count and video length stops at its first pick and the rest of it is skipped. The names each file must have are listed at the top of the test code.",
-          "zh": "少了這些檔案，檢查檔案數量與影片長度上限的那一段會停在第一次選檔，後面的步驟都會被略過。每個檔案該用的檔名列在測試程式碼的開頭。"
+          "en": "Without them, the tests of the file count and video length limits stop at the first pick and the rest is skipped. The file names are listed at the top of the test code.",
+          "zh": "少了這些檔案，檢查檔案數量和影片長度上限的測試會停在第一次選檔，後面全部略過。每個檔案的名稱都列在測試程式碼開頭。"
         },
         "who": "QA",
         "owner": "Ethan / Allen",
@@ -849,12 +585,12 @@
       },
       {
         "do": {
-          "en": "Record the missing controls for the nine AT checks that always fail, and finish their code",
-          "zh": "補錄九項必定失敗的 AT 檢查所缺的控制項，並完成程式碼"
+          "en": "Record the missing controls for the AIGC Watermark checklist steps that have no code, and finish their code",
+          "zh": "補錄 AIGC Watermark 清單中尚無程式碼的步驟所缺的控制項，並完成程式碼"
         },
         "why": {
-          "en": "Eight are in AIGC Watermark, such as the music watermark dialog, and one is in Cinematic Reel Creator. The control each one needs was never recorded on a phone, so these checks cannot pass on any build.",
-          "zh": "八項在 AIGC Watermark（例如音樂的浮水印對話框），一項在 Cinematic Reel Creator。這些檢查需要的控制項從未在手機上記錄過，所以在任何 build 上都不會通過。"
+          "en": "Eight steps, such as the music watermark dialog, have no code because their control was never recorded on a phone, so they cannot pass on any build. Cinematic Reel Creator has seven such steps.",
+          "zh": "有八個步驟（例如音樂的浮水印對話框）因為控制項從未在手機上記錄過而沒有程式碼，在任何 build 上都不會通過。Cinematic Reel Creator 也有七個這樣的步驟。"
         },
         "who": "Agent",
         "owner": "Ethan",
@@ -868,8 +604,8 @@
           "zh": "依優先順序選出 AI Music Generator 要轉成 AT 的案例"
         },
         "why": {
-          "en": "All 216 cases now have a result, so the conversion can start. Cases that fail or are blocked can be added once their fixes are verified.",
-          "zh": "216 項案例都已有測試結果，可以開始轉換。失敗或受阻的案例，可等修正驗證後再加入。"
+          "en": "All 216 cases have a result, so the conversion can start. Failed or blocked cases can be added once their fixes are verified.",
+          "zh": "216 個案例都已有測試結果，可以開始轉換。失敗或受阻的案例，等修正驗證後再加入即可。"
         },
         "who": "QA",
         "owner": "Ethan Hsu",

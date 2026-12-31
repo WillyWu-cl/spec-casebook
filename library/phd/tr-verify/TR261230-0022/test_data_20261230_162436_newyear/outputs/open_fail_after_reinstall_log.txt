@@ -1,0 +1,24 @@
+12-30 16:29:26.992 23814 24140 E c       : 	at ta3.run(SourceFile:87)
+12-30 16:29:26.992  2623 24265 D CCodecConfig: c2 config diff is   c2::i32 algo.priority.value = 0
+--
+12-30 16:29:28.735 23814 23991 D ts5     : queryImageToVideoCategoryCMSDataFromServer Exception: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getC
+12-30 16:29:28.735 23814 23814 I VRI[ImageToVideoActivity]@be5147e: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)0 dur=3 res=0x3 s={true 0xb400007c068e
+12-30 16:29:28.735 23814 23814 I VRI[ImageToVideoActivity]@be5147e: performConfigurationChange setNightDimText nightDimLevel=75
+12-30 16:29:28.735 23814 23814 D VRI[ImageToVideoActivity]@be5147e: mThreadedRenderer.initialize() mSurface={isValid=true 0xb400007c068e9000} hwInitialized=true
+12-30 16:29:28.736 23814 23814 D SurfaceView: 115794083 updateSurface: has no frame
+12-30 16:29:28.736 23814 23814 D ScrollView:  onsize change changed 
+12-30 16:29:28.736 23814 23814 I SV[115794083 ImageToVideoActivity]: windowStopped(false) true android.widget.VideoView{6e6e0a3 VFE...... .F....ID 0,0-1080,1282 #7f090c4a app:id/image_to_video_intro_v
+12-30 16:29:28.736 23814 23814 D SurfaceView: 115794083 updateSurface: has no frame
+12-30 16:29:28.737 23814 23814 D VRI[ImageToVideoActivity]@be5147e: reportNextDraw android.view.ViewRootImpl.performTraversals:5507 android.view.ViewRootImpl.doTraversal:3959 android.view.ViewRootImpl
+12-30 16:29:28.737 23814 23814 I SurfaceView: 115794083 Changes: creating=true format=true size=true visible=true alpha=false hint=false left=true top=true z=false attached=true lifecycleStrategy=fals
+--
+12-30 16:29:29.155 23814 24141 E c       : initImageToVideoDataList error: TEMPLATE_CONTENT_LIST_EMPTY
+12-30 16:29:29.155 23814 24141 E c       : java.lang.IllegalStateException: TEMPLATE_CONTENT_LIST_EMPTY
+12-30 16:29:29.155 23814 24141 E c       : 	at i8.t(SourceFile:2)
+12-30 16:29:29.155 23814 24141 E c       : 	at com.cyberlink.photodirector.pages.imageToVideo.c.c(SourceFile:433)
+12-30 16:29:29.155 23814 24141 E c       : 	at com.cyberlink.photodirector.pages.imageToVideo.ImageToVideoActivityViewModel$initImageToVideoDataList$2.invokeSuspend(SourceFile:69)
+12-30 16:29:29.155 23814 24141 E c       : 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(SourceFile:7)
+12-30 16:29:29.155 23814 24141 E c       : 	at cw3.run(SourceFile:113)
+12-30 16:29:29.155 23814 24141 E c       : 	at yw4.run(SourceFile:610)
+12-30 16:29:29.155 23814 24141 E c       : 	at lm9.run(SourceFile:2)
+12-30 16:29:29.155 23814 24141 E c       : 	at ta3.run(SourceFile:87)

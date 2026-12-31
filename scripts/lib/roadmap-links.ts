@@ -124,6 +124,7 @@ export function linkProblems(product: string, only?: { feature: string; platform
       if (only && only.platform !== platform) continue;
       if (!listed(feature, platform)) continue;
       const mine = all.filter(r => r.platform === platform), at = { feature, platform };
+      if (rj?.[platform]?.standalone === true) continue;   // kept apart from every version on purpose (boards.ts › standalone)
       const link = planned(feature, platform);
       if (!link) {
         const suggest = suggestFor(feature, platform, mine, rj);

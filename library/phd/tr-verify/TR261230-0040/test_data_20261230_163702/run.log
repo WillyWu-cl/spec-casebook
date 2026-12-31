@@ -1,0 +1,14 @@
+{'i': 2, 'att': 1, 'res': 'submitted', 'match': 0.0, 'upload': 'Upload 1 Photo', 'custom': False, 'filled': None, 'cost': '8', 'before': 143, 'nav': 11, 't': '16:47:50'}
+{'i': 3, 'att': 1, 'res': 'submitted', 'match': 0.0, 'upload': 'Upload 1 Photo', 'custom': False, 'filled': None, 'cost': '8', 'before': 135, 'nav': 11, 't': '16:48:59'}
+{'i': 4, 'att': 1, 'res': 'submitted', 'match': 0.0, 'upload': 'Upload 1 Photo', 'custom': False, 'filled': None, 'cost': '8', 'before': 127, 'nav': 11, 't': '16:50:09'}
+{'i': 5, 'att': 1, 'res': 'submitted', 'match': 0.0, 'upload': 'Upload \u20661\u2069 – \u20664\u2069 Photos', 'custom': True, 'filled': ['Cheers Willow'], 'cost': '8', 'before': 119, 'nav': 11, 't': '16:51:36'}
+{'i': 6, 'att': 1, 'res': 'TOOL: tile not opened', 't': '16:52:06'}
+{'i': 6, 'att': 2, 'res': 'TOOL: tile not opened', 't': '16:52:32'}
+
+  File "C:\Users\willy_wu\Desktop\Agent\spec-casebook\library\phd\tr-verify\TR261230-0040\test_data_20261230_163702\tools\batch.py", line 110, in <module>
+    r=run(i,att)
+      ^^^^^^^^^^
+  File "C:\Users\willy_wu\Desktop\Agent\spec-casebook\library\phd\tr-verify\TR261230-0040\test_data_20261230_163702\tools\batch.py", line 87, in run
+    if b0 is not None and b0<int(cost or 8): log(i=i,res='STOP low credits',bal=b0); return 'stop'
+                             ^^^^^^^^^^^^^^
+

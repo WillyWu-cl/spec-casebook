@@ -1,0 +1,1056 @@
+{
+ "tested_feature": "Launcher seasonal banner new content (AI Creative Studio styles + Image to Video template)",
+ "test_start_point": "Launcher (Home tab) > Christmas Collection / Meet Me in 2027 section > View all",
+ "test_time_limit": "none set; actual 13:04-14:20 (about 76 min incl. TR/sheet reading and credit top-up; generation itself 13:51-14:10)",
+ "test_strategy_summary": "Read TR261224-0030 and the PhDM AIGC Record sheet (yellow rows = new). Reached every new item from the Launcher seasonal banner detail page, verified the deeplink style_guid in logcat (ActionRouter) against the sheet before generating, generated one output per item with one source photo, checked each output against the template preview, and reconciled credits and output count.",
+ "functional_vs_ux_balance_summary": "Mainly functional (item reachable, correct style opened, generation charged and completed, style applied); light UX notes on the flow.",
+ "all_step_records": [
+  {
+   "step_id": "S001",
+   "elapsed_time": "13:51:32 -> ",
+   "current_scope": "Launcher seasonal banner new content (AI Creative Studio styles + Image to Video template) > Christmas > Holiday Snap (Cozy-Holiday-Snap) [Style_40286_Dyn-Portrait-Cozy-Holiday-Snap_Gemini]",
+   "foreground_window": "com.cyberlink.photodirector (PhotoDirector Android 20.19.7, Test Server) on Galaxy S23 SM-S9110 (RFCW2198L7B)",
+   "screenshot": "X1_result.png",
+   "screenshot_metadata": "X1_result.png.json",
+   "visible_main_entries": [
+    "Launcher seasonal banner sections",
+    "View all detail page category tabs",
+    "Style page (template preview, Upload 1-4 Photos, Generate)"
+   ],
+   "candidate_actions": [
+    "tap new item tile",
+    "add photo",
+    "Generate",
+    "wait in My AI Artwork"
+   ],
+   "chosen_action": "Select template 'Holiday Snap (Cozy-Holiday-Snap) [Style_40286_Dyn-Portrait-Cozy-Holiday-Snap_Gemini]' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Christmas'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Holiday Snap (Cozy-Holiday-Snap) [Style_40286_Dyn-Portrait-Cozy-Holiday-Snap_Gemini]'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Holiday Snap (Cozy-Holiday-Snap) [Style_40286_Dyn-Portrait-Cozy-Holiday-Snap_Gemini]'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Holiday Snap (Cozy-Holiday-Snap) [Style_40286_Dyn-Portrait-Cozy-Holiday-Snap_Gemini]' Christmas template",
+   "why_this_is_high_probability": "TR261224-0030 adds these items to the Launcher; a user reaches them from the seasonal banner section, exactly the path tested.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Holiday Snap (Cozy-Holiday-Snap) [Style_40286_Dyn-Portrait-Cozy-Holiday-Snap_Gemini]'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = QA tester's own frontal portrait (picker row 2 middle); X4 used a full-body suit photo after two rejections, ledger = 200",
+   "after_state": "result page with a new item; ledger = 192",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8 (Creative Studio) / 20 (Image to Video Xmas Globe, 5 s).",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8 (Creative Studio) / 20 (Image to Video Xmas Globe, 5 s)",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "X1_result.png"
+   ],
+   "reviewer_notes": "Open the item's _result.png (newest top-left tile in My AI Artwork) and compare with its _entry.png template preview: 'Holiday Snap (Cozy-Holiday-Snap) [Style_40286_Dyn-Portrait-Cozy-Holiday-Snap_Gemini]'.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "n/a (generation feature, no undo)",
+   "save_or_export_validation": "Outputs kept in My AI Artwork; the I2V video was saved to the gallery and pulled (X4_xmas_globe.mp4).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Launcher seasonal banner new content (AI Creative Studio styles + Image to Video template) > Christmas > Holiday Snap (Cozy-Holiday-Snap) [Style_40286_Dyn-Portrait-Cozy-Holiday-Snap_Gemini]",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "13:51:32",
+     "t_end": "",
+     "result": "ok",
+     "ledger_before": 200,
+     "ledger_after": 192,
+     "ledger_delta": -8,
+     "state": "ok",
+     "duration_s": 45,
+     "action_url": "/navigate/page?name=ai_creative_studio&style_guid=Style_40286_Dyn-Portrait-Cozy-Holiday-Snap_Gemini",
+     "screen_text": "",
+     "note": "manual first pass (flow discovery)"
+    }
+   ]
+  },
+  {
+   "step_id": "S002",
+   "elapsed_time": "13:54:18 -> ",
+   "current_scope": "Launcher seasonal banner new content (AI Creative Studio styles + Image to Video template) > Christmas > Crimson Christmas [Style_40296_Dyn-Creative-Crimson-Christmas_Gemini]",
+   "foreground_window": "com.cyberlink.photodirector (PhotoDirector Android 20.19.7, Test Server) on Galaxy S23 SM-S9110 (RFCW2198L7B)",
+   "screenshot": "X2_result_tile.png",
+   "screenshot_metadata": "X2_result_tile.png.json",
+   "visible_main_entries": [
+    "Launcher seasonal banner sections",
+    "View all detail page category tabs",
+    "Style page (template preview, Upload 1-4 Photos, Generate)"
+   ],
+   "candidate_actions": [
+    "tap new item tile",
+    "add photo",
+    "Generate",
+    "wait in My AI Artwork"
+   ],
+   "chosen_action": "Select template 'Crimson Christmas [Style_40296_Dyn-Creative-Crimson-Christmas_Gemini]' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Christmas'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Crimson Christmas [Style_40296_Dyn-Creative-Crimson-Christmas_Gemini]'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Crimson Christmas [Style_40296_Dyn-Creative-Crimson-Christmas_Gemini]'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Crimson Christmas [Style_40296_Dyn-Creative-Crimson-Christmas_Gemini]' Christmas template",
+   "why_this_is_high_probability": "TR261224-0030 adds these items to the Launcher; a user reaches them from the seasonal banner section, exactly the path tested.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Crimson Christmas [Style_40296_Dyn-Creative-Crimson-Christmas_Gemini]'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = QA tester's own frontal portrait (picker row 2 middle); X4 used a full-body suit photo after two rejections, ledger = 192",
+   "after_state": "result page with a new item; ledger = 184",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8 (Creative Studio) / 20 (Image to Video Xmas Globe, 5 s).",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8 (Creative Studio) / 20 (Image to Video Xmas Globe, 5 s)",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "X2_entry.png",
+    "X2_result.png",
+    "X2_result_tile.png"
+   ],
+   "reviewer_notes": "Open the item's _result.png (newest top-left tile in My AI Artwork) and compare with its _entry.png template preview: 'Crimson Christmas [Style_40296_Dyn-Creative-Crimson-Christmas_Gemini]'.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "n/a (generation feature, no undo)",
+   "save_or_export_validation": "Outputs kept in My AI Artwork; the I2V video was saved to the gallery and pulled (X4_xmas_globe.mp4).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Launcher seasonal banner new content (AI Creative Studio styles + Image to Video template) > Christmas > Crimson Christmas [Style_40296_Dyn-Creative-Crimson-Christmas_Gemini]",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "13:54:18",
+     "t_end": "",
+     "result": "ok",
+     "ledger_before": 192,
+     "ledger_after": 184,
+     "ledger_delta": -8,
+     "state": "ok",
+     "duration_s": 38,
+     "action_url": "/navigate/page?name=ai_creative_studio&style_guid=Style_40296_Dyn-Creative-Crimson-Christmas_Gemini",
+     "screen_text": "",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "step_id": "S003",
+   "elapsed_time": "13:55:41 -> ",
+   "current_scope": "Launcher seasonal banner new content (AI Creative Studio styles + Image to Video template) > Christmas > Christmas Pajama Card [Style_40300_Creative-Christmas-Pajama-Card_Gemini]",
+   "foreground_window": "com.cyberlink.photodirector (PhotoDirector Android 20.19.7, Test Server) on Galaxy S23 SM-S9110 (RFCW2198L7B)",
+   "screenshot": "X3_result.png",
+   "screenshot_metadata": "X3_result.png.json",
+   "visible_main_entries": [
+    "Launcher seasonal banner sections",
+    "View all detail page category tabs",
+    "Style page (template preview, Upload 1-4 Photos, Generate)"
+   ],
+   "candidate_actions": [
+    "tap new item tile",
+    "add photo",
+    "Generate",
+    "wait in My AI Artwork"
+   ],
+   "chosen_action": "Select template 'Christmas Pajama Card [Style_40300_Creative-Christmas-Pajama-Card_Gemini]' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Christmas'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Christmas Pajama Card [Style_40300_Creative-Christmas-Pajama-Card_Gemini]'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Christmas Pajama Card [Style_40300_Creative-Christmas-Pajama-Card_Gemini]'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Christmas Pajama Card [Style_40300_Creative-Christmas-Pajama-Card_Gemini]' Christmas template",
+   "why_this_is_high_probability": "TR261224-0030 adds these items to the Launcher; a user reaches them from the seasonal banner section, exactly the path tested.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Christmas Pajama Card [Style_40300_Creative-Christmas-Pajama-Card_Gemini]'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = QA tester's own frontal portrait (picker row 2 middle); X4 used a full-body suit photo after two rejections, ledger = 184",
+   "after_state": "result page with a new item; ledger = 176",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8 (Creative Studio) / 20 (Image to Video Xmas Globe, 5 s).",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8 (Creative Studio) / 20 (Image to Video Xmas Globe, 5 s)",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "X3_entry.png",
+    "X3_result.png"
+   ],
+   "reviewer_notes": "Open the item's _result.png (newest top-left tile in My AI Artwork) and compare with its _entry.png template preview: 'Christmas Pajama Card [Style_40300_Creative-Christmas-Pajama-Card_Gemini]'.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "n/a (generation feature, no undo)",
+   "save_or_export_validation": "Outputs kept in My AI Artwork; the I2V video was saved to the gallery and pulled (X4_xmas_globe.mp4).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Launcher seasonal banner new content (AI Creative Studio styles + Image to Video template) > Christmas > Christmas Pajama Card [Style_40300_Creative-Christmas-Pajama-Card_Gemini]",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "13:55:41",
+     "t_end": "",
+     "result": "ok",
+     "ledger_before": 184,
+     "ledger_after": 176,
+     "ledger_delta": -8,
+     "state": "ok",
+     "duration_s": 28,
+     "action_url": "/navigate/page?name=ai_creative_studio&style_guid=Style_40300_Creative-Christmas-Pajama-Card_Gemini",
+     "screen_text": "",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "step_id": "S004",
+   "elapsed_time": "14:07:10 -> ",
+   "current_scope": "Launcher seasonal banner new content (AI Creative Studio styles + Image to Video template) > Christmas > Xmas Globe (Image to Video) [Example_474_Xmas-Globe]",
+   "foreground_window": "com.cyberlink.photodirector (PhotoDirector Android 20.19.7, Test Server) on Galaxy S23 SM-S9110 (RFCW2198L7B)",
+   "screenshot": "X4_xmas_globe.mp4",
+   "screenshot_metadata": "X4_xmas_globe.mp4.json",
+   "visible_main_entries": [
+    "Launcher seasonal banner sections",
+    "View all detail page category tabs",
+    "Style page (template preview, Upload 1-4 Photos, Generate)"
+   ],
+   "candidate_actions": [
+    "tap new item tile",
+    "add photo",
+    "Generate",
+    "wait in My AI Artwork"
+   ],
+   "chosen_action": "Select template 'Xmas Globe (Image to Video) [Example_474_Xmas-Globe]' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'Christmas'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Xmas Globe (Image to Video) [Example_474_Xmas-Globe]'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Xmas Globe (Image to Video) [Example_474_Xmas-Globe]'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Xmas Globe (Image to Video) [Example_474_Xmas-Globe]' Christmas template",
+   "why_this_is_high_probability": "TR261224-0030 adds these items to the Launcher; a user reaches them from the seasonal banner section, exactly the path tested.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Xmas Globe (Image to Video) [Example_474_Xmas-Globe]'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = QA tester's own frontal portrait (picker row 2 middle); X4 used a full-body suit photo after two rejections, ledger = 136",
+   "after_state": "result page with a new item; ledger = 116",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8 (Creative Studio) / 20 (Image to Video Xmas Globe, 5 s).",
+   "actual_result": "Completed, new output shown, ledger -20.",
+   "functional_expected_state_change": "output count +1, ledger -8 (Creative Studio) / 20 (Image to Video Xmas Globe, 5 s)",
+   "functional_actual_state_change": "ledger_delta=-20, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "X4_entry.png",
+    "X4_after_generate.png",
+    "X4_a2_after_generate.png",
+    "X4_frames.png",
+    "X4_xmas_globe.mp4"
+   ],
+   "reviewer_notes": "Open the item's _result.png (newest top-left tile in My AI Artwork) and compare with its _entry.png template preview: 'Xmas Globe (Image to Video) [Example_474_Xmas-Globe]'.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "n/a (generation feature, no undo)",
+   "save_or_export_validation": "Outputs kept in My AI Artwork; the I2V video was saved to the gallery and pulled (X4_xmas_globe.mp4).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "retried 3 times; outcomes: ['input_rejected', 'input_rejected', 'ok']",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "re-entered the feature page and regenerated",
+   "coverage_entry_updated": "Launcher seasonal banner new content (AI Creative Studio styles + Image to Video template) > Christmas > Xmas Globe (Image to Video) [Example_474_Xmas-Globe]",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "14:05:29",
+     "t_end": "",
+     "result": "input_rejected",
+     "ledger_before": 136,
+     "ledger_after": 136,
+     "ledger_delta": null,
+     "state": "input_rejected",
+     "duration_s": null,
+     "action_url": "",
+     "screen_text": "Please choose another photo | The uploaded image should meet the image requirements | Avoid: Overly Large Face",
+     "note": "pre-submit photo validation; no charge; same photo accepted by all 8 Creative Studio styles"
+    },
+    {
+     "t_start": "14:06:32",
+     "t_end": "",
+     "result": "input_rejected",
+     "ledger_before": 136,
+     "ledger_after": 136,
+     "ledger_delta": null,
+     "state": "input_rejected",
+     "duration_s": null,
+     "action_url": "",
+     "screen_text": "Please choose another photo | Avoid: Overly Large Face",
+     "note": "half-body selfie (cherry blossoms) also rejected; no charge"
+    },
+    {
+     "t_start": "14:07:10",
+     "t_end": "",
+     "result": "ok",
+     "ledger_before": 136,
+     "ledger_after": 116,
+     "ledger_delta": -20,
+     "state": "ok",
+     "duration_s": 180,
+     "action_url": "/navigate/page?name=image_to_video&style_guid=Example_474_Xmas-Globe",
+     "screen_text": "",
+     "note": "full-body photo accepted"
+    }
+   ]
+  },
+  {
+   "step_id": "S005",
+   "elapsed_time": "13:56:57 -> ",
+   "current_scope": "Launcher seasonal banner new content (AI Creative Studio styles + Image to Video template) > NewYear2027 > Warm Spark [Style_40323_Portrait-Warm-Spark_Gemini]",
+   "foreground_window": "com.cyberlink.photodirector (PhotoDirector Android 20.19.7, Test Server) on Galaxy S23 SM-S9110 (RFCW2198L7B)",
+   "screenshot": "N1_result.png",
+   "screenshot_metadata": "N1_result.png.json",
+   "visible_main_entries": [
+    "Launcher seasonal banner sections",
+    "View all detail page category tabs",
+    "Style page (template preview, Upload 1-4 Photos, Generate)"
+   ],
+   "candidate_actions": [
+    "tap new item tile",
+    "add photo",
+    "Generate",
+    "wait in My AI Artwork"
+   ],
+   "chosen_action": "Select template 'Warm Spark [Style_40323_Portrait-Warm-Spark_Gemini]' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'NewYear2027'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Warm Spark [Style_40323_Portrait-Warm-Spark_Gemini]'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Warm Spark [Style_40323_Portrait-Warm-Spark_Gemini]'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Warm Spark [Style_40323_Portrait-Warm-Spark_Gemini]' NewYear2027 template",
+   "why_this_is_high_probability": "TR261224-0030 adds these items to the Launcher; a user reaches them from the seasonal banner section, exactly the path tested.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Warm Spark [Style_40323_Portrait-Warm-Spark_Gemini]'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = same frontal portrait, ledger = 176",
+   "after_state": "result page with a new item; ledger = 168",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8 (Creative Studio) / 20 (Image to Video Xmas Globe, 5 s).",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8 (Creative Studio) / 20 (Image to Video Xmas Globe, 5 s)",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "N1_entry.png",
+    "N1_result.png"
+   ],
+   "reviewer_notes": "Open the item's _result.png (newest top-left tile in My AI Artwork) and compare with its _entry.png template preview: 'Warm Spark [Style_40323_Portrait-Warm-Spark_Gemini]'.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "n/a (generation feature, no undo)",
+   "save_or_export_validation": "Outputs kept in My AI Artwork; the I2V video was saved to the gallery and pulled (X4_xmas_globe.mp4).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Launcher seasonal banner new content (AI Creative Studio styles + Image to Video template) > NewYear2027 > Warm Spark [Style_40323_Portrait-Warm-Spark_Gemini]",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "13:56:57",
+     "t_end": "",
+     "result": "ok",
+     "ledger_before": 176,
+     "ledger_after": 168,
+     "ledger_delta": -8,
+     "state": "ok",
+     "duration_s": 33,
+     "action_url": "/navigate/page?name=ai_creative_studio&style_guid=Style_40323_Portrait-Warm-Spark_Gemini",
+     "screen_text": "",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "step_id": "S006",
+   "elapsed_time": "13:58:15 -> ",
+   "current_scope": "Launcher seasonal banner new content (AI Creative Studio styles + Image to Video template) > NewYear2027 > Flash Party [Style_40324_Portrait-Flash-Party_Gemini]",
+   "foreground_window": "com.cyberlink.photodirector (PhotoDirector Android 20.19.7, Test Server) on Galaxy S23 SM-S9110 (RFCW2198L7B)",
+   "screenshot": "N2_result.png",
+   "screenshot_metadata": "N2_result.png.json",
+   "visible_main_entries": [
+    "Launcher seasonal banner sections",
+    "View all detail page category tabs",
+    "Style page (template preview, Upload 1-4 Photos, Generate)"
+   ],
+   "candidate_actions": [
+    "tap new item tile",
+    "add photo",
+    "Generate",
+    "wait in My AI Artwork"
+   ],
+   "chosen_action": "Select template 'Flash Party [Style_40324_Portrait-Flash-Party_Gemini]' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'NewYear2027'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Flash Party [Style_40324_Portrait-Flash-Party_Gemini]'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Flash Party [Style_40324_Portrait-Flash-Party_Gemini]'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Flash Party [Style_40324_Portrait-Flash-Party_Gemini]' NewYear2027 template",
+   "why_this_is_high_probability": "TR261224-0030 adds these items to the Launcher; a user reaches them from the seasonal banner section, exactly the path tested.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Flash Party [Style_40324_Portrait-Flash-Party_Gemini]'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = same frontal portrait, ledger = 168",
+   "after_state": "result page with a new item; ledger = 160",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8 (Creative Studio) / 20 (Image to Video Xmas Globe, 5 s).",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8 (Creative Studio) / 20 (Image to Video Xmas Globe, 5 s)",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "N2_entry.png",
+    "N2_result.png"
+   ],
+   "reviewer_notes": "Open the item's _result.png (newest top-left tile in My AI Artwork) and compare with its _entry.png template preview: 'Flash Party [Style_40324_Portrait-Flash-Party_Gemini]'.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "n/a (generation feature, no undo)",
+   "save_or_export_validation": "Outputs kept in My AI Artwork; the I2V video was saved to the gallery and pulled (X4_xmas_globe.mp4).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Launcher seasonal banner new content (AI Creative Studio styles + Image to Video template) > NewYear2027 > Flash Party [Style_40324_Portrait-Flash-Party_Gemini]",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "13:58:15",
+     "t_end": "",
+     "result": "ok",
+     "ledger_before": 168,
+     "ledger_after": 160,
+     "ledger_delta": -8,
+     "state": "ok",
+     "duration_s": 42,
+     "action_url": "/navigate/page?name=ai_creative_studio&style_guid=Style_40324_Portrait-Flash-Party_Gemini",
+     "screen_text": "",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "step_id": "S007",
+   "elapsed_time": "13:59:43 -> ",
+   "current_scope": "Launcher seasonal banner new content (AI Creative Studio styles + Image to Video template) > NewYear2027 > Luminous Pop [Style_40315_Portrait-Luminous-Pop_Gemini]",
+   "foreground_window": "com.cyberlink.photodirector (PhotoDirector Android 20.19.7, Test Server) on Galaxy S23 SM-S9110 (RFCW2198L7B)",
+   "screenshot": "N3_result.png",
+   "screenshot_metadata": "N3_result.png.json",
+   "visible_main_entries": [
+    "Launcher seasonal banner sections",
+    "View all detail page category tabs",
+    "Style page (template preview, Upload 1-4 Photos, Generate)"
+   ],
+   "candidate_actions": [
+    "tap new item tile",
+    "add photo",
+    "Generate",
+    "wait in My AI Artwork"
+   ],
+   "chosen_action": "Select template 'Luminous Pop [Style_40315_Portrait-Luminous-Pop_Gemini]' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'NewYear2027'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Luminous Pop [Style_40315_Portrait-Luminous-Pop_Gemini]'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Luminous Pop [Style_40315_Portrait-Luminous-Pop_Gemini]'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Luminous Pop [Style_40315_Portrait-Luminous-Pop_Gemini]' NewYear2027 template",
+   "why_this_is_high_probability": "TR261224-0030 adds these items to the Launcher; a user reaches them from the seasonal banner section, exactly the path tested.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Luminous Pop [Style_40315_Portrait-Luminous-Pop_Gemini]'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = same frontal portrait, ledger = 160",
+   "after_state": "result page with a new item; ledger = 152",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8 (Creative Studio) / 20 (Image to Video Xmas Globe, 5 s).",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8 (Creative Studio) / 20 (Image to Video Xmas Globe, 5 s)",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "N3_entry.png",
+    "N3_result.png"
+   ],
+   "reviewer_notes": "Open the item's _result.png (newest top-left tile in My AI Artwork) and compare with its _entry.png template preview: 'Luminous Pop [Style_40315_Portrait-Luminous-Pop_Gemini]'.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "n/a (generation feature, no undo)",
+   "save_or_export_validation": "Outputs kept in My AI Artwork; the I2V video was saved to the gallery and pulled (X4_xmas_globe.mp4).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Launcher seasonal banner new content (AI Creative Studio styles + Image to Video template) > NewYear2027 > Luminous Pop [Style_40315_Portrait-Luminous-Pop_Gemini]",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "13:59:43",
+     "t_end": "",
+     "result": "ok",
+     "ledger_before": 160,
+     "ledger_after": 152,
+     "ledger_delta": -8,
+     "state": "ok",
+     "duration_s": 50,
+     "action_url": "/navigate/page?name=ai_creative_studio&style_guid=Style_40315_Portrait-Luminous-Pop_Gemini",
+     "screen_text": "",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "step_id": "S008",
+   "elapsed_time": "14:01:20 -> ",
+   "current_scope": "Launcher seasonal banner new content (AI Creative Studio styles + Image to Video template) > NewYear2027 > Golden Countdown [Style_40311_Portrait-Golden-Countdown_Gemini]",
+   "foreground_window": "com.cyberlink.photodirector (PhotoDirector Android 20.19.7, Test Server) on Galaxy S23 SM-S9110 (RFCW2198L7B)",
+   "screenshot": "N4_result.png",
+   "screenshot_metadata": "N4_result.png.json",
+   "visible_main_entries": [
+    "Launcher seasonal banner sections",
+    "View all detail page category tabs",
+    "Style page (template preview, Upload 1-4 Photos, Generate)"
+   ],
+   "candidate_actions": [
+    "tap new item tile",
+    "add photo",
+    "Generate",
+    "wait in My AI Artwork"
+   ],
+   "chosen_action": "Select template 'Golden Countdown [Style_40311_Portrait-Golden-Countdown_Gemini]' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'NewYear2027'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Golden Countdown [Style_40311_Portrait-Golden-Countdown_Gemini]'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Golden Countdown [Style_40311_Portrait-Golden-Countdown_Gemini]'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Golden Countdown [Style_40311_Portrait-Golden-Countdown_Gemini]' NewYear2027 template",
+   "why_this_is_high_probability": "TR261224-0030 adds these items to the Launcher; a user reaches them from the seasonal banner section, exactly the path tested.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Golden Countdown [Style_40311_Portrait-Golden-Countdown_Gemini]'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = same frontal portrait, ledger = 152",
+   "after_state": "result page with a new item; ledger = 144",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8 (Creative Studio) / 20 (Image to Video Xmas Globe, 5 s).",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8 (Creative Studio) / 20 (Image to Video Xmas Globe, 5 s)",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "N4_entry.png",
+    "N4_result.png"
+   ],
+   "reviewer_notes": "Open the item's _result.png (newest top-left tile in My AI Artwork) and compare with its _entry.png template preview: 'Golden Countdown [Style_40311_Portrait-Golden-Countdown_Gemini]'.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "n/a (generation feature, no undo)",
+   "save_or_export_validation": "Outputs kept in My AI Artwork; the I2V video was saved to the gallery and pulled (X4_xmas_globe.mp4).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Launcher seasonal banner new content (AI Creative Studio styles + Image to Video template) > NewYear2027 > Golden Countdown [Style_40311_Portrait-Golden-Countdown_Gemini]",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "14:01:20",
+     "t_end": "",
+     "result": "ok",
+     "ledger_before": 152,
+     "ledger_after": 144,
+     "ledger_delta": -8,
+     "state": "ok",
+     "duration_s": 47,
+     "action_url": "/navigate/page?name=ai_creative_studio&style_guid=Style_40311_Portrait-Golden-Countdown_Gemini",
+     "screen_text": "",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "step_id": "S009",
+   "elapsed_time": "14:02:52 -> ",
+   "current_scope": "Launcher seasonal banner new content (AI Creative Studio styles + Image to Video template) > NewYear2027 > Crimson Gala [Style_40306_Creative-Crimson-Gala_Gemini]",
+   "foreground_window": "com.cyberlink.photodirector (PhotoDirector Android 20.19.7, Test Server) on Galaxy S23 SM-S9110 (RFCW2198L7B)",
+   "screenshot": "N5_result.png",
+   "screenshot_metadata": "N5_result.png.json",
+   "visible_main_entries": [
+    "Launcher seasonal banner sections",
+    "View all detail page category tabs",
+    "Style page (template preview, Upload 1-4 Photos, Generate)"
+   ],
+   "candidate_actions": [
+    "tap new item tile",
+    "add photo",
+    "Generate",
+    "wait in My AI Artwork"
+   ],
+   "chosen_action": "Select template 'Crimson Gala [Style_40306_Creative-Crimson-Gala_Gemini]' then submit generation",
+   "action_sequence": [
+    {
+     "target": "group tab 'NewYear2027'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "scroll grid to 'Crimson Gala [Style_40306_Creative-Crimson-Gala_Gemini]'",
+     "wait_seconds": 1.0
+    },
+    {
+     "target": "tile 'Crimson Gala [Style_40306_Creative-Crimson-Gala_Gemini]'",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "Generate",
+     "coordinate": "resolved from live dump"
+    },
+    {
+     "target": "wait for busy marker to clear",
+     "wait_seconds": 20
+    },
+    {
+     "target": "back control on result page",
+     "coordinate": "resolved from live dump"
+    }
+   ],
+   "user_intent": "Produce one output with the 'Crimson Gala [Style_40306_Creative-Crimson-Gala_Gemini]' NewYear2027 template",
+   "why_this_is_high_probability": "TR261224-0030 adds these items to the Launcher; a user reaches them from the seasonal banner section, exactly the path tested.",
+   "primary_validation_focus": "Functional correctness",
+   "functional_intent": "Confirm the selected template is actually submitted, produces an output, charges the expected cost and returns cleanly to the feature page.",
+   "functional_risk": "template not applied / generation fails / charged without output / return path loses the source asset",
+   "ux_risk": "none observed",
+   "target_element": "template 'Crimson Gala [Style_40306_Creative-Crimson-Gala_Gemini]'",
+   "target_center_coordinate": "re-resolved from the live UI dump before every tap",
+   "input_text_or_value": null,
+   "before_state": "feature page, source asset = same frontal portrait, ledger = 144",
+   "after_state": "result page with a new item; ledger = 136",
+   "expected_result": "Generation completes, a new output appears, ledger drops by 8 (Creative Studio) / 20 (Image to Video Xmas Globe, 5 s).",
+   "actual_result": "Completed, new output shown, ledger -8.",
+   "functional_expected_state_change": "output count +1, ledger -8 (Creative Studio) / 20 (Image to Video Xmas Globe, 5 s)",
+   "functional_actual_state_change": "ledger_delta=-8, final state=ok",
+   "verification_method": "Poll the UI hierarchy until the busy marker clears; read the ledger before and after on the feature page; capture a result screenshot; cross-check the total output count against the total number of charges at the end of the run.",
+   "verification_status": "verified",
+   "verification_evidence_files": [
+    "N5_entry.png",
+    "N5_result.png"
+   ],
+   "reviewer_notes": "Open the item's _result.png (newest top-left tile in My AI Artwork) and compare with its _entry.png template preview: 'Crimson Gala [Style_40306_Creative-Crimson-Gala_Gemini]'.",
+   "data_or_content_changed": true,
+   "preview_or_output_changed": true,
+   "undo_redo_validation": "n/a (generation feature, no undo)",
+   "save_or_export_validation": "Outputs kept in My AI Artwork; the I2V video was saved to the gallery and pulled (X4_xmas_globe.mp4).",
+   "state_persistence_validation": "Source asset, group tab and ledger persisted across the return navigation.",
+   "error_handling_validation": "no error encountered",
+   "functional_pass_fail": "pass",
+   "ux_pass_fail": "pass",
+   "can_user_understand_next_step": true,
+   "is_user_likely_to_get_lost_here": false,
+   "issue_found_or_not": false,
+   "issue_type": "",
+   "severity": "",
+   "linked_issue_ids": [],
+   "recovery_action_if_any": "",
+   "coverage_entry_updated": "Launcher seasonal banner new content (AI Creative Studio styles + Image to Video template) > NewYear2027 > Crimson Gala [Style_40306_Creative-Crimson-Gala_Gemini]",
+   "coverage_status": "covered",
+   "attempts_detail": [
+    {
+     "t_start": "14:02:52",
+     "t_end": "",
+     "result": "ok",
+     "ledger_before": 144,
+     "ledger_after": 136,
+     "ledger_delta": -8,
+     "state": "ok",
+     "duration_s": 41,
+     "action_url": "/navigate/page?name=ai_creative_studio&style_guid=Style_40306_Creative-Crimson-Gala_Gemini",
+     "screen_text": "",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "coverage_entry_list": [
+  "Launcher > Christmas Collection > View all > item 1 (Holiday Snap (Cozy-Holiday-Snap))",
+  "Launcher > Christmas Collection > View all > item 2 (Crimson Christmas)",
+  "Launcher > Christmas Collection > View all > item 3 (Christmas Pajama Card)",
+  "Launcher > Meet Me in 2027 > View all > item 1 (Warm Spark)",
+  "Launcher > Meet Me in 2027 > View all > item 2 (Flash Party)",
+  "Launcher > Meet Me in 2027 > View all > item 3 (Luminous Pop)",
+  "Launcher > Meet Me in 2027 > View all > item 4 (Golden Countdown)",
+  "Launcher > Meet Me in 2027 > View all > item 5 (Crimson Gala)",
+  "Launcher > Christmas Collection > View all > item 4 (Xmas Globe (Image to Video))",
+  "Launcher seasonal banner order (28 locales)",
+  "New category Meet Me in 2027 title translation (28 locales)"
+ ],
+ "covered_entry_list": [
+  "Launcher > Christmas Collection > View all > item 1 (Holiday Snap (Cozy-Holiday-Snap))",
+  "Launcher > Christmas Collection > View all > item 2 (Crimson Christmas)",
+  "Launcher > Christmas Collection > View all > item 3 (Christmas Pajama Card)",
+  "Launcher > Meet Me in 2027 > View all > item 1 (Warm Spark)",
+  "Launcher > Meet Me in 2027 > View all > item 2 (Flash Party)",
+  "Launcher > Meet Me in 2027 > View all > item 3 (Luminous Pop)",
+  "Launcher > Meet Me in 2027 > View all > item 4 (Golden Countdown)",
+  "Launcher > Meet Me in 2027 > View all > item 5 (Crimson Gala)",
+  "Launcher > Christmas Collection > View all > item 4 (Xmas Globe (Image to Video))",
+  "Launcher seasonal banner order (28 locales)",
+  "New category Meet Me in 2027 title translation (28 locales)"
+ ],
+ "blocked_inconclusive_skipped_list_with_reasons": [],
+ "visible_but_uncovered_important_entries": [
+  "X3 Christmas Pajama Card Customize text field was left Not set (default 'FROM: Ethan' rendered); custom text not tried.",
+  "Only 1 photo used on 1-4 photo multi-person templates (X1, X2)."
+ ],
+ "issues": [
+  {
+   "issue_id": "Q-1",
+   "title": "TR says Meet Me in 2027 adds 9 new items; sheet and app show 5",
+   "classification": "Content / TR description mismatch (question for PM, not an app defect)",
+   "severity": "Low",
+   "reproduction_path": "Launcher > Meet Me in 2027 > View all",
+   "evidence_steps": [
+    "N1-N5"
+   ],
+   "evidence_files": [
+    "meetme_tab_top.png"
+   ],
+   "reviewer_verification_notes": "meetme_tab_top.png shows 5 tiles; sheet tab 'Meet Me in 2027' rows 3-7 are the only rows; TR Issues item 4 says '9 new content items'."
+  }
+ ],
+ "issue_list": [
+  "TR says Meet Me in 2027 adds 9 new items; sheet and app show 5"
+ ],
+ "issue_classification_and_severity": [
+  {
+   "issue_id": "Q-1",
+   "title": "TR says Meet Me in 2027 adds 9 new items; sheet and app show 5",
+   "classification": "Content / TR description mismatch (question for PM, not an app defect)",
+   "severity": "Low"
+  }
+ ],
+ "functional_correctness_findings": [
+  "All 8 new AI Creative Studio styles opened the right style (logcat style_guid = sheet Content Guid), generated on the first attempt and applied the template look with the subject's face kept.",
+  "Image to Video Xmas Globe opened with the Xmas Globe template preselected and produced a 5.06 s 496x864 video with audio placing the subject inside a snow globe."
+ ],
+ "stability_and_performance_findings": [
+  "Creative Studio jobs finished in 28-50 s; I2V Xmas Globe about 3 min ('2 minutes remaining' estimate). No crash or freeze."
+ ],
+ "ui_ux_workflow_findings": [
+  "Image to Video rejects close-up portraits with 'Please choose another photo - Avoid: Overly Large Face' only after Generate is tapped (no charge); the same photo is accepted by all Creative Studio styles. Expected validation behaviour, noted for users.",
+  "My AI Artwork thumbnails can stay on loading spinners for 10-20 s after jobs finish (seen for X2 and the whole grid)."
+ ],
+ "content_localization_naming_findings": [
+  "Xmas Globe tile in the I2V template strip has no NEW badge while neighbouring Cat Mode On has one (observation only).",
+  "TR items 1-2: in all 28 app languages the Launcher shows Meet Me in 2027, Christmas Collection, Year-end Glam, Image Transitions, Creative Reels in the sheet's order with titles matching the Translation (NEW) sheet word for word (l10n/l10n_results.json). One tooling miss (scroll too short, 5th title not read) was fixed and the whole pass re-run."
+ ],
+ "places_where_general_users_are_most_likely_to_get_lost": [
+  "Users picking a selfie for Xmas Globe will be rejected twice without knowing what framing is accepted."
+ ],
+ "least_intuitive_entry_points": [],
+ "unclear_names_or_labels": [],
+ "obvious_functional_abnormalities": [],
+ "save_export_preview_or_output_findings": [
+  "I2V Save wrote /sdcard/DCIM/PhotoDirector/Video/2026-12-24-14-11-17-044.mp4."
+ ],
+ "undo_redo_reset_findings": [],
+ "gating_subscription_credits_findings": [
+  "Start balance 0 (Free, Test Server); bought 200 credits with the Google Play test card (test order, no charge). 8 x 8 + 1 x 20 = 84 charged; balance 200 -> 116 matches exactly. The two I2V rejections did not charge."
+ ],
+ "final_summary": "TR261224-0030: all 9 new launcher items (Christmas Collection 4, Meet Me in 2027 5) are reachable, open the correct content and generate correctly on Galaxy S23 / PHD 20.19.7. 9/9 passed, 8 on the first attempt; Xmas Globe needed a full-body photo (input validation, not a failure). Credits reconcile (84). One question for PM: TR says 9 items for Meet Me in 2027 but only 5 exist. TR items 1-2 (banner order, new category translation) pass in 28/28 languages. QR261224-0046 filed.",
+ "top_3_fix_recommendations": [
+  "Confirm with PM whether Meet Me in 2027 should have 9 items (TR) or 5 (sheet/app).",
+  "Consider telling I2V users the framing requirement before Generate (e.g. on the picker hint) to avoid repeated rejections.",
+  "n/a"
+ ],
+ "generation_run_statistics": {
+  "total_items_attempted": 9,
+  "per_group": {
+   "Christmas": 4,
+   "NewYear2027": 5
+  },
+  "succeeded": 9,
+  "succeeded_first_attempt": 8,
+  "succeeded_after_retry": [
+   {
+    "item": "Xmas Globe (Image to Video) [Example_474_Xmas-Globe]",
+    "group": "Christmas",
+    "attempts": 3
+   }
+  ],
+  "failed_after_max_attempts": [],
+  "billable_submissions": 9,
+  "ledger_reconciliation": {
+   "start": 200,
+   "end": 116,
+   "charged": 84,
+   "expected": "8 styles x 8 + 1 video x 20 = 84",
+   "match": true,
+   "outputs_in_my_ai_artwork": "Creative Studio newest 8 tiles = N5,N4,N3,N2,N1,X3,X2,X1; Image to Video newest = Xmas Globe"
+  }
+ }
+}

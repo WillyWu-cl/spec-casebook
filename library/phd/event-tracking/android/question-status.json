@@ -1,33 +1,33 @@
 {
   "Q-1": {
-    "state": "to-file",
+    "state": "determined",
     "by": "R1 (2026-12-14-r1, 20.19.5)",
-    "at": "2026-12-15",
-    "note": "The app sends OpenIntro_UpgradeVideo_Appear (seen in R0, 2026-12-14 11:00, before the clear); the sheet spells OpenIntro_upgradevideo_*, which breaks the naming rule. Its row TC-005 stayed Blocked (no previous-release APK), so the upgrade intro was not walked in R1. PM to confirm the app's spelling and fix the sheet. Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
+    "at": "2026-12-23",
+    "note": "KC features/spec-guidelines.md (user accepted 2026-12-23): event names are Feature_Element_Action with capitalised parts; the app's OpenIntro_UpgradeVideo_Appear is right, the sheet's OpenIntro_upgradevideo_* is a sheet error. Not sent to PM. Earlier: The app sends OpenIntro_UpgradeVideo_Appear (seen in R0, 2026-12-14 11:00, before the clear); the sheet spells OpenIntro_upgradevideo_*, which breaks the naming rule. Its row TC-005 stayed Blocked (no previous-release APK), so the upgrade intro was not walked in R1. PM to confirm the app's spelling and fix the sheet. Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
   },
   "Q-2": {
-    "state": "to-file",
+    "state": "determined",
     "by": "R1 (2026-12-14-r1, 20.19.5)",
-    "at": "2026-12-15",
-    "note": "The app sent feature=updateintro_new_user (R0, before the clear); the sheet lists update_intro_new_user. TC-004 is Blocked (observability): after pm clear nothing is logged until Test server is on (Q-11), so R1 could not read the new-user intro paywall. Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
+    "at": "2026-12-23",
+    "note": "Meg Chen comment on #b964da6831a3 2026-12-23: no change (updateintro_new_user stays). — Sent to PM Meg Chen in Knowledge Center 2026-12-23: #b964da6831a3 (https://rddf-app-kc.clt.gocyberlink.com/questions/b964da6831a3), waiting for her answer. Earlier: The app sent feature=updateintro_new_user (R0, before the clear); the sheet lists update_intro_new_user. TC-004 is Blocked (observability): after pm clear nothing is logged until Test server is on (Q-11), so R1 could not read the new-user intro paywall. Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
   },
   "Q-3": {
-    "state": "to-file",
+    "state": "determined",
     "by": "R1 (2026-12-14-r1, 20.19.5)",
-    "at": "2026-12-15",
-    "note": "TC-162 (Fail question): the app sends Account_Signin_Success {from:\"setting\"} to UMA and Mixpanel; the sheet's Account_SignIn_success breaks the naming rule. The app's name follows the rule; PM to rename the sheet row. Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
+    "at": "2026-12-23",
+    "note": "KC features/phdm-mixpanel-track.md (user accepted 2026-12-23): the spec names the event Account_Signin_Success, as the app sends; the sheet's Account_SignIn_success is a sheet error. TC-162 passes. Not sent to PM. Earlier: TC-162 (Fail question): the app sends Account_Signin_Success {from:\"setting\"} to UMA and Mixpanel; the sheet's Account_SignIn_success breaks the naming rule. The app's name follows the rule; PM to rename the sheet row. Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
   },
   "Q-4": {
-    "state": "not-reached",
+    "state": "determined",
     "by": "R1 (2026-12-14-r1, 20.19.5)",
-    "at": "2026-12-15",
-    "note": "TC-094 step 3: no PowerDirector promotion on the Save & Share page in R1 (an AdMob ad held the slot), so SavePage_Xpromo_Tap could not be sent. SavePage_Xpromo_Appear was seen once (R1-b, pdrm_install \"TRUE\")."
+    "at": "2026-12-23",
+    "note": "User 2026-12-23: does not matter (TC-094 step 3, SavePage_Xpromo_Tap): no action. Earlier: TC-094 step 3: no PowerDirector promotion on the Save & Share page in R1 (an AdMob ad held the slot), so SavePage_Xpromo_Tap could not be sent. SavePage_Xpromo_Appear was seen once (R1-b, pdrm_install \"TRUE\")."
   },
   "Q-5": {
-    "state": "not-reached",
+    "state": "determined",
     "by": "R1 (2026-12-14-r1, 20.19.5)",
-    "at": "2026-12-15",
-    "note": "TC-022 Blocked (test-data): no Launcher floating button on the Test server (campaign dated 2026 9/E)."
+    "at": "2026-12-23",
+    "note": "User 2026-12-23: does not matter (TC-022, Launcher floating button): no action. Earlier: TC-022 Blocked (test-data): no Launcher floating button on the Test server (campaign dated 2026 9/E)."
   },
   "Q-6": {
     "state": "determined",
@@ -36,22 +36,22 @@
     "note": "The app sends the param as from: SwipeCollage_Room_Appear {from:\"Launcher_TopBanner\" | \"Launcher_Shortcut\" | \"collage_room\"} (TC-100, TC-133), as the assumption says. log-check lists these as 「param not in the sheet」 only because the sheet row has no ParamName (TC-001's residual, not raised)."
   },
   "Q-7": {
-    "state": "to-file",
+    "state": "determined",
     "by": "R1 (2026-12-14-r1, 20.19.5)",
-    "at": "2026-12-15",
-    "note": "TC-011 (Fail question): Launcher_Shortcut_Tap sends shortcut=\"object_removal\", not the PHDM_Launcher_Shortcut_AI_Removal id its _Appear sends. Launcher_Content_Tap not reached (TC-017 Blocked). PM / RD to say which id form _Tap carries. Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
+    "at": "2026-12-23",
+    "note": "PM Meg Chen answered #446fbc9af5cf 2026-12-23 (promoted into features/phdm-mixpanel-track.md): Launcher_Shortcut_Appear and _Tap both send the feature name; Tap object_removal is right, Appear sending PHDM_Launcher_Shortcut_AI_Removal is wrong (RD to change). TC-011 Tap passes; the Appear value is a defect. Event definitions now live in KC, not the Google Sheet. — Sent to PM Meg Chen in Knowledge Center 2026-12-23: #446fbc9af5cf (https://rddf-app-kc.clt.gocyberlink.com/questions/446fbc9af5cf), waiting for her answer. Earlier: TC-011 (Fail question): Launcher_Shortcut_Tap sends shortcut=\"object_removal\", not the PHDM_Launcher_Shortcut_AI_Removal id its _Appear sends. Launcher_Content_Tap not reached (TC-017 Blocked). PM / RD to say which id form _Tap carries. Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
   },
   "Q-8": {
-    "state": "to-file",
+    "state": "pm-submitted",
     "by": "R1 (2026-12-14-r1, 20.19.5)",
-    "at": "2026-12-15",
-    "note": "Partly determined: Photo_User_Import carries the Photo_Result_Save params (the merge assumption holds; log-check does not merge them, TC-001 residual) and sends user_photo_portrait where the sheet says user_photo_potrait (TC-090). Still open: Custom style ids differ from the sheet (TC-041: Style_005_Custom_ChatGPT, Style_002_Custom_Gemini) and Photo_Tab_Appear / _Click send tab \"Quick Action\", not in the sheet (TC-090). Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
+    "at": "2026-12-23",
+    "note": "Meg Chen added 2026-12-23 17:07 on #cb1553424801: Custom style should carry the model version like ImageToVideo used_style (Model_Kling-3.0, Model_PixverseV6 …; templates Example_<no>_<name>), e.g. tell GPT-Image-2 / 2.5 / 2.6, Nano Banana 2 apart; RD to change, verify after. — TC-041 #cb1553424801 answered 2026-12-23: Meg asked RD (Jane Lai) to log Custom generation mode/model separately like Image to Video; RD to propose; no sheet change, verify after RD changes it. — Quick Action tab settled by KC (features/quick-actions.md: Quick Actions is the Edit Room's first tab; sheet omits it), TC-090 Pass. Custom style ids (TC-041) sent to PM Meg Chen 2026-12-23: #cb1553424801 (https://rddf-app-kc.clt.gocyberlink.com/questions/cb1553424801). Earlier: User 2026-12-23: the sheet's user_photo_potrait is a typo; the app's user_photo_portrait is right. Still open: Photo_Tab_Appear tab 'Quick Action' and Custom style ids (TC-041). Earlier: Partly determined: Photo_User_Import carries the Photo_Result_Save params (the merge assumption holds; log-check does not merge them, TC-001 residual) and sends user_photo_portrait where the sheet says user_photo_potrait (TC-090). Still open: Custom style ids differ from the sheet (TC-041: Style_005_Custom_ChatGPT, Style_002_Custom_Gemini) and Photo_Tab_Appear / _Click send tab \"Quick Action\", not in the sheet (TC-090). Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
   },
   "Q-9": {
-    "state": "to-file",
+    "state": "determined",
     "by": "R1 (2026-12-14-r1, 20.19.5)",
-    "at": "2026-12-15",
-    "note": "TC-121 Pass under the assumption: Artwork_Result_Save tab is the display name (「AI Creative Studio」, 「AI Try-On」, 「AI Group Shot」, 「Image to Video」), not $feature_name. PM to say which form is wanted. Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
+    "at": "2026-12-23",
+    "note": "User 2026-12-23: no eBug; verify TC-121 after RD changes it (「等改好再驗」). — PM Meg Chen answered #5deda74d16c2 2026-12-23 17:12: Artwork_Result_Save tab sends the feature code ($feature_name, e.g. ai_try_on), not the on-screen tab name; from Recent it sends the artwork's own feature code, not Recent. Meg tagged RD (Jane Lai) in KC to change it; her note to QA: RD handles it, no sheet change, verify after RD changes it. Current 20.19.7.1145 sends display names (S23 12:59:58 'AI Try-On', 13:02:04 'AI Creative Studio', 13:10:15 'AI Group Shot'; P8a 12:44:32 'AI Edit Agent'), so TC-121 fails against the answer. — Still no answer on #5deda74d16c2 (checked 2026-12-23 17:xx). — Sent to PM Meg Chen in Knowledge Center 2026-12-23: #5deda74d16c2 (https://rddf-app-kc.clt.gocyberlink.com/questions/5deda74d16c2), waiting for her answer. Earlier: TC-121 Pass under the assumption: Artwork_Result_Save tab is the display name (「AI Creative Studio」, 「AI Try-On」, 「AI Group Shot」, 「Image to Video」), not $feature_name. PM to say which form is wanted. Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
   },
   "Q-10": {
     "state": "not-reached",
@@ -60,16 +60,16 @@
     "note": "TC-136 bought the Annual test subscription with no free trial (trial false); no Monetize_Trial_Pay can fire in a run. The user cancelled the test subscription 2026-12-15."
   },
   "Q-11": {
-    "state": "to-file",
+    "state": "determined",
     "by": "R1 (2026-12-14-r1, 20.19.5)",
-    "at": "2026-12-15",
-    "note": "TC-004 Blocked (observability), confirmed: after pm clear the app runs on Production and logs no [PHD-A] line until 「Test server」 is turned on in the About debug dialog; no switch can be set before the first launch. RD to provide a way (log on Production, or a preset). Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
+    "at": "2026-12-23",
+    "note": "User 2026-12-23: after a reinstall, copy the PhotoDirector folder onto the phone by hand before the first launch; that skips turning Test server on by hand, so the new-user launch (TC-004) can be logged. REQ-013, knowledge I-112. Earlier: TC-004 Blocked (observability), confirmed: after pm clear the app runs on Production and logs no [PHD-A] line until 「Test server」 is turned on in the About debug dialog; no switch can be set before the first launch. RD to provide a way (log on Production, or a preset). Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
   },
   "Q-12": {
-    "state": "to-file",
+    "state": "determined",
     "by": "R1 (2026-12-14-r1, 20.19.5)",
-    "at": "2026-12-15",
-    "note": "TC-160 (Fail question): the rating dialog appears after an Edit Room save (2nd save of a session; also after exports in R1-b / R1-e) as 「Rate Us」 with 「Not Now」 / 「Totally!」 only, no stars and no feedback box: RatingDialog_Tap star \"0\" / \"5\", no RatingDialog_ResponseFeedback. Promote_App_* not found (TC-027 Blocked). Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
+    "at": "2026-12-23",
+    "note": "KC features/phd-mx-setting-rate-dialog-feedback-deeplink.md 2026 9E (user accepted 2026-12-23): the new star rating dialog (20.17.0) is shown only to users who never tapped the old dialog; the test phones had, so they get the old Rate Us dialog. Test TC-160 on a fresh install. Not sent to PM. Earlier: TC-160 (Fail question): the rating dialog appears after an Edit Room save (2nd save of a session; also after exports in R1-b / R1-e) as 「Rate Us」 with 「Not Now」 / 「Totally!」 only, no stars and no feedback box: RatingDialog_Tap star \"0\" / \"5\", no RatingDialog_ResponseFeedback. Promote_App_* not found (TC-027 Blocked). Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
   },
   "Q-13": {
     "state": "determined",
@@ -78,9 +78,15 @@
     "note": "TC-163 Pass: the app sends Firebase_RemoteConfig_Fetch {force:\"false\"} at each launch (36 lines in R1, UMA and Mixpanel). Information only; adding it to the sheet is PM's choice."
   },
   "Q-14": {
-    "state": "to-file",
+    "state": "determined",
     "by": "R1 (2026-12-14-r1, 20.19.5)",
-    "at": "2026-12-15",
-    "note": "TC-003 (Fail question): user properties (appearance_mode, push_authorized …) are set only on Mixpanel (setUserProperties at launch), never under [PHD-A][UMA], and subscription_paid_plan is never set. With Mixpanel ending 2026-12-31 they would be lost: PM / RD to say how UMA receives them. Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
+    "at": "2026-12-23",
+    "note": "User ruling 2026-12-23: UMA has no user-property setting, so user properties are sent only to Mixpanel (until 2027-01-01) by design; not a defect. TC-003 recorded Blocked (observability) on the recheck; the row needs a table change (REQ-013). Earlier: TC-003 (Fail question): user properties (appearance_mode, push_authorized …) are set only on Mixpanel (setUserProperties at launch), never under [PHD-A][UMA], and subscription_paid_plan is never set. With Mixpanel ending 2026-12-31 they would be lost: PM / RD to say how UMA receives them. Missing: the PM eBug; this wrap-up drafted only the Fail (defect) rows (orchestrator, 2026-12-15)."
+  },
+  "Q-15": {
+    "by": "table v2 (draft 20261223-112730)",
+    "note": "Meg Chen comment on #c1ca54406085 2026-12-23: no adjustment needed (AI Art feature value stays as sent). — Sent to PM Meg Chen in Knowledge Center 2026-12-23: #c1ca54406085 (https://rddf-app-kc.clt.gocyberlink.com/questions/c1ca54406085), waiting for her answer.",
+    "state": "determined",
+    "at": "2026-12-23"
   }
 }

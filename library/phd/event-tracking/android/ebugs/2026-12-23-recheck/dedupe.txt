@@ -1,0 +1,5 @@
+# Dedupe of the 2026-12-23 recheck batch: ecl_query.py dedupe upload/bodies.json --product "PhotoDirector Mobile for Android" (dedupe_raw.txt). No same-OS duplicate: both entries stay cards.
+# ISS-EVT-30: PHA262026P0258 (open) is AIMagicStudio_Feature_Appear missing for the same three tiles; this entry is the Tap event, new on 20.19.7.1145. Not a duplicate; cross-referenced in the QA note.
+# ISS-EVT-31: PHA262026P0274 (open) is video_duration in ms on the same event; PHA262026P0276 (open, stale from on the Settings paywall) is the same carry-over pattern on another event. PHA242024-0736 (closed, Makeup undo buttons), PHA262026P0131, PHA262026P0296 (launcher shortcut UI): unrelated. Not a duplicate.
+# Open in the pool on 20.19.7: 0 of 326.
+# Second round (entries 3-4, 2026-12-23, dedupe_raw2.txt): ISS-EVT-32 vs PHA262026P0255 (open): P0255 is which shortcuts the launch burst lists (hidden ones, no Batch_Editing); this entry is the value format (PHDM_Launcher_Shortcut_* vs the feature name, PM #446fbc9af5cf). Not a duplicate. P0321, P0276: other events. ISS-EVT-33: no candidate; PHA262026P0272 (upper-case booleans on BatchEdit) is another param. Not a duplicate.

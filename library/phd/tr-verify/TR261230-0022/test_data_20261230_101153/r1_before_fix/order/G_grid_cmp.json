@@ -1,0 +1,261 @@
+{
+ "All:Life": {
+  "expected": 30,
+  "app": 30,
+  "diff": [
+   [
+    "delete",
+    [
+     "#235 Football Live"
+    ],
+    []
+   ],
+   [
+    "insert",
+    [],
+    [
+     "app@30 Luck Omikuji"
+    ]
+   ]
+  ],
+  "new_in_list": [
+   [
+    "Disco DJ",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "All:Fun": {
+  "expected": 30,
+  "app": 30,
+  "diff": [
+   [
+    "replace",
+    [
+     "#4 Ukiyo-e Surf"
+    ],
+    [
+     "app@2 Saber Swing"
+    ]
+   ],
+   [
+    "replace",
+    [
+     "#23 Saber Swing"
+    ],
+    [
+     "app@10 Hero Morph"
+    ]
+   ]
+  ],
+  "new_in_list": [
+   [
+    "Saber Swing",
+    true
+   ],
+   [
+    "NYC Night Run",
+    true
+   ],
+   [
+    "Hero Morph",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "All:Transform": {
+  "expected": 34,
+  "app": 27,
+  "diff": [
+   [
+    "replace",
+    [
+     "#24 Hero Morph"
+    ],
+    [
+     "app@1 Ukiyo-e Surf"
+    ]
+   ],
+   [
+    "delete",
+    [
+     "#216 Dark Pact"
+    ],
+    []
+   ],
+   [
+    "insert",
+    [],
+    [
+     "app@9 Police"
+    ]
+   ],
+   [
+    "delete",
+    [
+     "#275 Police",
+     "#276 Devil Me"
+    ],
+    []
+   ],
+   [
+    "insert",
+    [],
+    [
+     "app@19 Little Fairy"
+    ]
+   ],
+   [
+    "delete",
+    [
+     "#312 Little Fairy"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#345 Fairy Me",
+     "#346 Luna Guard"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#368 Academy Goth"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#389 Clayshot",
+     "#395 Princess"
+    ],
+    []
+   ]
+  ],
+  "new_in_list": [
+   [
+    "Ukiyo-e Surf",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "Female:Fun": {
+  "expected": 30,
+  "app": 30,
+  "diff": [
+   [
+    "replace",
+    [
+     "#23 Saber Swing"
+    ],
+    [
+     "app@6 Hero Morph"
+    ]
+   ],
+   [
+    "insert",
+    [],
+    [
+     "app@9 Concert"
+    ]
+   ],
+   [
+    "insert",
+    [],
+    [
+     "app@29 The Stars on Stage"
+    ]
+   ],
+   [
+    "delete",
+    [
+     "#160 Dark Bio-Armor",
+     "#165 The Stars on Stage"
+    ],
+    []
+   ]
+  ],
+  "new_in_list": [
+   [
+    "NYC Night Run",
+    true
+   ],
+   [
+    "Hero Morph",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "Male:Life": {
+  "expected": 12,
+  "app": 12,
+  "diff": [],
+  "new_in_list": [
+   [
+    "Disco DJ",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "Male:Transform": {
+  "expected": 6,
+  "app": 5,
+  "diff": [
+   [
+    "replace",
+    [
+     "#24 Hero Morph",
+     "#91 Cyber Breach"
+    ],
+    [
+     "app@1 Ukiyo-e Surf"
+    ]
+   ]
+  ],
+  "new_in_list": [
+   [
+    "Ukiyo-e Surf",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ },
+ "Male:Fun": {
+  "expected": 26,
+  "app": 25,
+  "diff": [
+   [
+    "delete",
+    [
+     "#55 Concert"
+    ],
+    []
+   ],
+   [
+    "insert",
+    [],
+    [
+     "app@11 Skyfall Vanguard"
+    ]
+   ],
+   [
+    "delete",
+    [
+     "#131 Skyfall Vanguard"
+    ],
+    []
+   ]
+  ],
+  "new_in_list": [],
+  "new_flag_mismatch": []
+ }
+}

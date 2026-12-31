@@ -1,0 +1,361 @@
+{
+ "All:New Year": {
+  "expected": 8,
+  "app": 8,
+  "diff": [],
+  "new_in_list": [],
+  "new_flag_mismatch": []
+ },
+ "Female:New Year": {
+  "expected": 4,
+  "app": 4,
+  "diff": [],
+  "new_in_list": [],
+  "new_flag_mismatch": []
+ },
+ "Male:New Year": {
+  "expected": 1,
+  "app": 1,
+  "diff": [],
+  "new_in_list": [],
+  "new_flag_mismatch": []
+ },
+ "All:Festival": {
+  "expected": 63,
+  "app": 32,
+  "diff": [
+   [
+    "delete",
+    [
+     "#205 Bicycle Kick"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#213 Trophy Burst",
+     "#221 Crowd Jump",
+     "#222 Victory Roar",
+     "#223 Champion",
+     "#224 GER Cam",
+     "#225 Soccer Poster",
+     "#226 FRA Hot Dance",
+     "#227 ARG Hot Dance",
+     "#228 ARG Goal",
+     "#229 ARG Cam",
+     "#230 Football Dance",
+     "#231 Football Winner",
+     "#232 ARG Winner",
+     "#233 Team ESP",
+     "#234 GER Winner",
+     "#236 Team GER",
+     "#238 Legend Lobby",
+     "#241 USA Winner",
+     "#242 ENG Winner",
+     "#244 Team ARG",
+     "#245 Team BR",
+     "#246 ENG Cam",
+     "#247 USA Cam",
+     "#249 JP Winner",
+     "#250 Team JP",
+     "#251 JP Cam"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#345 Fairy Me"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#358 Haunted Call",
+     "#359 Moonlight Doll"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#363 Vampire Royalty"
+    ],
+    []
+   ]
+  ],
+  "new_in_list": [],
+  "new_flag_mismatch": []
+ },
+ "Female:Festival": {
+  "expected": 39,
+  "app": 23,
+  "diff": [
+   [
+    "delete",
+    [
+     "#205 Bicycle Kick"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#221 Crowd Jump",
+     "#223 Champion",
+     "#224 GER Cam",
+     "#226 FRA Hot Dance",
+     "#227 ARG Hot Dance",
+     "#229 ARG Cam",
+     "#230 Football Dance",
+     "#238 Legend Lobby",
+     "#241 USA Winner",
+     "#242 ENG Winner",
+     "#245 Team BR",
+     "#246 ENG Cam",
+     "#247 USA Cam",
+     "#251 JP Cam"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#345 Fairy Me"
+    ],
+    []
+   ]
+  ],
+  "new_in_list": [],
+  "new_flag_mismatch": []
+ },
+ "Male:Festival": {
+  "expected": 13,
+  "app": 1,
+  "diff": [
+   [
+    "delete",
+    [
+     "#213 Trophy Burst",
+     "#222 Victory Roar",
+     "#225 Soccer Poster",
+     "#228 ARG Goal",
+     "#231 Football Winner",
+     "#232 ARG Winner",
+     "#233 Team ESP",
+     "#234 GER Winner",
+     "#236 Team GER",
+     "#244 Team ARG",
+     "#249 JP Winner",
+     "#250 Team JP"
+    ],
+    []
+   ]
+  ],
+  "new_in_list": [],
+  "new_flag_mismatch": []
+ },
+ "All:Hot": {
+  "expected": 23,
+  "app": 19,
+  "diff": [
+   [
+    "delete",
+    [
+     "#37 Spin Sway"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#89 Hair Tease"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#107 Body Roll",
+     "#122 Vibe On"
+    ],
+    []
+   ]
+  ],
+  "new_in_list": [],
+  "new_flag_mismatch": []
+ },
+ "All:Life": {
+  "expected": 59,
+  "app": 49,
+  "diff": [
+   [
+    "delete",
+    [
+     "#235 Football Live"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#372 Dance Group"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#382 High Five",
+     "#383 Fighting"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#390 Dance Group",
+     "#396 Nap",
+     "#397 Rich",
+     "#401 High Five",
+     "#402 Fighting",
+     "#403 Thumbs Up"
+    ],
+    []
+   ]
+  ],
+  "new_in_list": [
+   [
+    "Disco DJ",
+    true
+   ],
+   [
+    "Cash Runaway",
+    true
+   ]
+  ],
+  "new_flag_mismatch": [
+   [
+    "Cash Runaway",
+    true
+   ]
+  ]
+ },
+ "All:Her Vibe": {
+  "expected": 44,
+  "app": 36,
+  "diff": [
+   [
+    "delete",
+    [
+     "#37 Spin Sway"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#89 Hair Tease"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#107 Body Roll"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#176 Hip Twist"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#286 Twist Shake"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#320 Heart Dance"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#380 Love Burst",
+     "#399 Love Burst"
+    ],
+    []
+   ]
+  ],
+  "new_in_list": [],
+  "new_flag_mismatch": []
+ },
+ "All:Fun": {
+  "expected": 100,
+  "app": 94,
+  "diff": [
+   [
+    "delete",
+    [
+     "#122 Vibe On"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#160 Dark Bio-Armor"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#166 Horror Manga"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#266 Jaws Up"
+    ],
+    []
+   ],
+   [
+    "delete",
+    [
+     "#398 Flee",
+     "#400 Exploding Hair"
+    ],
+    []
+   ]
+  ],
+  "new_in_list": [
+   [
+    "Ukiyo-e Surf",
+    true
+   ],
+   [
+    "NYC Night Run",
+    true
+   ],
+   [
+    "Saber Swing",
+    true
+   ]
+  ],
+  "new_flag_mismatch": []
+ }
+}

@@ -1,0 +1,29 @@
+
+1 of 4 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[ISS-FILT-01] PHD-A 20.20.0 - [AIAgent] Filter: 「Favorites」 opens 「Trending」 when no style is a favorite
+      feature='Filter'  terms=['Filter']  searched 43 candidate(s)
+    ! 20%  closed    PHA252025-0117  PHD-A 19.12.0 - Camera-filter: The filters in "Trending" category are not showing
+              shares label "trending"
+              why Close: old ASP ticket, no comment API — `bug PHA252025-0117 --log`
+      40%  OPEN      PHA252025-0123  PHD-A 19.12.0 - Filter: There is no "heart" sign on the original filter after adding the
+
+[ISS-FILT-02] PHD-A 20.20.0 - [AIAgent] Filter: HDR 05 thumbnail of the user photo does not match the applied result
+      feature='Filter'  terms=['Filter']  searched 43 candidate(s)
+      no likely duplicate
+
+[ISS-FILT-03] PHD-A 20.20.0 - [AIAgent] Filter: Thumbnails stay on stock images after the network returns, switch still on
+      feature='Filter'  terms=['Filter']  searched 43 candidate(s)
+      no likely duplicate
+
+[ISS-FILT-04] PHD-A 20.20.0 - [AIAgent][JPN][KOR][DEU][FRA] Filter: 「Use your image in thumbnails」 is not translated
+      feature='Filter'  terms=['Filter']  searched 43 candidate(s)
+      no likely duplicate
+
+== Open in the pool on 20.20.0: 6 ticket(s) of 43 searched. Judge every entry against each one; the ranking above misses rewordings.
+      PHA262026P0230  NewCreated   PM   202612040909  PHD-A 20.20.0 - [AIFound][Foldable][Inner-Portrait] Home: The 「Mellow Fade」 banner opens Filter with no Mellow Fade filter
+      PHA262026P0239  NewCreated   RD   202612040909  PHD-A 20.20.0 - [AIFound][Foldable][Inner-Portrait] My Artwork: Opening it from AI Videos still filters to Photo
+      PHA262026P0298  NewCreated   PM   202612161943  PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Filter room Reset clears only the current photo after 「All」
+      PHA262026P0314  Propose Wont RD   202612161943  PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Filter, Text, Sticker and Background Art rooms have no ⓘ
+      PHA262026P0315  NewCreated   PM   202612161943  PHD-A 20.20.0 - [AIAgent][UX] Batch_Editing: Filter room has no ⊕ and no 「Lomo」 「Artistic」 「B&W」 filters
+      PHA262026P0331  Assigned     RD   202612221949  PHD-A 20.20.0 - [AIAgent] Swipe_Collage: Stroke of a cutout disappears while Filter, Adjustments or AI Enhance is open

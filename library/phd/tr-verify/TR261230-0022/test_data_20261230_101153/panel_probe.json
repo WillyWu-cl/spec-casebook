@@ -1,0 +1,267 @@
+{
+ "Disco DJ": {
+  "cost": 60,
+  "panel": {
+   "duration": [
+    {
+     "label": "8",
+     "sel": true,
+     "enabled": true,
+     "clickable": false,
+     "cx": 142,
+     "cy": 1593
+    }
+   ],
+   "quality": [
+    {
+     "label": "Pro",
+     "sel": true,
+     "enabled": true,
+     "clickable": false,
+     "cx": 142,
+     "cy": 1808
+    }
+   ],
+   "sound": [
+    {
+     "label": "Off",
+     "sel": false,
+     "enabled": true,
+     "clickable": true,
+     "cx": 142,
+     "cy": 2023
+    },
+    {
+     "label": "On",
+     "sel": true,
+     "enabled": true,
+     "clickable": false,
+     "cx": 315,
+     "cy": 2023
+    }
+   ]
+  },
+  "probes": [
+   {
+    "group": "sound",
+    "tapped": "Off",
+    "selected_after": [
+     "On"
+    ],
+    "cost_after": 60
+   }
+  ]
+ },
+ "NYC Night Run": {
+  "cost": 60,
+  "panel": {
+   "duration": [
+    {
+     "label": "8",
+     "sel": true,
+     "enabled": true,
+     "clickable": false,
+     "cx": 142,
+     "cy": 1593
+    }
+   ],
+   "quality": [
+    {
+     "label": "Pro",
+     "sel": true,
+     "enabled": true,
+     "clickable": false,
+     "cx": 142,
+     "cy": 1808
+    }
+   ],
+   "sound": [
+    {
+     "label": "Off",
+     "sel": false,
+     "enabled": true,
+     "clickable": true,
+     "cx": 142,
+     "cy": 2023
+    },
+    {
+     "label": "On",
+     "sel": true,
+     "enabled": true,
+     "clickable": false,
+     "cx": 315,
+     "cy": 2023
+    }
+   ]
+  },
+  "probes": [
+   {
+    "group": "sound",
+    "tapped": "Off",
+    "selected_after": [
+     "On"
+    ],
+    "cost_after": 60
+   }
+  ]
+ },
+ "Saber Swing": {
+  "cost": 60,
+  "panel": {
+   "duration": [
+    {
+     "label": "8",
+     "sel": true,
+     "enabled": true,
+     "clickable": false,
+     "cx": 142,
+     "cy": 1593
+    }
+   ],
+   "quality": [
+    {
+     "label": "Pro",
+     "sel": true,
+     "enabled": true,
+     "clickable": false,
+     "cx": 142,
+     "cy": 1808
+    }
+   ],
+   "sound": [
+    {
+     "label": "Off",
+     "sel": false,
+     "enabled": true,
+     "clickable": true,
+     "cx": 142,
+     "cy": 2023
+    },
+    {
+     "label": "On",
+     "sel": true,
+     "enabled": true,
+     "clickable": false,
+     "cx": 315,
+     "cy": 2023
+    }
+   ]
+  },
+  "probes": [
+   {
+    "group": "sound",
+    "tapped": "Off",
+    "selected_after": [
+     "On"
+    ],
+    "cost_after": 60
+   }
+  ]
+ },
+ "Ukiyo-e Surf": {
+  "cost": 30,
+  "panel": {
+   "duration": [
+    {
+     "label": "5",
+     "sel": true,
+     "enabled": true,
+     "clickable": false,
+     "cx": 142,
+     "cy": 1593
+    }
+   ],
+   "quality": [
+    {
+     "label": "Pro",
+     "sel": true,
+     "enabled": true,
+     "clickable": false,
+     "cx": 142,
+     "cy": 1808
+    }
+   ],
+   "sound": [
+    {
+     "label": "Off",
+     "sel": false,
+     "enabled": true,
+     "clickable": true,
+     "cx": 142,
+     "cy": 2023
+    },
+    {
+     "label": "On",
+     "sel": true,
+     "enabled": true,
+     "clickable": false,
+     "cx": 315,
+     "cy": 2023
+    }
+   ]
+  },
+  "probes": [
+   {
+    "group": "sound",
+    "tapped": "Off",
+    "selected_after": [
+     "On"
+    ],
+    "cost_after": 30
+   }
+  ]
+ },
+ "Hero Morph": {
+  "cost": 60,
+  "panel": {
+   "duration": [
+    {
+     "label": "8",
+     "sel": true,
+     "enabled": true,
+     "clickable": false,
+     "cx": 142,
+     "cy": 1593
+    }
+   ],
+   "quality": [
+    {
+     "label": "Pro",
+     "sel": true,
+     "enabled": true,
+     "clickable": false,
+     "cx": 142,
+     "cy": 1808
+    }
+   ],
+   "sound": [
+    {
+     "label": "Off",
+     "sel": false,
+     "enabled": true,
+     "clickable": true,
+     "cx": 142,
+     "cy": 2023
+    },
+    {
+     "label": "On",
+     "sel": true,
+     "enabled": true,
+     "clickable": false,
+     "cx": 315,
+     "cy": 2023
+    }
+   ]
+  },
+  "probes": [
+   {
+    "group": "sound",
+    "tapped": "Off",
+    "selected_after": [
+     "On"
+    ],
+    "cost_after": 60
+   }
+  ]
+ }
+}

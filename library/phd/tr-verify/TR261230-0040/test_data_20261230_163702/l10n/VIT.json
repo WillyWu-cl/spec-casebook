@@ -1,0 +1,73 @@
+{
+ "col": "VIT",
+ "loc": "vi-VN",
+ "templates": 935,
+ "newyear": 21,
+ "order": "global",
+ "chips": [
+  "Năm Mới",
+  "Chân Dung",
+  "Sáng tạo",
+  "Giáng sinh",
+  "Ảnh ghép",
+  "Trang điểm"
+ ],
+ "chips_want": [
+  "Năm Mới",
+  "",
+  "",
+  "Giáng sinh",
+  "",
+  "Trang điểm"
+ ],
+ "chips_ok": false,
+ "fields": {
+  "40318": [
+   "Lời chào"
+  ],
+  "40326": [
+   "Lời chào",
+   "Tên"
+  ],
+  "40327": [
+   "Lời chào",
+   "Tên"
+  ],
+  "40338": [
+   "Ký tự Kanji"
+  ]
+ },
+ "fields_want": {
+  "40318": [
+   "Lời chào"
+  ],
+  "40326": [
+   "Lời chào",
+   "Tên"
+  ],
+  "40327": [
+   "Lời chào",
+   "Tên"
+  ],
+  "40338": [
+   "Ký tự Kanji"
+  ]
+ },
+ "fields_ok": true,
+ "defaults": {
+  "40318": [
+   "Happy New Year"
+  ],
+  "40326": [
+   "明けましておめでとうございます",
+   "鈴木 翔太・結衣"
+  ],
+  "40327": [
+   "あけましておめでとうございます",
+   "山田 花子"
+  ],
+  "40338": [
+   "休"
+  ]
+ }
+}

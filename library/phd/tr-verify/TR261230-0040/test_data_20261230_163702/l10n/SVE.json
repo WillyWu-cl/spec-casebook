@@ -1,0 +1,73 @@
+{
+ "col": "SVE",
+ "loc": "sv-SE",
+ "templates": 935,
+ "newyear": 21,
+ "order": "global",
+ "chips": [
+  "Nyår",
+  "Portrait",
+  "Creative",
+  "Jul",
+  "Collage",
+  "Smink"
+ ],
+ "chips_want": [
+  "Nyår",
+  "",
+  "",
+  "Jul",
+  "",
+  "Smink"
+ ],
+ "chips_ok": false,
+ "fields": {
+  "40318": [
+   "Hälsning"
+  ],
+  "40326": [
+   "Hälsning",
+   "Namn"
+  ],
+  "40327": [
+   "Hälsning",
+   "Namn"
+  ],
+  "40338": [
+   "Kanji-tecken"
+  ]
+ },
+ "fields_want": {
+  "40318": [
+   "Hälsning"
+  ],
+  "40326": [
+   "Hälsning",
+   "Namn"
+  ],
+  "40327": [
+   "Hälsning",
+   "Namn"
+  ],
+  "40338": [
+   "Kanji-tecken"
+  ]
+ },
+ "fields_ok": true,
+ "defaults": {
+  "40318": [
+   "Happy New Year"
+  ],
+  "40326": [
+   "明けましておめでとうございます",
+   "鈴木 翔太・結衣"
+  ],
+  "40327": [
+   "あけましておめでとうございます",
+   "山田 花子"
+  ],
+  "40338": [
+   "休"
+  ]
+ }
+}

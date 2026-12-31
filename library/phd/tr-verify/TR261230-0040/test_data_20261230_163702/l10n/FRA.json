@@ -1,0 +1,73 @@
+{
+ "col": "FRA",
+ "loc": "fr-FR",
+ "templates": 935,
+ "newyear": 21,
+ "order": "global",
+ "chips": [
+  "Nouvel An",
+  "Portrait",
+  "Créativité",
+  "Noël",
+  "Collage",
+  "Maquillage"
+ ],
+ "chips_want": [
+  "Nouvel An",
+  "Portrait",
+  "Créativité",
+  "Noël",
+  "Collage",
+  "Maquillage"
+ ],
+ "chips_ok": true,
+ "fields": {
+  "40318": [
+   "Message de vœux"
+  ],
+  "40326": [
+   "Message de vœux",
+   "Prénom"
+  ],
+  "40327": [
+   "Message de vœux",
+   "Prénom"
+  ],
+  "40338": [
+   "Caractère Kanji"
+  ]
+ },
+ "fields_want": {
+  "40318": [
+   "Message de vœux"
+  ],
+  "40326": [
+   "Message de vœux",
+   "Prénom"
+  ],
+  "40327": [
+   "Message de vœux",
+   "Prénom"
+  ],
+  "40338": [
+   "Caractère Kanji"
+  ]
+ },
+ "fields_ok": true,
+ "defaults": {
+  "40318": [
+   "Happy New Year"
+  ],
+  "40326": [
+   "明けましておめでとうございます",
+   "鈴木 翔太・結衣"
+  ],
+  "40327": [
+   "あけましておめでとうございます",
+   "山田 花子"
+  ],
+  "40338": [
+   "休"
+  ]
+ }
+}

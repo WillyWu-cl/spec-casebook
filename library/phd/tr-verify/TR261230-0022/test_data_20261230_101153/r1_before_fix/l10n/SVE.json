@@ -1,0 +1,60 @@
+{
+ "col": "SVE",
+ "locale": "sv-SE",
+ "nav_ok": true,
+ "strip_seen": 27,
+ "items": [
+  {
+   "rank": 1,
+   "content": "Disco DJ",
+   "expected": "Discofeber",
+   "app": "Discofeber",
+   "strip_pos": 3,
+   "match": true,
+   "app_name_belongs_to": "Disco DJ",
+   "crop": "l10n/SVE_1.png"
+  },
+  {
+   "rank": 2,
+   "content": "Ukiyo-e Surf",
+   "expected": "Ukiyo-e-surfing",
+   "app": "Ljussvärdssving",
+   "strip_pos": 4,
+   "match": false,
+   "app_name_belongs_to": "Saber Swing",
+   "crop": "l10n/SVE_2.png"
+  },
+  {
+   "rank": 3,
+   "content": "NYC Night Run",
+   "expected": "Nattkörning i NY",
+   "app": "Nattkörning i NY",
+   "strip_pos": 5,
+   "match": true,
+   "app_name_belongs_to": "NYC Night Run",
+   "crop": "l10n/SVE_3.png"
+  },
+  {
+   "rank": 4,
+   "content": "Saber Swing",
+   "expected": "Ljussvärdssving",
+   "app": "Hjälteförvandling",
+   "strip_pos": 23,
+   "match": false,
+   "app_name_belongs_to": "Hero Morph",
+   "crop": "l10n/SVE_4.png"
+  },
+  {
+   "rank": 5,
+   "content": "Hero Morph",
+   "expected": "Hjälteförvandling",
+   "app": "Ukiyo-e-surfing",
+   "strip_pos": 24,
+   "match": false,
+   "app_name_belongs_to": "Ukiyo-e Surf",
+   "crop": "l10n/SVE_5.png"
+  }
+ ],
+ "names_present": true,
+ "pass": false
+}

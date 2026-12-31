@@ -1,0 +1,73 @@
+{
+ "col": "PTB",
+ "loc": "pt-BR",
+ "templates": 935,
+ "newyear": 21,
+ "order": "global",
+ "chips": [
+  "Ano Novo",
+  "Retrato",
+  "Criatividade",
+  "Natal",
+  "Colagem",
+  "Maquiagem"
+ ],
+ "chips_want": [
+  "Ano Novo",
+  "Retrato",
+  "Criatividade",
+  "Natal",
+  "Colagem",
+  "Maquiagem"
+ ],
+ "chips_ok": true,
+ "fields": {
+  "40318": [
+   "Saudação"
+  ],
+  "40326": [
+   "Saudação",
+   "Nome"
+  ],
+  "40327": [
+   "Saudação",
+   "Nome"
+  ],
+  "40338": [
+   "Caractere Kanji"
+  ]
+ },
+ "fields_want": {
+  "40318": [
+   "Saudação"
+  ],
+  "40326": [
+   "Saudação",
+   "Nome"
+  ],
+  "40327": [
+   "Saudação",
+   "Nome"
+  ],
+  "40338": [
+   "Caractere Kanji"
+  ]
+ },
+ "fields_ok": true,
+ "defaults": {
+  "40318": [
+   "Happy New Year"
+  ],
+  "40326": [
+   "明けましておめでとうございます",
+   "鈴木 翔太・結衣"
+  ],
+  "40327": [
+   "あけましておめでとうございます",
+   "山田 花子"
+  ],
+  "40338": [
+   "休"
+  ]
+ }
+}

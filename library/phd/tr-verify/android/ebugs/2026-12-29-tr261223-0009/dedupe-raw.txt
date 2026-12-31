@@ -1,0 +1,58 @@
+
+1 of 7 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[TR261223-0009-Changelog-01] PHD-A 20.20.0 - [AIAgent] AI Try-On: Template chosen on Female is lost after opening My Style; Generate is disabled
+      feature='AI Try-On'  terms=['AI Try-On', 'Try-On']  searched 11 candidate(s)
+      no likely duplicate
+
+[TR261223-0009-Changelog-02] PHD-A 20.20.0 - [AIAgent][UX] Character Motion Swap: Trim page shows 「Selected Length: 0:3」 for a 3-second clip, not 0:03
+      feature='Character Motion Swap'  terms=['Character Motion Swap']  searched 6 candidate(s)
+      no likely duplicate
+
+[TR261223-0009-Changelog-03] PHD-A 20.20.0 - [AIAgent][UX] Character Motion Swap: 「Reached the maximum limit of 30 seconds」 is unreadable in light theme
+      feature='Character Motion Swap'  terms=['Character Motion Swap']  searched 6 candidate(s)
+      no likely duplicate
+
+[TR261223-0009-Changelog-04] PHD-A 20.20.0 - [AIAgent][UX] Video_Editing: Playback time 「00:00/00:10」 is white on light grey in light theme, hard to read
+      feature='Video_Editing'  terms=['Video_Editing']  searched 11 candidate(s)
+      no likely duplicate
+
+[TR261223-0009-Changelog-05] PHD-A 20.20.0 - [AIAgent][UX] ID Photo: 「2x2 inch preview size」 on the cutout page is dark grey on brown, hard to read in light theme
+      feature='ID Photo'  terms=['ID Photo']  searched 9 candidate(s)
+      no likely duplicate
+
+[TR261223-0009-Changelog-06] PHD-A 20.20.0 - [AIAgent] AI_Edit_Agent: Room opened from a suggestion chip: ✕ and Back go to the Edit Room, not back to the chat
+      feature='AI_Edit_Agent'  terms=['AI_Edit_Agent']  searched 31 candidate(s)
+      43%  OPEN      PHA262026P0351  PHD-A 20.20.0 - [AIFound] AI Edit Agent: Tool suggestion does not open the tool when ent
+      43%  OPEN      PHA262026P0344  PHD-A 20.20.0 - [AIFound][UX] AI Edit Agent: Composer covers the suggestion chips after 
+
+[TR261223-0009-Changelog-07] PHD-A 20.20.0 - [AIAgent] AI_Edit_Agent: Returning from the Edit Room attaches the image to the chat input, even without any change
+      feature='AI_Edit_Agent'  terms=['AI_Edit_Agent']  searched 31 candidate(s)
+      no likely duplicate
+
+== Open in the pool on 20.20.0: 25 ticket(s) of 68 searched. Judge every entry against each one; the ranking above misses rewordings.
+      PHA262026P0211  NeedCodeRevi RD   202612040909  PHD-A 20.20.0 - [AIFound][Foldable][Tier2][Inner-Landscape][UI] AI Edit Agent: The new-feature pop-up is cut off and 「Try Now!」 is 15dp high
+      PHA262026P0212  NeedCodeRevi RD   202612040909  PHD-A 20.20.0 - [AIFound][Foldable][Tier2][Inner-Landscape] AI Edit Agent: Enter on a hardware keyboard adds a line instead of sending
+      PHA262026P0217  NeedCodeRevi RD   202612040909  PHD-A 20.20.0 - [AIFound][Foldable][Tier3][Inner-Landscape] Editor: Returning from AI Edit Agent resets the tool tab to Edit
+      PHA262026P0227  NewCreated   RD   202612040909  PHD-A 20.20.0 - [AIFound][Foldable][Tier3][Inner-Portrait][UI] AI Try-On: The photo stays a small thumbnail while the style sheet takes 60%
+      PHA262026P0233  NewCreated   PM   202612040909  PHD-A 20.20.0 - [AIFound][Foldable][Inner-Portrait] Character Motion Swap: The Mode 「?」 help does not explain the two modes
+      PHA262026P0234  NeedCodeRevi RD   202612040909  PHD-A 20.20.0 - [AIFound][Foldable][Tier2][Inner-Portrait][UI] AI Video Try-On: The Outfit Library panel shows only its title and no outfits
+      PHA262026P0244  NewCreated   RD   202612040909  PHD-A 20.20.0 - [AIFound][Foldable][Tier3][Cover-Portrait][UI] AI Try-On: The intro's sample strip is cut off by the nav bar
+      PHA262026P0245  NewCreated   RD   202612040909  PHD-A 20.20.0 - [AIFound][Foldable][Cover-Portrait] AI Try-On: Opening it from the editor saves a copy of the photo without asking
+      PHA262026P0258  NewCreated   RD   202612161943  PHD-A 20.20.0 - [AIAgent] AI Photos: Tracking: AIMagicStudio_Feature_Appear never sent for AI Group Shot, AI Try-On, AI Hair Color tiles
+      PHA262026P0259  NewCreated   RD   202612161943  PHD-A 20.20.0 - [AIAgent] AI Try-On: Tracking: Pet & Doll style sends GenAI_Feature_Generate category "pet", not "pet&doll"
+      PHA262026P0264  NewCreated   RD   202612161943  PHD-A 20.20.0 - [AIAgent] AI Edit Agent: Tracking: edit room entry reports from AIPhoto, not EditRoom, after My AI Artwork › Edit
+      PHA262026P0265  NewCreated   RD   202612161943  PHD-A 20.20.0 - [AIAgent] AI Edit Agent: Tracking: AIEditAgent_Request_Sent image_tag_used "false" for a message with @image1
+      PHA262026P0266  NewCreated   RD   202612161943  PHD-A 20.20.0 - [AIAgent] AI Edit Agent: Tracking: welcome suggestion sends its hidden prompt as request_text, not its title
+      PHA262026P0267  NewCreated   RD   202612161943  PHD-A 20.20.0 - [AIAgent] AI Edit Agent: Tracking: 「Upgrade to Premium」 on Free Chat Limit dialog sends no AIEditAgent_Dialog_Click
+      PHA262026P0274  NewCreated   RD   202612161943  PHD-A 20.20.0 - [AIAgent] Video Editing: Tracking: Video_Result_Save video_duration is milliseconds ("10042"), not seconds
+      PHA262026P0342  Assigned     RD   202612221949  PHD-A 20.20.0 - [AIFound] AI Edit Agent: System Back on the Credit usage rules sheet exits to the Launcher
+      PHA262026P0343  Assigned     RD   202612221949  PHD-A 20.20.0 - [AIFound] AI Edit Agent: Agent replies or gives suggestions in Chinese on an English UI
+      PHA262026P0344  Assigned     RD   202612221949  PHD-A 20.20.0 - [AIFound][UX] AI Edit Agent: Composer covers the suggestion chips after returning from the Edit Room
+      PHA262026P0345  NewCreated   RD   202612221949  PHD-A 20.20.0 - [AIFound][UX] AI Edit Agent: Typed prompt is lost after closing the Free Chat Limit dialog
+      PHA262026P0346  NewCreated   PM   202612221949  PHD-A 20.20.0 - [AIFound][UX] AI Edit Agent: Message that failed to send shows no failed state or retry
+      PHA262026P0347  NewCreated   RD   202612221949  PHD-A 20.20.0 - [AIFound][UX] AI Edit Agent: "Try AI Image Enhancer!" bubble points at Reel Creator
+      PHA262026P0348  NewCreated   RD   202612221949  PHD-A 20.20.0 - [AIFound] AI Edit Agent: AI Edit Agent is missing on the Quick Actions tab in the Edit Room
+      PHA262026P0349  NewCreated   PM   202612221949  PHD-A 20.20.0 - [AIFound][UX] AI Edit Agent: Suggestion section headings differ from spec and vary between replies
+      PHA262026P0350  NewCreated   RD   202612221949  PHD-A 20.20.0 - [AIFound] AI Edit Agent: "Try a new backdrop" under the tools section opens People Background
+      PHA262026P0351  NewCreated   RD   202612221949  PHD-A 20.20.0 - [AIFound] AI Edit Agent: Tool suggestion does not open the tool when entered from the Edit Room

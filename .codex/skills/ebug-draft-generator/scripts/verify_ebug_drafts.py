@@ -56,7 +56,7 @@ SHEETFILE={"Speed Ramp SPEC":"Speed Ramp - SPEC (live).md",
            "AI Minidrama - PDRM MX":"AI Minidrama - PDRM MX.md"}
 AMBIG=collections.Counter(n.split(' ')[0] for n in SHEETFILE)   # 12/E -> 2, others -> 1
 SHEET=re.compile(r'\b\d+/E\b|\bSFT\b|\bchecklist\b'); CITE=re.compile(r'\{([^}]*\.(?:png|jpg|jpeg|txt))\}')   # .txt = cited log excerpts (2026-10-12)
-URL=re.compile(r'^Spec Link: (?:none - .+|.+ -\nhttps://(?:www\.figma\.com/design|docs\.google\.com/spreadsheets/d)/\S+|.+ - https://www\.figma\.com/design/\S+)$')   # URL on the next line since 2026-11-11; same-line kept for old batches; a tracking sheet (qa_log_check, 2026-12-15) is a Google Sheets URL
+URL=re.compile(r'^Spec Link: (?:none - .+|.+ -\nhttps://(?:www\.figma\.com/design|docs\.google\.com/spreadsheets/d|rddf-app-kc\.clt\.gocyberlink\.com/doc)/\S+|.+ - https://www\.figma\.com/design/\S+)$')   # URL on the next line since 2026-11-11; same-line kept for old batches; a tracking sheet (qa_log_check, 2026-12-15) is a Google Sheets URL; a Knowledge Center doc (PM, 2026-12-23: event definitions live in KC) is allowed too
 def norm(t):
     t=unicodedata.normalize('NFKC',t).replace('’',"'").replace('“','"').replace('”','"').lower()
     return re.sub(r'\s+',' ',t)   # transcripts wrap mid-sentence; compare on collapsed whitespace

@@ -2,19 +2,19 @@
   "feature": "phd/event-tracking",
   "platform": "android",
   "title": "Event tracking (Mixpanel / UMA)",
-  "version": 2,
-  "approved_at": "2026-12-23T03:30:32.523Z",
-  "draft": "20261223-112730",
-  "spec_folder": "specs/2026-12-14",
+  "version": 3,
+  "approved_at": "2026-12-29T03:58:17.682Z",
+  "draft": "20261229-111933",
+  "spec_folder": "specs/2026-12-29",
   "spec_files": [
     {
       "name": "PHDM-Event-2026-NEW.xlsx",
-      "sha256": "3fa52592fb10c1ac3c08986130bf64e14c71b037dd9f56276bebccc6fdfa4b59",
-      "bytes": 900354
+      "sha256": "437792033eef1b2453f56df9e59ecaafbdd239aceb343b569d918793ad7ed522",
+      "bytes": 900610
     }
   ],
-  "spec_set_sha256": "93fdfb449467a082f5720777b5d292c8557264a409f7e06a7844ffadbc5e3ce4",
-  "cases": 92,
+  "spec_set_sha256": "cb80322c3693db8b44613c3adf511f5c2d683ed87b572a2008fbd12aef81cf7c",
+  "cases": 91,
   "history": [
     {
       "version": 1,
@@ -31,6 +31,15 @@
       "spec_set_sha256": "93fdfb449467a082f5720777b5d292c8557264a409f7e06a7844ffadbc5e3ce4",
       "draft": "20261223-112730",
       "cases": 92,
+      "csv": "history/v2.csv",
+      "requirements": "history/v2-requirements.md"
+    },
+    {
+      "version": 3,
+      "approved_at": "2026-12-29T03:58:17.682Z",
+      "spec_set_sha256": "cb80322c3693db8b44613c3adf511f5c2d683ed87b572a2008fbd12aef81cf7c",
+      "draft": "20261229-111933",
+      "cases": 91,
       "csv": "cases.csv",
       "requirements": "requirements.md"
     }

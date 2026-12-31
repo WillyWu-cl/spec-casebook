@@ -1,0 +1,27 @@
+{
+ "run": false,
+ "tr": "TR261223-0009",
+ "build": "202612221949",
+ "trNote": "TR261223-0009 (R3) is the TR of the tested build 20.20.0.v202612221949, template PHD_Android_Generic 20.20, due 2027-01-13.",
+ "lede": "Exploration on the Galaxy S23 against the live PM Figma read on 2026-12-29. ISS-SWC-11 and ISS-SWC-12 rest on spec lines added on 12/09: hold them if they are not planned for 20.20.0.",
+ "why": {
+  "ISS-SWC-07": "D1-10: a killed app offers Continue editing next time. No draft after a kill on the canvas, 3/3.",
+  "ISS-SWC-08": "No spec line; the Edit flow keeps its screen in the same steps. The draft can still be continued, so S3.",
+  "ISS-SWC-09": "D1-60 / D1-63: Remove cutout is in the Mask panel.",
+  "ISS-SWC-10": "D1-60 and the Design: the Cutout icon is orange on a cut-out photo.",
+  "ISS-SWC-11": "D1-64, added 12/09: three buttons replace − / +. Confirm it is planned for 20.20.0.",
+  "ISS-SWC-12": "D1-64, added 12/09: a tap on the disabled button shows a toast. Tapped once. Confirm it is planned for 20.20.0.",
+  "ISS-SWC-13": "D1-58: no subject goes straight to the mask editor. The offline path already does this.",
+  "ISS-SWC-14": "No spec line for the preview; it differs from the result after ✓.",
+  "ISS-SWC-15": "No spec line; the change is lost without a warning and no copy is made.",
+  "ISS-SWC-16": "No spec line for the start position. PM may need to decide it.",
+  "ISS-SWC-17": "R-054 (D3-01): Free sees a crown on both Removal and AI Enhance."
+ },
+ "related": {
+  "ISS-SWC-07": "PHA262026P0106 (closed, verified OK on 202611232103): same symptom, back on this build. A new ticket, not a reopen.",
+  "ISS-SWC-17": "PHA262026-0388 (NewCreated, 20.17.0): the same kind of issue in the Edit Room toolbars (no crown on paid tools). This entry is Swipe Collage only. PHA262026P0299 is the opposite case: no badge on Removal for Premium.",
+  "ISS-SWC-09": "PHA262026P0291 (RDResolved): ✕ in Cutout does not return the uncut photo. PHA262026P0289 (RDResolved): no in-room Cutout panel. Same area, different defects: neither asks for 「Remove cutout」 (D1-60).",
+  "ISS-SWC-11": "PHA262026P0094 (closed) asked for the − / + stepper this entry now replaces: the spec changed on 12/09, so not a duplicate.",
+  "ISS-SWC-12": "PHA262026P0166 (NewCreated, PM): small move and ••• buttons at 10 pages. Same screen, different defect."
+ }
+}
